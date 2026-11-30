@@ -19,7 +19,7 @@ public final class py0 implements InvocationHandler {
         } catch (InvocationTargetException e) {
             throw e.getTargetException();
         } catch (ReflectiveOperationException e2) {
-            eu9.k("Reflection failed for method ", method, e2);
+            bv9.g("Reflection failed for method ", method, e2);
             return null;
         }
     }

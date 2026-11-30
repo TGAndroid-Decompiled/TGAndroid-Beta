@@ -16,18 +16,18 @@ import org.telegram.ui.ActionBar.e;
 public abstract class on0 {
     public static HashMap a;
 
-    public static void a(long j, List list, gfc gfcVar, gfc gfcVar2) {
-        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(pdc.t0);
-        ce7 s1 = ce7.s1(pdc.t0);
+    public static void a(long j, List list, ngc ngcVar, ngc ngcVar2) {
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(wec.t0);
+        ef7 s1 = ef7.s1(wec.t0);
         TL_stories.TL_premium_applyBoost tL_premium_applyBoost = new TL_stories.TL_premium_applyBoost();
         tL_premium_applyBoost.peer = s1.j1(-j);
         tL_premium_applyBoost.flags |= 1;
         tL_premium_applyBoost.slots.addAll(list);
-        connectionsManager.sendRequest(tL_premium_applyBoost, new fn0(gfcVar2, s1, gfcVar, (byte) 0), 66);
+        connectionsManager.sendRequest(tL_premium_applyBoost, new fn0(ngcVar2, s1, ngcVar, (byte) 0), 66);
     }
 
     public static int b() {
-        return (int) ce7.s1(pdc.t0).l4.E0.f();
+        return (int) ef7.s1(wec.t0).l4.F0.f();
     }
 
     public static ArrayList c(int i, List list) {
@@ -70,22 +70,22 @@ public abstract class on0 {
         return arrayList;
     }
 
-    public static void e(y57 y57Var, gfc gfcVar, gfc gfcVar2) {
-        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(pdc.t0);
-        ce7 s1 = ce7.s1(pdc.t0);
+    public static void e(a77 a77Var, ngc ngcVar, ngc ngcVar2) {
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(wec.t0);
+        ef7 s1 = ef7.s1(wec.t0);
         TLRPC.TL_payments_getGiveawayInfo tL_payments_getGiveawayInfo = new TLRPC.TL_payments_getGiveawayInfo();
-        tL_payments_getGiveawayInfo.msg_id = y57Var.e1();
-        tL_payments_getGiveawayInfo.peer = s1.j1(y57.B1(y57Var.k.peer_id));
-        connectionsManager.sendRequest(tL_payments_getGiveawayInfo, new hn0(gfcVar2, gfcVar, (byte) 1));
+        tL_payments_getGiveawayInfo.msg_id = a77Var.e1();
+        tL_payments_getGiveawayInfo.peer = s1.j1(a77.B1(a77Var.k.peer_id));
+        connectionsManager.sendRequest(tL_payments_getGiveawayInfo, new hn0(ngcVar2, ngcVar, (byte) 1));
     }
 
     public static ArrayList f(long j) {
         ArrayList arrayList = new ArrayList();
-        ce7 s1 = ce7.s1(pdc.t0);
+        ef7 s1 = ef7.s1(wec.t0);
         ArrayList arrayList2 = s1.y;
         for (int i = 0; i < arrayList2.size(); i++) {
             TLRPC.Dialog dialog = (TLRPC.Dialog) arrayList2.get(i);
-            if (fg3.y(dialog.id) && fd2.R(s1.M0(Long.valueOf(-dialog.id)))) {
+            if (ig3.y(dialog.id) && gd2.R(s1.M0(Long.valueOf(-dialog.id)))) {
                 long j2 = dialog.id;
                 if ((-j2) != j) {
                     arrayList.add(s1.j1(j2));
@@ -96,15 +96,15 @@ public abstract class on0 {
     }
 
     public static long g() {
-        return ce7.s1(pdc.t0).l4.H0.f();
+        return ef7.s1(wec.t0).l4.I0.f();
     }
 
     public static int h() {
-        return (int) ce7.s1(pdc.t0).l4.F0.f();
+        return (int) ef7.s1(wec.t0).l4.G0.f();
     }
 
     public static long i() {
-        return ce7.s1(pdc.t0).l4.I0.f();
+        return ef7.s1(wec.t0).l4.J0.f();
     }
 
     public static boolean j() {
@@ -115,13 +115,13 @@ public abstract class on0 {
     }
 
     public static boolean k() {
-        if (ce7.s1(pdc.t0).l4.E0.f() > 0) {
+        if (ef7.s1(wec.t0).l4.F0.f() > 0) {
             return true;
         }
         return false;
     }
 
-    public static int l(int i, TLRPC.Chat chat, gfc gfcVar) {
+    public static int l(int i, TLRPC.Chat chat, ngc ngcVar) {
         Pair pair;
         if (chat == null) {
             HashMap hashMap = a;
@@ -130,31 +130,31 @@ public abstract class on0 {
                 list = (List) pair.second;
             }
             if (list != null) {
-                gfcVar.a(list);
+                ngcVar.a(list);
                 return -1;
             }
         }
-        ce7 s1 = ce7.s1(i);
+        ef7 s1 = ef7.s1(i);
         ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
         TLRPC.TL_payments_getPremiumGiftCodeOptions tL_payments_getPremiumGiftCodeOptions = new TLRPC.TL_payments_getPremiumGiftCodeOptions();
         if (chat != null) {
             tL_payments_getPremiumGiftCodeOptions.flags = 1;
             tL_payments_getPremiumGiftCodeOptions.boost_peer = s1.j1(-chat.id);
         }
-        return connectionsManager.sendRequest(tL_payments_getPremiumGiftCodeOptions, new pc7(chat, i, gfcVar, (byte) 1));
+        return connectionsManager.sendRequest(tL_payments_getPremiumGiftCodeOptions, new rd7(chat, i, ngcVar, (byte) 1));
     }
 
-    public static void m(ArrayList arrayList, TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption, TLRPC.Chat chat, TLRPC.TL_textWithEntities tL_textWithEntities, e eVar, gfc gfcVar, gfc gfcVar2) {
-        int i = pdc.t0;
+    public static void m(ArrayList arrayList, TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption, TLRPC.Chat chat, TLRPC.TL_textWithEntities tL_textWithEntities, e eVar, ngc ngcVar, ngc ngcVar2) {
+        int i = wec.t0;
         HashMap hashMap = a;
         if (hashMap != null) {
             hashMap.remove(Integer.valueOf(i));
         }
         boolean j = j();
-        int i2 = pdc.t0;
+        int i2 = wec.t0;
         if (!j) {
-            ce7 s1 = ce7.s1(i2);
-            ConnectionsManager connectionsManager = ConnectionsManager.getInstance(pdc.t0);
+            ef7 s1 = ef7.s1(i2);
+            ConnectionsManager connectionsManager = ConnectionsManager.getInstance(wec.t0);
             TLRPC.TL_payments_getPaymentForm tL_payments_getPaymentForm = new TLRPC.TL_payments_getPaymentForm();
             TLRPC.TL_inputInvoicePremiumGiftCode tL_inputInvoicePremiumGiftCode = new TLRPC.TL_inputInvoicePremiumGiftCode();
             TLRPC.TL_inputStorePaymentPremiumGiftCode tL_inputStorePaymentPremiumGiftCode = new TLRPC.TL_inputStorePaymentPremiumGiftCode();
@@ -189,11 +189,11 @@ public abstract class on0 {
                 tL_payments_getPaymentForm.flags |= 1;
             }
             tL_payments_getPaymentForm.invoice = tL_inputInvoicePremiumGiftCode;
-            connectionsManager.sendRequest(tL_payments_getPaymentForm, new in0(gfcVar2, s1, tL_inputInvoicePremiumGiftCode, eVar, gfcVar, (byte) 1));
+            connectionsManager.sendRequest(tL_payments_getPaymentForm, new in0(ngcVar2, s1, tL_inputInvoicePremiumGiftCode, eVar, ngcVar, (byte) 1));
             return;
         }
-        ce7 s12 = ce7.s1(i2);
-        ConnectionsManager connectionsManager2 = ConnectionsManager.getInstance(pdc.t0);
+        ef7 s12 = ef7.s1(i2);
+        ConnectionsManager connectionsManager2 = ConnectionsManager.getInstance(wec.t0);
         TLRPC.TL_inputStorePaymentPremiumGiftCode tL_inputStorePaymentPremiumGiftCode2 = new TLRPC.TL_inputStorePaymentPremiumGiftCode();
         tL_inputStorePaymentPremiumGiftCode2.users = new ArrayList<>();
         int size2 = arrayList.size();
@@ -217,7 +217,7 @@ public abstract class on0 {
         ?? obj3 = new Object();
         obj3.b = "inapp";
         obj3.a = tL_premiumGiftCodeOption.store_product;
-        di0.h().o(Arrays.asList(obj3.a()), new jh(tL_inputStorePaymentPremiumGiftCode2, tL_premiumGiftCodeOption, connectionsManager2, gfcVar2, gfcVar, eVar, (byte) 2));
+        di0.h().o(Arrays.asList(obj3.a()), new kh(tL_inputStorePaymentPremiumGiftCode2, tL_premiumGiftCodeOption, connectionsManager2, ngcVar2, ngcVar, eVar, (byte) 2));
     }
 
     public static int n(long j) {

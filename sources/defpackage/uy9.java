@@ -1,48 +1,154 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public final class uy9 implements TextView.OnEditorActionListener {
-    public final ty9 a;
-    public final int b;
-    public final TLRPC.Reaction c;
-    public final hd[] d;
-    public final View e;
+import android.content.Context;
+import android.view.ViewConfiguration;
+import android.view.animation.AnimationUtils;
+import android.view.animation.DecelerateInterpolator;
+public final class uy9 {
+    public static final float v = 0.6f;
+    public static final float[] w = new float[101];
+    public static final float x;
+    public boolean a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public long l;
+    public int m;
+    public float n;
+    public float o;
+    public float p;
+    public final DecelerateInterpolator r;
+    public float t;
+    public final float u;
+    public boolean q = true;
+    public final boolean s = true;
 
-    public uy9(ty9 ty9Var, int i, TLRPC.Reaction reaction, hd[] hdVarArr, View view) {
-        this.a = ty9Var;
-        this.b = i;
-        this.c = reaction;
-        this.d = hdVarArr;
-        this.e = view;
+    static {
+        float f;
+        float f2;
+        float f3 = 0.0f;
+        for (int i = 0; i <= 100; i++) {
+            float f4 = i / 100.0f;
+            float f5 = 1.0f;
+            while (true) {
+                float z = dp1.z(f5, f3, 2.0f, f3);
+                float f6 = 1.0f - z;
+                f = 3.0f * z * f6;
+                f2 = z * z * z;
+                float A = irb.A(z, v, f6 * 0.4f, f) + f2;
+                if (Math.abs(A - f4) < 1.0E-5d) {
+                    break;
+                } else if (A > f4) {
+                    f5 = z;
+                } else {
+                    f3 = z;
+                }
+            }
+            w[i] = f + f2;
+        }
+        w[100] = 1.0f;
+        x = 1.0f;
+        x = 1.0f / e(1.0f);
     }
 
-    @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        if (i != 6) {
+    public uy9(Context context, DecelerateInterpolator decelerateInterpolator) {
+        this.r = decelerateInterpolator;
+        this.u = context.getResources().getDisplayMetrics().density * 160.0f * 386.0878f * ViewConfiguration.getScrollFriction();
+    }
+
+    public static float e(float f) {
+        float A;
+        float f2 = f * 8.0f;
+        if (f2 < 1.0f) {
+            A = f2 - (1.0f - ((float) Math.exp(-f2)));
+        } else {
+            A = se4.A(1.0f, (float) Math.exp(1.0f - f2), 0.63212055f, 0.36787945f);
+        }
+        return A * x;
+    }
+
+    public final void a() {
+        this.j = this.d;
+        this.k = this.e;
+        this.q = true;
+    }
+
+    public final boolean b() {
+        float interpolation;
+        if (this.q) {
             return false;
         }
-        ty9 ty9Var = this.a;
-        String obj = ty9Var.getText().toString();
-        if (obj.length() > 12) {
-            gl.A3(ty9Var);
+        int currentAnimationTimeMillis = (int) (AnimationUtils.currentAnimationTimeMillis() - this.l);
+        int i = this.m;
+        if (currentAnimationTimeMillis < i) {
+            boolean z = this.a;
+            if (z) {
+                if (z) {
+                    float f = currentAnimationTimeMillis / i;
+                    int i2 = (int) (f * 100.0f);
+                    float f2 = i2 / 100.0f;
+                    int i3 = i2 + 1;
+                    float[] fArr = w;
+                    float f3 = fArr[i2];
+                    float A = se4.A(fArr[i3], f3, (f - f2) / ((i3 / 100.0f) - f2), f3);
+                    int i4 = this.b;
+                    int round = Math.round((this.d - i4) * A) + i4;
+                    this.j = round;
+                    int min = Math.min(round, this.g);
+                    this.j = min;
+                    this.j = Math.max(min, this.f);
+                    int i5 = this.c;
+                    int round2 = Math.round(A * (this.e - i5)) + i5;
+                    this.k = round2;
+                    int min2 = Math.min(round2, this.i);
+                    this.k = min2;
+                    int max = Math.max(min2, this.h);
+                    this.k = max;
+                    if (this.j == this.d && max == this.e) {
+                        this.q = true;
+                    }
+                }
+                return true;
+            }
+            float f4 = currentAnimationTimeMillis * this.n;
+            DecelerateInterpolator decelerateInterpolator = this.r;
+            if (decelerateInterpolator == null) {
+                interpolation = e(f4);
+            } else {
+                interpolation = decelerateInterpolator.getInterpolation(f4);
+            }
+            this.j = Math.round(this.o * interpolation) + this.b;
+            this.k = Math.round(interpolation * this.p) + this.c;
             return true;
         }
-        ce7.s1(this.b).w4(e79.d(this.c), obj);
-        hd[] hdVarArr = this.d;
-        hd hdVar = hdVarArr[0];
-        if (hdVar != null) {
-            hdVar.dismiss();
-        }
-        if (hdVarArr[0] == zy9.I) {
-            zy9.I = null;
-        }
-        View view = this.e;
-        if (view != null) {
-            view.requestFocus();
-        }
+        this.j = this.d;
+        this.k = this.e;
+        this.q = true;
         return true;
+    }
+
+    public final void c(int r10, int r11, int r12, int r13, int r14, int r15, int r16, int r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uy9.c(int, int, int, int, int, int, int, int):void");
+    }
+
+    public final void d(int i, int i2) {
+        this.a = false;
+        this.q = false;
+        this.m = i2;
+        this.l = AnimationUtils.currentAnimationTimeMillis();
+        this.b = 0;
+        this.c = 0;
+        this.d = 0;
+        this.e = i;
+        this.o = 0.0f;
+        this.p = i;
+        this.n = 1.0f / this.m;
     }
 }

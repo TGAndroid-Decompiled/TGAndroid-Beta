@@ -21,9 +21,9 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 public abstract class n01 {
-    public static th2 a;
-    public static uy6 b;
-    public static gba c;
+    public static uh2 a;
+    public static vz6 b;
+    public static mca c;
     public static String d;
     public static WeakReference e;
     public static Pattern f;
@@ -174,28 +174,28 @@ public abstract class n01 {
             }
             return sb.toString();
         } catch (Exception e2) {
-            yc4.g(e2, false);
+            ed4.g(e2, false);
             return str;
         }
     }
 
-    public static th2 e() {
-        uy6 uy6Var = b;
-        th2 th2Var = null;
-        if (uy6Var == null) {
+    public static uh2 e() {
+        vz6 vz6Var = b;
+        uh2 uh2Var = null;
+        if (vz6Var == null) {
             a = null;
         } else if (a == null) {
-            w6f w6fVar = new w6f((byte) 14);
-            ak5 ak5Var = (ak5) uy6Var.b;
-            y53 y53Var = new y53(w6fVar);
+            o8f o8fVar = new o8f((byte) 14);
+            el5 el5Var = (el5) vz6Var.b;
+            a63 a63Var = new a63(o8fVar);
             try {
-                if (((yj5) ak5Var).a(y53Var)) {
-                    th2Var = new th2(y53Var, (ComponentName) uy6Var.c, (byte) 20);
+                if (((cl5) el5Var).a(a63Var)) {
+                    uh2Var = new uh2(a63Var, (ComponentName) vz6Var.c, (byte) 20);
                 }
             } catch (RemoteException unused) {
             }
-            a = th2Var;
-            new WeakReference(th2Var);
+            a = uh2Var;
+            new WeakReference(uh2Var);
         }
         return a;
     }
@@ -209,11 +209,11 @@ public abstract class n01 {
         String str;
         String str2;
         String str3;
-        Typeface typeface = gl.a;
+        Typeface typeface = hl.a;
         if (uri == null) {
             K0 = null;
         } else {
-            K0 = gl.K0(uri.toString(), false);
+            K0 = hl.K0(uri.toString(), false);
         }
         String str4 = "";
         if (K0 == null) {
@@ -221,7 +221,7 @@ public abstract class n01 {
         } else {
             str = K0.toLowerCase();
         }
-        if (ce7.s1(pdc.t0).l4.J3.f.contains(str)) {
+        if (ef7.s1(wec.t0).l4.K3.f.contains(str)) {
             if (zArr != null) {
                 zArr[0] = true;
                 return false;
@@ -303,9 +303,9 @@ public abstract class n01 {
 
     public static boolean i(String str) {
         try {
-            return TextUtils.equals(gl.K0(str, false), ce7.s1(pdc.t0).N2);
+            return TextUtils.equals(hl.K0(str, false), ef7.s1(wec.t0).N2);
         } catch (Exception e2) {
-            yc4.g(e2, true);
+            ed4.g(e2, true);
             return false;
         }
     }
@@ -330,7 +330,7 @@ public abstract class n01 {
     }
 
     public static boolean k(String str) {
-        String K0 = gl.K0(str, true);
+        String K0 = hl.K0(str, true);
         if (K0 != null && (K0.endsWith(".ton") || K0.endsWith(".adnl"))) {
             return true;
         }
@@ -346,7 +346,7 @@ public abstract class n01 {
         if (f == null) {
             f = Pattern.compile("^[a-zA-Z0-9\\-\\_\\.]+\\.[a-zA-Z0-9\\-\\_]+$");
         }
-        String K0 = gl.K0(str, true);
+        String K0 = hl.K0(str, true);
         if (K0 != null && (K0.endsWith(".ton") || K0.endsWith(".adnl"))) {
             matches = f.matcher(K0).matches();
         } else {
@@ -363,8 +363,8 @@ public abstract class n01 {
     public static boolean m(Context context, String str, boolean z, boolean z2, m01 m01Var) {
         LaunchActivity launchActivity;
         if (str != null) {
-            if (gl.X(context) instanceof LaunchActivity) {
-                launchActivity = (LaunchActivity) gl.X(context);
+            if (hl.X(context) instanceof LaunchActivity) {
+                launchActivity = (LaunchActivity) hl.X(context);
             } else {
                 launchActivity = LaunchActivity.H1;
                 if (launchActivity == null) {
@@ -393,7 +393,7 @@ public abstract class n01 {
     public static boolean o(Context context, String str, boolean z, String str2) {
         Intent intent;
         if (str != null) {
-            ab4.g.G(str);
+            gb4.g.G(str);
             try {
                 Uri parse = Uri.parse(str);
                 if (parse.getScheme() != null && parse.getScheme().equalsIgnoreCase("intent")) {
@@ -418,7 +418,7 @@ public abstract class n01 {
                 context.startActivity(intent);
                 return true;
             } catch (Exception e2) {
-                yc4.g(e2, true);
+                ed4.g(e2, true);
                 return false;
             }
         }
@@ -431,7 +431,7 @@ public abstract class n01 {
         String openURL;
         m[] mVarArr;
         m mVar;
-        ab4.g.G(str);
+        gb4.g.G(str);
         LaunchActivity launchActivity = LaunchActivity.H1;
         if (launchActivity != null && (O = launchActivity.O()) != null) {
             if (!TextUtils.isEmpty(str)) {

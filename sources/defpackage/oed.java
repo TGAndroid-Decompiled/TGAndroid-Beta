@@ -1,15 +1,53 @@
 package defpackage;
-public final class oed {
-    public static final oed a;
-    public static final oed[] b;
+
+import android.content.Context;
+import android.os.Build;
+import android.os.UserManager;
+public abstract class oed {
+    public static volatile UserManager a;
+    public static volatile boolean b;
 
     static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new oed[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
+        boolean z;
+        if (Build.VERSION.SDK_INT >= 24) {
+            z = true;
+        } else {
+            z = false;
+        }
+        b = !z;
     }
 
-    public static oed[] values() {
-        return (oed[]) b.clone();
+    public static boolean a(Context context) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            boolean z = b;
+            if (!z) {
+                UserManager userManager = a;
+                if (userManager == null) {
+                    synchronized (oed.class) {
+                        userManager = a;
+                        if (userManager == null) {
+                            UserManager userManager2 = (UserManager) context.getSystemService(UserManager.class);
+                            a = userManager2;
+                            if (userManager2 == null) {
+                                b = true;
+                                z = true;
+                            } else {
+                                userManager = userManager2;
+                            }
+                        }
+                    }
+                }
+                z = userManager.isUserUnlocked();
+                b = z;
+                if (z) {
+                    a = null;
+                }
+            }
+            if (!z) {
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 }

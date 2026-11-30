@@ -21,24 +21,24 @@ public final class of0 {
 
     public of0(wt wtVar) {
         this.h = wtVar;
-        gn gnVar = new gn(true, true, true);
-        this.d = gnVar;
-        gn gnVar2 = new gn(true, true, true);
-        this.e = gnVar2;
-        this.f = new lm(wtVar, 0L, 300L, t43.h);
+        hn hnVar = new hn(true, true, true);
+        this.d = hnVar;
+        hn hnVar2 = new hn(true, true, true);
+        this.e = hnVar2;
+        this.f = new mm(wtVar, 0L, 300L, v43.h);
         this.b = false;
-        gnVar.L = true;
-        gnVar.w(gl.M(18.33f));
-        gnVar.B = 0.6f;
-        gnVar.x(gl.o());
-        gnVar.q(false);
-        gnVar.setCallback(wtVar);
-        gnVar.N = 9999999;
-        gnVar2.L = true;
-        gnVar2.w(gl.M(14.0f));
-        gnVar2.q(false);
-        gnVar2.setCallback(wtVar);
-        gnVar2.N = 9999999;
+        hnVar.L = true;
+        hnVar.w(hl.M(18.33f));
+        hnVar.B = 0.6f;
+        hnVar.x(hl.o());
+        hnVar.q(false);
+        hnVar.setCallback(wtVar);
+        hnVar.N = 9999999;
+        hnVar2.L = true;
+        hnVar2.w(hl.M(14.0f));
+        hnVar2.q(false);
+        hnVar2.setCallback(wtVar);
+        hnVar2.N = 9999999;
         this.g = wtVar.getContext().getResources().getDrawable(2131232877).mutate();
     }
 
@@ -48,27 +48,27 @@ public final class of0 {
         RectF rectF = wtVar.a;
         rectF.set(0.0f, 0.0f, f, f2);
         canvas.saveLayerAlpha(rectF, (int) (f3 * 255.0f), 31);
-        gn gnVar = (gn) this.d;
-        float i = gnVar.i();
-        gn gnVar2 = (gn) this.e;
-        float i2 = gnVar2.i();
-        TextPaint textPaint = gnVar2.a;
+        hn hnVar = (hn) this.d;
+        float i = hnVar.i();
+        hn hnVar2 = (hn) this.e;
+        float i2 = hnVar2.i();
+        TextPaint textPaint = hnVar2.a;
         float f4 = i2 * i;
         canvas.save();
         float f5 = 0.82f * f2;
-        canvas.translate(0.0f, me4.A(1.0f, wtVar.H, f5, -gl.M(1.0f)));
-        canvas.translate(0.0f, (-gl.M(4.0f)) * f4);
-        float S1 = gl.S1(1.0f, 0.86f, f4) * wtVar.H;
+        canvas.translate(0.0f, se4.A(1.0f, wtVar.H, f5, -hl.M(1.0f)));
+        canvas.translate(0.0f, (-hl.M(4.0f)) * f4);
+        float S1 = hl.S1(1.0f, 0.86f, f4) * wtVar.H;
         canvas.scale(S1, S1, 0.0f, 0.0f);
-        gnVar.o(0.0f, 0.0f, f, f2);
-        gnVar.draw(canvas);
+        hnVar.o(0.0f, 0.0f, f, f2);
+        hnVar.draw(canvas);
         canvas.restore();
-        float d = ((lm) this.f).d(this.b);
+        float d = ((mm) this.f).d(this.b);
         canvas.save();
-        canvas.translate(0.0f, uv6.B(1.0f, f4, gl.M(4.0f), (gl.M(14.0f) * f4) + ((1.0f - wtVar.H) * f5 * f4) + (-gl.M(1.0f))));
-        float S12 = gl.S1(1.15f, 0.9f, f4) * wtVar.H;
+        canvas.translate(0.0f, uv6.B(1.0f, f4, hl.M(4.0f), (hl.M(14.0f) * f4) + ((1.0f - wtVar.H) * f5 * f4) + (-hl.M(1.0f))));
+        float S12 = hl.S1(1.15f, 0.9f, f4) * wtVar.H;
         canvas.scale(S12, S12, 0.0f, 0.0f);
-        gnVar2.u(en2.f(d, this.a, pqb.w0(null, pqb.q7, false)));
+        hnVar2.u(fn2.f(d, this.a, xrb.w0(null, xrb.q7, false)));
         if (d > 0.0f) {
             if (this.c != textPaint.getColor()) {
                 int color = textPaint.getColor();
@@ -76,13 +76,13 @@ public final class of0 {
                 drawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
             }
             drawable.setAlpha((int) (d * 255.0f));
-            drawable.setBounds(0, ((int) (f2 - gl.M(16.0f))) / 2, gl.M(16.0f), ((int) (gl.M(16.0f) + f2)) / 2);
+            drawable.setBounds(0, ((int) (f2 - hl.M(16.0f))) / 2, hl.M(16.0f), ((int) (hl.M(16.0f) + f2)) / 2);
             drawable.draw(canvas);
         }
-        gnVar2.o(gl.M(20.0f) * d, 0.0f, f, f2);
-        gnVar2.draw(canvas);
+        hnVar2.o(hl.M(20.0f) * d, 0.0f, f, f2);
+        hnVar2.draw(canvas);
         canvas.restore();
-        rectF.set(f - gl.M(12.0f), 0.0f, f, f2);
+        rectF.set(f - hl.M(12.0f), 0.0f, f, f2);
         wtVar.s0.r(canvas, rectF, 2, 1.0f);
         canvas.restore();
     }
@@ -91,13 +91,13 @@ public final class of0 {
         Canvas canvas;
         Paint paint = (Paint) this.g;
         RectF rectF = (RectF) this.f;
-        int v0 = pqb.v0(pqb.d6, (kqb) this.h);
+        int v0 = xrb.v0(xrb.d6, (trb) this.h);
         int i3 = (i + i2) << 10;
         if (i3 == this.a && !this.b) {
             if (v0 != this.c && (canvas = (Canvas) this.e) != null && ((Bitmap) this.d) != null) {
                 this.c = v0;
                 canvas.drawColor(v0, PorterDuff.Mode.SRC);
-                ((Canvas) this.e).drawRoundRect(rectF, gl.M(6.0f), gl.M(6.0f), paint);
+                ((Canvas) this.e).drawRoundRect(rectF, hl.M(6.0f), hl.M(6.0f), paint);
             }
         } else {
             this.b = false;
@@ -107,12 +107,12 @@ public final class of0 {
             rectF.set(0.0f, 0.0f, i2, i);
             this.c = v0;
             ((Canvas) this.e).drawColor(v0);
-            ((Canvas) this.e).drawRoundRect(rectF, gl.M(6.0f), gl.M(6.0f), paint);
+            ((Canvas) this.e).drawRoundRect(rectF, hl.M(6.0f), hl.M(6.0f), paint);
         }
         return (Bitmap) this.d;
     }
 
-    public of0(kqb kqbVar) {
+    public of0(trb trbVar) {
         this.f = new RectF();
         Paint paint = new Paint(1);
         this.g = paint;
@@ -120,6 +120,6 @@ public final class of0 {
         this.b = true;
         paint.setColor(0);
         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        this.h = kqbVar;
+        this.h = trbVar;
     }
 }

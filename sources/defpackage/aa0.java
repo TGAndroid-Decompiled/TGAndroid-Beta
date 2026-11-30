@@ -8,7 +8,7 @@ public final class aa0 {
         if (str2 != null) {
             this.b = str2;
         } else {
-            m6d.h("Null version");
+            p4d.j("Null version");
             throw null;
         }
     }

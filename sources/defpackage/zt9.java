@@ -1,10 +1,20 @@
 package defpackage;
 
-import android.view.Surface;
-public interface zt9 {
-    void a(int i, int i2);
+import java.util.ArrayList;
+public final class zt9 implements dv9 {
+    public final bu9 a;
 
-    boolean b();
+    public zt9(bu9 bu9Var) {
+        this.a = bu9Var;
+    }
 
-    Surface getSurface();
+    @Override
+    public final void onRejoinRequested() {
+        hl.d3(new j99(this, (byte) 21));
+    }
+
+    @Override
+    public final void onStreamChannels(ArrayList arrayList) {
+        hl.d3(new fp9(this, arrayList, (byte) 14));
+    }
 }

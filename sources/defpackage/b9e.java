@@ -1,79 +1,126 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class b9e extends bve {
-    private static final b9e zzg;
-    private static volatile r3f zzh;
-    private int zzc;
-    private e9e zzd;
-    private g9e zze;
-    private ywe zzf = i4f.d;
+import java.lang.reflect.Field;
+import java.nio.Buffer;
+import java.util.logging.Logger;
+import sun.misc.Unsafe;
+public abstract class b9e {
+    public static final Logger a = Logger.getLogger(b9e.class.getName());
+    public static final Unsafe b;
+    public static final Class c;
+    public static final aec d;
+    public static final boolean e;
+    public static final boolean f;
+    public static final long g;
+    public static final boolean h;
 
     static {
-        b9e b9eVar = new b9e();
-        zzg = b9eVar;
-        bve.g(b9e.class, b9eVar);
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b9e.<clinit>():void");
     }
 
-    public static a9e l() {
-        return (a9e) ((xue) zzg.d(5));
+    public static byte a(long j, byte[] bArr) {
+        return d.B(g + j, bArr);
     }
 
-    @Override
-    public final Object d(int i) {
-        r3f r3fVar;
-        switch (y9e.a[i - 1]) {
-            case 1:
-                return new b9e();
-            case 2:
-                return new xue(zzg);
-            case 3:
-                return new g4f(zzg, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003\u001b", new Object[]{"zzc", "zzd", "zze", "zzf", u8e.class});
-            case 4:
-                return zzg;
-            case 5:
-                r3f r3fVar2 = zzh;
-                if (r3fVar2 == null) {
-                    synchronized (b9e.class) {
-                        r3f r3fVar3 = zzh;
-                        r3fVar = r3fVar3;
-                        if (r3fVar3 == null) {
-                            ?? obj = new Object();
-                            zzh = obj;
-                            r3fVar = obj;
-                        }
-                    }
-                    return r3fVar;
-                }
-                return r3fVar2;
-            case 6:
-                return (byte) 1;
-            case 7:
-                break;
-            default:
-                m6d.a();
-                break;
-        }
-        return null;
+    public static void b(long j, Object obj, byte b2) {
+        long j2 = (-4) & j;
+        int j3 = j(j2, obj);
+        int i = ((~((int) j)) & 3) << 3;
+        c(j2, obj, (j3 & (~(255 << i))) | ((b2 & 255) << i));
     }
 
-    public final void j(e9e e9eVar) {
-        this.zzd = e9eVar;
-        this.zzc |= 1;
+    public static void c(long j, Object obj, int i) {
+        d.a.putInt(obj, j, i);
     }
 
-    public final void k(ArrayList arrayList) {
-        int i;
-        ywe yweVar = this.zzf;
-        if (!yweVar.zza()) {
-            int size = yweVar.size();
-            if (size == 0) {
-                i = 10;
-            } else {
-                i = size << 1;
+    public static void d(long j, Object obj, Object obj2) {
+        d.a.putObject(obj, j, obj2);
+    }
+
+    public static void e(long j, Object obj, byte b2) {
+        long j2 = (-4) & j;
+        int i = (((int) j) & 3) << 3;
+        c(j2, obj, (j(j2, obj) & (~(255 << i))) | ((b2 & 255) << i));
+    }
+
+    public static Field f() {
+        Field field;
+        Field field2;
+        if (rjd.a()) {
+            try {
+                field2 = Buffer.class.getDeclaredField("effectiveDirectAddress");
+                field2.setAccessible(true);
+            } catch (Throwable unused) {
+                field2 = null;
             }
-            this.zzf = yweVar.zza(i);
+            if (field2 != null) {
+                return field2;
+            }
         }
-        ele.a(arrayList, this.zzf);
+        try {
+            field = Buffer.class.getDeclaredField("address");
+            field.setAccessible(true);
+        } catch (Throwable unused2) {
+            field = null;
+        }
+        if (field == null || field.getType() != Long.TYPE) {
+            return null;
+        }
+        return field;
+    }
+
+    public static int g(Class cls) {
+        if (f) {
+            return d.a.arrayBaseOffset(cls);
+        }
+        return -1;
+    }
+
+    public static void h(Class cls) {
+        if (f) {
+            d.a.arrayIndexScale(cls);
+        }
+    }
+
+    public static boolean i(Class cls) {
+        if (!rjd.a()) {
+            return false;
+        }
+        try {
+            Class cls2 = c;
+            Class cls3 = Boolean.TYPE;
+            cls2.getMethod("peekLong", cls, cls3);
+            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
+            Class cls4 = Integer.TYPE;
+            cls2.getMethod("pokeInt", cls, cls4, cls3);
+            cls2.getMethod("peekInt", cls, cls3);
+            cls2.getMethod("pokeByte", cls, Byte.TYPE);
+            cls2.getMethod("peekByte", cls);
+            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
+            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
+            return true;
+        } catch (Throwable unused) {
+            return false;
+        }
+    }
+
+    public static int j(long j, Object obj) {
+        return d.a.getInt(obj, j);
+    }
+
+    public static long k(long j, Object obj) {
+        return d.a.getLong(obj, j);
+    }
+
+    public static Object l(long j, Object obj) {
+        return d.a.getObject(obj, j);
+    }
+
+    public static byte m(long j, Object obj) {
+        return (byte) (j((-4) & j, obj) >>> ((int) (((~j) & 3) << 3)));
+    }
+
+    public static byte n(long j, Object obj) {
+        return (byte) (j((-4) & j, obj) >>> ((int) ((j & 3) << 3)));
     }
 }

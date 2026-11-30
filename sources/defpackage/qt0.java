@@ -7,15 +7,15 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class qt0 implements gfc {
+public final class qt0 implements ngc {
     public final byte a = 1;
     public final int b;
     public final long c;
     public final Object d;
     public final Object e;
 
-    public qt0(int i, long j, gfc gfcVar, TLRPC.WallPaper wallPaper) {
-        this.d = gfcVar;
+    public qt0(int i, long j, ngc ngcVar, TLRPC.WallPaper wallPaper) {
+        this.d = ngcVar;
         this.e = wallPaper;
         this.b = i;
         this.c = j;
@@ -33,23 +33,23 @@ public final class qt0 implements gfc {
         Object obj3 = this.d;
         switch (b) {
             case 0:
-                k2c k2cVar = (k2c) obj3;
-                dk3 dk3Var = (dk3) obj2;
+                r3c r3cVar = (r3c) obj3;
+                gk3 gk3Var = (gk3) obj2;
                 Boolean bool = (Boolean) obj;
-                if (k2cVar != null) {
-                    k2cVar.finishFragment();
-                    dk3Var.removeSelfFromStack();
+                if (r3cVar != null) {
+                    r3cVar.finishFragment();
+                    gk3Var.removeSelfFromStack();
                 } else {
-                    dk3Var.finishFragment();
+                    gk3Var.finishFragment();
                 }
                 e S = LaunchActivity.S();
                 if (S != null) {
                     if (j >= 0) {
-                        TLRPC.User X1 = ce7.s1(i2).X1(Long.valueOf(j));
-                        str = cec.l(X1);
+                        TLRPC.User X1 = ef7.s1(i2).X1(Long.valueOf(j));
+                        str = jfc.l(X1);
                         user = X1;
                     } else {
-                        TLRPC.Chat M0 = ce7.s1(i2).M0(Long.valueOf(-j));
+                        TLRPC.Chat M0 = ef7.s1(i2).M0(Long.valueOf(-j));
                         if (M0 == null) {
                             str = "";
                             user = M0;
@@ -64,50 +64,50 @@ public final class qt0 implements gfc {
                     } else {
                         i = 2131752960;
                     }
-                    SpannableStringBuilder T2 = gl.T2(sc6.a0(null, null, i, str));
+                    SpannableStringBuilder T2 = hl.T2(xd6.a0(null, null, i, str));
                     b0.getClass();
                     b0.V(Arrays.asList(user), T2, null, null).k(false);
                     return;
                 }
                 return;
             case 1:
-                gfc gfcVar = (gfc) obj3;
+                ngc ngcVar = (ngc) obj3;
                 TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) obj2;
-                vxc vxcVar = (vxc) obj;
-                if (vxcVar != null) {
-                    gfcVar.a(vxcVar);
+                nzc nzcVar = (nzc) obj;
+                if (nzcVar != null) {
+                    ngcVar.a(nzcVar);
                     return;
                 }
-                io5 b2 = io5.b(wallPaper.document);
+                mp5 b2 = mp5.b(wallPaper.document);
                 ImageReceiver imageReceiver = new ImageReceiver(null);
                 imageReceiver.A1 = false;
-                Point point = gl.q;
+                Point point = hl.q;
                 int min = Math.min(point.x, point.y);
                 int max = Math.max(point.x, point.y);
-                imageReceiver.d0(b2, (min / gl.p) + "_" + (max / gl.p) + "_f", null, ".jpg", wallPaper, 1);
-                imageReceiver.h1 = new kf(gfcVar, this.b, this.c, (byte) 3);
-                ho5.z().I(imageReceiver, null);
+                imageReceiver.d0(b2, (min / hl.p) + "_" + (max / hl.p) + "_f", null, ".jpg", wallPaper, 1);
+                imageReceiver.h1 = new lf(ngcVar, this.b, this.c, (byte) 3);
+                lp5.z().I(imageReceiver, null);
                 return;
             default:
                 String str2 = (String) obj3;
                 TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer = (TLRPC.TL_messageActionStarGiftOnchainOffer) obj2;
                 if (((Boolean) obj).booleanValue()) {
-                    w21 G = qu7.h().G(2131623990, 3, sc6.a0(null, null, 2131749564, str2));
+                    w21 G = yv7.h().G(2131623990, 3, xd6.a0(null, null, 2131749564, str2));
                     G.u = true;
                     G.j();
                     return;
                 }
-                qu7.g(j);
-                qu7.d.remove(qu7.a(i2, j));
-                qu7.c();
-                qu7.s(2131749524, tL_messageActionStarGiftOnchainOffer.gift);
+                yv7.g(j);
+                yv7.d.remove(yv7.a(i2, j));
+                yv7.c();
+                yv7.s(2131749524, tL_messageActionStarGiftOnchainOffer.gift);
                 return;
         }
     }
 
-    public qt0(k2c k2cVar, dk3 dk3Var, long j, int i) {
-        this.d = k2cVar;
-        this.e = dk3Var;
+    public qt0(r3c r3cVar, gk3 gk3Var, long j, int i) {
+        this.d = r3cVar;
+        this.e = gk3Var;
         this.c = j;
         this.b = i;
     }

@@ -1,43 +1,33 @@
 package defpackage;
-public final class tg9 {
-    public static final tg9 a;
-    public static final tg9 b;
-    public static final tg9 c;
-    public static final tg9 d;
-    public static final tg9 e;
-    public static final tg9 f;
-    public static final tg9[] h;
-    tg9 EF0;
 
-    static {
-        Enum r0 = new Enum("OTHER", 0);
-        Enum r1 = new Enum("ORIENTATION", 1);
-        ?? r3 = new Enum("BYTE_SEGMENTS", 2);
-        a = r3;
-        ?? r5 = new Enum("ERROR_CORRECTION_LEVEL", 3);
-        b = r5;
-        ?? r7 = new Enum("ERRORS_CORRECTED", 4);
-        c = r7;
-        Enum r9 = new Enum("ERASURES_CORRECTED", 5);
-        Enum r11 = new Enum("ISSUE_NUMBER", 6);
-        Enum r13 = new Enum("SUGGESTED_PRICE", 7);
-        Enum r15 = new Enum("POSSIBLE_COUNTRY", 8);
-        Enum r2 = new Enum("UPC_EAN_EXTENSION", 9);
-        Enum r4 = new Enum("PDF417_EXTRA_METADATA", 10);
-        ?? r6 = new Enum("STRUCTURED_APPEND_SEQUENCE", 11);
-        d = r6;
-        ?? r8 = new Enum("STRUCTURED_APPEND_PARITY", 12);
-        e = r8;
-        ?? r10 = new Enum("SYMBOLOGY_IDENTIFIER", 13);
-        f = r10;
-        h = new tg9[]{r0, r1, r3, r5, r7, r9, r11, r13, r15, r2, r4, r6, r8, r10};
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.View;
+public final class tg9 extends a8 {
+    public final int W;
+    public long a0;
+    public rg9 b0;
+
+    public tg9(int i, trb trbVar, Context context) {
+        super(0, trbVar, context, false, false);
+        this.W = i;
+        setPadding(hl.M(18.0f), 0, hl.M(18.0f), 0);
+        int i2 = xrb.E8;
+        int i3 = xrb.F8;
+        c(i2, i3);
+        g(xrb.v0(i3, trbVar), PorterDuff.Mode.SRC_IN);
+        this.c.setTranslationX(hl.M(2.0f));
+        a(2);
+        setBackground(null);
+        this.c.addOnAttachStateChangeListener(new xc(this, (byte) 16));
     }
 
-    public static tg9 valueOf(String str) {
-        return (tg9) Enum.valueOf(tg9.class, str);
-    }
-
-    public static tg9[] values() {
-        return (tg9[]) h.clone();
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = hl.M(250.0f);
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
     }
 }

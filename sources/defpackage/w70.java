@@ -1,5 +1,5 @@
 package defpackage;
-public final class w70 extends bk {
+public final class w70 extends ck {
     public final Integer a;
     public final String b;
     public final String c;
@@ -30,20 +30,20 @@ public final class w70 extends bk {
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof bk) {
-                bk bkVar = (bk) obj;
-                if (this.a.equals(((w70) bkVar).a)) {
-                    if (this.b.equals(((w70) bkVar).b)) {
-                        if (this.c.equals(((w70) bkVar).c)) {
-                            if (this.d.equals(((w70) bkVar).d)) {
-                                if (this.e.equals(((w70) bkVar).e)) {
-                                    if (this.f.equals(((w70) bkVar).f)) {
-                                        if (this.g.equals(((w70) bkVar).g)) {
-                                            if (this.h.equals(((w70) bkVar).h)) {
-                                                if (this.i.equals(((w70) bkVar).i)) {
-                                                    if (this.j.equals(((w70) bkVar).j)) {
-                                                        if (this.k.equals(((w70) bkVar).k)) {
-                                                            if (this.l.equals(((w70) bkVar).l)) {
+            if (obj instanceof ck) {
+                ck ckVar = (ck) obj;
+                if (this.a.equals(((w70) ckVar).a)) {
+                    if (this.b.equals(((w70) ckVar).b)) {
+                        if (this.c.equals(((w70) ckVar).c)) {
+                            if (this.d.equals(((w70) ckVar).d)) {
+                                if (this.e.equals(((w70) ckVar).e)) {
+                                    if (this.f.equals(((w70) ckVar).f)) {
+                                        if (this.g.equals(((w70) ckVar).g)) {
+                                            if (this.h.equals(((w70) ckVar).h)) {
+                                                if (this.i.equals(((w70) ckVar).i)) {
+                                                    if (this.j.equals(((w70) ckVar).j)) {
+                                                        if (this.k.equals(((w70) ckVar).k)) {
+                                                            if (this.l.equals(((w70) ckVar).l)) {
                                                                 return true;
                                                             }
                                                             return false;

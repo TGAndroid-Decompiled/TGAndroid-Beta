@@ -23,20 +23,20 @@ public final class mw extends FrameLayout {
         } else {
             i = 2131746638;
         }
-        me4.u(12.0f, i, 1, textView, null);
+        se4.v(12.0f, i, 1, textView, null);
         textView.setGravity(17);
-        textView.setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
-        addView(textView, que.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
+        textView.setPadding(hl.M(18.0f), 0, hl.M(18.0f), 0);
+        addView(textView, rwe.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
         TextView textView2 = new TextView(activity);
         this.b = textView2;
         textView2.setTextSize(1, 12.0f);
         textView2.setGravity(19);
-        textView2.setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
-        addView(textView2, que.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
+        textView2.setPadding(hl.M(18.0f), 0, hl.M(18.0f), 0);
+        addView(textView2, rwe.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(44.0f), 1073741824));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(44.0f), 1073741824));
     }
 }

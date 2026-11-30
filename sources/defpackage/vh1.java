@@ -15,7 +15,7 @@ public final class vh1 implements ResultCallback {
 
     @Override
     public final void onComplete(Object obj) {
-        ep7.f(this.a).d(new a31(this, (List) obj, (byte) 24));
+        lq7.f(this.a).d(new a31(this, (List) obj, (byte) 24));
     }
 
     @Override

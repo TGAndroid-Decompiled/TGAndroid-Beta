@@ -22,8 +22,8 @@ public final class iy implements View.OnClickListener {
                 int value = tyVar.X1.getValue();
                 int e = (int) tyVar.g2.e();
                 if (value < e) {
-                    gl.A3(tyVar.V1);
-                    b00.v(sc6.G(e, "Gift2AuctionMinimumBidIncreased", new Object[0]), new e31(tyVar.c, tyVar.J0), 2131624068, 36);
+                    hl.A3(tyVar.V1);
+                    b00.v(xd6.G(e, "Gift2AuctionMinimumBidIncreased", new Object[0]), new e31(tyVar.c, tyVar.J0), 2131624068, 36);
                     return;
                 }
                 tyVar.c1(value);

@@ -1,12 +1,13 @@
 package defpackage;
+
+import android.opengl.GLES20;
+import android.opengl.GLUtils;
+import android.util.Log;
 public abstract class c7f {
-    public static int a(Object obj) {
-        int hashCode;
-        if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
+    public static void a() {
+        int glGetError = GLES20.glGetError();
+        if (glGetError != 0) {
+            Log.d("Paint", GLUtils.getEGLErrorString(glGetError));
         }
-        return (int) (Integer.rotateLeft((int) (hashCode * (-862048943)), 15) * 461845907);
     }
 }

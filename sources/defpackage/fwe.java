@@ -1,18 +1,13 @@
 package defpackage;
+public final class fwe {
+    public final byte a;
+    public final Object b;
 
-import android.media.MediaFormat;
-import java.nio.ByteBuffer;
-import java.util.List;
-public abstract class fwe {
-    public static void a(MediaFormat mediaFormat, String str, int i) {
-        if (i != -1) {
-            mediaFormat.setInteger(str, i);
-        }
+    public fwe(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static void b(MediaFormat mediaFormat, List list) {
-        for (int i = 0; i < list.size(); i++) {
-            mediaFormat.setByteBuffer(ck9.k(i, "csd-"), ByteBuffer.wrap((byte[]) list.get(i)));
-        }
+    private final void a(int i) {
     }
 }

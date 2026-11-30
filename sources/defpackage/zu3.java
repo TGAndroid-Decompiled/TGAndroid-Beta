@@ -1,112 +1,55 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-public final class zu3 extends FrameLayout {
-    public xd0 a;
-    public xd0 b;
-    public Drawable c;
-    public Drawable d;
-    public final Drawable e;
-    public Paint f;
-    public RectF h;
-    public final ViewGroup[] n;
-    public final av3 r;
+import android.content.DialogInterface;
+import android.content.SharedPreferences;
+import org.telegram.ui.NotificationsSettingsActivity;
+import org.telegram.ui.ThemeActivity;
+import org.telegram.ui.f0;
+public final class zu3 implements DialogInterface.OnClickListener {
+    public final byte a;
+    public final int b;
+    public final Object c;
 
-    public zu3(av3 av3Var, Context context) {
-        super(context);
-        this.r = av3Var;
-        this.f = new Paint(1);
-        this.h = new RectF();
-        this.n = new ViewGroup[2];
-        int i = 0;
-        setWillNotDraw(false);
-        setPadding(0, gl.M(24.0f), 0, gl.M(24.0f));
-        LinearLayout j = ck9.j(context, 1);
-        addView(j, que.e(-2, -2, 17));
-        fl1 fl1Var = new fl1(context);
-        fl1Var.setCustomText(sc6.M0(2131742492, null));
-        j.addView(fl1Var, que.t(-2, -2, 17, 0, 0, 0, 4));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.setBackgroundResource(2131232887);
-        j.addView(linearLayout, que.t(-2, -2, 17, 10, 0, 10, 0));
-        av3Var.d = new ImageView(context);
-        int i2 = av3Var.x;
-        if (i2 == 0) {
-            while (i < 2) {
-                this.n[i] = (ViewGroup) av3Var.getParentActivity().getLayoutInflater().inflate(2131492957, (ViewGroup) null);
-                linearLayout.addView(this.n[i], que.o(-1, -2));
-                i++;
-            }
-            linearLayout.addView(av3Var.d, que.r(218, 160, 17));
-            av3Var.d.setImageResource(2131231008);
-        } else if (i2 == 1) {
-            while (i < 2) {
-                this.n[i] = (ViewGroup) av3Var.getParentActivity().getLayoutInflater().inflate(2131492900, (ViewGroup) null);
-                linearLayout.addView(this.n[i], que.o(160, -2));
-                i++;
-            }
-            linearLayout.addView(av3Var.d, que.r(160, 160, 17));
-            av3Var.d.setImageResource(2131231036);
+    public zu3(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+    }
+
+    @Override
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        byte b = this.a;
+        int i2 = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ev3 ev3Var = (ev3) ((vz6) obj).c;
+                if (i == 0) {
+                    ev3Var.e.remove(i2 - ev3Var.n);
+                    ev3Var.d0();
+                    dv3 dv3Var = ev3Var.f;
+                    if (dv3Var != null) {
+                        dv3Var.a();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                ((NotificationsSettingsActivity) obj).B0(i2, i);
+                return;
+            default:
+                ThemeActivity themeActivity = (ThemeActivity) obj;
+                themeActivity.getClass();
+                SharedPreferences.Editor edit = ef7.e1().edit();
+                edit.putInt("sortContactsBy", i);
+                edit.commit();
+                f0 f0Var = themeActivity.a;
+                if (f0Var != null) {
+                    f0Var.g(i2);
+                    return;
+                }
+                return;
         }
-        a();
-        this.e = pqb.W0(context, 2131231236, pqb.b7);
-    }
-
-    public final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zu3.a():void");
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        xd0 xd0Var = this.a;
-        if (xd0Var != null) {
-            xd0Var.dispose();
-            this.a = null;
-        }
-        xd0 xd0Var2 = this.b;
-        if (xd0Var2 != null) {
-            xd0Var2.dispose();
-            this.b = null;
-        }
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zu3.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(264.0f), 1073741824));
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void dispatchSetPressed(boolean z) {
     }
 }

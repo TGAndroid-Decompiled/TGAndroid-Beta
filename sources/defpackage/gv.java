@@ -14,8 +14,8 @@ import java.util.ArrayList;
 import java.util.regex.Pattern;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class gv extends FrameLayout implements pob, dw {
-    public final wj5 a;
+public final class gv extends FrameLayout implements xpb, dw {
+    public final al5 a;
     public final dx b;
     public bw c;
     public final ev d;
@@ -26,27 +26,27 @@ public final class gv extends FrameLayout implements pob, dw {
     public int r;
     public final Paint s;
 
-    public gv(Activity activity, wj5 wj5Var, dx dxVar) {
+    public gv(Activity activity, al5 al5Var, dx dxVar) {
         super(activity);
         this.s = new Paint();
-        this.a = wj5Var;
+        this.a = al5Var;
         this.b = dxVar;
-        ev evVar = new ev(this, activity, wj5Var);
+        ev evVar = new ev(this, activity, al5Var);
         this.d = evVar;
-        evVar.setPadding(0, gl.M(8.0f), 0, gl.M(8.0f));
-        addView(evVar, que.c(-2.0f, -1));
-        fv fvVar = new fv(this, activity, wj5Var, dxVar);
+        evVar.setPadding(0, hl.M(8.0f), 0, hl.M(8.0f));
+        addView(evVar, rwe.c(-2.0f, -1));
+        fv fvVar = new fv(this, activity, al5Var, dxVar);
         this.e = fvVar;
         FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-2, -1);
-        int M = gl.M(16.0f);
+        int M = hl.M(16.0f);
         layoutParams.rightMargin = M;
         layoutParams.leftMargin = M;
-        int M2 = gl.M(12.0f);
+        int M2 = hl.M(12.0f);
         layoutParams.bottomMargin = M2;
         layoutParams.topMargin = M2;
-        ep7.i(fvVar);
+        lq7.i(fvVar);
         evVar.addView(fvVar, layoutParams);
-        evVar.setOnScrollChangeListener(new dv(wj5Var, (byte) 0));
+        evVar.setOnScrollChangeListener(new dv(al5Var, (byte) 0));
         setWillNotDraw(false);
     }
 
@@ -57,17 +57,17 @@ public final class gv extends FrameLayout implements pob, dw {
             if (indexOf < 0) {
                 indexOf = spannableString.length();
             }
-            int e = hm6.e(i, spannableString);
+            int e = kn6.e(i, spannableString);
             if (e != 1) {
                 if (e != 2) {
                     if (e == 3 && indexOf > i) {
-                        spannableString.setSpan(new ok2(6), i, indexOf, 33);
+                        spannableString.setSpan(new pk2(6), i, indexOf, 33);
                     }
                 } else {
-                    spannableString.setSpan(new ok2(20), i, i + 1, 33);
+                    spannableString.setSpan(new pk2(20), i, i + 1, 33);
                 }
             } else {
-                spannableString.setSpan(new ok2(19), i, i + 1, 33);
+                spannableString.setSpan(new pk2(19), i, i + 1, 33);
             }
             i = indexOf + 1;
         }
@@ -77,12 +77,12 @@ public final class gv extends FrameLayout implements pob, dw {
         char c;
         SpannableString spannableString = new SpannableString(charSequence);
         setDiffMarkerSpans(spannableString);
-        Pattern pattern = hm6.a;
+        Pattern pattern = kn6.a;
         char[] cArr = new char[spannableString.length()];
         int i = 0;
         for (int i2 = 0; i2 <= spannableString.length(); i2++) {
             if (i2 >= spannableString.length() || spannableString.charAt(i2) == '\n') {
-                int e = hm6.e(i, spannableString);
+                int e = kn6.e(i, spannableString);
                 for (int i3 = i; i3 < i2; i3++) {
                     if (e != 3 && i3 != i) {
                         c = spannableString.charAt(i3);
@@ -98,12 +98,12 @@ public final class gv extends FrameLayout implements pob, dw {
             }
         }
         String str2 = new String(cArr);
-        ef2 ef2Var = new ef2(this, spannableString, (byte) 27);
-        bp8 bp8Var = vk2.a;
+        ff2 ff2Var = new ff2(this, spannableString, (byte) 27);
+        jq8 jq8Var = wk2.a;
         if (str2.length() == spannableString.length()) {
-            String b = bp8.b(str);
+            String b = jq8.b(str);
             if (!b.isEmpty() && !str2.isEmpty()) {
-                vk2.a.d(str2, b, new w72(spannableString, ef2Var, (byte) 7));
+                wk2.a.d(str2, b, new x72(spannableString, ff2Var, (byte) 7));
             }
         }
         return spannableString;
@@ -122,8 +122,8 @@ public final class gv extends FrameLayout implements pob, dw {
         if (this.c == null) {
             return -1;
         }
-        int M = gl.M(16.0f);
-        return km8.h(this.a, 18.0f, this.c.k() + M);
+        int M = hl.M(16.0f);
+        return tn8.h(this.a, 18.0f, this.c.m() + M);
     }
 
     @Override
@@ -131,8 +131,8 @@ public final class gv extends FrameLayout implements pob, dw {
         if (this.c == null) {
             return -1;
         }
-        int M = gl.M(16.0f);
-        return km8.C(this.a, 18.0f, this.c.l() + M);
+        int M = hl.M(16.0f);
+        return tn8.C(this.a, 18.0f, this.c.n() + M);
     }
 
     @Override
@@ -140,12 +140,12 @@ public final class gv extends FrameLayout implements pob, dw {
         if (this.c == null) {
             return -1;
         }
-        int M = gl.M(16.0f);
-        return km8.C(this.a, 18.0f, this.c.m() + M);
+        int M = hl.M(16.0f);
+        return tn8.C(this.a, 18.0f, this.c.o() + M);
     }
 
     public int getMinWidth() {
-        return km8.a(this);
+        return tn8.a(this);
     }
 
     @Override
@@ -167,7 +167,7 @@ public final class gv extends FrameLayout implements pob, dw {
         super.onAttachedToWindow();
         bw bwVar = this.c;
         if (bwVar != null) {
-            bwVar.i(this);
+            bwVar.k(this);
         }
     }
 
@@ -176,7 +176,7 @@ public final class gv extends FrameLayout implements pob, dw {
         super.onDetachedFromWindow();
         bw bwVar = this.c;
         if (bwVar != null) {
-            bwVar.f(this);
+            bwVar.h(this);
         }
     }
 
@@ -195,7 +195,7 @@ public final class gv extends FrameLayout implements pob, dw {
                     int top = this.e.getTop() + this.d.getTop();
                     int lineCount = staticLayout.getLineCount();
                     for (int i3 = 0; i3 < lineCount; i3++) {
-                        int e = hm6.e(staticLayout.getLineStart(i3), text);
+                        int e = kn6.e(staticLayout.getLineStart(i3), text);
                         Paint paint = this.s;
                         if (e == 1) {
                             paint.setColor(640993113);
@@ -219,13 +219,13 @@ public final class gv extends FrameLayout implements pob, dw {
             if (pageblockpreformatted.continuesPrev) {
                 M = 0.0f;
             } else {
-                M = gl.M(8.0f);
+                M = hl.M(8.0f);
             }
             float f = M;
             float measuredWidth2 = getMeasuredWidth();
             int measuredHeight = getMeasuredHeight();
             if (!this.f.continuesNext) {
-                i2 = gl.M(8.0f);
+                i2 = hl.M(8.0f);
             }
             canvas.drawRect(0.0f, f, measuredWidth2, measuredHeight - i2, o.r1);
         }
@@ -276,12 +276,12 @@ public final class gv extends FrameLayout implements pob, dw {
         if (pageblockpreformatted.continuesPrev) {
             M = 0;
         } else {
-            M = gl.M(8.0f);
+            M = hl.M(8.0f);
         }
         if (pageblockpreformatted.continuesNext) {
             M2 = 0;
         } else {
-            M2 = gl.M(8.0f);
+            M2 = hl.M(8.0f);
         }
         evVar.setPadding(0, M, 0, M2);
         fv fvVar = this.e;
@@ -289,11 +289,11 @@ public final class gv extends FrameLayout implements pob, dw {
         if (pageblockpreformatted.continuesPrev) {
             M3 = 0;
         } else {
-            M3 = gl.M(12.0f);
+            M3 = hl.M(12.0f);
         }
         marginLayoutParams.topMargin = M3;
         if (!pageblockpreformatted.continuesNext) {
-            i2 = gl.M(12.0f);
+            i2 = hl.M(12.0f);
         }
         marginLayoutParams.bottomMargin = i2;
         fvVar.requestLayout();

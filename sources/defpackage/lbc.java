@@ -1,81 +1,51 @@
 package defpackage;
 
-import java.util.concurrent.TimeUnit;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLParseException;
-import org.telegram.tgnet.tl.TL_update;
-public final class lbc extends TLObject {
-    public final boolean a;
-    public final long b;
-    public final long c;
-    public final int d;
-    public final String e;
-    public final String f;
-    public final mbc i;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class lbc extends ViewGroup {
+    public final t18 a;
+    public final nbc b;
 
-    public lbc(mbc mbcVar, NativeByteBuffer nativeByteBuffer) {
-        this.i = mbcVar;
-        int readInt32 = nativeByteBuffer.readInt32(true);
-        if (readInt32 == 2058772876) {
-            this.b = nativeByteBuffer.readInt64(true);
-            this.d = nativeByteBuffer.readInt32(true);
-            this.e = nativeByteBuffer.readString(true);
-            this.f = nativeByteBuffer.readString(true);
-        } else if (readInt32 == 2058772877) {
-            this.c = nativeByteBuffer.readInt64(true);
-            this.d = nativeByteBuffer.readInt32(true);
-            this.e = nativeByteBuffer.readString(true);
-            this.f = nativeByteBuffer.readString(true);
-        } else {
-            TLParseException.doThrowOrLog(nativeByteBuffer, "UnconfirmedAuth", readInt32, true);
-        }
-    }
-
-    public final long a() {
-        mbc mbcVar = this.i;
-        return (ce7.s1(mbcVar.a).l4.q3.g(TimeUnit.SECONDS) + ConnectionsManager.getInstance(mbcVar.a).getCurrentTime()) - this.d;
+    public lbc(nbc nbcVar, Context context, t18 t18Var) {
+        super(context);
+        this.b = nbcVar;
+        this.a = t18Var;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z = this.a;
-        String str = this.f;
-        String str2 = this.e;
-        int i = this.d;
-        if (z) {
-            outputSerializedData.writeInt32(2058772877);
-            outputSerializedData.writeInt64(this.c);
-            outputSerializedData.writeInt32(i);
-            outputSerializedData.writeString(str2);
-            outputSerializedData.writeString(str);
-            return;
-        }
-        outputSerializedData.writeInt32(2058772876);
-        outputSerializedData.writeInt64(this.b);
-        outputSerializedData.writeInt32(i);
-        outputSerializedData.writeString(str2);
-        outputSerializedData.writeString(str);
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        a aVar;
+        a aVar2;
+        a aVar3;
+        nbc nbcVar = this.b;
+        aVar = ((e) nbcVar).actionBar;
+        aVar2 = ((e) nbcVar).actionBar;
+        int measuredWidth = aVar2.getMeasuredWidth();
+        aVar3 = ((e) nbcVar).actionBar;
+        aVar.layout(0, 0, measuredWidth, aVar3.getMeasuredHeight());
+        b81 b81Var = nbcVar.E;
+        b81Var.layout(0, 0, b81Var.getMeasuredWidth(), nbcVar.E.getMeasuredHeight());
+        t18 t18Var = this.a;
+        t18Var.layout(0, 0, t18Var.getMeasuredWidth(), t18Var.getMeasuredHeight());
     }
 
-    public lbc(mbc mbcVar, TL_update.TL_updateNewAuthorization tL_updateNewAuthorization) {
-        this.i = mbcVar;
-        this.b = tL_updateNewAuthorization.hash;
-        this.d = tL_updateNewAuthorization.date;
-        this.e = tL_updateNewAuthorization.device;
-        this.f = tL_updateNewAuthorization.location;
-    }
-
-    public lbc(mbc mbcVar, TL_update.TL_updateNewBotConnection tL_updateNewBotConnection) {
-        this.i = mbcVar;
-        this.a = true;
-        long j = tL_updateNewBotConnection.bot_id;
-        this.c = j;
-        this.b = j;
-        this.d = tL_updateNewBotConnection.date;
-        this.e = tL_updateNewBotConnection.device;
-        this.f = tL_updateNewBotConnection.location;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        a aVar;
+        a aVar2;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        nbc nbcVar = this.b;
+        aVar = ((e) nbcVar).actionBar;
+        aVar.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
+        b81 b81Var = nbcVar.E;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
+        aVar2 = ((e) nbcVar).actionBar;
+        b81Var.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(hl.M(3.0f) + aVar2.getMeasuredHeight(), 1073741824));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
+        setMeasuredDimension(size, size2);
     }
 }

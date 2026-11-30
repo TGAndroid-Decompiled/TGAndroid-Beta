@@ -2,11 +2,11 @@ package defpackage;
 
 import android.util.Log;
 import java.util.concurrent.Executor;
-public final class a2 implements rs4 {
+public final class a2 implements ws4 {
     public final byte a;
     public final Object b;
 
-    public a2(sg5 sg5Var, String str) {
+    public a2(wh5 wh5Var, String str) {
         this.a = (byte) 5;
         this.b = str;
     }
@@ -14,7 +14,7 @@ public final class a2 implements rs4 {
     @Override
     public final Object invoke(Object obj) {
         byte b = this.a;
-        xbc xbcVar = xbc.a;
+        edc edcVar = edc.a;
         Object obj2 = this.b;
         switch (b) {
             case 0:
@@ -23,58 +23,58 @@ public final class a2 implements rs4 {
                 }
                 return String.valueOf(obj);
             case 1:
-                a23 a23Var = (a23) obj2;
-                f13 f13Var = (f13) obj;
-                f13Var.getClass();
-                Executor executor = a23Var.g;
+                b23 b23Var = (b23) obj2;
+                g13 g13Var = (g13) obj;
+                g13Var.getClass();
+                Executor executor = b23Var.g;
                 if (executor != null) {
-                    executor.execute(new w13(a23Var, f13Var, (byte) 0));
-                    return xbcVar;
+                    executor.execute(new x13(b23Var, g13Var, (byte) 0));
+                    return edcVar;
                 }
-                us5.e("executor");
+                xt5.e("executor");
                 throw null;
             case 2:
-                x23 x23Var = (x23) obj2;
-                vv4 vv4Var = (vv4) obj;
-                vv4Var.getClass();
-                x23Var.f().execute(new w23(x23Var, vv4Var, (byte) 2));
-                return xbcVar;
+                z23 z23Var = (z23) obj2;
+                qw4 qw4Var = (qw4) obj;
+                qw4Var.getClass();
+                z23Var.f().execute(new y23(z23Var, qw4Var, (byte) 2));
+                return edcVar;
             case 3:
-                e33 e33Var = (e33) obj2;
-                f13 f13Var2 = (f13) obj;
-                f13Var2.getClass();
-                Executor executor2 = e33Var.g;
+                g33 g33Var = (g33) obj2;
+                g13 g13Var2 = (g13) obj;
+                g13Var2.getClass();
+                Executor executor2 = g33Var.g;
                 if (executor2 != null) {
-                    executor2.execute(new d33(e33Var, f13Var2, (byte) 2));
-                    return xbcVar;
+                    executor2.execute(new f33(g33Var, g13Var2, (byte) 2));
+                    return edcVar;
                 }
-                us5.e("executor");
+                xt5.e("executor");
                 throw null;
             case 4:
-                iy2 iy2Var = (iy2) obj;
-                iy2Var.getClass();
-                Log.w("FirebaseSessions", "CorruptionException in session data DataStore", iy2Var);
-                return new bca(((cca) obj2).a.a(null), null, null);
+                ky2 ky2Var = (ky2) obj;
+                ky2Var.getClass();
+                Log.w("FirebaseSessions", "CorruptionException in session data DataStore", ky2Var);
+                return new hda(((ida) obj2).a.a(null), null, null);
             case 5:
                 String str = (String) obj2;
-                bl7 bl7Var = (bl7) obj;
-                bl7Var.c(sg5.d, str);
-                sg5.f(bl7Var, str);
+                dm7 dm7Var = (dm7) obj;
+                dm7Var.c(wh5.d, str);
+                wh5.f(dm7Var, str);
                 return null;
             case 6:
                 Throwable th = (Throwable) obj;
-                ((hl7) obj2).f(null);
-                return xbcVar;
+                ((jm7) obj2).f(null);
+                return edcVar;
             default:
-                wi8 wi8Var = (wi8) obj2;
+                ek8 ek8Var = (ek8) obj2;
                 int intValue = ((Integer) obj).intValue();
-                return wi8Var.e[intValue] + ": " + wi8Var.i(intValue).a();
+                return ek8Var.e[intValue] + ": " + ek8Var.i(intValue).a();
         }
     }
 
-    public a2(hl7 hl7Var, gl7 gl7Var) {
+    public a2(jm7 jm7Var, im7 im7Var) {
         this.a = (byte) 6;
-        this.b = hl7Var;
+        this.b = jm7Var;
     }
 
     public a2(Object obj, byte b) {

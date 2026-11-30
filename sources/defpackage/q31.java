@@ -1,5 +1,5 @@
 package defpackage;
-public final class q31 implements bt4 {
+public final class q31 implements gt4 {
     public final byte a;
 
     public q31(byte b) {

@@ -1,27 +1,31 @@
 package defpackage;
 
-import android.app.Application;
-import android.content.Context;
-import android.util.Log;
-public final class dk4 {
-    public final gj4 a;
-    public final oda b;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+public final class dk4 implements OnSuccessListener, OnFailureListener {
+    public final lk3 a;
 
-    public dk4(gj4 gj4Var, oda odaVar, vx2 vx2Var, mda mdaVar) {
-        gj4Var.getClass();
-        odaVar.getClass();
-        vx2Var.getClass();
-        mdaVar.getClass();
-        this.a = gj4Var;
-        this.b = odaVar;
-        Log.d("FirebaseSessions", "Initializing Firebase Sessions 3.0.8.");
-        gj4Var.a();
-        Context applicationContext = gj4Var.a.getApplicationContext();
-        if (applicationContext instanceof Application) {
-            ((Application) applicationContext).registerActivityLifecycleCallbacks(mdaVar);
-            cxd.b(uge.a(vx2Var), new ck4(this, mdaVar, null, (byte) 0));
-            return;
+    public dk4(lk3 lk3Var) {
+        this.a = lk3Var;
+    }
+
+    @Override
+    public final void onFailure(Exception exc) {
+        ed4.g(exc, true);
+        this.a.a(Collections.EMPTY_LIST);
+    }
+
+    @Override
+    public final void onSuccess(Object obj) {
+        ArrayList arrayList = new ArrayList();
+        for (uhc uhcVar : (List) obj) {
+            if (uhcVar.c == 1) {
+                arrayList.add(uhcVar);
+            }
         }
-        Log.e("FirebaseSessions", "Failed to register lifecycle callbacks, unexpected context " + applicationContext.getClass() + '.');
+        this.a.a(arrayList);
     }
 }

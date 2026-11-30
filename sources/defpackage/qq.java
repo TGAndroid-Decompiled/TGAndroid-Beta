@@ -1,6 +1,6 @@
 package defpackage;
 public interface qq {
-    void g(int i);
+    void e(int i);
 
-    void h(int i);
+    void f(int i);
 }

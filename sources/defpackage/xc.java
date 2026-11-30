@@ -1,140 +1,300 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.BitmapDrawable;
 import android.view.View;
-import android.widget.ScrollView;
-import org.telegram.ui.UsersSelectActivity;
-public final class xc extends ScrollView {
+import android.view.ViewTreeObserver;
+import java.util.ArrayList;
+public final class xc implements View.OnAttachStateChangeListener {
     public final byte a;
-    public final Object b;
+    public Object b;
 
-    public xc(Context context, k95 k95Var) {
-        super(context, null, 0, 2131755436);
-        this.a = (byte) 2;
-        this.b = k95Var;
+    public xc(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
+    public final void onViewAttachedToWindow(View view) {
+        int i = 0;
         switch (this.a) {
             case 0:
-                boolean drawChild = super.drawChild(canvas, view, j);
-                BitmapDrawable[] bitmapDrawableArr = ((hd) this.b).E;
-                if (bitmapDrawableArr[0].getPaint().getAlpha() != 0) {
-                    bitmapDrawableArr[0].setBounds(0, getScrollY(), getMeasuredWidth(), gl.M(3.0f) + getScrollY());
-                    bitmapDrawableArr[0].draw(canvas);
-                }
-                if (bitmapDrawableArr[1].getPaint().getAlpha() != 0) {
-                    bitmapDrawableArr[1].setBounds(0, (getMeasuredHeight() + getScrollY()) - gl.M(3.0f), getMeasuredWidth(), getMeasuredHeight() + getScrollY());
-                    bitmapDrawableArr[1].draw(canvas);
-                }
-                return drawChild;
-            default:
-                return super.drawChild(canvas, view, j);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int M;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+                ((yx) this.b).c(null);
+                return;
+            case 1:
+                ((nx8) this.b).b(view);
+                return;
             case 2:
-                super.onMeasure(i, i2);
-                setMeasuredDimension(((k95) obj).getMeasuredWidth(), getMeasuredHeight());
+                ((gc0) this.b).b.I();
                 return;
             case 3:
-                lu5 lu5Var = (lu5) obj;
-                int size = View.MeasureSpec.getSize(i);
-                int size2 = View.MeasureSpec.getSize(i2);
-                if (!gl.P1() && size2 <= size) {
-                    M = gl.M(56.0f);
-                    lu5Var.m2 = M;
-                } else {
-                    M = gl.M(144.0f);
-                    lu5Var.m2 = M;
+                tl0 tl0Var = (tl0) this.b;
+                ArrayList arrayList = tl0Var.c;
+                arrayList.clear();
+                for (View view2 = tl0Var.b; view2 != null; view2 = (View) view2.getParent()) {
+                    arrayList.add(0, view2);
+                    if (!(view2.getParent() instanceof View)) {
+                        return;
+                    }
                 }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE));
                 return;
             case 4:
-            default:
-                super.onMeasure(i, i2);
-                return;
             case 5:
-                ((z28) obj).t0 = View.MeasureSpec.getSize(i2) - gl.M(30.0f);
-                super.onMeasure(i, i2);
                 return;
-        }
-    }
-
-    @Override
-    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
-        switch (this.a) {
-            case 5:
-                return false;
-            default:
-                return super.onRequestFocusInDescendants(i, rect);
-        }
-    }
-
-    @Override
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 1:
-                super.onScrollChanged(i, i2, i3, i4);
-                ((or0) this.b).a();
-                return;
-            default:
-                super.onScrollChanged(i, i2, i3, i4);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 4:
-                int i = ((vi6) obj).a;
-                if (i == 1 || i == 2 || i == 4) {
-                    rect.bottom = gl.M(40.0f) + rect.bottom;
-                }
-                return super.requestChildRectangleOnScreen(view, rect, z);
-            case 5:
-                byte b2 = ((z28) obj).J1;
-                if (b2 == 1 || b2 == 2 || b2 == 4) {
-                    rect.bottom = gl.M(40.0f) + rect.bottom;
-                }
-                return super.requestChildRectangleOnScreen(view, rect, z);
             case 6:
-                UsersSelectActivity usersSelectActivity = (UsersSelectActivity) obj;
-                if (usersSelectActivity.w) {
-                    usersSelectActivity.w = false;
-                    return false;
+                ((bq2) this.b).a();
+                return;
+            case 7:
+                lq7.e().b((yv2) this.b, 263);
+                return;
+            case 8:
+                ((nc7) this.b).run();
+                return;
+            case 9:
+                ((hz4) this.b).l.a();
+                return;
+            case 10:
+                ((up5) this.b).b.I();
+                return;
+            case 11:
+                ((dy7) this.b).f.I();
+                return;
+            case 12:
+                ul ulVar = ((h78) this.b).i;
+                if (ulVar != null) {
+                    ulVar.a();
+                    return;
                 }
-                rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
-                rect.top = ck9.w(20.0f, usersSelectActivity.S, rect.top);
-                rect.bottom = ck9.w(50.0f, usersSelectActivity.S, rect.bottom);
-                return super.requestChildRectangleOnScreen(view, rect, z);
+                return;
+            case 13:
+                qe9 qe9Var = (qe9) this.b;
+                ul ulVar2 = qe9Var.t;
+                if (ulVar2 != null) {
+                    ulVar2.a();
+                }
+                ul ulVar3 = qe9Var.u;
+                if (ulVar3 != null) {
+                    ulVar3.a();
+                    return;
+                }
+                return;
+            case 14:
+                kg9 kg9Var = (kg9) this.b;
+                ig9 ig9Var = kg9Var.b0;
+                if (ig9Var != null) {
+                    ig9Var.b(kg9Var.c);
+                    return;
+                }
+                return;
+            case 15:
+                qg9 qg9Var = (qg9) this.b;
+                og9 og9Var = qg9Var.b0;
+                if (og9Var != null) {
+                    og9Var.b(qg9Var.c);
+                    return;
+                }
+                return;
+            case 16:
+                tg9 tg9Var = (tg9) this.b;
+                rg9 rg9Var = tg9Var.b0;
+                if (rg9Var != null) {
+                    rg9Var.b(tg9Var.c);
+                    return;
+                }
+                return;
+            case 17:
+                return;
+            case 18:
+                hfa hfaVar = (hfa) this.b;
+                hfaVar.h.a();
+                hfaVar.n.a();
+                return;
+            case 19:
+                return;
+            case 20:
+                ArrayList arrayList2 = ((eya) this.b).e;
+                int size = arrayList2.size();
+                while (i < size) {
+                    Object obj = arrayList2.get(i);
+                    i++;
+                    cya cyaVar = (cya) obj;
+                    if (cyaVar.c) {
+                        cyaVar.d.I();
+                    }
+                }
+                return;
             default:
-                return super.requestChildRectangleOnScreen(view, rect, z);
+                er9 er9Var = (er9) this.b;
+                xmc xmcVar = (xmc) er9Var.c;
+                ViewTreeObserver viewTreeObserver = ((View) er9Var.b).getViewTreeObserver();
+                ViewTreeObserver viewTreeObserver2 = (ViewTreeObserver) er9Var.d;
+                if (viewTreeObserver2 != viewTreeObserver) {
+                    if (viewTreeObserver2 != null) {
+                        if (viewTreeObserver2.isAlive()) {
+                            ((ViewTreeObserver) er9Var.d).removeOnPreDrawListener(xmcVar);
+                        }
+                        er9Var.d = null;
+                    }
+                    er9Var.d = viewTreeObserver;
+                    if (viewTreeObserver.isAlive()) {
+                        viewTreeObserver.addOnPreDrawListener(xmcVar);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
     }
 
-    public xc(Context context, or0 or0Var) {
-        super(context);
-        this.a = (byte) 1;
-        this.b = or0Var;
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
+        int i = 0;
+        switch (this.a) {
+            case 0:
+                ((yx) this.b).b(null);
+                return;
+            case 1:
+                ((nx8) this.b).o(view);
+                return;
+            case 2:
+                ((gc0) this.b).b.K();
+                return;
+            case 3:
+                ((tl0) this.b).c.clear();
+                return;
+            case 4:
+                w21 w21Var = (w21) this.b;
+                w21Var.e.removeOnAttachStateChangeListener(this);
+                w21Var.c(0L, false);
+                return;
+            case 5:
+                hd1 hd1Var = (hd1) this.b;
+                ViewTreeObserver viewTreeObserver = hd1Var.O;
+                if (viewTreeObserver != null) {
+                    if (!viewTreeObserver.isAlive()) {
+                        hd1Var.O = view.getViewTreeObserver();
+                    }
+                    hd1Var.O.removeGlobalOnLayoutListener(hd1Var.r);
+                }
+                view.removeOnAttachStateChangeListener(this);
+                return;
+            case 6:
+                ((bq2) this.b).b();
+                return;
+            case 7:
+                lq7.e().n((yv2) this.b, 263);
+                return;
+            case 8:
+                return;
+            case 9:
+                ((hz4) this.b).l.b();
+                return;
+            case 10:
+                ((up5) this.b).b.K();
+                return;
+            case 11:
+                ((dy7) this.b).f.K();
+                return;
+            case 12:
+                ul ulVar = ((h78) this.b).i;
+                if (ulVar != null) {
+                    ulVar.b();
+                    return;
+                }
+                return;
+            case 13:
+                qe9 qe9Var = (qe9) this.b;
+                ul ulVar2 = qe9Var.t;
+                if (ulVar2 != null) {
+                    ulVar2.b();
+                }
+                ul ulVar3 = qe9Var.u;
+                if (ulVar3 != null) {
+                    ulVar3.a();
+                    return;
+                }
+                return;
+            case 14:
+                kg9 kg9Var = (kg9) this.b;
+                ig9 ig9Var = kg9Var.b0;
+                if (ig9Var != null) {
+                    ig9Var.o(kg9Var.c);
+                    return;
+                }
+                return;
+            case 15:
+                qg9 qg9Var = (qg9) this.b;
+                og9 og9Var = qg9Var.b0;
+                if (og9Var != null) {
+                    og9Var.o(qg9Var.c);
+                    return;
+                }
+                return;
+            case 16:
+                tg9 tg9Var = (tg9) this.b;
+                rg9 rg9Var = tg9Var.b0;
+                if (rg9Var != null) {
+                    rg9Var.o(tg9Var.c);
+                    return;
+                }
+                return;
+            case 17:
+                view.removeCallbacks((Runnable) ((k2a) this.b).a.remove(view));
+                view.removeOnAttachStateChangeListener(this);
+                return;
+            case 18:
+                hfa hfaVar = (hfa) this.b;
+                hfaVar.h.b();
+                hfaVar.n.b();
+                return;
+            case 19:
+                pua puaVar = (pua) this.b;
+                ViewTreeObserver viewTreeObserver2 = puaVar.F;
+                if (viewTreeObserver2 != null) {
+                    if (!viewTreeObserver2.isAlive()) {
+                        puaVar.F = view.getViewTreeObserver();
+                    }
+                    puaVar.F.removeGlobalOnLayoutListener(puaVar.r);
+                }
+                view.removeOnAttachStateChangeListener(this);
+                return;
+            case 20:
+                ArrayList arrayList = ((eya) this.b).e;
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((cya) obj).a();
+                }
+                return;
+            default:
+                er9 er9Var = (er9) this.b;
+                ViewTreeObserver viewTreeObserver3 = (ViewTreeObserver) er9Var.d;
+                if (viewTreeObserver3 != null) {
+                    if (viewTreeObserver3.isAlive()) {
+                        ((ViewTreeObserver) er9Var.d).removeOnPreDrawListener((xmc) er9Var.c);
+                    }
+                    er9Var.d = null;
+                    return;
+                }
+                return;
+        }
     }
 
-    public xc(ap7 ap7Var, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = ap7Var;
+    public xc() {
+        this.a = (byte) 7;
+    }
+
+    private final void a(View view) {
+    }
+
+    private final void b(View view) {
+    }
+
+    private final void c(View view) {
+    }
+
+    private final void d(View view) {
+    }
+
+    private final void e(View view) {
     }
 }

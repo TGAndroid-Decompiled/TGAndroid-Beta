@@ -12,34 +12,34 @@ import android.os.Looper;
 import j$.util.Objects;
 import java.util.List;
 public final class m40 implements s00 {
-    public static final cib k = n2f.a(new l40((byte) 0));
+    public static final jjb k = g4f.a(new l40((byte) 0));
     public final Context a;
-    public final zh7 b;
-    public final oa3 c;
-    public final wj6 d;
-    public h96 e;
-    public ljb f;
+    public final cj7 b;
+    public final ra3 c;
+    public final al6 d;
+    public ka6 e;
+    public skb f;
     public rz g;
     public uz h;
     public Looper i;
     public Context j;
 
-    public m40(i1d i1dVar) {
-        wj6 wj6Var;
-        Context context = (Context) i1dVar.b;
+    public m40(a3d a3dVar) {
+        al6 al6Var;
+        Context context = (Context) a3dVar.b;
         this.a = context;
-        oa3 oa3Var = (oa3) i1dVar.c;
-        oa3Var.getClass();
-        this.c = oa3Var;
-        this.b = (zh7) i1dVar.d;
-        this.g = (rz) i1dVar.e;
+        ra3 ra3Var = (ra3) a3dVar.c;
+        ra3Var.getClass();
+        this.c = ra3Var;
+        this.b = (cj7) a3dVar.d;
+        this.g = (rz) a3dVar.e;
         if (context == null) {
-            wj6Var = null;
+            al6Var = null;
         } else {
-            wj6Var = new wj6(this, (byte) 7);
+            al6Var = new al6(this, (byte) 6);
         }
-        this.d = wj6Var;
-        this.f = ljb.a;
+        this.d = al6Var;
+        this.f = skb.a;
     }
 
     public final k40 a(r00 r00Var) {
@@ -90,15 +90,15 @@ public final class m40 implements s00 {
 
     public final o00 b(n00 n00Var) {
         e(n00Var);
-        ip4 ip4Var = (ip4) n00Var.a;
+        np4 np4Var = (np4) n00Var.a;
         nz nzVar = (nz) n00Var.b;
-        k00 a = this.c.a(nzVar, ip4Var);
+        k00 a = this.c.a(nzVar, np4Var);
         ?? obj = new Object();
         byte b = 0;
         obj.d = (byte) 0;
-        String str = ip4Var.t;
-        int i = ip4Var.Q;
-        if (!Objects.equals(str, "audio/raw") ? this.g.c(nzVar, ip4Var) != null : i == 2) {
+        String str = np4Var.t;
+        int i = np4Var.Q;
+        if (!Objects.equals(str, "audio/raw") ? this.g.c(nzVar, np4Var) != null : i == 2) {
             b = 2;
         }
         obj.d = b;
@@ -109,7 +109,7 @@ public final class m40 implements s00 {
         boolean z3 = a.c;
         obj.c = z3;
         if (!z && (z2 || z3)) {
-            wtb.i("Secondary offload attribute fields are true but primary isFormatSupportedForOffload is false");
+            llb.g("Secondary offload attribute fields are true but primary isFormatSupportedForOffload is false");
             return null;
         }
         ?? obj2 = new Object();
@@ -125,10 +125,10 @@ public final class m40 implements s00 {
     }
 
     public final void d() {
-        zqa zqaVar;
-        h96 h96Var = this.e;
-        if (h96Var != null) {
-            h96Var.d();
+        hsa hsaVar;
+        ka6 ka6Var = this.e;
+        if (ka6Var != null) {
+            ka6Var.d();
         }
         uz uzVar = this.h;
         if (uzVar != null) {
@@ -136,11 +136,11 @@ public final class m40 implements s00 {
             if (uzVar.a) {
                 uzVar.r = null;
                 i00.e(context).unregisterAudioDeviceCallback((sz) uzVar.e);
-                if (Build.VERSION.SDK_INT >= 32 && (zqaVar = (zqa) uzVar.n) != null) {
-                    zqaVar.e();
+                if (Build.VERSION.SDK_INT >= 32 && (hsaVar = (hsa) uzVar.n) != null) {
+                    hsaVar.e();
                     uzVar.n = null;
                 }
-                context.unregisterReceiver((zj) uzVar.f);
+                context.unregisterReceiver((ak) uzVar.f);
                 tz tzVar = (tz) uzVar.h;
                 if (tzVar != null) {
                     tzVar.a.unregisterContentObserver(tzVar);
@@ -173,10 +173,10 @@ public final class m40 implements s00 {
                         tzVar.a.registerContentObserver(tzVar.b, false, tzVar);
                     }
                     i00.e(context2).registerAudioDeviceCallback((sz) uzVar2.e, handler);
-                    if (Build.VERSION.SDK_INT >= 32 && ((zqa) uzVar2.n) == null) {
-                        uzVar2.n = new zqa(context2, new oz(uzVar2, (byte) 1), Boolean.valueOf(xec.Q(context2)));
+                    if (Build.VERSION.SDK_INT >= 32 && ((hsa) uzVar2.n) == null) {
+                        uzVar2.n = new hsa(context2, new oz(uzVar2, (byte) 1), Boolean.valueOf(egc.Q(context2)));
                     }
-                    b = rz.b(context2, context2.registerReceiver((zj) uzVar2.f, new IntentFilter("android.media.action.HDMI_AUDIO_PLUG"), null, handler), (nz) uzVar2.w, (AudioDeviceInfo) uzVar2.s, uzVar2.j());
+                    b = rz.b(context2, context2.registerReceiver((ak) uzVar2.f, new IntentFilter("android.media.action.HDMI_AUDIO_PLUG"), null, handler), (nz) uzVar2.w, (AudioDeviceInfo) uzVar2.s, uzVar2.j());
                     uzVar2.r = b;
                 }
                 this.g = b;
@@ -186,7 +186,7 @@ public final class m40 implements s00 {
                 uzVar.s = audioDeviceInfo;
                 Context context3 = (Context) uzVar.b;
                 List j = uzVar.j();
-                rb9 rb9Var = rz.e;
+                yc9 yc9Var = rz.e;
                 uzVar.k(rz.b(context3, context3.registerReceiver(null, new IntentFilter("android.media.action.HDMI_AUDIO_PLUG")), (nz) uzVar.w, audioDeviceInfo, j));
             }
             uz uzVar3 = this.h;
@@ -194,7 +194,7 @@ public final class m40 implements s00 {
                 uzVar3.w = nzVar;
                 Context context4 = (Context) uzVar3.b;
                 List j2 = uzVar3.j();
-                rb9 rb9Var2 = rz.e;
+                yc9 yc9Var2 = rz.e;
                 uzVar3.k(rz.b(context4, context4.registerReceiver(null, new IntentFilter("android.media.action.HDMI_AUDIO_PLUG")), nzVar, (AudioDeviceInfo) uzVar3.s, j2));
             }
         }
@@ -226,7 +226,7 @@ public final class m40 implements s00 {
         if (z) {
             this.i = myLooper;
         } else {
-            wtb.i(d2f.a("AudioTrackAudioOutputProvider accessed on multiple threads: %s and %s", name, str));
+            llb.g(y3f.a("AudioTrackAudioOutputProvider accessed on multiple threads: %s and %s", name, str));
         }
     }
 }

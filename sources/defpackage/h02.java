@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.KeyEvent;
-public final class h02 implements dfc {
+public final class h02 implements kgc {
     public final byte a;
     public final KeyEvent.Callback b;
 
@@ -47,7 +47,7 @@ public final class h02 implements dfc {
                 mb1Var.d();
                 mb1Var.k(true);
                 jb1 jb1Var = wb1Var.d0;
-                gl.r(jb1Var);
+                hl.r(jb1Var);
                 jb1Var.run();
                 return;
         }

@@ -1,36 +1,47 @@
 package defpackage;
-
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-public final class uxa implements Runnable {
+public final class uxa {
     public final byte a;
-    public final xxa b;
+    public final byte b;
+    public float c;
 
-    public uxa(xxa xxaVar, byte b) {
-        this.a = b;
-        this.b = xxaVar;
+    public uxa(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        xxa xxaVar = this.b;
-        switch (b) {
-            case 0:
-                xxaVar.invalidate();
-                gl.d3(new uxa(xxaVar, (byte) 1));
-                return;
-            default:
-                wxa wxaVar = xxaVar.e;
-                if (wxaVar != null) {
-                    xxaVar.getVisibilityFactor();
-                    ProfileActivity profileActivity = ((hr8) wxaVar).b;
-                    RectF rectF = ProfileActivity.Z6;
-                    profileActivity.r.setTranslationX(profileActivity.f2(profileActivity.B6, profileActivity.D6));
-                    profileActivity.r.setTranslationY(profileActivity.g2(profileActivity.E6));
-                    return;
-                }
-                return;
+    public final float a(int i) {
+        byte b = this.b;
+        byte b2 = this.a;
+        if (b == i) {
+            if (b2 == i) {
+                return 1.0f;
+            }
+            return this.c;
+        } else if (b2 == i) {
+            return 1.0f - this.c;
+        } else {
+            return 0.0f;
         }
+    }
+
+    public final boolean b(int i) {
+        if (this.a != i && this.b != i) {
+            return false;
+        }
+        return true;
+    }
+
+    public final boolean c(int i) {
+        if (this.b == i) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean d(int i) {
+        if (this.b == i) {
+            return true;
+        }
+        return false;
     }
 }

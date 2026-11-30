@@ -1,32 +1,38 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class ypd extends smd {
-    public final transient Object[] c;
-    public final transient boolean d;
-    public final transient int e;
+import android.os.BadParcelableException;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class ypd {
+    public static final int a = 0;
 
-    public ypd(int i, int i2, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
-        this.e = i2;
+    static {
+        ypd.class.getClassLoader();
     }
 
-    @Override
-    public final Object get(int i) {
-        j7f.a(i, this.e);
-        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        return obj;
+    public static void a(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
+        }
+        throw new BadParcelableException(jl9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
     }
 
-    @Override
-    public final boolean l() {
-        return true;
+    public static void b(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+            return;
+        }
+        parcel.writeInt(1);
+        parcelable.writeToParcel(parcel, 0);
     }
 
-    @Override
-    public final int size() {
-        return this.e;
+    public static void c(Parcel parcel, IInterface iInterface) {
+        if (iInterface == null) {
+            parcel.writeStrongBinder(null);
+        } else {
+            parcel.writeStrongBinder(iInterface.asBinder());
+        }
     }
 }

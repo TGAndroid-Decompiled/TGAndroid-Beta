@@ -3,15 +3,15 @@ package defpackage;
 import java.io.File;
 import java.util.ArrayList;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class yy1 extends ye8 {
+public final class yy1 extends gg8 {
     public boolean a;
-    public final rp6 b;
+    public final uq6 b;
     public final File c;
     public final zy1 d;
 
-    public yy1(zy1 zy1Var, rp6 rp6Var, File file) {
+    public yy1(zy1 zy1Var, uq6 uq6Var, File file) {
         this.d = zy1Var;
-        this.b = rp6Var;
+        this.b = uq6Var;
         this.c = file;
     }
 
@@ -26,10 +26,10 @@ public final class yy1 extends ye8 {
     }
 
     @Override
-    public final void L(int i, fhc fhcVar, boolean z, int i2, int i3, boolean z2) {
+    public final void L(int i, nic nicVar, boolean z, int i2, int i3, boolean z2) {
         String str;
-        y57 threadMessage;
-        n7a n7aVar;
+        a77 threadMessage;
+        u8a u8aVar;
         String str2;
         cv1 cv1Var;
         ChatActivityEnterView chatActivityEnterView = this.d.g2;
@@ -40,56 +40,56 @@ public final class yy1 extends ye8 {
         }
         ArrayList arrayList = new ArrayList();
         ?? obj = new Object();
-        rp6 rp6Var = this.b;
-        if (!rp6Var.b && (str2 = rp6Var.h) != null) {
+        uq6 uq6Var = this.b;
+        if (!uq6Var.b && (str2 = uq6Var.h) != null) {
             obj.c = str2;
         } else {
-            String str3 = rp6Var.I;
+            String str3 = uq6Var.I;
             if (str3 != null) {
                 obj.c = str3;
             }
         }
-        obj.e = rp6Var.c;
-        obj.p = rp6Var.d();
-        obj.o = rp6Var.b;
-        obj.q = rp6Var.j();
-        obj.z = rp6Var.m;
-        obj.A = rp6Var.P;
-        CharSequence charSequence = rp6Var.a;
+        obj.e = uq6Var.c;
+        obj.p = uq6Var.d();
+        obj.o = uq6Var.b;
+        obj.q = uq6Var.i();
+        obj.z = uq6Var.m;
+        obj.A = uq6Var.P;
+        CharSequence charSequence = uq6Var.a;
         if (charSequence != null) {
             str = charSequence.toString();
         } else {
             str = null;
         }
         obj.d = str;
-        obj.i = rp6Var.n;
-        obj.j = rp6Var.r;
-        obj.h = rp6Var.x;
-        obj.k = fhcVar;
+        obj.i = uq6Var.n;
+        obj.j = uq6Var.r;
+        obj.h = uq6Var.x;
+        obj.k = nicVar;
         obj.r = true;
         arrayList.add(obj);
-        rp6Var.e();
+        uq6Var.e();
         this.a = true;
-        boolean h = eaa.h(obj.d);
+        boolean h = kba.h(obj.d);
         k5 k5Var = chatActivityEnterView.S;
-        i87 i87Var = null;
+        k97 k97Var = null;
         long j = chatActivityEnterView.F3;
-        y57 y57Var = chatActivityEnterView.I3;
+        a77 a77Var = chatActivityEnterView.I3;
         threadMessage = chatActivityEnterView.getThreadMessage();
         ru1 ru1Var2 = chatActivityEnterView.K3;
-        y57 y57Var2 = chatActivityEnterView.O2;
+        a77 a77Var2 = chatActivityEnterView.O2;
         cv1 cv1Var2 = chatActivityEnterView.E3;
         if (cv1Var2 != null) {
-            n7aVar = cv1Var2.W6();
+            u8aVar = cv1Var2.W6();
         } else {
-            n7aVar = null;
+            u8aVar = null;
         }
         long sendMonoForumPeerId = chatActivityEnterView.getSendMonoForumPeerId();
         cv1 cv1Var3 = chatActivityEnterView.E3;
         if (cv1Var3 != null) {
-            i87Var = cv1Var3.y5;
+            k97Var = cv1Var3.y5;
         }
-        eaa.W(k5Var, arrayList, j, y57Var, threadMessage, null, ru1Var2, false, false, y57Var2, null, z, i2, i3, h, null, n7aVar, 0L, false, 0L, sendMonoForumPeerId, i87Var, null, false);
+        kba.W(k5Var, arrayList, j, a77Var, threadMessage, null, ru1Var2, false, false, a77Var2, null, z, i2, i3, h, null, u8aVar, 0L, false, 0L, sendMonoForumPeerId, k97Var, null, false);
         az1 az1Var = chatActivityEnterView.O3;
         if (az1Var != null) {
             az1Var.x(null, true, i2, i3, 0L);

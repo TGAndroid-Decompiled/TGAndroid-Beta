@@ -19,7 +19,7 @@ public final class yt1 implements Runnable {
         mu1 mu1Var = this.b;
         switch (b) {
             case 0:
-                e31.b0(mu1Var.a).Q(2131623990, 36, sc6.a0(null, null, 2131742459, chat.title)).k(true);
+                e31.b0(mu1Var.a).Q(2131623990, 36, xd6.a0(null, null, 2131742386, chat.title)).k(true);
                 return;
             case 1:
                 mu1Var.n(chat);
@@ -28,7 +28,7 @@ public final class yt1 implements Runnable {
                 mu1Var.a(chat);
                 return;
             default:
-                mu1Var.a.Aa(chat);
+                mu1Var.a.za(chat);
                 return;
         }
     }

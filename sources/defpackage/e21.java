@@ -4,13 +4,13 @@ import android.content.Context;
 import android.view.MotionEvent;
 import android.view.WindowManager;
 import org.telegram.ui.ActionBar.e;
-public final class e21 extends q69 {
+public final class e21 extends w79 {
     public final byte n1 = 1;
     public final Object o1;
 
-    public e21(ax2 ax2Var, Context context, int i, kqb kqbVar) {
-        super(4, i, kqbVar, context, null);
-        this.o1 = ax2Var;
+    public e21(cx2 cx2Var, Context context, int i, trb trbVar) {
+        super(4, i, trbVar, context, null);
+        this.o1 = cx2Var;
     }
 
     @Override
@@ -39,13 +39,13 @@ public final class e21 extends q69 {
         switch (this.n1) {
             case 1:
                 super.g();
-                ax2 ax2Var = (ax2) this.o1;
+                cx2 cx2Var = (cx2) this.o1;
                 if (getReactionsWindow() != null) {
                     z = true;
                 } else {
                     z = false;
                 }
-                WindowManager.LayoutParams layoutParams = ax2Var.x;
+                WindowManager.LayoutParams layoutParams = cx2Var.x;
                 if (z) {
                     layoutParams.flags &= -131073;
                     layoutParams.softInputMode = 16;
@@ -53,10 +53,10 @@ public final class e21 extends q69 {
                     layoutParams.flags |= 131072;
                 }
                 try {
-                    ((WindowManager) ax2Var.w.getSystemService("window")).updateViewLayout(ax2Var.y, ax2Var.x);
+                    ((WindowManager) cx2Var.w.getSystemService("window")).updateViewLayout(cx2Var.y, cx2Var.x);
                     return;
                 } catch (Exception e) {
-                    yc4.g(e, true);
+                    ed4.g(e, true);
                     return;
                 }
             default:
@@ -80,8 +80,8 @@ public final class e21 extends q69 {
         }
     }
 
-    public e21(h21 h21Var, e eVar, Context context, int i, kqb kqbVar) {
-        super(3, i, kqbVar, context, eVar);
+    public e21(h21 h21Var, e eVar, Context context, int i, trb trbVar) {
+        super(3, i, trbVar, context, eVar);
         this.o1 = h21Var;
     }
 }

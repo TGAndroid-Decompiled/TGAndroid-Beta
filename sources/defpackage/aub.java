@@ -1,55 +1,26 @@
 package defpackage;
 
-import android.os.Bundle;
-import j$.util.Objects;
-public final class aub extends a59 {
-    public static final String d;
-    public static final String e;
-    public final boolean b;
-    public final boolean c;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
+public final class aub extends dia {
+    public final cub U2;
 
-    static {
-        String str = xec.a;
-        d = "1";
-        e = "2";
-    }
-
-    public aub() {
-        this.b = false;
-        this.c = false;
+    public aub(cub cubVar, Activity activity, String str, String str2) {
+        super(activity, null, str, false, str2, false, null);
+        this.U2 = cubVar;
     }
 
     @Override
-    public final boolean b() {
-        return this.b;
-    }
-
-    @Override
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(a59.a, 3);
-        bundle.putBoolean(d, this.b);
-        bundle.putBoolean(e, this.c);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof aub) {
-            aub aubVar = (aub) obj;
-            if (this.c == aubVar.c && this.b == aubVar.b) {
-                return true;
-            }
-            return false;
+    public final void M0(ik6 ik6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (!z) {
+            return;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
-    }
-
-    public aub(boolean z) {
-        this.b = true;
-        this.c = z;
+        int m = ik6Var.m();
+        nub nubVar = this.U2.a;
+        if (m == 1) {
+            nubVar.n0.m(((TLRPC.Dialog) ik6Var.n(0)).id, Integer.valueOf(i), 61);
+        } else {
+            nubVar.n0.k(0L, 61, Integer.valueOf(i), Integer.valueOf(ik6Var.m()), null, null);
+        }
     }
 }

@@ -1,32 +1,110 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class gh5 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final kh5 b;
+import android.app.Activity;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+public abstract class gh5 extends jdc {
+    public final int Q;
+    public final ArrayList R;
+    public boolean S;
+    public n9b T;
+    public boolean U;
+    public boolean V;
+    public int W;
+    public int X;
+    public boolean Y;
+    public int Z;
+    public String a0;
+    public String b0;
+    public int c0;
+    public m85 d0;
+    public final boolean[] e0;
 
-    public gh5(kh5 kh5Var, byte b) {
-        this.a = b;
-        this.b = kh5Var;
+    public gh5(ra9 ra9Var, Activity activity, int i) {
+        super(ra9Var, activity, i, 0, false, null, null);
+        this.R = new ArrayList();
+        this.W = 0;
+        this.X = -1;
+        this.e0 = new boolean[1];
+        this.w = new iv4(this, (byte) 12);
+        this.Q = i;
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        kh5 kh5Var = this.b;
-        switch (b) {
-            case 0:
-                kh5Var.d = null;
-                ib5 ib5Var = new ib5(this, (byte) 6);
-                kh5Var.e = ib5Var;
-                gl.e3(ib5Var, kh5Var.w);
-                return;
-            default:
-                kh5Var.setVisibility(4);
-                kh5Var.c = null;
-                kh5Var.d = null;
-                return;
+    public static String Y(String str, boolean[] zArr) {
+        boolean z;
+        if (zArr != null) {
+            zArr[0] = false;
         }
+        if (str != null && !str.isEmpty()) {
+            String trim = str.trim();
+            if (trim.length() > 1) {
+                if ((trim.charAt(0) == '#' || trim.charAt(0) == '$') && trim.indexOf(64) < 0) {
+                    if (zArr != null) {
+                        if (trim.charAt(0) == '$') {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        zArr[0] = z;
+                    }
+                    return trim.substring(1);
+                }
+                return null;
+            }
+            return null;
+        }
+        return null;
+    }
+
+    public final void W() {
+        n9b n9bVar = this.T;
+        if (n9bVar != null && n9bVar.I != 0) {
+            ConnectionsManager.getInstance(n9bVar.c).cancelRequest(n9bVar.I, true);
+            n9bVar.I = 0;
+        }
+        this.S = false;
+        if (this.X >= 0) {
+            ConnectionsManager.getInstance(this.Q).cancelRequest(this.X, true);
+            this.X = -1;
+        }
+        hl.r(this.d0);
+        this.W++;
+        this.V = false;
+    }
+
+    public final void X() {
+        ra9 ra9Var;
+        if (!TextUtils.isEmpty(this.a0) && !this.Y && !this.V && (ra9Var = this.d) != null) {
+            for (int i = 0; i < ra9Var.getChildCount(); i++) {
+                if (ra9Var.getChildAt(i) instanceof ul4) {
+                    Z(this.a0);
+                    return;
+                }
+            }
+        }
+    }
+
+    public final void Z(String str) {
+        this.a0 = str;
+        String Y = Y(str, this.e0);
+        if (!TextUtils.equals(this.b0, Y)) {
+            this.R.clear();
+            this.Y = false;
+            this.Z = 0;
+            W();
+        } else if (this.V) {
+            return;
+        }
+        int i = this.W + 1;
+        this.W = i;
+        if (Y == null) {
+            return;
+        }
+        this.V = true;
+        O(true);
+        m85 m85Var = new m85(this, i, Y, (byte) 2);
+        this.d0 = m85Var;
+        hl.e3(m85Var, 300L);
     }
 }

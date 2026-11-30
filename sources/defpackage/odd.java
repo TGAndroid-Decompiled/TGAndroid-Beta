@@ -1,23 +1,35 @@
 package defpackage;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-public final class odd implements Continuation, p5c, mmf {
-    public static final odd a = new Object();
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Set;
+public abstract class odd {
+    public static final mh0 a = new mh0("GoogleSignInCommon", new String[0]);
 
-    @Override
-    public final Object apply(Object obj) {
-        return ((hwe) obj).a();
+    public static Intent a(Context context, GoogleSignInOptions googleSignInOptions) {
+        a.a("getSignInIntent()", new Object[0]);
+        SignInConfiguration signInConfiguration = new SignInConfiguration(context.getPackageName(), googleSignInOptions);
+        Intent intent = new Intent("com.google.android.gms.auth.GOOGLE_SIGN_IN");
+        intent.setPackage(context.getPackageName());
+        intent.setClass(context, SignInHubActivity.class);
+        Bundle bundle = new Bundle();
+        bundle.putParcelable("config", signInConfiguration);
+        intent.putExtra("config", bundle);
+        return intent;
     }
 
-    @Override
-    public final Object then(Task task) {
-        Intent intent = (Intent) ((Bundle) task.getResult()).getParcelable("notification_data");
-        if (intent != null) {
-            return new ek2(intent);
+    public static void b(Context context) {
+        pdd.x1(context).B1();
+        Set<d25> set = d25.a;
+        synchronized (set) {
         }
-        return null;
+        for (d25 d25Var : set) {
+            d25Var.b();
+        }
+        e25.a();
     }
 }

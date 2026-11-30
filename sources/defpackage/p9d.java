@@ -1,14 +1,21 @@
 package defpackage;
-public final class p9d {
-    public final jh7 a;
-    public final int b;
-    public final long c;
-    public final int d;
 
-    public p9d(jh7 jh7Var, int i, long j, int i2) {
-        this.a = jh7Var;
-        this.b = i;
-        this.c = j;
-        this.d = i2;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class p9d extends c4 {
+    public static final Parcelable.Creator<p9d> CREATOR = new rz6((byte) 25);
+    public final String a;
+
+    public p9d(String str) {
+        str.getClass();
+        this.a = str;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = u2f.r(parcel, 20293);
+        u2f.l(parcel, 1, this.a);
+        u2f.s(parcel, r);
     }
 }

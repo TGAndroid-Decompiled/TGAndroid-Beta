@@ -1,53 +1,52 @@
 package defpackage;
+
+import android.media.AudioRecord;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
 public final class lp6 implements Runnable {
     public final byte a;
-    public final np6 b;
-    public final int c;
+    public final MediaController b;
+    public final boolean c;
 
-    public lp6(np6 np6Var, int i, byte b) {
+    public lp6(MediaController mediaController, boolean z, byte b) {
         this.a = b;
-        this.b = np6Var;
-        this.c = i;
+        this.b = mediaController;
+        this.c = z;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        int i = this.c;
-        np6 np6Var = this.b;
+        boolean z = this.c;
+        MediaController mediaController = this.b;
         switch (b) {
             case 0:
-                try {
-                    np6Var.b.n(i);
-                    return;
-                } catch (Exception e) {
-                    yc4.g(e, true);
-                    return;
-                }
-            case 1:
-                try {
-                    np6Var.b.n(i);
-                    return;
-                } catch (Exception e2) {
-                    yc4.g(e2, true);
-                    return;
-                }
-            case 2:
-                try {
-                    np6Var.b.n(i);
-                    return;
-                } catch (Exception e3) {
-                    yc4.g(e3, true);
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                gp3 gp3Var = mediaController.N1;
+                if (mediaController.g1 != null && mediaController.k1 != null) {
+                    boolean z2 = mediaController.e1;
+                    mediaController.e1 = !z2;
+                    if (!z2) {
+                        AudioRecord audioRecord = mediaController.f1;
+                        if (audioRecord != null) {
+                            mediaController.C1 = (byte) 4;
+                            audioRecord.stop();
+                            mediaController.f1.release();
+                            mediaController.f1 = null;
+                            gp3Var.c(new lp6(mediaController, z, (byte) 1));
+                            return;
+                        }
+                        return;
+                    }
+                    gp3Var.a(mediaController.P1);
+                    gp3Var.c(new kp6(mediaController, (byte) 5));
                     return;
                 }
+                return;
             default:
-                try {
-                    np6Var.b.n(i);
-                    return;
-                } catch (Exception e4) {
-                    yc4.g(e4, true);
-                    return;
-                }
+                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
+                mediaController.P(z);
+                return;
         }
     }
 }

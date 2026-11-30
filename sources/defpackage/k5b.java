@@ -1,141 +1,127 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.os.Build;
-import android.text.SpannableStringBuilder;
-import android.view.ContextThemeWrapper;
-import android.view.View;
-public abstract class k5b extends d51 {
-    public final xl0 m0;
-    public final RectF n0;
-    public byte o0;
-    public final a6b p0;
-    public final kqb q0;
-    public int r0;
-    public boolean s0;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class k5b extends LinearLayout implements qrb {
+    public final TextView[] a;
+    public final TextView[] b;
+    public final TextView[] c;
 
-    public k5b(a6b a6bVar, ContextThemeWrapper contextThemeWrapper, kqb kqbVar, tl0 tl0Var) {
-        super(kqbVar, contextThemeWrapper, false);
-        this.n0 = new RectF();
-        this.r0 = 8;
-        this.q0 = kqbVar;
-        this.p0 = a6bVar;
-        this.m0 = new xl0(tl0Var, this, 0, true);
-        setWillNotDraw(false);
-        setTextColor(-1);
-        setFlickeringLoading(true);
-        this.d.x(gl.o());
-        removeView(this.r);
-        setForeground(pqb.Y(pqb.p1(0.08f, -1), 8, 8));
-        setPadding(gl.M(24.0f), 0, gl.M(24.0f), 0);
+    public k5b(Context context, int i) {
+        super(context);
+        int i2 = i << 1;
+        this.a = new TextView[i2];
+        this.b = new TextView[i2];
+        this.c = new TextView[i2];
+        setOrientation(1);
+        setPadding(hl.M(16.0f), 0, hl.M(16.0f), 0);
+        for (int i3 = 0; i3 < i; i3++) {
+            LinearLayout i4 = jl9.i(context, 0);
+            for (int i5 = 0; i5 < 2; i5++) {
+                LinearLayout i6 = jl9.i(context, 1);
+                LinearLayout i7 = jl9.i(context, 0);
+                int i8 = (i3 << 1) + i5;
+                this.a[i8] = new TextView(context);
+                this.b[i8] = new TextView(context);
+                this.c[i8] = new TextView(context);
+                this.a[i8].setTypeface(hl.o());
+                this.a[i8].setTextSize(1, 17.0f);
+                this.c[i8].setTextSize(1, 13.0f);
+                this.c[i8].setGravity(3);
+                this.b[i8].setTextSize(1, 13.0f);
+                this.b[i8].setPadding(hl.M(4.0f), 0, 0, 0);
+                i7.addView(this.a[i8]);
+                i7.addView(this.b[i8]);
+                i6.addView(i7);
+                i6.addView(this.c[i8]);
+                i4.addView(i6, rwe.l(1.0f, -1, -2));
+            }
+            addView(i4, rwe.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, 16.0f));
+        }
     }
 
-    @Override
-    public void onDraw(Canvas canvas) {
-        boolean z = this.i0;
-        RectF rectF = this.n0;
-        if (z) {
-            float c = this.d.c() + getPaddingLeft() + getPaddingRight();
-            rectF.set((getMeasuredWidth() - c) / 2.0f, 0.0f, (getMeasuredWidth() + c) / 2.0f, getMeasuredHeight());
+    public final void a(String str, int i, String str2, String str3) {
+        this.a[i].setText(str);
+        this.b[i].setText(str2);
+        this.c[i].setText(str3);
+        updateColors();
+    }
+
+    public void setData(m5b m5bVar) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        TextView[] textViewArr = this.a;
+        textViewArr[0].setText(m5bVar.b);
+        textViewArr[1].setText(m5bVar.f);
+        textViewArr[2].setText(m5bVar.j);
+        textViewArr[3].setText(m5bVar.n);
+        TextView[] textViewArr2 = this.b;
+        textViewArr2[0].setText(m5bVar.c);
+        TextView textView = textViewArr2[0];
+        if (m5bVar.d) {
+            i = xrb.x6;
         } else {
-            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            i = xrb.p7;
         }
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        if (this.s0) {
-            i = View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + ((int) this.d.c()), 1073741824);
-        }
-        super.onMeasure(i, i2);
-    }
-
-    @Override
-    public void setAlpha(float f) {
-        x5b[] x5bVarArr;
-        a6b a6bVar = this.p0;
-        super.setAlpha((!a6bVar.E || (x5bVarArr = a6bVar.I) == null || x5bVarArr.length <= 0) ? 0.0f : 0.0f);
-    }
-
-    public void setCancelState(boolean z) {
-        this.o0 = (byte) 2;
-        i(sc6.M0(2131752562, null), z, true);
-    }
-
-    public void setCutOutState(boolean z) {
-        this.o0 = (byte) 0;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        fn2 fn2Var = new fn2(2131231755, 0);
-        fn2Var.c(gl.M(22.0f));
-        fn2Var.r = gl.M(1.0f);
-        fn2Var.s = gl.M(2.0f);
-        fn2Var.H = 1.2f;
-        spannableStringBuilder.setSpan(fn2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) sc6.M0(2131745400, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setEraseState(boolean z) {
-        this.o0 = (byte) 3;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        fn2 fn2Var = new fn2(2131231734, 0);
-        fn2Var.c(gl.M(20.0f));
-        fn2Var.r = gl.M(-3.0f);
-        spannableStringBuilder.setSpan(fn2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) sc6.M0(2131745398, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setOutlineState(boolean z) {
-        this.o0 = (byte) 6;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        fn2 fn2Var = new fn2(2131231765, 0);
-        fn2Var.c(gl.M(20.0f));
-        fn2Var.r = gl.M(-3.0f);
-        spannableStringBuilder.setSpan(fn2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) sc6.M0(2131745397, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setRad(int i) {
-        this.r0 = i;
-        setForeground(pqb.Y(pqb.v0(pqb.i6, this.q0), i, i));
-    }
-
-    public void setRestoreState(boolean z) {
-        this.o0 = (byte) 4;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        fn2 fn2Var = new fn2(2131231735, 0);
-        fn2Var.c(gl.M(20.0f));
-        fn2Var.r = gl.M(-3.0f);
-        spannableStringBuilder.setSpan(fn2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) sc6.M0(2131745396, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setUndoCutState(boolean z) {
-        this.o0 = (byte) 1;
-    }
-
-    public void setUndoState(boolean z) {
-        this.o0 = (byte) 5;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        fn2 fn2Var = new fn2(2131232550, 0);
-        fn2Var.c(gl.M(20.0f));
-        fn2Var.r = gl.M(-3.0f);
-        spannableStringBuilder.setSpan(fn2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) sc6.M0(2131745394, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    @Override
-    public void setVisibility(int i) {
-        if (Build.VERSION.SDK_INT < 24) {
-            super.setVisibility(8);
+        textView.setTag(Integer.valueOf(i));
+        textViewArr2[1].setText(m5bVar.g);
+        TextView textView2 = textViewArr2[1];
+        if (m5bVar.h) {
+            i2 = xrb.x6;
         } else {
-            super.setVisibility(i);
+            i2 = xrb.p7;
         }
+        textView2.setTag(Integer.valueOf(i2));
+        textViewArr2[2].setText(m5bVar.k);
+        TextView textView3 = textViewArr2[2];
+        if (m5bVar.l) {
+            i3 = xrb.x6;
+        } else {
+            i3 = xrb.p7;
+        }
+        textView3.setTag(Integer.valueOf(i3));
+        textViewArr2[3].setText(m5bVar.o);
+        TextView textView4 = textViewArr2[3];
+        if (m5bVar.p) {
+            i4 = xrb.x6;
+        } else {
+            i4 = xrb.p7;
+        }
+        textView4.setTag(Integer.valueOf(i4));
+        TextView[] textViewArr3 = this.c;
+        textViewArr3[0].setText(m5bVar.a);
+        textViewArr3[1].setText(m5bVar.e);
+        textViewArr3[2].setText(m5bVar.i);
+        textViewArr3[3].setText(m5bVar.m);
+        updateColors();
+    }
+
+    @Override
+    public final void updateColors() {
+        TextView[] textViewArr;
+        TextView[] textViewArr2;
+        TextView[] textViewArr3 = this.a;
+        if (textViewArr3 != null && (textViewArr = this.b) != null && (textViewArr2 = this.c) != null) {
+            for (int i = 0; i < textViewArr3.length; i++) {
+                TextView textView = textViewArr3[i];
+                int i2 = xrb.G6;
+                textView.setTextColor(xrb.w0(null, i2, false));
+                textViewArr2[i].setTextColor(xrb.w0(null, xrb.z6, false));
+                Integer num = (Integer) textViewArr[i].getTag();
+                if (num != null) {
+                    textViewArr[i].setTextColor(xrb.w0(null, num.intValue(), false));
+                } else {
+                    textViewArr[i].setTextColor(xrb.w0(null, i2, false));
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,18 +1,28 @@
 package defpackage;
-public final class ou5 extends jw5 {
-    public final rs4 e;
 
-    public ou5(rs4 rs4Var) {
-        this.e = rs4Var;
+import org.telegram.tgnet.TLRPC;
+public final class ou5 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+
+    public ou5(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
     @Override
-    public final boolean k() {
-        return false;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ou5.run():void");
     }
 
-    @Override
-    public final void l(Throwable th) {
-        this.e.invoke(th);
+    public ou5(Object obj, Object obj2, TLRPC.User user, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.d = obj2;
+        this.c = user;
     }
 }

@@ -1,56 +1,61 @@
 package defpackage;
 
+import android.os.Bundle;
 import android.text.Editable;
-import android.text.method.KeyListener;
-import android.text.method.MetaKeyKeyListener;
-import android.view.KeyEvent;
-import android.view.View;
-public final class xx3 implements KeyListener {
-    public final KeyListener a;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.view.inputmethod.InputConnectionWrapper;
+import android.widget.EditText;
+public final class xx3 extends InputConnectionWrapper {
+    public final EditText a;
+    public final sh5 b;
 
-    public xx3(KeyListener keyListener) {
-        this.a = keyListener;
-    }
-
-    @Override
-    public final void clearMetaKeyState(View view, Editable editable, int i) {
-        this.a.clearMetaKeyState(view, editable, i);
-    }
-
-    @Override
-    public final int getInputType() {
-        return this.a.getInputType();
-    }
-
-    @Override
-    public final boolean onKeyDown(View view, Editable editable, int i, KeyEvent keyEvent) {
-        boolean r;
-        if (i != 67) {
-            if (i != 112) {
-                r = false;
-            } else {
-                r = uy6.r(editable, keyEvent, true);
+    public xx3(EditText editText, InputConnection inputConnection, EditorInfo editorInfo) {
+        super(inputConnection, false);
+        int i;
+        sh5 sh5Var = new sh5((byte) 19);
+        this.a = editText;
+        this.b = sh5Var;
+        if (sx3.j != null) {
+            sx3 a = sx3.a();
+            if (a.b() != 1 || editorInfo == null) {
+                return;
             }
-        } else {
-            r = uy6.r(editable, keyEvent, false);
+            if (editorInfo.extras == null) {
+                editorInfo.extras = new Bundle();
+            }
+            tj tjVar = a.e;
+            tjVar.getClass();
+            Bundle bundle = editorInfo.extras;
+            ji7 ji7Var = (ji7) ((nca) tjVar.c).a;
+            int a2 = ji7Var.a(4);
+            if (a2 != 0) {
+                i = ji7Var.b.getInt(a2 + ji7Var.a);
+            } else {
+                i = 0;
+            }
+            bundle.putInt("android.support.text.emoji.emojiCompat_metadataVersion", i);
+            editorInfo.extras.putBoolean("android.support.text.emoji.emojiCompat_replaceAll", false);
         }
-        if (r) {
-            MetaKeyKeyListener.adjustMetaAfterKeypress(editable);
-            return true;
-        } else if (this.a.onKeyDown(view, editable, i, keyEvent)) {
-            return true;
-        } else {
+    }
+
+    @Override
+    public final boolean deleteSurroundingText(int i, int i2) {
+        Editable editableText = this.a.getEditableText();
+        this.b.getClass();
+        if (!vz6.v(this, editableText, i, i2, false) && !super.deleteSurroundingText(i, i2)) {
             return false;
         }
+        return true;
     }
 
     @Override
-    public final boolean onKeyOther(View view, Editable editable, KeyEvent keyEvent) {
-        return this.a.onKeyOther(view, editable, keyEvent);
-    }
-
-    @Override
-    public final boolean onKeyUp(View view, Editable editable, int i, KeyEvent keyEvent) {
-        return this.a.onKeyUp(view, editable, i, keyEvent);
+    public final boolean deleteSurroundingTextInCodePoints(int i, int i2) {
+        Editable editableText = this.a.getEditableText();
+        this.b.getClass();
+        if (vz6.v(this, editableText, i, i2, true) || super.deleteSurroundingTextInCodePoints(i, i2)) {
+            return true;
+        }
+        return false;
     }
 }

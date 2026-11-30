@@ -1,5 +1,5 @@
 package defpackage;
-public final class c41 extends fa2 {
+public final class c41 extends ga2 {
     @Override
     public final void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);

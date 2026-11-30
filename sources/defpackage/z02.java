@@ -4,8 +4,8 @@ import android.content.Context;
 public final class z02 extends ez1 {
     public final s12 z0;
 
-    public z02(s12 s12Var, kqb kqbVar, Context context) {
-        super(2131232713, kqbVar, context, false);
+    public z02(s12 s12Var, trb trbVar, Context context) {
+        super(2131232713, trbVar, context, false);
         this.z0 = s12Var;
     }
 
@@ -21,6 +21,6 @@ public final class z02 extends ez1 {
 
     @Override
     public final int getFillColor() {
-        return pqb.v0(pqb.S5, this.z0.J0);
+        return xrb.v0(xrb.S5, this.z0.J0);
     }
 }

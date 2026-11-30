@@ -6,34 +6,34 @@ public final class c6 extends f6 {
     public final byte d = 1;
     public final FrameLayout e;
 
-    public c6(ri3 ri3Var, Context context, si4 si4Var) {
-        super(context, null, si4Var);
-        this.e = ri3Var;
+    public c6(ui3 ui3Var, Context context, zi4 zi4Var) {
+        super(context, null, zi4Var);
+        this.e = ui3Var;
     }
 
     @Override
-    public final void f(fd9 fd9Var) {
+    public final void e(me9 me9Var) {
         byte b = this.d;
         FrameLayout frameLayout = this.e;
         switch (b) {
             case 0:
-                super.f(fd9Var);
+                super.e(me9Var);
                 float totalVisibility = getTotalVisibility();
                 b6 b6Var = ((x10) frameLayout).G0;
                 if (b6Var != null) {
-                    b6Var.setTranslationY(totalVisibility * gl.M(-11.0f));
+                    b6Var.setTranslationY(totalVisibility * hl.M(-11.0f));
                     return;
                 }
                 return;
             default:
-                super.f(fd9Var);
-                ((ri3) frameLayout).invalidate();
+                super.e(me9Var);
+                ((ui3) frameLayout).invalidate();
                 return;
         }
     }
 
-    public c6(x10 x10Var, Context context, kqb kqbVar, si4 si4Var) {
-        super(context, kqbVar, si4Var);
+    public c6(x10 x10Var, Context context, trb trbVar, zi4 zi4Var) {
+        super(context, trbVar, zi4Var);
         this.e = x10Var;
     }
 }

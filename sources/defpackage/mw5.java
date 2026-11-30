@@ -1,114 +1,207 @@
 package defpackage;
 
-import java.util.ArrayList;
-import sun.misc.Unsafe;
-public final class mw5 implements gq5 {
-    public static final long b;
-    public static final long c;
-    public static final long d;
-    private volatile Object _exceptionsHolder$volatile;
-    private volatile int _isCompleting$volatile = 0;
-    private volatile Object _rootCause$volatile;
-    public final lo7 a;
+import android.graphics.Canvas;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.WeakHashMap;
+public abstract class mw5 {
+    public static final uf3 c = new uf3((byte) 1);
+    public static final uf3 d = new uf3((byte) 2);
+    public final byte a;
+    public int b;
 
-    static {
-        Unsafe unsafe = ex.a;
-        c = unsafe.objectFieldOffset(mw5.class.getDeclaredField("_isCompleting$volatile"));
-        d = unsafe.objectFieldOffset(mw5.class.getDeclaredField("_rootCause$volatile"));
-        b = unsafe.objectFieldOffset(mw5.class.getDeclaredField("_exceptionsHolder$volatile"));
+    public mw5() {
+        this.a = (byte) 0;
+        this.b = -1;
     }
 
-    public mw5(lo7 lo7Var, Throwable th) {
-        this.a = lo7Var;
-        this._rootCause$volatile = th;
+    public static int c(int i, int i2) {
+        int i3 = i & 789516;
+        if (i3 == 0) {
+            return i;
+        }
+        int i4 = i & (~i3);
+        if (i2 != 0) {
+            int i5 = i3 << 1;
+            i4 |= (-789517) & i5;
+            i3 = i5 & 789516;
+        }
+        return i4 | (i3 << 2);
     }
 
-    public final void a(Throwable th) {
-        Throwable c2 = c();
-        if (c2 == null) {
-            ex.a.putObjectVolatile(this, d, th);
-        } else if (th != c2) {
-            Unsafe unsafe = ex.a;
-            long j = b;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (objectVolatile == null) {
-                unsafe.putObjectVolatile(this, j, th);
-            } else if (objectVolatile instanceof Throwable) {
-                if (th == objectVolatile) {
-                    return;
+    public static String e(int i) {
+        return "" + ((char) ((i >> 24) & 255)) + ((char) ((i >> 16) & 255)) + ((char) ((i >> 8) & 255)) + ((char) (i & 255));
+    }
+
+    public static int m(int i, int i2) {
+        return i2 | i | (i2 << 8) | (i << 16);
+    }
+
+    public static void t(StringBuilder sb) {
+        sb.delete(0, sb.length());
+    }
+
+    public void a(RecyclerView recyclerView, ub9 ub9Var) {
+        View view = ub9Var.a;
+        Object tag = view.getTag();
+        if (tag instanceof Float) {
+            float floatValue = ((Float) tag).floatValue();
+            WeakHashMap weakHashMap = hlc.a;
+            zkc.h(view, floatValue);
+        }
+        view.setTag(null);
+        view.setTranslationX(0.0f);
+        view.setTranslationY(0.0f);
+    }
+
+    public int b(int i, int i2) {
+        int i3 = i & 3158064;
+        if (i3 == 0) {
+            return i;
+        }
+        int i4 = i & (~i3);
+        if (i2 != 0) {
+            int i5 = i3 >> 1;
+            i4 |= (-3158065) & i5;
+            i3 = i5 & 3158064;
+        }
+        return i4 | (i3 >> 2);
+    }
+
+    public long d(RecyclerView recyclerView, int i, float f, float f2) {
+        cb9 itemAnimator = recyclerView.getItemAnimator();
+        if (itemAnimator == null) {
+            if (i == 8) {
+                return 200L;
+            }
+            return 250L;
+        } else if (i == 8) {
+            return itemAnimator.j();
+        } else {
+            return itemAnimator.d;
+        }
+    }
+
+    public int f(RecyclerView recyclerView, ub9 ub9Var) {
+        if (ub9Var.f != 3) {
+            return m(0, 0);
+        }
+        return m(3, 0);
+    }
+
+    public float h() {
+        return 0.5f;
+    }
+
+    public final int j(int i, int i2, long j) {
+        int i3 = this.b;
+        if (i3 == -1) {
+            i3 = hl.M(20.0f);
+            this.b = i3;
+        }
+        float f = 1.0f;
+        int interpolation = (int) (d.getInterpolation(Math.min(1.0f, (Math.abs(i2) * 1.0f) / i)) * ((int) Math.signum(i2)) * i3);
+        if (j <= 500) {
+            f = ((float) j) / 500.0f;
+        }
+        int interpolation2 = (int) (c.getInterpolation(f) * interpolation);
+        if (interpolation2 == 0) {
+            if (i2 <= 0) {
+                return -1;
+            }
+            return 1;
+        }
+        return interpolation2;
+    }
+
+    public boolean k() {
+        return true;
+    }
+
+    public boolean l() {
+        return !(this instanceof cv3);
+    }
+
+    public void n(Canvas canvas, RecyclerView recyclerView, ub9 ub9Var, float f, float f2, int i, boolean z) {
+        View view = ub9Var.a;
+        if (z && view.getTag() == null) {
+            WeakHashMap weakHashMap = hlc.a;
+            Float valueOf = Float.valueOf(zkc.e(view));
+            int childCount = recyclerView.getChildCount();
+            float f3 = 0.0f;
+            for (int i2 = 0; i2 < childCount; i2++) {
+                View childAt = recyclerView.getChildAt(i2);
+                if (childAt != view) {
+                    WeakHashMap weakHashMap2 = hlc.a;
+                    float e = zkc.e(childAt);
+                    if (e > f3) {
+                        f3 = e;
+                    }
                 }
-                ArrayList arrayList = new ArrayList(4);
-                arrayList.add(objectVolatile);
-                arrayList.add(th);
-                unsafe.putObjectVolatile(this, j, arrayList);
-            } else if (objectVolatile instanceof ArrayList) {
-                ((ArrayList) objectVolatile).add(th);
-            } else {
-                kr5.h(objectVolatile, "State is ");
+            }
+            zkc.h(view, f3 + 1.0f);
+            view.setTag(valueOf);
+        }
+        view.setTranslationX(f);
+        view.setTranslationY(f2);
+    }
+
+    public abstract boolean o(RecyclerView recyclerView, ub9 ub9Var, ub9 ub9Var2);
+
+    public void p(RecyclerView recyclerView, ub9 ub9Var, ub9 ub9Var2, int i, int i2, int i3) {
+        View view = ub9Var2.a;
+        fb9 layoutManager = recyclerView.getLayoutManager();
+        if (layoutManager instanceof e76) {
+            ((e76) layoutManager).a1(ub9Var.a, view, i2, i3);
+            return;
+        }
+        if (layoutManager.d()) {
+            if (fb9.w(view) <= recyclerView.getPaddingLeft()) {
+                recyclerView.y0(i);
+            }
+            if (fb9.x(view) >= recyclerView.getWidth() - recyclerView.getPaddingRight()) {
+                recyclerView.y0(i);
+            }
+        }
+        if (layoutManager.e()) {
+            if (fb9.y(view) <= recyclerView.getPaddingTop()) {
+                recyclerView.y0(i);
+            }
+            if (fb9.v(view) >= recyclerView.getHeight() - recyclerView.getPaddingBottom()) {
+                recyclerView.y0(i);
             }
         }
     }
 
-    @Override
-    public final lo7 b() {
-        return this.a;
+    public String toString() {
+        switch (this.a) {
+            case 1:
+                return e(this.b);
+            default:
+                return super.toString();
+        }
     }
 
-    public final Throwable c() {
-        return (Throwable) ex.a.getObjectVolatile(this, d);
+    public mw5(int i, byte b) {
+        this.a = b;
+        this.b = i;
     }
 
-    public final boolean d() {
-        if (c() != null) {
-            return true;
-        }
-        return false;
+    public mw5 s() {
+        return this;
     }
 
-    public final boolean e() {
-        if (ex.a.getIntVolatile(this, c) != 0) {
-            return true;
-        }
-        return false;
+    public float g(float f) {
+        return f;
     }
 
-    public final ArrayList f(Throwable th) {
-        ArrayList arrayList;
-        Unsafe unsafe = ex.a;
-        long j = b;
-        Object objectVolatile = unsafe.getObjectVolatile(this, j);
-        if (objectVolatile == null) {
-            arrayList = new ArrayList(4);
-        } else if (objectVolatile instanceof Throwable) {
-            ArrayList arrayList2 = new ArrayList(4);
-            arrayList2.add(objectVolatile);
-            arrayList = arrayList2;
-        } else if (objectVolatile instanceof ArrayList) {
-            arrayList = (ArrayList) objectVolatile;
-        } else {
-            kr5.h(objectVolatile, "State is ");
-            return null;
-        }
-        Throwable c2 = c();
-        if (c2 != null) {
-            arrayList.add(0, c2);
-        }
-        if (th != null && !th.equals(c2)) {
-            arrayList.add(th);
-        }
-        unsafe.putObjectVolatile(this, j, vhd.e);
-        return arrayList;
+    public float i(float f) {
+        return f;
     }
 
-    @Override
-    public final boolean isActive() {
-        if (c() == null) {
-            return true;
-        }
-        return false;
+    public void r(ub9 ub9Var) {
     }
 
-    public final String toString() {
-        return "Finishing[cancelling=" + d() + ", completing=" + e() + ", rootCause=" + c() + ", exceptions=" + ex.a.getObjectVolatile(this, b) + ", list=" + this.a + ']';
+    public void q(ub9 ub9Var, int i) {
     }
 }

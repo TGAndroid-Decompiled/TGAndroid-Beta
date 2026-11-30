@@ -1,18 +1,10 @@
 package defpackage;
+public final class dkf {
+    public final sef a;
+    public final tlf b;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class dkf implements IInterface {
-    public final IBinder a;
-    public final String b;
-
-    public dkf(IBinder iBinder, String str) {
-        this.a = iBinder;
-        this.b = str;
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public dkf(gbb gbbVar) {
+        this.a = (sef) gbbVar.b;
+        this.b = (tlf) gbbVar.c;
     }
 }

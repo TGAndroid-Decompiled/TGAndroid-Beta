@@ -1,47 +1,17 @@
 package defpackage;
-public final class fzd extends azd {
-    public static final fzd e = new fzd(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+public final class fzd implements cu7 {
+    public static final fzd a = new Object();
 
-    public fzd(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    static {
+        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)));
     }
 
     @Override
-    public final Object get(int i) {
-        z8f.a(i, this.d);
-        Object obj = this.c[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i = this.d;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int i() {
-        return this.d;
-    }
-
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final Object[] l() {
-        return this.c;
-    }
-
-    @Override
-    public final int size() {
-        return this.d;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

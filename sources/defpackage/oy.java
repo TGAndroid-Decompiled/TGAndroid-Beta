@@ -34,7 +34,7 @@ public final class oy implements s11 {
         int M;
         switch (this.a) {
             case 0:
-                return gl.M(64.0f);
+                return hl.M(64.0f);
             case 1:
             case 2:
             case 3:
@@ -44,29 +44,29 @@ public final class oy implements s11 {
             case 15:
                 return 0;
             case 4:
-                return gl.M(51.0f);
+                return hl.M(51.0f);
             case 5:
-                i2 = gl.n;
-                M = gl.M(64.0f);
+                i2 = hl.n;
+                M = hl.M(64.0f);
                 break;
             case 6:
-                i2 = gl.n;
-                M = gl.M(60.0f);
+                i2 = hl.n;
+                M = hl.M(60.0f);
                 break;
             case 8:
-                i2 = gl.n;
-                M = gl.M(16.0f);
+                i2 = hl.n;
+                M = hl.M(16.0f);
                 break;
             case 9:
-                return gl.M(62.0f);
+                return hl.M(62.0f);
             case 10:
-                return gl.M(74.0f);
+                return hl.M(74.0f);
             case 11:
-                return gl.M(68.0f);
+                return hl.M(68.0f);
             case 12:
-                return gl.M(64.0f);
+                return hl.M(64.0f);
             default:
-                return gl.M(80.0f);
+                return hl.M(80.0f);
         }
         return M + i2;
     }
@@ -117,17 +117,17 @@ public final class oy implements s11 {
             default:
                 return 0;
             case 1:
-                return gl.m;
+                return hl.m;
             case 2:
-                return gl.m;
+                return hl.m;
             case 3:
-                return gl.m;
+                return hl.m;
             case 7:
-                return gl.m;
+                return hl.m;
             case 13:
-                return gl.m;
+                return hl.m;
             case 15:
-                return gl.M(56.0f);
+                return hl.M(56.0f);
         }
     }
 

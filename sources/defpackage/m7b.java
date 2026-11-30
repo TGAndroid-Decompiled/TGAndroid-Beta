@@ -1,28 +1,28 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.NumberTextView;
-public final class m7b implements TextWatcher {
-    public final NumberTextView a;
-    public final l7b b;
-
-    public m7b(NumberTextView numberTextView, l7b l7bVar) {
-        this.a = numberTextView;
-        this.b = l7bVar;
-    }
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class m7b extends LinearLayout {
+    public TextView a;
+    public boolean b;
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        this.a.a(50 - Character.codePointCount(editable, 0, editable.length()), true);
-        this.b.setErrorText(null);
+    public final void onMeasure(int i, int i2) {
+        View view;
+        int measuredHeight;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+        if (this.b && (view = (View) getParent()) != null && getMeasuredHeight() < (measuredHeight = ((view.getMeasuredHeight() - view.getPaddingBottom()) - view.getPaddingTop()) - hl.M(24.0f))) {
+            setMeasuredDimension(getMeasuredWidth(), measuredHeight);
+        }
     }
 
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public void setAddOnClickListener(View.OnClickListener onClickListener) {
+        this.a.setOnClickListener(onClickListener);
     }
 
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public void setIsLast(boolean z) {
+        this.b = z;
+        requestLayout();
     }
 }

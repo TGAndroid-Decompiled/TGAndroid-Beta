@@ -3,17 +3,17 @@ package defpackage;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class ku1 implements yw2 {
+public final class ku1 implements ax2 {
     public final TLRPC.TL_messageMediaPoll a;
     public final TLRPC.PollAnswer b;
-    public final ec2 c;
+    public final fc2 c;
     public final mu1 d;
 
-    public ku1(mu1 mu1Var, TLRPC.TL_messageMediaPoll tL_messageMediaPoll, TLRPC.PollAnswer pollAnswer, ec2 ec2Var) {
+    public ku1(mu1 mu1Var, TLRPC.TL_messageMediaPoll tL_messageMediaPoll, TLRPC.PollAnswer pollAnswer, fc2 fc2Var) {
         this.d = mu1Var;
         this.a = tL_messageMediaPoll;
         this.b = pollAnswer;
-        this.c = ec2Var;
+        this.c = fc2Var;
     }
 
     @Override
@@ -22,7 +22,7 @@ public final class ku1 implements yw2 {
     }
 
     @Override
-    public final boolean C(TLRPC.Document document) {
+    public final boolean B(TLRPC.Document document) {
         return false;
     }
 
@@ -37,7 +37,7 @@ public final class ku1 implements yw2 {
     }
 
     @Override
-    public final gv5 J(ViewGroup viewGroup) {
+    public final jw5 J(ViewGroup viewGroup) {
         return null;
     }
 
@@ -50,10 +50,10 @@ public final class ku1 implements yw2 {
     public final void N() {
         ArrayList arrayList = new ArrayList(1);
         arrayList.add(this.b);
-        eaa sendMessagesHelper = this.d.a.getSendMessagesHelper();
-        ec2 ec2Var = this.c;
-        sendMessagesHelper.v0(ec2Var.getMessageObject(), arrayList, null);
-        ec2Var.b0(true);
+        kba sendMessagesHelper = this.d.a.getSendMessagesHelper();
+        fc2 fc2Var = this.c;
+        sendMessagesHelper.v0(fc2Var.getMessageObject(), arrayList, null);
+        fc2Var.c0(true);
     }
 
     @Override
@@ -63,12 +63,12 @@ public final class ku1 implements yw2 {
             TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
             tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
             tL_inputStickerSetID.id = inputStickerSet.id;
-            i7b i7bVar = new i7b(cv1Var.getParentActivity(), cv1Var, tL_inputStickerSetID, null, cv1Var.a0, cv1Var.Ca);
-            boolean X7 = cv1Var.X7();
-            i7bVar.i0 = X7;
-            i7bVar.n = X7;
-            i7bVar.c2 = z;
-            cv1Var.showDialog(i7bVar);
+            p8b p8bVar = new p8b(cv1Var.getParentActivity(), cv1Var, tL_inputStickerSetID, null, cv1Var.a0, cv1Var.Da);
+            boolean W7 = cv1Var.W7();
+            p8bVar.i0 = W7;
+            p8bVar.n = W7;
+            p8bVar.c2 = z;
+            cv1Var.showDialog(p8bVar);
         }
     }
 
@@ -78,12 +78,12 @@ public final class ku1 implements yw2 {
     }
 
     @Override
-    public final Boolean S(TLRPC.Document document) {
+    public final Boolean T(TLRPC.Document document) {
         return null;
     }
 
     @Override
-    public final boolean T() {
+    public final boolean U() {
         return true;
     }
 
@@ -147,10 +147,10 @@ public final class ku1 implements yw2 {
 
     @Override
     public final void p() {
-        eaa sendMessagesHelper = this.d.a.getSendMessagesHelper();
-        ec2 ec2Var = this.c;
-        sendMessagesHelper.v0(ec2Var.getMessageObject(), null, null);
-        ec2Var.b0(true);
+        kba sendMessagesHelper = this.d.a.getSendMessagesHelper();
+        fc2 fc2Var = this.c;
+        sendMessagesHelper.v0(fc2Var.getMessageObject(), null, null);
+        fc2Var.c0(true);
     }
 
     @Override
@@ -159,21 +159,13 @@ public final class ku1 implements yw2 {
     }
 
     @Override
-    public final y57 x() {
+    public final a77 x() {
         return this.c.getMessageObject();
     }
 
     @Override
     public final boolean y() {
         return false;
-    }
-
-    @Override
-    public final void O() {
-    }
-
-    @Override
-    public final void r() {
     }
 
     @Override
@@ -185,11 +177,15 @@ public final class ku1 implements yw2 {
     }
 
     @Override
-    public final void K(w9a w9aVar) {
+    public final void K(dba dbaVar) {
     }
 
     @Override
-    public final void R(String str) {
+    public final void O() {
+    }
+
+    @Override
+    public final void S(String str) {
     }
 
     @Override
@@ -205,7 +201,11 @@ public final class ku1 implements yw2 {
     }
 
     @Override
-    public final void s(TLRPC.Document document) {
+    public final void q() {
+    }
+
+    @Override
+    public final void r(TLRPC.Document document) {
     }
 
     @Override

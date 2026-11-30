@@ -1,110 +1,266 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.util.Log;
-import j$.util.Objects;
-import java.util.Locale;
-import java.util.UUID;
-import java.util.regex.Pattern;
-public final class xm5 {
-    public static final Pattern g = Pattern.compile("[^\\p{Alnum}]");
-    public static final String h = "\\Q/\\E";
-    public final bd3 a;
-    public final Context b;
-    public final String c;
-    public final oj4 d;
-    public final y63 e;
-    public x90 f;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.util.SparseIntArray;
+public class xm5 implements trb {
+    public final byte a;
+    public Object b;
+    public Object c;
 
-    public xm5(Context context, String str, oj4 oj4Var, y63 y63Var) {
-        if (context != null) {
-            if (str != null) {
-                this.b = context;
-                this.c = str;
-                this.d = oj4Var;
-                this.e = y63Var;
-                this.a = new Object();
+    public xm5(trb trbVar) {
+        this.a = (byte) 2;
+        this.b = new SparseIntArray();
+        this.c = trbVar;
+        k();
+    }
+
+    @Override
+    public final boolean a() {
+        switch (this.a) {
+            case 0:
+            default:
+                return xrb.I.o();
+            case 1:
+                return true;
+        }
+    }
+
+    @Override
+    public final void b(float f, float f2, int i, int i2) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                xrb.q(f, f2, i, i2);
                 return;
-            }
-            kr5.i("appIdentifier must not be null");
-            throw null;
-        }
-        kr5.i("appContext must not be null");
-        throw null;
-    }
-
-    public final synchronized String a(String str, SharedPreferences sharedPreferences) {
-        String lowerCase;
-        lowerCase = g.matcher(UUID.randomUUID().toString()).replaceAll("").toLowerCase(Locale.US);
-        String str2 = "Created new Crashlytics installation ID: " + lowerCase + " for FID: " + str;
-        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-            Log.v("FirebaseCrashlytics", str2, null);
-        }
-        sharedPreferences.edit().putString("crashlytics.installation.id", lowerCase).putString("firebase.installation.id", str).apply();
-        return lowerCase;
-    }
-
-    public final defpackage.kj4 b(boolean r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xm5.b(boolean):kj4");
-    }
-
-    public final synchronized x90 c() {
-        String str;
-        x90 x90Var = this.f;
-        if (x90Var != null && (x90Var.b != null || !this.e.a())) {
-            return this.f;
-        }
-        pde pdeVar = pde.b;
-        pdeVar.k("Determining Crashlytics installation ID...");
-        SharedPreferences sharedPreferences = this.b.getSharedPreferences("com.google.firebase.crashlytics", 0);
-        String string = sharedPreferences.getString("firebase.installation.id", null);
-        pdeVar.k("Cached Firebase Installation ID: " + string);
-        if (this.e.a()) {
-            kj4 b = b(false);
-            pdeVar.k("Fetched Firebase Installation ID: " + b.a);
-            if (b.a == null) {
-                if (string == null) {
-                    str = "SYN_" + UUID.randomUUID().toString();
+            default:
+                trb trbVar = (trb) this.c;
+                if (trbVar == null) {
+                    xrb.q(f, f2, i, i2);
+                    return;
                 } else {
-                    str = string;
+                    trbVar.b(f, f2, i, i2);
+                    return;
                 }
-                b = new kj4(str, null);
-            }
-            if (Objects.equals(b.a, string)) {
-                this.f = new x90(sharedPreferences.getString("crashlytics.installation.id", null), b.a, b.b);
-            } else {
-                this.f = new x90(a(b.a, sharedPreferences), b.a, b.b);
-            }
-        } else if (string != null && string.startsWith("SYN_")) {
-            this.f = new x90(sharedPreferences.getString("crashlytics.installation.id", null), null, null);
-        } else {
-            this.f = new x90(a("SYN_" + UUID.randomUUID().toString(), sharedPreferences), null, null);
         }
-        pdeVar.k("Install IDs: " + this.f);
-        return this.f;
     }
 
-    public final String d() {
-        String str;
-        bd3 bd3Var = this.a;
-        Context context = this.b;
-        synchronized (bd3Var) {
-            String str2 = bd3Var.a;
-            if (str2 == null) {
-                String installerPackageName = context.getPackageManager().getInstallerPackageName(context.getPackageName());
-                if (installerPackageName == null) {
-                    installerPackageName = "";
+    @Override
+    public final ColorFilter c() {
+        switch (this.a) {
+            case 0:
+                return xrb.v3;
+            case 1:
+                PorterDuffColorFilter porterDuffColorFilter = (PorterDuffColorFilter) this.b;
+                if (porterDuffColorFilter == null) {
+                    PorterDuffColorFilter porterDuffColorFilter2 = new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN);
+                    this.b = porterDuffColorFilter2;
+                    return porterDuffColorFilter2;
                 }
-                str2 = installerPackageName;
-                bd3Var.a = str2;
-            }
-            if ("".equals(str2)) {
-                str = null;
-            } else {
-                str = bd3Var.a;
-            }
+                return porterDuffColorFilter;
+            default:
+                trb trbVar = (trb) this.c;
+                if (trbVar == null) {
+                    return xrb.v3;
+                }
+                return trbVar.c();
         }
-        return str;
+    }
+
+    @Override
+    public final Paint d(String str) {
+        switch (this.a) {
+            case 0:
+                return xrb.T0(str);
+            case 1:
+                return ((j63) this.c).d(str);
+            default:
+                trb trbVar = (trb) this.c;
+                if (trbVar == null) {
+                    return xrb.T0(str);
+                }
+                return trbVar.d(str);
+        }
+    }
+
+    @Override
+    public final boolean e() {
+        byte b = this.a;
+        return qia.D0;
+    }
+
+    @Override
+    public final int f(int i) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return h(i);
+            default:
+                trb trbVar = (trb) this.c;
+                if (trbVar == null) {
+                    return xrb.w0(null, i, false);
+                }
+                return trbVar.f(i);
+        }
+    }
+
+    @Override
+    public final boolean g() {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return false;
+            default:
+                trb trbVar = (trb) this.c;
+                if (trbVar == null) {
+                    return xrb.b1();
+                }
+                return trbVar.g();
+        }
+    }
+
+    @Override
+    public final Drawable getDrawable(String str) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return null;
+            default:
+                trb trbVar = (trb) this.c;
+                if (trbVar == null) {
+                    return xrb.P0(str);
+                }
+                return trbVar.getDrawable(str);
+        }
+    }
+
+    @Override
+    public final int h(int i) {
+        switch (this.a) {
+            case 0:
+                SparseIntArray sparseIntArray = (SparseIntArray) this.b;
+                int indexOfKey = sparseIntArray.indexOfKey(i);
+                if (indexOfKey >= 0) {
+                    return sparseIntArray.valueAt(indexOfKey);
+                }
+                return xrb.u0(i);
+            case 1:
+                if (i == xrb.G8) {
+                    return -14145495;
+                }
+                if (i != xrb.E8) {
+                    if (i == xrb.h5) {
+                        return -14737633;
+                    }
+                    if (i == xrb.j5) {
+                        return -592138;
+                    }
+                    if (i == xrb.r5) {
+                        return -8553091;
+                    }
+                    if (i == xrb.zf) {
+                        return -16777216;
+                    }
+                    if (i == xrb.Cf) {
+                        return -1610612736;
+                    }
+                    if (i == xrb.Ff || i == xrb.Jf || i == xrb.Ef) {
+                        return -9539985;
+                    }
+                    if (i != xrb.G6) {
+                        int i2 = xrb.Di;
+                        if (i == i2) {
+                            return -11754001;
+                        }
+                        if (i == xrb.i6) {
+                            return 536870911;
+                        }
+                        if (i != xrb.wi && i != xrb.vi && i != xrb.xi) {
+                            if (i == xrb.yi) {
+                                return 352321535;
+                            }
+                            if (i != xrb.Bf && i != i2) {
+                                if (i == xrb.Af) {
+                                    return 780633991;
+                                }
+                                if (i == xrb.a7) {
+                                    return -15921907;
+                                }
+                                j63 j63Var = (j63) this.c;
+                                if (j63Var != null) {
+                                    return j63Var.h(i);
+                                }
+                                return xrb.w0(null, i, false);
+                            }
+                            return -7895161;
+                        }
+                    }
+                }
+                return -1;
+            default:
+                SparseIntArray sparseIntArray2 = (SparseIntArray) this.b;
+                int indexOfKey2 = sparseIntArray2.indexOfKey(i);
+                if (indexOfKey2 >= 0) {
+                    return sparseIntArray2.valueAt(indexOfKey2);
+                }
+                trb trbVar = (trb) this.c;
+                if (trbVar == null) {
+                    return xrb.w0(null, i, false);
+                }
+                return trbVar.h(i);
+        }
+    }
+
+    @Override
+    public final void i(int i, int i2) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return;
+            default:
+                trb trbVar = (trb) this.c;
+                if (trbVar != null) {
+                    trbVar.i(i, i2);
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final int j(int i) {
+        switch (this.a) {
+            case 0:
+                return ((SparseIntArray) this.b).get(i);
+            case 1:
+                return h(i);
+            default:
+                trb trbVar = (trb) this.c;
+                if (trbVar == null) {
+                    return xrb.w0(null, i, false);
+                }
+                return trbVar.j(i);
+        }
+    }
+
+    public xm5() {
+        this.a = (byte) 0;
+    }
+
+    public xm5(j63 j63Var) {
+        this.a = (byte) 1;
+        this.c = j63Var;
+    }
+
+    public void k() {
+    }
+
+    private final void l(int i, int i2) {
+    }
+
+    private final void m(int i, int i2) {
     }
 }

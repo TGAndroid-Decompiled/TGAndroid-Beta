@@ -1,61 +1,44 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ActionBar.a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ProfileActivity;
-public final class zt8 extends View {
-    public int a;
-    public int b;
-    public final cu8 c;
+import org.telegram.ui.Stories.ProfileStoriesView;
+public final class zt8 extends ProfileStoriesView {
+    public final Context u0;
+    public final ProfileActivity v0;
 
-    public zt8(cu8 cu8Var, Context context) {
-        super(context);
-        this.c = cu8Var;
-        this.a = 0;
-        this.b = 0;
+    public zt8(ProfileActivity profileActivity, Context context, int i, long j, boolean z, i46 i46Var, wt8 wt8Var, trb trbVar, Context context2) {
+        super(context, i, j, z, i46Var, wt8Var, trbVar);
+        this.v0 = profileActivity;
+        this.u0 = context2;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int measuredHeight;
-        int i3 = this.b;
-        ProfileActivity profileActivity = this.c.e;
-        int i4 = 0;
-        if (i3 != profileActivity.a.getMeasuredHeight()) {
-            this.a = 0;
-        }
-        this.b = profileActivity.a.getMeasuredHeight();
-        int childCount = profileActivity.a.getChildCount();
-        if (childCount == profileActivity.d.e.O2) {
-            int i5 = 0;
-            for (int i6 = 0; i6 < childCount; i6++) {
-                View childAt = profileActivity.a.getChildAt(i6);
-                profileActivity.a.getClass();
-                int S = RecyclerView.S(childAt);
-                if (S >= 0 && S != profileActivity.D3) {
-                    i5 += profileActivity.a.getChildAt(i6).getMeasuredHeight();
-                }
+    public final void e(es8 es8Var) {
+        TL_stories.PeerStories peerStories;
+        TL_stories.PeerStories peerStories2;
+        ProfileActivity profileActivity = this.v0;
+        long a = profileActivity.a();
+        z9b O1 = profileActivity.getMessagesController().O1();
+        boolean J = O1.J(a);
+        Context context = this.u0;
+        if (!J && !O1.L(a) && !O1.P(a)) {
+            TLRPC.UserFull userFull = profileActivity.w2;
+            if (userFull != null && (peerStories2 = userFull.stories) != null && !peerStories2.stories.isEmpty() && profileActivity.e1 != profileActivity.getUserConfig().n) {
+                profileActivity.getOrCreateStoryViewer().I(context, profileActivity.w2.stories, es8Var);
+                return;
             }
-            View view = profileActivity.fragmentView;
-            if (view == null) {
-                measuredHeight = 0;
+            TLRPC.ChatFull chatFull = profileActivity.v2;
+            if (chatFull != null && (peerStories = chatFull.stories) != null && !peerStories.stories.isEmpty()) {
+                profileActivity.getOrCreateStoryViewer().I(context, profileActivity.v2.stories, es8Var);
+                return;
             } else {
-                measuredHeight = view.getMeasuredHeight();
+                profileActivity.S1();
+                return;
             }
-            int currentActionBarHeight = ((measuredHeight - a.getCurrentActionBarHeight()) - gl.m) - i5;
-            if (currentActionBarHeight > profileActivity.c2()) {
-                currentActionBarHeight = 0;
-            }
-            if (currentActionBarHeight > 0) {
-                i4 = currentActionBarHeight;
-            }
-            int measuredWidth = profileActivity.a.getMeasuredWidth();
-            this.a = i4;
-            setMeasuredDimension(measuredWidth, i4);
-            return;
         }
-        setMeasuredDimension(profileActivity.a.getMeasuredWidth(), this.a);
+        profileActivity.getOrCreateStoryViewer().H(context, a, es8Var);
     }
 }

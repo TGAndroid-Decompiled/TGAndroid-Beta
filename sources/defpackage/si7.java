@@ -1,58 +1,48 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Matrix;
-import android.graphics.Shader;
-import android.os.Build;
-import java.lang.ref.WeakReference;
-public final class si7 {
-    public final Shader.TileMode a;
-    public final Matrix b = new Matrix();
-    public boolean c;
-    public BitmapShader d;
-    public WeakReference e;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.UnsupportedEncodingException;
+import java.security.SecureRandom;
+public abstract class si7 {
+    public static final SecureRandom a = new SecureRandom();
 
-    public si7(Shader.TileMode tileMode) {
-        this.a = tileMode;
+    public static byte[] a(String str) {
+        if (str == null) {
+            return null;
+        }
+        try {
+            return str.getBytes("UTF-8");
+        } catch (UnsupportedEncodingException unused) {
+            return null;
+        }
     }
 
-    public final void a(boolean z) {
-        BitmapShader bitmapShader;
-        int i;
-        if (this.c != z) {
-            this.c = z;
-            if (Build.VERSION.SDK_INT >= 33 && (bitmapShader = this.d) != null) {
-                if (z) {
-                    i = 1;
-                } else {
-                    i = 2;
+    public static String b(InputStream inputStream) {
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        while (true) {
+            int read = inputStream.read();
+            if (read == -1) {
+                if (byteArrayOutputStream.size() == 0) {
+                    return null;
                 }
-                bitmapShader.setFilterMode(i);
-            }
-        }
-    }
-
-    public final boolean b(Bitmap bitmap) {
-        int i;
-        WeakReference weakReference = this.e;
-        if (weakReference != null && weakReference.get() == bitmap) {
-            return false;
-        }
-        this.e = new WeakReference(bitmap);
-        Shader.TileMode tileMode = this.a;
-        BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
-        this.d = bitmapShader;
-        bitmapShader.setLocalMatrix(this.b);
-        if (Build.VERSION.SDK_INT >= 33) {
-            BitmapShader bitmapShader2 = this.d;
-            if (this.c) {
-                i = 1;
+            } else if (read == 10) {
+                break;
+            } else if (read != 13) {
+                byteArrayOutputStream.write(read);
             } else {
-                i = 2;
+                int read2 = inputStream.read();
+                if (read2 == -1) {
+                    byteArrayOutputStream.write(read);
+                    break;
+                } else if (read2 == 10) {
+                    break;
+                } else {
+                    byteArrayOutputStream.write(read);
+                    byteArrayOutputStream.write(read2);
+                }
             }
-            bitmapShader2.setFilterMode(i);
         }
-        return true;
+        return byteArrayOutputStream.toString("UTF-8");
     }
 }

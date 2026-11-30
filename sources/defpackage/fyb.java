@@ -1,38 +1,17 @@
 package defpackage;
-public enum fyb extends izb {
+public enum fyb extends p0c {
     public fyb() {
-        super("CommentStart", 44);
+        super("RawtextEndTagOpen", 14);
     }
 
     @Override
-    public final void c(swb swbVar, kk1 kk1Var) {
-        iwb iwbVar = swbVar.n;
-        char d = kk1Var.d();
-        hyb hybVar = izb.k0;
-        if (d != 0) {
-            if (d != '-') {
-                dxb dxbVar = izb.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        iwbVar.e.append(d);
-                        swbVar.c = hybVar;
-                        return;
-                    }
-                    swbVar.l(this);
-                    swbVar.i();
-                    swbVar.c = dxbVar;
-                    return;
-                }
-                swbVar.m(this);
-                swbVar.i();
-                swbVar.c = dxbVar;
-                return;
-            }
-            swbVar.c = izb.j0;
+    public final void c(zxb zxbVar, kk1 kk1Var) {
+        if (kk1Var.o()) {
+            zxbVar.d(false);
+            zxbVar.c = p0c.F;
             return;
         }
-        swbVar.m(this);
-        iwbVar.e.append((char) 65533);
-        swbVar.c = hybVar;
+        zxbVar.h("</");
+        zxbVar.c = p0c.e;
     }
 }

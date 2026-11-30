@@ -1,22 +1,34 @@
 package defpackage;
-public final class vnb {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final int b;
-    public final int c;
+public final class vnb extends snb {
+    public final Runnable c;
 
-    static {
-        String str = xec.a;
-        d = "0";
-        e = "1";
-        f = "2";
+    public vnb(long j, boolean z, Runnable runnable) {
+        super(j, z);
+        this.c = runnable;
     }
 
-    public vnb(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    @Override
+    public final void run() {
+        this.c.run();
+    }
+
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder("Task[");
+        Runnable runnable = this.c;
+        sb.append(runnable.getClass().getSimpleName());
+        sb.append('@');
+        sb.append(x93.a(runnable));
+        sb.append(", ");
+        sb.append(this.a);
+        sb.append(", ");
+        if (this.b) {
+            str = "Blocking";
+        } else {
+            str = "Non-blocking";
+        }
+        sb.append(str);
+        sb.append(']');
+        return sb.toString();
     }
 }

@@ -1,8 +1,66 @@
 package defpackage;
-public abstract class b49 {
-    public static final int[] a = {16843173, 16843551, 16844359, 2130968618, 2130968825};
-    public static final int[] b = {2130968787, 2130968788, 2130968789, 2130968790, 2130968791, 2130968792, 2130968793, 2130968794};
-    public static final int[] c = {16844082, 16844083, 16844095, 16844143, 16844144, 2130968785, 2130968795, 2130968796, 2130968797, 2130968997};
-    public static final int[] d = {16843165, 16843166, 16843169, 16843170, 16843171, 16843172, 16843265, 16843275, 16844048, 16844049, 16844050, 16844051};
-    public static final int[] e = {16843173, 16844052};
+
+import java.io.InputStream;
+import java.io.RandomAccessFile;
+public final class b49 extends InputStream {
+    public int a;
+    public int b;
+    public final d49 c;
+
+    public b49(d49 d49Var, a49 a49Var) {
+        this.c = d49Var;
+        this.a = d49Var.d(a49Var.b + 4);
+        this.b = a49Var.c;
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        if (bArr != null) {
+            if ((i | i2) >= 0 && i2 <= bArr.length - i) {
+                int i3 = this.b;
+                if (i3 > 0) {
+                    if (i2 > i3) {
+                        i2 = i3;
+                    }
+                    int i4 = this.a;
+                    d49 d49Var = this.c;
+                    int d = d49Var.d(i4);
+                    int i5 = d + i2;
+                    int i6 = d49Var.b;
+                    RandomAccessFile randomAccessFile = d49Var.a;
+                    if (i5 <= i6) {
+                        randomAccessFile.seek(d);
+                        randomAccessFile.readFully(bArr, i, i2);
+                    } else {
+                        int i7 = i6 - d;
+                        randomAccessFile.seek(d);
+                        randomAccessFile.readFully(bArr, i, i7);
+                        randomAccessFile.seek(16L);
+                        randomAccessFile.readFully(bArr, i + i7, i2 - i7);
+                    }
+                    this.a = d49Var.d(this.a + i2);
+                    this.b -= i2;
+                    return i2;
+                }
+                return -1;
+            }
+            throw new ArrayIndexOutOfBoundsException();
+        }
+        p4d.j("buffer");
+        return 0;
+    }
+
+    @Override
+    public final int read() {
+        d49 d49Var = this.c;
+        RandomAccessFile randomAccessFile = d49Var.a;
+        if (this.b == 0) {
+            return -1;
+        }
+        randomAccessFile.seek(this.a);
+        int read = randomAccessFile.read();
+        this.a = d49Var.d(this.a + 1);
+        this.b--;
+        return read;
+    }
 }

@@ -1,19 +1,42 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
-public final class jf6 {
-    public static final int c = 0;
-    public final String a;
-    public final List b;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class jf6 implements RequestDelegate {
+    public final byte a;
+    public final rf6 b;
 
-    static {
-        DesugarCollections.unmodifiableList(new ArrayList());
+    public jf6(rf6 rf6Var, byte b) {
+        this.a = b;
+        this.b = rf6Var;
     }
 
-    public jf6(String str, List list) {
-        this.a = str;
-        this.b = list;
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        rf6 rf6Var = this.b;
+        switch (b) {
+            case 0:
+                if (tL_error == null) {
+                    rf6Var.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
+                    return;
+                }
+                return;
+            case 1:
+                if (tL_error == null) {
+                    rf6Var.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
+                    return;
+                }
+                return;
+            default:
+                if (tLObject instanceof TLRPC.TL_messages_affectedMessages) {
+                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages = (TLRPC.TL_messages_affectedMessages) tLObject;
+                    rf6Var.getMessagesController().W3(tL_messages_affectedMessages.pts, -1, tL_messages_affectedMessages.pts_count);
+                    return;
+                }
+                rf6Var.getClass();
+                return;
+        }
     }
 }

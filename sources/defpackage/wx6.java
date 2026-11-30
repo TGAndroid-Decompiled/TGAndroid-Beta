@@ -1,20 +1,12 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class wx6 {
-    public final long a;
+import android.widget.TextView;
+public final class wx6 extends ux6 {
+    public final int A;
+    public final ay6 B;
+    public final TextView z;
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if ((obj instanceof wx6) && this.a == ((wx6) obj).a && txe.a(null, null)) {
-                return true;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), 0, Boolean.FALSE, null});
+    public wx6(defpackage.ay6 r4, android.view.View r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wx6.<init>(ay6, android.view.View):void");
     }
 }

@@ -1,109 +1,200 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import java.util.ArrayList;
-public final class qw3 extends rw3 implements ap7 {
-    public final fu b;
-    public final ow3 c;
-    public final bx3 d;
-    public final pw3 e;
-    public final nw3 f;
-    public final ArrayList h;
-    public final ArrayList n;
-    public final ix3 r;
-
-    public qw3(ix3 ix3Var, Context context) {
-        super(context);
-        this.r = ix3Var;
-        this.f = new Object();
-        this.h = new ArrayList();
-        this.n = new ArrayList();
-        fu fuVar = new fu((byte) 15, context, this);
-        this.b = fuVar;
-        ow3 ow3Var = new ow3(this);
-        this.c = ow3Var;
-        fuVar.setAdapter(ow3Var);
-        pw3 pw3Var = new pw3(this);
-        this.e = pw3Var;
-        fuVar.setLayoutManager(pw3Var);
-        fuVar.i(new kr(this, (byte) 3));
-        fuVar.setClipToPadding(true);
-        fuVar.setVerticalScrollBarEnabled(false);
-        u uVar = new u(this, (byte) 22);
-        fuVar.setOnTouchListener(new f8(this, uVar, (byte) 3));
-        fuVar.setOnItemClickListener(uVar);
-        fuVar.setOnScrollListener(new cp2(this, (byte) 6));
-        addView(fuVar, que.d(-1, -1.0f, 119, 0.0f, 58.0f, 0.0f, 40.0f));
-        int i = ix3.C1;
-        bx3 bx3Var = new bx3(context, ix3Var.J0);
-        this.d = bx3Var;
-        bx3Var.x = new t82(this, (byte) 22);
-        bx3Var.a(2, false);
-        addView(bx3Var, que.e(-1, -2, 48));
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
+public final class qw3 implements ax2 {
+    @Override
+    public final boolean A() {
+        return false;
     }
 
     @Override
-    public final void a(int i) {
-        ow3 ow3Var = this.c;
-        ow3Var.H(false);
-        if (this.n.isEmpty() && TextUtils.isEmpty(this.r.l1)) {
-            ow3Var.F();
-        }
-        ow3Var.G(null);
+    public final boolean B(TLRPC.Document document) {
+        return false;
     }
 
     @Override
-    public final float b() {
-        View childAt;
-        int i = 0;
-        while (true) {
-            fu fuVar = this.b;
-            if (i < fuVar.getChildCount()) {
-                Object tag = fuVar.getChildAt(i).getTag();
-                if ((tag instanceof Integer) && ((Integer) tag).intValue() == 34) {
-                    return Math.max(0, childAt.getBottom());
-                }
-                i++;
-            } else {
-                return 0.0f;
-            }
-        }
+    public final String E(boolean z) {
+        return null;
     }
 
     @Override
-    public final void c() {
-        float max = Math.max(0.0f, b());
-        this.d.setTranslationY(gl.M(10.0f) + max);
+    public final boolean H() {
+        return false;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ep7.X0) {
-            this.c.H(true);
-        }
+    public final jw5 J(ViewGroup viewGroup) {
+        return null;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        int i = ix3.C1;
-        ep7.f(this.r.a).b(this, ep7.X0);
+    public final boolean M() {
+        return false;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        int i = ix3.C1;
-        ep7.f(this.r.a).n(this, ep7.X0);
+    public final boolean Q(TLRPC.Document document) {
+        return false;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3 = ix3.C1;
-        int i4 = this.r.u0;
-        setPadding(i4, 0, i4, gl.n);
-        super.onMeasure(i, i2);
+    public final Boolean T(TLRPC.Document document) {
+        return null;
+    }
+
+    @Override
+    public final boolean U() {
+        return true;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final boolean c() {
+        return false;
+    }
+
+    @Override
+    public final TLRPC.TL_messageMediaPoll d() {
+        return null;
+    }
+
+    @Override
+    public final boolean e(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
+    }
+
+    @Override
+    public final TLRPC.PollAnswer g() {
+        return null;
+    }
+
+    @Override
+    public final boolean h() {
+        return true;
+    }
+
+    @Override
+    public final boolean i() {
+        return true;
+    }
+
+    @Override
+    public final boolean j(int i) {
+        return false;
+    }
+
+    @Override
+    public final boolean n() {
+        return false;
+    }
+
+    @Override
+    public final boolean u() {
+        return true;
+    }
+
+    @Override
+    public final a77 x() {
+        return null;
+    }
+
+    @Override
+    public final boolean y() {
+        return false;
+    }
+
+    @Override
+    public final void D(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void G(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void K(dba dbaVar) {
+    }
+
+    @Override
+    public final void N() {
+    }
+
+    @Override
+    public final void O() {
+    }
+
+    @Override
+    public final void S(String str) {
+    }
+
+    @Override
+    public final void l(String str) {
+    }
+
+    @Override
+    public final void m(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void o(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void p() {
+    }
+
+    @Override
+    public final void q() {
+    }
+
+    @Override
+    public final void r(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void w(String str) {
+    }
+
+    @Override
+    public final void z(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void L(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void P(TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override
+    public final void t(TLRPC.StickerSet stickerSet, String str) {
+    }
+
+    @Override
+    public final void F(CharSequence charSequence, String str, ux1 ux1Var) {
+    }
+
+    @Override
+    public final void v(Object obj, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override
+    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
     }
 }

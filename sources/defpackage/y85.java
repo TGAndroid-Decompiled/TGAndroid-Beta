@@ -1,28 +1,26 @@
 package defpackage;
 
-import android.view.TextureView;
-public final class y85 implements cg8 {
-    public final ha5 a;
+import android.text.TextUtils;
+import android.widget.TextView;
+import org.telegram.ui.LaunchActivity;
+public final class y85 extends c20 {
+    public final LaunchActivity E;
+    public final lb5 F;
 
-    public y85(ha5 ha5Var) {
-        this.a = ha5Var;
+    public y85(lb5 lb5Var, LaunchActivity launchActivity, LaunchActivity launchActivity2) {
+        super(launchActivity);
+        this.F = lb5Var;
+        this.E = launchActivity2;
     }
 
     @Override
-    public final TextureView D() {
-        return null;
-    }
-
-    @Override
-    public final void J(y57 y57Var) {
-        this.a.b.invalidate();
-    }
-
-    @Override
-    public final void k(y57 y57Var) {
-        ha5 ha5Var = this.a;
-        ha5Var.J1.L0(true);
-        ha5Var.V3.f.r0(gl.M(13.0f), gl.M(13.0f), 0, 0);
-        ha5Var.b.invalidate();
+    public final TextView a() {
+        TextView textView = new TextView(this.E);
+        se4.x(textView, xrb.Yg, null, 1, 20.0f);
+        textView.setGravity(51);
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setOnClickListener(new ve3(this, textView, (byte) 23));
+        return textView;
     }
 }

@@ -1,61 +1,47 @@
 package defpackage;
 
-import android.os.Parcel;
-public final class bnd {
-    public byte a;
-    public Object b;
+import org.xmlpull.v1.XmlPullParser;
+public abstract class bnd {
+    public static final String[] a = {"Camera:MotionPhoto", "GCamera:MotionPhoto", "Camera:MicroVideo", "GCamera:MicroVideo"};
+    public static final String[] b = {"Camera:MotionPhotoPresentationTimestampUs", "GCamera:MotionPhotoPresentationTimestampUs", "Camera:MicroVideoPresentationTimestampUs", "GCamera:MicroVideoPresentationTimestampUs"};
+    public static final String[] c = {"Camera:MicroVideoOffset", "GCamera:MicroVideoOffset"};
 
-    public bnd(int i, Object obj) {
-        this.a = i;
-        this.b = obj;
+    public static defpackage.ih2 a(java.lang.String r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bnd.a(java.lang.String):ih2");
     }
 
-    public final String a(vef vefVar) {
-        String str;
-        zpd zpdVar = (zpd) this.b;
-        byte b = this.a;
-        try {
-            if (zpdVar.E != null) {
-                phd phdVar = zpdVar.E;
-                String packageName = zpdVar.C.getPackageName();
-                if (b != 2) {
-                    if (b != 3) {
-                        if (b != 4) {
-                            if (b != 5) {
-                                if (b != 6) {
-                                    str = "QUERY_PRODUCT_DETAILS_ASYNC";
-                                } else {
-                                    str = "START_CONNECTION";
-                                }
-                            } else {
-                                str = "IS_FEATURE_SUPPORTED";
-                            }
-                        } else {
-                            str = "CONSUME_ASYNC";
-                        }
+    public static yc9 b(XmlPullParser xmlPullParser, String str, String str2) {
+        long j;
+        pq5 p = sq5.p();
+        String concat = str.concat(":Item");
+        String concat2 = str.concat(":Directory");
+        do {
+            xmlPullParser.next();
+            if (a8f.c(xmlPullParser, concat)) {
+                String concat3 = str2.concat(":Mime");
+                String concat4 = str2.concat(":Semantic");
+                String concat5 = str2.concat(":Length");
+                String concat6 = str2.concat(":Padding");
+                String a2 = a8f.a(xmlPullParser, concat3);
+                String a3 = a8f.a(xmlPullParser, concat4);
+                String a4 = a8f.a(xmlPullParser, concat5);
+                String a5 = a8f.a(xmlPullParser, concat6);
+                if (a2 != null && a3 != null) {
+                    long j2 = 0;
+                    if (a4 != null) {
+                        j = Long.parseLong(a4);
                     } else {
-                        str = "ACKNOWLEDGE_PURCHASE";
+                        j = 0;
                     }
+                    if (a5 != null) {
+                        j2 = Long.parseLong(a5);
+                    }
+                    p.c(new xj7(a2, a3, j, j2));
                 } else {
-                    str = "LAUNCH_BILLING_FLOW";
+                    return yc9.e;
                 }
-                jpd jpdVar = new jpd(vefVar);
-                tgd tgdVar = (tgd) phdVar;
-                Parcel X = tgdVar.X();
-                X.writeString(packageName);
-                X.writeString(str);
-                int i = rgd.a;
-                X.writeStrongBinder(jpdVar);
-                tgdVar.b.transact(1, X, null, 1);
-                X.recycle();
-                return "billingOverrideService.getBillingOverride";
             }
-            throw null;
-        } catch (Exception e) {
-            zpdVar.E(95, 28, erd.p);
-            lod.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
-            vefVar.a(0);
-            return "billingOverrideService.getBillingOverride";
-        }
+        } while (!a8f.b(xmlPullParser, concat2));
+        return p.f();
     }
 }

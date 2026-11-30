@@ -1,17 +1,11 @@
 package defpackage;
-public final class rsd implements us7 {
-    public static final rsd a = new Object();
+public final class rsd {
+    public static final rsd b = new rsd(new qsd("Failure occurred while trying to finish a future.", (byte) 0));
+    public static final rsd c = new rsd(new qsd("Failure.exception is unexpectedly null.", (byte) 1));
+    public final Throwable a;
 
-    static {
-        mqb.y(mqb.o(yfd.class, new red(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public rsd(Throwable th) {
+        th.getClass();
+        this.a = th;
     }
 }

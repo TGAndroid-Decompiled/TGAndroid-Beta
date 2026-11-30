@@ -42,7 +42,7 @@ public final class yz0 {
     public float r = 1.0f;
     public int x = -1;
     public boolean y = false;
-    public final u54[] z = new u54[2];
+    public final w54[] z = new w54[2];
     public final boolean[] A = new boolean[2];
     public final long[][] B = (long[][]) Array.newInstance(Long.TYPE, 3, 10);
     public final int[] C = new int[3];
@@ -166,12 +166,12 @@ public final class yz0 {
         }
     }
 
-    public final int a(u54 u54Var, long j, long j2, int i, int i2, long j3) {
+    public final int a(w54 w54Var, long j, long j2, int i, int i2, long j3) {
         double max;
-        double b = u54Var.b();
+        double b = w54Var.b();
         if (j - Math.max(j2, this.w) > Math.max(b, 500.0d)) {
             double c = c();
-            double a = u54Var.a();
+            double a = w54Var.a();
             double d = b / 1000.0d;
             double s = ((s(i) * 1.0d) / a) + d;
             if (s > c) {
@@ -195,8 +195,8 @@ public final class yz0 {
                 }
                 if (i3 != i && d2 < s && d2 <= 10.0d) {
                     double s2 = s(i3);
-                    if (u54Var.a() * 0.7d > s2) {
-                        this.z[this.y ? 1 : 0] = new u54(s2);
+                    if (w54Var.a() * 0.7d > s2) {
+                        this.z[this.y ? 1 : 0] = new w54(s2);
                         this.A[this.y ? 1 : 0] = true;
                     }
                     this.a.c("abandon " + j3 + " q" + i + " -> q" + i3 + ", loading " + ((long) max) + " ms, buffer " + String.format("%.2f", Double.valueOf(c)) + " s");
@@ -316,15 +316,15 @@ public final class yz0 {
         for (int i6 = 0; i6 < size; i6++) {
             iArr2[i6] = ((vz0) arrayList.get(i6)).b;
         }
-        u54 u54Var = this.z[this.y ? 1 : 0];
-        if (o(u54Var) && size != 0) {
+        w54 w54Var = this.z[this.y ? 1 : 0];
+        if (o(w54Var) && size != 0) {
             Integer[] numArr = new Integer[size];
             for (int i7 = 0; i7 < size; i7++) {
                 numArr[i7] = Integer.valueOf(i7);
             }
             Arrays.sort(numArr, new kz0(this, (byte) 0));
-            double a = u54Var.a();
-            double b = u54Var.b() / 1000.0d;
+            double a = w54Var.a();
+            double b = w54Var.b() / 1000.0d;
             if (this.g < 0 && this.f >= 0) {
                 j = t();
             } else {
@@ -441,7 +441,7 @@ public final class yz0 {
             w();
             return;
         }
-        u54 k = k();
+        w54 k = k();
         long j2 = oz0Var.f;
         boolean z = oz0Var.g;
         for (wz0 wz0Var : linkedHashMap.values()) {
@@ -543,16 +543,16 @@ public final class yz0 {
         }
     }
 
-    public final u54 k() {
+    public final w54 k() {
         boolean z = this.y;
-        u54[] u54VarArr = this.z;
-        u54 u54Var = u54VarArr[z ? 1 : 0];
-        if (u54Var == null) {
-            u54 u54Var2 = new u54(500000.0d);
-            u54VarArr[z ? 1 : 0] = u54Var2;
-            return u54Var2;
+        w54[] w54VarArr = this.z;
+        w54 w54Var = w54VarArr[z ? 1 : 0];
+        if (w54Var == null) {
+            w54 w54Var2 = new w54(500000.0d);
+            w54VarArr[z ? 1 : 0] = w54Var2;
+            return w54Var2;
         }
-        return u54Var;
+        return w54Var;
     }
 
     public final vz0 l(String str) {
@@ -585,9 +585,9 @@ public final class yz0 {
         }
     }
 
-    public final boolean o(u54 u54Var) {
-        if (u54Var != null) {
-            if (u54Var.c.c >= 0.001d || this.A[this.y ? 1 : 0]) {
+    public final boolean o(w54 w54Var) {
+        if (w54Var != null) {
+            if (w54Var.c.c >= 0.001d || this.A[this.y ? 1 : 0]) {
                 return true;
             }
             return false;
@@ -619,7 +619,7 @@ public final class yz0 {
             rz0Var = new rz0(j, 1, oz0Var.b);
         }
         oz0Var.c = new rm0((byte) 12);
-        vg i4 = nz0Var.i(rz0Var, new fz0(this, i2, oz0Var, i3, (byte) 0));
+        wg i4 = nz0Var.i(rz0Var, new fz0(this, i2, oz0Var, i3, (byte) 0));
         if (oz0Var.e == i3 && oz0Var.c != null) {
             oz0Var.c = i4;
         }
@@ -642,7 +642,7 @@ public final class yz0 {
         int i3 = tz0Var.g + 1;
         tz0Var.g = i3;
         tz0Var.e = new rm0((byte) 12);
-        vg i4 = nz0Var.i(new rz0(tz0Var.a.a, tz0Var.c, tz0Var.d), new fz0(this, i2, tz0Var, i3, (byte) 1));
+        wg i4 = nz0Var.i(new rz0(tz0Var.a.a, tz0Var.c, tz0Var.d), new fz0(this, i2, tz0Var, i3, (byte) 1));
         if (tz0Var.g == i3 && tz0Var.e != null) {
             tz0Var.e = i4;
         }
@@ -665,7 +665,7 @@ public final class yz0 {
         final int i3 = wz0Var.f + 1;
         wz0Var.f = i3;
         wz0Var.d = new rm0((byte) 12);
-        vg i4 = nz0Var.i(new rz0(oz0Var.a, wz0Var.b, wz0Var.c), new qz0() {
+        wg i4 = nz0Var.i(new rz0(oz0Var.a, wz0Var.b, wz0Var.c), new qz0() {
             @Override
             public final void b(pz0 pz0Var) {
                 yz0 yz0Var = yz0.this;
@@ -887,12 +887,12 @@ public final class yz0 {
                         if (z) {
                             i2 = 0;
                         } else {
-                            u54 u54Var = this.z[this.y ? 1 : 0];
-                            if (!o(u54Var)) {
+                            w54 w54Var = this.z[this.y ? 1 : 0];
+                            if (!o(w54Var)) {
                                 i = this.E;
                             } else {
-                                double a = u54Var.a();
-                                double b = u54Var.b() / 1000.0d;
+                                double a = w54Var.a();
+                                double b = w54Var.b() / 1000.0d;
                                 double c = c();
                                 int i5 = 0;
                                 while (true) {
@@ -1006,7 +1006,7 @@ public final class yz0 {
                 this.e = b;
             }
         }
-        StringBuilder o = km8.o(j, "listener resync at server time ", ", fetching from ");
+        StringBuilder o = tn8.o(j, "listener resync at server time ", ", fetching from ");
         o.append(this.e);
         nz0Var.c(o.toString());
         w();

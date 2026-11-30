@@ -1,17 +1,27 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestTimeDelegate;
-public final class g1d implements RequestTimeDelegate {
-    public final i1d a;
-    public final h1d b;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class g1d extends TLObject {
+    public double a;
+    public double b;
+    public String c;
+    public float d;
 
-    public g1d(i1d i1dVar, h1d h1dVar) {
-        this.a = i1dVar;
-        this.b = h1dVar;
+    public final String a() {
+        boolean a = h1d.a();
+        float f = this.d;
+        if (a) {
+            return Math.round(f) + "°C";
+        }
+        return jl9.k(new StringBuilder(), (int) Math.round(((f * 9.0d) / 5.0d) + 32.0d), "°F");
     }
 
     @Override
-    public final void run(long j) {
-        gl.d3(new z7b(this.a, this.b, j, (byte) 15));
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeDouble(this.a);
+        outputSerializedData.writeDouble(this.b);
+        outputSerializedData.writeString(this.c);
+        outputSerializedData.writeFloat(this.d);
     }
 }

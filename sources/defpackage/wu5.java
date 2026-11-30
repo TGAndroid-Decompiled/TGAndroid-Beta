@@ -1,68 +1,27 @@
 package defpackage;
 
-import android.view.View;
-public final class wu5 implements View.OnClickListener {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class wu5 implements RequestDelegate {
     public final byte a;
-    public final gv5 b;
-    public final Runnable c;
+    public final yu5 b;
 
-    public wu5(gv5 gv5Var, Runnable runnable, byte b) {
+    public wu5(yu5 yu5Var, byte b) {
         this.a = b;
-        this.b = gv5Var;
-        this.c = runnable;
+        this.b = yu5Var;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        Runnable runnable = this.c;
-        gv5 gv5Var = this.b;
+        yu5 yu5Var = this.b;
         switch (b) {
             case 0:
-                runnable.run();
-                if (gv5Var.O) {
-                    gv5Var.v();
-                    return;
-                }
-                return;
-            case 1:
-                gv5Var.v();
-                runnable.run();
-                return;
-            case 2:
-                if (runnable != null) {
-                    int i = -gv5Var.P;
-                    gv5Var.P = i;
-                    gl.B3(i, view, null);
-                    yw0.APP_ERROR.a();
-                    runnable.run();
-                    return;
-                }
-                return;
-            case 3:
-                runnable.run();
-                if (gv5Var.O) {
-                    gv5Var.v();
-                    return;
-                }
-                return;
-            case 4:
-                if (runnable != null) {
-                    runnable.run();
-                }
-                if (gv5Var.O) {
-                    gv5Var.v();
-                    return;
-                }
+                hl.d3(new ou5(yu5Var, tL_error, tLObject, (byte) 1));
                 return;
             default:
-                if (runnable != null) {
-                    runnable.run();
-                }
-                if (gv5Var.O) {
-                    gv5Var.v();
-                    return;
-                }
+                hl.d3(new qi5(yu5Var, tL_error, (byte) 12));
                 return;
         }
     }

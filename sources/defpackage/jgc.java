@@ -1,4 +1,6 @@
 package defpackage;
-public abstract class jgc extends kg9 {
-    public static final int a = 0;
+
+import org.telegram.tgnet.TLRPC;
+public interface jgc {
+    void g(Object obj, TLRPC.Document document, Boolean bool);
 }

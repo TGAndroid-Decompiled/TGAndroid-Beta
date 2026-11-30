@@ -1,36 +1,28 @@
 package defpackage;
-
-import androidx.appcompat.widget.Toolbar;
-public final class tzb implements Runnable {
-    public final byte a;
-    public final Toolbar b;
-
-    public tzb(Toolbar toolbar, byte b) {
-        this.a = b;
-        this.b = toolbar;
+public enum tzb extends p0c {
+    public tzb() {
+        super("Doctype", 50);
     }
 
     @Override
-    public final void run() {
-        n37 n37Var;
-        byte b = this.a;
-        Toolbar toolbar = this.b;
-        switch (b) {
-            case 0:
-                vzb vzbVar = toolbar.f0;
-                if (vzbVar == null) {
-                    n37Var = null;
-                } else {
-                    n37Var = vzbVar.b;
-                }
-                if (n37Var != null) {
-                    n37Var.collapseActionView();
+    public final void c(zxb zxbVar, kk1 kk1Var) {
+        char d = kk1Var.d();
+        uzb uzbVar = p0c.p0;
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '>') {
+                if (d != 65535) {
+                    zxbVar.m(this);
+                    zxbVar.c = uzbVar;
                     return;
                 }
-                return;
-            default:
-                toolbar.m();
-                return;
+                zxbVar.l(this);
+            }
+            zxbVar.m(this);
+            zxbVar.m.s();
+            zxbVar.j();
+            zxbVar.c = p0c.a;
+            return;
         }
+        zxbVar.c = uzbVar;
     }
 }

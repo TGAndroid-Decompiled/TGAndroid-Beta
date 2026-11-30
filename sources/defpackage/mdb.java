@@ -3,23 +3,24 @@ package defpackage;
 import android.animation.ValueAnimator;
 public final class mdb implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final jeb b;
+    public final ndb b;
 
-    public mdb(jeb jebVar, byte b) {
+    public mdb(ndb ndbVar, byte b) {
         this.a = b;
-        this.b = jebVar;
+        this.b = ndbVar;
     }
 
     @Override
     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        jeb jebVar = this.b;
+        ndb ndbVar = this.b;
         switch (b) {
             case 0:
-                jebVar.d1.m();
+                ndbVar.b(valueAnimator);
                 return;
             default:
-                jebVar.n0();
+                ndbVar.getClass();
+                ndbVar.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
         }
     }

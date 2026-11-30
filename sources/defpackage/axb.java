@@ -1,24 +1,27 @@
 package defpackage;
-public enum axb extends izb {
-    public axb() {
-        super("ScriptDataLessthanSign", 16);
+public final class axb implements Runnable {
+    public final byte a;
+    public final ixb b;
+
+    public axb(ixb ixbVar, byte b) {
+        this.a = b;
+        this.b = ixbVar;
     }
 
     @Override
-    public final void c(swb swbVar, kk1 kk1Var) {
-        char d = kk1Var.d();
-        if (d != '!') {
-            if (d != '/') {
-                swbVar.h("<");
-                kk1Var.q();
-                swbVar.c = izb.f;
+    public final void run() {
+        byte b = this.a;
+        ixb ixbVar = this.b;
+        switch (b) {
+            case 0:
+                ixbVar.b(false);
                 return;
-            }
-            swbVar.e();
-            swbVar.c = izb.H;
-            return;
+            case 1:
+                ixbVar.c();
+                return;
+            default:
+                ixbVar.b(false);
+                return;
         }
-        swbVar.h("<!");
-        swbVar.c = izb.J;
     }
 }

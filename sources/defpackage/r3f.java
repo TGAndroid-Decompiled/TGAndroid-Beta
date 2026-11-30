@@ -1,3 +1,17 @@
 package defpackage;
-public interface r3f {
+public final class r3f implements cu7 {
+    public static final r3f a = new Object();
+
+    static {
+        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

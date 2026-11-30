@@ -1,20 +1,12 @@
 package defpackage;
+public final class ss9 {
+    public final ts9 a;
+    public final int b;
+    public final float c;
 
-import java.util.ArrayList;
-public final class ss9 implements ut9 {
-    public final us9 a;
-
-    public ss9(us9 us9Var) {
-        this.a = us9Var;
-    }
-
-    @Override
-    public final void onRejoinRequested() {
-        gl.d3(new d89(this, (byte) 21));
-    }
-
-    @Override
-    public final void onStreamChannels(ArrayList arrayList) {
-        gl.d3(new ep9(this, arrayList, (byte) 13));
+    public ss9(ts9 ts9Var, ts9 ts9Var2, int i, float f) {
+        this.a = ts9Var;
+        this.b = i;
+        this.c = f;
     }
 }

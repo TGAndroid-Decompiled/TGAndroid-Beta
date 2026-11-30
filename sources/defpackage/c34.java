@@ -1,29 +1,31 @@
 package defpackage;
+public final class c34 implements kr5 {
+    public final boolean a;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class c34 extends FrameLayout {
-    public int a;
-
-    public c34(Context context) {
-        this(context, 8);
+    public c34(boolean z) {
+        this.a = z;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
+    public final sp7 b() {
+        return null;
     }
 
-    public void setHeight(int i) {
-        if (this.a != i) {
-            this.a = i;
-            requestLayout();
+    @Override
+    public final boolean isActive() {
+        return this.a;
+    }
+
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder("Empty{");
+        if (this.a) {
+            str = "Active";
+        } else {
+            str = "New";
         }
-    }
-
-    public c34(Context context, int i) {
-        super(context);
-        this.a = i;
+        sb.append(str);
+        sb.append('}');
+        return sb.toString();
     }
 }

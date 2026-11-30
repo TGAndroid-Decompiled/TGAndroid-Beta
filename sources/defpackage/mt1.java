@@ -1,8 +1,8 @@
 package defpackage;
 public interface mt1 {
-    void F(boolean z, boolean z2);
+    void E(boolean z, boolean z2);
 
-    void O(String str);
+    void N(String str);
 
-    void c0(int i);
+    void a0(int i);
 }

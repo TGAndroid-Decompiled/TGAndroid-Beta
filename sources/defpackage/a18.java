@@ -1,7 +1,3 @@
 package defpackage;
-
-import android.animation.AnimatorSet;
-public final class a18 {
-    public AnimatorSet a;
-    public float b;
+public interface a18 {
 }

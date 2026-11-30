@@ -1,27 +1,12 @@
 package defpackage;
+public final class dl9 implements kp9, rj9 {
+    public final em9 a;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class dl9 {
-    public String a;
-    public boolean b;
-    public String c;
-    public HashMap d;
-    public final ArrayList e = new ArrayList();
-
-    public final String a(String str) {
-        HashMap hashMap = this.d;
-        if (hashMap == null) {
-            return null;
-        }
-        return (String) hashMap.get(str);
+    public dl9(em9 em9Var) {
+        this.a = em9Var;
     }
 
-    public final boolean b(String str) {
-        HashMap hashMap = this.d;
-        if (hashMap != null && hashMap.containsKey(str)) {
-            return true;
-        }
-        return false;
+    public final void a(defpackage.tj9 r11, defpackage.sm9 r12, boolean r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dl9.a(tj9, sm9, boolean):void");
     }
 }

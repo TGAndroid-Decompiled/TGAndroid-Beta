@@ -42,7 +42,7 @@ public abstract class b2 extends zg0 implements ry0 {
     }
 
     @Override
-    public final zv2 getParent() {
+    public final bw2 getParent() {
         return this.d;
     }
 
@@ -64,7 +64,7 @@ public abstract class b2 extends zg0 implements ry0 {
     }
 
     @Override
-    public final void setParent(zv2 zv2Var) {
-        this.d = (zg0) zv2Var;
+    public final void setParent(bw2 bw2Var) {
+        this.d = (zg0) bw2Var;
     }
 }

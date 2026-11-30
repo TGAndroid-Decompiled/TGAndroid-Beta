@@ -1,24 +1,11 @@
 package defpackage;
 
-import java.io.File;
+import com.google.android.gms.common.api.Status;
 public abstract class nvd {
-    public static boolean a(File file) {
-        if (file.isDirectory()) {
-            File[] listFiles = file.listFiles();
-            if (listFiles == null) {
-                return false;
-            }
-            boolean z = true;
-            for (File file2 : listFiles) {
-                if (a(file2) && z) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-            }
-            return z;
+    public static ao a(Status status) {
+        if (status.c != null) {
+            return new ao(status);
         }
-        file.delete();
-        return true;
+        return new ao(status);
     }
 }

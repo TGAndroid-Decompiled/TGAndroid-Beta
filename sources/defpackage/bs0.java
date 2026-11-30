@@ -2,23 +2,23 @@ package defpackage;
 
 import android.content.Context;
 import org.telegram.tgnet.TLRPC;
-public final class bs0 implements gfc {
-    public final hd a;
+public final class bs0 implements ngc {
+    public final id a;
     public final Context b;
     public final int c;
     public final long d;
     public final TLRPC.TL_messages_preparedInlineMessage e;
-    public final kqb f;
+    public final trb f;
     public final bu0 g;
     public final p h;
 
-    public bs0(hd hdVar, Context context, int i, long j, TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage, kqb kqbVar, bu0 bu0Var, p pVar) {
-        this.a = hdVar;
+    public bs0(id idVar, Context context, int i, long j, TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage, trb trbVar, bu0 bu0Var, p pVar) {
+        this.a = idVar;
         this.b = context;
         this.c = i;
         this.d = j;
         this.e = tL_messages_preparedInlineMessage;
-        this.f = kqbVar;
+        this.f = trbVar;
         this.g = bu0Var;
         this.h = pVar;
     }

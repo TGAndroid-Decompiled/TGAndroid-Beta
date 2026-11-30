@@ -22,17 +22,17 @@ public final class rt0 implements View.OnFocusChangeListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((hw7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                ((nx7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
                 return;
             case 1:
-                ((hw7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                ((nx7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
                 return;
             case 2:
-                ((hw7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                ((nx7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
                 return;
             default:
                 PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                passcodeActivity.w.setEditText((xk2) editTextBoldCursor);
+                passcodeActivity.w.setEditText((yk2) editTextBoldCursor);
                 passcodeActivity.w.setDispatchBackWhenEmpty(true);
                 return;
         }

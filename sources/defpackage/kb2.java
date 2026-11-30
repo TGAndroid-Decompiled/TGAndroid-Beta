@@ -1,36 +1,79 @@
 package defpackage;
 
-import android.text.Spanned;
-import java.util.Comparator;
-public final class kb2 implements Comparator {
-    public final byte a;
-    public final Spanned b;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.ui.Components.RadialProgressView;
+public final class kb2 extends FrameLayout implements qrb {
+    public final st a;
+    public final RadialProgressView b;
+    public final trb c;
+    public float d;
+    public int e;
 
-    public kb2(Spanned spanned, byte b) {
-        this.a = b;
-        this.b = spanned;
+    public kb2(Context context, trb trbVar) {
+        super(context);
+        int i;
+        this.c = trbVar;
+        st stVar = new st(this, context);
+        this.a = stVar;
+        stVar.setWillNotDraw(false);
+        addView(stVar, rwe.e(36, 36, 17));
+        RadialProgressView radialProgressView = new RadialProgressView(context, trbVar);
+        this.b = radialProgressView;
+        radialProgressView.setSize(hl.M(28.0f));
+        if (xrb.g1(trbVar)) {
+            i = xrb.Ka;
+        } else {
+            i = xrb.Zc;
+        }
+        radialProgressView.setProgressColor(xrb.v0(i, trbVar));
+        stVar.addView(radialProgressView, rwe.e(32, 32, 17));
+    }
+
+    public final void a(float f, int i) {
+        if (this.d != f) {
+            invalidate();
+        }
+        this.d = f;
+        this.e = i;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        int spanStart;
-        int spanStart2;
-        byte b = this.a;
-        Spanned spanned = this.b;
-        switch (b) {
-            case 0:
-                spanStart = spanned.getSpanStart((sk2) obj2);
-                spanStart2 = spanned.getSpanStart((sk2) obj);
-                break;
-            case 1:
-                spanStart = spanned.getSpanStart((vob) obj2);
-                spanStart2 = spanned.getSpanStart((vob) obj);
-                break;
-            default:
-                spanStart = spanned.getSpanStart((om9) obj2);
-                spanStart2 = spanned.getSpanStart((om9) obj);
-                break;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(44.0f), 1073741824));
+    }
+
+    public void setProgressVisible(boolean z) {
+        int i;
+        if (z) {
+            i = 0;
+        } else {
+            i = 4;
         }
-        return spanStart - spanStart2;
+        this.a.setVisibility(i);
+    }
+
+    @Override
+    public final void updateColors() {
+        int i;
+        trb trbVar = this.c;
+        try {
+            RadialProgressView radialProgressView = this.b;
+            if (xrb.g1(trbVar)) {
+                i = xrb.Ka;
+            } else {
+                i = xrb.Zc;
+            }
+            radialProgressView.setProgressColor(xrb.v0(i, trbVar));
+            invalidate();
+        } catch (Exception e) {
+            ed4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

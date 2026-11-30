@@ -21,7 +21,7 @@ public final class yh0 implements Runnable {
                     di0Var.o(Collections.singletonList(di0.k), new zh0(di0Var, (byte) 0));
                     return;
                 } catch (Exception e) {
-                    yc4.g(e, true);
+                    ed4.g(e, true);
                     return;
                 }
             default:

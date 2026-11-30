@@ -1,42 +1,21 @@
 package defpackage;
 
 import android.os.Bundle;
-import android.os.ResultReceiver;
-public final class u23 {
-    public static f13 a(String str, String str2) {
-        if (us5.a(str, "CREATE_CANCELED")) {
-            return new d13(str2);
-        }
-        if (us5.a(str, "CREATE_INTERRUPTED")) {
-            return new h13(str2);
-        }
-        return new e13(str2, (byte) 2);
-    }
+import java.util.Set;
+public abstract class u23 {
+    public final String a;
+    public final Bundle b;
+    public final Bundle c;
+    public final Set d;
 
-    public static vv4 b(String str, String str2) {
-        if (str != null) {
-            int hashCode = str.hashCode();
-            if (hashCode != -1567968963) {
-                if (hashCode != -154594663) {
-                    if (hashCode == 1996705159 && str.equals("GET_NO_CREDENTIALS")) {
-                        return new jo7(str2);
-                    }
-                } else if (str.equals("GET_INTERRUPTED")) {
-                    return new wv4(str2);
-                }
-            } else if (str.equals("GET_CANCELED_TAG")) {
-                return new sv4(str2);
-            }
-        }
-        return new uv4(str2, (byte) 2);
-    }
-
-    public static void c(ResultReceiver resultReceiver, String str, String str2) {
-        resultReceiver.getClass();
-        Bundle bundle = new Bundle();
-        bundle.putBoolean("FAILURE_RESPONSE", true);
-        bundle.putString("EXCEPTION_TYPE", str);
-        bundle.putString("EXCEPTION_MESSAGE", str2);
-        resultReceiver.send(Integer.MAX_VALUE, bundle);
+    public u23(String str, Bundle bundle, Bundle bundle2, boolean z, Set set) {
+        this.a = str;
+        this.b = bundle;
+        this.c = bundle2;
+        this.d = set;
+        bundle.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", z);
+        bundle2.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", z);
+        bundle.putInt("androidx.credentials.BUNDLE_KEY_TYPE_PRIORITY_VALUE", 100);
+        bundle2.putInt("androidx.credentials.BUNDLE_KEY_TYPE_PRIORITY_VALUE", 100);
     }
 }

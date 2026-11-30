@@ -1,5 +1,5 @@
 package defpackage;
-public final class ks1 implements lg7 {
+public final class ks1 implements oh7 {
     public final cv1 a;
 
     public ks1(cv1 cv1Var) {
@@ -8,6 +8,6 @@ public final class ks1 implements lg7 {
 
     @Override
     public final void a(int i) {
-        this.a.l8(i);
+        this.a.k8(i);
     }
 }

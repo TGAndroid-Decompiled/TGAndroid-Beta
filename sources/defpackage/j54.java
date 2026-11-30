@@ -1,21 +1,13 @@
 package defpackage;
-public final class j54 extends l54 {
-    public final xa1 c;
-    public final n54 d;
+public final class j54 {
+    public final k09 a;
 
-    public j54(n54 n54Var, long j, xa1 xa1Var) {
-        super(j);
-        this.d = n54Var;
-        this.c = xa1Var;
+    public j54(k09 k09Var) {
+        k09Var.getClass();
+        this.a = k09Var;
     }
 
-    @Override
-    public final void run() {
-        this.c.C(this.d);
-    }
-
-    @Override
-    public final String toString() {
-        return super.toString() + this.c;
+    public final void a(nda ndaVar) {
+        ((d9c) ((c9c) this.a.get())).a("FIREBASE_APPQUALITY_SESSION", new z34("json"), new js3(this, (byte) 11)).a(p90.a(ndaVar), new llb((byte) 21));
     }
 }

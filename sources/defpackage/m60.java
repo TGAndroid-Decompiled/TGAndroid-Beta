@@ -1,10 +1,10 @@
 package defpackage;
-public final class m60 implements us7 {
+public final class m60 implements cu7 {
     public static final m60 a = new Object();
-    public static final ob4 b = ob4.c("content");
+    public static final ub4 b = ub4.c("content");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ((vs7) obj2).a(b, ((g90) ((d03) obj)).a);
+        ((du7) obj2).a(b, ((g90) ((e03) obj)).a);
     }
 }

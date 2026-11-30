@@ -1,51 +1,57 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public final class qw7 extends k99 {
-    public v27 c;
-    public Integer d;
-    public sb e;
-    public boolean f;
-    public int h;
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class qw7 implements TextWatcher {
+    public final rw7 a;
 
-    @Override
-    public final boolean D(na9 na9Var) {
-        if (na9Var.b() == 0) {
-            return false;
-        }
-        return this.c.D(na9Var);
+    public qw7(rw7 rw7Var) {
+        this.a = rw7Var;
     }
 
     @Override
-    public final int b() {
-        v27 v27Var = this.c;
-        int K = v27Var.K();
-        v27Var.N0 = K;
-        return K + 1;
+    public final void afterTextChanged(Editable editable) {
+        String obj;
+        boolean z;
+        oj i;
+        long j;
+        if (editable == null) {
+            obj = "";
+        } else {
+            obj = editable.toString();
+        }
+        int indexOf = obj.indexOf(46);
+        if (indexOf >= 0 && (obj.length() - indexOf) - 1 > 2) {
+            editable.delete(indexOf + 3, obj.length());
+            return;
+        }
+        if (!obj.isEmpty() && !".".equals(obj)) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (z) {
+            i = null;
+        } else {
+            i = oj.i(obj, pj.b);
+        }
+        if (!z && i == null) {
+            editable.delete(obj.length() - 1, obj.length());
+            return;
+        }
+        if (z) {
+            j = 0;
+        } else {
+            j = i.b;
+        }
+        this.a.F0(j);
     }
 
     @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return -983904;
-        }
-        return this.c.d(i - 1);
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 
     @Override
-    public final void t(na9 na9Var, int i) {
-        if (i > 0) {
-            this.c.t(na9Var, i - 1);
-        }
-    }
-
-    @Override
-    public final na9 x(ViewGroup viewGroup, int i) {
-        if (i == -983904) {
-            sb sbVar = new sb((byte) 23, viewGroup.getContext(), this);
-            this.e = sbVar;
-            return new na9(sbVar);
-        }
-        return this.c.x(viewGroup, i);
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

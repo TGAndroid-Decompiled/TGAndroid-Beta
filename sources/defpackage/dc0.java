@@ -13,17 +13,17 @@ import android.view.animation.OvershootInterpolator;
 import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.Components.RadialProgress2;
-public abstract class dc0 extends FrameLayout implements ap7 {
+public abstract class dc0 extends FrameLayout implements hq7 {
     public static final int G = 0;
     public ac0 E;
     public boolean F;
     public final OvershootInterpolator a;
-    public final yc b;
+    public final zc b;
     public final vb0 c;
     public final ActionBarPopupWindow$ActionBarPopupWindowLayout d;
     public final wb0 e;
-    public final kqb f;
-    public final k05 h;
+    public final trb f;
+    public final f15 h;
     public AnimatorSet n;
     public boolean r;
     public ec0[] s;
@@ -31,43 +31,43 @@ public abstract class dc0 extends FrameLayout implements ap7 {
     public boolean x;
     public String y;
 
-    public dc0(Context context, kqb kqbVar, wb0 wb0Var) {
+    public dc0(Context context, trb trbVar, wb0 wb0Var) {
         super(context);
         this.a = new OvershootInterpolator(1.02f);
-        k05 k05Var = new k05();
-        this.h = k05Var;
-        ll0 ll0Var = new ll0(k05Var, k05Var, k05Var);
+        f15 f15Var = new f15();
+        this.h = f15Var;
+        ll0 ll0Var = new ll0(f15Var, f15Var, f15Var);
         this.e = wb0Var;
-        this.f = kqbVar;
-        ll0Var.h = new plc(this);
+        this.f = trbVar;
+        ll0Var.h = new xmc(this);
         ll0Var.i = this;
         View view = new View(context);
         this.w = view;
         view.setOnClickListener(new k1(this, (byte) 15));
-        addView(view, que.c(-1.0f, -1));
-        yc ycVar = new yc((byte) 2, context, this);
-        this.b = ycVar;
-        addView(ycVar, que.c(-1.0f, -1));
-        vb0 vb0Var = new vb0(context, kqbVar);
+        addView(view, rwe.c(-1.0f, -1));
+        zc zcVar = new zc((byte) 2, context, this);
+        this.b = zcVar;
+        addView(zcVar, rwe.c(-1.0f, -1));
+        vb0 vb0Var = new vb0(context, trbVar);
         this.c = vb0Var;
-        xi xiVar = pkc.a;
-        vb0Var.setOutlineProvider(new nkc(0, gl.M(12.0f)));
-        vb0Var.setElevation(gl.M(4.0f));
+        yi yiVar = xlc.a;
+        vb0Var.setOutlineProvider(new vlc(0, hl.M(12.0f)));
+        vb0Var.setElevation(hl.M(4.0f));
         vb0Var.setClipToOutline(true);
-        ycVar.addView(vb0Var, que.e(0, 0, 1));
+        zcVar.addView(vb0Var, rwe.e(0, 0, 1));
         if (Build.VERSION.SDK_INT >= 28) {
             vb0Var.setOutlineSpotShadowColor(Integer.MIN_VALUE);
             vb0Var.setOutlineAmbientShadowColor(Integer.MIN_VALUE);
         }
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(2131232583, 0, kqbVar, context);
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(2131232583, 0, trbVar, context);
         this.d = actionBarPopupWindow$ActionBarPopupWindowLayout;
         jl0 c = ll0Var.c(actionBarPopupWindow$ActionBarPopupWindowLayout, null, false);
-        c.q(awd.k(kqbVar));
-        c.r(gl.M(8.0f));
+        c.q(cyd.k(trbVar));
+        c.r(hl.M(8.0f));
         c.S.e = true;
-        c.s(gl.M(12.0f));
+        c.s(hl.M(12.0f));
         actionBarPopupWindow$ActionBarPopupWindowLayout.setBackground(c);
-        ycVar.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, que.h(-2.0f, -2.0f, 8388611));
+        zcVar.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, rwe.h(-2.0f, -2.0f, 8388611));
     }
 
     public final void a(yb0 yb0Var) {
@@ -103,17 +103,17 @@ public abstract class dc0 extends FrameLayout implements ap7 {
                 ac0Var2.a();
             }
         }
-        int i = pdc.t0;
-        io5 io5Var = yb0Var.c;
+        int i = wec.t0;
+        mp5 mp5Var = yb0Var.c;
         String str = yb0Var.e;
-        io5 io5Var2 = yb0Var.a;
-        io5 io5Var3 = yb0Var.b;
+        mp5 mp5Var2 = yb0Var.a;
+        mp5 mp5Var3 = yb0Var.b;
         String str2 = yb0Var.d;
         BitmapDrawable bitmapDrawable = yb0Var.g;
         Object obj = yb0Var.h;
         de0 de0Var = (de0) vb0Var.d;
         de0Var.getImageReceiver().d = i;
-        de0Var.getImageReceiver().Y(io5Var, str, io5Var2, null, io5Var3, str2, bitmapDrawable, 0L, null, obj, 1);
+        de0Var.getImageReceiver().Y(mp5Var, str, mp5Var2, null, mp5Var3, str2, bitmapDrawable, 0L, null, obj, 1);
         de0Var.f();
         ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.d;
         actionBarPopupWindow$ActionBarPopupWindowLayout.d();
@@ -122,7 +122,7 @@ public abstract class dc0 extends FrameLayout implements ap7 {
             ec0[] ec0VarArr = this.s;
             if (i2 < ec0VarArr.length) {
                 ec0 ec0Var = ec0VarArr[i2];
-                String M0 = sc6.M0(ec0Var.b, ec0Var.a);
+                String M0 = xd6.M0(ec0Var.b, ec0Var.a);
                 if (i2 == 0) {
                     z2 = true;
                 } else {
@@ -157,7 +157,7 @@ public abstract class dc0 extends FrameLayout implements ap7 {
         if (z) {
             timeInterpolator = this.a;
         } else {
-            timeInterpolator = t43.h;
+            timeInterpolator = v43.h;
         }
         ofFloat.setInterpolator(timeInterpolator);
         ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
@@ -175,19 +175,19 @@ public abstract class dc0 extends FrameLayout implements ap7 {
                 switch (b) {
                     case 0:
                         ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = dc0Var.d;
-                        yc ycVar = dc0Var.b;
+                        zc zcVar = dc0Var.b;
                         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                         if (!z2) {
                             floatValue = 1.0f - floatValue;
                         }
-                        float a = bwe.a(floatValue, 0.0f, 1.0f);
+                        float a = xxe.a(floatValue, 0.0f, 1.0f);
                         float f = (0.3f * floatValue) + 0.7f;
-                        ycVar.setScaleX(f);
-                        ycVar.setScaleY(f);
-                        ycVar.setAlpha(a);
+                        zcVar.setScaleX(f);
+                        zcVar.setScaleY(f);
+                        zcVar.setAlpha(a);
                         float f2 = 1.0f - floatValue;
-                        dc0Var.c.setTranslationY(gl.M(40.0f) * f2);
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY((-gl.M(70.0f)) * f2);
+                        dc0Var.c.setTranslationY(hl.M(40.0f) * f2);
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY((-hl.M(70.0f)) * f2);
                         float f3 = (floatValue * 0.05f) + 0.95f;
                         actionBarPopupWindow$ActionBarPopupWindowLayout.setScaleX(f3);
                         actionBarPopupWindow$ActionBarPopupWindowLayout.setScaleY(f3);
@@ -219,19 +219,19 @@ public abstract class dc0 extends FrameLayout implements ap7 {
                 switch (b) {
                     case 0:
                         ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = dc0Var.d;
-                        yc ycVar = dc0Var.b;
+                        zc zcVar = dc0Var.b;
                         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                         if (!z2) {
                             floatValue = 1.0f - floatValue;
                         }
-                        float a = bwe.a(floatValue, 0.0f, 1.0f);
+                        float a = xxe.a(floatValue, 0.0f, 1.0f);
                         float f = (0.3f * floatValue) + 0.7f;
-                        ycVar.setScaleX(f);
-                        ycVar.setScaleY(f);
-                        ycVar.setAlpha(a);
+                        zcVar.setScaleX(f);
+                        zcVar.setScaleY(f);
+                        zcVar.setAlpha(a);
                         float f2 = 1.0f - floatValue;
-                        dc0Var.c.setTranslationY(gl.M(40.0f) * f2);
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY((-gl.M(70.0f)) * f2);
+                        dc0Var.c.setTranslationY(hl.M(40.0f) * f2);
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY((-hl.M(70.0f)) * f2);
                         float f3 = (floatValue * 0.05f) + 0.95f;
                         actionBarPopupWindow$ActionBarPopupWindowLayout.setScaleX(f3);
                         actionBarPopupWindow$ActionBarPopupWindowLayout.setScaleY(f3);
@@ -270,11 +270,11 @@ public abstract class dc0 extends FrameLayout implements ap7 {
         boolean z = vb0Var.c;
         RadialProgress2 radialProgress2 = (RadialProgress2) vb0Var.e;
         if (z && !TextUtils.isEmpty(this.y)) {
-            if (i == ep7.Y1) {
+            if (i == lq7.Y1) {
                 if (TextUtils.equals((String) objArr[0], this.y)) {
                     radialProgress2.o(true, 1.0f);
                 }
-            } else if (i == ep7.X1 && TextUtils.equals((String) objArr[0], this.y)) {
+            } else if (i == lq7.X1 && TextUtils.equals((String) objArr[0], this.y)) {
                 radialProgress2.o(true, Math.min(1.0f, ((float) ((Long) objArr[1]).longValue()) / ((float) ((Long) objArr[2]).longValue())));
             }
         }
@@ -306,22 +306,22 @@ public abstract class dc0 extends FrameLayout implements ap7 {
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        ep7.f(pdc.t0).b(this, ep7.Y1);
-        ep7.f(pdc.t0).b(this, ep7.X1);
+        lq7.f(wec.t0).b(this, lq7.Y1);
+        lq7.f(wec.t0).b(this, lq7.X1);
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        ep7.f(pdc.t0).n(this, ep7.Y1);
-        ep7.f(pdc.t0).n(this, ep7.X1);
+        lq7.f(wec.t0).n(this, lq7.Y1);
+        lq7.f(wec.t0).n(this, lq7.X1);
     }
 
     @Override
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
         if (i != 0 && i2 != 0 && this.r) {
             this.w.setBackground(null);
-            gl.d3(new oz(this, (byte) 5));
+            hl.d3(new oz(this, (byte) 5));
         }
         uk0.c(this.h, this);
         ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.d;

@@ -1,6 +1,9 @@
 package defpackage;
-public abstract class wi4 {
-    public static int a() {
-        return 2130968730;
+public final class wi4 extends c4b {
+    public final Throwable b;
+
+    public wi4(Throwable th) {
+        super(Integer.MAX_VALUE);
+        this.b = th;
     }
 }

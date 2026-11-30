@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class sh1 implements gfc {
+public final class sh1 implements ngc {
     public final byte a;
     public final wh1 b;
 
@@ -19,20 +19,20 @@ public final class sh1 implements gfc {
         View view = (View) obj;
         switch (b) {
             case 0:
-                if (view instanceof ptb) {
-                    view.setBackgroundColor(pqb.v0(pqb.i5, wh1Var.b));
+                if (view instanceof xub) {
+                    view.setBackgroundColor(xrb.v0(xrb.i5, wh1Var.b));
                     return;
                 }
                 return;
             default:
-                if (view instanceof ptb) {
-                    ptb ptbVar = (ptb) view;
-                    if (ptbVar.H.a.b) {
+                if (view instanceof xub) {
+                    xub xubVar = (xub) view;
+                    if (xubVar.H.a.b) {
                         wallPaper = null;
                     } else {
                         wallPaper = wh1Var.w;
                     }
-                    ptbVar.setFallbackWallpaper(wallPaper);
+                    xubVar.setFallbackWallpaper(wallPaper);
                     return;
                 }
                 return;

@@ -1,53 +1,78 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class qt3 {
-    public final byte a;
-    public final Object b;
+import android.hardware.Sensor;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.media.AudioManager;
+import android.os.PowerManager;
+import org.telegram.messenger.a;
+public final class qt3 implements SensorEventListener {
+    public byte E;
+    public int F;
+    public int G;
+    public long H;
+    public boolean J;
+    public boolean K;
+    public float M;
+    public final SensorManager a;
+    public final AudioManager b;
+    public final Sensor c;
+    public final Sensor d;
+    public final Sensor e;
+    public final Sensor f;
+    public final PowerManager.WakeLock h;
+    public boolean n;
+    public boolean r;
+    public jjc s;
+    public boolean w;
+    public long x;
+    public int y;
+    public long I = 0;
+    public float L = -100.0f;
+    public final float[] N = new float[3];
+    public final float[] O = new float[3];
+    public final float[] P = new float[3];
 
-    public qt3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public qt3() {
+        SensorManager sensorManager = (SensorManager) a.b.getSystemService("sensor");
+        this.a = sensorManager;
+        this.c = sensorManager.getDefaultSensor(8);
+        Sensor defaultSensor = sensorManager.getDefaultSensor(10);
+        this.e = defaultSensor;
+        Sensor defaultSensor2 = sensorManager.getDefaultSensor(9);
+        this.f = defaultSensor2;
+        if (defaultSensor == null || defaultSensor2 == null) {
+            if (g11.a) {
+                ed4.b("gravity or linear sensor not found");
+            }
+            this.d = sensorManager.getDefaultSensor(1);
+            this.e = null;
+            this.f = null;
+        }
+        this.h = ((PowerManager) a.b.getSystemService("power")).newWakeLock(32, "telegram:proximity_lock2");
+        this.b = (AudioManager) a.b.getSystemService("audio");
     }
 
-    public final void a(int i, boolean z) {
-        va vaVar;
-        byte b = this.a;
-        int i2 = 1;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = ((st3) obj).b;
-                int size = arrayList.size();
-                int i3 = 0;
-                while (i3 < size) {
-                    Object obj2 = arrayList.get(i3);
-                    i3++;
-                    ((qt3) obj2).a(i, z);
-                }
-                return;
-            case 1:
-                sz4 sz4Var = (sz4) obj;
-                sz4Var.h++;
-                int i4 = sz4Var.j;
-                if (!z) {
-                    i2 = -1;
-                }
-                sz4Var.j = i4 + i2;
-                return;
-            case 2:
-                ((Runnable) obj).run();
-                return;
-            default:
-                otc otcVar = (otc) obj;
-                pxa pxaVar = otcVar.w;
-                if ((i == 1 || i == 3) && (vaVar = otcVar.a) != null) {
-                    otcVar.s = z;
-                    vaVar.removeCallbacks(pxaVar);
-                    pxaVar.run();
-                    return;
-                }
-                return;
+    public final void a() {
+        int i;
+        jjc jjcVar = this.s;
+        if (jjcVar == null) {
+            return;
         }
+        if (this.r) {
+            i = 0;
+        } else {
+            i = 3;
+        }
+        jjcVar.w0(i);
+    }
+
+    @Override
+    public final void onSensorChanged(android.hardware.SensorEvent r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qt3.onSensorChanged(android.hardware.SensorEvent):void");
+    }
+
+    @Override
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

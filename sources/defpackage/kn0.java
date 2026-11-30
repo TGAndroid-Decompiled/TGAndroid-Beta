@@ -34,43 +34,43 @@ public final class kn0 implements Comparator {
                 }
                 return collator.compare(str2, str3);
             case 2:
-                rv2 rv2Var = (rv2) obj;
-                rv2 rv2Var2 = (rv2) obj2;
-                String str4 = rv2Var.i;
+                tv2 tv2Var = (tv2) obj;
+                tv2 tv2Var2 = (tv2) obj2;
+                String str4 = tv2Var.i;
                 if (str4.length() == 0) {
-                    str4 = rv2Var.j;
+                    str4 = tv2Var.j;
                 }
-                String str5 = rv2Var2.i;
+                String str5 = tv2Var2.i;
                 if (str5.length() == 0) {
-                    str5 = rv2Var2.j;
+                    str5 = tv2Var2.j;
                 }
                 return collator.compare(str4, str5);
             case 3:
                 String str6 = "";
                 if (obj instanceof TLRPC.User) {
                     TLRPC.User user = (TLRPC.User) obj;
-                    str = uv2.m(0, user.first_name, user.last_name);
-                } else if (!(obj instanceof rv2)) {
+                    str = wv2.m(0, user.first_name, user.last_name);
+                } else if (!(obj instanceof tv2)) {
                     str = "";
                 } else {
-                    rv2 rv2Var3 = (rv2) obj;
-                    TLRPC.User user2 = rv2Var3.m;
+                    tv2 tv2Var3 = (tv2) obj;
+                    TLRPC.User user2 = tv2Var3.m;
                     if (user2 != null) {
-                        str = uv2.m(0, user2.first_name, user2.last_name);
+                        str = wv2.m(0, user2.first_name, user2.last_name);
                     } else {
-                        str = uv2.m(0, rv2Var3.i, rv2Var3.j);
+                        str = wv2.m(0, tv2Var3.i, tv2Var3.j);
                     }
                 }
                 if (obj2 instanceof TLRPC.User) {
                     TLRPC.User user3 = (TLRPC.User) obj2;
-                    str6 = uv2.m(0, user3.first_name, user3.last_name);
-                } else if (obj2 instanceof rv2) {
-                    rv2 rv2Var4 = (rv2) obj2;
-                    TLRPC.User user4 = rv2Var4.m;
+                    str6 = wv2.m(0, user3.first_name, user3.last_name);
+                } else if (obj2 instanceof tv2) {
+                    tv2 tv2Var4 = (tv2) obj2;
+                    TLRPC.User user4 = tv2Var4.m;
                     if (user4 != null) {
-                        m = uv2.m(0, user4.first_name, user4.last_name);
+                        m = wv2.m(0, user4.first_name, user4.last_name);
                     } else {
-                        m = uv2.m(0, rv2Var4.i, rv2Var4.j);
+                        m = wv2.m(0, tv2Var4.i, tv2Var4.j);
                     }
                     str6 = m;
                 }

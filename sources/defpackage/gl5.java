@@ -1,49 +1,17 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.Parcel;
-public final class gl5 implements il5 {
-    public IBinder a;
+import java.nio.charset.Charset;
+public enum gl5 {
+    ISO_8859_1(Charset.forName("ISO-8859-1"), 1),
+    UTF_16(Charset.forName("UTF-16"), 2),
+    UTF_16BE(Charset.forName("UTF-16BE"), 2),
+    UTF_8(Charset.forName("UTF-8"), 1);
+    
+    public final Charset a;
+    public final byte b;
 
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
-    }
-
-    @Override
-    public final void g(int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
-            obtain.writeInt(i);
-            this.a.transact(9, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final void i(int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
-            obtain.writeInt(i);
-            this.a.transact(12, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final void j(uh8 uh8Var) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
-            obtain.writeInt(1);
-            uh8Var.writeToParcel(obtain, 0);
-            this.a.transact(3, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
+    gl5(Charset charset, int i) {
+        this.a = charset;
+        this.b = i;
     }
 }

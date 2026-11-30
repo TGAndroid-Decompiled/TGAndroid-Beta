@@ -22,7 +22,7 @@ public final class gt implements ValueAnimator.AnimatorUpdateListener {
             default:
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 oVar.a1 = floatValue;
-                oVar.r0.setTranslationY(((1.0f - floatValue) * gl.M(51.0f)) + oVar.q0);
+                oVar.r0.setTranslationY(((1.0f - floatValue) * hl.M(51.0f)) + oVar.q0);
                 return;
         }
     }

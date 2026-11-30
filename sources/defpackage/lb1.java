@@ -14,7 +14,7 @@ public final class lb1 extends AnimatorListenerAdapter {
     public final byte a;
     public final Object b;
 
-    public lb1(w32 w32Var, y99 y99Var) {
+    public lb1(w32 w32Var, fb9 fb9Var) {
         this.a = (byte) 26;
         this.b = w32Var;
     }
@@ -23,7 +23,7 @@ public final class lb1 extends AnimatorListenerAdapter {
     public final void onAnimationCancel(Animator animator) {
         switch (this.a) {
             case 17:
-                ((q52) this.b).a.P = null;
+                ((r52) this.b).a.P = null;
                 return;
             default:
                 super.onAnimationCancel(animator);
@@ -97,7 +97,7 @@ public final class lb1 extends AnimatorListenerAdapter {
                 if (view != null && view.getVisibility() == 0) {
                     pr1Var.v2.setTranslationY(((1.0f - pr1Var.getTopViewEnterProgress()) * pr1Var.v2.getLayoutParams().height) + pr1Var.I2);
                 }
-                pr1Var.b8.N9 = null;
+                pr1Var.b8.O9 = null;
                 return;
             case 7:
                 jt1 jt1Var = (jt1) ((v5) obj).c;
@@ -113,15 +113,15 @@ public final class lb1 extends AnimatorListenerAdapter {
                 jt1 jt1Var2 = (jt1) obj;
                 lt1 lt1Var = jt1Var2.c;
                 ArrayList arrayList = lt1Var.R.F6;
-                ec2 ec2Var = jt1Var2.b;
-                arrayList.remove(ec2Var);
+                fc2 fc2Var = jt1Var2.b;
+                arrayList.remove(fc2Var);
                 View view2 = lt1Var.R.fragmentView;
                 if (view2 != null) {
                     view2.invalidate();
                     lt1Var.R.A0.invalidate();
                 }
-                ec2Var.setAlpha(1.0f);
-                ec2Var.getTransitionParams().y0 = false;
+                fc2Var.setAlpha(1.0f);
+                fc2Var.getTransitionParams().y0 = false;
                 return;
             case 9:
                 ((ay1) obj).f.c0.setVisibility(8);
@@ -174,7 +174,7 @@ public final class lb1 extends AnimatorListenerAdapter {
                 z32Var2.J = null;
                 return;
             case 17:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((q52) obj).a;
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((r52) obj).a;
                 if (animator.equals(chatAttachAlertPhotoLayout.P)) {
                     chatAttachAlertPhotoLayout.d0 = true;
                     chatAttachAlertPhotoLayout.P = null;
@@ -182,78 +182,78 @@ public final class lb1 extends AnimatorListenerAdapter {
                 }
                 return;
             case 18:
-                h62 h62Var = (h62) obj;
-                i62 i62Var = h62Var.Q;
-                i62Var.K = null;
-                i62Var.L = false;
-                h62Var.invalidate();
+                i62 i62Var = (i62) obj;
+                j62 j62Var = i62Var.Q;
+                j62Var.K = null;
+                j62Var.L = false;
+                i62Var.invalidate();
                 return;
             case 19:
-                f62 f62Var = (f62) obj;
-                f62Var.b.R = true;
-                f62Var.O.z.invalidate();
+                g62 g62Var = (g62) obj;
+                g62Var.b.R = true;
+                g62Var.O.z.invalidate();
                 return;
             case 20:
-                ((z82) obj).w.setVisibility(4);
+                ((a92) obj).w.setVisibility(4);
                 return;
             case 21:
-                s57 s57Var = (s57) obj;
-                s57Var.j = false;
-                s57Var.i = false;
+                u67 u67Var = (u67) obj;
+                u67Var.j = false;
+                u67Var.i = false;
                 return;
             case 22:
-                id2 id2Var = (id2) obj;
-                id2Var.M = 0.0f;
-                id2Var.L = 1.0f;
-                yq1 yq1Var = id2Var.b0;
+                jd2 jd2Var = (jd2) obj;
+                jd2Var.M = 0.0f;
+                jd2Var.L = 1.0f;
+                yq1 yq1Var = jd2Var.b0;
                 if (yq1Var != null) {
                     yq1Var.invalidate();
                 }
-                id2Var.U.invalidate();
-                io1 io1Var = id2Var.Z;
+                jd2Var.U.invalidate();
+                io1 io1Var = jd2Var.Z;
                 if (io1Var != null) {
                     io1Var.run();
-                    id2Var.Z = null;
+                    jd2Var.Z = null;
                     return;
                 }
                 return;
             case 23:
-                fe2 fe2Var = (fe2) obj;
-                fe2Var.setVisibility(8);
-                de2 de2Var = fe2Var.b;
-                if (de2Var != null) {
-                    fe2Var.removeView(de2Var);
-                    fe2Var.b = null;
+                ge2 ge2Var = (ge2) obj;
+                ge2Var.setVisibility(8);
+                ee2 ee2Var = ge2Var.b;
+                if (ee2Var != null) {
+                    ge2Var.removeView(ee2Var);
+                    ge2Var.b = null;
                 }
-                fe2Var.e = null;
+                ge2Var.e = null;
                 return;
             case 24:
-                xe2 xe2Var = (xe2) obj;
-                jtb jtbVar = xe2Var.K1;
-                if (jtbVar != null) {
-                    if (jtbVar.getParent() != null) {
-                        ((ViewGroup) xe2Var.K1.getParent()).removeView(xe2Var.K1);
+                ye2 ye2Var = (ye2) obj;
+                rub rubVar = ye2Var.K1;
+                if (rubVar != null) {
+                    if (rubVar.getParent() != null) {
+                        ((ViewGroup) ye2Var.K1.getParent()).removeView(ye2Var.K1);
                     }
-                    xe2Var.K1 = null;
+                    ye2Var.K1 = null;
                 }
-                xe2Var.M1 = null;
+                ye2Var.M1 = null;
                 super.onAnimationEnd(animator);
                 return;
             case 25:
-                jtb jtbVar2 = (jtb) obj;
-                jtbVar2.c = null;
-                jtbVar2.a.setShader(null);
-                jtbVar2.n = null;
-                jtbVar2.r = null;
-                jtbVar2.setImageDrawable(null);
-                gl.C2(jtbVar2);
+                rub rubVar2 = (rub) obj;
+                rubVar2.c = null;
+                rubVar2.a.setShader(null);
+                rubVar2.n = null;
+                rubVar2.r = null;
+                rubVar2.setImageDrawable(null);
+                hl.C2(rubVar2);
                 return;
             case 26:
                 w32 w32Var = (w32) obj;
-                pl4 pl4Var = w32Var.b;
-                pl4Var.setAlpha(1.0f);
-                y99.w0(pl4Var);
-                ((kg2) w32Var.d).c.removeView(pl4Var);
+                ul4 ul4Var = w32Var.b;
+                ul4Var.setAlpha(1.0f);
+                fb9.w0(ul4Var);
+                ((lg2) w32Var.d).c.removeView(ul4Var);
                 return;
             case 27:
                 CheckBox checkBox = (CheckBox) obj;
@@ -276,26 +276,26 @@ public final class lb1 extends AnimatorListenerAdapter {
                 }
                 return;
             default:
-                sl2 sl2Var = (sl2) obj;
-                sl2Var.l = 1.0f;
-                tl2 tl2Var = sl2Var.p;
-                if (tl2Var.n.contains(sl2Var)) {
-                    sl2Var.c.K();
-                    rl2 rl2Var = sl2Var.d;
-                    if (rl2Var != null) {
-                        rl2Var.pause();
-                        sl2Var.d.release(null);
-                        sl2Var.d = null;
+                tl2 tl2Var = (tl2) obj;
+                tl2Var.l = 1.0f;
+                ul2 ul2Var = tl2Var.p;
+                if (ul2Var.n.contains(tl2Var)) {
+                    tl2Var.c.K();
+                    sl2 sl2Var = tl2Var.d;
+                    if (sl2Var != null) {
+                        sl2Var.pause();
+                        tl2Var.d.release(null);
+                        tl2Var.d = null;
                     }
-                    TextureView textureView = sl2Var.e;
+                    TextureView textureView = tl2Var.e;
                     if (textureView != null) {
-                        gl.C2(textureView);
-                        sl2Var.e = null;
+                        hl.C2(textureView);
+                        tl2Var.e = null;
                     }
-                    sl2Var.f = false;
-                    tl2Var.n.remove(sl2Var);
+                    tl2Var.f = false;
+                    ul2Var.n.remove(tl2Var);
                 }
-                tl2Var.invalidate();
+                ul2Var.invalidate();
                 return;
         }
     }

@@ -39,13 +39,13 @@ public final class b31 extends ClickableSpan {
                 return;
             case 4:
                 m42 m42Var = (m42) obj;
-                otc.K0(m42Var.n, m42Var.a, m42Var.getContext());
+                zuc.N0(m42Var.n, m42Var.a, m42Var.getContext());
                 return;
             case 5:
-                ta5 ta5Var = (ta5) obj;
-                qa5 qa5Var = ta5Var.J;
-                if (qa5Var != null && (groupCallMessage = ta5Var.I) != null) {
-                    ((l85) qa5Var).a(groupCallMessage);
+                yb5 yb5Var = (yb5) obj;
+                vb5 vb5Var = yb5Var.J;
+                if (vb5Var != null && (groupCallMessage = yb5Var.I) != null) {
+                    ((p95) vb5Var).a(groupCallMessage);
                     return;
                 }
                 return;
@@ -53,20 +53,24 @@ public final class b31 extends ClickableSpan {
                 ((ActionBarLayout) ((LaunchActivity) obj).N()).S(new PremiumPreviewFragment(0, "gift"));
                 return;
             case 7:
-                o56 o56Var = ((g56) obj).c;
-                dn0.E0(o56Var.r1, o56Var.J0, o56Var.V1, null);
+                s66 s66Var = ((k66) obj).c;
+                dn0.E0(s66Var.r1, s66Var.J0, s66Var.V1, null);
                 return;
             case 8:
-                ((hh6) obj).p(false);
+                ((mi6) obj).p(false);
                 return;
             case 9:
                 return;
             case 10:
-                ((zdb) obj).S1.T();
+                ((gfb) obj).S1.T();
+                return;
+            case 11:
+                kyc kycVar = (kyc) obj;
+                zuc.N0(kyc.d0(kycVar), kycVar.getResourceProvider(), kycVar.getParentActivity());
                 return;
             default:
-                zwc zwcVar = (zwc) obj;
-                otc.K0(zwc.c0(zwcVar), zwcVar.getResourceProvider(), zwcVar.getParentActivity());
+                azc azcVar = (azc) obj;
+                zuc.N0(azc.c0(azcVar), azcVar.getResourceProvider(), azcVar.getParentActivity());
                 return;
         }
     }
@@ -93,7 +97,7 @@ public final class b31 extends ClickableSpan {
                 textPaint.setUnderlineText(false);
                 return;
             case 4:
-                textPaint.setColor(pqb.v0(pqb.Fi, ((m42) obj).a));
+                textPaint.setColor(xrb.v0(xrb.Fi, ((m42) obj).a));
                 textPaint.setUnderlineText(false);
                 return;
             case 5:
@@ -105,10 +109,10 @@ public final class b31 extends ClickableSpan {
             case 7:
                 super.updateDrawState(textPaint);
                 textPaint.setUnderlineText(false);
-                int i = pqb.Xc;
-                o56 o56Var = ((g56) obj).c;
-                int i2 = o56.R2;
-                textPaint.setColor(pqb.v0(i, o56Var.J0));
+                int i = xrb.Xc;
+                s66 s66Var = ((k66) obj).c;
+                int i2 = s66.R2;
+                textPaint.setColor(xrb.v0(i, s66Var.J0));
                 return;
             case 8:
                 super.updateDrawState(textPaint);
@@ -117,7 +121,7 @@ public final class b31 extends ClickableSpan {
             case 9:
                 super.updateDrawState(textPaint);
                 textPaint.setUnderlineText(false);
-                Integer num = ((on8) obj).p2;
+                Integer num = ((wo8) obj).p2;
                 if (num != null) {
                     textPaint.setColor(num.intValue());
                     return;
@@ -126,8 +130,12 @@ public final class b31 extends ClickableSpan {
             case 10:
                 textPaint.setUnderlineText(false);
                 return;
+            case 11:
+                textPaint.setColor(((kyc) obj).getThemedColor(xrb.Fi));
+                textPaint.setUnderlineText(false);
+                return;
             default:
-                textPaint.setColor(((zwc) obj).getThemedColor(pqb.Fi));
+                textPaint.setColor(((azc) obj).getThemedColor(xrb.Fi));
                 textPaint.setUnderlineText(false);
                 return;
         }

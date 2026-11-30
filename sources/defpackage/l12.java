@@ -15,25 +15,25 @@ public final class l12 extends n12 {
         setFocusable(true);
         setFocusableInTouchMode(true);
         int i = s12.G4;
-        kqb kqbVar = s12Var.J0;
-        r05 r05Var = new r05(context);
-        r05Var.d = kqbVar;
-        r05Var.R = true;
-        TextView textView = r05Var.a;
+        trb trbVar = s12Var.J0;
+        m15 m15Var = new m15(context);
+        m15Var.d = trbVar;
+        m15Var.R = true;
+        TextView textView = m15Var.a;
         textView.setTextSize(1, 11.0f);
-        textView.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
-        r05Var.b.setVisibility(8);
-        r05Var.b(false);
+        textView.setPadding(hl.M(8.0f), 0, hl.M(8.0f), 0);
+        m15Var.b.setVisibility(8);
+        m15Var.b(false);
         de0 de0Var = new de0(context);
-        r05Var.c = de0Var;
-        r05Var.addView(de0Var, que.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
-        r05Var.x = pqb.v0(pqb.Tl, kqbVar);
-        r05Var.s = pqb.v0(pqb.Rl, kqbVar);
-        r05Var.w = pqb.v0(pqb.Sl, kqbVar);
-        r05Var.a();
-        this.a = r05Var;
-        r05Var.getBackupImageView().a.h1 = new rm0((byte) 29);
-        addView(this.a, que.c(-1.0f, -1));
+        m15Var.c = de0Var;
+        m15Var.addView(de0Var, rwe.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        m15Var.x = xrb.v0(xrb.Tl, trbVar);
+        m15Var.s = xrb.v0(xrb.Rl, trbVar);
+        m15Var.w = xrb.v0(xrb.Sl, trbVar);
+        m15Var.a();
+        this.a = m15Var;
+        m15Var.getBackupImageView().a.h1 = new rm0((byte) 29);
+        addView(this.a, rwe.c(-1.0f, -1));
     }
 
     public final void a(boolean z) {
@@ -44,7 +44,7 @@ public final class l12 extends n12 {
             z2 = false;
         }
         this.a.f(z2, z);
-        j49 y = this.a.getBackupImageView().getImageReceiver().y();
+        p59 y = this.a.getBackupImageView().getImageReceiver().y();
         if (z) {
             if (z2 && y != null) {
                 y.F(0);

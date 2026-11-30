@@ -6,8 +6,8 @@ import androidx.appcompat.widget.ContentFrameLayout;
 public final class zo extends ContentFrameLayout {
     public final bp r;
 
-    public zo(bp bpVar, hx2 hx2Var) {
-        super(hx2Var);
+    public zo(bp bpVar, jx2 jx2Var) {
+        super(jx2Var);
         this.r = bpVar;
     }
 
@@ -35,6 +35,6 @@ public final class zo extends ContentFrameLayout {
 
     @Override
     public final void setBackgroundResource(int i) {
-        setBackgroundDrawable(vtd.a(getContext(), i));
+        setBackgroundDrawable(svd.a(getContext(), i));
     }
 }

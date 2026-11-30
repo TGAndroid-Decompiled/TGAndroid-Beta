@@ -1,41 +1,17 @@
 package defpackage;
+public final class i6e implements cu7 {
+    public static final i6e a = new Object();
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.IInterface;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class i6e extends Binder implements IInterface {
-    public final byte a;
-    public final TaskCompletionSource b;
+    static {
+        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)));
+    }
 
-    public i6e(TaskCompletionSource taskCompletionSource, byte b) {
-        this.a = b;
-        switch (b) {
-            case 2:
-                this.b = taskCompletionSource;
-                attachInterface(this, "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverResultCallback");
-                return;
-            default:
-                this.b = taskCompletionSource;
-                attachInterface(this, "com.google.android.gms.fido.fido2.internal.regular.IFido2AppCallbacks");
-                return;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        byte b = this.a;
-        return this;
-    }
-
-    @Override
-    public final boolean onTransact(int r7, android.os.Parcel r8, android.os.Parcel r9, int r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i6e.onTransact(int, android.os.Parcel, android.os.Parcel, int):boolean");
-    }
-
-    public i6e(mb4 mb4Var, TaskCompletionSource taskCompletionSource) {
-        this.a = (byte) 1;
-        this.b = taskCompletionSource;
-        attachInterface(this, "com.google.android.gms.cloudmessaging.internal.IRegisterCallback");
+        throw new ClassCastException();
     }
 }

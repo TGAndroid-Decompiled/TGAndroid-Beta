@@ -24,7 +24,7 @@ public final class vx0 {
             i2 = (int) zx0Var.H;
         }
         int i3 = (int) (i2 * f);
-        int M = gl.M(10.0f) * Math.min(1, i3 / gl.M(60.0f));
+        int M = hl.M(10.0f) * Math.min(1, i3 / hl.M(60.0f));
         if (i3 <= 0) {
             return;
         }
@@ -46,7 +46,7 @@ public final class vx0 {
         Paint paint = this.e;
         paint.setAlpha(0);
         if (z) {
-            paint.setShadowLayer(gl.M(2.0f), 0.0f, gl.M(1.0f), 268435456);
+            paint.setShadowLayer(hl.M(2.0f), 0.0f, hl.M(1.0f), 268435456);
             canvas.drawPath(this.d, paint);
         }
         canvas.clipPath(this.d);

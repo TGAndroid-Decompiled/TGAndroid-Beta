@@ -1,68 +1,57 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class d66 implements Iterator {
-    public final CharSequence a;
-    public byte b;
-    public int c;
-    public int d;
-    public int e;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class d66 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public d66(CharSequence charSequence) {
-        this.a = charSequence;
+    public d66(int i, TLRPC.TL_error tL_error, e eVar, TLRPC.TL_payments_assignPlayMarketTransaction tL_payments_assignPlayMarketTransaction) {
+        this.a = (byte) 20;
+        this.b = i;
+        this.c = tL_error;
+        this.d = eVar;
+        this.e = tL_payments_assignPlayMarketTransaction;
     }
 
     @Override
-    public final boolean hasNext() {
-        int i;
-        byte b = this.b;
-        if (b != 0) {
-            if (b != 1) {
-                return false;
-            }
-            return true;
-        }
-        int i2 = 2;
-        if (this.e < 0) {
-            this.b = (byte) 2;
-            return false;
-        }
-        CharSequence charSequence = this.a;
-        int length = charSequence.length();
-        int length2 = charSequence.length();
-        for (int i3 = this.c; i3 < length2; i3++) {
-            char charAt = charSequence.charAt(i3);
-            if (charAt == '\n' || charAt == '\r') {
-                i2 = (charAt == '\r' && (i = i3 + 1) < charSequence.length() && charSequence.charAt(i) == '\n') ? 1 : 1;
-                length = i3;
-                this.b = (byte) 1;
-                this.e = i2;
-                this.d = length;
-                return true;
-            }
-        }
-        i2 = -1;
-        this.b = (byte) 1;
-        this.e = i2;
-        this.d = length;
-        return true;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d66.run():void");
     }
 
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            this.b = (byte) 0;
-            int i = this.d;
-            int i2 = this.c;
-            this.c = this.e + i;
-            return this.a.subSequence(i2, i).toString();
-        }
-        kr5.n();
-        return null;
+    public d66(qga qgaVar, mga mgaVar, int i, ArrayList arrayList) {
+        this.a = (byte) 27;
+        this.c = qgaVar;
+        this.e = mgaVar;
+        this.b = i;
+        this.d = arrayList;
     }
 
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public d66(Object obj, int i, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
+        this.e = obj3;
+    }
+
+    public d66(Object obj, Object obj2, int i, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
+        this.e = obj3;
+    }
+
+    public d66(Object obj, Object obj2, Object obj3, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = i;
     }
 }

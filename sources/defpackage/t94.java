@@ -1,20 +1,91 @@
 package defpackage;
-public final class t94 {
-    public final byte a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public final byte e;
 
-    public t94(int i, int i2, String str, String str2) {
-        this.a = (byte) 1;
-        this.b = i;
-        this.c = str;
-        this.d = str2;
-        this.e = i2;
+import android.content.Context;
+public final class t94 extends ku4 {
+    public final byte j0;
+
+    public t94(ep8 ep8Var, Context context, int i, int i2, Context context2) {
+        super(context, i, i2);
+        this.j0 = (byte) 4;
     }
 
-    public t94(int i) {
-        this.a = i;
+    @Override
+    public final void g() {
+        switch (this.j0) {
+            case 4:
+                boolean z = g11.a;
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void n() {
+        switch (this.j0) {
+            case 5:
+                return;
+            default:
+                super.n();
+                return;
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        switch (this.j0) {
+            case 0:
+                super.onAttachedToWindow();
+                setPaused(false);
+                return;
+            case 1:
+                super.onAttachedToWindow();
+                setPaused(false);
+                return;
+            case 2:
+                super.onAttachedToWindow();
+                setPaused(false);
+                return;
+            case 3:
+                super.onAttachedToWindow();
+                setPaused(false);
+                return;
+            default:
+                super.onAttachedToWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        switch (this.j0) {
+            case 0:
+                super.onDetachedFromWindow();
+                setPaused(true);
+                return;
+            case 1:
+                super.onDetachedFromWindow();
+                setPaused(true);
+                return;
+            case 2:
+                super.onDetachedFromWindow();
+                setPaused(true);
+                return;
+            case 3:
+                super.onDetachedFromWindow();
+                setPaused(true);
+                return;
+            default:
+                super.onDetachedFromWindow();
+                return;
+        }
+    }
+
+    public t94(Context context, int i, int i2, byte b) {
+        super(context, i, i2);
+        this.j0 = b;
+    }
+
+    private final void p() {
     }
 }

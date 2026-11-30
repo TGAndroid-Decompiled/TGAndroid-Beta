@@ -1,18 +1,17 @@
 package defpackage;
+public final class lxe implements cu7 {
+    public static final lxe a = new Object();
 
-import com.google.android.gms.cast.framework.media.internal.ResourceProvider;
-import java.lang.reflect.InvocationTargetException;
-import java.util.Map;
-public abstract class lxe {
-    public static int a(String str) {
-        try {
-            Map map = ResourceProvider.a;
-            Integer num = (Integer) ResourceProvider.class.getMethod("findResourceByName", String.class).invoke(null, str);
-            if (num != null) {
-                return num.intValue();
-            }
-        } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
+    static {
+        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
-        return 0;
+        throw new ClassCastException();
     }
 }

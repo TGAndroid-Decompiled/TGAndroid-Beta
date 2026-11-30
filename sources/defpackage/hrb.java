@@ -1,67 +1,50 @@
 package defpackage;
+public final class hrb implements ngc {
+    public final byte a;
+    public final boolean b;
+    public final String c;
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import java.lang.ref.WeakReference;
-public final class hrb {
-    public int a;
-    public int b = -1;
-    public byte c;
-    public float d;
-    public WeakReference e;
-    public kqb f;
-    public int g;
-    public PorterDuff.Mode h;
-    public PorterDuffColorFilter i;
-    public WeakReference j;
-    public boolean k;
-    public byte l;
-    public boolean m;
-    public krb n;
-    public lrb o;
-
-    public final boolean a() {
-        WeakReference weakReference = this.e;
-        if (weakReference != null && weakReference.get() == null) {
-            return true;
-        }
-        return false;
+    public hrb(boolean z, String str, byte b) {
+        this.a = b;
+        this.b = z;
+        this.c = str;
     }
 
-    public final int b() {
-        int i = this.a;
-        int i2 = this.b;
-        byte b = this.c;
-        float f = this.d;
-        kqb kqbVar = this.f;
-        if (kqbVar == null) {
-            WeakReference weakReference = this.e;
-            if (weakReference != null) {
-                kqbVar = (kqb) weakReference.get();
-            } else {
-                kqbVar = null;
-            }
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        vrb vrbVar = null;
+        srb srbVar = null;
+        String str = this.c;
+        boolean z = this.b;
+        nzc nzcVar = (nzc) obj;
+        switch (b) {
+            case 0:
+                if (nzcVar != null && z && xrb.Dm.add(str)) {
+                    wrb wrbVar = xrb.I;
+                    if (wrbVar != null) {
+                        vrbVar = wrbVar.i(false);
+                    }
+                    if (vrbVar != null && str.equals(vrbVar.o)) {
+                        xrb.s1(true);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                if (nzcVar != null && z && xrb.Dm.add(str)) {
+                    wrb wrbVar2 = xrb.I;
+                    if (wrbVar2 != null) {
+                        srbVar = wrbVar2.j0;
+                    }
+                    if (srbVar != null && str.equals(srbVar.c)) {
+                        xrb.s1(true);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        return nrb.P(i, i2, b, f, kqbVar);
-    }
-
-    public final void c(int i, int i2, int i3, float f, kqb kqbVar) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = f;
-        if (kqbVar == null) {
-            this.e = null;
-            this.f = null;
-            return;
-        }
-        Class<?> cls = kqbVar.getClass();
-        if (!cls.isSynthetic() && !cls.getName().contains("$$Lambda") && !cls.getName().contains("$$ExternalSynthetic")) {
-            this.e = new WeakReference(kqbVar);
-            this.f = null;
-            return;
-        }
-        this.e = null;
-        this.f = kqbVar;
     }
 }

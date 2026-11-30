@@ -1,13 +1,14 @@
 package defpackage;
-public final class mue {
-    public final byte a;
-    public final Object b;
+public abstract class mue {
+    public static final due a = new Object();
+    public static final due b;
 
-    public mue(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    private final void a(int i) {
+    static {
+        due dueVar = null;
+        try {
+            dueVar = (due) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
+        b = dueVar;
     }
 }

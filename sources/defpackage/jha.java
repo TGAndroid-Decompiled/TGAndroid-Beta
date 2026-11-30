@@ -1,68 +1,77 @@
 package defpackage;
 
+import android.text.Editable;
 import android.text.TextUtils;
-import org.telegram.tgnet.SerializedData;
-public final class jha {
-    public pz8 a;
-    public long b;
-    public boolean c;
-    public boolean d;
-    public long e;
+import android.text.TextWatcher;
+public final class jha implements TextWatcher {
+    public final byte a;
+    public final dia b;
 
-    public jha(pz8 pz8Var) {
-        this.a = pz8Var;
+    public jha(dia diaVar, byte b) {
+        this.a = b;
+        this.b = diaVar;
     }
 
-    public static jha a(int i, SerializedData serializedData) {
-        long j;
-        long j2;
-        p76 a = pz8.a();
-        boolean z = false;
-        String readString = serializedData.readString(false);
-        String str = "";
-        if (readString == null) {
-            readString = "";
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        switch (this.a) {
+            case 0:
+                hl.d3(new q0a(this, (byte) 19));
+                return;
+            default:
+                dia diaVar = this.b;
+                wha whaVar = diaVar.F1;
+                u6b u6bVar = diaVar.L1;
+                tr4 tr4Var = diaVar.t2;
+                if (!TextUtils.isEmpty(tr4Var.r.getText())) {
+                    diaVar.E0(false);
+                }
+                if (diaVar.v2) {
+                    String obj = tr4Var.r.getText().toString();
+                    if (obj.length() != 0) {
+                        if (u6bVar != null) {
+                            u6bVar.d.setText(xd6.M0(2131747890, null));
+                        }
+                    } else if (diaVar.A1.getAdapter() != whaVar) {
+                        int I0 = diaVar.I0();
+                        u6bVar.d.setText(xd6.M0(2131747890, null));
+                        u6bVar.e(false, true);
+                        diaVar.E0(false);
+                        whaVar.f();
+                        if (I0 > 0) {
+                            diaVar.C1.g1(0, -I0);
+                        }
+                    }
+                    aia aiaVar = diaVar.H1;
+                    if (aiaVar != null) {
+                        aiaVar.E(obj);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        a.c = readString;
-        a.b = serializedData.readInt32(false);
-        String readString2 = serializedData.readString(false);
-        if (readString2 == null) {
-            readString2 = "";
-        }
-        a.d = readString2;
-        String readString3 = serializedData.readString(false);
-        if (readString3 == null) {
-            readString3 = "";
-        }
-        a.e = readString3;
-        String readString4 = serializedData.readString(false);
-        if (readString4 != null) {
-            str = readString4;
-        }
-        a.f = str;
-        int i2 = 2;
-        if (i >= 2) {
-            j = serializedData.readInt64(false);
-            j2 = serializedData.readInt64(false);
-        } else {
-            j = 0;
-            j2 = 0;
-        }
-        if (i >= 3) {
-            a.o(pz8.f(serializedData.readInt32(false)));
-        } else {
-            if (TextUtils.isEmpty(readString4)) {
-                i2 = 1;
-            }
-            a.o(i2);
-        }
-        jha jhaVar = new jha(a.c());
-        jhaVar.e = j2;
-        jhaVar.b = j;
-        if (j > 0) {
-            z = true;
-        }
-        jhaVar.d = z;
-        return jhaVar;
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

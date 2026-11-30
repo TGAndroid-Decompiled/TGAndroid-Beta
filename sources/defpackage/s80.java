@@ -28,7 +28,7 @@ public final class s80 {
         if (this.d == null) {
             sb.append(" device");
         }
-        wtb.i(ks2.o("Missing required properties:", sb));
+        llb.g(ls2.n("Missing required properties:", sb));
         return null;
     }
 }

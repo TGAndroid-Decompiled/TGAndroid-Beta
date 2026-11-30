@@ -1,22 +1,31 @@
 package defpackage;
 
-import android.os.Build;
-import java.lang.reflect.Method;
+import android.content.Context;
+import com.google.android.datatransport.cct.CctBackendFactory;
+import java.util.HashMap;
 public final class gi7 {
-    public Method a;
-    public Method b;
-    public Method c;
+    public final ao4 a;
+    public final wz6 b;
+    public final HashMap c;
 
-    public gi7(Method method, Method method2, Method method3) {
-        this.a = method;
-        this.b = method2;
-        this.c = method3;
+    public gi7(Context context, wz6 wz6Var) {
+        ao4 ao4Var = new ao4(context, (byte) 9);
+        this.c = new HashMap();
+        this.a = ao4Var;
+        this.b = wz6Var;
     }
 
-    public static void a() {
-        if (Build.VERSION.SDK_INT < 29) {
-            return;
+    public final synchronized b9c a(String str) {
+        if (this.c.containsKey(str)) {
+            return (b9c) this.c.get(str);
         }
-        throw new UnsupportedClassVersionError("This function can only be used for API Level < 29.");
+        CctBackendFactory x = this.a.x(str);
+        if (x == null) {
+            return null;
+        }
+        wz6 wz6Var = this.b;
+        b9c create = x.create(new o90((Context) wz6Var.b, (yj2) wz6Var.c, (yj2) wz6Var.d, str));
+        this.c.put(str, create);
+        return create;
     }
 }

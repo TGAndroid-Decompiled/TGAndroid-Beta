@@ -1,23 +1,21 @@
 package defpackage;
+public final class un4 extends lx2 {
+    public Object a;
+    public int b;
+    public final vz6 c;
+    public vz6 d;
+    public pn4 e;
+    public xv9 f;
 
-import java.io.Serializable;
-public final class un4 implements kn4 {
-    public final byte a = 1;
-    public final kn4 b;
-    public final Serializable c;
-
-    public un4(kn4 kn4Var, xa9 xa9Var) {
-        this.b = kn4Var;
-        this.c = xa9Var;
+    public un4(vz6 vz6Var, kx2 kx2Var) {
+        super(kx2Var);
+        this.c = vz6Var;
     }
 
     @Override
-    public final java.lang.Object c(java.lang.Object r10, defpackage.ix2 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.un4.c(java.lang.Object, ix2):java.lang.Object");
-    }
-
-    public un4(e83 e83Var, kn4 kn4Var) {
-        this.c = e83Var;
-        this.b = kn4Var;
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.b |= Integer.MIN_VALUE;
+        return this.c.j(null, this);
     }
 }

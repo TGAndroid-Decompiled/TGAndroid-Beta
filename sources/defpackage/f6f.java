@@ -1,28 +1,26 @@
 package defpackage;
 
-import org.xmlpull.v1.XmlPullParser;
-public abstract class f6f {
-    public static String a(XmlPullParser xmlPullParser, String str) {
-        int attributeCount = xmlPullParser.getAttributeCount();
-        for (int i = 0; i < attributeCount; i++) {
-            if (xmlPullParser.getAttributeName(i).equals(str)) {
-                return xmlPullParser.getAttributeValue(i);
-            }
-        }
-        return null;
+import android.content.Context;
+import java.util.ArrayList;
+public final class f6f implements v6f {
+    public final ArrayList a;
+
+    public f6f(Context context, n5f n5fVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        n5fVar.getClass();
+        arrayList.add(new z7f(context, n5fVar));
     }
 
-    public static boolean b(XmlPullParser xmlPullParser, String str) {
-        if (xmlPullParser.getEventType() == 3 && xmlPullParser.getName().equals(str)) {
-            return true;
+    @Override
+    public final void a(qx qxVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((v6f) obj).a(qxVar);
         }
-        return false;
-    }
-
-    public static boolean c(XmlPullParser xmlPullParser, String str) {
-        if (xmlPullParser.getEventType() == 2 && xmlPullParser.getName().equals(str)) {
-            return true;
-        }
-        return false;
     }
 }

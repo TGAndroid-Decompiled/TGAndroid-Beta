@@ -1,60 +1,34 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
-public final class uf3 {
-    public long a;
-    public long b;
-    public boolean c;
-    public boolean d;
-    public long e;
-    public int f;
-    public Integer g;
-    public int h;
-    public int i;
-    public boolean j;
-    public boolean k;
-    public float l;
-    public boolean m;
-    public int n;
-    public boolean o = false;
-    public long p;
-    public final xf3 q;
+import android.view.animation.Interpolator;
+public final class uf3 implements Interpolator {
+    public final byte a;
 
-    public uf3(xf3 xf3Var) {
-        this.q = xf3Var;
+    public uf3(byte b) {
+        this.a = b;
     }
 
-    public final boolean a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uf3.a():boolean");
-    }
-
-    public final void b() {
-        boolean z = this.o;
-        xf3 xf3Var = this.q;
-        if (!z) {
-            Integer num = this.g;
-            if (num != null && xf3Var.g3 != null) {
-                float f = this.l;
-                if (f != 1.0f) {
-                    this.l = f + 0.08f;
-                    xf3Var.invalidate();
-                    this.l = Utilities.i(this.l, 1.0f, 0.0f);
-                    return;
+    @Override
+    public final float getInterpolation(float f) {
+        switch (this.a) {
+            case 0:
+                if (f < 0.33f) {
+                    return (f / 0.33f) * 0.1f;
                 }
-            }
-            if (num == null) {
-                float f2 = this.l;
-                if (f2 != 0.0f) {
-                    this.l = f2 - 0.08f;
-                    xf3Var.invalidate();
+                float f2 = f - 0.33f;
+                if (f2 < 0.33f) {
+                    return jl9.x(f2, 0.34f, 0.15f, 0.1f);
                 }
-            }
-            this.l = Utilities.i(this.l, 1.0f, 0.0f);
-            return;
+                return (((f2 - 0.34f) / 0.33f) * 0.05f) - 0.05f;
+            case 1:
+                return f * f * f * f * f;
+            case 2:
+            case 3:
+            default:
+                float f3 = f - 1.0f;
+                return (f3 * f3 * f3 * f3 * f3) + 1.0f;
+            case 4:
+                return (float) Math.pow(f, 2.0d);
         }
-        if (System.currentTimeMillis() - this.p > 100) {
-            this.o = false;
-        }
-        xf3Var.invalidate();
     }
 }

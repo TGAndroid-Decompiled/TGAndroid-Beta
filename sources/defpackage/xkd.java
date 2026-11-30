@@ -1,124 +1,126 @@
 package defpackage;
 
-import android.os.Parcel;
-public final class xkd extends r6d {
-    public final pca b;
-    public final Class c;
+import android.app.PendingIntent;
+import android.os.Bundle;
+import android.os.Looper;
+import android.os.Message;
+import android.text.TextUtils;
+import android.util.Log;
+public final class xkd extends qc9 {
+    public final hg0 a;
 
-    public xkd(pca pcaVar) {
-        super("com.google.android.gms.cast.framework.ISessionManagerListener", (byte) 4);
-        this.b = pcaVar;
-        this.c = od1.class;
+    public xkd(hg0 hg0Var, Looper looper) {
+        super(looper, (byte) 4);
+        this.a = hg0Var;
     }
 
     @Override
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        boolean z = false;
-        Class cls = this.c;
-        pca pcaVar = this.b;
-        switch (i) {
-            case 1:
-                ws7 ws7Var = new ws7(pcaVar);
-                parcel2.writeNoException();
-                xnd.d(parcel2, ws7Var);
-                return true;
-            case 2:
-                zl5 T = ws7.T(parcel.readStrongBinder());
-                xnd.b(parcel);
-                iba ibaVar = (iba) ws7.U(T);
-                if (cls.isInstance(ibaVar) && pcaVar != null) {
-                    pcaVar.n((iba) cls.cast(ibaVar));
+    public final void handleMessage(Message message) {
+        Boolean bool;
+        PendingIntent pendingIntent;
+        PendingIntent pendingIntent2;
+        udd uddVar;
+        hg0 hg0Var = this.a;
+        int i = hg0Var.C.get();
+        int i2 = message.arg1;
+        int i3 = message.what;
+        if (i != i2) {
+            if ((i3 == 2 || i3 == 1 || i3 == 7) && (uddVar = (udd) message.obj) != null) {
+                uddVar.c();
+            }
+        } else if ((i3 != 1 && i3 != 7 && i3 != 4 && i3 != 5) || hg0Var.r()) {
+            int i4 = message.what;
+            if (i4 == 4) {
+                hg0Var.z = new gt2(message.arg2, null, null);
+                if (!hg0Var.A) {
+                    TextUtils.isEmpty(hg0Var.l());
                 }
-                parcel2.writeNoException();
-                return true;
-            case 3:
-                zl5 T2 = ws7.T(parcel.readStrongBinder());
-                String readString = parcel.readString();
-                xnd.b(parcel);
-                iba ibaVar2 = (iba) ws7.U(T2);
-                if (cls.isInstance(ibaVar2) && pcaVar != null) {
-                    pcaVar.P((iba) cls.cast(ibaVar2), readString);
+                gt2 gt2Var = hg0Var.z;
+                if (gt2Var == null) {
+                    gt2Var = new gt2(8, null, null);
                 }
-                parcel2.writeNoException();
-                return true;
-            case 4:
-                zl5 T3 = ws7.T(parcel.readStrongBinder());
-                int readInt = parcel.readInt();
-                xnd.b(parcel);
-                iba ibaVar3 = (iba) ws7.U(T3);
-                if (cls.isInstance(ibaVar3) && pcaVar != null) {
-                    pcaVar.J((iba) cls.cast(ibaVar3), readInt);
+                hg0Var.o.a(gt2Var);
+                hg0Var.s(gt2Var);
+            } else if (i4 == 5) {
+                gt2 gt2Var2 = hg0Var.z;
+                if (gt2Var2 == null) {
+                    gt2Var2 = new gt2(8, null, null);
                 }
-                parcel2.writeNoException();
-                return true;
-            case 5:
-                zl5 T4 = ws7.T(parcel.readStrongBinder());
-                xnd.b(parcel);
-                iba ibaVar4 = (iba) ws7.U(T4);
-                if (cls.isInstance(ibaVar4) && pcaVar != null) {
-                    pcaVar.B((iba) cls.cast(ibaVar4));
+                hg0Var.o.a(gt2Var2);
+                hg0Var.s(gt2Var2);
+            } else if (i4 == 3) {
+                Object obj = message.obj;
+                if (obj instanceof PendingIntent) {
+                    pendingIntent2 = (PendingIntent) obj;
+                } else {
+                    pendingIntent2 = null;
                 }
-                parcel2.writeNoException();
-                return true;
-            case 6:
-                zl5 T5 = ws7.T(parcel.readStrongBinder());
-                int readInt2 = parcel.readInt();
-                xnd.b(parcel);
-                iba ibaVar5 = (iba) ws7.U(T5);
-                if (cls.isInstance(ibaVar5) && pcaVar != null) {
-                    pcaVar.m((iba) cls.cast(ibaVar5), readInt2);
+                gt2 gt2Var3 = new gt2(message.arg2, pendingIntent2, null);
+                hg0Var.o.a(gt2Var3);
+                hg0Var.s(gt2Var3);
+            } else if (i4 == 6) {
+                hg0Var.A(5, null);
+                eb9 eb9Var = hg0Var.t;
+                if (eb9Var != null) {
+                    ((b25) eb9Var.b).onConnectionSuspended(message.arg2);
                 }
-                parcel2.writeNoException();
-                return true;
-            case 7:
-                zl5 T6 = ws7.T(parcel.readStrongBinder());
-                String readString2 = parcel.readString();
-                xnd.b(parcel);
-                iba ibaVar6 = (iba) ws7.U(T6);
-                if (cls.isInstance(ibaVar6) && pcaVar != null) {
-                    pcaVar.N((iba) cls.cast(ibaVar6), readString2);
+                hg0Var.t(message.arg2);
+                hg0Var.y(5, 1, null);
+            } else if (i4 == 2 && !hg0Var.q()) {
+                udd uddVar2 = (udd) message.obj;
+                if (uddVar2 != null) {
+                    uddVar2.c();
                 }
-                parcel2.writeNoException();
-                return true;
-            case 8:
-                zl5 T7 = ws7.T(parcel.readStrongBinder());
-                int i2 = xnd.a;
-                if (parcel.readInt() != 0) {
-                    z = true;
+            } else {
+                int i5 = message.what;
+                if (i5 != 2 && i5 != 1 && i5 != 7) {
+                    StringBuilder sb = new StringBuilder(String.valueOf(i5).length() + 34);
+                    sb.append("Don't know how to handle message: ");
+                    sb.append(i5);
+                    Log.wtf("GmsClient", sb.toString(), new Exception());
+                    return;
                 }
-                xnd.b(parcel);
-                iba ibaVar7 = (iba) ws7.U(T7);
-                if (cls.isInstance(ibaVar7) && pcaVar != null) {
-                    pcaVar.C((iba) cls.cast(ibaVar7), z);
+                udd uddVar3 = (udd) message.obj;
+                synchronized (uddVar3) {
+                    bool = uddVar3.a;
+                    if (uddVar3.b) {
+                        String obj2 = uddVar3.toString();
+                        StringBuilder sb2 = new StringBuilder(obj2.length() + 47);
+                        sb2.append("Callback proxy ");
+                        sb2.append(obj2);
+                        sb2.append(" being reused. This is not safe.");
+                        Log.w("GmsClient", sb2.toString());
+                    }
                 }
-                parcel2.writeNoException();
-                return true;
-            case 9:
-                zl5 T8 = ws7.T(parcel.readStrongBinder());
-                int readInt3 = parcel.readInt();
-                xnd.b(parcel);
-                iba ibaVar8 = (iba) ws7.U(T8);
-                if (cls.isInstance(ibaVar8) && pcaVar != null) {
-                    pcaVar.D((iba) cls.cast(ibaVar8), readInt3);
+                if (bool != null) {
+                    hg0 hg0Var2 = uddVar3.f;
+                    int i6 = uddVar3.d;
+                    if (i6 == 0) {
+                        if (!uddVar3.a()) {
+                            hg0Var2.A(1, null);
+                            uddVar3.b(new gt2(8, null, null));
+                        }
+                    } else {
+                        hg0Var2.A(1, null);
+                        Bundle bundle = uddVar3.e;
+                        if (bundle != null) {
+                            pendingIntent = (PendingIntent) bundle.getParcelable("pendingIntent");
+                        } else {
+                            pendingIntent = null;
+                        }
+                        uddVar3.b(new gt2(i6, pendingIntent, null));
+                    }
                 }
-                parcel2.writeNoException();
-                return true;
-            case 10:
-                zl5 T9 = ws7.T(parcel.readStrongBinder());
-                int readInt4 = parcel.readInt();
-                xnd.b(parcel);
-                iba ibaVar9 = (iba) ws7.U(T9);
-                if (cls.isInstance(ibaVar9) && pcaVar != null) {
-                    pcaVar.p((iba) cls.cast(ibaVar9), readInt4);
+                synchronized (uddVar3) {
+                    uddVar3.b = true;
                 }
-                parcel2.writeNoException();
-                return true;
-            case 11:
-                parcel2.writeNoException();
-                parcel2.writeInt(12451000);
-                return true;
-            default:
-                return false;
+                uddVar3.c();
+            }
+        } else {
+            udd uddVar4 = (udd) message.obj;
+            if (uddVar4 != null) {
+                uddVar4.c();
+            }
         }
     }
 }

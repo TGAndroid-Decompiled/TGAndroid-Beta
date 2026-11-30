@@ -1,5 +1,5 @@
 package defpackage;
-public final class tt2 extends st2 implements p1a {
+public final class tt2 extends st2 implements w2a {
     public final long i;
     public final long j;
 
@@ -20,15 +20,15 @@ public final class tt2 extends st2 implements p1a {
     }
 
     @Override
-    public final j1a e(long j) {
+    public final q2a e(long j) {
         long j2 = this.i;
         if (j2 != -9223372036854775807L && j >= j2) {
             long j3 = this.j;
             if (j3 != -1) {
                 long j4 = this.c;
                 long j5 = this.b;
-                m1a m1aVar = new m1a(Math.max(0L, j2 - (((Math.max(0L, (j4 + j5) - j5) << 3) * 1000000) / this.e)), Math.max(j5, j3 - j4));
-                return new j1a(m1aVar, m1aVar);
+                t2a t2aVar = new t2a(Math.max(0L, j2 - (((Math.max(0L, (j4 + j5) - j5) << 3) * 1000000) / this.e)), Math.max(j5, j3 - j4));
+                return new q2a(t2aVar, t2aVar);
             }
         }
         return super.e(j);

@@ -1,34 +1,30 @@
 package defpackage;
-
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.PrivacyControlActivity;
 public final class hp8 implements Runnable {
     public final byte a;
-    public final PrivacyControlActivity b;
+    public final jp8 b;
 
-    public hp8(PrivacyControlActivity privacyControlActivity, byte b) {
+    public hp8(jp8 jp8Var, byte b) {
         this.a = b;
-        this.b = privacyControlActivity;
+        this.b = jp8Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        PrivacyControlActivity privacyControlActivity = this.b;
+        jp8 jp8Var = this.b;
         switch (b) {
             case 0:
-                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
-                return;
-            case 1:
-                privacyControlActivity.F0();
-                return;
-            case 2:
-                privacyControlActivity.getClass();
-                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                gk3 gk3Var = new gk3(se4.j(3, "onlySelect", "dialogsType", true));
+                gk3Var.E2 = new rb8(jp8Var, "https://t.me/giftcode/" + jp8Var.M2, (byte) 9);
+                jp8Var.r1.presentFragment(gk3Var);
+                jp8Var.dismiss();
                 return;
             default:
-                privacyControlActivity.getClass();
-                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                wo8 wo8Var = new wo8(jp8Var.r1, wec.t0, null, null, null, jp8Var.J0);
+                wo8Var.E2 = true;
+                wo8Var.F2 = true;
+                wo8Var.X1 = true;
+                jp8Var.r1.showDialog(wo8Var);
                 return;
         }
     }

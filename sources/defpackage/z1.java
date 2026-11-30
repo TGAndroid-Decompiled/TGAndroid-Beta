@@ -5,12 +5,12 @@ import java.nio.ByteBuffer;
 import java.nio.channels.WritableByteChannel;
 public abstract class z1 implements ry0 {
     static final boolean $assertionsDisabled = false;
-    private static lf6 LOG = lf6.a(z1.class);
+    private static qg6 LOG = qg6.a(z1.class);
     private ByteBuffer content;
     long contentStartPosition;
-    p73 dataSource;
+    s73 dataSource;
     long offset;
-    private zv2 parent;
+    private bw2 parent;
     protected String type;
     private byte[] userType;
     long memMapSize = -1;
@@ -25,10 +25,10 @@ public abstract class z1 implements ry0 {
     public final void a(ByteBuffer byteBuffer) {
         if (b()) {
             byteBuffer.putInt((int) getSize());
-            byteBuffer.put(qu5.d(getType()));
+            byteBuffer.put(tv5.d(getType()));
         } else {
             byteBuffer.putInt(1);
-            byteBuffer.put(qu5.d(getType()));
+            byteBuffer.put(tv5.d(getType()));
             byteBuffer.putLong(getSize());
         }
         if ("uuid".equals(getType())) {
@@ -72,8 +72,8 @@ public abstract class z1 implements ry0 {
     public final synchronized void c() {
         if (!this.isRead) {
             try {
-                lf6 lf6Var = LOG;
-                lf6Var.b("mem mapping " + getType());
+                qg6 qg6Var = LOG;
+                qg6Var.b("mem mapping " + getType());
                 throw null;
             } catch (IOException e) {
                 throw new RuntimeException(e);
@@ -88,7 +88,7 @@ public abstract class z1 implements ry0 {
         int i3 = 16;
         if (this.isRead) {
             if (this.isParsed) {
-                ByteBuffer allocate = ByteBuffer.allocate(zxd.a(getSize()));
+                ByteBuffer allocate = ByteBuffer.allocate(zzd.a(getSize()));
                 a(allocate);
                 getContent(allocate);
                 ByteBuffer byteBuffer = this.deadBytes;
@@ -134,12 +134,12 @@ public abstract class z1 implements ry0 {
     }
 
     @Override
-    public zv2 getParent() {
+    public bw2 getParent() {
         return this.parent;
     }
 
     public String getPath() {
-        return i38.a(this, "");
+        return p48.a(this, "");
     }
 
     @Override
@@ -196,21 +196,21 @@ public abstract class z1 implements ry0 {
         return this.isParsed;
     }
 
-    public void parse(p73 p73Var, ByteBuffer byteBuffer, long j, zy0 zy0Var) {
-        long position = p73Var.position();
+    public void parse(s73 s73Var, ByteBuffer byteBuffer, long j, zy0 zy0Var) {
+        long position = s73Var.position();
         this.contentStartPosition = position;
         this.offset = position - byteBuffer.remaining();
         this.memMapSize = j;
-        p73Var.position();
-        p73Var.m21position();
+        s73Var.position();
+        s73Var.m23position();
         this.isRead = false;
         this.isParsed = false;
     }
 
     public final synchronized void parseDetails() {
         c();
-        lf6 lf6Var = LOG;
-        lf6Var.b("parsing details of " + getType());
+        qg6 qg6Var = LOG;
+        qg6Var.b("parsing details of " + getType());
         ByteBuffer byteBuffer = this.content;
         if (byteBuffer != null) {
             this.isParsed = true;
@@ -228,8 +228,8 @@ public abstract class z1 implements ry0 {
     }
 
     @Override
-    public void setParent(zv2 zv2Var) {
-        this.parent = zv2Var;
+    public void setParent(bw2 bw2Var) {
+        this.parent = bw2Var;
     }
 
     public void _parseDetails(ByteBuffer byteBuffer) {

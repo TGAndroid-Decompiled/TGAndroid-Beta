@@ -1,16 +1,17 @@
 package defpackage;
+public final class wod implements cu7 {
+    public static final wod a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class wod implements o0e, IInterface {
-    public final IBinder a;
-
-    public wod(IBinder iBinder) {
-        this.a = iBinder;
+    static {
+        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)), 3)));
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,17 +1,54 @@
 package defpackage;
-public final class ind implements us7 {
-    public static final ind a = new Object();
 
-    static {
-        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)), 4)), 5)));
+import java.util.Iterator;
+import java.util.Map;
+public final class ind extends dkd {
+    public final transient ngd h;
+    public final transient Object[] n;
+    public final transient boolean r;
+
+    public ind(ngd ngdVar, Object[] objArr) {
+        super((byte) 0);
+        this.h = ngdVar;
+        this.n = objArr;
+        this.r = true;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        ijd ijdVar = this.f;
+        if (ijdVar == null) {
+            ijdVar = new dnd(this);
+            this.f = ijdVar;
+        }
+        return ijdVar.h(objArr);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        ijd ijdVar = this.f;
+        if (ijdVar == null) {
+            ijdVar = new dnd(this);
+            this.f = ijdVar;
+        }
+        return ijdVar.listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

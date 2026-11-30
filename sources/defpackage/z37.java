@@ -1,8 +1,6 @@
 package defpackage;
-
-import android.content.res.Configuration;
-public abstract class z37 {
-    public static int a(Configuration configuration) {
-        return configuration.getLayoutDirection();
+public final class z37 implements dt3 {
+    @Override
+    public final void a(pta ptaVar, boolean z, float f, float f2) {
     }
 }

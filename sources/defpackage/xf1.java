@@ -1,8 +1,8 @@
 package defpackage;
 
 import android.view.View;
-public final class xf1 extends a0f {
-    public y57 a;
+public final class xf1 extends v1f {
+    public a77 a;
     public int b = 0;
     public boolean c = true;
     public int d = 0;
@@ -15,10 +15,10 @@ public final class xf1 extends a0f {
 
     @Override
     public final void a() {
-        y57 y57Var = this.a;
+        a77 a77Var = this.a;
         yf1 yf1Var = this.f;
-        if (y57Var != null) {
-            int indexOf = yf1Var.q0.indexOf(y57Var) + yf1Var.F.f;
+        if (a77Var != null) {
+            int indexOf = yf1Var.q0.indexOf(a77Var) + yf1Var.F.f;
             if (indexOf >= 0) {
                 yf1Var.y.h1(indexOf, this.e, false);
             }
@@ -28,7 +28,7 @@ public final class xf1 extends a0f {
         this.a = null;
         yf1Var.W = true;
         yf1Var.h1();
-        gl.d3(new fv0(this, (byte) 25));
+        hl.d3(new fv0(this, (byte) 25));
     }
 
     @Override
@@ -39,8 +39,8 @@ public final class xf1 extends a0f {
 
     @Override
     public final void d(View view) {
-        if (view instanceof ec2) {
-            this.f.h.add((ec2) view);
+        if (view instanceof fc2) {
+            this.f.h.add((fc2) view);
         }
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class la9 {
+public interface la9 {
 }

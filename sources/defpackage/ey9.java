@@ -1,77 +1,84 @@
 package defpackage;
 
+import java.io.Serializable;
 import java.util.ArrayList;
-public final class ey9 implements Runnable {
-    public final byte a = 1;
-    public final ky9 b;
-    public final String c;
-    public final ArrayList d;
-    public final ArrayList e;
+import java.util.Date;
+import java.util.HashMap;
+public final class ey9 extends o23 {
+    public long b;
+    public long[] c;
+    public long[] d;
 
-    public ey9(ky9 ky9Var, String str, ArrayList arrayList, ArrayList arrayList2) {
-        this.b = ky9Var;
-        this.c = str;
-        this.d = arrayList;
-        this.e = arrayList2;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.e;
-        ArrayList arrayList2 = this.d;
-        String str = this.c;
-        ky9 ky9Var = this.b;
-        switch (b) {
-            case 0:
-                int i = ky9Var.d;
-                ArrayList arrayList3 = new ArrayList();
-                ArrayList arrayList4 = new ArrayList();
-                for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                    String C = tc4.C(((y57) arrayList2.get(i2)).F0());
-                    if (C != null && C.toLowerCase().contains(str)) {
-                        y57 y57Var = new y57(i, ((y57) arrayList2.get(i2)).k, false, false);
-                        y57Var.z0 = ((y57) arrayList2.get(i2)).z0;
-                        y57Var.J5(ky9Var.L, true);
-                        arrayList3.add(y57Var);
+    public static Serializable h(int i, i18 i18Var) {
+        if (i != 0) {
+            boolean z = false;
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        if (i != 8) {
+                            if (i != 10) {
+                                if (i != 11) {
+                                    return null;
+                                }
+                                Date date = new Date((long) Double.longBitsToDouble(i18Var.u()));
+                                i18Var.O(2);
+                                return date;
+                            }
+                            int E = i18Var.E();
+                            ArrayList arrayList = new ArrayList(E);
+                            for (int i2 = 0; i2 < E; i2++) {
+                                Serializable h = h(i18Var.A(), i18Var);
+                                if (h != null) {
+                                    arrayList.add(h);
+                                }
+                            }
+                            return arrayList;
+                        }
+                        return i(i18Var);
                     }
+                    HashMap hashMap = new HashMap();
+                    while (true) {
+                        String j = j(i18Var);
+                        int A = i18Var.A();
+                        if (A == 9) {
+                            return hashMap;
+                        }
+                        Serializable h2 = h(A, i18Var);
+                        if (h2 != null) {
+                            hashMap.put(j, h2);
+                        }
+                    }
+                } else {
+                    return j(i18Var);
                 }
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    String C2 = tc4.C(((y57) arrayList.get(i3)).F0());
-                    if (C2 != null && C2.toLowerCase().contains(str)) {
-                        y57 y57Var2 = new y57(i, ((y57) arrayList.get(i3)).k, false, false);
-                        y57Var2.z0 = ((y57) arrayList.get(i3)).z0;
-                        y57Var2.J5(ky9Var.L, true);
-                        arrayList4.add(y57Var2);
-                    }
+            } else {
+                if (i18Var.A() == 1) {
+                    z = true;
                 }
-                gl.d3(new ey9(ky9Var, str, arrayList3, arrayList4));
-                return;
-            default:
-                o5b o5bVar = ky9Var.a;
-                if (str.equals(ky9Var.M)) {
-                    if (ky9Var.r == 0) {
-                        ky9Var.O.b(0);
-                    }
-                    ky9Var.e(arrayList2, arrayList, true);
-                    if (ky9Var.r == 0) {
-                        o5bVar.e(false, true);
-                        s76 s76Var = o5bVar.e;
-                        o5bVar.d.setText(sc6.M0(2131745520, null));
-                        s76Var.setVisibility(0);
-                        s76Var.setText(sc6.M0(2131745527, null));
-                        return;
-                    }
-                    return;
-                }
-                return;
+                return Boolean.valueOf(z);
+            }
+        } else {
+            return Double.valueOf(Double.longBitsToDouble(i18Var.u()));
         }
     }
 
-    public ey9(ky9 ky9Var, ArrayList arrayList, String str, ArrayList arrayList2) {
-        this.b = ky9Var;
-        this.d = arrayList;
-        this.c = str;
-        this.e = arrayList2;
+    public static HashMap i(i18 i18Var) {
+        int E = i18Var.E();
+        HashMap hashMap = new HashMap(E);
+        for (int i = 0; i < E; i++) {
+            String j = j(i18Var);
+            Serializable h = h(i18Var.A(), i18Var);
+            if (h != null) {
+                hashMap.put(j, h);
+            }
+        }
+        return hashMap;
+    }
+
+    public static String j(i18 i18Var) {
+        int H = i18Var.H();
+        int i = i18Var.b;
+        i18Var.O(H);
+        return new String(i18Var.a, i, H);
     }
 }

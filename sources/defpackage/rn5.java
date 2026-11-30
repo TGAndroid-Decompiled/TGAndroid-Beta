@@ -1,29 +1,22 @@
 package defpackage;
-
-import android.os.SystemClock;
-public final class rn5 {
+public enum rn5 {
+    c(-15431455, "BLUE"),
+    EF4(-15497247, "BLUE_ALT"),
+    d(-13276952, "BLUE_DEEP"),
+    e(-15431455, "BLUE_LIGHT"),
+    f(-1996271, "ORANGE"),
+    h(-1940716, "ORANGE_DEEP"),
+    n(-14175180, "GREEN"),
+    r(-2148011, "RED"),
+    s(-14836538, "CYAN"),
+    w(-6335009, "PURPLE"),
+    x(-9534569, "GRAY");
+    
     public final int a;
-    public final ho5 b;
+    public final int b;
 
-    public rn5(ho5 ho5Var, int i) {
-        this.b = ho5Var;
-        this.a = i;
-    }
-
-    public final void a(je4 je4Var, final String str, final long j, final long j2, final boolean z) {
-        this.b.u.put(str, new long[]{j, j2});
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j3 = je4Var.S;
-        if (j3 != 0 && j3 >= elapsedRealtime - 100 && j != j2) {
-            return;
-        }
-        je4Var.S = elapsedRealtime;
-        final int i = this.a;
-        gl.d3(new Runnable() {
-            @Override
-            public final void run() {
-                ep7.f(i).k(ep7.W1, str, Long.valueOf(j), Long.valueOf(j2), Boolean.valueOf(z));
-            }
-        });
+    rn5(int i, String str) {
+        this.a = r2;
+        this.b = i;
     }
 }

@@ -1,36 +1,42 @@
 package defpackage;
+public final class q2a {
+    public final t2a a;
+    public final t2a b;
 
-import android.content.Context;
-import android.view.View;
-public final class q2a extends View {
-    public final byte a;
-    public final Integer b;
-
-    public q2a(Context context, Integer num, byte b) {
-        super(context);
-        this.a = b;
-        this.b = num;
+    public q2a(t2a t2aVar, t2a t2aVar2) {
+        this.a = t2aVar;
+        this.b = t2aVar2;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        Integer num = this.b;
-        switch (b) {
-            case 0:
-                super.onMeasure(i, i2);
-                if (num != null) {
-                    setPivotX(num.intValue());
-                    return;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && q2a.class == obj.getClass()) {
+                q2a q2aVar = (q2a) obj;
+                if (this.a.equals(q2aVar.a) && this.b.equals(q2aVar.b)) {
+                    return true;
                 }
-                return;
-            default:
-                super.onMeasure(i, i2);
-                if (num != null) {
-                    setPivotX(num.intValue());
-                    return;
-                }
-                return;
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
+    }
+
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder("[");
+        t2a t2aVar = this.a;
+        sb.append(t2aVar);
+        t2a t2aVar2 = this.b;
+        if (t2aVar.equals(t2aVar2)) {
+            str = "";
+        } else {
+            str = ", " + t2aVar2;
+        }
+        return b00.k(sb, str, "]");
     }
 }

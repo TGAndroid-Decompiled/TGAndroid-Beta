@@ -4,18 +4,18 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.view.MotionEvent;
-public final class n32 extends l99 {
+public final class n32 extends ra9 {
     public final byte f3;
     public final Paint g3;
     public final z32 h3;
 
-    public n32(z32 z32Var, Context context, kqb kqbVar, byte b) {
-        super(context, kqbVar);
+    public n32(z32 z32Var, Context context, trb trbVar, byte b) {
+        super(context, trbVar);
         this.f3 = b;
         switch (b) {
             case 1:
                 this.h3 = z32Var;
-                super(context, kqbVar);
+                super(context, trbVar);
                 this.g3 = new Paint();
                 return;
             default:
@@ -39,7 +39,7 @@ public final class n32 extends l99 {
                             f = getChildAt(i).getY();
                         }
                     }
-                    paint.setColor(pqb.w0(null, pqb.h5, false));
+                    paint.setColor(xrb.w0(null, xrb.h5, false));
                 }
                 super.dispatchDraw(canvas);
                 return;
@@ -50,7 +50,7 @@ public final class n32 extends l99 {
                             f = getChildAt(i2).getY();
                         }
                     }
-                    paint.setColor(pqb.w0(null, pqb.h5, false));
+                    paint.setColor(xrb.w0(null, xrb.h5, false));
                 }
                 super.dispatchDraw(canvas);
                 return;

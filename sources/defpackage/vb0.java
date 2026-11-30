@@ -25,15 +25,15 @@ public final class vb0 extends FrameLayout {
     public Object f;
     public Object h;
 
-    public vb0(Context context, kqb kqbVar) {
+    public vb0(Context context, trb trbVar) {
         super(context);
-        this.b = gl.M(64.0f);
+        this.b = hl.M(64.0f);
         de0 de0Var = new de0(context);
         this.d = de0Var;
         de0Var.setAspectFit(true);
-        de0Var.setRoundRadius(gl.M(12.0f));
-        addView(de0Var, que.c(-1.0f, -1));
-        RadialProgress2 radialProgress2 = new RadialProgress2(this, kqbVar);
+        de0Var.setRoundRadius(hl.M(12.0f));
+        addView(de0Var, rwe.c(-1.0f, -1));
+        RadialProgress2 radialProgress2 = new RadialProgress2(this, trbVar);
         this.e = radialProgress2;
         radialProgress2.E = 0.0f;
         radialProgress2.setIcon(10, false, false);
@@ -42,7 +42,7 @@ public final class vb0 extends FrameLayout {
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        dn6 dn6Var;
+        go6 go6Var;
         byte b = this.a;
         float f = 1.0f;
         Object obj = this.e;
@@ -52,16 +52,16 @@ public final class vb0 extends FrameLayout {
                 super.dispatchDraw(canvas);
                 if (this.c) {
                     Drawable t = ((de0) this.d).getImageReceiver().t();
-                    if ((t instanceof km) && ((km) t).d[4] > 0) {
+                    if ((t instanceof lm) && ((lm) t).d[4] > 0) {
                         ValueAnimator valueAnimator = (ValueAnimator) this.h;
                         if (valueAnimator != null) {
                             valueAnimator.cancel();
                             if (radialProgress2.c) {
-                                dn6Var = radialProgress2.j;
+                                go6Var = radialProgress2.j;
                             } else {
-                                dn6Var = radialProgress2.i;
+                                go6Var = radialProgress2.i;
                             }
-                            if (dn6Var.w < 1.0f) {
+                            if (go6Var.w < 1.0f) {
                                 radialProgress2.o(true, 1.0f);
                             }
                             ValueAnimator ofFloat = ValueAnimator.ofFloat(((Float) ((ValueAnimator) this.h).getAnimatedValue()).floatValue(), 0.0f);
@@ -138,18 +138,18 @@ public final class vb0 extends FrameLayout {
                 return;
             default:
                 Paint paint = (Paint) obj;
-                ftb ftbVar = (ftb) this.h;
-                gsb gsbVar = ftbVar.a;
+                nub nubVar = (nub) this.h;
+                otb otbVar = nubVar.a;
                 if (this.c) {
-                    RectF rectF = gl.P;
+                    RectF rectF = hl.P;
                     rectF.set(0.0f, 0.0f, getWidth(), getHeight());
                     canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-                    pqb.s(this, ftbVar.z0, gsbVar);
-                    Paint d = gsbVar.d("paintChatActionBackground");
+                    xrb.s(this, nubVar.z0, otbVar);
+                    Paint d = otbVar.d("paintChatActionBackground");
                     ColorFilter colorFilter = d.getColorFilter();
                     d.setColorFilter((ColorMatrixColorFilter) this.f);
-                    vsb vsbVar = ftbVar.z0;
-                    if (vsbVar != null && (vsbVar.getBackground() instanceof pi7) && ftbVar.n1 < 0.0f) {
+                    dub dubVar = nubVar.z0;
+                    if (dubVar != null && (dubVar.getBackground() instanceof sj7) && nubVar.n1 < 0.0f) {
                         f = 0.33f;
                     }
                     int alpha = d.getAlpha();
@@ -157,10 +157,10 @@ public final class vb0 extends FrameLayout {
                     canvas.drawRect(rectF, d);
                     d.setAlpha(alpha);
                     d.setColorFilter(colorFilter);
-                    if (ftbVar.O1) {
-                        float f2 = ftbVar.p1;
+                    if (nubVar.O1) {
+                        float f2 = nubVar.p1;
                         if (f2 > 0.0f) {
-                            canvas.drawColor(en2.o(-16777216, (int) (f2 * 255.0f * ftbVar.q1)));
+                            canvas.drawColor(fn2.o(-16777216, (int) (f2 * 255.0f * nubVar.q1)));
                         }
                     }
                     canvas.save();
@@ -203,8 +203,8 @@ public final class vb0 extends FrameLayout {
                 super.onMeasure(i, i2);
                 for (int i3 = 0; i3 < getChildCount(); i3++) {
                     View childAt = getChildAt(i3);
-                    if (childAt.getMeasuredWidth() > gl.M(420.0f)) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(gl.M(420.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getMeasuredHeight(), 1073741824));
+                    if (childAt.getMeasuredWidth() > hl.M(420.0f)) {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(hl.M(420.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getMeasuredHeight(), 1073741824));
                     }
                 }
                 return;
@@ -214,16 +214,16 @@ public final class vb0 extends FrameLayout {
         }
     }
 
-    public vb0(ftb ftbVar, Context context, boolean z) {
+    public vb0(nub nubVar, Context context, boolean z) {
         super(context);
-        this.h = ftbVar;
+        this.h = nubVar;
         this.c = z;
         Paint paint = new Paint(3);
         this.e = paint;
         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
         ColorMatrix colorMatrix = new ColorMatrix();
-        gl.i(colorMatrix, 0.4f);
-        gl.m2(colorMatrix, 0.65f);
+        hl.i(colorMatrix, 0.4f);
+        hl.m2(colorMatrix, 0.65f);
         this.f = new ColorMatrixColorFilter(colorMatrix);
     }
 }

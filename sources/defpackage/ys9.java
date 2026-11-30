@@ -1,11 +1,11 @@
 package defpackage;
+public enum ys9 {
+    P480(480),
+    P360(360);
+    
+    public final short a;
 
-import java.util.function.IntSupplier;
-public final class ys9 implements IntSupplier {
-    public final int a;
-
-    @Override
-    public final int getAsInt() {
-        return this.a;
+    ys9(int i) {
+        this.a = i;
     }
 }

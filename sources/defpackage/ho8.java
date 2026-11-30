@@ -1,92 +1,111 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class ho8 extends FrameLayout {
-    public float a;
-    public final go8 b;
-    public final ImageReceiver c;
-    public final ImageReceiver d;
-    public boolean e;
-    public boolean f;
-    public float h;
-    public float n;
-    public TLRPC.Document r;
-    public boolean s;
-    public final um8 w;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class ho8 extends LinearLayout {
+    public int a;
+    public final TextView b;
+    public final v86 c;
+    public LinearLayout d;
+    public final zx7 e;
+    public final ViewGroup f;
+    public boolean h;
+    public final io8 n;
 
-    public ho8(um8 um8Var, Context context) {
+    public ho8(io8 io8Var, Context context, int i) {
         super(context);
-        this.w = um8Var;
-        this.f = true;
-        go8 go8Var = new go8(this, context);
-        this.b = go8Var;
-        ImageReceiver imageReceiver = new ImageReceiver(go8Var);
-        this.c = imageReceiver;
-        ImageReceiver imageReceiver2 = new ImageReceiver(go8Var);
-        this.d = imageReceiver2;
-        imageReceiver.u0 = false;
-        imageReceiver2.u0 = false;
+        int i2;
+        x94 x94Var;
+        this.n = io8Var;
+        setOrientation(1);
+        fp8 fp8Var = (fp8) io8Var.n1.get(i);
+        byte b = fp8Var.a;
+        if (b == 0) {
+            ?? lg0Var = new lg0(context, io8Var.J0);
+            lg0Var.b.setOnScrollListener(new bo8(io8Var, (byte) 1));
+            x94Var = lg0Var;
+        } else if (b != 14 && b != 28) {
+            if (b == 5) {
+                x94Var = new qp8(context, io8Var.a);
+            } else if (b == 10) {
+                x94Var = new wn8(context, io8Var.J0);
+            } else {
+                x94Var = new xjc(context, io8Var.w1, io8Var.a, fp8Var.a, io8Var.J0);
+            }
+        } else {
+            if (b == 28) {
+                i2 = 1;
+            } else {
+                i2 = 0;
+            }
+            x94 x94Var2 = new x94(i2, io8Var.J0, context);
+            x94Var2.b.setOnScrollListener(new bo8(io8Var, (byte) 0));
+            x94Var = x94Var2;
+        }
+        this.f = x94Var;
+        addView(x94Var);
+        this.e = x94Var;
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setGravity(1);
+        int i3 = xrb.j5;
+        se4.x(textView, i3, io8Var.J0, 1, 20.0f);
+        addView(textView, rwe.d(-1, -2.0f, 0, 21.0f, 20.0f, 21.0f, 0.0f));
+        v86 v86Var = new v86(context, null);
+        this.c = v86Var;
+        v86Var.setGravity(1);
+        v86Var.setTextSize(1, 15.0f);
+        vsb.X(v86Var, i3, io8Var.J0);
+        if (!io8Var.y1) {
+            v86Var.setLines(2);
+        }
+        addView(v86Var, rwe.t(-1, -2, 1, 21, 10, 21, 16));
+        setImportantForAccessibility(2);
         setClipChildren(false);
-        addView(go8Var, que.e(-1, -2, 21));
-    }
-
-    public final void a(boolean z, boolean z2, boolean z3) {
-        float f;
-        boolean z4 = this.e;
-        go8 go8Var = this.b;
-        float f2 = 0.0f;
-        if (z4 != z2) {
-            this.e = z2;
-            if (!z3) {
-                if (z2) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                this.h = f;
-            }
-            go8Var.invalidate();
-        }
-        if (this.f != z) {
-            this.f = z;
-            if (!z3) {
-                if (z) {
-                    f2 = 1.0f;
-                }
-                this.n = f2;
-            }
-            go8Var.invalidate();
-        }
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.I();
-        this.d.I();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c.K();
-        this.d.K();
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.f) {
+            if (view instanceof lg0) {
+                setTranslationY(0.0f);
+                return super.drawChild(canvas, view, j);
+            }
+            setTranslationY(this.n.F1);
+            canvas.save();
+            canvas.clipRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
+        }
+        return super.drawChild(canvas, view, j);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        int i3 = (int) (this.w.s3 * 0.6f);
-        go8 go8Var = this.b;
-        ViewGroup.LayoutParams layoutParams = go8Var.getLayoutParams();
-        ViewGroup.LayoutParams layoutParams2 = go8Var.getLayoutParams();
-        int M = i3 - gl.M(16.0f);
-        layoutParams2.height = M;
-        layoutParams.width = M;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (i3 * 0.7f), 1073741824));
+        TextView textView = this.b;
+        textView.setVisibility(0);
+        ViewGroup viewGroup = this.f;
+        boolean z = viewGroup instanceof lg0;
+        io8 io8Var = this.n;
+        if (z) {
+            ((lg0) viewGroup).setTopOffset(io8Var.F1);
+        }
+        viewGroup.getLayoutParams().height = io8Var.t1;
+        v86 v86Var = this.c;
+        v86Var.setVisibility(0);
+        ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).bottomMargin = 0;
+        super.onMeasure(i, i2);
+        if (this.h) {
+            viewGroup.getLayoutParams().height = getMeasuredHeight() - hl.M(16.0f);
+            ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).bottomMargin = hl.M(16.0f);
+            textView.setVisibility(8);
+            v86Var.setVisibility(8);
+            super.onMeasure(i, i2);
+        }
     }
 }

@@ -1,17 +1,10 @@
 package defpackage;
 
-import android.text.Editable;
-public final class tx3 extends Editable.Factory {
-    public static final Object a = new Object();
-    public static volatile tx3 b;
-    public static Class c;
+import androidx.emoji2.text.EmojiCompatInitializer;
+public final class tx3 implements m56 {
+    public final f56 a;
 
-    @Override
-    public final Editable newEditable(CharSequence charSequence) {
-        Class cls = c;
-        if (cls != null) {
-            return new wqa(cls, charSequence);
-        }
-        return super.newEditable(charSequence);
+    public tx3(EmojiCompatInitializer emojiCompatInitializer, f56 f56Var) {
+        this.a = f56Var;
     }
 }

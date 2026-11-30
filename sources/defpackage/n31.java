@@ -1,62 +1,62 @@
 package defpackage;
-public final class n31 implements o4c {
+public final class n31 implements v5c {
     public final int a;
-    public final ip4 b;
-    public final zo3 c = new zo3();
-    public ip4 d;
-    public o4c e;
+    public final np4 b;
+    public final cp3 c = new cp3();
+    public np4 d;
+    public v5c e;
     public long f;
 
-    public n31(int i, int i2, ip4 ip4Var) {
+    public n31(int i, int i2, np4 np4Var) {
         this.a = i2;
-        this.b = ip4Var;
+        this.b = np4Var;
     }
 
     @Override
-    public final void a(long j, int i, int i2, int i3, n4c n4cVar) {
+    public final void a(long j, int i, int i2, int i3, u5c u5cVar) {
         long j2 = this.f;
         if (j2 != -9223372036854775807L && j >= j2) {
             this.e = this.c;
         }
-        o4c o4cVar = this.e;
-        String str = xec.a;
-        o4cVar.a(j, i, i2, i3, n4cVar);
+        v5c v5cVar = this.e;
+        String str = egc.a;
+        v5cVar.a(j, i, i2, i3, u5cVar);
     }
 
     @Override
-    public final void b(b08 b08Var, int i, int i2) {
-        o4c o4cVar = this.e;
-        String str = xec.a;
-        o4cVar.e(i, b08Var);
+    public final void b(i18 i18Var, int i, int i2) {
+        v5c v5cVar = this.e;
+        String str = egc.a;
+        v5cVar.e(i, i18Var);
     }
 
     @Override
-    public final int c(i73 i73Var, int i, boolean z) {
-        o4c o4cVar = this.e;
-        String str = xec.a;
-        return o4cVar.f(i73Var, i, z);
+    public final int c(l73 l73Var, int i, boolean z) {
+        v5c v5cVar = this.e;
+        String str = egc.a;
+        return v5cVar.f(l73Var, i, z);
     }
 
     @Override
-    public final void e(int i, b08 b08Var) {
-        mqb.b(this, b08Var, i);
+    public final void e(int i, i18 i18Var) {
+        irb.b(this, i18Var, i);
     }
 
     @Override
-    public final int f(i73 i73Var, int i, boolean z) {
-        return c(i73Var, i, z);
+    public final int f(l73 l73Var, int i, boolean z) {
+        return c(l73Var, i, z);
     }
 
     @Override
-    public final void g(ip4 ip4Var) {
-        ip4 ip4Var2 = this.b;
-        if (ip4Var2 != null) {
-            ip4Var = ip4Var.d(ip4Var2);
+    public final void g(np4 np4Var) {
+        np4 np4Var2 = this.b;
+        if (np4Var2 != null) {
+            np4Var = np4Var.d(np4Var2);
         }
-        this.d = ip4Var;
-        o4c o4cVar = this.e;
-        String str = xec.a;
-        o4cVar.g(ip4Var);
+        this.d = np4Var;
+        v5c v5cVar = this.e;
+        String str = egc.a;
+        v5cVar.g(np4Var);
     }
 
     @Override

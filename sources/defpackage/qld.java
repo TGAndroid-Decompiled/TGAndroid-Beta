@@ -1,54 +1,23 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class qld extends lid {
-    public final transient ved h;
-    public final transient Object[] n;
-    public final transient boolean r;
+import android.content.pm.PackageInfo;
+import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+public abstract class qld {
+    public static final hof a = new hof((byte) 23);
 
-    public qld(ved vedVar, Object[] objArr) {
-        super((byte) 0);
-        this.h = vedVar;
-        this.n = objArr;
-        this.r = true;
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
+    public static void a(PackageInfo packageInfo, File file) {
+        try {
+            DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(new File(file, "profileinstaller_profileWrittenFor_lastUpdateTime.dat")));
+            dataOutputStream.writeLong(packageInfo.lastUpdateTime);
+            dataOutputStream.close();
+        } catch (IOException unused) {
         }
-        return false;
     }
 
-    @Override
-    public final int h(Object[] objArr) {
-        qhd qhdVar = this.f;
-        if (qhdVar == null) {
-            qhdVar = new lld(this);
-            this.f = qhdVar;
-        }
-        return qhdVar.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        qhd qhdVar = this.f;
-        if (qhdVar == null) {
-            qhdVar = new lld(this);
-            this.f = qhdVar;
-        }
-        return qhdVar.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public static void b(android.content.Context r18, java.util.concurrent.Executor r19, defpackage.by8 r20, boolean r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qld.b(android.content.Context, java.util.concurrent.Executor, by8, boolean):void");
     }
 }

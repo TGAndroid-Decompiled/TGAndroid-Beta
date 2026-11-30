@@ -1,24 +1,22 @@
 package defpackage;
-public enum xxe implements mrd {
-    UNKNOWN_FORMAT(0),
-    NV16(1),
-    NV21(2),
-    YV12(3),
-    YUV_420_888(7),
-    JPEG(8),
-    BITMAP(4),
-    CM_SAMPLE_BUFFER_REF(5),
-    UI_IMAGE(6),
-    CV_PIXEL_BUFFER_REF(9);
-    
-    public final byte a;
-
-    xxe(int i) {
-        this.a = i;
+public abstract class xxe {
+    public static float a(float f, float f2, float f3) {
+        if (f < f2) {
+            return f2;
+        }
+        if (f > f3) {
+            return f3;
+        }
+        return f;
     }
 
-    @Override
-    public final int zza() {
-        return this.a;
+    public static int b(int i, int i2, int i3) {
+        if (i < i2) {
+            return i2;
+        }
+        if (i > i3) {
+            return i3;
+        }
+        return i;
     }
 }

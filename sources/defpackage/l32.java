@@ -9,16 +9,16 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.e;
-public final class l32 implements gfc {
+public final class l32 implements ngc {
     public final byte a;
     public final boolean b;
     public final int c;
     public final Object d;
     public final Object e;
 
-    public l32(g8b g8bVar, boolean z, int i, List list) {
+    public l32(n9b n9bVar, boolean z, int i, List list) {
         this.a = (byte) 2;
-        this.d = g8bVar;
+        this.d = n9bVar;
         this.b = z;
         this.c = i;
         this.e = list;
@@ -42,8 +42,8 @@ public final class l32 implements gfc {
             case 1:
                 TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) obj2;
                 Long l = (Long) obj;
-                m88 m88Var = ((i78) obj3).a;
-                TLRPC.User user = m88Var.N2.getAdapter().x0;
+                t98 t98Var = ((p88) obj3).a;
+                TLRPC.User user = t98Var.T2.getAdapter().x0;
                 if (user != null) {
                     j = user.id;
                 } else {
@@ -53,102 +53,102 @@ public final class l32 implements gfc {
                 hashMap.put("id", botInlineResult.id);
                 hashMap.put("query_id", String.valueOf(botInlineResult.query_id));
                 hashMap.put("bot", String.valueOf(j));
-                TLRPC.User user2 = m88Var.N2.getAdapter().x0;
+                TLRPC.User user2 = t98Var.T2.getAdapter().x0;
                 if (user2 == null) {
                     str = "";
                 } else {
                     str = user2.username;
                 }
                 hashMap.put("bot_name", str);
-                e eVar = m88Var.t0.f;
-                accountInstance = m88Var.getAccountInstance();
+                e eVar = t98Var.z0.f;
+                accountInstance = t98Var.getAccountInstance();
                 long j2 = j;
-                eaa.R(this.c, m88Var.l1, 0L, l.longValue(), accountInstance, null, null, null, null, hashMap, botInlineResult, m88Var.y1.a, eVar, this.b);
-                m88Var.L1.setFieldText("");
+                kba.R(this.c, t98Var.r1, 0L, l.longValue(), accountInstance, null, null, null, null, hashMap, botInlineResult, t98Var.E1.a, eVar, this.b);
+                t98Var.R1.setFieldText("");
                 if (l.longValue() > 0) {
                     z2 = false;
                 }
-                m88Var.a0(z2);
-                ot6.d0(m88Var.m2).w0(j2, false);
+                t98Var.a0(z2);
+                qu6.d0(t98Var.s2).w0(j2, false);
                 return;
             case 2:
-                g8b g8bVar = (g8b) obj3;
+                n9b n9bVar = (n9b) obj3;
                 List list = (List) obj2;
                 Long l2 = (Long) obj;
-                i8b i8bVar = g8bVar.q;
-                TLObject c2 = ce7.s1(g8bVar.c).c2(g8bVar.D);
-                g8bVar.G = false;
+                p9b p9bVar = n9bVar.q;
+                TLObject c2 = ef7.s1(n9bVar.c).c2(n9bVar.D);
+                n9bVar.G = false;
                 if (c2 != null) {
-                    g8bVar.q(i, list, z);
+                    n9bVar.q(i, list, z);
                     return;
                 }
-                g8bVar.J = 0;
-                g8bVar.H = "";
-                gl.r(i8bVar);
-                gl.d3(i8bVar);
+                n9bVar.J = 0;
+                n9bVar.H = "";
+                hl.r(p9bVar);
+                hl.d3(p9bVar);
                 return;
             default:
-                final lbc lbcVar = (lbc) obj2;
+                final scc sccVar = (scc) obj2;
                 final j61 j61Var = new j61((boolean[]) obj3, i, (Runnable) obj, (byte) 7);
                 if (z) {
-                    mbc mbcVar = lbcVar.i;
-                    if (lbcVar.a) {
+                    tcc tccVar = sccVar.i;
+                    if (sccVar.a) {
                         TL_account.confirmBotConnection confirmbotconnection = new TL_account.confirmBotConnection();
-                        confirmbotconnection.bot_id = ce7.s1(mbcVar.a).o1(lbcVar.c);
-                        ConnectionsManager.getInstance(mbcVar.a).sendRequestTyped(confirmbotconnection, new qb7(lbcVar, j61Var, (byte) 16));
+                        confirmbotconnection.bot_id = ef7.s1(tccVar.a).o1(sccVar.c);
+                        ConnectionsManager.getInstance(tccVar.a).sendRequestTyped(confirmbotconnection, new sc7(sccVar, j61Var, (byte) 17));
                         return;
                     }
                     TL_account.changeAuthorizationSettings changeauthorizationsettings = new TL_account.changeAuthorizationSettings();
-                    changeauthorizationsettings.hash = lbcVar.b;
+                    changeauthorizationsettings.hash = sccVar.b;
                     changeauthorizationsettings.confirmed = true;
-                    ConnectionsManager.getInstance(mbcVar.a).sendRequest(changeauthorizationsettings, new RequestDelegate() {
+                    ConnectionsManager.getInstance(tccVar.a).sendRequest(changeauthorizationsettings, new RequestDelegate() {
                         @Override
                         public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
                             switch (r3) {
                                 case 0:
-                                    lbc lbcVar2 = lbcVar;
-                                    lbcVar2.getClass();
-                                    gl.d3(new kbc(lbcVar2, tLObject, j61Var, tL_error));
+                                    scc sccVar2 = sccVar;
+                                    sccVar2.getClass();
+                                    hl.d3(new rcc(sccVar2, tLObject, j61Var, tL_error));
                                     return;
                                 case 1:
-                                    lbc lbcVar3 = lbcVar;
-                                    lbcVar3.getClass();
-                                    gl.d3(new kbc(lbcVar3, j61Var, tLObject, tL_error, (byte) 2));
+                                    scc sccVar3 = sccVar;
+                                    sccVar3.getClass();
+                                    hl.d3(new rcc(sccVar3, j61Var, tLObject, tL_error, (byte) 2));
                                     return;
                                 default:
-                                    lbc lbcVar4 = lbcVar;
-                                    lbcVar4.getClass();
-                                    gl.d3(new kbc(lbcVar4, j61Var, tLObject, tL_error, (byte) 0));
+                                    scc sccVar4 = sccVar;
+                                    sccVar4.getClass();
+                                    hl.d3(new rcc(sccVar4, j61Var, tLObject, tL_error, (byte) 0));
                                     return;
                             }
                         }
                     });
                     return;
                 }
-                mbc mbcVar2 = lbcVar.i;
-                if (lbcVar.a) {
+                tcc tccVar2 = sccVar.i;
+                if (sccVar.a) {
                     TL_account.updateConnectedBot updateconnectedbot = new TL_account.updateConnectedBot();
                     updateconnectedbot.deleted = true;
-                    updateconnectedbot.bot = ce7.s1(mbcVar2.a).o1(lbcVar.c);
+                    updateconnectedbot.bot = ef7.s1(tccVar2.a).o1(sccVar.c);
                     updateconnectedbot.recipients = new TL_account.TL_inputBusinessBotRecipients();
-                    ConnectionsManager.getInstance(mbcVar2.a).sendRequest(updateconnectedbot, new RequestDelegate() {
+                    ConnectionsManager.getInstance(tccVar2.a).sendRequest(updateconnectedbot, new RequestDelegate() {
                         @Override
                         public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
                             switch (r3) {
                                 case 0:
-                                    lbc lbcVar2 = lbcVar;
-                                    lbcVar2.getClass();
-                                    gl.d3(new kbc(lbcVar2, tLObject, j61Var, tL_error));
+                                    scc sccVar2 = sccVar;
+                                    sccVar2.getClass();
+                                    hl.d3(new rcc(sccVar2, tLObject, j61Var, tL_error));
                                     return;
                                 case 1:
-                                    lbc lbcVar3 = lbcVar;
-                                    lbcVar3.getClass();
-                                    gl.d3(new kbc(lbcVar3, j61Var, tLObject, tL_error, (byte) 2));
+                                    scc sccVar3 = sccVar;
+                                    sccVar3.getClass();
+                                    hl.d3(new rcc(sccVar3, j61Var, tLObject, tL_error, (byte) 2));
                                     return;
                                 default:
-                                    lbc lbcVar4 = lbcVar;
-                                    lbcVar4.getClass();
-                                    gl.d3(new kbc(lbcVar4, j61Var, tLObject, tL_error, (byte) 0));
+                                    scc sccVar4 = sccVar;
+                                    sccVar4.getClass();
+                                    hl.d3(new rcc(sccVar4, j61Var, tLObject, tL_error, (byte) 0));
                                     return;
                             }
                         }
@@ -156,25 +156,25 @@ public final class l32 implements gfc {
                     return;
                 }
                 TL_account.resetAuthorization resetauthorization = new TL_account.resetAuthorization();
-                resetauthorization.hash = lbcVar.b;
-                ConnectionsManager.getInstance(mbcVar2.a).sendRequest(resetauthorization, new RequestDelegate() {
+                resetauthorization.hash = sccVar.b;
+                ConnectionsManager.getInstance(tccVar2.a).sendRequest(resetauthorization, new RequestDelegate() {
                     @Override
                     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
                         switch (r3) {
                             case 0:
-                                lbc lbcVar2 = lbcVar;
-                                lbcVar2.getClass();
-                                gl.d3(new kbc(lbcVar2, tLObject, j61Var, tL_error));
+                                scc sccVar2 = sccVar;
+                                sccVar2.getClass();
+                                hl.d3(new rcc(sccVar2, tLObject, j61Var, tL_error));
                                 return;
                             case 1:
-                                lbc lbcVar3 = lbcVar;
-                                lbcVar3.getClass();
-                                gl.d3(new kbc(lbcVar3, j61Var, tLObject, tL_error, (byte) 2));
+                                scc sccVar3 = sccVar;
+                                sccVar3.getClass();
+                                hl.d3(new rcc(sccVar3, j61Var, tLObject, tL_error, (byte) 2));
                                 return;
                             default:
-                                lbc lbcVar4 = lbcVar;
-                                lbcVar4.getClass();
-                                gl.d3(new kbc(lbcVar4, j61Var, tLObject, tL_error, (byte) 0));
+                                scc sccVar4 = sccVar;
+                                sccVar4.getClass();
+                                hl.d3(new rcc(sccVar4, j61Var, tLObject, tL_error, (byte) 0));
                                 return;
                         }
                     }
@@ -191,11 +191,11 @@ public final class l32 implements gfc {
         this.c = i;
     }
 
-    public l32(boolean[] zArr, int i, boolean z, lbc lbcVar) {
+    public l32(boolean[] zArr, int i, boolean z, scc sccVar) {
         this.a = (byte) 3;
         this.d = zArr;
         this.c = i;
         this.b = z;
-        this.e = lbcVar;
+        this.e = sccVar;
     }
 }

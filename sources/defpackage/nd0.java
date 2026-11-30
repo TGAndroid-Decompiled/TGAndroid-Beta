@@ -39,11 +39,11 @@ public abstract class nd0 {
                 }
                 g = null;
                 int b2 = b("Neon Blue");
-                n29.G9 = i;
-                n29.H9 = b2;
-                n29.F9 = null;
-                n29.E9 = null;
-                n29.D9 = null;
+                v39.G9 = i;
+                v39.H9 = b2;
+                v39.F9 = null;
+                v39.E9 = null;
+                v39.D9 = null;
                 return true;
             }
         }

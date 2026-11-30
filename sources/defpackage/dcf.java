@@ -1,60 +1,43 @@
 package defpackage;
-public final class dcf extends imf {
-    private static final dcf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
 
-    static {
-        ?? imfVar = new imf();
-        zzb = imfVar;
-        imf.e(dcf.class, imfVar);
+import java.util.Arrays;
+public final class dcf {
+    public final String a;
+    public final String b;
+    public final boolean c;
+
+    public dcf(String str, String str2, boolean z) {
+        r0f.f(str);
+        this.a = str;
+        r0f.f(str2);
+        this.b = str2;
+        this.c = z;
     }
 
-    public static bcf l() {
-        return (bcf) zzb.j();
-    }
-
-    public static void m(dcf dcfVar, int i) {
-        dcfVar.zzd |= 2;
-        dcfVar.zzf = i;
-    }
-
-    public static void n(dcf dcfVar, int i) {
-        dcfVar.zzd |= 4;
-        dcfVar.zzg = i;
-    }
-
-    public static void o(dcf dcfVar, int i) {
-        dcfVar.zzd |= 8;
-        dcfVar.zzh = i;
-    }
-
-    public static void p(dcf dcfVar, int i) {
-        dcfVar.zze = i - 1;
-        dcfVar.zzd |= 1;
-    }
-
-    @Override
-    public final Object h(int i, imf imfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new hmf(zzb);
-                }
-                return new imf();
-            }
-            return new fof(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003", new Object[]{"zzd", "zze", og5.x, "zzf", "zzg", "zzh"});
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return (byte) 1;
+        if (!(obj instanceof dcf)) {
+            return false;
+        }
+        dcf dcfVar = (dcf) obj;
+        if (nze.a(this.a, dcfVar.a) && nze.a(this.b, dcfVar.b) && nze.a(null, null) && this.c == dcfVar.c) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, 4225, Boolean.valueOf(this.c)});
+    }
+
+    public final String toString() {
+        String str = this.a;
+        if (str != null) {
+            return str;
+        }
+        r0f.h(null);
+        throw null;
     }
 }

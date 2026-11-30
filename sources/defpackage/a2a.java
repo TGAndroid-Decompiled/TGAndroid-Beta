@@ -1,62 +1,45 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.view.View;
-public final class a2a implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final y3a b;
+import android.widget.FrameLayout;
+public final class a2a extends FrameLayout {
+    private final Path a;
+    public final c2a b;
 
-    public a2a(y3a y3aVar, byte b) {
-        this.a = b;
-        this.b = y3aVar;
+    public a2a(c2a c2aVar, Activity activity) {
+        super(activity);
+        this.b = c2aVar;
+        this.a = new Path();
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        y3a y3aVar = this.b;
-        switch (b) {
-            case 0:
-                y3aVar.getClass();
-                y3aVar.E(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 1:
-                s2a s2aVar = y3aVar.b0;
-                float floatValue = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                y3aVar.setTranslationY((1.0f - floatValue) * gl.M(8.0f));
-                View view = y3aVar.n0;
-                if (view != null) {
-                    view.setAlpha(floatValue);
-                }
-                z62 z62Var = y3aVar.o0;
-                if (z62Var != null) {
-                    z62Var.setAlpha(floatValue * floatValue);
-                }
-                s2aVar.setAlpha(floatValue);
-                s2aVar.invalidate();
-                y3aVar.invalidate();
-                return;
-            case 2:
-                y3aVar.l();
-                return;
-            default:
-                View view2 = y3aVar.u0;
-                if (view2 != null) {
-                    view2.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                }
-                int v = pqb.v(pqb.v0(pqb.G8, y3aVar.a1), en2.o(-16777216, (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f)));
-                View view3 = y3aVar.n0;
-                if (view3 != null) {
-                    view3.getBackground().setColorFilter(new PorterDuffColorFilter(v, PorterDuff.Mode.MULTIPLY));
-                }
-                z62 z62Var2 = y3aVar.o0;
-                if (z62Var2 != null) {
-                    z62Var2.getBackground().setColorFilter(new PorterDuffColorFilter(v, PorterDuff.Mode.MULTIPLY));
-                    return;
-                }
-                return;
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        c2a c2aVar = this.b;
+        RectF rectF = c2aVar.S;
+        if (view != c2aVar.O && view != c2aVar.y) {
+            if (view == c2aVar.Q) {
+                canvas.save();
+                this.a.rewind();
+                this.a.addCircle(rectF.centerX() + c2aVar.O.getX(), rectF.centerY() + c2aVar.O.getY(), rectF.width() / 2.0f, Path.Direction.CW);
+                canvas.clipPath(this.a);
+                canvas.clipRect(0.0f, hl.S1(c2aVar.U, 0.0f, c2aVar.s), getWidth(), hl.S1(c2aVar.V, getHeight(), c2aVar.s));
+                canvas.translate(-c2aVar.Q.getX(), -c2aVar.Q.getY());
+                canvas.translate(c2aVar.O.getX() + rectF.left, c2aVar.O.getY() + rectF.top);
+                canvas.scale(rectF.width() / c2aVar.Q.getMeasuredWidth(), rectF.height() / c2aVar.Q.getMeasuredHeight(), c2aVar.Q.getX(), c2aVar.Q.getY());
+                boolean drawChild = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild;
+            }
+            return super.drawChild(canvas, view, j);
         }
+        canvas.save();
+        canvas.clipRect(0.0f, hl.S1(c2aVar.U, 0.0f, c2aVar.s), getWidth(), hl.S1(c2aVar.V, getHeight(), c2aVar.s));
+        boolean drawChild2 = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild2;
     }
 }

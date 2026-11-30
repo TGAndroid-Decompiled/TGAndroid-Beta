@@ -3,7 +3,7 @@ package defpackage;
 import java.util.ArrayList;
 import java.util.List;
 import org.telegram.tgnet.TLRPC;
-public final class tn0 implements gfc {
+public final class tn0 implements ngc {
     public final byte a;
     public final ao0 b;
 
@@ -20,7 +20,7 @@ public final class tn0 implements gfc {
             case 0:
                 Void r6 = (Void) obj;
                 ao0Var.dismiss();
-                gl.e3(new rn0(ao0Var, (byte) 2), 220L);
+                hl.e3(new rn0(ao0Var, (byte) 2), 220L);
                 return;
             case 1:
                 ao0Var.l2.b(false);
@@ -34,7 +34,7 @@ public final class tn0 implements gfc {
             case 3:
                 Void r62 = (Void) obj;
                 ao0Var.dismiss();
-                gl.e3(new rn0(ao0Var, (byte) 1), 220L);
+                hl.e3(new rn0(ao0Var, (byte) 1), 220L);
                 return;
             case 4:
                 ao0Var.l2.b(false);

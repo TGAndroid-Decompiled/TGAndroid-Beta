@@ -1,12 +1,8 @@
 package defpackage;
-public interface hx7 {
-    void D();
 
-    void a();
-
-    void b();
-
-    void c(int i);
-
-    void t();
+import java.util.Comparator;
+public abstract class hx7 implements Comparator {
+    public hx7 a() {
+        return new ji9(this);
+    }
 }

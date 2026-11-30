@@ -1,67 +1,28 @@
 package defpackage;
 
-import android.graphics.BitmapShader;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class ko5 {
-    public Paint A;
-    private Path B;
-    public boolean a;
-    public float b;
-    public long c;
-    public int d;
-    public BitmapShader e;
-    public km f;
-    public j49 g;
-    public int[] h;
-    public BitmapShader i;
-    public Drawable j;
-    public BitmapShader k;
-    public Drawable l;
-    public Drawable m;
-    public BitmapShader n;
-    public Drawable o;
-    public float p;
-    public float q;
-    public BitmapShader r;
-    public float s;
-    public float t;
-    public float u;
-    public float v;
-    public boolean w;
-    public Drawable x;
-    public RectF y;
-    public ColorFilter z;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ko5 extends c4 {
+    public static final Parcelable.Creator<ko5> CREATOR = new w7e((byte) 21);
+    public final int a;
+    public final int b;
+    public final int c;
 
-    public final void c() {
-        this.f = null;
-        this.g = null;
-        for (int i = 0; i < 4; i++) {
-            int[] iArr = this.h;
-            iArr[i] = iArr[i];
-        }
-        this.j = null;
-        this.i = null;
-        this.l = null;
-        this.k = null;
-        this.m = null;
-        this.n = null;
-        this.e = null;
-        this.o = null;
-        this.x = null;
-        this.z = null;
+    public ko5(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 
-    public final void d(Rect rect) {
-        if (rect != null) {
-            this.u = rect.left;
-            this.v = rect.top;
-            this.t = rect.width();
-            this.s = rect.height();
-        }
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        u2f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        u2f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        u2f.s(parcel, r);
     }
 }

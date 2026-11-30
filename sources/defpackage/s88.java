@@ -1,58 +1,68 @@
 package defpackage;
 
-import android.os.Bundle;
-import j$.util.Objects;
-public final class s88 extends a59 {
-    public static final String c;
-    public final float b;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class s88 extends dia {
+    public final t98 U2;
 
-    static {
-        String str = xec.a;
-        c = "1";
+    public s88(t98 t98Var, Context context, String str, String str2, boolean z, pu0 pu0Var) {
+        super(context, null, null, str, null, false, str2, null, false, false, z, null, pu0Var);
+        this.U2 = t98Var;
     }
 
-    public s88(float f) {
-        boolean z;
-        if (f >= 0.0f && f <= 100.0f) {
-            z = true;
+    @Override
+    public final void H() {
+        super.H();
+        this.U2.P2 = null;
+    }
+
+    @Override
+    public final void M0(ik6 ik6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        String str;
+        if (!z) {
+            return;
+        }
+        t98 t98Var = this.U2;
+        e31 e31Var = new e31(t98Var.S0, this.J0);
+        if (ik6Var.m() == 1) {
+            long j = ik6Var.j(0);
+            if (j == wec.h(this.a).n) {
+                w21 G = e31Var.G(2131624187, 5000, hl.T2(xd6.a0(null, null, 2131744109, new Object[0])));
+                G.s = false;
+                G.j();
+            } else {
+                int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+                int i3 = this.a;
+                if (i2 < 0) {
+                    TLRPC.Chat M0 = ef7.s1(i3).M0(Long.valueOf(-j));
+                    if (tL_forumTopic != null) {
+                        str = tL_forumTopic.title;
+                    } else {
+                        str = M0.title;
+                    }
+                    w21 G2 = e31Var.G(2131624029, 5000, hl.T2(xd6.a0(null, null, 2131744122, str)));
+                    G2.s = false;
+                    G2.j();
+                } else {
+                    w21 G3 = e31Var.G(2131624029, 5000, hl.T2(xd6.a0(null, null, 2131744122, ef7.s1(i3).X1(Long.valueOf(j)).first_name)));
+                    G3.s = false;
+                    G3.j();
+                }
+            }
         } else {
-            z = false;
+            w21 Q = e31Var.Q(2131624029, 36, hl.T2(xd6.G(ik6Var.m(), "StorySharedToManyChats", Integer.valueOf(ik6Var.m()))));
+            Q.s = false;
+            Q.j();
         }
-        yye.e("percent must be in the range of [0, 100]", z);
-        this.b = f;
+        try {
+            t98Var.performHapticFeedback(3);
+        } catch (Exception unused) {
+        }
     }
 
     @Override
-    public final boolean b() {
-        if (this.b != -1.0f) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(a59.a, 1);
-        bundle.putFloat(c, this.b);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof s88)) {
-            return false;
-        }
-        if (this.b != ((s88) obj).b) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Float.valueOf(this.b));
-    }
-
-    public s88() {
-        this.b = -1.0f;
+    public final void N0(View view) {
+        this.U2.b1();
     }
 }

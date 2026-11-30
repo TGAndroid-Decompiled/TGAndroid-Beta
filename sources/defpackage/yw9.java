@@ -1,21 +1,47 @@
 package defpackage;
 
-import android.view.ScrollFeedbackProvider;
-import androidx.core.widget.NestedScrollView;
-public final class yw9 implements zw9 {
-    public final ScrollFeedbackProvider a;
+import android.app.Activity;
+import android.graphics.Canvas;
+import org.telegram.ui.SaveToGallerySettingsActivity;
+public final class yw9 extends in {
+    public boolean s;
+    public final mm w;
+    public final SaveToGallerySettingsActivity x;
 
-    public yw9(NestedScrollView nestedScrollView) {
-        this.a = ScrollFeedbackProvider.createProvider(nestedScrollView);
+    public yw9(SaveToGallerySettingsActivity saveToGallerySettingsActivity, Activity activity) {
+        super(activity, true, true, false);
+        this.x = saveToGallerySettingsActivity;
+        this.w = new mm(this);
+        getDrawable().K = true;
     }
 
     @Override
-    public final void onScrollLimit(int i, int i2, int i3, boolean z) {
-        this.a.onScrollLimit(i, i2, i3, z);
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        if (this.s) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        mm mmVar = this.w;
+        mmVar.e(false, f);
+        int i = xrb.y6;
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.x;
+        setTextColor(fn2.f(mmVar.c, saveToGallerySettingsActivity.getThemedColor(i), saveToGallerySettingsActivity.getThemedColor(xrb.n6)));
+        super.dispatchDraw(canvas);
     }
 
-    @Override
-    public final void onScrollProgress(int i, int i2, int i3, int i4) {
-        this.a.onScrollProgress(i, i2, i3, i4);
+    public final void e(boolean z, boolean z2) {
+        float f;
+        if (this.s != z) {
+            this.s = z;
+            if (z) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            this.w.e(z2, f);
+            invalidate();
+        }
     }
 }

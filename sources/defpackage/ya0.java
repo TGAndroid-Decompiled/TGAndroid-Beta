@@ -22,10 +22,10 @@ public final class ya0 implements Runnable {
                             ob0Var.F = 1.0f;
                             ob0Var.G = true;
                         }
-                        gl.u1(ob0Var.fragmentView);
+                        hl.u1(ob0Var.fragmentView);
                         return;
                     }
-                    ob0Var.j0(!ob0Var.a.w, true, false);
+                    ob0Var.k0(!ob0Var.a.w, true, false);
                     return;
                 }
                 return;

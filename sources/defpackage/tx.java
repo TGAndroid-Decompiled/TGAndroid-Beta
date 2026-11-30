@@ -7,21 +7,21 @@ import android.os.HandlerThread;
 import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicReference;
-public final class tx implements qn6 {
+public final class tx implements so6 {
     public static final ArrayDeque h = new ArrayDeque();
     public static final Object n = new Object();
     public final MediaCodec a;
     public final HandlerThread b;
     public d1 c;
     public final AtomicReference d;
-    public final xr2 e;
+    public final yr2 e;
     public boolean f;
 
     public tx(MediaCodec mediaCodec, HandlerThread handlerThread) {
-        xr2 xr2Var = new xr2();
+        yr2 yr2Var = new yr2();
         this.a = mediaCodec;
         this.b = handlerThread;
-        this.e = xr2Var;
+        this.e = yr2Var;
         this.d = new AtomicReference();
     }
 
@@ -43,7 +43,7 @@ public final class tx implements qn6 {
     }
 
     @Override
-    public final void a(int i, p43 p43Var, long j, int i2) {
+    public final void a(int i, r43 r43Var, long j, int i2) {
         c();
         sx d = d();
         d.a = i;
@@ -51,8 +51,8 @@ public final class tx implements qn6 {
         d.d = j;
         d.e = i2;
         MediaCodec.CryptoInfo cryptoInfo = d.c;
-        cryptoInfo.numSubSamples = p43Var.f;
-        int[] iArr = p43Var.d;
+        cryptoInfo.numSubSamples = r43Var.f;
+        int[] iArr = r43Var.d;
         int[] iArr2 = cryptoInfo.numBytesOfClearData;
         if (iArr != null) {
             if (iArr2 != null && iArr2.length >= iArr.length) {
@@ -62,7 +62,7 @@ public final class tx implements qn6 {
             }
         }
         cryptoInfo.numBytesOfClearData = iArr2;
-        int[] iArr3 = p43Var.e;
+        int[] iArr3 = r43Var.e;
         int[] iArr4 = cryptoInfo.numBytesOfEncryptedData;
         if (iArr3 != null) {
             if (iArr4 != null && iArr4.length >= iArr3.length) {
@@ -72,7 +72,7 @@ public final class tx implements qn6 {
             }
         }
         cryptoInfo.numBytesOfEncryptedData = iArr4;
-        byte[] bArr = p43Var.b;
+        byte[] bArr = r43Var.b;
         byte[] bArr2 = cryptoInfo.key;
         if (bArr != null) {
             if (bArr2 != null && bArr2.length >= bArr.length) {
@@ -83,7 +83,7 @@ public final class tx implements qn6 {
         }
         bArr2.getClass();
         cryptoInfo.key = bArr2;
-        byte[] bArr3 = p43Var.a;
+        byte[] bArr3 = r43Var.a;
         byte[] bArr4 = cryptoInfo.iv;
         if (bArr3 != null) {
             if (bArr4 != null && bArr4.length >= bArr3.length) {
@@ -94,12 +94,12 @@ public final class tx implements qn6 {
         }
         bArr4.getClass();
         cryptoInfo.iv = bArr4;
-        cryptoInfo.mode = p43Var.c;
+        cryptoInfo.mode = r43Var.c;
         if (Build.VERSION.SDK_INT >= 24) {
-            cryptoInfo.setPattern(new MediaCodec.CryptoInfo.Pattern(p43Var.g, p43Var.h));
+            cryptoInfo.setPattern(new MediaCodec.CryptoInfo.Pattern(r43Var.g, r43Var.h));
         }
         d1 d1Var = this.c;
-        String str = xec.a;
+        String str = egc.a;
         d1Var.obtainMessage(2, d).sendToTarget();
     }
 
@@ -112,7 +112,7 @@ public final class tx implements qn6 {
         d.d = j;
         d.e = i3;
         d1 d1Var = this.c;
-        String str = xec.a;
+        String str = egc.a;
         d1Var.obtainMessage(1, d).sendToTarget();
     }
 
@@ -132,17 +132,17 @@ public final class tx implements qn6 {
                 d1 d1Var = this.c;
                 d1Var.getClass();
                 d1Var.removeCallbacksAndMessages(null);
-                xr2 xr2Var = this.e;
-                synchronized (xr2Var) {
-                    xr2Var.b = false;
+                yr2 yr2Var = this.e;
+                synchronized (yr2Var) {
+                    yr2Var.b = false;
                 }
                 d1 d1Var2 = this.c;
                 d1Var2.getClass();
                 d1Var2.obtainMessage(3).sendToTarget();
-                xr2Var.a();
+                yr2Var.a();
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
-                eu9.l(e);
+                qja.k(e);
             }
         }
     }
@@ -151,7 +151,7 @@ public final class tx implements qn6 {
     public final void setParameters(Bundle bundle) {
         c();
         d1 d1Var = this.c;
-        String str = xec.a;
+        String str = egc.a;
         d1Var.obtainMessage(4, bundle).sendToTarget();
     }
 

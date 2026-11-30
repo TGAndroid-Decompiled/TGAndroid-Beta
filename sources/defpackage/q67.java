@@ -1,32 +1,29 @@
 package defpackage;
 
-import android.view.View;
-public final class q67 implements z89 {
-    public final t67 a;
+import org.telegram.tgnet.TLRPC;
+public final class q67 implements tl {
+    public final byte a;
+    public final Object b;
 
-    public q67(t67 t67Var) {
-        this.a = t67Var;
+    public q67(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void e(int i, View view) {
-        t67 t67Var = this.a;
-        if (t67Var.a == 1 && t67Var.r.f.size() > 1) {
-            int e1 = ((y57) t67Var.r.f.get(i)).e1();
-            boolean z = t67Var.r.g.get(e1, false);
-            boolean z2 = !z;
-            if (t67Var.r.g.size() != 1 || !z) {
-                a67 a67Var = t67Var.r;
-                if (z) {
-                    a67Var.g.delete(e1);
-                } else {
-                    a67Var.g.put(e1, z2);
-                }
-                if (view instanceof ec2) {
-                    ((ec2) view).o3(z2, z2, true);
-                }
-                t67Var.l(true);
-            }
+    public final void a(TLRPC.Document document) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                hl.d3(new vp6((a77) obj, document, (byte) 18));
+                return;
+            case 1:
+                hl.d3(new h29((r29) obj, document));
+                return;
+            default:
+                hl.d3(new u0b((l7b) obj, document, (byte) 5));
+                return;
         }
     }
 }

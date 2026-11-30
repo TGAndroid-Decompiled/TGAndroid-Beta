@@ -1,30 +1,17 @@
 package defpackage;
-public enum nje implements pve {
-    UNRECOGNIZED(0),
-    CODE_128(1),
-    CODE_39(2),
-    CODE_93(3),
-    CODABAR(4),
-    DATA_MATRIX(5),
-    EAN_13(6),
-    EAN_8(7),
-    ITF(8),
-    QR_CODE(9),
-    UPC_A(10),
-    UPC_E(11),
-    PDF417(12),
-    AZTEC(13),
-    DATABAR(14),
-    TEZ_CODE(16);
-    
-    public final byte a;
+public final class nje implements cu7 {
+    public static final nje a = new Object();
 
-    nje(int i) {
-        this.a = i;
+    static {
+        irb.z(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, new isd(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final String toString() {
-        return "<" + nje.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

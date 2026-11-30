@@ -1,41 +1,39 @@
 package defpackage;
 
-import android.os.SystemClock;
-public final class ji9 implements Runnable {
-    public final byte a;
-    public final mi9 b;
+import java.io.Serializable;
+public final class ji9 extends hx7 implements Serializable {
+    public final hx7 a;
 
-    public ji9(mi9 mi9Var, byte b) {
-        this.a = b;
-        this.b = mi9Var;
+    public ji9(hx7 hx7Var) {
+        this.a = hx7Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        mi9 mi9Var = this.b;
-        switch (b) {
-            case 0:
-                if (mi9Var.A2 >= 0) {
-                    long uptimeMillis = (mi9Var.z2 + 500) - SystemClock.uptimeMillis();
-                    if (uptimeMillis > 0 && mi9Var.isFocused()) {
-                        mi9Var.postDelayed(this, uptimeMillis);
-                        return;
-                    }
-                    int i = mi9Var.A2;
-                    mi9Var.A2 = -1;
-                    mi9Var.setInputType(i);
-                    return;
-                }
-                return;
-            default:
-                if (pqb.f1()) {
-                    mi9Var.postDelayed(this, 100L);
-                    return;
-                } else {
-                    mi9Var.J();
-                    return;
-                }
+    public final hx7 a() {
+        return this.a;
+    }
+
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj2, obj);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (obj instanceof ji9) {
+            return this.a.equals(((ji9) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return -this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a + ".reverse()";
     }
 }

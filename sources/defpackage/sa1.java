@@ -19,10 +19,10 @@ public final class sa1 implements ta1 {
                 ((ScheduledFuture) obj).cancel(false);
                 return;
             case 1:
-                ((rs4) obj).invoke(th);
+                ((ws4) obj).invoke(th);
                 return;
             default:
-                ((op3) obj).dispose();
+                ((rp3) obj).dispose();
                 return;
         }
     }
@@ -34,9 +34,9 @@ public final class sa1 implements ta1 {
             case 0:
                 return "CancelFutureOnCancel[" + ((ScheduledFuture) obj) + ']';
             case 1:
-                return "CancelHandler.UserSupplied[" + ((rs4) obj).getClass().getSimpleName() + '@' + u93.a(this) + ']';
+                return "CancelHandler.UserSupplied[" + ((ws4) obj).getClass().getSimpleName() + '@' + x93.a(this) + ']';
             default:
-                return "DisposeOnCancel[" + ((op3) obj) + ']';
+                return "DisposeOnCancel[" + ((rp3) obj) + ']';
         }
     }
 }

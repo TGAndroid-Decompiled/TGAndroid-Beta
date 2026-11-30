@@ -1,3 +1,3 @@
 package defpackage;
-public interface gm5 {
+public final class gm5 extends hm5 {
 }

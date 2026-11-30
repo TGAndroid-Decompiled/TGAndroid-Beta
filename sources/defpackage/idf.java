@@ -1,16 +1,12 @@
 package defpackage;
-
-import android.util.Log;
 public abstract class idf {
-    public static void a(String str) {
-        boolean isLoggable;
-        if (Log.isLoggable("FirebaseAppIndex", 3)) {
-            isLoggable = true;
-        } else {
-            isLoggable = Log.isLoggable("FirebaseAppIndex", 3);
+    public static boolean a(Object obj, Object obj2) {
+        if (obj == obj2) {
+            return true;
         }
-        if (isLoggable) {
-            Log.d("FirebaseAppIndex", str);
+        if (obj != null && obj.equals(obj2)) {
+            return true;
         }
+        return false;
     }
 }

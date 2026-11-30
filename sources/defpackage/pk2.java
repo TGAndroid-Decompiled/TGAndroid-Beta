@@ -1,66 +1,76 @@
 package defpackage;
 
-import android.text.SpannableString;
+import android.text.TextPaint;
 import android.text.style.CharacterStyle;
-import java.lang.reflect.Array;
-public class pk2 extends SpannableString {
-    public static final int b = 0;
-    public volatile boolean a;
+import java.util.HashMap;
+public final class pk2 extends CharacterStyle {
+    public final int a;
 
-    public pk2(CharSequence charSequence) {
-        super(charSequence);
-        this.a = false;
-    }
-
-    public final int a(CharacterStyle characterStyle) {
-        return super.getSpanEnd(characterStyle);
-    }
-
-    public final int b(CharacterStyle characterStyle) {
-        return super.getSpanStart(characterStyle);
-    }
-
-    public final Object[] c(int i, int i2, Class cls) {
-        return super.getSpans(i, i2, cls);
+    public pk2(int i) {
+        this.a = i;
     }
 
     @Override
-    public int getSpanEnd(Object obj) {
-        if (!this.a) {
-            return -1;
+    public final void updateDrawState(TextPaint textPaint) {
+        int i;
+        HashMap hashMap = kq8.b;
+        int i2 = this.a & 255;
+        switch (i2) {
+            case 8:
+            case 18:
+                i2 = 1;
+                break;
+            case 9:
+            case 10:
+            case 14:
+            case 15:
+                i2 = 3;
+                break;
+            case 11:
+            case 13:
+                i2 = 7;
+                break;
+            case 12:
+            case 16:
+            case 17:
+            case 19:
+                i2 = 4;
+                break;
+            case 20:
+                i2 = 6;
+                break;
+            case 21:
+                i2 = 2;
+                break;
         }
-        return super.getSpanEnd(obj);
-    }
-
-    @Override
-    public int getSpanFlags(Object obj) {
-        if (!this.a) {
-            return 0;
+        switch (i2) {
+            case 1:
+                i = xrb.zl;
+                break;
+            case 2:
+                i = xrb.Al;
+                break;
+            case 3:
+                i = xrb.Bl;
+                break;
+            case 4:
+                i = xrb.Cl;
+                break;
+            case 5:
+                i = xrb.Dl;
+                break;
+            case 6:
+                i = xrb.El;
+                break;
+            case 7:
+                i = xrb.Fl;
+                break;
+            default:
+                i = -1;
+                break;
         }
-        return super.getSpanFlags(obj);
-    }
-
-    @Override
-    public int getSpanStart(Object obj) {
-        if (!this.a) {
-            return -1;
+        if (i >= 0) {
+            textPaint.setColor(xrb.w0(null, i, false));
         }
-        return super.getSpanStart(obj);
-    }
-
-    @Override
-    public Object[] getSpans(int i, int i2, Class cls) {
-        if (!this.a) {
-            return (Object[]) Array.newInstance(cls, 0);
-        }
-        return super.getSpans(i, i2, cls);
-    }
-
-    @Override
-    public int nextSpanTransition(int i, int i2, Class cls) {
-        if (!this.a) {
-            return i2;
-        }
-        return super.nextSpanTransition(i, i2, cls);
     }
 }

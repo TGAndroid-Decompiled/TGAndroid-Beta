@@ -1,85 +1,29 @@
 package defpackage;
 
-import android.app.Dialog;
 import android.os.Bundle;
-import android.view.KeyEvent;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.WeakHashMap;
-import org.telegram.ui.LaunchActivity;
-public final class g18 extends Dialog {
-    public final FrameLayout a;
-    public final f18 b;
+import android.os.Parcelable;
+import androidx.versionedparcelable.ParcelImpl;
+public abstract class g18 {
+    public static final uw6 a = new uw6((byte) 5);
 
-    public g18(LaunchActivity launchActivity) {
-        super(launchActivity, 2131755352);
-        gl.T(getWindow());
-        FrameLayout frameLayout = new FrameLayout(launchActivity);
-        this.a = frameLayout;
-        gw7 gw7Var = new gw7((byte) 11);
-        WeakHashMap weakHashMap = zjc.a;
-        rjc.i(frameLayout, gw7Var);
-        f18 f18Var = new f18(this, launchActivity);
-        this.b = f18Var;
-        frameLayout.addView(f18Var, que.e(-1, -1, 119));
+    public static defpackage.kn2 a(defpackage.lne r28, boolean r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g18.a(lne, boolean):kn2");
     }
 
-    public static void a(g18 g18Var) {
-        super.dismiss();
-    }
-
-    @Override
-    public final void dismiss() {
-        LaunchActivity launchActivity;
-        if (this.b.i() && (launchActivity = LaunchActivity.H1) != null) {
-            launchActivity.moveTaskToBack(true);
-        }
-    }
-
-    @Override
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        LaunchActivity launchActivity;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
-            if (this.b.i() && (launchActivity = LaunchActivity.H1) != null) {
-                launchActivity.moveTaskToBack(true);
+    public static zhc b(Bundle bundle) {
+        try {
+            Bundle bundle2 = (Bundle) bundle.getParcelable("android.support.v4.media.session.SESSION_TOKEN2");
+            if (bundle2 != null) {
+                bundle2.setClassLoader(g18.class.getClassLoader());
+                Parcelable parcelable = bundle2.getParcelable("a");
+                if (parcelable instanceof ParcelImpl) {
+                    return ((ParcelImpl) parcelable).a;
+                }
+                throw new IllegalArgumentException("Invalid parcel");
             }
-            return true;
+            return null;
+        } catch (RuntimeException unused) {
+            return null;
         }
-        return super.dispatchKeyEvent(keyEvent);
-    }
-
-    @Override
-    public final void onBackPressed() {
-        LaunchActivity launchActivity;
-        if (this.b.i() && (launchActivity = LaunchActivity.H1) != null) {
-            launchActivity.moveTaskToBack(true);
-        }
-    }
-
-    @Override
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Window window = getWindow();
-        window.setWindowAnimations(2131755178);
-        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
-        FrameLayout frameLayout = this.a;
-        setContentView(frameLayout, layoutParams);
-        WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.width = -1;
-        attributes.height = -1;
-        attributes.gravity = 119;
-        attributes.dimAmount = 0.0f;
-        int i = attributes.flags & (-3);
-        attributes.flags = i;
-        attributes.softInputMode = 16;
-        boolean z = g11.a;
-        attributes.flags = i | 8192;
-        gl.g2();
-        attributes.flags |= -2013198976;
-        window.setAttributes(attributes);
-        frameLayout.setSystemUiVisibility(256);
-        gl.j3(this, false);
     }
 }

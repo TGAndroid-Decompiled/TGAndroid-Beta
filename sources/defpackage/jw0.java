@@ -33,18 +33,18 @@ public final class jw0 implements View.OnLayoutChangeListener {
                     ow0Var.setSwipeOffsetAnimationDisallowed(false);
                 }
                 xw0Var.E.l(true, true);
-                on onVar = new on(null);
-                onVar.d();
+                pn pnVar = new pn((int[]) null);
+                pnVar.d();
                 if (!xw0Var.H0 && !xw0Var.p()) {
-                    hsa hsaVar = new hsa((Object) ow0Var, (rl4) n22.c0, 0.0f);
-                    isa isaVar = new isa(0.0f);
-                    isaVar.a(0.75f);
-                    isaVar.b(500.0f);
-                    hsaVar.m = isaVar;
-                    hsaVar.a(new iw0(onVar, (byte) 0));
-                    hsaVar.h();
+                    pta ptaVar = new pta((Object) ow0Var, (wl4) n22.c0, 0.0f);
+                    qta qtaVar = new qta(0.0f);
+                    qtaVar.a(0.75f);
+                    qtaVar.b(500.0f);
+                    ptaVar.m = qtaVar;
+                    ptaVar.a(new iw0(pnVar, (byte) 0));
+                    ptaVar.h();
                 } else {
-                    ow0Var.e(ow0Var.getTopActionBarOffsetY() + (-ow0Var.getOffsetY()), false, new fv0(onVar, (byte) 3));
+                    ow0Var.e(ow0Var.getTopActionBarOffsetY() + (-ow0Var.getOffsetY()), false, new fv0(pnVar, (byte) 3));
                 }
                 ow0Var.L = true;
                 if (xw0Var.f0 && yp0Var != null) {
@@ -54,7 +54,7 @@ public final class jw0 implements View.OnLayoutChangeListener {
                 }
                 return;
             case 1:
-                ((h41) obj).k0();
+                ((h41) obj).l0();
                 return;
             default:
                 SearchView searchView = (SearchView) obj;
@@ -64,7 +64,7 @@ public final class jw0 implements View.OnLayoutChangeListener {
                     Resources resources = searchView.getContext().getResources();
                     int paddingLeft = searchView.I.getPaddingLeft();
                     Rect rect = new Rect();
-                    boolean a = wlc.a(searchView);
+                    boolean a = enc.a(searchView);
                     if (searchView.g0) {
                         i10 = resources.getDimensionPixelSize(2131165225) + resources.getDimensionPixelSize(2131165226);
                     }

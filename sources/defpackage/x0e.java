@@ -1,25 +1,19 @@
 package defpackage;
-
-import android.content.Context;
-public final class x0e extends n23 {
-    public final rh7 b;
-
-    public x0e(rh7 rh7Var) {
-        super((byte) 4);
-        this.b = rh7Var;
+public abstract class x0e {
+    public static void a(Object obj, Object obj2) {
+        if (obj != null) {
+            if (obj2 != null) {
+                return;
+            }
+            throw new NullPointerException("null value in entry: " + obj + "=null");
+        }
+        throw new NullPointerException("null key in entry: null=" + obj2);
     }
 
-    @Override
-    public final Object a(Object obj) {
-        djd r31Var;
-        kn5 kn5Var = (kn5) obj;
-        Context b = this.b.b();
-        g15.b.getClass();
-        if (z15.a(b) >= 204700000) {
-            r31Var = new krc(b, kn5Var);
-        } else {
-            r31Var = new r31(b, kn5Var);
+    public static void b(int i, String str) {
+        if (i >= 0) {
+            return;
         }
-        return new xje(kn5Var, r31Var, zcf.c());
+        throw new IllegalArgumentException(str + " cannot be negative but was: " + i);
     }
 }

@@ -10,43 +10,43 @@ import java.util.HashSet;
 import java.util.List;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class hs extends e implements ap7 {
+public final class hs extends e implements hq7 {
     public int E;
     public int F;
     public int G;
     public int H;
     public final byte I;
     public boolean J;
-    public final ej6 a;
+    public final ik6 a;
     public gs b;
-    public k34 c;
-    public a66 d;
-    public l99 e;
+    public n34 c;
+    public e76 d;
+    public ra9 e;
     public final HashSet f;
     public final ArrayList h;
     public boolean n;
     public boolean r;
     public boolean s;
-    public ef2 w;
+    public ff2 w;
     public int x;
     public int y;
 
     public hs(int i) {
         super(null);
-        this.a = new ej6();
+        this.a = new ik6();
         this.f = new HashSet();
         this.h = new ArrayList();
         this.I = i;
     }
 
-    public final void Z() {
+    public final void a0() {
         long j;
         boolean z;
         if (!this.J && !this.r) {
             this.J = true;
-            k34 k34Var = this.c;
-            if (k34Var != null && !this.n) {
-                k34Var.b();
+            n34 n34Var = this.c;
+            if (n34Var != null && !this.n) {
+                n34Var.b();
             }
             gs gsVar = this.b;
             if (gsVar != null) {
@@ -73,11 +73,29 @@ public final class hs extends e implements ap7 {
                 z2 = true;
             }
             tL_messages_getArchivedStickers.emojis = z2;
-            getConnectionsManager().bindRequestToGuid(getConnectionsManager().sendRequest(tL_messages_getArchivedStickers, new xe(this, (byte) 1)), this.classGuid);
+            getConnectionsManager().bindRequestToGuid(getConnectionsManager().sendRequest(tL_messages_getArchivedStickers, new ye(this, (byte) 1)), this.classGuid);
         }
     }
 
-    public final void a0(TLRPC.TL_messages_archivedStickers tL_messages_archivedStickers) {
+    @Override
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(xrb.Fi));
+        hashSet.add(Integer.valueOf(xrb.Ji));
+        hashSet.add(Integer.valueOf(xrb.Ii));
+        hashSet.add(Integer.valueOf(xrb.B6));
+        hashSet.add(Integer.valueOf(xrb.z6));
+        hashSet.add(Integer.valueOf(xrb.G6));
+        hashSet.add(Integer.valueOf(xrb.d7));
+        hashSet.add(Integer.valueOf(xrb.i6));
+        hashSet.add(Integer.valueOf(xrb.t8));
+        hashSet.add(Integer.valueOf(xrb.A8));
+        hashSet.add(Integer.valueOf(xrb.v8));
+        hashSet.add(Integer.valueOf(xrb.s8));
+        hashSet.add(Integer.valueOf(xrb.d6));
+    }
+
+    public final void b0(TLRPC.TL_messages_archivedStickers tL_messages_archivedStickers) {
         boolean z;
         if (!this.s) {
             ArrayList<TLRPC.StickerSetCovered> arrayList = tL_messages_archivedStickers.sets;
@@ -104,11 +122,11 @@ public final class hs extends e implements ap7 {
             this.r = z;
             this.J = false;
             this.n = true;
-            k34 k34Var = this.c;
-            if (k34Var != null) {
-                k34Var.c();
+            n34 n34Var = this.c;
+            if (n34Var != null) {
+                n34Var.c();
             }
-            b0();
+            c0();
             gs gsVar = this.b;
             if (gsVar != null) {
                 gsVar.f();
@@ -116,28 +134,10 @@ public final class hs extends e implements ap7 {
             }
             return;
         }
-        this.w = new ef2(this, tL_messages_archivedStickers, (byte) 24);
+        this.w = new ff2(this, tL_messages_archivedStickers, (byte) 24);
     }
 
-    @Override
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(pqb.Fi));
-        hashSet.add(Integer.valueOf(pqb.Ji));
-        hashSet.add(Integer.valueOf(pqb.Ii));
-        hashSet.add(Integer.valueOf(pqb.B6));
-        hashSet.add(Integer.valueOf(pqb.z6));
-        hashSet.add(Integer.valueOf(pqb.G6));
-        hashSet.add(Integer.valueOf(pqb.d7));
-        hashSet.add(Integer.valueOf(pqb.i6));
-        hashSet.add(Integer.valueOf(pqb.t8));
-        hashSet.add(Integer.valueOf(pqb.A8));
-        hashSet.add(Integer.valueOf(pqb.v8));
-        hashSet.add(Integer.valueOf(pqb.s8));
-        hashSet.add(Integer.valueOf(pqb.d6));
-    }
-
-    public final void b0() {
+    public final void c0() {
         int i;
         this.H = 0;
         ArrayList arrayList = this.h;
@@ -177,45 +177,45 @@ public final class hs extends e implements ap7 {
     public final View createView(Context context) {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(2131231246);
-        vna vnaVar = this.simpleActionBar;
+        cpa cpaVar = this.simpleActionBar;
         byte b = this.I;
         if (b == 0) {
-            vnaVar.setTitle(sc6.M0(2131754113, null));
+            cpaVar.setTitle(xd6.M0(2131754113, null));
         } else if (b == 5) {
-            vnaVar.setTitle(sc6.M0(2131754119, null));
+            cpaVar.setTitle(xd6.M0(2131754119, null));
         } else {
-            vnaVar.setTitle(sc6.M0(2131754118, null));
+            cpaVar.setTitle(xd6.M0(2131754118, null));
         }
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 2));
         this.b = new gs(this, context);
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
-        k34 k34Var = new k34(context, null);
-        this.c = k34Var;
+        n34 n34Var = new n34(context, null);
+        this.c = n34Var;
         if (b == 0) {
-            k34Var.setText(sc6.M0(2131754110, null));
+            n34Var.setText(xd6.M0(2131754110, null));
         } else {
-            k34Var.setText(sc6.M0(2131754115, null));
+            n34Var.setText(xd6.M0(2131754115, null));
         }
         boolean z = this.J;
-        k34 k34Var2 = this.c;
+        n34 n34Var2 = this.c;
         if (z) {
-            k34Var2.b();
+            n34Var2.b();
         } else {
-            k34Var2.c();
+            n34Var2.c();
         }
-        l99 l99Var = new l99(context, null);
-        this.e = l99Var;
-        l99Var.setFocusable(true);
+        ra9 ra9Var = new ra9(context, null);
+        this.e = ra9Var;
+        ra9Var.setFocusable(true);
         this.e.setEmptyView(this.c);
-        l99 l99Var2 = this.e;
-        a66 a66Var = new a66(1, false);
-        this.d = a66Var;
-        l99Var2.setLayoutManager(a66Var);
+        ra9 ra9Var2 = this.e;
+        e76 e76Var = new e76(1, false);
+        this.d = e76Var;
+        ra9Var2.setLayoutManager(e76Var);
         this.e.u1();
         this.e.setSectionsDrawBackground(true);
-        frameLayout.addView(this.e, que.c(-1.0f, -1));
-        frameLayout.addView(this.c, que.c(-1.0f, -1));
+        frameLayout.addView(this.e, rwe.c(-1.0f, -1));
+        frameLayout.addView(this.c, rwe.c(-1.0f, -1));
         this.e.setAdapter(this.b);
         this.e.setOnItemClickListener(new u(this, (byte) 4));
         this.e.setOnScrollListener(new y(this, (byte) 2));
@@ -224,11 +224,11 @@ public final class hs extends e implements ap7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        l99 l99Var;
+        ra9 ra9Var;
         es esVar;
         TLRPC.StickerSetCovered stickersSet;
         ArrayList arrayList;
-        if (i == ep7.Y0) {
+        if (i == lq7.Y0) {
             ArrayList arrayList2 = new ArrayList((List) objArr[0]);
             int size = arrayList2.size() - 1;
             while (true) {
@@ -252,23 +252,23 @@ public final class hs extends e implements ap7 {
             }
             if (!arrayList2.isEmpty()) {
                 arrayList.addAll(0, arrayList2);
-                b0();
+                c0();
                 gs gsVar = this.b;
                 if (gsVar != null) {
                     gsVar.p(this.y, arrayList2.size());
                 }
             }
-        } else if (i == ep7.x0 && (l99Var = this.e) != null) {
-            int childCount = l99Var.getChildCount();
+        } else if (i == lq7.x0 && (ra9Var = this.e) != null) {
+            int childCount = ra9Var.getChildCount();
             for (int i4 = 0; i4 < childCount; i4++) {
                 View childAt = this.e.getChildAt(i4);
                 if ((childAt instanceof es) && (stickersSet = (esVar = (es) childAt).getStickersSet()) != null) {
-                    boolean D0 = ot6.d0(this.currentAccount).D0(stickersSet.set.id, true);
+                    boolean D0 = qu6.d0(this.currentAccount).D0(stickersSet.set.id, true);
                     if (D0) {
                         this.a.l(stickersSet.set.id);
-                        ay8 ay8Var = esVar.f;
-                        if (ay8Var != null) {
-                            ay8Var.a(false, true);
+                        jz8 jz8Var = esVar.f;
+                        if (jz8Var != null) {
+                            jz8Var.a(false, true);
                         }
                     }
                     esVar.a(D0, true, false);
@@ -278,19 +278,19 @@ public final class hs extends e implements ap7 {
     }
 
     @Override
-    public final l99 getListViewForSimpleGlass() {
+    public final ra9 getListViewForSimpleGlass() {
         return this.e;
     }
 
     @Override
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new prb(this.c, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (orb) null, pqb.c7));
-        k34 k34Var = this.c;
-        int i = pqb.h6;
-        arrayList.add(new prb(k34Var, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (orb) null, i));
-        arrayList.add(new prb(this.e, 0, new Class[]{yb6.class}, new String[]{"progressBar"}, (Drawable[]) null, (orb) null, i));
-        arrayList.add(new prb(this.e, 196608, new Class[]{es.class}, new String[]{"addButton"}, (Drawable[]) null, (orb) null, pqb.Hi));
+        arrayList.add(new xsb(this.c, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (wsb) null, xrb.c7));
+        n34 n34Var = this.c;
+        int i = xrb.h6;
+        arrayList.add(new xsb(n34Var, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (wsb) null, i));
+        arrayList.add(new xsb(this.e, 0, new Class[]{cd6.class}, new String[]{"progressBar"}, (Drawable[]) null, (wsb) null, i));
+        arrayList.add(new xsb(this.e, 196608, new Class[]{es.class}, new String[]{"addButton"}, (Drawable[]) null, (wsb) null, xrb.Hi));
         return arrayList;
     }
 
@@ -302,18 +302,18 @@ public final class hs extends e implements ap7 {
     @Override
     public final boolean onFragmentCreate() {
         super.onFragmentCreate();
-        Z();
-        b0();
-        ep7.f(this.currentAccount).b(this, ep7.Y0);
-        ep7.f(this.currentAccount).b(this, ep7.x0);
+        a0();
+        c0();
+        lq7.f(this.currentAccount).b(this, lq7.Y0);
+        lq7.f(this.currentAccount).b(this, lq7.x0);
         return true;
     }
 
     @Override
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
-        ep7.f(this.currentAccount).n(this, ep7.Y0);
-        ep7.f(this.currentAccount).n(this, ep7.x0);
+        lq7.f(this.currentAccount).n(this, lq7.Y0);
+        lq7.f(this.currentAccount).n(this, lq7.x0);
     }
 
     @Override
@@ -328,21 +328,21 @@ public final class hs extends e implements ap7 {
     @Override
     public final void onThemeColorsChanged() {
         try {
-            k34 k34Var = this.c;
-            if (k34Var != null) {
-                k34Var.setProgressBarColor(pqb.w0(null, pqb.h6, false));
+            n34 n34Var = this.c;
+            if (n34Var != null) {
+                n34Var.setProgressBarColor(xrb.w0(null, xrb.h6, false));
             }
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
     }
 
     @Override
     public final void onTransitionAnimationEnd(boolean z, boolean z2) {
         this.s = false;
-        ef2 ef2Var = this.w;
-        if (ef2Var != null) {
-            ef2Var.run();
+        ff2 ff2Var = this.w;
+        if (ff2Var != null) {
+            ff2Var.run();
             this.w = null;
         }
     }

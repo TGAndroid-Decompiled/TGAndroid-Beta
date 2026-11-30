@@ -1,82 +1,85 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.content.Context;
 import android.view.View;
-public final class za8 extends View {
-    public boolean E;
-    public long F;
-    public float G;
-    public float H;
-    public float I;
-    public h58 J;
-    public TextPaint a;
-    public TextPaint b;
-    public StaticLayout c;
-    public float d;
-    public float e;
-    public StaticLayout f;
-    public float h;
-    public float n;
-    public boolean r;
-    public lm s;
-    public boolean w;
-    public ab8 x;
-    public tcb y;
+public final class za8 extends rqa {
+    public int m0;
+    public boolean n0;
+    public final bb8 o0;
+
+    public za8(bb8 bb8Var, Context context) {
+        super(context, null);
+        this.o0 = bb8Var;
+    }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float d = this.s.d(this.r);
-        if (d > 0.0f && this.c != null && this.f != null) {
-            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (d * 255.0f), 31);
-            canvas.save();
-            canvas.translate(((getWidth() - this.d) / 2.0f) - this.e, getHeight() * 0.22f);
-            this.c.draw(canvas);
-            canvas.restore();
-            canvas.save();
-            canvas.translate(((getWidth() - this.h) / 2.0f) - this.n, (getHeight() * 0.22f) + gl.M(60.0f));
-            this.f.draw(canvas);
-            canvas.restore();
-            canvas.restore();
-        }
+    public final void onLayout(boolean r11, int r12, int r13, int r14, int r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.za8.onLayout(boolean, int, int, int, int):void");
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
+        za8 za8Var;
+        int i3;
         float f;
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        TextPaint textPaint = this.a;
-        textPaint.setColor(-1);
-        float f2 = 0.0f;
-        textPaint.setShadowLayer(gl.M(8.0f), 0.0f, 0.0f, 805306368);
-        textPaint.setTextSize(gl.M(34.0f));
-        TextPaint textPaint2 = this.b;
-        textPaint2.setColor(-1);
-        textPaint2.setShadowLayer(gl.M(12.0f), 0.0f, 0.0f, 805306368);
-        textPaint2.setTextSize(gl.M(58.0f));
-        if (this.c == null) {
-            StaticLayout staticLayout = new StaticLayout(sc6.M0(2131751083, null), textPaint, getMeasuredWidth(), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            this.c = staticLayout;
-            if (staticLayout.getLineCount() > 0) {
-                f = this.c.getLineWidth(0);
-            } else {
-                f = 0.0f;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        int M = hl.M(20.0f);
+        int i4 = 0;
+        bb8 bb8Var = this.o0;
+        if (M >= 0) {
+            if (!hl.E) {
+                size2 -= bb8Var.P.getEmojiPadding();
+                i2 = View.MeasureSpec.makeMeasureSpec(size2, 1073741824);
             }
-            this.d = f;
-            if (this.c.getLineCount() > 0) {
-                f2 = this.c.getLineLeft(0);
+        } else {
+            this.n0 = true;
+            bb8Var.P.j();
+            this.n0 = false;
+        }
+        int i5 = i2;
+        int childCount = getChildCount();
+        while (i4 < childCount) {
+            View childAt = this.getChildAt(i4);
+            if (childAt != null && childAt.getVisibility() != 8) {
+                vu3 vu3Var = bb8Var.P;
+                if (vu3Var != null && vu3Var.l(childAt)) {
+                    if (!hl.E && !hl.P1()) {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, 1073741824));
+                    } else if (hl.P1()) {
+                        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
+                        if (hl.P1()) {
+                            f = 200.0f;
+                        } else {
+                            f = 320.0f;
+                        }
+                        childAt.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(Math.min(hl.M(f), this.getPaddingTop() + (size2 - hl.m)), 1073741824));
+                    } else {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(this.getPaddingTop() + (size2 - hl.m), 1073741824));
+                    }
+                } else {
+                    za8Var = this;
+                    i3 = i;
+                    za8Var.measureChildWithMargins(childAt, i3, 0, i5, 0);
+                    i4++;
+                    this = za8Var;
+                    i = i3;
+                }
             }
-            this.e = f2;
+            za8Var = this;
+            i3 = i;
+            i4++;
+            this = za8Var;
+            i = i3;
         }
     }
 
-    public void setAllowTouch(boolean z) {
-        this.w = z;
-    }
-
-    public void setFilterView(ab8 ab8Var) {
-        this.x = ab8Var;
+    @Override
+    public final void requestLayout() {
+        if (this.n0) {
+            return;
+        }
+        super.requestLayout();
     }
 }

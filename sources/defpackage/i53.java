@@ -1,27 +1,36 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class i53 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final n53 b;
-
-    public i53(n53 n53Var, byte b) {
-        this.a = b;
-        this.b = n53Var;
-    }
-
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        n53 n53Var = this.b;
+import android.os.Bundle;
+import org.json.JSONObject;
+public class i53 extends o23 {
+    public i53(String str, Bundle bundle, byte b) {
+        super(str, bundle);
         switch (b) {
-            case 0:
-                n53Var.getClass();
-                n53Var.a.setAlpha(1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
+            case 2:
+                super("android.credentials.TYPE_PASSWORD_CREDENTIAL", bundle);
+                if (str.length() > 0) {
+                    return;
+                }
+                wd6.i("password should not be empty");
+                throw null;
+            case 3:
+                super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle);
+                if (str.length() != 0) {
+                    try {
+                        new JSONObject(str);
+                        return;
+                    } catch (Exception unused) {
+                    }
+                }
+                wd6.i("authenticationResponseJson must not be empty, and must be a valid JSON");
+                throw null;
             default:
-                n53Var.a.invalidate();
-                return;
+                bundle.getClass();
+                if (str.length() > 0) {
+                    return;
+                }
+                wd6.i("type should not be empty");
+                throw null;
         }
     }
 }

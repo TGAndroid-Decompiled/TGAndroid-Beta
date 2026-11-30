@@ -1,19 +1,27 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-public final class unb {
-    public static final Pattern d = Pattern.compile("\\s+");
-    public static final aq5 e = aq5.p(2, "auto", "none");
-    public static final aq5 f = aq5.p(3, "dot", "sesame", "circle");
-    public static final aq5 g = aq5.p(2, "filled", "open");
-    public static final aq5 h = aq5.p(3, "after", "before", "outside");
-    public final int a;
-    public final byte b;
-    public final int c;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public abstract class unb {
+    public final l94[] a;
+    public final boolean b;
+    public final char c;
 
-    public unb(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public unb(l94[] l94VarArr, boolean z, int i) {
+        this.a = l94VarArr;
+        boolean z2 = false;
+        if (l94VarArr != null && z) {
+            z2 = true;
+        }
+        this.b = z2;
+        this.c = i;
     }
+
+    public static tnb b() {
+        ?? obj = new Object();
+        obj.b = true;
+        obj.d = (char) 0;
+        return obj;
+    }
+
+    public abstract void c(v15 v15Var, TaskCompletionSource taskCompletionSource);
 }

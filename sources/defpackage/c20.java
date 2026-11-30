@@ -36,7 +36,7 @@ public abstract class c20 extends FrameLayout {
         super(context);
         this.a = new TextView[2];
         this.b = new float[]{0.0f, 0.75f};
-        this.c = gl.M(24.0f);
+        this.c = hl.M(24.0f);
         this.s = -1;
         this.w = new RectF();
         for (int i = 0; i < 2; i++) {
@@ -45,7 +45,7 @@ public abstract class c20 extends FrameLayout {
                 this.a[i].setAlpha(0.0f);
                 this.a[i].setVisibility(8);
             }
-            addView(this.a[i], que.c(-1.0f, -2));
+            addView(this.a[i], rwe.c(-1.0f, -2));
         }
         this.d = new Matrix();
         Paint paint = new Paint(1);
@@ -181,7 +181,7 @@ public abstract class c20 extends FrameLayout {
                     break;
                 }
                 TextView textView = textViewArr[i];
-                if ((textView instanceof mm6) && ((mm6) textView).d) {
+                if ((textView instanceof pn6) && ((pn6) textView).d) {
                     this.s = -1;
                     break;
                 }
@@ -286,8 +286,8 @@ public abstract class c20 extends FrameLayout {
         TextView[] textViewArr;
         this.x = i;
         for (TextView textView : this.a) {
-            if (textView instanceof mm6) {
-                ((mm6) textView).setCustomPaddingRight(i);
+            if (textView instanceof pn6) {
+                ((pn6) textView).setCustomPaddingRight(i);
             }
         }
         invalidate();

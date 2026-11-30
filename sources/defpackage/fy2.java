@@ -1,4 +1,4 @@
 package defpackage;
 public interface fy2 {
-    fy2 getCallerFrame();
+    xx2 c();
 }

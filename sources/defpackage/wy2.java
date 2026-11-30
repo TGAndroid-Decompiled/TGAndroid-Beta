@@ -1,35 +1,66 @@
 package defpackage;
 
-import j$.util.function.BiConsumer$CC;
-import java.util.List;
-import java.util.function.BiConsumer;
-public final class wy2 implements BiConsumer {
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class wy2 implements View.OnClickListener {
     public final byte a;
-    public final oy0 b;
+    public final cz2 b;
 
-    public wy2(oy0 oy0Var, byte b) {
+    public wy2(cz2 cz2Var, byte b) {
         this.a = b;
-        this.b = oy0Var;
+        this.b = cz2Var;
     }
 
     @Override
-    public final void accept(Object obj, Object obj2) {
+    public final void onClick(View view) {
         byte b = this.a;
-        oy0 oy0Var = this.b;
+        cz2 cz2Var = this.b;
         switch (b) {
             case 0:
-                String str = (String) obj;
-                ((az2) oy0Var).W1.addAll((List) obj2);
+                o15 o15Var = cz2Var.f2;
+                if (o15Var != null) {
+                    ArrayList arrayList = new ArrayList(cz2Var.e2.keySet());
+                    h72 h72Var = (h72) o15Var.a;
+                    ArrayList arrayList2 = h72Var.Q0;
+                    arrayList2.clear();
+                    arrayList2.addAll(arrayList);
+                    int i = h72Var.M0;
+                    if (i >= 0) {
+                        h72Var.r.g(i);
+                    }
+                }
+                cz2Var.dismiss();
+                return;
+            case 1:
+                o15 o15Var2 = cz2Var.f2;
+                if (o15Var2 != null) {
+                    ArrayList arrayList3 = new ArrayList(cz2Var.e2.keySet());
+                    h72 h72Var2 = (h72) o15Var2.a;
+                    ArrayList arrayList4 = h72Var2.Q0;
+                    arrayList4.clear();
+                    arrayList4.addAll(arrayList3);
+                    int i2 = h72Var2.M0;
+                    if (i2 >= 0) {
+                        h72Var2.r.g(i2);
+                    }
+                }
+                cz2Var.dismiss();
+                return;
+            case 2:
+                HashMap hashMap = cz2Var.e2;
+                hashMap.clear();
+                cz2Var.c2.b();
+                cz2Var.Y1.O(true);
+                cz2Var.Z1.c(hashMap.size(), true);
+                return;
+            case 3:
+                cz2Var.c1(view);
                 return;
             default:
-                String str2 = (String) obj;
-                ((e5a) oy0Var).f2.addAll((List) obj2);
+                int i3 = cz2.m2;
+                cz2Var.c1(view);
                 return;
         }
-    }
-
-    public final BiConsumer andThen(BiConsumer biConsumer) {
-        byte b = this.a;
-        return BiConsumer$CC.$default$andThen(this, biConsumer);
     }
 }

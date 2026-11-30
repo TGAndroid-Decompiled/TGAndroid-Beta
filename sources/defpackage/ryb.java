@@ -1,36 +1,22 @@
 package defpackage;
-public enum ryb extends izb {
+public enum ryb extends p0c {
     public ryb() {
-        super("BeforeDoctypePublicIdentifier", 55);
+        super("ScriptDataEscapedEndTagOpen", 25);
     }
 
     @Override
-    public final void c(swb swbVar, kk1 kk1Var) {
-        char d = kk1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    dxb dxbVar = izb.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            swbVar.m(this);
-                            swbVar.c = izb.D0;
-                            return;
-                        }
-                        swbVar.l(this);
-                        swbVar.j();
-                        swbVar.c = dxbVar;
-                        return;
-                    }
-                    swbVar.m(this);
-                    swbVar.j();
-                    swbVar.c = dxbVar;
-                    return;
-                }
-                swbVar.c = izb.v0;
-                return;
-            }
-            swbVar.c = izb.u0;
+    public final void c(zxb zxbVar, kk1 kk1Var) {
+        if (kk1Var.o()) {
+            zxbVar.d(false);
+            uxb uxbVar = zxbVar.i;
+            char i = kk1Var.i();
+            uxbVar.getClass();
+            uxbVar.y(String.valueOf(i));
+            zxbVar.h.append(kk1Var.i());
+            zxbVar.a(p0c.Q);
+            return;
         }
+        zxbVar.h("</");
+        zxbVar.c = p0c.L;
     }
 }

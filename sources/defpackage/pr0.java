@@ -20,7 +20,7 @@ public final class pr0 implements Runnable {
 
     public pr0(FirebaseMessaging firebaseMessaging, long j) {
         this.a = (byte) 1;
-        this.e = new ThreadPoolExecutor(0, 1, 30L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new fs7("firebase-iid-executor"));
+        this.e = new ThreadPoolExecutor(0, 1, 30L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new nt7("firebase-iid-executor"));
         this.d = firebaseMessaging;
         this.b = j;
         PowerManager.WakeLock newWakeLock = ((PowerManager) firebaseMessaging.b.getSystemService("power")).newWakeLock(1, "fiid-sync");
@@ -78,8 +78,8 @@ public final class pr0 implements Runnable {
                 rr0 rr0Var = (rr0) this.e;
                 if (rr0Var.y == ((AnimatorSet) this.c)) {
                     sr0 sr0Var = rr0Var.d;
-                    n3d n3dVar = sr0Var.w;
-                    if (n3dVar != null && !n3dVar.e()) {
+                    f5d f5dVar = sr0Var.w;
+                    if (f5dVar != null && !f5dVar.e()) {
                         z zVar = sr0Var.w.e;
                         if (zVar == null) {
                             str = null;
@@ -87,17 +87,17 @@ public final class pr0 implements Runnable {
                             str = zVar.U;
                         }
                         if (str == null && System.currentTimeMillis() - this.b < 250) {
-                            gl.e3(this, 16L);
+                            hl.e3(this, 16L);
                             return;
                         }
                     }
-                    ((ht6) this.d).run();
+                    ((ju6) this.d).run();
                     return;
                 }
                 return;
             default:
                 PowerManager.WakeLock wakeLock = (PowerManager.WakeLock) this.c;
-                hba v = hba.v();
+                nca v = nca.v();
                 FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.d;
                 if (v.x(firebaseMessaging.b)) {
                     wakeLock.acquire();
@@ -109,14 +109,14 @@ public final class pr0 implements Runnable {
                         }
                         if (!firebaseMessaging.i.e()) {
                             firebaseMessaging.f(false);
-                            if (!hba.v().x(firebaseMessaging.b)) {
+                            if (!nca.v().x(firebaseMessaging.b)) {
                                 return;
                             }
-                        } else if (hba.v().w(firebaseMessaging.b) && !a()) {
-                            gjb gjbVar = new gjb();
-                            gjbVar.c = this;
-                            gjbVar.a();
-                            if (!hba.v().x(firebaseMessaging.b)) {
+                        } else if (nca.v().w(firebaseMessaging.b) && !a()) {
+                            nkb nkbVar = new nkb();
+                            nkbVar.c = this;
+                            nkbVar.a();
+                            if (!nca.v().x(firebaseMessaging.b)) {
                                 return;
                             }
                         } else {
@@ -125,21 +125,21 @@ public final class pr0 implements Runnable {
                             } else {
                                 firebaseMessaging.i(this.b);
                             }
-                            if (!hba.v().x(firebaseMessaging.b)) {
+                            if (!nca.v().x(firebaseMessaging.b)) {
                                 return;
                             }
                         }
                     } catch (IOException e) {
                         Log.e("FirebaseMessaging", "Topic sync or token retrieval failed on hard failure exceptions: " + e.getMessage() + ". Won't retry the operation.");
                         firebaseMessaging.f(false);
-                        if (!hba.v().x(firebaseMessaging.b)) {
+                        if (!nca.v().x(firebaseMessaging.b)) {
                             return;
                         }
                     }
                     wakeLock.release();
                     return;
                 } catch (Throwable th) {
-                    if (hba.v().x(firebaseMessaging.b)) {
+                    if (nca.v().x(firebaseMessaging.b)) {
                         wakeLock.release();
                     }
                     throw th;
@@ -147,11 +147,11 @@ public final class pr0 implements Runnable {
         }
     }
 
-    public pr0(rr0 rr0Var, AnimatorSet animatorSet, long j, ht6 ht6Var) {
+    public pr0(rr0 rr0Var, AnimatorSet animatorSet, long j, ju6 ju6Var) {
         this.a = (byte) 0;
         this.e = rr0Var;
         this.c = animatorSet;
         this.b = j;
-        this.d = ht6Var;
+        this.d = ju6Var;
     }
 }

@@ -1,24 +1,22 @@
 package defpackage;
 
-import android.content.Context;
-import java.io.File;
+import android.os.SystemClock;
+import java.util.concurrent.atomic.AtomicLong;
 public final class kr9 {
-    public final Context a;
-    public final ur5 b;
-    public File c;
-    public mr9 d;
-    public rr9 e;
-    public nr9 f;
-    public or9 g;
-    public int h;
-    public boolean i = true;
-    public boolean j;
-    public hk4 k;
-    public wmb l;
-    public b15 m;
+    public static final AtomicLong c = new AtomicLong(1);
+    public final long a = c.getAndIncrement();
+    public final long b = SystemClock.elapsedRealtime();
 
-    public kr9(Context context, ur5 ur5Var) {
-        this.a = context;
-        this.b = ur5Var;
+    public final void a(String str, Throwable th) {
+        ed4.d(c() + str + ": " + th);
+        ed4.g(th, true);
+    }
+
+    public final void b(String str) {
+        ed4.b(c().concat(str));
+    }
+
+    public final String c() {
+        return "RoundVideo[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] ";
     }
 }

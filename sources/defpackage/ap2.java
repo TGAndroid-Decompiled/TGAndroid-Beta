@@ -1,78 +1,187 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.LinearLayout;
 import org.telegram.ui.ActionBar.a;
-public final class ap2 extends ep2 {
-    public final de0 h;
-    public final rb0 n;
-    public final gp2 r;
+public final class ap2 extends fp2 {
+    public final byte h;
+    public final hp2 n;
 
-    public ap2(gp2 gp2Var, Context context) {
-        super(gp2Var, context);
-        this.r = gp2Var;
-        hcc hccVar = new hcc(context, gp2Var.a, 0, false, new uo2(gp2Var, (byte) 4), new vo2(gp2Var, (byte) 3), new vo2(gp2Var, (byte) 4), gp2Var.J0);
-        this.d = hccVar;
-        hccVar.u1();
-        hcc hccVar2 = this.d;
-        hccVar2.g3.r = false;
-        hccVar2.setClipToPadding(false);
-        this.d.setPadding(0, 0, 0, gl.M(60.0f) + gl.n);
-        gl.C2(this.b);
-        this.c.addView(gp2Var.z1, que.g());
-        this.c.addView(this.d, que.g());
-        this.c.addView(gp2Var.B1, que.g());
-        a aVar = new a(context, gp2Var.J0);
-        this.a = aVar;
-        aVar.setOccupyStatusBar(false);
-        nrb.l(this.a, 5, pqb.G6, gp2Var.J0);
-        nrb.l(this.a, 3, pqb.z8, gp2Var.J0);
-        this.a.setBackButtonImage(2131231246);
-        nrb.l(this.a, 1, pqb.y8, gp2Var.J0);
-        this.a.setTitle(fg3.l(gp2Var.p1));
-        this.a.getTitleTextView().setTranslationX(-gl.M(18.0f));
-        this.a.setActionBarMenuOnItemClick(new tg2(this, (byte) 5));
-        rb0 rb0Var = new rb0(gp2Var.p1);
-        this.n = rb0Var;
-        de0 de0Var = new de0(getContext());
-        this.h = de0Var;
-        de0Var.setRoundRadius(gl.M(9.0f));
-        de0Var.g(gp2Var.p1, rb0Var);
-        this.a.addView(de0Var, que.b(27.33f, 27.33f, 83, 14.33f, 0.0f, 0.0f, 14.33f));
-        this.c.addView(this.a, que.e(-1, 56, 48));
-        this.c.addView(gp2Var.x1, que.d(-1, 40.0f, 48, 11.0f, 0.0f, 11.0f, 0.0f));
-        r6 u = this.a.u();
-        u.setGlassMode(true);
-        u.setTranslationX(-gl.M(7.0f));
-        u.a(3, 2131232505);
-        if (fd2.N(gp2Var.p1)) {
-            u.a(2, 2131232123);
+    public ap2(hp2 hp2Var, Context context, byte b) {
+        super(hp2Var, context);
+        int i;
+        this.h = b;
+        switch (b) {
+            case 1:
+                this.n = hp2Var;
+                super(hp2Var, context);
+                odc odcVar = new odc(context, hp2Var.a, 0, false, new vo2(hp2Var, (byte) 5), new wo2(hp2Var, (byte) 5), null, hp2Var.J0);
+                this.d = odcVar;
+                odcVar.u1();
+                odc odcVar2 = this.d;
+                odcVar2.g3.r = false;
+                odcVar2.setClipToPadding(false);
+                this.d.setPadding(0, 0, 0, hl.M(60.0f) + hl.n);
+                this.d.j(new dp2(this, (byte) 1));
+                this.c.addView(this.d, 0, rwe.c(-1.0f, -1));
+                a aVar = new a(context, hp2Var.J0);
+                this.a = aVar;
+                aVar.setOccupyStatusBar(false);
+                a aVar2 = this.a;
+                int i2 = xrb.G6;
+                vsb.l(aVar2, 5, i2, hp2Var.J0);
+                vsb.l(this.a, 3, xrb.z8, hp2Var.J0);
+                this.a.setBackButtonImage(2131231246);
+                vsb.l(this.a, 1, xrb.y8, hp2Var.J0);
+                this.a.setTitle(xd6.M0(2131751843, null));
+                this.a.getTitleTextView().setTranslationX(-hl.M(18.0f));
+                this.a.setActionBarMenuOnItemClick(new ug2(this, (byte) 6));
+                this.c.addView(this.a, rwe.e(-1, 56, 48));
+                LinearLayout i3 = jl9.i(context, 0);
+                i3.setPadding(hl.M(7.0f), 0, hl.M(7.0f), hl.M(12.0f));
+                d51 d51Var = new d51(hp2Var.J0, context, true);
+                d51Var.e();
+                int i4 = xrb.d6;
+                d51Var.setColor(fn2.f(0.125f, xrb.v0(i4, hp2Var.J0), xrb.v0(i2, hp2Var.J0)));
+                d51Var.setText(xd6.M0(2131751857, null));
+                d51Var.f();
+                if (d51Var.getBackground() != null) {
+                    Drawable background = d51Var.getBackground();
+                    trb trbVar = hp2Var.J0;
+                    d51Var.setBackground(background);
+                    qsb o = vsb.o(d51Var, true);
+                    o.d = background;
+                    o.e = null;
+                    o.f = null;
+                    if (background != null) {
+                        psb psbVar = new psb();
+                        o.e = psbVar;
+                        psbVar.c(i4, i2, 3, 0.125f, trbVar);
+                        psbVar.g = vsb.t(background);
+                    }
+                }
+                d51Var.setOnClickListener(new View.OnClickListener(this) {
+                    public final ap2 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void onClick(View view) {
+                        byte b2 = r2;
+                        ap2 ap2Var = this.b;
+                        switch (b2) {
+                            case 0:
+                                ap2Var.n.G1.f(false, true);
+                                return;
+                            default:
+                                ap2Var.n.G1.f(true, true);
+                                return;
+                        }
+                    }
+                });
+                i3.addView(d51Var, rwe.q(0, 48, 1.0f, 0, 4, 0, 4, 0));
+                d51 d51Var2 = new d51(hp2Var.J0, context, true);
+                d51Var2.setText(xd6.M0(2131751859, null));
+                d51Var2.f();
+                d51Var2.setOnClickListener(new View.OnClickListener(this) {
+                    public final ap2 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void onClick(View view) {
+                        byte b2 = r2;
+                        ap2 ap2Var = this.b;
+                        switch (b2) {
+                            case 0:
+                                ap2Var.n.G1.f(false, true);
+                                return;
+                            default:
+                                ap2Var.n.G1.f(true, true);
+                                return;
+                        }
+                    }
+                });
+                i3.addView(d51Var2, rwe.q(0, 48, 1.0f, 0, 4, 0, 4, 0));
+                this.c.addView(i3, rwe.f(-2.0f, -1, 80, 0, 0, 0, hl.n));
+                a();
+                return;
+            default:
+                this.n = hp2Var;
+                hl.C2(this.b);
+                odc odcVar3 = new odc(context, hp2Var.a, 0, false, new vo2(hp2Var, (byte) 3), new wo2(hp2Var, (byte) 2), null, hp2Var.J0);
+                this.d = odcVar3;
+                odcVar3.u1();
+                odc odcVar4 = this.d;
+                odcVar4.g3.r = false;
+                odcVar4.setClipToPadding(false);
+                this.d.setPadding(0, 0, 0, hl.M(60.0f) + hl.n);
+                this.c.addView(hp2Var.A1, rwe.g());
+                this.c.addView(this.d, 0, rwe.c(-1.0f, -1));
+                this.c.addView(hp2Var.C1, rwe.g());
+                a aVar3 = new a(context, hp2Var.J0);
+                this.a = aVar3;
+                aVar3.setOccupyStatusBar(false);
+                vsb.l(this.a, 5, xrb.G6, hp2Var.J0);
+                vsb.l(this.a, 3, xrb.z8, hp2Var.J0);
+                a aVar4 = this.a;
+                boolean z = hp2Var.H1;
+                if (z) {
+                    i = 2131231247;
+                } else {
+                    i = 2131231246;
+                }
+                aVar4.setBackButtonImage(i);
+                vsb.l(this.a, 1, xrb.y8, hp2Var.J0);
+                this.a.setTitle(xd6.M0(2131751945, null));
+                this.a.getTitleTextView().setTranslationX(-hl.M(18.0f));
+                this.a.setActionBarMenuOnItemClick(new ug2(this, (byte) 4));
+                this.c.addView(this.a, rwe.e(-1, 56, 48));
+                this.c.addView(hp2Var.y1, rwe.d(-1, 40.0f, 48, 11.0f, 0.0f, 11.0f, 0.0f));
+                r6 t = this.a.t();
+                t.setGlassMode(true);
+                t.setTranslationX(-hl.M(7.0f));
+                t.a(3, 2131232505);
+                d51 d51Var3 = new d51(hp2Var.J0, getContext(), true);
+                hp2Var.s1 = d51Var3;
+                d51Var3.f();
+                hp2Var.s1.setText(xd6.M0(2131747550, null));
+                hp2Var.s1.setOnClickListener(new t81(this, (byte) 19));
+                if (z) {
+                    hp2Var.s1.setVisibility(8);
+                }
+                this.c.addView(hp2Var.s1, rwe.f(48.0f, -1, 80, hl.M(12.0f), 0, hl.M(12.0f), hl.M(12.0f) + hl.n));
+                a();
+                return;
         }
-        d51 d51Var = new d51(gp2Var.J0, getContext(), true);
-        d51Var.f();
-        if (fd2.w(27, gp2Var.p1)) {
-            fn2 fn2Var = new fn2(2131231083, 0);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("+ ");
-            spannableStringBuilder.append((CharSequence) sc6.M0(2131751946, null));
-            spannableStringBuilder.setSpan(fn2Var, 0, 1, 33);
-            d51Var.setText(spannableStringBuilder);
-        } else {
-            d51Var.setText(sc6.M0(2131747550, null));
-        }
-        gp2Var.r1 = d51Var;
-        d51Var.setOnClickListener(new t81(this, (byte) 20));
-        this.c.addView(d51Var, que.f(48.0f, -1, 80, gl.M(12.0f), 0, gl.M(12.0f), gl.M(12.0f) + gl.n));
-        a();
     }
 
     @Override
     public final float b() {
-        return nne.a(this.r.l1.e) * super.b();
+        switch (this.h) {
+            case 0:
+                return ope.a(this.n.m1.e) * super.b();
+            default:
+                return super.b();
+        }
     }
 
     @Override
     public final void c() {
-        super.c();
-        this.r.x1.setTranslationY(Math.max(gl.M(8.0f) + gl.m, b() + gl.M(4.0f)));
+        switch (this.h) {
+            case 0:
+                super.c();
+                this.n.y1.setTranslationY(Math.max(hl.M(8.0f) + hl.m, b() + hl.M(4.0f)));
+                return;
+            default:
+                super.c();
+                return;
+        }
     }
 }

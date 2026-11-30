@@ -1,45 +1,33 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.PopupNotificationActivity;
-public final class dl8 implements ViewTreeObserver.OnPreDrawListener {
-    public final byte a;
-    public final PopupNotificationActivity b;
+import android.content.Context;
+import android.view.ActionMode;
+import android.view.Menu;
+public final class dl8 extends kl8 {
+    public final fl8 G;
 
-    public dl8(PopupNotificationActivity popupNotificationActivity, byte b) {
-        this.a = b;
-        this.b = popupNotificationActivity;
+    public dl8(fl8 fl8Var, Context context, int i) {
+        super(context, i, null, null);
+        this.G = fl8Var;
     }
 
     @Override
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        PopupNotificationActivity popupNotificationActivity = this.b;
-        switch (b) {
-            case 0:
-                FrameLayout frameLayout = popupNotificationActivity.f;
-                if (frameLayout != null) {
-                    frameLayout.getViewTreeObserver().removeOnPreDrawListener(this);
-                }
-                int D = km8.D(48.0f, a.getCurrentActionBarHeight(), 2);
-                FrameLayout frameLayout2 = popupNotificationActivity.f;
-                frameLayout2.setPadding(frameLayout2.getPaddingLeft(), D, popupNotificationActivity.f.getPaddingRight(), D);
-                return true;
-            default:
-                popupNotificationActivity.n.getViewTreeObserver().removeOnPreDrawListener(this);
-                if (!popupNotificationActivity.c() && !popupNotificationActivity.Y) {
-                    ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) popupNotificationActivity.n.getLayoutParams();
-                    marginLayoutParams.topMargin = a.getCurrentActionBarHeight();
-                    marginLayoutParams.bottomMargin = gl.M(48.0f);
-                    marginLayoutParams.width = -1;
-                    marginLayoutParams.height = -1;
-                    popupNotificationActivity.n.setLayoutParams(marginLayoutParams);
-                    popupNotificationActivity.a(0);
-                }
-                return true;
+    public final void h(py pyVar, ActionMode actionMode) {
+        if (pyVar.isFocused() && pyVar.hasSelection()) {
+            Menu menu = actionMode.getMenu();
+            if (menu.findItem(16908321) != null) {
+                cv1.D6(menu, this.G.d.f.h, false, true, true, true);
+            }
         }
+    }
+
+    @Override
+    public final void j(boolean z) {
+        this.G.d.n0(this, z);
+    }
+
+    @Override
+    public final void k(kl8 kl8Var) {
+        this.G.d.o0(kl8Var);
     }
 }

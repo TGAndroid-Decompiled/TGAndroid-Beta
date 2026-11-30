@@ -1,3 +1,7 @@
 package defpackage;
-public final class ct5 extends RuntimeException {
+
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
+public abstract class ct5 extends FrameLayout {
+    public abstract void setImageReceiver(ImageReceiver imageReceiver);
 }

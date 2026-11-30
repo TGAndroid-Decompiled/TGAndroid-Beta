@@ -78,8 +78,8 @@ public final class yl0 {
                 f4 = 0.0f;
             }
             GLES20.glUniform1f(i5, f4);
-            cfa.a(ul0Var.h, this.l);
-            cfa.a(ul0Var.i, this.m);
+            iga.a(ul0Var.h, this.l);
+            iga.a(ul0Var.i, this.m);
             synchronized (this.k) {
                 GLES20.glUniformMatrix4fv(ul0Var.d, 1, false, this.j, 0);
             }
@@ -97,8 +97,8 @@ public final class yl0 {
                 GLES20.glUniform2f(ul0Var.f, this.a, this.b);
                 GLES20.glUniform2f(ul0Var.g, f2, f3);
                 GLES20.glUniform1i(ul0Var.j, 0);
-                cfa.a(ul0Var.h, this.l);
-                cfa.a(ul0Var.i, this.m);
+                iga.a(ul0Var.h, this.l);
+                iga.a(ul0Var.i, this.m);
                 GLES20.glUniform1f(ul0Var.k, 0.0f);
                 synchronized (this.k) {
                     GLES20.glUniformMatrix4fv(ul0Var.d, 1, false, this.j, 0);
@@ -146,8 +146,8 @@ public final class yl0 {
                 }
                 GLES20.glBindFramebuffer(36160, 0);
             }
-            gl.r(this.u);
-            gl.d3(this.u);
+            hl.r(this.u);
+            hl.d3(this.u);
         }
     }
 
@@ -200,8 +200,8 @@ public final class yl0 {
         this.g = asFloatBuffer3;
         asFloatBuffer3.put(new float[]{0.0f, 1.0f, 1.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f});
         this.g.position(0);
-        String w2 = gl.w2(null, 2131623943);
-        String w22 = gl.w2(null, 2131623942);
+        String w2 = hl.w2(null, 2131623943);
+        String w22 = hl.w2(null, 2131623942);
         if (w2 != null && w22 != null) {
             int i9 = 0;
             while (true) {
@@ -209,8 +209,8 @@ public final class yl0 {
                     if (i9 == 1) {
                         w22 = "#extension GL_OES_EGL_image_external : require\n" + w22.replace("sampler2D tex", "samplerExternalOES tex");
                     }
-                    int h = rg4.h(35633, w2);
-                    int h2 = rg4.h(35632, w22);
+                    int h = xg4.h(35633, w2);
+                    int h2 = xg4.h(35632, w22);
                     if (h == 0 || h2 == 0) {
                         break;
                     }

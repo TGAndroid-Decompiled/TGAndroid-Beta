@@ -1,167 +1,130 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class iec implements a99, c99 {
-    public final jec a;
+import android.app.Activity;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import java.io.File;
+import org.telegram.messenger.ApplicationLoaderImpl;
+import org.telegram.messenger.a;
+import org.telegram.ui.Components.RadialProgress2;
+import org.telegram.ui.IUpdateLayout;
+public final class iec extends IUpdateLayout {
+    public FrameLayout a;
+    public RadialProgress2 b;
+    public ah2 c;
+    public final Activity d;
+    public final ViewGroup e;
 
-    public iec(jec jecVar) {
-        this.a = jecVar;
+    public iec(Activity activity, ViewGroup viewGroup) {
+        super(activity, viewGroup);
+        this.d = activity;
+        this.e = viewGroup;
     }
 
     @Override
-    public final boolean C(View view) {
-        return false;
+    public final void createUpdateUI(int i) {
+        ViewGroup viewGroup = this.e;
+        if (viewGroup != null && this.a == null) {
+            Activity activity = this.d;
+            FrameLayout frameLayout = new FrameLayout(activity);
+            this.a = frameLayout;
+            frameLayout.setVisibility(4);
+            this.a.setTranslationY(hl.M(44.0f));
+            this.a.setBackground(xrb.f0(1090519039, 2, -1));
+            viewGroup.addView(this.a, rwe.e(-1, 44, 83));
+            this.a.setOnClickListener(new w0(this, i, (byte) 27));
+            ah2 ah2Var = new ah2(this, activity);
+            this.c = ah2Var;
+            ah2Var.setTextSize(hl.M(15.0f));
+            this.c.setTypeface(hl.o());
+            this.c.setTextColor(-1);
+            this.c.setGravity(17);
+            this.a.addView(this.c, rwe.g());
+            this.c.c(xd6.M0(2131754214, null), false, true);
+            RadialProgress2 radialProgress2 = new RadialProgress2(this.c, null);
+            this.b = radialProgress2;
+            int i2 = xrb.Fi;
+            radialProgress2.setColors(-1, -1, xrb.w0(null, i2, false), xrb.w0(null, i2, false));
+            this.b.p(0, 0, hl.M(22.0f), hl.M(22.0f));
+            this.b.setCircleRadius(hl.M(11.0f));
+            this.b.setAsMini();
+        }
     }
 
     @Override
-    public final void d(float f, float f2, int i, View view) {
-        long j;
-        float f3;
-        dec decVar;
-        jec jecVar = this.a;
-        dr0 dr0Var = jecVar.Y1;
-        wj7 wj7Var = jecVar.U1;
-        HashSet hashSet = jecVar.b2;
-        if (view instanceof hnb) {
-            w65 w65Var = jecVar.r2;
-            if (w65Var != null) {
-                w65Var.run();
-                jecVar.dismiss();
+    public final void updateAppUpdateViews(int i, boolean z) {
+        mh0 mh0Var;
+        int i2;
+        if (this.e != null) {
+            ((ApplicationLoaderImpl) a.a).getClass();
+            ph0 e = ph0.e();
+            String str = e.a;
+            if (str != null && (i2 = e.b) != 0) {
+                mh0Var = new mh0(str, i2, e.c);
+            } else {
+                mh0Var = null;
             }
-        } else if (view instanceof p5a) {
-            p5a p5aVar = (p5a) view;
-            TLRPC.User user = p5aVar.getUser();
-            TLRPC.Chat chat = p5aVar.getChat();
-            if (user == null) {
-                if (chat != null) {
-                    j = -chat.id;
+            if (mh0Var != null) {
+                createUpdateUI(i);
+                File g = a.a.g();
+                if (g != null && g.exists()) {
+                    this.b.setIcon(15, true, z);
+                    this.c.c(xd6.M0(2131754210, null), z, true);
                 } else {
+                    ((ApplicationLoaderImpl) a.a).getClass();
+                    boolean z2 = ph0.e().j;
+                    RadialProgress2 radialProgress2 = this.b;
+                    if (z2) {
+                        radialProgress2.setIcon(3, true, z);
+                        RadialProgress2 radialProgress22 = this.b;
+                        ((ApplicationLoaderImpl) a.a).getClass();
+                        radialProgress22.o(true, ph0.e().k);
+                        ((ApplicationLoaderImpl) a.a).getClass();
+                        this.c.c(xd6.a0(null, null, 2131754211, Integer.valueOf((int) (ph0.e().k * 100.0f))), z, true);
+                    } else {
+                        radialProgress2.setIcon(2, true, z);
+                        this.c.c(xd6.M0(2131754214, null), z, true);
+                    }
+                }
+                if (this.a.getTag() == null) {
+                    this.a.setVisibility(0);
+                    this.a.setTag(1);
+                    FrameLayout frameLayout = this.a;
+                    if (z) {
+                        frameLayout.animate().translationY(0.0f).setInterpolator(v43.g).setListener(null).setDuration(180L).start();
+                        return;
+                    } else {
+                        frameLayout.setTranslationY(0.0f);
+                        return;
+                    }
+                }
+                return;
+            }
+            FrameLayout frameLayout2 = this.a;
+            if (frameLayout2 != null && frameLayout2.getTag() != null) {
+                this.a.setTag(null);
+                FrameLayout frameLayout3 = this.a;
+                if (z) {
+                    frameLayout3.animate().translationY(hl.M(44.0f)).setInterpolator(v43.g).setListener(new mqb(this, (byte) 12)).setDuration(180L).start();
                     return;
                 }
-            } else {
-                j = user.id;
+                frameLayout3.setTranslationY(hl.M(44.0f));
+                this.a.setVisibility(4);
             }
-            boolean z = false;
-            if (hashSet.isEmpty()) {
-                hashSet.add(Long.valueOf(j));
-                zec zecVar = jecVar.t2;
-                if (zecVar != null) {
-                    xg2 xg2Var = jecVar.X1;
-                    if (xg2Var != null && xg2Var.a.q) {
-                        z = true;
-                    }
-                    zecVar.a(Boolean.valueOf(z), hashSet);
-                    jecVar.t2 = null;
-                }
-                jecVar.dismiss();
-                return;
-            }
-            boolean z2 = !hashSet.isEmpty();
-            if (hashSet.contains(Long.valueOf(j))) {
-                hashSet.remove(Long.valueOf(j));
-            } else {
-                hashSet.add(Long.valueOf(j));
-                jecVar.h2.put(Long.valueOf(j), user);
-            }
-            if (hashSet.size() == jecVar.c1() + 1) {
-                hashSet.remove(Long.valueOf(j));
-                jecVar.e1();
-                return;
-            }
-            boolean isEmpty = hashSet.isEmpty();
-            boolean z3 = !isEmpty;
-            if (z2 != z3) {
-                dr0Var.setVisibility(0);
-                ViewPropertyAnimator animate = dr0Var.animate();
-                float f4 = 0.0f;
-                if (!isEmpty) {
-                    f3 = 1.0f;
-                } else {
-                    f3 = 0.0f;
-                }
-                ViewPropertyAnimator alpha = animate.alpha(f3);
-                if (isEmpty) {
-                    f4 = gl.M(12.0f);
-                }
-                ViewPropertyAnimator duration = alpha.translationY(f4).setInterpolator(t43.h).setDuration(320L);
-                if (isEmpty) {
-                    decVar = new dec(jecVar, (byte) 1);
-                } else {
-                    decVar = null;
-                }
-                duration.withEndAction(decVar).start();
-                y4a y4aVar = jecVar.j2;
-                boolean z4 = !z3;
-                if (y4aVar.E != z4) {
-                    y4aVar.E = z4;
-                    gl.e0(y4aVar.f, new w4a(z4));
-                }
-            }
-            jecVar.Z0();
-            wj7Var.b(true, hashSet, new dec(jecVar, (byte) 2), null);
-            jecVar.h1(true, true);
-            jecVar.a1();
         }
     }
 
-    public iec(jec jecVar, f63 f63Var, int i) {
-        this.a = jecVar;
-    }
-
     @Override
-    public final void f() {
-    }
-
-    @Override
-    public final void h(float f) {
-    }
-
-    @Override
-    public final void u(View view, float f, float f2) {
-    }
-
-    @Override
-    public final boolean mo8d(float f, float f2, int i, View view) {
-        jec jecVar = this.a;
-        dr0 dr0Var = jecVar.Y1;
-        HashSet hashSet = jecVar.b2;
-        if (view instanceof p5a) {
-            p5a p5aVar = (p5a) view;
-            TLRPC.User user = p5aVar.getUser();
-            long j = user != null ? user.id : -p5aVar.getChat().id;
-            boolean z = !hashSet.isEmpty();
-            if (hashSet.contains(Long.valueOf(j))) {
-                hashSet.remove(Long.valueOf(j));
-            } else {
-                hashSet.add(Long.valueOf(j));
-                jecVar.h2.put(Long.valueOf(j), user);
+    public final void updateFileProgress(Object[] objArr) {
+        if (this.a != null && this.c != null) {
+            ((ApplicationLoaderImpl) a.a).getClass();
+            if (ph0.e().j) {
+                ((ApplicationLoaderImpl) a.a).getClass();
+                float f = ph0.e().k;
+                this.b.o(true, f);
+                this.c.setText(xd6.a0(null, null, 2131754211, Integer.valueOf((int) (f * 100.0f))));
+                this.a.invalidate();
             }
-            if (hashSet.size() == jecVar.c1() + 1) {
-                hashSet.remove(Long.valueOf(j));
-                jecVar.e1();
-                return true;
-            }
-            boolean isEmpty = hashSet.isEmpty();
-            boolean z2 = !isEmpty;
-            if (z != z2) {
-                dr0Var.setVisibility(0);
-                dr0Var.animate().alpha(!isEmpty ? 1.0f : 0.0f).translationY(isEmpty ? gl.M(12.0f) : 0.0f).setInterpolator(t43.h).setDuration(320L).withEndAction(isEmpty ? new dec(jecVar, (byte) 6) : null).start();
-                y4a y4aVar = jecVar.j2;
-                boolean z3 = !z2;
-                if (y4aVar.E != z3) {
-                    y4aVar.E = z3;
-                    gl.e0(y4aVar.f, new w4a(z3));
-                }
-            }
-            jecVar.Z0();
-            jecVar.U1.b(true, hashSet, new dec(jecVar, (byte) 8), null);
-            jecVar.h1(true, true);
-            jecVar.a1();
-            return true;
         }
-        return false;
     }
 }

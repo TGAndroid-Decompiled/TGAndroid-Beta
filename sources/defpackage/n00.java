@@ -24,9 +24,9 @@ public final class n00 {
             }
             this.d = false;
             this.a = textureView;
-            ik3 ik3Var = (ik3) this.b;
-            if (ik3Var != null) {
-                ik3Var.a(textureView);
+            lk3 lk3Var = (lk3) this.b;
+            if (lk3Var != null) {
+                lk3Var.a(textureView);
             }
         }
     }

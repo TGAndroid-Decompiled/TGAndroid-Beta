@@ -1,10 +1,19 @@
 package defpackage;
 
 import android.view.View;
-public interface a99 {
-    boolean C(View view);
+import org.telegram.ui.ActionBar.e;
+public final class a99 extends odc {
+    public final int n3;
 
-    void d(float f, float f2, int i, View view);
+    public a99(e eVar, z89 z89Var, int i) {
+        super(eVar, z89Var, null, null);
+        this.n3 = i;
+    }
 
-    void u(View view, float f, float f2);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int min = Math.min(hl.M(220.0f), View.MeasureSpec.getSize(i));
+        View.MeasureSpec.getSize(i2);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(xxe.b(this.n3, 1, 5) * 48), 1073741824));
+    }
 }

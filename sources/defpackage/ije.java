@@ -1,13 +1,17 @@
 package defpackage;
+public final class ije implements cu7 {
+    public static final ije a = new Object();
 
-import java.io.IOException;
-public abstract class ije {
-    public static void a(q73 q73Var) {
-        if (q73Var != null) {
-            try {
-                q73Var.close();
-            } catch (IOException unused) {
-            }
+    static {
+        irb.z(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, new isd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

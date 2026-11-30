@@ -1,7 +1,7 @@
 package defpackage;
 
-import java.util.Locale;
-public final class cz8 implements yr7, as7 {
+import android.animation.ValueAnimator;
+public final class cz8 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
     public final hz8 b;
 
@@ -11,43 +11,19 @@ public final class cz8 implements yr7, as7 {
     }
 
     @Override
-    public final String c(int i) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
         hz8 hz8Var = this.b;
         switch (b) {
             case 0:
-                if (hz8Var.P) {
-                    return sc6.a0("MilesShort", null, 2131748173, Integer.valueOf(i));
-                }
-                return sc6.a0("KMetersShort", null, 2131748807, Integer.valueOf(i));
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hz8Var.R = floatValue;
+                hz8Var.r.setUseGyroscope(floatValue);
+                return;
             default:
-                if (hz8Var.P) {
-                    if (i == 1) {
-                        return sc6.a0("FootsShort", null, 2131750553, 250);
-                    }
-                    if (i > 1) {
-                        i--;
-                    }
-                    Locale locale = Locale.US;
-                    return ck9.k(i, ".");
-                } else if (i == 1) {
-                    return sc6.a0("MetersShort", null, 2131748188, 50);
-                } else {
-                    if (i > 1) {
-                        i--;
-                    }
-                    return sc6.a0("MetersShort", null, 2131748188, Integer.valueOf(i * 100));
-                }
+                hz8Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hz8Var.e();
+                return;
         }
-    }
-
-    @Override
-    public final void i(cs7 cs7Var, int i) {
-        hz8 hz8Var = this.b;
-        try {
-            hz8Var.performHapticFeedback(3, 2);
-        } catch (Exception unused) {
-        }
-        hz8Var.c(true);
     }
 }

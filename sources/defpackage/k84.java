@@ -1,37 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class k84 extends jpa {
-    public final byte g0;
+import android.content.DialogInterface;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ExternalActionActivity;
+import org.telegram.ui.LaunchActivity;
+public final class k84 implements DialogInterface.OnCancelListener {
+    public final byte a;
+    public final int b;
+    public final int[] c;
 
-    public k84(Context context, vl5 vl5Var, byte b) {
-        super(context, vl5Var);
-        this.g0 = b;
+    public k84(byte b, int i, int[] iArr) {
+        this.a = b;
+        this.b = i;
+        this.c = iArr;
     }
 
     @Override
-    public final boolean O() {
-        switch (this.g0) {
+    public final void onCancel(DialogInterface dialogInterface) {
+        byte b = this.a;
+        int[] iArr = this.c;
+        int i = this.b;
+        switch (b) {
             case 0:
-            case 1:
-                return false;
-            default:
-                return super.O();
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.g0) {
-            case 2:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
-                return;
-            case 3:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
+                ArrayList arrayList = ExternalActionActivity.y;
+                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
                 return;
             default:
-                super.onMeasure(i, i2);
+                String str = LaunchActivity.C1;
+                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
                 return;
         }
     }

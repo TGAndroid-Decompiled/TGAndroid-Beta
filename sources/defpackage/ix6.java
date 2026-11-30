@@ -1,39 +1,51 @@
 package defpackage;
-public abstract class ix6 {
-    public abstract void e(nx6 nx6Var);
 
-    public void h(px6 px6Var, nx6 nx6Var, int i) {
-        g(nx6Var);
+import android.app.Dialog;
+import android.content.res.Configuration;
+public class ix6 extends fg3 {
+    public boolean B0 = false;
+    public dp C0;
+    public iy6 D0;
+
+    public ix6() {
+        this.r0 = true;
+        Dialog dialog = this.w0;
+        if (dialog != null) {
+            dialog.setCancelable(true);
+        }
     }
 
-    public void j(px6 px6Var, nx6 nx6Var, int i) {
-        i();
+    @Override
+    public final void I() {
+        super.I();
+        dp dpVar = this.C0;
+        if (dpVar != null && !this.B0) {
+            ((hx6) dpVar).i(false);
+        }
     }
 
-    public void a() {
+    @Override
+    public final Dialog P() {
+        if (this.B0) {
+            cy6 cy6Var = new cy6(n());
+            this.C0 = cy6Var;
+            cy6Var.i(this.D0);
+        } else {
+            this.C0 = new hx6(n());
+        }
+        return this.C0;
     }
 
-    public void b() {
-    }
-
-    public void c() {
-    }
-
-    public void i() {
-    }
-
-    public void d(nx6 nx6Var) {
-    }
-
-    public void f(nx6 nx6Var) {
-    }
-
-    public void g(nx6 nx6Var) {
-    }
-
-    public void k(nx6 nx6Var) {
-    }
-
-    public void l(rx6 rx6Var) {
+    @Override
+    public final void onConfigurationChanged(Configuration configuration) {
+        this.V = true;
+        dp dpVar = this.C0;
+        if (dpVar != null) {
+            if (this.B0) {
+                ((cy6) dpVar).j();
+            } else {
+                ((hx6) dpVar).s();
+            }
+        }
     }
 }

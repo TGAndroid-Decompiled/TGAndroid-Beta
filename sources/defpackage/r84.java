@@ -1,15 +1,10 @@
 package defpackage;
+public interface r84 {
+    public static final obf v = new obf((byte) 19);
 
-import java.util.Arrays;
-import java.util.List;
-public final class r84 {
-    public final int a;
-    public final List b;
-    public final List c;
+    void C();
 
-    public r84(int i, d06[] d06VarArr, rlf[] rlfVarArr) {
-        this.a = i;
-        this.b = Arrays.asList(d06VarArr);
-        this.c = Arrays.asList(rlfVarArr);
-    }
+    v5c e0(int i, int i2);
+
+    void m0(r2a r2aVar);
 }

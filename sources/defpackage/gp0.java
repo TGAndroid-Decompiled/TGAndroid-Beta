@@ -44,7 +44,7 @@ public final class gp0 extends AsyncTask {
             httpURLConnection.getInputStream().close();
             return null;
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
             return null;
         }
     }

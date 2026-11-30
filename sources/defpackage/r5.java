@@ -18,33 +18,33 @@ public final class r5 implements ValueAnimator.AnimatorUpdateListener {
         a aVar = this.b;
         switch (b) {
             case 0:
-                d89 d89Var = aVar.f1;
-                if (d89Var != null) {
-                    d89Var.run();
+                j99 j99Var = aVar.f1;
+                if (j99Var != null) {
+                    j99Var.run();
                     return;
                 }
                 return;
             case 1:
-                d89 d89Var2 = aVar.f1;
-                if (d89Var2 != null) {
-                    d89Var2.run();
+                j99 j99Var2 = aVar.f1;
+                if (j99Var2 != null) {
+                    j99Var2.run();
                     return;
                 }
                 return;
             case 2:
                 aVar.p0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 if (aVar.a != null && aVar.S0) {
-                    float M = gl.M(23.0f);
-                    float V1 = gl.V1(aVar.p0, gl.M(18.33f), gl.M(23.0f));
+                    float M = hl.M(23.0f);
+                    float V1 = hl.V1(aVar.p0, hl.M(18.33f), hl.M(23.0f));
                     aVar.a.t(V1, M, M, V1);
                     aVar.invalidate();
                 }
                 if (aVar.Q0 && (r6Var = aVar.F) != null) {
-                    r6Var.setTranslationX(-gl.S1(gl.M(10.0f), gl.M(5.0f), aVar.p0));
+                    r6Var.setTranslationX(-hl.S1(hl.M(10.0f), hl.M(5.0f), aVar.p0));
                 }
-                d89 d89Var3 = aVar.f1;
-                if (d89Var3 != null) {
-                    d89Var3.run();
+                j99 j99Var3 = aVar.f1;
+                if (j99Var3 != null) {
+                    j99Var3.run();
                     return;
                 }
                 return;

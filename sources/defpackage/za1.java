@@ -1,5 +1,5 @@
 package defpackage;
-public final class za1 extends hq2 {
+public final class za1 extends iq2 {
     public static final long c = ex.a.objectFieldOffset(za1.class.getDeclaredField("_resumed$volatile"));
     private volatile int _resumed$volatile;
 

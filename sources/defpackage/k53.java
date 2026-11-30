@@ -1,32 +1,27 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class k53 extends ViewOutlineProvider {
-    public final Rect a = new Rect();
-    public final RectF b = new RectF();
-    public final RectF c = new RectF();
-    public final n53 d;
+import android.animation.ValueAnimator;
+public final class k53 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final p53 b;
 
-    public k53(n53 n53Var) {
-        this.d = n53Var;
+    public k53(p53 p53Var, byte b) {
+        this.a = b;
+        this.b = p53Var;
     }
 
     @Override
-    public final void getOutline(View view, Outline outline) {
-        n53 n53Var = this.d;
-        float S1 = gl.S1(n53Var.e, gl.M(8.0f), n53Var.j);
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, view.getMeasuredWidth(), view.getMeasuredHeight());
-        RectF rectF2 = n53Var.f;
-        float f = n53Var.j;
-        RectF rectF3 = this.c;
-        gl.W1(f, rectF2, rectF, rectF3);
-        Rect rect = this.a;
-        rectF3.round(rect);
-        outline.setRoundRect(rect, S1);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        p53 p53Var = this.b;
+        switch (b) {
+            case 0:
+                p53Var.getClass();
+                p53Var.a.setAlpha(1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            default:
+                p53Var.a.invalidate();
+                return;
+        }
     }
 }

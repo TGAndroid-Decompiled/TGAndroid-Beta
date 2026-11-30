@@ -1,107 +1,115 @@
 package defpackage;
 
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
-public final class ir3 implements Runnable {
-    public final byte a;
-    public final rg7 b;
-    public final jr3 c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Point;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.View;
+public final class ir3 extends View {
+    public final Paint a;
+    public final TextPaint b;
+    public final StaticLayout c;
+    public final float d;
+    public final float e;
+    private final Path f;
+    public lh3 h;
+    public boolean n;
+    public final mm r;
 
-    public ir3(rg7 rg7Var, jr3 jr3Var, byte b) {
-        this.a = b;
-        this.b = rg7Var;
-        this.c = jr3Var;
+    public ir3(Context context) {
+        super(context);
+        Point point;
+        float f;
+        float f2;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        this.f = new Path();
+        mm mmVar = new mm(this);
+        this.r = mmVar;
+        paint.setColor(-869783512);
+        paint.setPathEffect(new CornerPathEffect(hl.M(6.0f)));
+        textPaint.setTextSize(hl.M(14.0f));
+        textPaint.setColor(-1);
+        StaticLayout staticLayout = new StaticLayout(TextUtils.ellipsize(xd6.N0("StoryDraftSaved"), textPaint, point.x, TextUtils.TruncateAt.END), textPaint, hl.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.c = staticLayout;
+        if (staticLayout.getLineCount() > 0) {
+            f = staticLayout.getLineWidth(0);
+        } else {
+            f = 0.0f;
+        }
+        this.d = f;
+        if (staticLayout.getLineCount() > 0) {
+            f2 = staticLayout.getLineLeft(0);
+        } else {
+            f2 = 0.0f;
+        }
+        this.e = f2;
+        mmVar.e(true, 0.0f);
+    }
+
+    public final void a(boolean z) {
+        lh3 lh3Var;
+        if (!z && (lh3Var = this.h) != null) {
+            hl.r(lh3Var);
+            this.h = null;
+        }
+        this.n = z;
+        invalidate();
     }
 
     @Override
-    public final void run() {
-        SQLiteDatabase sQLiteDatabase;
-        SQLiteDatabase sQLiteDatabase2;
-        byte b = this.a;
-        int i = 0;
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        jr3 jr3Var = this.c;
-        rg7 rg7Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    try {
-                        sQLiteDatabase2 = rg7Var.b;
-                    } catch (Exception e) {
-                        yc4.g(e, true);
-                        if (sQLitePreparedStatement == null) {
-                            return;
-                        }
-                    }
-                    if (sQLiteDatabase2 != null) {
-                        sQLitePreparedStatement = sQLiteDatabase2.executeFast("REPLACE INTO story_drafts VALUES (?, ?, ?, ?)");
-                        sQLitePreparedStatement.requery();
-                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(true);
-                        jr3Var.b(nativeByteBuffer);
-                        NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(nativeByteBuffer.length());
-                        jr3Var.b(nativeByteBuffer2);
-                        sQLitePreparedStatement.bindLong(1, jr3Var.a);
-                        sQLitePreparedStatement.bindLong(2, jr3Var.b);
-                        sQLitePreparedStatement.bindByteBuffer(3, nativeByteBuffer2);
-                        if (jr3Var.G) {
-                            i = 1;
-                        } else if (jr3Var.M) {
-                            i = 2;
-                        }
-                        sQLitePreparedStatement.bindInteger(4, i);
-                        sQLitePreparedStatement.step();
-                        nativeByteBuffer2.reuse();
-                        sQLitePreparedStatement.dispose();
-                        sQLitePreparedStatement.dispose();
-                        return;
-                    }
-                    return;
-                } catch (Throwable th) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                    }
-                    throw th;
-                }
-            default:
-                try {
-                    try {
-                        sQLiteDatabase = rg7Var.b;
-                    } catch (Exception e2) {
-                        yc4.g(e2, true);
-                        if (sQLitePreparedStatement == null) {
-                            return;
-                        }
-                    }
-                    if (sQLiteDatabase != null) {
-                        sQLitePreparedStatement = sQLiteDatabase.executeFast("INSERT INTO story_drafts VALUES (?, ?, ?, ?)");
-                        sQLitePreparedStatement.requery();
-                        NativeByteBuffer nativeByteBuffer3 = new NativeByteBuffer(true);
-                        jr3Var.b(nativeByteBuffer3);
-                        NativeByteBuffer nativeByteBuffer4 = new NativeByteBuffer(nativeByteBuffer3.length());
-                        jr3Var.b(nativeByteBuffer4);
-                        sQLitePreparedStatement.bindLong(1, jr3Var.a);
-                        sQLitePreparedStatement.bindLong(2, jr3Var.b);
-                        sQLitePreparedStatement.bindByteBuffer(3, nativeByteBuffer4);
-                        if (jr3Var.G) {
-                            i = 1;
-                        } else if (jr3Var.M) {
-                            i = 2;
-                        }
-                        sQLitePreparedStatement.bindInteger(4, i);
-                        sQLitePreparedStatement.step();
-                        nativeByteBuffer4.reuse();
-                        sQLitePreparedStatement.dispose();
-                        sQLitePreparedStatement.dispose();
-                        return;
-                    }
-                    return;
-                } catch (Throwable th2) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                    }
-                    throw th2;
-                }
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        float d = this.r.d(this.n);
+        if (d <= 0.0f) {
+            return;
         }
+        canvas.save();
+        if (this.n) {
+            f = v43.k.getInterpolation(d);
+        } else {
+            f = 1.0f;
+        }
+        canvas.translate(0.0f, f * hl.M(12.0f));
+        float interpolation = v43.h.getInterpolation(d);
+        float measuredWidth = getMeasuredWidth();
+        float measuredHeight = getMeasuredHeight();
+        float M = hl.M(22.0f) + this.d;
+        float min = (measuredWidth / 2.0f) - Math.min(hl.M(135.0f), 0.35f * measuredWidth);
+        float x = dp1.x(M, 2.0f, min, hl.M(8.0f));
+        this.f.rewind();
+        this.f.moveTo(x, 0.0f);
+        float f2 = M + x;
+        this.f.lineTo(f2, 0.0f);
+        this.f.lineTo(f2, measuredHeight - hl.M(18.0f));
+        this.f.lineTo(hl.M(7.0f) + min, measuredHeight - hl.M(18.0f));
+        this.f.lineTo(hl.M(1.0f) + min, measuredHeight - hl.M(12.0f));
+        this.f.lineTo(min - hl.M(1.0f), measuredHeight - hl.M(12.0f));
+        this.f.lineTo(min - hl.M(7.0f), measuredHeight - hl.M(18.0f));
+        this.f.lineTo(x, measuredHeight - hl.M(18.0f));
+        this.f.close();
+        Paint paint = this.a;
+        paint.setAlpha((int) (204.0f * interpolation));
+        canvas.drawPath(this.f, paint);
+        canvas.save();
+        StaticLayout staticLayout = this.c;
+        canvas.translate((x + hl.M(11.0f)) - this.e, ((measuredHeight - hl.M(18.0f)) - staticLayout.getHeight()) / 2.0f);
+        this.b.setAlpha((int) (interpolation * 255.0f));
+        staticLayout.draw(canvas);
+        canvas.restore();
+        canvas.restore();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), hl.M(50.0f));
     }
 }

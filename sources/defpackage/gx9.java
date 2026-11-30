@@ -1,22 +1,37 @@
 package defpackage;
-public final class gx9 {
-    public static final gx9 a;
-    public static final gx9 b;
-    public static final gx9[] c;
 
-    static {
-        ?? r0 = new Enum("LINE", 0);
-        a = r0;
-        ?? r1 = new Enum("TAB", 1);
-        b = r1;
-        c = new gx9[]{r0, r1};
+import java.io.Closeable;
+public final class gx9 implements k56, Closeable {
+    public final String a;
+    public final fx9 b;
+    public boolean c;
+
+    public gx9(String str, fx9 fx9Var) {
+        this.a = str;
+        this.b = fx9Var;
     }
 
-    public static gx9 valueOf(String str) {
-        return (gx9) Enum.valueOf(gx9.class, str);
+    public final void a(oo ooVar, f56 f56Var) {
+        ooVar.getClass();
+        f56Var.getClass();
+        if (!this.c) {
+            this.c = true;
+            f56Var.a(this);
+            ooVar.f(this.a, this.b.e);
+            return;
+        }
+        llb.g("Already attached to lifecycleOwner");
     }
 
-    public static gx9[] values() {
-        return (gx9[]) c.clone();
+    @Override
+    public final void b(n56 n56Var, d56 d56Var) {
+        if (d56Var == d56.ON_DESTROY) {
+            this.c = false;
+            n56Var.m().b(this);
+        }
+    }
+
+    @Override
+    public final void close() {
     }
 }

@@ -1,12 +1,12 @@
 package defpackage;
 public interface ma1 {
-    boolean B(String str, fa1 fa1Var);
+    boolean C(String str, fa1 fa1Var);
 
-    String I();
+    void L0(qk7 qk7Var);
+
+    String e0();
 
     void onDismiss();
 
-    void p0(oj7 oj7Var);
-
-    void q(String str);
+    void s(String str);
 }

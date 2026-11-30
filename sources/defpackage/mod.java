@@ -1,18 +1,17 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class mod {
-    public static final int a = 0;
+public final class mod implements cu7 {
+    public static final mod a = new Object();
 
     static {
-        mod.class.getClassLoader();
+        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)), 3)));
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
-        return (Parcelable) creator.createFromParcel(parcel);
+        throw new ClassCastException();
     }
 }

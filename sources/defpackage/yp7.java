@@ -1,71 +1,144 @@
 package defpackage;
+public abstract class yp7 {
+    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', ' ', '$', '%', '*', '+', '-', '.', '/', ':'};
 
-import android.app.Notification;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Bundle;
-import java.util.ArrayList;
-public final class yp7 {
-    public final CharSequence a;
-    public final long b;
-    public final z88 c;
-    public final Bundle d = new Bundle();
-    public String e;
-    public Uri f;
-
-    public yp7(CharSequence charSequence, long j, z88 z88Var) {
-        this.a = charSequence;
-        this.b = j;
-        this.c = z88Var;
-    }
-
-    public static Bundle[] a(ArrayList arrayList) {
-        Bundle[] bundleArr = new Bundle[arrayList.size()];
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            yp7 yp7Var = (yp7) arrayList.get(i);
-            z88 z88Var = yp7Var.c;
-            Bundle bundle = new Bundle();
-            CharSequence charSequence = yp7Var.a;
-            if (charSequence != null) {
-                bundle.putCharSequence("text", charSequence);
-            }
-            bundle.putLong("time", yp7Var.b);
-            bundle.putCharSequence("sender", z88Var.a);
-            if (Build.VERSION.SDK_INT >= 28) {
-                bundle.putParcelable("sender_person", xp7.a(fo.G(z88Var)));
+    public static void a(sj0 sj0Var, StringBuilder sb, int i, boolean z) {
+        while (i > 1) {
+            if (sj0Var.d() >= 11) {
+                int f = sj0Var.f(11);
+                sb.append(f(f / 45));
+                sb.append(f(f % 45));
+                i -= 2;
             } else {
-                bundle.putBundle("person", z88Var.b());
+                throw op4.a();
             }
-            String str = yp7Var.e;
-            if (str != null) {
-                bundle.putString("type", str);
-            }
-            Uri uri = yp7Var.f;
-            if (uri != null) {
-                bundle.putParcelable("uri", uri);
-            }
-            bundle.putBundle("extras", yp7Var.d);
-            bundleArr[i] = bundle;
         }
-        return bundleArr;
+        if (i == 1) {
+            if (sj0Var.d() >= 6) {
+                sb.append(f(sj0Var.f(6)));
+            } else {
+                throw op4.a();
+            }
+        }
+        if (z) {
+            for (int length = sb.length(); length < sb.length(); length++) {
+                if (sb.charAt(length) == '%') {
+                    if (length < sb.length() - 1) {
+                        int i2 = length + 1;
+                        if (sb.charAt(i2) == '%') {
+                            sb.deleteCharAt(i2);
+                        }
+                    }
+                    sb.setCharAt(length, (char) 29);
+                }
+            }
+        }
     }
 
-    public final Notification.MessagingStyle.Message b() {
-        Notification.MessagingStyle.Message a;
-        int i = Build.VERSION.SDK_INT;
-        long j = this.b;
-        z88 z88Var = this.c;
-        CharSequence charSequence = this.a;
-        if (i >= 28) {
-            a = xp7.b(charSequence, j, fo.G(z88Var));
-        } else {
-            a = wp7.a(charSequence, j, z88Var.a);
+    public static void b(defpackage.sj0 r24, java.lang.StringBuilder r25, int r26, defpackage.lk1 r27, java.util.ArrayList r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yp7.b(sj0, java.lang.StringBuilder, int, lk1, java.util.ArrayList):void");
+    }
+
+    public static void c(sj0 sj0Var, StringBuilder sb, int i) {
+        int i2;
+        if (zgb.c != null) {
+            if (i * 13 <= sj0Var.d()) {
+                byte[] bArr = new byte[i << 1];
+                int i3 = 0;
+                while (i > 0) {
+                    int f = sj0Var.f(13);
+                    int i4 = ((f / 96) << 8) | (f % 96);
+                    if (i4 < 2560) {
+                        i2 = 41377;
+                    } else {
+                        i2 = 42657;
+                    }
+                    int i5 = i4 + i2;
+                    bArr[i3] = (byte) ((i5 >> 8) & 255);
+                    bArr[i3 + 1] = (byte) (i5 & 255);
+                    i3 += 2;
+                    i--;
+                }
+                sb.append(new String(bArr, zgb.c));
+                return;
+            }
+            throw op4.a();
         }
-        String str = this.e;
-        if (str != null) {
-            wp7.b(a, str, this.f);
+        throw op4.a();
+    }
+
+    public static void d(sj0 sj0Var, StringBuilder sb, int i) {
+        int i2;
+        if (zgb.b != null) {
+            if (i * 13 <= sj0Var.d()) {
+                byte[] bArr = new byte[i << 1];
+                int i3 = 0;
+                while (i > 0) {
+                    int f = sj0Var.f(13);
+                    int i4 = ((f / 192) << 8) | (f % 192);
+                    if (i4 < 7936) {
+                        i2 = 33088;
+                    } else {
+                        i2 = 49472;
+                    }
+                    int i5 = i4 + i2;
+                    bArr[i3] = (byte) (i5 >> 8);
+                    bArr[i3 + 1] = (byte) i5;
+                    i3 += 2;
+                    i--;
+                }
+                sb.append(new String(bArr, zgb.b));
+                return;
+            }
+            throw op4.a();
         }
-        return a;
+        throw op4.a();
+    }
+
+    public static void e(sj0 sj0Var, StringBuilder sb, int i) {
+        while (i >= 3) {
+            if (sj0Var.d() >= 10) {
+                int f = sj0Var.f(10);
+                if (f < 1000) {
+                    sb.append(f(f / 100));
+                    sb.append(f((f / 10) % 10));
+                    sb.append(f(f % 10));
+                    i -= 3;
+                } else {
+                    throw op4.a();
+                }
+            } else {
+                throw op4.a();
+            }
+        }
+        if (i == 2) {
+            if (sj0Var.d() >= 7) {
+                int f2 = sj0Var.f(7);
+                if (f2 < 100) {
+                    sb.append(f(f2 / 10));
+                    sb.append(f(f2 % 10));
+                    return;
+                }
+                throw op4.a();
+            }
+            throw op4.a();
+        } else if (i == 1) {
+            if (sj0Var.d() >= 4) {
+                int f3 = sj0Var.f(4);
+                if (f3 < 10) {
+                    sb.append(f(f3));
+                    return;
+                }
+                throw op4.a();
+            }
+            throw op4.a();
+        }
+    }
+
+    public static char f(int i) {
+        if (i < 45) {
+            return a[i];
+        }
+        throw op4.a();
     }
 }

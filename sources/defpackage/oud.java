@@ -1,42 +1,13 @@
 package defpackage;
-
-import android.os.IBinder;
-import android.os.IInterface;
-public final class oud extends a15 {
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public abstract class oud {
+    public static void a(int i, int i2, int i3) {
+        if (i >= 0 && i2 <= i3) {
+            if (i <= i2) {
+                return;
+            }
+            wd6.i(b00.h(i, i2, "fromIndex: ", " > toIndex: "));
+            return;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cloudmessaging.internal.ICloudMessagingService");
-        if (queryLocalInterface instanceof p0e) {
-            return (p0e) queryLocalInterface;
-        }
-        return new p0e(iBinder);
-    }
-
-    @Override
-    public final j94[] f() {
-        return cpd.b;
-    }
-
-    @Override
-    public final int i() {
-        return 261200000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.cloudmessaging.internal.ICloudMessagingService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.cloudmessaging.service.START";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+        wd6.g(i3, ls2.o("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
     }
 }

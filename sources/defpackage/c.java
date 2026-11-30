@@ -12,7 +12,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class c implements zec {
+public final class c implements ggc {
     public final byte a;
     public final Object b;
 
@@ -22,18 +22,18 @@ public final class c implements zec {
     }
 
     private final void b(Object obj, Object obj2) {
-        ccc cccVar;
+        jdc jdcVar;
         h41 h41Var = (h41) this.b;
         h41Var.M.dismiss();
         h41Var.E = (String) obj;
         h41Var.F = (TLRPC.InputDocument) obj2;
         h41Var.x = false;
-        gl.r(h41Var.e);
+        hl.r(h41Var.e);
         h41Var.n.setSticker(h41Var.E);
-        h41Var.e0(true);
-        va vaVar = h41Var.a;
-        if (vaVar != null && (cccVar = vaVar.g3) != null) {
-            cccVar.O(true);
+        h41Var.f0(true);
+        wa waVar = h41Var.a;
+        if (waVar != null && (jdcVar = waVar.g3) != null) {
+            jdcVar.O(true);
         }
     }
 
@@ -41,20 +41,20 @@ public final class c implements zec {
         TLRPC.Chat M0;
         k91 k91Var = (k91) this.b;
         ArrayList arrayList = (ArrayList) obj;
-        ccc cccVar = (ccc) obj2;
+        jdc jdcVar = (jdc) obj2;
         boolean isEmpty = k91Var.G.isEmpty();
         ArrayList arrayList2 = k91Var.x;
         boolean isEmpty2 = arrayList2.isEmpty();
         if (!isEmpty || !isEmpty2) {
-            tac c = tac.c(1, 2131231777, sc6.M0(2131749236, null));
+            acc c = acc.c(1, 2131231777, xd6.M0(2131749236, null));
             c.r = true;
             arrayList.add(c);
             if (!k91Var.getUserConfig().X && !k91Var.getMessagesController().E3()) {
-                tac c2 = tac.c(2, 2131231771, sc6.M0(2131749207, null));
+                acc c2 = acc.c(2, 2131231771, xd6.M0(2131749207, null));
                 c2.r = true;
                 arrayList.add(c2);
             }
-            arrayList.add(tac.C(null));
+            arrayList.add(acc.C(null));
         }
         int i = 0;
         if (!isEmpty) {
@@ -68,13 +68,13 @@ public final class c implements zec {
                 if (l != null && (M0 = k91Var.getMessagesController().M0(l)) != null) {
                     m81 m81Var = new m81(k91Var, (byte) 0);
                     int i3 = i91.b;
-                    tac K = tac.K(i91.class);
+                    acc K = acc.K(i91.class);
                     K.H = M0;
                     K.E = m81Var;
                     arrayList.add(K);
                 }
             }
-            arrayList.add(tac.C(null));
+            arrayList.add(acc.C(null));
         }
         if (!isEmpty2) {
             int size2 = arrayList2.size();
@@ -84,16 +84,16 @@ public final class c implements zec {
                 h91 h91Var = (h91) obj4;
                 t tVar = new t(k91Var, h91Var, (byte) 29);
                 int i4 = f91.b;
-                tac K2 = tac.K(f91.class);
+                acc K2 = acc.K(f91.class);
                 K2.H = h91Var;
                 K2.E = tVar;
-                K2.L(k91Var.d0(h91Var.c));
+                K2.L(k91Var.e0(h91Var.c));
                 arrayList.add(K2);
             }
             if (!k91Var.F) {
-                arrayList.add(tac.q(-1, 8));
-                arrayList.add(tac.q(-2, 8));
-                arrayList.add(tac.q(-3, 8));
+                arrayList.add(acc.q(-1, 8));
+                arrayList.add(acc.q(-2, 8));
+                arrayList.add(acc.q(-3, 8));
             }
         }
     }
@@ -111,7 +111,7 @@ public final class c implements zec {
                 runnable.run();
                 return;
             }
-            hu3 editText = mb1Var.getEditText();
+            lu3 editText = mb1Var.getEditText();
             canvas.translate(-editText.q0, 0.0f);
             canvas.saveLayerAlpha(0.0f, 0.0f, sb1Var.H.getWidth(), sb1Var.H.getHeight(), 255, 31);
             rectF.set(0.0f, 1.0f, sb1Var.H.getWidth(), sb1Var.H.getHeight() - 1);
@@ -124,7 +124,7 @@ public final class c implements zec {
             return;
         }
         Paint c = sb1Var.Q.c(1.0f);
-        hu3 editText2 = mb1Var.getEditText();
+        lu3 editText2 = mb1Var.getEditText();
         if (c != null) {
             i = -1;
         } else {
@@ -135,7 +135,7 @@ public final class c implements zec {
             runnable.run();
             return;
         }
-        hu3 editText3 = mb1Var.getEditText();
+        lu3 editText3 = mb1Var.getEditText();
         canvas.saveLayerAlpha(0.0f, 0.0f, editText3.getWidth(), editText3.getHeight(), 255, 31);
         runnable.run();
         canvas.drawRect(0.0f, 0.0f, editText3.getWidth(), editText3.getHeight(), c);
@@ -143,55 +143,55 @@ public final class c implements zec {
     }
 
     private final void e(Object obj, Object obj2) {
-        ((pg1) this.b).C0((ArrayList) obj, (ccc) obj2);
+        ((pg1) this.b).C0((ArrayList) obj, (jdc) obj2);
     }
 
     private final void f(Object obj, Object obj2) {
         int i;
         int i2;
-        w3b w3bVar;
+        c5b c5bVar;
         kj1 kj1Var = (kj1) this.b;
         ArrayList arrayList = (ArrayList) obj;
-        ccc cccVar = (ccc) obj2;
+        jdc jdcVar = (jdc) obj2;
         kj1Var.R0 = -1;
-        TLRPC.Chat M0 = ce7.s1(kj1Var.o0).M0(Long.valueOf(-kj1Var.p0));
-        TLRPC.ChatFull N0 = ce7.s1(kj1Var.o0).N0(-kj1Var.p0);
+        TLRPC.Chat M0 = ef7.s1(kj1Var.o0).M0(Long.valueOf(-kj1Var.p0));
+        TLRPC.ChatFull N0 = ef7.s1(kj1Var.o0).N0(-kj1Var.p0);
         if (N0 != null) {
             i = N0.stats_dc;
         } else {
             i = -1;
         }
         if (kj1Var.b1) {
-            arrayList.add(tac.g(kj1Var.s0));
-            w3b w3bVar2 = kj1Var.l1;
-            if (w3bVar2 != null && !w3bVar2.l) {
-                arrayList.add(tac.h(5, i, w3bVar2));
-                arrayList.add(tac.B(-1, null));
+            arrayList.add(acc.g(kj1Var.s0));
+            c5b c5bVar2 = kj1Var.l1;
+            if (c5bVar2 != null && !c5bVar2.l) {
+                arrayList.add(acc.h(5, i, c5bVar2));
+                arrayList.add(acc.B(-1, null));
             }
-            w3b w3bVar3 = kj1Var.m1;
-            if (w3bVar3 != null && !w3bVar3.l) {
-                arrayList.add(tac.h(2, i, w3bVar3));
-                arrayList.add(tac.B(-2, null));
+            c5b c5bVar3 = kj1Var.m1;
+            if (c5bVar3 != null && !c5bVar3.l) {
+                arrayList.add(acc.h(2, i, c5bVar3));
+                arrayList.add(acc.B(-2, null));
             }
         }
-        if (kj1Var.c1 && (w3bVar = kj1Var.n1) != null && !w3bVar.l) {
-            arrayList.add(tac.h(2, i, w3bVar));
-            arrayList.add(tac.B(-3, null));
+        if (kj1Var.c1 && (c5bVar = kj1Var.n1) != null && !c5bVar.l) {
+            arrayList.add(acc.h(2, i, c5bVar));
+            arrayList.add(acc.B(-3, null));
         }
         if (kj1Var.o1) {
-            arrayList.add(tac.b(sc6.M0(2131748131, null)));
-            arrayList.add(tac.v(kj1Var.p1));
-            arrayList.add(tac.v(kj1Var.q1));
-            arrayList.add(tac.v(kj1Var.r1));
-            arrayList.add(tac.B(-4, kj1Var.u0));
+            arrayList.add(acc.b(xd6.M0(2131748131, null)));
+            arrayList.add(acc.v(kj1Var.p1));
+            arrayList.add(acc.v(kj1Var.q1));
+            arrayList.add(acc.v(kj1Var.r1));
+            arrayList.add(acc.B(-4, kj1Var.u0));
         }
         if (M0 != null && M0.creator) {
             if (kj1Var.b1) {
-                arrayList.add(tac.b(sc6.M0(2131748152, null)));
-                arrayList.add(tac.k(kj1Var.w0));
-                arrayList.add(tac.B(-5, kj1Var.t0));
-                int f = ce7.s1(kj1Var.o0).l4.b2.f();
-                String M02 = sc6.M0(2131748111, null);
+                arrayList.add(acc.b(xd6.M0(2131748152, null)));
+                arrayList.add(acc.k(kj1Var.w0));
+                arrayList.add(acc.B(-5, kj1Var.t0));
+                int f = ef7.s1(kj1Var.o0).l4.c2.f();
+                String M02 = xd6.M0(2131748111, null);
                 boolean z = false;
                 if (kj1Var.r0 < f) {
                     i2 = f;
@@ -202,35 +202,35 @@ public final class c implements zec {
                     Context context = a.b;
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M02);
                     spannableStringBuilder.append((CharSequence) "  L");
-                    fn2 fn2Var = new fn2(0, new gc(i2, null, context, false));
-                    fn2Var.s = gl.M(1.0f);
-                    spannableStringBuilder.setSpan(fn2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
+                    gn2 gn2Var = new gn2(0, new hc(i2, null, context, false));
+                    gn2Var.s = hl.M(1.0f);
+                    spannableStringBuilder.setSpan(gn2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
                     M02 = spannableStringBuilder;
                 }
-                tac i3 = tac.i(1, M02);
+                acc i3 = acc.i(1, M02);
                 if (kj1Var.r0 >= f && kj1Var.j1) {
                     z = true;
                 }
                 i3.L(z);
                 arrayList.add(i3);
-                arrayList.add(tac.B(-8, sc6.M0(2131748110, null)));
+                arrayList.add(acc.B(-8, xd6.M0(2131748110, null)));
             }
             if (kj1Var.c1) {
-                arrayList.add(tac.b(sc6.M0(2131748119, null)));
-                arrayList.add(tac.j(3, kj1Var.C0));
-                arrayList.add(tac.B(-6, kj1Var.v0));
+                arrayList.add(acc.b(xd6.M0(2131748119, null)));
+                arrayList.add(acc.j(3, kj1Var.C0));
+                arrayList.add(acc.B(-6, kj1Var.v0));
             }
         }
-        if (fd2.V(ce7.s1(kj1Var.o0).M0(Long.valueOf(-kj1Var.p0))) && ce7.s1(kj1Var.o0).l4.K2.f) {
-            arrayList.add(xb.i(4, pqb.v0(pqb.lk, kj1Var.n0), m92.Z(sc6.M0(2131752441, null)), sc6.M0(2131752442, null)));
-            arrayList.add(tac.B(-7, null));
+        if (gd2.V(ef7.s1(kj1Var.o0).M0(Long.valueOf(-kj1Var.p0))) && ef7.s1(kj1Var.o0).l4.L2.f) {
+            arrayList.add(yb.i(4, xrb.v0(xrb.lk, kj1Var.n0), n92.a0(xd6.M0(2131752441, null)), xd6.M0(2131752442, null)));
+            arrayList.add(acc.B(-7, null));
         }
         if (kj1Var.a1.a()) {
             kj1Var.R0 = arrayList.size();
-            arrayList.add(tac.n(kj1Var.T0, -2));
+            arrayList.add(acc.n(kj1Var.T0, -2));
             return;
         }
-        arrayList.add(tac.B(-10, null));
+        arrayList.add(acc.B(-10, null));
     }
 
     private final void g(Object obj, Object obj2) {
@@ -238,7 +238,7 @@ public final class c implements zec {
         String str;
         ej1 ej1Var = (ej1) this.b;
         ArrayList arrayList2 = (ArrayList) obj;
-        ccc cccVar = (ccc) obj2;
+        jdc jdcVar = (jdc) obj2;
         gj1 gj1Var = ej1Var.f;
         int i = ej1Var.d;
         int i2 = gj1.y;
@@ -252,8 +252,8 @@ public final class c implements zec {
         while (i3 < size) {
             Object obj3 = arrayList.get(i3);
             i3++;
-            int i4 = v1b.b;
-            tac K = tac.K(v1b.class);
+            int i4 = b3b.b;
+            acc K = acc.K(b3b.class);
             K.H = (TL_stars.StarsTransaction) obj3;
             K.r = true;
             arrayList2.add(K);
@@ -264,14 +264,14 @@ public final class c implements zec {
             str = gj1Var.h;
         }
         if (!TextUtils.isEmpty(str)) {
-            arrayList2.add(tac.q(arrayList2.size(), 7));
-            arrayList2.add(tac.q(arrayList2.size(), 7));
-            arrayList2.add(tac.q(arrayList2.size(), 7));
+            arrayList2.add(acc.q(arrayList2.size(), 7));
+            arrayList2.add(acc.q(arrayList2.size(), 7));
+            arrayList2.add(acc.q(arrayList2.size(), 7));
         }
     }
 
     private final void h(Object obj, Object obj2) {
-        ((ChatActivityEnterView) this.b).y0((Canvas) obj, (yec) obj2);
+        ((ChatActivityEnterView) this.b).y0((Canvas) obj, (fgc) obj2);
     }
 
     private final void i(java.lang.Object r21, java.lang.Object r22) {
@@ -279,7 +279,7 @@ public final class c implements zec {
     }
 
     private final void j(Object obj, Object obj2) {
-        boolean z = ChatAttachAlertPhotoLayout.t1;
+        boolean z = ChatAttachAlertPhotoLayout.x1;
         ((Runnable) obj2).run();
         ((ChatAttachAlertPhotoLayout) this.b).setStarsPrice(((Long) obj).longValue());
     }

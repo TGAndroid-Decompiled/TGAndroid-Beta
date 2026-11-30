@@ -1,17 +1,15 @@
 package defpackage;
-public final class s3f implements us7 {
-    public static final s3f a = new Object();
 
-    static {
-        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
+public abstract class s3f {
+    public static ArrayList a(wsb wsbVar, int... iArr) {
+        ArrayList arrayList = new ArrayList(iArr.length);
+        for (int i : iArr) {
+            arrayList.add(new xsb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, wsbVar, i));
         }
-        throw new ClassCastException();
+        return arrayList;
     }
 }

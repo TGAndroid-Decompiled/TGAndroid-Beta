@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.List;
-public final class zh0 implements ci0, n09 {
+public final class zh0 implements ci0, w19 {
     public final byte a;
     public final di0 b;
 
@@ -16,7 +16,7 @@ public final class zh0 implements ci0, n09 {
     }
 
     @Override
-    public final void b(gi0 gi0Var, List list) {
+    public final void c(gi0 gi0Var, List list) {
         byte b = this.a;
         this.b.n(gi0Var, list);
     }

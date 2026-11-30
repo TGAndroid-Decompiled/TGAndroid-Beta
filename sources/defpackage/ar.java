@@ -7,17 +7,17 @@ import android.graphics.drawable.Drawable;
 import android.text.InputFilter;
 import android.util.AttributeSet;
 import android.widget.ToggleButton;
-public final class ar extends ToggleButton implements rvb {
-    public final ko a;
+public final class ar extends ToggleButton implements xwb {
+    public final sv4 a;
     public final pq b;
     public ip c;
 
     public ar(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, 16842827);
-        rtb.a(getContext(), this);
-        ko koVar = new ko(this);
-        this.a = koVar;
-        koVar.g(attributeSet, 16842827);
+        zub.a(getContext(), this);
+        sv4 sv4Var = new sv4(this);
+        this.a = sv4Var;
+        sv4Var.h(attributeSet, 16842827);
         pq pqVar = new pq(this);
         this.b = pqVar;
         pqVar.f(attributeSet, 16842827);
@@ -37,9 +37,9 @@ public final class ar extends ToggleButton implements rvb {
     @Override
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        ko koVar = this.a;
-        if (koVar != null) {
-            koVar.b();
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            sv4Var.b();
         }
         pq pqVar = this.b;
         if (pqVar != null) {
@@ -48,17 +48,17 @@ public final class ar extends ToggleButton implements rvb {
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        ko koVar = this.a;
-        if (koVar != null) {
-            return koVar.e();
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            return sv4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        ko koVar = this.a;
-        if (koVar != null) {
-            return koVar.f();
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            return sv4Var.g();
         }
         return null;
     }
@@ -80,18 +80,18 @@ public final class ar extends ToggleButton implements rvb {
     @Override
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        ko koVar = this.a;
-        if (koVar != null) {
-            koVar.h();
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            sv4Var.i();
         }
     }
 
     @Override
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        ko koVar = this.a;
-        if (koVar != null) {
-            koVar.i(i);
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            sv4Var.j(i);
         }
     }
 
@@ -119,20 +119,20 @@ public final class ar extends ToggleButton implements rvb {
 
     @Override
     public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((sme) getEmojiTextViewHelper().b.b).a(inputFilterArr));
+        super.setFilters(((uoe) getEmojiTextViewHelper().b.b).a(inputFilterArr));
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        ko koVar = this.a;
-        if (koVar != null) {
-            koVar.m(colorStateList);
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            sv4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        ko koVar = this.a;
-        if (koVar != null) {
-            koVar.n(mode);
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            sv4Var.q(mode);
         }
     }
 

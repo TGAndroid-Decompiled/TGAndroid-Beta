@@ -1,49 +1,97 @@
 package defpackage;
 
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteDatabase;
-public final class b9b implements Runnable {
-    public final byte a;
-    public final d9b b;
-    public final long c;
-    public final int d;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class b9b extends FrameLayout implements qrb {
+    public oqb E;
+    public float F;
+    public float G;
+    public ValueAnimator H;
+    public ValueAnimator I;
+    public zi4 J;
+    public float K;
+    public boolean L;
+    public he1 M;
+    public Paint a;
+    public Paint b;
+    public Paint c;
+    public Paint d;
+    public boolean e;
+    public eu8 f;
+    public TextView h;
+    public TextView n;
+    public TextView r;
+    public TextView s;
+    public TextView w;
+    public View x;
+    public int y;
 
-    public b9b(d9b d9bVar, long j, int i, byte b) {
-        this.a = b;
-        this.b = d9bVar;
-        this.c = j;
-        this.d = i;
+    @Override
+    public final void invalidate() {
+        TextView textView = this.s;
+        TextView textView2 = this.r;
+        TextView textView3 = this.n;
+        TextView textView4 = this.h;
+        super.invalidate();
+        this.f.invalidate();
+        int i = this.y;
+        int i2 = xrb.Mj;
+        if (i != xrb.w0(null, i2, false)) {
+            this.y = xrb.w0(null, i2, false);
+            textView4.setCompoundDrawablesWithIntrinsicBounds(xrb.K(hl.M(10.0f), this.y), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView4.setCompoundDrawablePadding(hl.M(6.0f));
+            textView3.setCompoundDrawablesWithIntrinsicBounds(xrb.K(hl.M(10.0f), this.y), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView3.setCompoundDrawablePadding(hl.M(6.0f));
+            textView2.setCompoundDrawablesWithIntrinsicBounds(xrb.K(hl.M(10.0f), fn2.o(this.y, 64)), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView2.setCompoundDrawablePadding(hl.M(6.0f));
+            textView.setCompoundDrawablesWithIntrinsicBounds(xrb.K(hl.M(10.0f), fn2.o(this.y, 127)), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView.setCompoundDrawablePadding(hl.M(6.0f));
+        }
+        vsb.X(this.E.getTextView(), xrb.G6, null);
+        vsb.h(xrb.d7, null, this.x);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        long j = this.c;
-        d9b d9bVar = this.b;
-        switch (b) {
-            case 0:
-                rg7 rg7Var = d9bVar.b;
-                SQLiteDatabase sQLiteDatabase = rg7Var.b;
-                try {
-                    Locale locale = Locale.US;
-                    sQLiteDatabase.executeFast("DELETE FROM stories WHERE dialog_id = " + j + " AND story_id = " + i).stepThis().dispose();
-                    return;
-                } catch (Throwable th) {
-                    rg7Var.p(th, true);
-                    return;
-                }
-            default:
-                rg7 rg7Var2 = d9bVar.b;
-                SQLiteDatabase sQLiteDatabase2 = rg7Var2.b;
-                try {
-                    Locale locale2 = Locale.US;
-                    sQLiteDatabase2.executeFast("REPLACE INTO stories_counter VALUES(" + j + ", 0, " + i + ")").stepThis().dispose();
-                    return;
-                } catch (Throwable th2) {
-                    rg7Var2.p(th2, true);
-                    return;
-                }
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        zi4 zi4Var = this.J;
+        if (zi4Var != null) {
+            zi4Var.a = true;
+            AnimatorSet animatorSet = (AnimatorSet) zi4Var.d;
+            if (!animatorSet.isRunning()) {
+                animatorSet.start();
+            }
         }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        zi4 zi4Var = this.J;
+        if (zi4Var != null) {
+            zi4Var.a = false;
+            ((AnimatorSet) zi4Var.d).cancel();
+        }
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            if (this.f != null && this.h != null && this.y != xrb.w0(null, xrb.Mj, false)) {
+                invalidate();
+            }
+        } catch (Exception e) {
+            ed4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

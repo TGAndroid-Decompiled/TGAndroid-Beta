@@ -6,23 +6,23 @@ import android.view.ActionMode;
 import android.view.Menu;
 import android.view.MotionEvent;
 import org.telegram.ui.ActionBar.e;
-public final class w02 extends su3 {
+public final class w02 extends vu3 {
     public final s12 W;
 
-    public w02(s12 s12Var, Context context, f12 f12Var, kqb kqbVar) {
-        super(context, f12Var, null, 1, true, kqbVar);
+    public w02(s12 s12Var, Context context, f12 f12Var, trb trbVar) {
+        super(context, f12Var, null, 1, true, trbVar);
         this.W = s12Var;
     }
 
     @Override
     public final void f() {
         super.f();
-        x24 emojiView = getEmojiView();
+        a34 emojiView = getEmojiView();
         if (emojiView != null) {
             emojiView.x0 = false;
             emojiView.x2 = false;
             emojiView.setShouldDrawBackground(false);
-            emojiView.setBottomInset(gl.n);
+            emojiView.setBottomInset(hl.n);
         }
     }
 

@@ -1,89 +1,46 @@
 package defpackage;
 
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
+import android.os.Bundle;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class sd implements ed, Continuation, od7 {
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class sd implements View.OnClickListener {
     public final byte a;
-    public final Runnable b;
+    public final TLRPC.User b;
+    public final e c;
+    public final AlertDialog$Builder d;
 
-    public sd(Runnable runnable, byte b) {
+    public sd(TLRPC.User user, e eVar, AlertDialog$Builder alertDialog$Builder, byte b) {
         this.a = b;
-        this.b = runnable;
+        this.b = user;
+        this.c = eVar;
+        this.d = alertDialog$Builder;
     }
 
     @Override
-    public final boolean b(TLRPC.TL_error tL_error) {
+    public final void onClick(View view) {
         byte b = this.a;
-        Runnable runnable = this.b;
-        switch (b) {
-            case 9:
-                runnable.run();
-                return true;
-            case 10:
-                runnable.run();
-                return true;
-            case 11:
-                runnable.run();
-                return true;
-            case 12:
-                runnable.run();
-                return true;
-            case 13:
-                runnable.run();
-                return true;
-            default:
-                runnable.run();
-                return true;
-        }
-    }
-
-    @Override
-    public final Object then(Task task) {
-        this.b.run();
-        return Tasks.forResult(null);
-    }
-
-    @Override
-    public final void w(hd hdVar, int i) {
-        byte b = this.a;
-        Runnable runnable = this.b;
+        AlertDialog$Builder alertDialog$Builder = this.d;
+        e eVar = this.c;
+        TLRPC.User user = this.b;
         switch (b) {
             case 0:
-                runnable.run();
-                return;
-            case 1:
-                runnable.run();
-                return;
-            case 2:
-                runnable.run();
-                return;
-            case 3:
-                hdVar.dismiss();
-                if (runnable != null) {
-                    runnable.run();
-                    return;
+                Bundle bundle = new Bundle();
+                bundle.putLong("user_id", user.id);
+                if (eVar.getMessagesController().C(bundle, eVar, null, null)) {
+                    eVar.presentFragment(new ProfileActivity(bundle, null));
                 }
+                alertDialog$Builder.a.M0.run();
                 return;
-            case 4:
-                runnable.run();
-                return;
-            case 5:
-                runnable.run();
-                return;
-            case 6:
             default:
-                runnable.run();
-                return;
-            case 7:
-                runnable.run();
-                return;
-            case 8:
-                if (runnable != null) {
-                    runnable.run();
-                    return;
+                Bundle bundle2 = new Bundle();
+                bundle2.putLong("user_id", user.id);
+                if (eVar.getMessagesController().C(bundle2, eVar, null, null)) {
+                    eVar.presentFragment(new ProfileActivity(bundle2, null));
                 }
+                alertDialog$Builder.a.M0.run();
                 return;
         }
     }

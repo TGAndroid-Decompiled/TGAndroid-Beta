@@ -1,33 +1,29 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-public final class l62 implements w42, ed {
+public final class l62 implements Runnable {
     public final byte a;
-    public final gfc b;
+    public final h72 b;
+    public final int c;
 
-    public l62(gfc gfcVar, byte b) {
+    public l62(h72 h72Var, int i, byte b) {
         this.a = b;
-        this.b = gfcVar;
+        this.b = h72Var;
+        this.c = i;
     }
 
     @Override
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        this.b.a(new ij8(messageMedia));
-    }
-
-    @Override
-    public final void w(hd hdVar, int i) {
+    public final void run() {
         byte b = this.a;
-        gfc gfcVar = this.b;
+        int i = this.c;
+        h72 h72Var = this.b;
         switch (b) {
+            case 0:
+                h72Var.h0(i, null);
+                return;
             case 1:
-                if (gfcVar != null) {
-                    gfcVar.a(Boolean.FALSE);
-                    return;
-                }
+                h72Var.d0(i);
                 return;
             default:
-                gfcVar.a(hdVar.g(i, true, true));
+                h72Var.h0(i, null);
                 return;
         }
     }

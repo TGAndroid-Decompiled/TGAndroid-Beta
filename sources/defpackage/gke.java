@@ -1,27 +1,17 @@
 package defpackage;
+public final class gke implements cu7 {
+    public static final gke a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class gke extends c4 {
-    public static final Parcelable.Creator<gke> CREATOR = new d6e((byte) 26);
-    public final int a;
-    public final int b;
-    public final byte[] c;
-
-    public gke(int i, int i2, byte[] bArr) {
-        this.a = i;
-        this.b = i2;
-        this.c = bArr;
+    static {
+        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        a1f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        a1f.c(parcel, 3, this.c);
-        a1f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

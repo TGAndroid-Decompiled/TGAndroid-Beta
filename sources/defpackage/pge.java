@@ -1,20 +1,17 @@
 package defpackage;
-public abstract class pge {
-    public static final void a(vx2 vx2Var, Throwable th) {
-        try {
-            dk dkVar = (dk) vx2Var.get(og5.b);
-            if (dkVar != null) {
-                dkVar.c(th);
-            } else {
-                jge.a(vx2Var, th);
-            }
-        } catch (Throwable th2) {
-            if (th != th2) {
-                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
-                hne.a(runtimeException, th);
-                th = runtimeException;
-            }
-            jge.a(vx2Var, th);
+public final class pge implements cu7 {
+    public static final pge a = new Object();
+
+    static {
+        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

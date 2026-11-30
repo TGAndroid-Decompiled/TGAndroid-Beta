@@ -1,242 +1,102 @@
 package defpackage;
-public final class oae {
-    public static final oae b = new oae((byte) 0);
-    public static final oae c = new oae((byte) 1);
-    public static final oae d = new oae((byte) 2);
-    public static final oae e = new oae((byte) 3);
-    public static final oae f = new oae((byte) 4);
-    public static final oae g = new oae((byte) 5);
-    public static final oae h = new oae((byte) 6);
-    public static final oae i = new oae((byte) 7);
-    public final byte a;
 
-    public oae(byte b2) {
-        this.a = b2;
+import java.util.List;
+public final class oae extends uwe {
+    private static final oae zzl;
+    private static volatile j5f zzm;
+    private int zzc;
+    private String zzd = "";
+    private String zze = "";
+    private rye zzf;
+    private int zzg;
+    private String zzh;
+    private long zzi;
+    private long zzj;
+    private rye zzk;
+
+    static {
+        oae oaeVar = new oae();
+        zzl = oaeVar;
+        uwe.g(oae.class, oaeVar);
     }
 
-    public final boolean a(int i2) {
-        Enum r4 = null;
-        switch (this.a) {
-            case 0:
-                if (i2 != 0) {
-                    if (i2 != 1) {
-                        if (i2 != 2) {
-                            if (i2 == 3) {
-                                r4 = q8e.REASON_INVALID;
-                            }
-                        } else {
-                            r4 = q8e.REASON_UPGRADE;
-                        }
-                    } else {
-                        r4 = q8e.REASON_MISSING;
-                    }
-                } else {
-                    r4 = q8e.REASON_UNKNOWN;
-                }
-                if (r4 == null) {
-                    return false;
-                }
-                return true;
+    public oae() {
+        a6f a6fVar = a6f.d;
+        this.zzf = a6fVar;
+        this.zzh = "";
+        this.zzk = a6fVar;
+    }
+
+    public static nae m() {
+        return (nae) ((qwe) zzl.d(5));
+    }
+
+    @Override
+    public final Object d(int i) {
+        j5f j5fVar;
+        switch (sbe.a[i - 1]) {
             case 1:
-                if (i2 != 0) {
-                    if (i2 != 1) {
-                        if (i2 != 2) {
-                            if (i2 == 3) {
-                                r4 = s8e.RESULT_SKIPPED;
-                            }
-                        } else {
-                            r4 = s8e.RESULT_FAIL;
-                        }
-                    } else {
-                        r4 = s8e.RESULT_SUCCESS;
-                    }
-                } else {
-                    r4 = s8e.RESULT_UNKNOWN;
-                }
-                if (r4 == null) {
-                    return false;
-                }
-                return true;
+                return new oae();
             case 2:
-                if (i2 != 0) {
-                    if (i2 != 1) {
-                        if (i2 == 2) {
-                            r4 = v8e.CLASSIFICATION_ALL;
-                        }
-                    } else {
-                        r4 = v8e.CLASSIFICATION_NONE;
-                    }
-                } else {
-                    r4 = v8e.CLASSIFICATION_UNKNOWN;
-                }
-                if (r4 == null) {
-                    return false;
-                }
-                return true;
+                return new qwe(zzl);
             case 3:
-                if (i2 != 0) {
-                    if (i2 != 1) {
-                        if (i2 != 2) {
-                            if (i2 == 3) {
-                                r4 = w8e.LANDMARK_CONTOUR;
-                            }
-                        } else {
-                            r4 = w8e.LANDMARK_ALL;
-                        }
-                    } else {
-                        r4 = w8e.LANDMARK_NONE;
-                    }
-                } else {
-                    r4 = w8e.LANDMARK_UNKNOWN;
-                }
-                if (r4 == null) {
-                    return false;
-                }
-                return true;
+                return new y5f(zzl, "\u0001\b\u0000\u0001\u0001\b\b\u0000\u0002\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003\u001a\u0004ဌ\u0002\u0005ဈ\u0003\u0006ဂ\u0004\u0007ဂ\u0005\b\u001b", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", ice.c, "zzh", "zzi", "zzj", "zzk", cbe.class});
             case 4:
-                if (i2 != 0) {
-                    if (i2 != 1) {
-                        if (i2 != 2) {
-                            if (i2 == 3) {
-                                r4 = x8e.MODE_SELFIE;
-                            }
-                        } else {
-                            r4 = x8e.MODE_FAST;
-                        }
-                    } else {
-                        r4 = x8e.MODE_ACCURATE;
-                    }
-                } else {
-                    r4 = x8e.MODE_UNKNOWN;
-                }
-                if (r4 == null) {
-                    return false;
-                }
-                return true;
+                return zzl;
             case 5:
-                if (i2 != 0) {
-                    if (i2 != 1) {
-                        if (i2 != 2) {
-                            if (i2 == 3) {
-                                r4 = c9e.FORMAT_MONOCHROME;
-                            }
-                        } else {
-                            r4 = c9e.FORMAT_RGB8;
+                j5f j5fVar2 = zzm;
+                if (j5fVar2 == null) {
+                    synchronized (oae.class) {
+                        j5f j5fVar3 = zzm;
+                        j5fVar = j5fVar3;
+                        if (j5fVar3 == null) {
+                            ?? obj = new Object();
+                            zzm = obj;
+                            j5fVar = obj;
                         }
-                    } else {
-                        r4 = c9e.FORMAT_LUMINANCE;
                     }
-                } else {
-                    r4 = c9e.FORMAT_UNKNOWN;
+                    return j5fVar;
                 }
-                if (r4 == null) {
-                    return false;
-                }
-                return true;
+                return j5fVar2;
             case 6:
-                switch (i2) {
-                    case 0:
-                        r4 = nje.UNRECOGNIZED;
-                        break;
-                    case 1:
-                        r4 = nje.CODE_128;
-                        break;
-                    case 2:
-                        r4 = nje.CODE_39;
-                        break;
-                    case 3:
-                        r4 = nje.CODE_93;
-                        break;
-                    case 4:
-                        r4 = nje.CODABAR;
-                        break;
-                    case 5:
-                        r4 = nje.DATA_MATRIX;
-                        break;
-                    case 6:
-                        r4 = nje.EAN_13;
-                        break;
-                    case 7:
-                        r4 = nje.EAN_8;
-                        break;
-                    case 8:
-                        r4 = nje.ITF;
-                        break;
-                    case 9:
-                        r4 = nje.QR_CODE;
-                        break;
-                    case 10:
-                        r4 = nje.UPC_A;
-                        break;
-                    case 11:
-                        r4 = nje.UPC_E;
-                        break;
-                    case 12:
-                        r4 = nje.PDF417;
-                        break;
-                    case 13:
-                        r4 = nje.AZTEC;
-                        break;
-                    case 14:
-                        r4 = nje.DATABAR;
-                        break;
-                    case 16:
-                        r4 = nje.TEZ_CODE;
-                        break;
-                }
-                if (r4 == null) {
-                    return false;
-                }
-                return true;
+                return (byte) 1;
+            case 7:
+                break;
             default:
-                switch (i2) {
-                    case 0:
-                        r4 = fke.UNKNOWN_FORMAT;
-                        break;
-                    case 1:
-                        r4 = fke.CONTACT_INFO;
-                        break;
-                    case 2:
-                        r4 = fke.EMAIL;
-                        break;
-                    case 3:
-                        r4 = fke.ISBN;
-                        break;
-                    case 4:
-                        r4 = fke.PHONE;
-                        break;
-                    case 5:
-                        r4 = fke.PRODUCT;
-                        break;
-                    case 6:
-                        r4 = fke.SMS;
-                        break;
-                    case 7:
-                        r4 = fke.TEXT;
-                        break;
-                    case 8:
-                        r4 = fke.URL;
-                        break;
-                    case 9:
-                        r4 = fke.WIFI;
-                        break;
-                    case 10:
-                        r4 = fke.GEO;
-                        break;
-                    case 11:
-                        r4 = fke.CALENDAR_EVENT;
-                        break;
-                    case 12:
-                        r4 = fke.DRIVER_LICENSE;
-                        break;
-                    case 13:
-                        r4 = fke.BOARDING_PASS;
-                        break;
-                }
-                if (r4 == null) {
-                    return false;
-                }
-                return true;
+                p4d.b();
+                break;
         }
+        return null;
+    }
+
+    public final void j(long j) {
+        this.zzc |= 16;
+        this.zzi = j;
+    }
+
+    public final void k(List list) {
+        int i;
+        rye ryeVar = this.zzk;
+        if (!ryeVar.zza()) {
+            int size = ryeVar.size();
+            if (size == 0) {
+                i = 10;
+            } else {
+                i = size << 1;
+            }
+            this.zzk = ryeVar.zza(i);
+        }
+        wme.a(list, this.zzk);
+    }
+
+    public final void l(String str) {
+        str.getClass();
+        this.zzc |= 1;
+        this.zzd = str;
+    }
+
+    public final void n(long j) {
+        this.zzc |= 32;
+        this.zzj = j;
     }
 }

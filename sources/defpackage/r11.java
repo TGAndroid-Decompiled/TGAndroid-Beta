@@ -6,13 +6,13 @@ import android.view.ViewGroup;
 public abstract class r11 extends a21 {
     private q11 button;
     private int childrenMeasuredWidth;
-    kqb resourcesProvider;
+    trb resourcesProvider;
     public p21 timerView;
     private boolean wrapWidth;
 
-    public r11(Context context, kqb kqbVar) {
-        super(context, kqbVar);
-        this.resourcesProvider = kqbVar;
+    public r11(Context context, trb trbVar) {
+        super(context, trbVar);
+        this.resourcesProvider = trbVar;
     }
 
     public q11 getButton() {
@@ -53,7 +53,7 @@ public abstract class r11 extends a21 {
         this.button = q11Var;
         if (q11Var != null) {
             addCallback(q11Var);
-            addView(q11Var, 0, que.h(-2.0f, -2.0f, 8388629));
+            addView(q11Var, 0, rwe.h(-2.0f, -2.0f, 8388629));
         }
     }
 
@@ -61,7 +61,7 @@ public abstract class r11 extends a21 {
         p21 p21Var = new p21(getContext(), this.resourcesProvider);
         this.timerView = p21Var;
         p21Var.b = 5000L;
-        addView(p21Var, que.i(20.0f, 20.0f, 8388627, 21.0f, 0.0f, 21.0f, 0.0f));
+        addView(p21Var, rwe.i(20.0f, 20.0f, 8388627, 21.0f, 0.0f, 21.0f, 0.0f));
     }
 
     public void setWrapWidth() {

@@ -1,11 +1,12 @@
 package defpackage;
+public interface wq3 {
+    void A(boolean z);
 
-import org.telegram.tgnet.TLObject;
-public final class wq3 {
-    public TLObject a;
-    public int b;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public String f;
+    void M(String str);
+
+    int getObserverTag();
+
+    void h(long j, long j2);
+
+    void l(long j, long j2);
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public interface nk5 {
+public final class nk5 extends ok5 {
 }

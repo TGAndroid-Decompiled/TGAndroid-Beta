@@ -1,3 +1,5 @@
 package defpackage;
-public final class dk2 extends IllegalStateException {
+
+import java.util.NoSuchElementException;
+public final class dk2 extends NoSuchElementException {
 }

@@ -1,41 +1,63 @@
 package defpackage;
+public final class zf9 implements Runnable {
+    public final byte a;
+    public final eh9 b;
+    public final odc[] c;
+    public final jw5 d;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public enum zf9 implements Parcelable {
-    RESIDENT_KEY_DISCOURAGED("discouraged"),
-    RESIDENT_KEY_PREFERRED("preferred"),
-    RESIDENT_KEY_REQUIRED("required");
-    
-    public static final Parcelable.Creator<zf9> CREATOR = new zgd((byte) 5);
-    public final String a;
-
-    zf9(String str) {
-        this.a = str;
+    public zf9(eh9 eh9Var, odc[] odcVarArr, jw5 jw5Var, byte b) {
+        this.a = b;
+        this.b = eh9Var;
+        this.c = odcVarArr;
+        this.d = jw5Var;
     }
 
-    public static zf9 a(String str) {
-        zf9[] values;
-        for (zf9 zf9Var : values()) {
-            if (str.equals(zf9Var.a)) {
-                return zf9Var;
-            }
+    @Override
+    public final void run() {
+        byte b = this.a;
+        jw5 jw5Var = this.d;
+        odc[] odcVarArr = this.c;
+        eh9 eh9Var = this.b;
+        switch (b) {
+            case 0:
+                vg9 vg9Var = eh9Var.e;
+                if (!vg9Var.l.isEmpty()) {
+                    vg9Var.l.clear();
+                    vg9Var.p();
+                    odc odcVar = odcVarArr[0];
+                    if (odcVar != null) {
+                        odcVar.g3.O(true);
+                    }
+                    jw5Var.y0 = true;
+                    return;
+                }
+                return;
+            case 1:
+                vg9 vg9Var2 = eh9Var.e;
+                if (!vg9Var2.k.isEmpty()) {
+                    vg9Var2.k.clear();
+                    vg9Var2.p();
+                    odc odcVar2 = odcVarArr[0];
+                    if (odcVar2 != null) {
+                        odcVar2.g3.O(true);
+                    }
+                    jw5Var.y0 = true;
+                    return;
+                }
+                return;
+            default:
+                vg9 vg9Var3 = eh9Var.e;
+                if (!vg9Var3.m.isEmpty()) {
+                    vg9Var3.m.clear();
+                    vg9Var3.p();
+                    odc odcVar3 = odcVarArr[0];
+                    if (odcVar3 != null) {
+                        odcVar3.g3.O(true);
+                    }
+                    jw5Var.y0 = true;
+                    return;
+                }
+                return;
         }
-        throw new Exception(me4.y("Resident key requirement ", str, " not supported"));
-    }
-
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
     }
 }

@@ -3,46 +3,46 @@ package defpackage;
 import android.os.SystemClock;
 import java.util.Arrays;
 import java.util.List;
-public abstract class wg0 implements n74 {
-    public static final sa g = new sa((byte) 7);
-    public final k4c a;
+public abstract class wg0 implements p74 {
+    public static final ta g = new ta((byte) 7);
+    public final r5c a;
     public final int b;
     public final int[] c;
-    public final ip4[] d;
+    public final np4[] d;
     public final long[] e;
     public int f;
 
-    public wg0(int i, k4c k4cVar, int[] iArr) {
+    public wg0(int i, r5c r5cVar, int[] iArr) {
         boolean z;
-        ip4[] ip4VarArr;
+        np4[] np4VarArr;
         int i2 = 0;
         if (iArr.length > 0) {
             z = true;
         } else {
             z = false;
         }
-        yye.p(z);
-        k4cVar.getClass();
-        this.a = k4cVar;
+        u0f.p(z);
+        r5cVar.getClass();
+        this.a = r5cVar;
         int length = iArr.length;
         this.b = length;
-        this.d = new ip4[length];
+        this.d = new np4[length];
         int i3 = 0;
         while (true) {
             int length2 = iArr.length;
-            ip4VarArr = this.d;
+            np4VarArr = this.d;
             if (i3 >= length2) {
                 break;
             }
-            ip4VarArr[i3] = k4cVar.d[iArr[i3]];
+            np4VarArr[i3] = r5cVar.d[iArr[i3]];
             i3++;
         }
-        Arrays.sort(ip4VarArr, g);
+        Arrays.sort(np4VarArr, g);
         this.c = new int[this.b];
         while (true) {
             int i4 = this.b;
             if (i2 < i4) {
-                this.c[i2] = k4cVar.a(this.d[i2]);
+                this.c[i2] = r5cVar.a(this.d[i2]);
                 i2++;
             } else {
                 this.e = new long[i4];
@@ -60,14 +60,14 @@ public abstract class wg0 implements n74 {
     }
 
     @Override
-    public final k4c c() {
+    public final r5c c() {
         return this.a;
     }
 
     @Override
-    public final int e(ip4 ip4Var) {
+    public final int e(np4 np4Var) {
         for (int i = 0; i < this.b; i++) {
-            if (this.d[i] == ip4Var) {
+            if (this.d[i] == np4Var) {
                 return i;
             }
         }
@@ -93,7 +93,7 @@ public abstract class wg0 implements n74 {
     }
 
     @Override
-    public final boolean g(long j, zh2 zh2Var, List list) {
+    public final boolean g(long j, ai2 ai2Var, List list) {
         return false;
     }
 
@@ -108,7 +108,7 @@ public abstract class wg0 implements n74 {
     }
 
     @Override
-    public final ip4 i(int i) {
+    public final np4 i(int i) {
         return this.d[i];
     }
 
@@ -133,7 +133,7 @@ public abstract class wg0 implements n74 {
     }
 
     @Override
-    public final ip4 n() {
+    public final np4 n() {
         return this.d[d()];
     }
 
@@ -152,7 +152,7 @@ public abstract class wg0 implements n74 {
             return false;
         }
         long[] jArr = this.e;
-        jArr[i] = Math.max(jArr[i], xec.a(elapsedRealtime, j));
+        jArr[i] = Math.max(jArr[i], egc.a(elapsedRealtime, j));
         return true;
     }
 

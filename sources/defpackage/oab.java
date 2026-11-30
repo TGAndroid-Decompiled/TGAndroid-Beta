@@ -1,50 +1,25 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.InputStream;
-public final class oab implements pab, hyc {
-    public final byte a;
-    public final File b;
+import android.view.View;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stories;
+public final class oab {
+    public int a;
+    public View b;
 
-    public oab(File file, byte b) {
-        this.a = b;
-        this.b = file;
+    public oab() {
+        ConnectionsManager.generateClassGuid();
     }
 
-    @Override
-    public final InputStream b() {
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
-            case 2:
-                return new FileInputStream(file);
-            case 3:
-                if (!file.exists()) {
-                    return null;
-                }
-                return new FileInputStream(file);
-            case 4:
-                if (!file.exists()) {
-                    return null;
-                }
-                return new FileInputStream(file);
-            default:
-                return new FileInputStream(file);
-        }
-    }
-
-    @Override
-    public final Bitmap g(BitmapFactory.Options options) {
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
-            case 0:
-                return BitmapFactory.decodeFile(file.getPath(), options);
-            default:
-                return BitmapFactory.decodeFile(file.getPath(), options);
-        }
+    public final void a(long j, View view, mab mabVar) {
+        int i = wec.t0;
+        this.a = i;
+        this.b = view;
+        ef7 s1 = ef7.s1(i);
+        s1.O1().g0(j, true);
+        view.invalidate();
+        TL_stories.TL_stories_getPeerStories tL_stories_getPeerStories = new TL_stories.TL_stories_getPeerStories();
+        tL_stories_getPeerStories.peer = ef7.s1(this.a).j1(j);
+        ConnectionsManager.getInstance(this.a).sendRequest(tL_stories_getPeerStories, new bs2(this, j, view, mabVar, s1, (byte) 3));
     }
 }

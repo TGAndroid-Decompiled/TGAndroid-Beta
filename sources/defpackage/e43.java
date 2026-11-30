@@ -1,57 +1,372 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class e43 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final k43 b;
-    public final float c;
-    public final float[] d;
-    public final float e;
-    public final float f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.os.Build;
+import android.text.TextPaint;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class e43 extends FrameLayout {
+    public final Paint a;
+    public final Paint b;
+    public final ImageView c;
+    public final ImageView d;
+    public final ImageView e;
+    public String f;
+    public final TextPaint h;
+    public float n;
+    public final RectF r;
+    public float s;
+    public d43 w;
 
-    public e43(k43 k43Var, float f, float[] fArr, float f2, float f3, byte b) {
-        this.a = b;
-        this.b = k43Var;
-        this.c = f;
-        this.d = fArr;
-        this.e = f2;
-        this.f = f3;
+    public e43(Context context) {
+        super(context);
+        this.r = new RectF(0.0f, 0.0f, 0.0f, 0.0f);
+        Paint paint = new Paint();
+        this.a = paint;
+        Paint.Style style = Paint.Style.FILL;
+        paint.setStyle(style);
+        paint.setColor(-1);
+        paint.setAlpha(255);
+        paint.setAntiAlias(true);
+        Paint paint2 = new Paint();
+        this.b = paint2;
+        paint2.setStyle(style);
+        paint2.setColor(-11420173);
+        paint2.setAlpha(255);
+        paint2.setAntiAlias(true);
+        ImageView imageView = new ImageView(context);
+        this.e = imageView;
+        imageView.setImageResource(2131232289);
+        imageView.setBackgroundDrawable(xrb.f0(1090519039, 1, -1));
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        imageView.setOnClickListener(new View.OnClickListener(this) {
+            public final e43 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                e43 e43Var = this.b;
+                switch (b) {
+                    case 0:
+                        d43 d43Var = e43Var.w;
+                        if (d43Var != null) {
+                            e43Var.setMirrored(d43Var.a());
+                            return;
+                        }
+                        return;
+                    case 1:
+                        d43 d43Var2 = e43Var.w;
+                        if (d43Var2 != null) {
+                            d43Var2.b();
+                            return;
+                        }
+                        return;
+                    default:
+                        d43 d43Var3 = e43Var.w;
+                        if (d43Var3 != null) {
+                            e43Var.setRotated(d43Var3.d());
+                            return;
+                        }
+                        return;
+                }
+            }
+        });
+        imageView.setOnLongClickListener(new ys(this, (byte) 3));
+        imageView.setContentDescription(xd6.M0(2131754835, null));
+        addView(imageView, rwe.e(70, 64, 19));
+        ImageView imageView2 = new ImageView(context);
+        this.c = imageView2;
+        imageView2.setImageResource(2131232287);
+        imageView2.setBackgroundDrawable(xrb.f0(1090519039, 1, -1));
+        imageView2.setScaleType(scaleType);
+        imageView2.setOnClickListener(new View.OnClickListener(this) {
+            public final e43 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                e43 e43Var = this.b;
+                switch (b) {
+                    case 0:
+                        d43 d43Var = e43Var.w;
+                        if (d43Var != null) {
+                            e43Var.setMirrored(d43Var.a());
+                            return;
+                        }
+                        return;
+                    case 1:
+                        d43 d43Var2 = e43Var.w;
+                        if (d43Var2 != null) {
+                            d43Var2.b();
+                            return;
+                        }
+                        return;
+                    default:
+                        d43 d43Var3 = e43Var.w;
+                        if (d43Var3 != null) {
+                            e43Var.setRotated(d43Var3.d());
+                            return;
+                        }
+                        return;
+                }
+            }
+        });
+        imageView2.setVisibility(8);
+        imageView2.setContentDescription(xd6.M0(2131754918, null));
+        addView(imageView2, rwe.e(70, 64, 19));
+        ImageView imageView3 = new ImageView(context);
+        this.d = imageView3;
+        imageView3.setImageResource(2131232290);
+        imageView3.setBackgroundDrawable(xrb.f0(1090519039, 1, -1));
+        imageView3.setScaleType(scaleType);
+        imageView3.setOnClickListener(new View.OnClickListener(this) {
+            public final e43 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                e43 e43Var = this.b;
+                switch (b) {
+                    case 0:
+                        d43 d43Var = e43Var.w;
+                        if (d43Var != null) {
+                            e43Var.setMirrored(d43Var.a());
+                            return;
+                        }
+                        return;
+                    case 1:
+                        d43 d43Var2 = e43Var.w;
+                        if (d43Var2 != null) {
+                            d43Var2.b();
+                            return;
+                        }
+                        return;
+                    default:
+                        d43 d43Var3 = e43Var.w;
+                        if (d43Var3 != null) {
+                            e43Var.setRotated(d43Var3.d());
+                            return;
+                        }
+                        return;
+                }
+            }
+        });
+        imageView3.setContentDescription(xd6.M0(2131754778, null));
+        addView(imageView3, rwe.e(70, 64, 21));
+        TextPaint textPaint = new TextPaint(1);
+        this.h = textPaint;
+        textPaint.setColor(-1);
+        textPaint.setTextSize(hl.M(14.0f));
+        setWillNotDraw(false);
+        b(0.0f);
+    }
+
+    public final void a(Canvas canvas, int i, float f, int i2, int i3, boolean z, Paint paint) {
+        int cos;
+        int M;
+        int i4;
+        int M2 = (int) ((i2 / 2.0f) - hl.M(70.0f));
+        int cos2 = (i2 / 2) + ((int) (Math.cos(Math.toRadians(90.0f - ((i * 5) + f))) * M2));
+        float abs = Math.abs(cos) / M2;
+        int min = Math.min(255, Math.max(0, (int) ((1.0f - (abs * abs)) * 255.0f)));
+        if (z) {
+            paint = this.b;
+        }
+        Paint paint2 = paint;
+        paint2.setAlpha(min);
+        if (z) {
+            M = hl.M(16.0f);
+            i4 = 4;
+        } else {
+            M = hl.M(12.0f);
+            i4 = 2;
+        }
+        int i5 = i4 / 2;
+        canvas.drawRect(cos2 - i5, (i3 - M) / 2, cos2 + i5, (i3 + M) / 2, paint2);
+    }
+
+    public final void b(float f) {
+        this.n = f;
+        if (Math.abs(f) < 0.099d) {
+            f = Math.abs(f);
+        }
+        this.f = String.format("%.1fº", Float.valueOf(f));
+        invalidate();
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.f;
-        float f2 = this.e;
-        float[] fArr = this.d;
-        float f3 = this.c;
-        k43 k43Var = this.b;
-        switch (b) {
-            case 0:
-                float A = me4.A(f3, 1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
-                float f4 = fArr[0];
-                float f5 = A / f4;
-                fArr[0] = f4 * f5;
-                k43Var.M.f(f5, f2, f);
-                k43Var.r(false);
+    public float getRotation() {
+        return this.n;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        Paint paint;
+        boolean z;
+        Paint paint2;
+        boolean z2;
+        super.onDraw(canvas);
+        int width = getWidth();
+        int height = getHeight();
+        float f2 = ((-this.n) * 2.0f) % 5.0f;
+        int floor = (int) Math.floor(f / 5.0f);
+        int i = 0;
+        while (true) {
+            Paint paint3 = this.b;
+            if (i < 16) {
+                Paint paint4 = this.a;
+                if (i >= floor && (i != 0 || f2 >= 0.0f)) {
+                    paint = paint4;
+                } else {
+                    paint = paint3;
+                }
+                if (i != floor && (i != 0 || floor != -1)) {
+                    z = false;
+                } else {
+                    z = true;
+                }
+                e43 e43Var = this;
+                Canvas canvas2 = canvas;
+                e43Var.a(canvas2, i, f2, width, height, z, paint);
+                int i2 = i;
+                if (i2 != 0) {
+                    int i3 = -i2;
+                    if (i3 > floor) {
+                        paint2 = paint3;
+                    } else {
+                        paint2 = paint4;
+                    }
+                    if (i3 == floor + 1) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    e43Var.a(canvas2, i3, f2, width, height, z2, paint2);
+                }
+                i = i2 + 1;
+                this = e43Var;
+                canvas = canvas2;
+            } else {
+                e43 e43Var2 = this;
+                Canvas canvas3 = canvas;
+                paint3.setAlpha(255);
+                RectF rectF = e43Var2.r;
+                rectF.left = (width - hl.M(2.5f)) / 2;
+                rectF.top = tn8.D(22.0f, height, 2);
+                rectF.right = (hl.M(2.5f) + width) / 2;
+                rectF.bottom = (hl.M(22.0f) + height) / 2;
+                canvas3.drawRoundRect(rectF, hl.M(2.0f), hl.M(2.0f), paint3);
+                String str = e43Var2.f;
+                TextPaint textPaint = e43Var2.h;
+                canvas3.drawText(e43Var2.f, (width - textPaint.measureText(str)) / 2.0f, hl.M(14.0f), textPaint);
                 return;
-            default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float f6 = fArr[1];
-                float f7 = (f3 * floatValue) - f6;
-                fArr[1] = f6 + f7;
-                float f8 = fArr[2];
-                float f9 = (f2 * floatValue) - f8;
-                fArr[2] = f8 + f9;
-                i43 i43Var = k43Var.M;
-                float f10 = fArr[0];
-                i43Var.g(f7 * f10, f9 * f10);
-                float f11 = fArr[0];
-                float f12 = (((f - 1.0f) * floatValue) + 1.0f) / f11;
-                fArr[0] = f11 * f12;
-                k43Var.M.f(f12, 0.0f, 0.0f);
-                k43Var.r(false);
-                return;
+            }
         }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), hl.M(400.0f)), 1073741824), i2);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        float x = motionEvent.getX();
+        if (actionMasked == 0) {
+            this.s = x;
+            d43 d43Var = this.w;
+            if (d43Var != null) {
+                d43Var.e();
+                return true;
+            }
+        } else if (actionMasked != 1 && actionMasked != 3) {
+            if (actionMasked == 2) {
+                float f = irb.f(this.n, (float) ((((this.s - x) / hl.p) / 3.141592653589793d) / 1.649999976158142d), 45.0f, -45.0f);
+                if (Build.VERSION.SDK_INT >= 27) {
+                    try {
+                        if ((Math.abs(f - 45.0f) < 0.001f && Math.abs(this.n - 45.0f) >= 0.001f) || (Math.abs(f - (-45.0f)) < 0.001f && Math.abs(this.n - (-45.0f)) >= 0.001f)) {
+                            performHapticFeedback(3, 1);
+                        } else if (Math.floor(this.n / 2.5f) != Math.floor(f / 2.5f)) {
+                            hl.X3(this);
+                        }
+                    } catch (Exception unused) {
+                    }
+                }
+                if (Math.abs(f - this.n) > 0.001d) {
+                    if (Math.abs(f) < 0.05d) {
+                        f = 0.0f;
+                    }
+                    b(f);
+                    d43 d43Var2 = this.w;
+                    if (d43Var2 != null) {
+                        d43Var2.f(this.n);
+                    }
+                    this.s = x;
+                }
+            }
+        } else {
+            d43 d43Var3 = this.w;
+            if (d43Var3 != null) {
+                d43Var3.c();
+            }
+            hl.h2(String.format("%.1f°", Float.valueOf(this.n)));
+            return true;
+        }
+        return true;
+    }
+
+    public void setAspectLock(boolean z) {
+        PorterDuffColorFilter porterDuffColorFilter;
+        if (z) {
+            porterDuffColorFilter = new PorterDuffColorFilter(-11420173, PorterDuff.Mode.MULTIPLY);
+        } else {
+            porterDuffColorFilter = null;
+        }
+        this.c.setColorFilter(porterDuffColorFilter);
+    }
+
+    public void setListener(d43 d43Var) {
+        this.w = d43Var;
+    }
+
+    public void setMirrored(boolean z) {
+        PorterDuffColorFilter porterDuffColorFilter = null;
+        if (z) {
+            porterDuffColorFilter = new PorterDuffColorFilter(xrb.w0(null, xrb.qg, false), PorterDuff.Mode.MULTIPLY);
+        }
+        this.e.setColorFilter(porterDuffColorFilter);
+    }
+
+    public void setRotated(boolean z) {
+        PorterDuffColorFilter porterDuffColorFilter = null;
+        if (z) {
+            porterDuffColorFilter = new PorterDuffColorFilter(xrb.w0(null, xrb.qg, false), PorterDuff.Mode.MULTIPLY);
+        }
+        this.d.setColorFilter(porterDuffColorFilter);
+    }
+
+    public void setFreeform(boolean z) {
     }
 }

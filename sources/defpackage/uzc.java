@@ -1,40 +1,23 @@
 package defpackage;
-public final class uzc implements Runnable {
-    public final byte a;
-    public final wt b;
 
-    public uzc(wt wtVar, byte b) {
-        this.a = b;
-        this.b = wtVar;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import java.util.List;
+public final class uzc extends BitmapDrawable {
+    public final List a;
+
+    public uzc(Bitmap bitmap, List list) {
+        super(bitmap);
+        this.a = list;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        wt wtVar = this.b;
-        switch (b) {
-            case 0:
-                boolean z = wtVar.a0;
-                xs0 xs0Var = wtVar.c0;
-                if (z) {
-                    xs0Var.requestFocus();
-                    gl.F3(xs0Var);
-                    return;
-                }
-                xs0Var.clearFocus();
-                gl.u1(xs0Var);
-                return;
-            default:
-                wtVar.B0 = true;
-                if (wtVar.getParent() != null) {
-                    wtVar.getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                try {
-                    wtVar.performHapticFeedback(0, 1);
-                    return;
-                } catch (Exception unused) {
-                    return;
-                }
+    public static BitmapDrawable a(Bitmap bitmap, List list) {
+        if (bitmap == null) {
+            return null;
         }
+        if (list != null && !list.isEmpty()) {
+            return new uzc(bitmap, list);
+        }
+        return new BitmapDrawable(bitmap);
     }
 }

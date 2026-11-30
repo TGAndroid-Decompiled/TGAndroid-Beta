@@ -2,19 +2,17 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-public final class qpd extends c4 {
-    public static final Parcelable.Creator<qpd> CREATOR = new wnd((byte) 10);
-    public final int a;
+public abstract class qpd {
+    public static final int a = 0;
 
-    public qpd(int i) {
-        this.a = i;
+    static {
+        qpd.class.getClassLoader();
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        a1f.s(parcel, r);
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 }

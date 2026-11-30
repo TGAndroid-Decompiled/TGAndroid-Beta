@@ -7,13 +7,13 @@ import android.view.View;
 import android.widget.HorizontalScrollView;
 import org.telegram.ui.o;
 public final class tv extends HorizontalScrollView {
-    public final wj5 a;
+    public final al5 a;
     public final uv b;
 
-    public tv(uv uvVar, Activity activity, wj5 wj5Var) {
+    public tv(uv uvVar, Activity activity, al5 al5Var) {
         super(activity);
         this.b = uvVar;
-        this.a = wj5Var;
+        this.a = al5Var;
     }
 
     @Override
@@ -21,35 +21,35 @@ public final class tv extends HorizontalScrollView {
         boolean onInterceptTouchEvent = super.onInterceptTouchEvent(motionEvent);
         this.b.e.getMeasuredWidth();
         getMeasuredWidth();
-        Typeface typeface = gl.a;
+        Typeface typeface = hl.a;
         return onInterceptTouchEvent;
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        olb olbVar = this.b.e;
-        olbVar.measure(View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight(), 0), i2);
-        setMeasuredDimension(View.MeasureSpec.getSize(i), olbVar.getMeasuredHeight());
+        wmb wmbVar = this.b.e;
+        wmbVar.measure(View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight(), 0), i2);
+        setMeasuredDimension(View.MeasureSpec.getSize(i), wmbVar.getMeasuredHeight());
     }
 
     @Override
     public final void onScrollChanged(int i, int i2, int i3, int i4) {
         super.onScrollChanged(i, i2, i3, i4);
-        wj5 wj5Var = this.a;
-        if (wj5Var.d != null) {
-            wj5Var.d = null;
-            wj5Var.f = null;
+        al5 al5Var = this.a;
+        if (al5Var.d != null) {
+            al5Var.d = null;
+            al5Var.f = null;
         }
         this.b.a();
-        qob qobVar = ((o) wj5Var).Q0;
-        if (qobVar != null && qobVar.w()) {
-            qobVar.v();
+        ypb ypbVar = ((o) al5Var).Q0;
+        if (ypbVar != null && ypbVar.w()) {
+            ypbVar.v();
         }
     }
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.b.e.getMeasuredWidth() <= getMeasuredWidth() - gl.M(36.0f)) {
+        if (this.b.e.getMeasuredWidth() <= getMeasuredWidth() - hl.M(36.0f)) {
             return false;
         }
         return super.onTouchEvent(motionEvent);

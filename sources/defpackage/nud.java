@@ -1,60 +1,17 @@
 package defpackage;
+public final class nud implements cu7 {
+    public static final nud a = new Object();
 
-import java.util.Iterator;
-public final class nud extends aqd {
-    public final transient Object s;
-
-    public nud(Object obj) {
-        super((byte) 4);
-        this.s = obj;
+    static {
+        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final lpd A() {
-        Object[] objArr = {this.s};
-        for (int i = 0; i < 1; i++) {
-            rnd rndVar = lpd.n;
-            if (objArr[i] == null) {
-                m6d.h(ck9.k(i, "at index "));
-                return null;
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
-        return lpd.A(1, objArr);
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        return this.s.equals(obj);
-    }
-
-    @Override
-    public final int hashCode() {
-        return this.s.hashCode();
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new urd(this.s);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        objArr[0] = this.s;
-        return 1;
-    }
-
-    @Override
-    public final int size() {
-        return 1;
-    }
-
-    @Override
-    public final String toString() {
-        return me4.y("[", this.s.toString(), "]");
-    }
-
-    @Override
-    public final mcc u() {
-        return new urd(this.s);
+        throw new ClassCastException();
     }
 }

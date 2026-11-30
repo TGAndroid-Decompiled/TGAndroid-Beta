@@ -1,42 +1,36 @@
 package defpackage;
 
-import org.telegram.messenger.MediaController;
-public final class r5b implements Runnable {
-    public final byte a;
-    public final a6b b;
+import android.content.Context;
+import android.graphics.Canvas;
+import org.telegram.tgnet.tl.TL_stats;
+public final class r5b extends de0 {
+    public final trb H;
+    public final t5b I;
 
-    public r5b(a6b a6bVar, byte b) {
-        this.a = b;
-        this.b = a6bVar;
+    public r5b(t5b t5bVar, Context context, trb trbVar) {
+        super(context);
+        this.I = t5bVar;
+        this.H = trbVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        a6b a6bVar = this.b;
-        switch (b) {
-            case 0:
-                xpb xpbVar = a6bVar.T;
-                if (xpbVar != null) {
-                    a6bVar.T = null;
-                    a6bVar.removeView(xpbVar);
-                    return;
-                }
-                return;
-            default:
-                y5b y5bVar = a6bVar.a0;
-                if (y5bVar != null) {
-                    if (y5bVar.r != null) {
-                        MediaController.z().d(a6bVar.a0.r);
-                        tc4.H(a6bVar.a).b(a6bVar.a0.b, false);
-                        a6bVar.a0.getClass();
-                    }
-                    a6bVar.a0.a();
-                    a6bVar.a0 = null;
-                }
-                a6bVar.e0.a();
-                a6bVar.e0 = null;
-                return;
+    public final void onDraw(Canvas canvas) {
+        int M;
+        t5b t5bVar = this.I;
+        mab mabVar = t5bVar.r;
+        n5b n5bVar = t5bVar.w;
+        if (n5bVar != null && (n5bVar.a instanceof TL_stats.TL_postInteractionCountersStory)) {
+            float M2 = hl.M(1.0f);
+            mabVar.F.set(M2, M2, getMeasuredWidth() - M, getMeasuredHeight() - M);
+            mabVar.a = false;
+            mabVar.b = false;
+            mabVar.v = true;
+            mabVar.o = false;
+            mabVar.z = 1;
+            mabVar.J = this.H;
+            pab.h(0L, canvas, this.a, mabVar);
+            return;
         }
+        super.onDraw(canvas);
     }
 }

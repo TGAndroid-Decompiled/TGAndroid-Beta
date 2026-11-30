@@ -1,39 +1,74 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class wtd extends ysd implements Serializable {
-    public final ysd a;
-
-    public wtd(ysd ysdVar) {
-        this.a = ysdVar;
-    }
-
-    @Override
-    public final ysd a() {
-        return this.a;
-    }
-
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj2, obj);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+import java.util.List;
+import java.util.Map;
+public abstract class wtd {
+    public static final String a(String str) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < str.length(); i++) {
+            char charAt = str.charAt(i);
+            if (Character.isUpperCase(charAt)) {
+                sb.append("_");
+            }
+            sb.append(Character.toLowerCase(charAt));
         }
-        if (obj instanceof wtd) {
-            return this.a.equals(((wtd) obj).a);
+        return sb.toString();
+    }
+
+    public static final void b(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            for (Object obj2 : (List) obj) {
+                b(sb, i, str, obj2);
+            }
+        } else if (obj instanceof Map) {
+            for (Map.Entry entry : ((Map) obj).entrySet()) {
+                b(sb, i, str, entry);
+            }
+        } else {
+            sb.append('\n');
+            int i2 = 0;
+            for (int i3 = 0; i3 < i; i3++) {
+                sb.append(' ');
+            }
+            sb.append(str);
+            if (obj instanceof String) {
+                sb.append(": \"");
+                yre yreVar = yre.c;
+                sb.append(qcf.a(new yre(((String) obj).getBytes(nxe.a))));
+                sb.append('\"');
+            } else if (obj instanceof yre) {
+                sb.append(": \"");
+                sb.append(qcf.a((yre) obj));
+                sb.append('\"');
+            } else if (obj instanceof uwe) {
+                sb.append(" {");
+                c((uwe) obj, sb, i + 2);
+                sb.append("\n");
+                while (i2 < i) {
+                    sb.append(' ');
+                    i2++;
+                }
+                sb.append("}");
+            } else if (obj instanceof Map.Entry) {
+                sb.append(" {");
+                Map.Entry entry2 = (Map.Entry) obj;
+                int i4 = i + 2;
+                b(sb, i4, "key", entry2.getKey());
+                b(sb, i4, "value", entry2.getValue());
+                sb.append("\n");
+                while (i2 < i) {
+                    sb.append(' ');
+                    i2++;
+                }
+                sb.append("}");
+            } else {
+                sb.append(": ");
+                sb.append(obj.toString());
+            }
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return -this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString().concat(".reverse()");
+    public static void c(defpackage.uwe r13, java.lang.StringBuilder r14, int r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wtd.c(uwe, java.lang.StringBuilder, int):void");
     }
 }

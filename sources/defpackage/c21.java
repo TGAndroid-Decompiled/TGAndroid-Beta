@@ -4,11 +4,11 @@ import android.content.Context;
 import android.view.MotionEvent;
 import android.view.View;
 import android.widget.TextView;
-public final class c21 extends s76 {
+public final class c21 extends v86 {
     public final byte M;
 
-    public c21(Context context, kqb kqbVar, byte b) {
-        super(context, kqbVar);
+    public c21(Context context, trb trbVar, byte b) {
+        super(context, trbVar);
         this.M = b;
     }
 
@@ -62,13 +62,13 @@ public final class c21 extends s76 {
     public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
         switch (this.M) {
             case 0:
-                super.setText(yv3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(bw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 return;
             case 1:
-                super.setText(yv3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(bw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 return;
             case 2:
-                super.setText(yv3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(bw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 return;
             default:
                 super.setText(charSequence, bufferType);

@@ -3,7 +3,7 @@ package defpackage;
 import android.app.Activity;
 import android.view.View;
 import java.util.ArrayList;
-public final class kb0 extends l99 {
+public final class kb0 extends ra9 {
     public final ArrayList f3;
     public final int g3;
     public int h3;
@@ -17,9 +17,9 @@ public final class kb0 extends l99 {
         this.f3 = new ArrayList();
         this.g3 = 200;
         this.h3 = -1;
-        a66 a66Var = new a66();
-        a66Var.i1(0);
-        setLayoutManager(a66Var);
+        e76 e76Var = new e76();
+        e76Var.i1(0);
+        setLayoutManager(e76Var);
         for (int i = 0; i < 7; i++) {
             ?? obj = new Object();
             int i2 = this.g3;
@@ -45,7 +45,7 @@ public final class kb0 extends l99 {
             obj2.b = true;
             this.f3.add(obj2);
         }
-        setPadding(gl.M(4.0f), 0, gl.M(4.0f), 0);
+        setPadding(hl.M(4.0f), 0, hl.M(4.0f), 0);
         setClipToPadding(false);
         this.g1 = true;
         setOnItemClickListener(new u(this, (byte) 6));
@@ -79,10 +79,10 @@ public final class kb0 extends l99 {
         int size = View.MeasureSpec.getSize(i) / this.i3.b();
         ob0 ob0Var = this.k3;
         ob0Var.Q = size;
-        if (size < gl.M(39.0f)) {
-            ob0Var.Q = gl.M(39.0f);
-        } else if (ob0Var.Q > gl.M(150.0f)) {
-            ob0Var.Q = gl.M(48.0f);
+        if (size < hl.M(39.0f)) {
+            ob0Var.Q = hl.M(39.0f);
+        } else if (ob0Var.Q > hl.M(150.0f)) {
+            ob0Var.Q = hl.M(48.0f);
         }
         super.onMeasure(i, i2);
     }

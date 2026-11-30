@@ -1,94 +1,107 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ScrollView;
-public final class ym8 extends FrameLayout {
-    private final Path a;
-    public final ScrollView b;
-    public final Drawable c;
-    public final an8 d;
+import android.os.Build;
+import android.text.PrecomputedText;
+import android.text.TextDirectionHeuristic;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import j$.util.Objects;
+public final class ym8 {
+    public final TextPaint a;
+    public final TextDirectionHeuristic b;
+    public final int c;
+    public final int d;
 
-    public ym8(an8 an8Var, Context context, ScrollView scrollView, Drawable drawable) {
-        super(context);
-        this.d = an8Var;
-        this.b = scrollView;
-        this.c = drawable;
-        this.a = new Path();
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        an8 an8Var = this.d;
-        an8Var.s0.setBounds(0, b00.A(2.0f, an8Var.G1 + an8Var.t0, 1), getMeasuredWidth(), getMeasuredHeight());
-        an8Var.s0.draw(canvas);
-        super.dispatchDraw(canvas);
-        x10 x10Var = an8Var.H1;
-        if (x10Var != null && x10Var.getVisibility() == 0 && an8Var.H1.getAlpha() != 0.0f) {
-            int bottom = an8Var.H1.getBottom();
-            int measuredWidth = getMeasuredWidth();
-            int bottom2 = an8Var.H1.getBottom();
-            Drawable drawable = this.c;
-            drawable.setBounds(0, bottom, measuredWidth, drawable.getIntrinsicHeight() + bottom2);
-            drawable.setAlpha((int) (an8Var.H1.getAlpha() * 255.0f));
-            drawable.draw(canvas);
+    public ym8(TextPaint textPaint, TextDirectionHeuristic textDirectionHeuristic, int i, int i2) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            new PrecomputedText.Params.Builder(textPaint).setBreakStrategy(i).setHyphenationFrequency(i2).setTextDirection(textDirectionHeuristic).build();
         }
+        this.a = textPaint;
+        this.b = textDirectionHeuristic;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            float y = motionEvent.getY();
-            an8 an8Var = this.d;
-            if (y < gl.M(2.0f) + (an8Var.G1 - an8Var.t0)) {
-                an8Var.dismiss();
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof ym8) {
+                ym8 ym8Var = (ym8) obj;
+                int i = ym8Var.c;
+                TextPaint textPaint = ym8Var.a;
+                if (this.c == i && this.d == ym8Var.d) {
+                    TextPaint textPaint2 = this.a;
+                    if (textPaint2.getTextSize() == textPaint.getTextSize() && textPaint2.getTextScaleX() == textPaint.getTextScaleX() && textPaint2.getTextSkewX() == textPaint.getTextSkewX() && textPaint2.getLetterSpacing() == textPaint.getLetterSpacing() && TextUtils.equals(textPaint2.getFontFeatureSettings(), textPaint.getFontFeatureSettings()) && textPaint2.getFlags() == textPaint.getFlags()) {
+                        if (Build.VERSION.SDK_INT >= 24) {
+                            if (!textPaint2.getTextLocales().equals(textPaint.getTextLocales())) {
+                                return false;
+                            }
+                        } else if (!textPaint2.getTextLocale().equals(textPaint.getTextLocale())) {
+                            return false;
+                        }
+                        if (textPaint2.getTypeface() == null) {
+                            if (textPaint.getTypeface() != null) {
+                                return false;
+                            }
+                        } else if (!textPaint2.getTypeface().equals(textPaint.getTypeface())) {
+                            return false;
+                        }
+                        if (this.b == ym8Var.b) {
+                            return true;
+                        }
+                        return false;
+                    }
+                    return false;
+                }
+                return false;
             }
+            return false;
         }
-        return super.dispatchTouchEvent(motionEvent);
+        return true;
     }
 
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.b) {
-            canvas.save();
-            this.a.rewind();
-            RectF rectF = gl.P;
-            rectF.set(getPaddingLeft(), gl.M(18.0f) + this.d.G1, getMeasuredWidth() - getPaddingRight(), getMeasuredHeight());
-            this.a.addRoundRect(rectF, gl.M(18.0f), gl.M(18.0f), Path.Direction.CW);
-            canvas.clipPath(this.a);
-            super.drawChild(canvas, view, j);
-            canvas.restore();
-            return true;
+    public final int hashCode() {
+        int i = Build.VERSION.SDK_INT;
+        TextDirectionHeuristic textDirectionHeuristic = this.b;
+        int i2 = this.d;
+        int i3 = this.c;
+        TextPaint textPaint = this.a;
+        if (i >= 24) {
+            return Objects.hash(Float.valueOf(textPaint.getTextSize()), Float.valueOf(textPaint.getTextScaleX()), Float.valueOf(textPaint.getTextSkewX()), Float.valueOf(textPaint.getLetterSpacing()), Integer.valueOf(textPaint.getFlags()), textPaint.getTextLocales(), textPaint.getTypeface(), Boolean.valueOf(textPaint.isElegantTextHeight()), textDirectionHeuristic, Integer.valueOf(i3), Integer.valueOf(i2));
         }
-        return super.drawChild(canvas, view, j);
+        return Objects.hash(Float.valueOf(textPaint.getTextSize()), Float.valueOf(textPaint.getTextScaleX()), Float.valueOf(textPaint.getTextSkewX()), Float.valueOf(textPaint.getLetterSpacing()), Integer.valueOf(textPaint.getFlags()), textPaint.getTextLocale(), textPaint.getTypeface(), Boolean.valueOf(textPaint.isElegantTextHeight()), textDirectionHeuristic, Integer.valueOf(i3), Integer.valueOf(i2));
     }
 
-    @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("{");
+        StringBuilder sb2 = new StringBuilder("textSize=");
+        TextPaint textPaint = this.a;
+        sb2.append(textPaint.getTextSize());
+        sb.append(sb2.toString());
+        sb.append(", textScaleX=" + textPaint.getTextScaleX());
+        sb.append(", textSkewX=" + textPaint.getTextSkewX());
+        sb.append(", letterSpacing=" + textPaint.getLetterSpacing());
+        sb.append(", elegantTextHeight=" + textPaint.isElegantTextHeight());
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 24) {
+            sb.append(", textLocale=" + textPaint.getTextLocales());
+        } else {
+            sb.append(", textLocale=" + textPaint.getTextLocale());
+        }
+        sb.append(", typeface=" + textPaint.getTypeface());
+        if (i >= 26) {
+            sb.append(", variationSettings=" + textPaint.getFontVariationSettings());
+        }
+        sb.append(", textDir=" + this.b);
+        sb.append(", breakStrategy=" + this.c);
+        sb.append(", hyphenationFrequency=" + this.d);
+        sb.append("}");
+        return sb.toString();
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        an8 an8Var = this.d;
-        an8Var.F1 = 0;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), Integer.MIN_VALUE);
-        ScrollView scrollView = this.b;
-        scrollView.measure(i, makeMeasureSpec);
-        an8Var.F1 = (View.MeasureSpec.getSize(i2) - scrollView.getMeasuredHeight()) + an8Var.t0;
-        super.onMeasure(i, i2);
-        an8Var.E0();
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        this.d.d0(f);
+    public ym8(PrecomputedText.Params params) {
+        this.a = params.getTextPaint();
+        this.b = params.getTextDirection();
+        this.c = params.getBreakStrategy();
+        this.d = params.getHyphenationFrequency();
     }
 }

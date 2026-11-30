@@ -13,7 +13,7 @@ public final class q20 {
     }
 
     public final void a(String str, Throwable th) {
-        this.c.t("AudioRecorder[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] " + str, th);
+        this.c.v("AudioRecorder[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] " + str, th);
     }
 
     public final void b(String str) {

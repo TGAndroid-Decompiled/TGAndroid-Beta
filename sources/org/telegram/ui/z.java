@@ -55,13 +55,13 @@ public final class z extends FrameLayout {
                 photoViewer.R.e(false);
             }
             if (photoViewer.K0()) {
-                photoViewer.y(true);
+                photoViewer.x(true);
                 return false;
-            } else if (ax2.e().E) {
-                ax2.e().c();
+            } else if (cx2.e().E) {
+                cx2.e().c();
                 return false;
             } else {
-                PhotoViewer.q0().A(true, false);
+                PhotoViewer.r0().z(true, false);
                 return true;
             }
         }
@@ -75,7 +75,7 @@ public final class z extends FrameLayout {
 
     @Override
     public final void draw(Canvas canvas) {
-        Drawable[] drawableArr = PhotoViewer.d9;
+        Drawable[] drawableArr = PhotoViewer.e9;
         super.draw(canvas);
     }
 
@@ -139,7 +139,7 @@ public final class z extends FrameLayout {
             }
             CheckBox checkBox = photoViewer.O0;
             if (checkBox != null) {
-                checkBox.post(new h58(this, (byte) 20));
+                checkBox.post(new a68(this, (byte) 21));
             }
         }
         if (photoViewer.T5) {
@@ -153,12 +153,12 @@ public final class z extends FrameLayout {
         int size = View.MeasureSpec.getSize(i);
         int size2 = View.MeasureSpec.getSize(i2);
         PhotoViewer photoViewer = this.a;
-        if (!photoViewer.s && gl.y) {
-            int i3 = gl.q.y;
+        if (!photoViewer.s && hl.y) {
+            int i3 = hl.q.y;
             if (size2 > i3) {
                 size2 = i3;
             }
-            size2 += gl.m;
+            size2 += hl.m;
         }
         setMeasuredDimension(size, size2);
         int i4 = size2 - photoViewer.t2.bottom;

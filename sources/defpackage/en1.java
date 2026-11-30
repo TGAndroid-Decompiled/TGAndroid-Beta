@@ -1,5 +1,5 @@
 package defpackage;
-public final class en1 implements lg7 {
+public final class en1 implements oh7 {
     public final byte a;
     public final cv1 b;
 
@@ -15,7 +15,7 @@ public final class en1 implements lg7 {
         switch (b) {
             case 0:
                 if (cv1Var.getParentActivity() != null && cv1Var.fragmentView != null && i > 0) {
-                    e31.b0(cv1Var).m(d31.r, i, 0, 0, cv1Var.Ca).j();
+                    e31.b0(cv1Var).m(d31.r, i, 0, 0, cv1Var.Da).j();
                     return;
                 }
                 return;
@@ -23,7 +23,7 @@ public final class en1 implements lg7 {
                 cv1 cv1Var2 = this.b;
                 if (i == 0) {
                     cv1Var2.E6 = false;
-                    cv1Var2.W9();
+                    cv1Var2.V9();
                     return;
                 }
                 cv1Var2.I(i, 0, 0, 0, false, true);

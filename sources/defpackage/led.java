@@ -1,17 +1,82 @@
 package defpackage;
-public final class led {
-    public final Object a;
-    public final Object b;
-    public final Object c;
 
-    public led(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
+import java.util.Collection;
+import java.util.Iterator;
+public final class led extends yea {
+    public final vp2 b;
+    public final rgd c;
+
+    public led(rgd rgdVar, vp2 vp2Var) {
+        super((byte) 2);
+        this.c = rgdVar;
+        vp2Var.getClass();
+        this.b = vp2Var;
     }
 
-    public final IllegalArgumentException a() {
-        Object obj = this.a;
-        return new IllegalArgumentException(uv6.o(String.valueOf(obj), "=", String.valueOf(this.c), mqb.l("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
+    @Override
+    public final void clear() {
+        Iterator it = iterator();
+        while (true) {
+            d3 d3Var = (d3) it;
+            if (d3Var.hasNext()) {
+                d3Var.next();
+                d3Var.remove();
+            } else {
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        return this.b.containsKey(obj);
+    }
+
+    @Override
+    public final boolean containsAll(Collection collection) {
+        return this.b.keySet().containsAll(collection);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj && !this.b.keySet().equals(obj)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        return this.b.keySet().hashCode();
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        return this.b.isEmpty();
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new d3(this, this.b.entrySet().iterator(), (byte) 7);
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        Collection collection = (Collection) this.b.remove(obj);
+        if (collection != null) {
+            int size = collection.size();
+            collection.clear();
+            this.c.d -= size;
+            if (size > 0) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final int size() {
+        return this.b.size();
     }
 }

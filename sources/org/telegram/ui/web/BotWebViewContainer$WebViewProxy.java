@@ -15,11 +15,11 @@ public class BotWebViewContainer$WebViewProxy {
         if (this.a == null) {
             return;
         }
-        gl.d3(new tu0(this, str, str2, (byte) 1));
+        hl.d3(new tu0(this, str, str2, (byte) 1));
     }
 
     @JavascriptInterface
     public void resolveShare(String str, byte[] bArr, String str2, String str3) {
-        gl.d3(new tb7(this, str, bArr, str2, str3, (byte) 10));
+        hl.d3(new vc7(this, str, bArr, str2, str3, (byte) 10));
     }
 }

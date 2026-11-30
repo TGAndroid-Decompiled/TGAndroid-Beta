@@ -1,13 +1,18 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class db9 extends c4 {
-    public static final Parcelable.Creator<db9> CREATOR = new qy6((byte) 14);
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public abstract class db9 {
+    public void d(Rect rect, View view, RecyclerView recyclerView, rb9 rb9Var) {
+        ((gb9) view.getLayoutParams()).b();
+        rect.set(0, 0, 0, 0);
+    }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        a1f.s(parcel, a1f.r(parcel, 20293));
+    public void e(Canvas canvas, RecyclerView recyclerView) {
+    }
+
+    public void g(Canvas canvas, RecyclerView recyclerView) {
     }
 }

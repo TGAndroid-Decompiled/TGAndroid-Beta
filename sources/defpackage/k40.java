@@ -13,13 +13,13 @@ public final class k40 {
     public static int u;
     public final AudioTrack a;
     public final r00 b;
-    public final wj6 c;
+    public final al6 c;
     public f40 d;
     public final n40 e;
     public final boolean f;
     public final int g;
     public final j40 h;
-    public final h96 i = new h96(Thread.currentThread());
+    public final ka6 i = new ka6(Thread.currentThread());
     public boolean j;
     public long k;
     public long l;
@@ -30,25 +30,25 @@ public final class k40 {
     public int q;
     public boolean r;
 
-    public k40(AudioTrack audioTrack, r00 r00Var, wj6 wj6Var, ljb ljbVar) {
+    public k40(AudioTrack audioTrack, r00 r00Var, al6 al6Var, skb skbVar) {
         int i;
         j40 j40Var;
         this.a = audioTrack;
         this.b = r00Var;
-        this.c = wj6Var;
+        this.c = al6Var;
         int i2 = r00Var.a;
-        boolean N = xec.N(i2);
+        boolean N = egc.N(i2);
         this.f = N;
         if (N) {
-            i = xec.u(i2) * Integer.bitCount(r00Var.c);
+            i = egc.u(i2) * Integer.bitCount(r00Var.c);
             this.g = i;
         } else {
             i = -1;
             this.g = -1;
         }
-        this.e = new n40(new t05(this), ljbVar, audioTrack, r00Var.a, i, r00Var.f);
-        if (Build.VERSION.SDK_INT >= 24 && wj6Var != null) {
-            this.d = new f40(audioTrack, wj6Var);
+        this.e = new n40(new o15(this), skbVar, audioTrack, r00Var.a, i, r00Var.f);
+        if (Build.VERSION.SDK_INT >= 24 && al6Var != null) {
+            this.d = new f40(audioTrack, al6Var);
         }
         if (c()) {
             j40Var = new j40(this);
@@ -66,7 +66,7 @@ public final class k40 {
         if (this.f) {
             long j = this.k;
             long j2 = this.g;
-            String str = xec.a;
+            String str = egc.a;
             return ((j + j2) - 1) / j2;
         }
         return this.l;
@@ -99,10 +99,10 @@ public final class k40 {
         }
     }
 
-    public final void f(ki8 ki8Var) {
+    public final void f(sj8 sj8Var) {
         LogSessionId logSessionId;
         if (Build.VERSION.SDK_INT >= 31) {
-            LogSessionId a = ki8Var.a();
+            LogSessionId a = sj8Var.a();
             logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
             if (!a.equals(logSessionId)) {
                 this.a.setLogSessionId(a);
@@ -113,7 +113,7 @@ public final class k40 {
     public final boolean g(long j, int i, ByteBuffer byteBuffer) {
         AudioTrack audioTrack;
         int write;
-        wj6 wj6Var;
+        al6 al6Var;
         m40 m40Var;
         uz uzVar;
         boolean z;
@@ -123,12 +123,12 @@ public final class k40 {
         r00 r00Var = this.b;
         boolean z3 = this.f;
         if (!z3 && this.p == 0) {
-            this.p = sa3.k(r00Var.a, byteBuffer);
+            this.p = va3.k(r00Var.a, byteBuffer);
         }
-        h96 h96Var = this.i;
-        h96Var.getClass();
+        ka6 ka6Var = this.i;
+        ka6Var.getClass();
         Thread currentThread = Thread.currentThread();
-        Thread thread = h96Var.a;
+        Thread thread = ka6Var.a;
         AudioTrack audioTrack2 = this.a;
         boolean z4 = false;
         if (currentThread == thread) {
@@ -139,7 +139,7 @@ public final class k40 {
             } else {
                 boolean z5 = this.r;
                 audioTrack = audioTrack2;
-                if (b > xec.b0(a(), audioTrack2.getSampleRate(), 1000000L, RoundingMode.UP)) {
+                if (b > egc.b0(a(), audioTrack2.getSampleRate(), 1000000L, RoundingMode.UP)) {
                     z = true;
                 } else {
                     z = false;
@@ -158,7 +158,7 @@ public final class k40 {
             }
             this.q = i2;
             if (z2) {
-                h96Var.e(-1, new wz((byte) 2));
+                ka6Var.e(-1, new wz((byte) 2));
             }
         } else {
             audioTrack = audioTrack2;
@@ -211,7 +211,7 @@ public final class k40 {
             if ((Build.VERSION.SDK_INT >= 24 && write == -6) || write == -32) {
                 z4 = true;
             }
-            if (z4 && (wj6Var = this.c) != null && (uzVar = (m40Var = (m40) wj6Var.b).h) != null) {
+            if (z4 && (al6Var = this.c) != null && (uzVar = (m40Var = (m40) al6Var.b).h) != null) {
                 rz rzVar = rz.f;
                 m40Var.g = rzVar;
                 uzVar.k(rzVar);

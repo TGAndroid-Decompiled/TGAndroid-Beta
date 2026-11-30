@@ -1,71 +1,80 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
-public final class d68 extends ReplacementSpan {
-    public final byte a;
-    public int b;
-    public final Object c;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.p;
+public final class d68 extends FrameLayout {
+    public final Paint a;
+    public float b;
+    public pta c;
+    public final p d;
 
-    public d68(int i) {
-        this.a = (byte) 1;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.b = i;
-        paint.setColor(pqb.p1(0.3f, pqb.w0(null, pqb.ee, false)));
+    public d68(p pVar, Context context) {
+        super(context);
+        this.d = pVar;
+        this.a = new Paint(1);
+        setWillNotDraw(false);
     }
 
-    public final void a(int i) {
-        a68 a68Var = (a68) this.c;
-        if (a68Var != null) {
-            a68Var.a = i / 2.0f;
-            a68Var.d();
-            this.b = i;
+    public final void a(boolean z, boolean z2) {
+        float f;
+        float f2;
+        pta ptaVar = this.c;
+        if (ptaVar != null) {
+            ptaVar.d();
         }
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        if (z2) {
+            float f3 = this.b;
+            if (f3 == f) {
+                return;
+            }
+            pta ptaVar2 = new pta(new yl4(f3 * 100.0f));
+            qta qtaVar = new qta(f * 100.0f);
+            if (z) {
+                f2 = 500.0f;
+            } else {
+                f2 = 650.0f;
+            }
+            qtaVar.b(f2);
+            qtaVar.a(1.0f);
+            ptaVar2.m = qtaVar;
+            this.c = ptaVar2;
+            ptaVar2.b(new h10(this, (byte) 11));
+            this.c.a(new iw0(this, (byte) 6));
+            this.c.h();
+            return;
+        }
+        this.b = f;
+        TextView textView = this.d.V;
+        if (textView != null) {
+            textView.setAlpha((f * 0.2f) + 0.8f);
+        }
+        invalidate();
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                a68 a68Var = (a68) obj;
-                if (a68Var != null) {
-                    int i6 = (i3 + i5) / 2;
-                    int i7 = this.b;
-                    a68Var.setBounds((int) (gl.M(3.0f) + f), i6 - this.b, (int) (f + gl.M(5.0f) + i7), i6 + i7);
-                    a68Var.draw(canvas);
-                    return;
-                }
-                return;
-            default:
-                float M = ((i3 + i5) / 2.0f) + gl.M(1.33f);
-                RectF rectF = gl.P;
-                float M2 = gl.M(6.66f) / 2.0f;
-                rectF.set(f, M - M2, this.b + f, M + M2);
-                Paint paint2 = (Paint) obj;
-                paint2.setColor(pqb.p1(0.3f, pqb.w0(null, pqb.ee, false)));
-                canvas.drawRoundRect(rectF, M2, M2, paint2);
-                return;
+    public final void onDraw(Canvas canvas) {
+        int M;
+        super.onDraw(canvas);
+        int i = xrb.O6;
+        p pVar = this.d;
+        canvas.drawColor(pVar.getThemedColor(i));
+        int themedColor = pVar.getThemedColor(xrb.Vi);
+        Paint paint = this.a;
+        paint.setColor(themedColor);
+        if (xd6.a0) {
+            M = getWidth() - hl.M(28.0f);
+        } else {
+            M = hl.M(28.0f);
         }
-    }
-
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                return gl.M(3.0f) + gl.M(3.0f) + this.b;
-            default:
-                return this.b;
-        }
-    }
-
-    public d68(boolean z, int i, int i2) {
-        this.a = (byte) 0;
-        this.b = gl.M(21.0f);
-        this.c = z ? a68.c(i, i2) : a68.a(i, i2);
+        canvas.drawCircle(M, -hl.M(28.0f), Math.max(getWidth(), getHeight()) * this.b, paint);
     }
 }

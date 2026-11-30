@@ -8,12 +8,12 @@ public class BotWebViewContainer$BotWebViewProxy {
     public void postEvent(String str, String str2) {
         try {
             if (this.a == null) {
-                yc4.b("webviewproxy.postEvent: no container");
+                ed4.b("webviewproxy.postEvent: no container");
             } else {
-                gl.d3(new tu0(this, str, str2, (byte) 0));
+                hl.d3(new tu0(this, str, str2, (byte) 0));
             }
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
     }
 }

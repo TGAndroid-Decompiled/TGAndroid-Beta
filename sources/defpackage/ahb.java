@@ -1,3 +1,10 @@
 package defpackage;
-public final class ahb extends z93 {
+
+import java.util.regex.Pattern;
+public abstract class ahb {
+    public static final int a = 0;
+
+    static {
+        Pattern.compile("\\$\\{(.*?)\\}");
+    }
 }

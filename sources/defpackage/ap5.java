@@ -1,132 +1,150 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.app.Activity;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class ap5 extends FrameLayout {
-    public final zo5 a;
-    public final de0 b;
-    public AnimatorSet c;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.GradientDrawable;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+public final class ap5 implements Runnable {
+    public Thread a;
+    public final Object b = new Object();
+    public final zo5 c;
     public boolean d;
-    public boolean e;
-    public final boolean f;
+    public final lp5 e;
 
-    public ap5(Activity activity) {
-        super(activity);
-        zo5 zo5Var = new zo5(gl.M(104.0f), gl.M(111.0f), gl.M(12.0f), 8);
-        this.a = zo5Var;
-        zo5Var.b(3.0d);
-        if (!zo5Var.e) {
-            invalidate();
-        }
-        zo5Var.e = true;
-        de0 de0Var = new de0(activity);
-        this.b = de0Var;
-        addView(de0Var, que.e(135, 135, 17));
-        setWillNotDraw(false);
-        AnimatorSet animatorSet = new AnimatorSet();
-        this.c = animatorSet;
-        animatorSet.playTogether(ObjectAnimator.ofFloat(this, View.SCALE_X, 1.0f, 1.05f, 1.0f, 1.05f, 1.0f), ObjectAnimator.ofFloat(this, View.SCALE_Y, 1.0f, 1.05f, 1.0f, 1.05f, 1.0f));
-        this.c.setInterpolator(t43.g);
-        this.c.setDuration(3000L);
-        boolean e = l96.e(512);
-        this.f = e;
-        if (e) {
-            this.c.start();
-        }
-        setClipChildren(false);
+    public ap5(lp5 lp5Var, zo5 zo5Var) {
+        this.e = lp5Var;
+        this.c = zo5Var;
     }
 
-    public final void a() {
-        if (this.d) {
-            return;
-        }
-        AnimatorSet animatorSet = this.c;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-        }
-        this.d = true;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.c = animatorSet2;
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(this, View.SCALE_X, getScaleX(), 1.05f, 1.0f), ObjectAnimator.ofFloat(this, View.SCALE_Y, getScaleY(), 1.05f, 1.0f));
-        this.c.setInterpolator(t43.g);
-        this.c.setDuration(400L);
-        this.c.start();
-    }
-
-    public final void b(boolean z, boolean z2) {
-        ValueAnimator ofFloat;
-        if (this.e != z) {
-            this.e = z;
-            zo5 zo5Var = this.a;
+    public static Bitmap a(Bitmap bitmap, TLRPC.WallPaper wallPaper) {
+        int o;
+        int g;
+        if (wallPaper.pattern && wallPaper.settings != null) {
+            Bitmap createBitmap = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(createBitmap);
+            TLRPC.WallPaperSettings wallPaperSettings = wallPaper.settings;
+            boolean z = true;
+            if (wallPaperSettings.second_background_color == 0) {
+                g = hl.V0(wallPaperSettings.background_color, false);
+                canvas.drawColor(fn2.o(wallPaper.settings.background_color, 255));
+            } else {
+                int i = wallPaperSettings.third_background_color;
+                int i2 = wallPaperSettings.background_color;
+                if (i == 0) {
+                    int o2 = fn2.o(i2, 255);
+                    int o3 = fn2.o(wallPaper.settings.second_background_color, 255);
+                    int x0 = hl.x0(o2, o3);
+                    GradientDrawable gradientDrawable = new GradientDrawable(yd0.c(wallPaper.settings.rotation), new int[]{o2, o3});
+                    gradientDrawable.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
+                    gradientDrawable.draw(canvas);
+                    g = x0;
+                } else {
+                    int o4 = fn2.o(i2, 255);
+                    int o5 = fn2.o(wallPaper.settings.second_background_color, 255);
+                    int o6 = fn2.o(wallPaper.settings.third_background_color, 255);
+                    int i3 = wallPaper.settings.fourth_background_color;
+                    if (i3 == 0) {
+                        o = 0;
+                    } else {
+                        o = fn2.o(i3, 255);
+                    }
+                    g = sj7.g(o4, o5, o6, o);
+                    sj7 sj7Var = new sj7();
+                    sj7Var.n(true, o4, o5, o6, o);
+                    sj7Var.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
+                    sj7Var.r(wallPaper.settings.intensity, bitmap);
+                    sj7Var.draw(canvas);
+                    z = false;
+                }
+            }
             if (z) {
-                zo5Var.b(3.0d);
+                Paint paint = new Paint(2);
+                paint.setColorFilter(new PorterDuffColorFilter(g, PorterDuff.Mode.SRC_IN));
+                paint.setAlpha((int) ((wallPaper.settings.intensity / 100.0f) * 255.0f));
+                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
             }
-            if (zo5Var.h != z) {
-                zo5Var.h = z;
-                ValueAnimator valueAnimator = zo5Var.j;
-                if (valueAnimator != null) {
-                    valueAnimator.removeAllUpdateListeners();
-                    zo5Var.j.cancel();
-                }
-                if (z) {
-                    ofFloat = ValueAnimator.ofFloat(zo5Var.i, 0.0f);
-                    zo5Var.j = ofFloat;
-                    zo5Var.k = (int) (2000.0f / gl.t);
-                } else {
-                    zo5Var.k = 0;
-                    ofFloat = ValueAnimator.ofFloat(zo5Var.i, 1.0f);
-                    zo5Var.j = ofFloat;
-                }
-                ofFloat.addUpdateListener(new zh4(zo5Var, (byte) 12));
-                ValueAnimator valueAnimator2 = zo5Var.j;
-                if (z2) {
-                    valueAnimator2.setDuration(150L);
-                } else {
-                    valueAnimator2.setDuration(1000L);
-                }
-                zo5Var.j.start();
-                invalidate();
-            }
+            return createBitmap;
         }
+        TLRPC.WallPaperSettings wallPaperSettings2 = wallPaper.settings;
+        if (wallPaperSettings2 != null && wallPaperSettings2.blur) {
+            return Utilities.e(bitmap);
+        }
+        return bitmap;
+    }
+
+    public final void b(p59 p59Var, int i, int i2, boolean z, boolean z2) {
+        Bitmap.Config config;
+        Bitmap createBitmap;
+        Canvas canvas;
+        int i3;
+        BitmapDrawable bitmapDrawable;
+        if (z && z2) {
+            float f = i * 1.2f;
+            float f2 = i2 * 1.2f;
+            config = Bitmap.Config.ARGB_8888;
+            createBitmap = Bitmap.createBitmap((int) f, (int) f2, config);
+            canvas = new Canvas(createBitmap);
+            canvas.scale(2.0f, 2.0f, f / 2.0f, f2 / 2.0f);
+        } else {
+            config = Bitmap.Config.ARGB_8888;
+            createBitmap = Bitmap.createBitmap(i, i2, config);
+            canvas = new Canvas(createBitmap);
+        }
+        p59Var.b();
+        Bitmap createBitmap2 = Bitmap.createBitmap(p59Var.b, p59Var.c, config);
+        if (z) {
+            i3 = p59Var.e[0] - 1;
+        } else {
+            i3 = 0;
+        }
+        p59Var.D0 = i3;
+        p59Var.a(createBitmap2);
+        p59Var.c();
+        canvas.save();
+        if (!z || !z2) {
+            canvas.scale(createBitmap2.getWidth() / i, createBitmap2.getHeight() / i2, i / 2.0f, i2 / 2.0f);
+        }
+        Paint paint = new Paint(1);
+        paint.setFilterBitmap(true);
+        if (z && z2) {
+            canvas.drawBitmap(createBitmap2, (createBitmap.getWidth() - createBitmap2.getWidth()) / 2.0f, (createBitmap.getHeight() - createBitmap2.getHeight()) / 2.0f, paint);
+            bitmapDrawable = new BitmapDrawable(createBitmap);
+        } else {
+            canvas.drawBitmap(createBitmap2, 0.0f, 0.0f, paint);
+            bitmapDrawable = new BitmapDrawable(createBitmap);
+        }
+        p59Var.x(false);
+        createBitmap2.recycle();
+        c(bitmapDrawable);
+    }
+
+    public final void c(BitmapDrawable bitmapDrawable) {
+        hl.d3(new qi5(this, bitmapDrawable, (byte) 8));
+    }
+
+    public final void d() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ap5.d():void");
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.f) {
-            zo5 zo5Var = this.a;
-            zo5Var.c();
-            zo5Var.a(canvas, getWidth() / 2, getHeight() / 2, this);
+    public final void run() {
+        try {
+            d();
+            synchronized (this.b) {
+                this.a = null;
+            }
+            Thread.interrupted();
+        } catch (Throwable th) {
+            synchronized (this.b) {
+                this.a = null;
+                Thread.interrupted();
+                throw th;
+            }
         }
-        super.onDraw(canvas);
-    }
-
-    public void setAmplitude(double d) {
-        if (this.e) {
-            return;
-        }
-        int i = (d > 1.5d ? 1 : (d == 1.5d ? 0 : -1));
-        zo5 zo5Var = this.a;
-        if (i > 0) {
-            zo5Var.b(d);
-        } else {
-            zo5Var.b(0.0d);
-        }
-    }
-
-    public void setRoundRadius(int i) {
-        this.b.setRoundRadius(i);
-    }
-
-    public void setShowWaves(boolean z) {
-        zo5 zo5Var = this.a;
-        if (zo5Var.e != z) {
-            invalidate();
-        }
-        zo5Var.e = z;
     }
 }

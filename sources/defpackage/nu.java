@@ -11,6 +11,6 @@ public final class nu extends View {
 
     @Override
     public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(4.0f) + 1);
+        setMeasuredDimension(View.MeasureSpec.getSize(i), hl.M(4.0f) + 1);
     }
 }

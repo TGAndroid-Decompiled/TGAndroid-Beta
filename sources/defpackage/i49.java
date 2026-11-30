@@ -1,181 +1,68 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.text.TextUtils;
-import java.io.IOException;
-import java.io.RandomAccessFile;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.RLottieNative;
-public class i49 extends j49 {
-    public volatile RLottieNative V0;
-    public boolean W0;
-    public boolean X0;
-    public volatile boolean Y0;
-    public boolean Z0;
-    public final int a1;
-    public int b1;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
+public final class i49 implements TextView.OnEditorActionListener {
+    public final k42 a;
+    public final int b;
+    public final o49 c;
+    public final TextView d;
+    public final ku0 e;
+    public final ngc f;
+    public final id[] g;
+    public final View h;
 
-    public i49(String str, int i, int i2) {
-        super(i, i2);
-        String str2;
-        this.a1 = -1;
-        this.K = (byte) 1;
-        if ("🎲".equals(str)) {
-            str2 = gl.w2(null, 2131623999);
-            this.a1 = 60;
-        } else if ("🎯".equals(str)) {
-            str2 = gl.w2(null, 2131623996);
-        } else {
-            str2 = null;
-        }
-        getPaint().setFlags(2);
-        if (TextUtils.isEmpty(str2)) {
-            return;
-        }
-        this.n0 = RLottieNative.b(str2, this.e, null, null);
+    public i49(k42 k42Var, int i, o49 o49Var, TextView textView, ku0 ku0Var, ngc ngcVar, id[] idVarArr, View view) {
+        this.a = k42Var;
+        this.b = i;
+        this.c = o49Var;
+        this.d = textView;
+        this.e = ku0Var;
+        this.f = ngcVar;
+        this.g = idVarArr;
+        this.h = view;
     }
 
     @Override
-    public void d() {
-        byte b = this.K;
-        if (b == 1) {
-            int i = this.b0 + 1;
-            int i2 = this.a1;
-            if (i2 == -1) {
-                i2 = this.e[0];
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        int i2;
+        if (i != 6) {
+            return false;
+        }
+        k42 k42Var = this.a;
+        String obj = k42Var.getText().toString();
+        if (obj.length() > 0 && obj.length() <= 32) {
+            p49 f = p49.f(this.b);
+            o49 o49Var = this.c;
+            if (o49Var == null) {
+                i2 = -1;
+            } else {
+                i2 = o49Var.a;
             }
-            if (i < i2) {
-                this.b0 = i;
-                return;
+            o49 d = f.d(obj);
+            if (d != null && d.a != i2) {
+                hl.A3(k42Var);
+                this.d.setText(xd6.M0(2131752635, null));
+                this.e.a(Boolean.TRUE);
+                return true;
             }
-            this.b0 = 0;
-            this.O = false;
-            if (this.V0 != null) {
-                this.K = (byte) 2;
+            this.f.a(obj);
+            id[] idVarArr = this.g;
+            id idVar = idVarArr[0];
+            if (idVar != null) {
+                idVar.dismiss();
             }
-            if (this.E) {
-                this.y = null;
-                this.E = false;
+            if (idVarArr[0] == l49.f) {
+                l49.f = null;
             }
-        } else if (b == 2) {
-            int i3 = this.b0 + 1;
-            if (i3 < this.b1) {
-                this.b0 = i3;
-                return;
+            View view = this.h;
+            if (view != null) {
+                view.requestFocus();
             }
-            this.O = true;
-            this.N++;
+            return true;
         }
-    }
-
-    @Override
-    public int e() {
-        if (this.m0) {
-            return 3;
-        }
-        if (this.n0 == null || (this.K == 2 && this.V0 == null)) {
-            return 2;
-        }
-        return 1;
-    }
-
-    @Override
-    public void k() {
-        if (this.W) {
-            i();
-            if (this.Q == null && this.n0 != null) {
-                y(true);
-            }
-        }
-        if (this.n0 == null && this.V0 == null && this.C0 == null) {
-            z();
-            return;
-        }
-        this.U = true;
-        if (!q()) {
-            stop();
-        }
-        if (this.l0) {
-            D();
-        }
-    }
-
-    @Override
-    public final boolean r() {
-        return this.Z0;
-    }
-
-    @Override
-    public final boolean u() {
-        return false;
-    }
-
-    @Override
-    public int w(Bitmap bitmap, boolean z) {
-        RLottieNative rLottieNative;
-        byte b = this.K;
-        if (b == 1) {
-            rLottieNative = this.n0;
-        } else if (b == 2) {
-            rLottieNative = this.V0;
-            if (this.Y0) {
-                this.b0 = this.b1 - 1;
-            }
-        } else {
-            rLottieNative = this.n0;
-        }
-        if (rLottieNative.c(this.b0, bitmap, z) < 0) {
-            return 2;
-        }
-        return 1;
-    }
-
-    @Override
-    public void x(boolean z) {
-        this.l0 = false;
-        this.m0 = true;
-        i();
-        g();
-        if (!this.Z0 && !this.W0) {
-            if (this.Q == null && !this.y0) {
-                y(z);
-                ek0 ek0Var = this.C0;
-                if (ek0Var != null) {
-                    RandomAccessFile randomAccessFile = ek0Var.s;
-                    if (randomAccessFile != null) {
-                        try {
-                            randomAccessFile.close();
-                        } catch (IOException e) {
-                            e.printStackTrace();
-                        }
-                        ek0Var.s = null;
-                    }
-                    ek0Var.r = true;
-                    this.C0 = null;
-                }
-                z();
-                return;
-            }
-            this.W = true;
-            return;
-        }
-        this.X0 = true;
-    }
-
-    @Override
-    public final void y(boolean z) {
-        RLottieNative rLottieNative = this.n0;
-        RLottieNative rLottieNative2 = this.V0;
-        this.n0 = null;
-        this.V0 = null;
-        if (rLottieNative == null && rLottieNative2 == null) {
-            return;
-        }
-        v19 v19Var = new v19(rLottieNative, rLottieNative2, (byte) 9);
-        if (z) {
-            fp3.a(v19Var);
-        } else {
-            Utilities.e.c(v19Var);
-        }
+        hl.A3(k42Var);
+        return true;
     }
 }

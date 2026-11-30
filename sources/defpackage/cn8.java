@@ -1,18 +1,16 @@
 package defpackage;
-
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-public final class cn8 extends BitmapDrawable {
-    public int[] a;
-    public Drawable b;
-
-    @Override
-    public final void setColorFilter(int i, PorterDuff.Mode mode) {
+public enum cn8 extends gn8 {
+    public cn8() {
+        super("ALWAYS_TRUE", 0);
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final boolean apply(Object obj) {
+        return true;
+    }
+
+    @Override
+    public final String toString() {
+        return "Predicates.alwaysTrue()";
     }
 }

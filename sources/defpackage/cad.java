@@ -1,62 +1,29 @@
 package defpackage;
 
-import android.os.DeadObjectException;
-import android.os.RemoteException;
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import java.util.Map;
-public final class cad extends lad {
-    public final jg0 b;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class cad extends y9d {
+    public final TaskCompletionSource h;
+    public final y9d n;
+    public final n8d r;
 
-    public cad(int i, jg0 jg0Var) {
-        super(i);
-        this.b = jg0Var;
+    public cad(n8d n8dVar, TaskCompletionSource taskCompletionSource, TaskCompletionSource taskCompletionSource2, y9d y9dVar) {
+        super(taskCompletionSource);
+        this.h = taskCompletionSource2;
+        this.n = y9dVar;
+        this.r = n8dVar;
     }
 
     @Override
-    public final void a(Status status) {
-        try {
-            this.b.o(status);
-        } catch (IllegalStateException e) {
-            Log.w("ApiCallRunner", "Exception reporting failure", e);
-        }
-    }
-
-    @Override
-    public final void b(RuntimeException runtimeException) {
-        String simpleName = runtimeException.getClass().getSimpleName();
-        String localizedMessage = runtimeException.getLocalizedMessage();
-        try {
-            this.b.o(new Status(10, uv6.o(simpleName, ": ", localizedMessage, new StringBuilder(simpleName.length() + 2 + String.valueOf(localizedMessage).length())), null, null));
-        } catch (IllegalStateException e) {
-            Log.w("ApiCallRunner", "Exception reporting failure", e);
-        }
-    }
-
-    @Override
-    public final void c(qkc qkcVar, boolean z) {
-        Boolean valueOf = Boolean.valueOf(z);
-        jg0 jg0Var = this.b;
-        ((Map) qkcVar.b).put(jg0Var, valueOf);
-        jg0Var.b(new abd(qkcVar, jg0Var));
-    }
-
-    @Override
-    public final void d(i9d i9dVar) {
-        try {
-            jg0 jg0Var = this.b;
-            try {
-                try {
-                    jg0Var.n(i9dVar.b);
-                } catch (DeadObjectException e) {
-                    jg0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
-                    throw e;
-                }
-            } catch (RemoteException e2) {
-                jg0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
+    public final void b() {
+        synchronized (this.r.f) {
+            n8d n8dVar = this.r;
+            TaskCompletionSource taskCompletionSource = this.h;
+            n8dVar.e.add(taskCompletionSource);
+            taskCompletionSource.getTask().addOnCompleteListener(new gbb(n8dVar, taskCompletionSource, (byte) 9));
+            if (this.r.l.getAndIncrement() > 0) {
+                this.r.b.b("Already connected to the service.", new Object[0]);
             }
-        } catch (RuntimeException e3) {
-            b(e3);
+            n8d.b(this.r, this.n);
         }
     }
 }

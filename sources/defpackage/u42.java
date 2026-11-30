@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.ActionBar.a;
-public final class u42 extends da9 {
+public final class u42 extends kb9 {
     public final byte a;
     public final x42 b;
 
@@ -14,7 +14,7 @@ public final class u42 extends da9 {
 
     @Override
     public final void a(RecyclerView recyclerView, int i) {
-        v89 v89Var;
+        ba9 ba9Var;
         byte b = this.a;
         x42 x42Var = this.b;
         boolean z = true;
@@ -29,11 +29,11 @@ public final class u42 extends da9 {
                     x42Var.G = null;
                 }
                 if (i == 0) {
-                    int M = gl.M(13.0f);
+                    int M = hl.M(13.0f);
                     s12 s12Var = x42Var.b;
                     int i2 = s12Var.t0;
-                    if (((s12Var.Y3[0] - i2) - M) + i2 < a.getCurrentActionBarHeight() && (v89Var = (v89) fuVar.L(0)) != null) {
-                        View view = v89Var.a;
+                    if (((s12Var.Y3[0] - i2) - M) + i2 < a.getCurrentActionBarHeight() && (ba9Var = (ba9) fuVar.L(0)) != null) {
+                        View view = ba9Var.a;
                         if (view.getTop() > 0) {
                             fuVar.z0(0, view.getTop(), null);
                             return;
@@ -45,7 +45,7 @@ public final class u42 extends da9 {
                 return;
             default:
                 if (i == 1 && x42Var.d0 && x42Var.e0) {
-                    gl.u1(x42Var.b.getCurrentFocus());
+                    hl.u1(x42Var.b.getCurrentFocus());
                     return;
                 }
                 return;
@@ -57,7 +57,7 @@ public final class u42 extends da9 {
         switch (this.a) {
             case 0:
                 x42 x42Var = this.b;
-                x42Var.g0();
+                x42Var.h0();
                 if (x42Var.G != null) {
                     x42Var.H += i2;
                 }

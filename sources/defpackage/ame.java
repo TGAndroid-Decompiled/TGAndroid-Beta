@@ -1,17 +1,9 @@
 package defpackage;
-public final class ame implements us7 {
-    public static final ame a = new Object();
 
-    static {
-        mqb.y(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, new qqd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+import android.content.Context;
+import java.io.File;
+public abstract class ame {
+    public static final File a(Context context, String str) {
+        return new File(context.getApplicationContext().getFilesDir(), "datastore/".concat(str));
     }
 }

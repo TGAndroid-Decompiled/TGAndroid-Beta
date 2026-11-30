@@ -1,16 +1,21 @@
 package defpackage;
+public final class yfc implements Runnable {
+    public final byte a;
+    public final zfc b;
+    public final String c;
+    public final boolean d;
+    public final boolean e;
 
-import org.telegram.messenger.ImageReceiver;
-public final class yfc extends ImageReceiver {
-    public final zfc K1;
-
-    public yfc(zfc zfcVar) {
-        super(null);
-        this.K1 = zfcVar;
+    public yfc(zfc zfcVar, String str, boolean z, boolean z2, byte b) {
+        this.a = b;
+        this.b = zfcVar;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
     }
 
     @Override
-    public final void invalidate() {
-        this.K1.invalidate();
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yfc.run():void");
     }
 }

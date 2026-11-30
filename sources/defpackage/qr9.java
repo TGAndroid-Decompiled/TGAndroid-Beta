@@ -1,3 +1,5 @@
 package defpackage;
-public interface qr9 {
+
+import java.io.IOException;
+public final class qr9 extends IOException {
 }

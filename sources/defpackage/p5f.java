@@ -1,4 +1,3 @@
 package defpackage;
-public abstract class p5f {
-    public static volatile mqc a;
+public final class p5f extends oaf {
 }

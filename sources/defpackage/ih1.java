@@ -68,9 +68,9 @@ public final class ih1 extends View {
                 return;
             case 1:
                 super.onDraw(canvas);
-                g68 g68Var = (g68) eVar;
-                boolean z2 = g68Var.T;
-                float f7 = g68Var.Z;
+                n78 n78Var = (n78) eVar;
+                boolean z2 = n78Var.T;
+                float f7 = n78Var.Z;
                 if (z2) {
                     if (f7 > 0.0f) {
                         canvas2.drawCircle(f3, f4, f5 * f7, paint);
@@ -81,14 +81,14 @@ public final class ih1 extends View {
                 }
                 canvas.save();
                 canvas.translate(f2, f);
-                g68Var.L.draw(canvas);
+                n78Var.L.draw(canvas);
                 canvas.restore();
                 return;
             default:
                 super.onDraw(canvas);
-                ftb ftbVar = (ftb) eVar;
-                boolean a = ftbVar.a.a();
-                float f8 = ftbVar.k2;
+                nub nubVar = (nub) eVar;
+                boolean a = nubVar.a.a();
+                float f8 = nubVar.k2;
                 if (a) {
                     if (f8 > 0.0f) {
                         canvas2.drawCircle(f3, f4, f5 * f8, paint);
@@ -99,7 +99,7 @@ public final class ih1 extends View {
                 }
                 canvas.save();
                 canvas.translate(f2, f);
-                ftbVar.Q1.draw(canvas);
+                nubVar.Q1.draw(canvas);
                 canvas.restore();
                 return;
         }

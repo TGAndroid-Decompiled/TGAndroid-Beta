@@ -20,10 +20,10 @@ public final class EncryptedFileDataSource extends sf0 {
     }
 
     @Deprecated
-    public EncryptedFileDataSource(m5c m5cVar) {
+    public EncryptedFileDataSource(t6c t6cVar) {
         this();
-        if (m5cVar != null) {
-            addTransferListener(m5cVar);
+        if (t6cVar != null) {
+            addTransferListener(t6cVar);
         }
     }
 
@@ -53,34 +53,34 @@ public final class EncryptedFileDataSource extends sf0 {
     }
 
     @Override
-    public long open(w73 w73Var) {
-        this.uri = w73Var.a;
-        File file = new File(w73Var.a.getPath());
+    public long open(z73 z73Var) {
+        this.uri = z73Var.a;
+        File file = new File(z73Var.a.getPath());
         String name = file.getName();
-        Pattern pattern = tc4.J;
-        EncryptedFileInputStream encryptedFileInputStream = new EncryptedFileInputStream(file, new File(a.b.getCacheDir(), me4.o(name, ".key")));
+        Pattern pattern = zc4.J;
+        EncryptedFileInputStream encryptedFileInputStream = new EncryptedFileInputStream(file, new File(a.b.getCacheDir(), se4.p(name, ".key")));
         this.fileInputStream = encryptedFileInputStream;
-        encryptedFileInputStream.skip(w73Var.e);
+        encryptedFileInputStream.skip(z73Var.e);
         int length = (int) file.length();
-        transferInitializing(w73Var);
-        long j = w73Var.e;
+        transferInitializing(z73Var);
+        long j = z73Var.e;
         long j2 = length;
         if (j <= j2) {
             int i = (int) (j2 - j);
             this.bytesRemaining = i;
-            long j3 = w73Var.f;
+            long j3 = z73Var.f;
             if (j3 != -1) {
                 this.bytesRemaining = (int) Math.min(i, j3);
             }
             this.opened = true;
-            transferStarted(w73Var);
-            long j4 = w73Var.f;
+            transferStarted(z73Var);
+            long j4 = z73Var.f;
             if (j4 != -1) {
                 return j4;
             }
             return this.bytesRemaining;
         }
-        throw new t73(2008);
+        throw new w73(2008);
     }
 
     @Override

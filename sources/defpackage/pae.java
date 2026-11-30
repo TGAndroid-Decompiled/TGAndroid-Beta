@@ -1,17 +1,17 @@
 package defpackage;
-public final class pae implements us7 {
-    public static final pae a = new Object();
+public enum pae implements ixe {
+    CLASSIFICATION_UNKNOWN(0),
+    CLASSIFICATION_NONE(1),
+    CLASSIFICATION_ALL(2);
+    
+    public final byte a;
 
-    static {
-        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)));
+    pae(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final String toString() {
+        return "<" + pae.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

@@ -1,170 +1,194 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.Components.ClippingImageView;
-import org.telegram.ui.Components.PollVotesAlert$UserCell;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.SecretMediaViewer;
-public final class pm extends qn {
-    public final byte b;
+import android.content.Context;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.LinearLayout;
+import j$.util.Comparator$CC;
+import j$.util.Comparator$EL;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+public abstract class pm extends LinearLayout {
+    public static final Comparator r = Comparator$EL.thenComparingInt(Comparator$CC.comparingInt(new nm((byte) 0)), new nm((byte) 1));
+    public final HashMap a;
+    public final ArrayList b;
+    public final h96 c;
+    public boolean d;
+    public int e;
+    public int f;
+    public Runnable h;
+    public float n;
 
-    public pm(String str, byte b) {
-        super(str, (byte) 0);
-        this.b = b;
+    public pm(Context context) {
+        super(context);
+        this.a = new HashMap();
+        this.b = new ArrayList();
+        this.c = new h96(new m0(this, (byte) 18), v43.h, 420L);
     }
 
-    @Override
-    public final void c(Object obj, float f) {
-        switch (this.b) {
-            case 0:
-                qm qmVar = (qm) obj;
-                if (qmVar.e != f) {
-                    qmVar.e = f;
-                    qmVar.g.invalidate();
-                    return;
+    public final void a() {
+        this.f = 0;
+        this.e = 0;
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = getChildAt(i);
+            om omVar = (om) this.a.get(childAt);
+            if (childAt.getVisibility() == 0 && omVar != null && omVar.b) {
+                this.e = childAt.getMeasuredWidth() + this.e;
+                this.f = childAt.getMeasuredHeight() + this.f;
+            }
+        }
+    }
+
+    public final void b() {
+        ArrayList arrayList = this.c.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            e96 e96Var = (e96) obj;
+            View view = ((om) e96Var.a).a;
+            RectF b = e96Var.b();
+            if (getOrientation() == 1) {
+                view.setTranslationY((getPaddingTop() + b.top) - view.getTop());
+            } else {
+                view.setTranslationX((getPaddingLeft() + b.left) - view.getLeft());
+            }
+            g(view, e96Var.c());
+        }
+        float f = getMetadata().g.a;
+        if (this.n != f) {
+            this.n = f;
+            Runnable runnable = this.h;
+            if (runnable != null) {
+                runnable.run();
+            }
+        }
+    }
+
+    public final float c(float f) {
+        return (f * getMetadata().c.a) + getMetadata().g.a;
+    }
+
+    public final boolean d(View view) {
+        om omVar = (om) this.a.get(view);
+        if (omVar != null && omVar.b) {
+            return true;
+        }
+        return false;
+    }
+
+    public abstract void f();
+
+    public void g(View view, float f) {
+        float S1 = hl.S1(0.95f, 1.0f, f);
+        view.setAlpha(f);
+        view.setScaleX(S1);
+        view.setScaleY(S1);
+    }
+
+    public float getAnimatedHeightWithPadding() {
+        return c(getPaddingBottom() + getPaddingTop());
+    }
+
+    public int getEntriesCount() {
+        return this.c.b.size();
+    }
+
+    public g96 getMetadata() {
+        return this.c.d;
+    }
+
+    public int getSumHeightOfAllVisibleChild() {
+        return this.f;
+    }
+
+    public int getSumWidthOfAllVisibleChild() {
+        return this.e;
+    }
+
+    public final void h(View view) {
+        om omVar = (om) this.a.get(view);
+    }
+
+    public final void i(int i, View view) {
+        om omVar = (om) this.a.get(view);
+        if (omVar != null) {
+            omVar.d = i;
+        }
+    }
+
+    public final void j(View view, boolean z, boolean z2) {
+        om omVar;
+        if (view != null && (omVar = (om) this.a.get(view)) != null) {
+            View view2 = omVar.a;
+            if (omVar.b != z) {
+                omVar.b = z;
+                if (z) {
+                    view2.setVisibility(0);
+                } else if (!omVar.c) {
+                    view2.setVisibility(8);
                 }
-                return;
-            case 1:
-                ((ImageReceiver) obj).i1 = f;
-                return;
-            case 2:
-                ((ClippingImageView) obj).setAnimationProgress(f);
-                return;
-            case 3:
-                ((PhotoViewer) obj).setAnimationValue(f);
-                return;
-            case 4:
-                ((xf3) obj).setClipProgress(f);
-                return;
-            case 5:
-                ((a21) obj).setInOutOffset(f);
-                return;
-            case 6:
-                cv1.Bd = (int) f;
-                return;
-            case 7:
-                ((ec2) obj).setTimeAlpha(f);
-                return;
-            case 8:
-                ((u57) obj).d = f;
-                return;
-            case 9:
-                ((PollVotesAlert$UserCell) obj).setPlaceholderAlpha(f);
-                return;
-            case 10:
-                ((nt8) obj).setCrossfadeProgress(f);
-                return;
-            case 11:
-                q39 q39Var = (q39) obj;
-                q39Var.H = f;
-                q39Var.c();
-                q39Var.invalidateSelf();
-                return;
-            case 12:
-                q39 q39Var2 = (q39) obj;
-                q39Var2.I = f;
-                q39Var2.invalidateSelf();
-                return;
-            case 13:
-                ((SecretMediaViewer) obj).setVideoCrossfadeAlpha(f);
-                return;
-            case 14:
-                ((SecretMediaViewer) obj).setAnimationValue(f);
-                return;
-            case 15:
-                p0a p0aVar = (p0a) obj;
-                if (p0aVar.a != f) {
-                    p0aVar.a = f;
-                    SecretMediaViewer secretMediaViewer = p0aVar.r;
-                    secretMediaViewer.R.setAlpha(f);
-                    if (p0aVar.b) {
-                        qoa qoaVar = secretMediaViewer.R;
-                        qoaVar.setPivotX(qoaVar.getWidth());
-                        qoa qoaVar2 = secretMediaViewer.R;
-                        qoaVar2.setPivotY(qoaVar2.getHeight());
-                        float f2 = 1.0f - f;
-                        float f3 = 1.0f - (0.1f * f2);
-                        secretMediaViewer.R.setScaleX(f3);
-                        secretMediaViewer.R.setScaleY(f3);
-                        jic jicVar = secretMediaViewer.P;
-                        if (jicVar.y != f2) {
-                            jicVar.y = f2;
-                            jicVar.v.invalidate();
-                            return;
-                        }
-                        return;
-                    }
-                    if (p0aVar.c) {
-                        p0aVar.setTranslationY((1.0f - f) * gl.O(24.0f));
-                    }
-                    secretMediaViewer.Q.setAlpha(f);
-                    return;
+                if (!z2) {
+                    this.d = true;
                 }
-                return;
-            case 16:
-                lnb lnbVar = (lnb) obj;
-                lnbVar.setAnimationProgress(f);
-                lnbVar.invalidate();
-                return;
-            case 17:
-                mnb mnbVar = (mnb) obj;
-                mnb.a(mnbVar, f);
-                mnbVar.invalidate();
-                return;
-            case 18:
-                kob kobVar = (kob) obj;
-                kob.a(kobVar, f);
-                kobVar.invalidate();
-                return;
-            default:
-                ((oec) obj).I0(f);
-                return;
+                requestLayout();
+            }
         }
     }
 
     @Override
-    public final Object get(Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.valueOf(((qm) obj).e);
-            case 1:
-                return Float.valueOf(((ImageReceiver) obj).i1);
-            case 2:
-                return Float.valueOf(((ClippingImageView) obj).getAnimationProgress());
-            case 3:
-                return Float.valueOf(((PhotoViewer) obj).getAnimationValue());
-            case 4:
-                return Float.valueOf(((xf3) obj).getClipProgress());
-            case 5:
-                return Float.valueOf(((a21) obj).inOutOffset);
-            case 6:
-                return Float.valueOf(cv1.Bd);
-            case 7:
-                return Float.valueOf(((ec2) obj).getTimeAlpha());
-            case 8:
-                return Float.valueOf(((u57) obj).d);
-            case 9:
-                return Float.valueOf(((PollVotesAlert$UserCell) obj).getPlaceholderAlpha());
-            case 10:
-                return Float.valueOf(((nt8) obj).T);
-            case 11:
-                return Float.valueOf(((q39) obj).H);
-            case 12:
-                return Float.valueOf(((q39) obj).I);
-            case 13:
-                return Float.valueOf(((SecretMediaViewer) obj).getVideoCrossfadeAlpha());
-            case 14:
-                return Float.valueOf(((SecretMediaViewer) obj).getAnimationValue());
-            case 15:
-                return Float.valueOf(((p0a) obj).a);
-            case 16:
-                return Float.valueOf(((lnb) obj).s);
-            case 17:
-                return Float.valueOf(((mnb) obj).h);
-            case 18:
-                return Float.valueOf(((kob) obj).f);
-            default:
-                return Float.valueOf(((oec) obj).y1);
+    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        ArrayList arrayList = this.b;
+        arrayList.clear();
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            om omVar = (om) this.a.get(childAt);
+            if (omVar != null) {
+                omVar.e = i5;
+                if (childAt.getVisibility() == 0 && omVar.b) {
+                    arrayList.add(omVar);
+                }
+            }
         }
+        Collections.sort(arrayList, r);
+        this.c.m(arrayList, !this.d);
+        int size = arrayList.size();
+        int i6 = 0;
+        while (i6 < size) {
+            Object obj = arrayList.get(i6);
+            i6++;
+            ((om) obj).c = true;
+        }
+        this.d = false;
+        b();
+    }
+
+    @Override
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        a();
+    }
+
+    @Override
+    public final void onViewAdded(View view) {
+        super.onViewAdded(view);
+        view.setVisibility(8);
+        this.a.put(view, new om(view));
+    }
+
+    @Override
+    public final void onViewRemoved(View view) {
+        super.onViewRemoved(view);
+        this.a.remove(view);
+    }
+
+    public void setOnAnimatedHeightChangedListener(Runnable runnable) {
+        this.h = runnable;
     }
 }

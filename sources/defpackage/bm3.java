@@ -1,6 +1,8 @@
 package defpackage;
 
-import java.util.ArrayList;
-public interface bm3 {
-    void a(ej6 ej6Var, ArrayList arrayList);
+import org.telegram.tgnet.TLObject;
+public final class bm3 {
+    public TLObject a;
+    public int b;
+    public CharSequence c;
 }

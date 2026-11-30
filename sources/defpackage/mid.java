@@ -1,4 +1,4 @@
 package defpackage;
-public abstract class mid {
-    public static final px5 a = new px5("NO_OWNER", (byte) 1);
+public abstract class mid extends j8d implements vid {
+    public static final int b = 0;
 }

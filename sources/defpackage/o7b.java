@@ -1,27 +1,20 @@
 package defpackage;
-public final class o7b implements Runnable {
-    public final p7b a;
 
-    public o7b(p7b p7bVar) {
-        this.a = p7bVar;
-    }
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public final class o7b extends CharacterStyle implements UpdateAppearance {
+    public final int a;
+    public final trb b;
 
-    public final void a() {
-        p7b p7bVar = this.a;
-        if (p7bVar.R) {
-            return;
-        }
-        p7bVar.R = true;
-        p7bVar.J.clear();
-        p7bVar.K.clear();
-        p7bVar.G.clear();
-        p7bVar.F.clear();
-        p7bVar.H.clear();
-        p7bVar.I.clear();
+    public o7b(int i, trb trbVar) {
+        this.a = i;
+        this.b = trbVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.o7b.run():void");
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(xrb.v0(this.a, this.b));
+        textPaint.setUnderlineText(true);
     }
 }

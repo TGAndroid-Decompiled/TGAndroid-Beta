@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class bif {
+public final class bif extends znf {
 }

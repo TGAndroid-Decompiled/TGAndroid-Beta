@@ -1,23 +1,73 @@
 package defpackage;
-public final class cd4 implements Runnable {
-    public final ed4 a;
-    public final long b;
-    public final int c;
-    public final byte d;
-    public final String e;
-    public final boolean f;
 
-    public cd4(ed4 ed4Var, long j, int i, int i2, String str, int i3) {
-        this.a = ed4Var;
-        this.b = j;
-        this.c = i;
-        this.d = i2;
-        this.e = str;
-        this.f = i3;
+import java.io.OutputStreamWriter;
+public final class cd4 implements Runnable {
+    public final byte a;
+    public final Throwable b;
+
+    public cd4(Throwable th, byte b) {
+        this.a = b;
+        this.b = th;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cd4.run():void");
+        byte b = this.a;
+        int i = 0;
+        Throwable th = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    OutputStreamWriter outputStreamWriter = ed4.j().a;
+                    outputStreamWriter.write(ed4.j().b.format(System.currentTimeMillis()) + " E/tmessages: " + th + "\n");
+                    StackTraceElement[] stackTrace = th.getStackTrace();
+                    for (int i2 = 0; i2 < stackTrace.length; i2++) {
+                        OutputStreamWriter outputStreamWriter2 = ed4.j().a;
+                        outputStreamWriter2.write(ed4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace[i2] + "\n");
+                    }
+                    Throwable cause = th.getCause();
+                    if (cause != null) {
+                        OutputStreamWriter outputStreamWriter3 = ed4.j().a;
+                        outputStreamWriter3.write(ed4.j().b.format(System.currentTimeMillis()) + " E/tmessages: Caused by " + cause + "\n");
+                        StackTraceElement[] stackTrace2 = cause.getStackTrace();
+                        while (i < stackTrace2.length) {
+                            OutputStreamWriter outputStreamWriter4 = ed4.j().a;
+                            outputStreamWriter4.write(ed4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace2[i] + "\n");
+                            i++;
+                        }
+                    }
+                    ed4.j().a.flush();
+                    return;
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    return;
+                }
+            default:
+                try {
+                    OutputStreamWriter outputStreamWriter5 = ed4.j().a;
+                    outputStreamWriter5.write(ed4.j().b.format(System.currentTimeMillis()) + " FATAL/tmessages: " + th + "\n");
+                    StackTraceElement[] stackTrace3 = th.getStackTrace();
+                    for (int i3 = 0; i3 < stackTrace3.length; i3++) {
+                        OutputStreamWriter outputStreamWriter6 = ed4.j().a;
+                        outputStreamWriter6.write(ed4.j().b.format(System.currentTimeMillis()) + " FATAL/tmessages: \tat " + stackTrace3[i3] + "\n");
+                    }
+                    Throwable cause2 = th.getCause();
+                    if (cause2 != null) {
+                        OutputStreamWriter outputStreamWriter7 = ed4.j().a;
+                        outputStreamWriter7.write(ed4.j().b.format(System.currentTimeMillis()) + " E/tmessages: Caused by " + cause2 + "\n");
+                        StackTraceElement[] stackTrace4 = cause2.getStackTrace();
+                        while (i < stackTrace4.length) {
+                            OutputStreamWriter outputStreamWriter8 = ed4.j().a;
+                            outputStreamWriter8.write(ed4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace4[i] + "\n");
+                            i++;
+                        }
+                    }
+                    ed4.j().a.flush();
+                } catch (Exception e2) {
+                    e2.printStackTrace();
+                }
+                boolean z = g11.a;
+                return;
+        }
     }
 }

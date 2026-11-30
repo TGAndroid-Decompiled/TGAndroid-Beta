@@ -1,18 +1,25 @@
 package defpackage;
-public final class lmb {
-    public ac9 a;
-    public boolean b;
-    public j94[] c;
-    public char d;
 
-    public final x9d a() {
-        boolean z;
-        if (this.a != null) {
-            z = true;
-        } else {
-            z = false;
+import android.util.Pair;
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+public final class lmb extends ArrayList {
+    public final Class a;
+    public final Class b;
+
+    public lmb(Class cls, Class cls2) {
+        this.a = cls;
+        this.b = cls2;
+    }
+
+    public final er9 h() {
+        int size = size();
+        Object[] objArr = (Object[]) Array.newInstance(this.a, size);
+        Object[] objArr2 = (Object[]) Array.newInstance(this.b, size);
+        for (int i = 0; i < size; i++) {
+            objArr[i] = ((Pair) get(i)).first;
+            objArr2[i] = ((Pair) get(i)).second;
         }
-        vye.a("execute parameter required", z);
-        return new x9d(this, this.c, this.b, this.d);
+        return new er9(objArr, objArr2);
     }
 }

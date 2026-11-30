@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-public final class bh1 implements bfc {
+public final class bh1 implements igc {
     public final yh1 a;
     public final int b;
     public final View c;
@@ -33,7 +33,7 @@ public final class bh1 implements bfc {
             if (l.longValue() == 0) {
                 yh1Var.E = null;
             } else if (tL_starGiftUnique != null) {
-                TLRPC.TL_emojiStatusCollectible p0 = ce7.p0(tL_starGiftUnique);
+                TLRPC.TL_emojiStatusCollectible p0 = ef7.p0(tL_starGiftUnique);
                 if (num != null) {
                     p0.flags |= 1;
                     p0.until = num.intValue();

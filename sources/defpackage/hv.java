@@ -9,8 +9,8 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class hv extends View implements pob, dw {
-    public final wj5 a;
+public final class hv extends View implements xpb, dw {
+    public final al5 a;
     public final dx b;
     public bw c;
     public bw d;
@@ -19,9 +19,9 @@ public final class hv extends View implements pob, dw {
     public int h;
     public TL_iv.pageBlockPullquote n;
 
-    public hv(Activity activity, wj5 wj5Var, dx dxVar) {
+    public hv(Activity activity, al5 al5Var, dx dxVar) {
         super(activity);
-        this.a = wj5Var;
+        this.a = al5Var;
         this.b = dxVar;
     }
 
@@ -30,18 +30,18 @@ public final class hv extends View implements pob, dw {
         int i;
         bw bwVar = this.c;
         if (bwVar != null) {
-            i = Math.min(Integer.MAX_VALUE, bwVar.k() + bwVar.s);
+            i = Math.min(Integer.MAX_VALUE, bwVar.m() + bwVar.s);
         } else {
             i = Integer.MAX_VALUE;
         }
         bw bwVar2 = this.d;
         if (bwVar2 != null) {
-            i = Math.min(i, bwVar2.k() + bwVar2.s);
+            i = Math.min(i, bwVar2.m() + bwVar2.s);
         }
         if (i == Integer.MAX_VALUE) {
             return -1;
         }
-        return km8.h(this.a, 18.0f, i);
+        return tn8.h(this.a, 18.0f, i);
     }
 
     @Override
@@ -49,40 +49,40 @@ public final class hv extends View implements pob, dw {
         int i;
         bw bwVar = this.c;
         if (bwVar != null) {
-            i = Math.max(Integer.MIN_VALUE, bwVar.l() + bwVar.s);
+            i = Math.max(Integer.MIN_VALUE, bwVar.n() + bwVar.s);
         } else {
             i = Integer.MIN_VALUE;
         }
         bw bwVar2 = this.d;
         if (bwVar2 != null) {
-            i = Math.max(i, bwVar2.l() + bwVar2.s);
+            i = Math.max(i, bwVar2.n() + bwVar2.s);
         }
         if (i == Integer.MIN_VALUE) {
             return -1;
         }
-        return km8.C(this.a, 18.0f, i);
+        return tn8.C(this.a, 18.0f, i);
     }
 
     @Override
     public int getLastLineBoundRight() {
         bw bwVar = this.d;
-        wj5 wj5Var = this.a;
+        al5 al5Var = this.a;
         if (bwVar != null) {
-            int m = bwVar.m() + bwVar.s;
-            wj5Var.getClass();
-            return gl.M(18.0f) + m;
+            int o = bwVar.o() + bwVar.s;
+            al5Var.getClass();
+            return hl.M(18.0f) + o;
         }
         bw bwVar2 = this.c;
         if (bwVar2 != null) {
-            int m2 = bwVar2.m() + bwVar2.s;
-            wj5Var.getClass();
-            return gl.M(18.0f) + m2;
+            int o2 = bwVar2.o() + bwVar2.s;
+            al5Var.getClass();
+            return hl.M(18.0f) + o2;
         }
         return -1;
     }
 
     public int getMinWidth() {
-        return km8.a(this);
+        return tn8.a(this);
     }
 
     @Override
@@ -102,11 +102,11 @@ public final class hv extends View implements pob, dw {
         super.onAttachedToWindow();
         bw bwVar = this.c;
         if (bwVar != null) {
-            bwVar.i(this);
+            bwVar.k(this);
         }
         bw bwVar2 = this.d;
         if (bwVar2 != null) {
-            bwVar2.i(this);
+            bwVar2.k(this);
         }
     }
 
@@ -115,11 +115,11 @@ public final class hv extends View implements pob, dw {
         super.onDetachedFromWindow();
         bw bwVar = this.c;
         if (bwVar != null) {
-            bwVar.f(this);
+            bwVar.h(this);
         }
         bw bwVar2 = this.d;
         if (bwVar2 != null) {
-            bwVar2.f(this);
+            bwVar2.h(this);
         }
     }
 
@@ -127,12 +127,12 @@ public final class hv extends View implements pob, dw {
     public final void onDraw(Canvas canvas) {
         if (this.n != null) {
             bw bwVar = this.c;
-            wj5 wj5Var = this.a;
+            al5 al5Var = this.a;
             int i = 0;
             if (bwVar != null) {
                 canvas.save();
                 canvas.translate(this.f, this.h);
-                o.s(wj5Var, canvas, this, 0);
+                o.s(al5Var, canvas, this, 0);
                 this.c.d(canvas, this);
                 canvas.restore();
                 i = 1;
@@ -140,7 +140,7 @@ public final class hv extends View implements pob, dw {
             if (this.d != null) {
                 canvas.save();
                 canvas.translate(this.f, this.e);
-                o.s(wj5Var, canvas, this, i);
+                o.s(al5Var, canvas, this, i);
                 this.d.d(canvas, this);
                 canvas.restore();
             }
@@ -159,12 +159,12 @@ public final class hv extends View implements pob, dw {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         bw bwVar = this.c;
         dx dxVar = this.b;
-        wj5 wj5Var = this.a;
-        if (bwVar != null && (g2 = o.g(wj5Var, dxVar, bwVar)) != null) {
+        al5 al5Var = this.a;
+        if (bwVar != null && (g2 = o.g(al5Var, dxVar, bwVar)) != null) {
             spannableStringBuilder.append(g2);
         }
         bw bwVar2 = this.d;
-        if (bwVar2 != null && (g = o.g(wj5Var, dxVar, bwVar2)) != null) {
+        if (bwVar2 != null && (g = o.g(al5Var, dxVar, bwVar2)) != null) {
             if (spannableStringBuilder.length() > 0) {
                 spannableStringBuilder.append((CharSequence) ", ");
             }
@@ -173,7 +173,7 @@ public final class hv extends View implements pob, dw {
         if (spannableStringBuilder.length() == 0) {
             return;
         }
-        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) sc6.M0(2131754854, null));
+        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) xd6.M0(2131754854, null));
         accessibilityNodeInfo.setText(spannableStringBuilder);
     }
 
@@ -183,21 +183,21 @@ public final class hv extends View implements pob, dw {
         int i3;
         int i4;
         int size = View.MeasureSpec.getSize(i);
-        wj5 wj5Var = this.a;
-        wj5Var.getClass();
-        this.f = gl.M(18.0f);
-        wj5Var.getClass();
-        this.h = gl.M(8.0f);
+        al5 al5Var = this.a;
+        al5Var.getClass();
+        this.f = hl.M(18.0f);
+        al5Var.getClass();
+        this.h = hl.M(8.0f);
         TL_iv.pageBlockPullquote pageblockpullquote = this.n;
         if (pageblockpullquote != null) {
             TL_iv.RichText richText = pageblockpullquote.text;
-            wj5 wj5Var2 = this.a;
+            al5 al5Var2 = this.a;
             hvVar = this;
-            bw m = o.m(wj5Var2, hvVar, null, richText, km8.h(wj5Var2, 36.0f, size), this.h, this.n, this.b);
+            bw m = o.m(al5Var2, hvVar, null, richText, tn8.h(al5Var2, 36.0f, size), this.h, this.n, this.b);
             hvVar.c = m;
             if (m != null) {
-                wj5Var.getClass();
-                i4 = hvVar.c.d.getHeight() + gl.M(8.0f);
+                al5Var.getClass();
+                i4 = hvVar.c.d.getHeight() + hl.M(8.0f);
                 bw bwVar = hvVar.c;
                 bwVar.s = hvVar.f;
                 bwVar.w = hvVar.h;
@@ -205,20 +205,20 @@ public final class hv extends View implements pob, dw {
                 i4 = 0;
             }
             i3 = i4;
-            hvVar.e = gl.M(2.0f) + i3;
+            hvVar.e = hl.M(2.0f) + i3;
             TL_iv.RichText richText2 = hvVar.n.caption;
-            wj5 wj5Var3 = hvVar.a;
-            bw m2 = o.m(wj5Var3, hvVar, null, richText2, km8.h(wj5Var3, 36.0f, size), hvVar.e, hvVar.n, hvVar.b);
+            al5 al5Var3 = hvVar.a;
+            bw m2 = o.m(al5Var3, hvVar, null, richText2, tn8.h(al5Var3, 36.0f, size), hvVar.e, hvVar.n, hvVar.b);
             hvVar.d = m2;
             if (m2 != null) {
-                wj5Var.getClass();
-                i3 += hvVar.d.d.getHeight() + gl.M(8.0f);
+                al5Var.getClass();
+                i3 += hvVar.d.d.getHeight() + hl.M(8.0f);
                 bw bwVar2 = hvVar.d;
                 bwVar2.s = hvVar.f;
                 bwVar2.w = hvVar.e;
             }
             if (i3 != 0) {
-                i3 = km8.C(wj5Var, 8.0f, i3);
+                i3 = tn8.C(al5Var, 8.0f, i3);
             }
         } else {
             hvVar = this;

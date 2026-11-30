@@ -1,92 +1,54 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-public abstract class thd extends AbstractList implements asd {
-    public boolean a = true;
+import java.util.Iterator;
+import java.util.Map;
+public final class thd extends zgd {
+    public final transient ngd r;
+    public final transient Object[] s;
+    public final transient int w;
 
-    @Override
-    public final boolean add(Object obj) {
-        h();
-        return super.add(obj);
+    public thd(ngd ngdVar, Object[] objArr, int i) {
+        super((byte) 2);
+        this.r = ngdVar;
+        this.s = objArr;
+        this.w = i;
     }
 
     @Override
-    public boolean addAll(int i, Collection collection) {
-        h();
-        return super.addAll(i, collection);
-    }
-
-    @Override
-    public void clear() {
-        h();
-        super.clear();
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof List)) {
-            return false;
-        }
-        if (!(obj instanceof RandomAccess)) {
-            return super.equals(obj);
-        }
-        List list = (List) obj;
-        int size = size();
-        if (size != list.size()) {
-            return false;
-        }
-        for (int i = 0; i < size; i++) {
-            if (!get(i).equals(list.get(i))) {
-                return false;
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.r.get(key))) {
+                return true;
             }
         }
-        return true;
+        return false;
     }
 
-    public final void h() {
-        if (this.a) {
-            return;
+    @Override
+    public final Iterator iterator() {
+        zfd zfdVar = this.n;
+        if (zfdVar == null) {
+            zfdVar = new phd(this);
+            this.n = zfdVar;
         }
-        m6d.a();
+        return zfdVar.listIterator(0);
     }
 
     @Override
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
+    public final int p(Object[] objArr) {
+        zfd zfdVar = this.n;
+        if (zfdVar == null) {
+            zfdVar = new phd(this);
+            this.n = zfdVar;
         }
-        return i;
+        return zfdVar.p(objArr);
     }
 
     @Override
-    public final boolean remove(Object obj) {
-        h();
-        return super.remove(obj);
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        h();
-        return super.removeAll(collection);
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        h();
-        return super.retainAll(collection);
-    }
-
-    @Override
-    public boolean addAll(Collection collection) {
-        h();
-        return super.addAll(collection);
+    public final int size() {
+        return this.w;
     }
 }

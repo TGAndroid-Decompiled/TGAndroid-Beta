@@ -1,4 +1,8 @@
 package defpackage;
-public interface zd3 {
-    void g(bz8 bz8Var);
+
+import android.media.MediaFormat;
+public final class zd3 implements ric {
+    @Override
+    public final void b(long j, long j2, np4 np4Var, MediaFormat mediaFormat) {
+    }
 }

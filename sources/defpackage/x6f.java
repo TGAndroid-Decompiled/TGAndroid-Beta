@@ -1,7 +1,9 @@
 package defpackage;
-
-import java.io.Closeable;
-public abstract class x6f implements Closeable {
-    public static final int a = 0;
-    public static final int b = 0;
+public abstract class x6f {
+    public static boolean a(byte b) {
+        if (b > -65) {
+            return true;
+        }
+        return false;
+    }
 }

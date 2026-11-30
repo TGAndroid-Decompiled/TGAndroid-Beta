@@ -36,9 +36,9 @@ public final class kw0 implements ValueAnimator.AnimatorUpdateListener {
         float f = this.b;
         float f2 = xw0Var.i0;
         float f3 = this.c;
-        ow0Var.setTranslationY(gl.S1(f, f3, f2));
-        ow0Var.setTranslationX(gl.S1(this.d, 0.0f, xw0Var.i0));
-        xw0Var.n0.setTranslationX(gl.S1(this.e, 0.0f, xw0Var.i0));
+        ow0Var.setTranslationY(hl.S1(f, f3, f2));
+        ow0Var.setTranslationX(hl.S1(this.d, 0.0f, xw0Var.i0));
+        xw0Var.n0.setTranslationX(hl.S1(this.e, 0.0f, xw0Var.i0));
         xw0Var.o0.setAlpha(xw0Var.h0);
         xw0Var.f.invalidate();
         pw0Var.setViewPortHeightOffset(ow0Var.getTranslationY() - f3);

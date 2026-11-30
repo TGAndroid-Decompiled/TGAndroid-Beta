@@ -22,29 +22,29 @@ public final class n42 implements Runnable {
                 x42Var.O();
                 return;
             case 1:
-                x42Var.b0();
+                x42Var.c0();
                 return;
             case 2:
                 double[] dArr = x42Var.b.x4;
-                x42Var.f0(dArr[0], dArr[1]);
+                x42Var.g0(dArr[0], dArr[1]);
                 return;
             case 4:
                 x42Var.getClass();
-                gl.d3(new n42(x42Var, (byte) 7));
+                hl.d3(new n42(x42Var, (byte) 7));
                 return;
             case 5:
-                zd6 zd6Var = x42Var.L;
+                ef6 ef6Var = x42Var.L;
                 if (x42Var.l0) {
                     x42Var.l0 = false;
                     return;
                 }
-                u15 u15Var = x42Var.E;
-                if (u15Var != null && (location = x42Var.j0) != null) {
-                    location.setLatitude(((zk5) u15Var.d().b).a);
-                    x42Var.j0.setLongitude(((zk5) x42Var.E.d().b).b);
+                p25 p25Var = x42Var.E;
+                if (p25Var != null && (location = x42Var.j0) != null) {
+                    location.setLatitude(((dm5) p25Var.d().b).a);
+                    x42Var.j0.setLongitude(((dm5) x42Var.E.d().b).b);
                 }
-                zd6Var.L(x42Var.j0);
-                zd6Var.H();
+                ef6Var.L(x42Var.j0);
+                ef6Var.H();
                 return;
             case 6:
                 View view = x42Var.J;
@@ -59,7 +59,7 @@ public final class n42 implements Runnable {
                 view2.animate().alpha(0.0f).setDuration(180L).start();
                 return;
             default:
-                x42Var.f0(0.0d, 0.0d);
+                x42Var.g0(0.0d, 0.0d);
                 return;
         }
     }

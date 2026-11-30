@@ -1,19 +1,17 @@
 package defpackage;
+public final class oze implements cu7 {
+    public static final oze a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class oze extends c4 {
-    public static final Parcelable.Creator<oze> CREATOR = new fpe((byte) 20);
-    public final byte[] a;
-
-    public oze(byte[] bArr) {
-        this.a = bArr;
+    static {
+        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.c(parcel, 2, this.a);
-        a1f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

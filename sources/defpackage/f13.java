@@ -1,8 +1,25 @@
 package defpackage;
-public abstract class f13 extends Exception {
-    public static final int a = 0;
+public final class f13 extends g13 {
+    public f13(CharSequence charSequence, byte b) {
+        super(charSequence, "androidx.credentials.TYPE_CREATE_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION");
+        switch (b) {
+            case 2:
+                super(charSequence, "android.credentials.CreateCredentialException.TYPE_UNKNOWN");
+                return;
+            case 3:
+                super(charSequence, "androidx.credentials.TYPE_CREATE_CREDENTIAL_UNSUPPORTED_EXCEPTION");
+                return;
+            default:
+                return;
+        }
+    }
 
-    public f13(java.lang.CharSequence r1, java.lang.String r2) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f13.<init>(java.lang.CharSequence, java.lang.String):void");
+    public f13(CharSequence charSequence, String str) {
+        super(charSequence, str);
+        if (str.length() > 0) {
+            return;
+        }
+        wd6.i("type must not be empty");
+        throw null;
     }
 }

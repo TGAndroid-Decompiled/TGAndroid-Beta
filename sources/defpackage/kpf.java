@@ -1,14 +1,10 @@
 package defpackage;
-public final class kpf {
-    public final Integer a;
-    public final long b = System.currentTimeMillis();
-    public final Boolean c;
-    public long d;
-    public final byte e;
-
-    public kpf(rg8 rg8Var) {
-        this.e = rg8Var.a;
-        this.a = (Integer) rg8Var.b;
-        this.c = (Boolean) rg8Var.c;
+public final class kpf extends eef {
+    public final boolean i(Object obj) {
+        if (eef.f.d(this, null, eef.h)) {
+            eef.d(this);
+            return true;
+        }
+        return false;
     }
 }

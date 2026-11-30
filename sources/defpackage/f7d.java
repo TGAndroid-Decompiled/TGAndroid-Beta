@@ -1,3 +1,3 @@
 package defpackage;
-public interface f7d extends i7d {
+public final class f7d extends e7d {
 }

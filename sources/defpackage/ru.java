@@ -36,17 +36,17 @@ public final class ru extends WebChromeClient {
                 return;
             default:
                 super.onHideCustomView();
-                rv3 rv3Var = (rv3) callback;
-                FrameLayout frameLayout = rv3Var.o1;
-                if (rv3Var.n1 != null) {
-                    rv3Var.b.setVisibility(0);
+                uv3 uv3Var = (uv3) callback;
+                FrameLayout frameLayout = uv3Var.o1;
+                if (uv3Var.n1 != null) {
+                    uv3Var.b.setVisibility(0);
                     frameLayout.setVisibility(4);
-                    frameLayout.removeView(rv3Var.n1);
-                    WebChromeClient.CustomViewCallback customViewCallback2 = rv3Var.p1;
+                    frameLayout.removeView(uv3Var.n1);
+                    WebChromeClient.CustomViewCallback customViewCallback2 = uv3Var.p1;
                     if (customViewCallback2 != null && !customViewCallback2.getClass().getName().contains(".chromium.")) {
-                        rv3Var.p1.onCustomViewHidden();
+                        uv3Var.p1.onCustomViewHidden();
                     }
-                    rv3Var.n1 = null;
+                    uv3Var.n1 = null;
                     return;
                 }
                 return;
@@ -66,18 +66,18 @@ public final class ru extends WebChromeClient {
                 }
                 oVar.P = view;
                 oVar.T = customViewCallback;
-                gl.e3(new c1(this, (byte) 21), 100L);
+                hl.e3(new c1(this, (byte) 21), 100L);
                 return;
             default:
-                rv3 rv3Var = (rv3) callback;
-                FrameLayout frameLayout = rv3Var.o1;
-                if (rv3Var.n1 == null && !rv3Var.I0()) {
-                    rv3Var.G0();
-                    rv3Var.n1 = view;
-                    rv3Var.b.setVisibility(4);
+                uv3 uv3Var = (uv3) callback;
+                FrameLayout frameLayout = uv3Var.o1;
+                if (uv3Var.n1 == null && !uv3Var.I0()) {
+                    uv3Var.G0();
+                    uv3Var.n1 = view;
+                    uv3Var.b.setVisibility(4);
                     frameLayout.setVisibility(0);
-                    frameLayout.addView(view, que.c(-1.0f, -1));
-                    rv3Var.p1 = customViewCallback;
+                    frameLayout.addView(view, rwe.c(-1.0f, -1));
+                    uv3Var.p1 = customViewCallback;
                     return;
                 }
                 customViewCallback.onCustomViewHidden();

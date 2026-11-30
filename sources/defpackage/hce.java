@@ -1,17 +1,7 @@
 package defpackage;
-public final class hce implements us7 {
-    public static final hce a = new Object();
 
-    static {
-        mqb.y(mqb.p(upd.class, new pnd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+import java.util.List;
+import java.util.RandomAccess;
+public interface hce extends List, RandomAccess {
+    hce zzd(int i);
 }

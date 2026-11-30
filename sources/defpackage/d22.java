@@ -27,32 +27,32 @@ public final class d22 implements Runnable {
             case 2:
                 if (!o22Var.U) {
                     TLRPC.TL_messages_prolongWebView tL_messages_prolongWebView = new TLRPC.TL_messages_prolongWebView();
-                    tL_messages_prolongWebView.bot = ce7.s1(o22Var.G).o1(o22Var.w);
-                    tL_messages_prolongWebView.peer = ce7.s1(o22Var.G).j1(o22Var.x);
+                    tL_messages_prolongWebView.bot = ef7.s1(o22Var.G).o1(o22Var.w);
+                    tL_messages_prolongWebView.peer = ef7.s1(o22Var.G).j1(o22Var.x);
                     tL_messages_prolongWebView.query_id = o22Var.y;
                     tL_messages_prolongWebView.silent = false;
                     if (o22Var.E != 0) {
-                        eaa.B(o22Var.G);
+                        kba.B(o22Var.G);
                         int i = o22Var.E;
                         TLRPC.TL_inputReplyToMessage tL_inputReplyToMessage = new TLRPC.TL_inputReplyToMessage();
                         tL_inputReplyToMessage.reply_to_msg_id = i;
                         tL_messages_prolongWebView.reply_to = tL_inputReplyToMessage;
                         if (o22Var.F != 0) {
-                            tL_inputReplyToMessage.monoforum_peer_id = ce7.s1(o22Var.G).j1(o22Var.F);
+                            tL_inputReplyToMessage.monoforum_peer_id = ef7.s1(o22Var.G).j1(o22Var.F);
                             tL_messages_prolongWebView.reply_to.flags |= 32;
                         }
                         tL_messages_prolongWebView.flags |= 1;
                     } else if (o22Var.F != 0) {
                         TLRPC.TL_inputReplyToMonoForum tL_inputReplyToMonoForum = new TLRPC.TL_inputReplyToMonoForum();
                         tL_messages_prolongWebView.reply_to = tL_inputReplyToMonoForum;
-                        tL_inputReplyToMonoForum.monoforum_peer_id = ce7.s1(o22Var.G).j1(o22Var.F);
+                        tL_inputReplyToMonoForum.monoforum_peer_id = ef7.s1(o22Var.G).j1(o22Var.F);
                         tL_messages_prolongWebView.flags |= 1;
                     }
-                    if (o22Var.x < 0 && (N0 = ce7.s1(o22Var.G).N0(-o22Var.x)) != null && (peer = N0.default_send_as) != null) {
-                        tL_messages_prolongWebView.send_as = ce7.s1(o22Var.G).m1(peer);
+                    if (o22Var.x < 0 && (N0 = ef7.s1(o22Var.G).N0(-o22Var.x)) != null && (peer = N0.default_send_as) != null) {
+                        tL_messages_prolongWebView.send_as = ef7.s1(o22Var.G).m1(peer);
                         tL_messages_prolongWebView.flags |= 8192;
                     }
-                    ConnectionsManager.getInstance(o22Var.G).sendRequest(tL_messages_prolongWebView, new xe(o22Var, (byte) 11));
+                    ConnectionsManager.getInstance(o22Var.G).sendRequest(tL_messages_prolongWebView, new ye(o22Var, (byte) 11));
                     return;
                 }
                 return;

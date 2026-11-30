@@ -1,5 +1,5 @@
 package defpackage;
-public final class fc1 implements cab, kc1 {
+public final class fc1 implements jbb, lc1 {
     public final byte a;
     public final hc1 b;
 
@@ -11,6 +11,6 @@ public final class fc1 implements cab, kc1 {
     @Override
     public final long get() {
         byte b = this.a;
-        return this.b.z();
+        return this.b.w();
     }
 }

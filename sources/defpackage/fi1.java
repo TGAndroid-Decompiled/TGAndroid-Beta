@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import android.view.accessibility.AccessibilityNodeInfo;
-public final class fi1 extends m49 {
+public final class fi1 extends s59 {
     public final byte r;
     public final Object s;
 
@@ -27,15 +27,15 @@ public final class fi1 extends m49 {
                 return;
             case 2:
                 super.invalidate();
-                ((ma5) obj).invalidate();
+                ((qb5) obj).invalidate();
                 return;
             case 3:
                 super.invalidate();
-                ((vd5) obj).e.invalidate();
+                ((ze5) obj).e.invalidate();
                 return;
             case 4:
                 super.invalidate();
-                ((hh6) obj).h.invalidate();
+                ((mi6) obj).h.invalidate();
                 return;
         }
     }
@@ -45,11 +45,11 @@ public final class fi1 extends m49 {
         switch (this.r) {
             case 1:
                 super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                if (((xe2) this.s).G1) {
-                    accessibilityNodeInfo.setText(sc6.M0(2131754746, null));
+                if (((ye2) this.s).G1) {
+                    accessibilityNodeInfo.setText(xd6.M0(2131754746, null));
                     return;
                 } else {
-                    accessibilityNodeInfo.setText(sc6.M0(2131754745, null));
+                    accessibilityNodeInfo.setText(xd6.M0(2131754745, null));
                     return;
                 }
             default:
@@ -74,11 +74,11 @@ public final class fi1 extends m49 {
                 return;
             case 3:
                 super.invalidate(i, i2, i3, i4);
-                ((vd5) obj).e.invalidate();
+                ((ze5) obj).e.invalidate();
                 return;
             case 4:
                 super.invalidate(i, i2, i3, i4);
-                ((hh6) obj).h.invalidate();
+                ((mi6) obj).h.invalidate();
                 return;
         }
     }

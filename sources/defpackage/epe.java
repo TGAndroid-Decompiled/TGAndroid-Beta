@@ -1,19 +1,21 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class epe extends c4 {
-    public static final Parcelable.Creator<epe> CREATOR = new fpe((byte) 6);
-    public final byte[] a;
-
-    public epe(byte[] bArr) {
-        this.a = bArr;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.c(parcel, 2, this.a);
-        a1f.s(parcel, r);
+import java.lang.reflect.Method;
+public abstract class epe {
+    public static void a(Throwable th, Throwable th2) {
+        th.getClass();
+        th2.getClass();
+        if (th != th2) {
+            Integer num = vw5.a;
+            if (num != null && num.intValue() < 19) {
+                Method method = pi8.a;
+                if (method != null) {
+                    method.invoke(th, th2);
+                    return;
+                }
+                return;
+            }
+            th.addSuppressed(th2);
+        }
     }
 }

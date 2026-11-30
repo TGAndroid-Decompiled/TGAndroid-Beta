@@ -7,7 +7,7 @@ public final class th0 {
     public final boolean a;
 
     static {
-        o31 o31Var = tnb.c;
+        o31 o31Var = bpb.c;
         b = "\u200e";
         c = "\u200f";
         d = new th0(false);
@@ -15,7 +15,7 @@ public final class th0 {
     }
 
     public th0(boolean z) {
-        o31 o31Var = tnb.a;
+        o31 o31Var = bpb.a;
         this.a = z;
     }
 

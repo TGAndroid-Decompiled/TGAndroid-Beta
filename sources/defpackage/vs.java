@@ -91,13 +91,13 @@ public final class vs implements View.OnClickListener {
                 int intValue = ((Integer) view.getTag()).intValue();
                 oVar.a = intValue;
                 for (int i2 = 0; i2 < 2; i2++) {
-                    yc ycVar = oVar.U0[i2];
+                    zc zcVar = oVar.U0[i2];
                     if (i2 == intValue) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    ((RadioButton) ycVar.b).a(z, true);
+                    ((RadioButton) zcVar.b).a(z, true);
                 }
                 nw nwVar = o.h1;
                 int i3 = oVar.a;
@@ -105,9 +105,9 @@ public final class vs implements View.OnClickListener {
                 a.b.getSharedPreferences("articles", 0).edit().putInt("font_type", i3).commit();
                 if (i3 == 0) {
                     typeface = Typeface.DEFAULT;
-                    Typeface o1 = gl.o1("fonts/ritalic.ttf");
-                    Typeface o = gl.o();
-                    create = gl.o1("fonts/rmediumitalic.ttf");
+                    Typeface o1 = hl.o1("fonts/ritalic.ttf");
+                    Typeface o = hl.o();
+                    create = hl.o1("fonts/rmediumitalic.ttf");
                     typeface3 = o1;
                     typeface2 = o;
                 } else {
@@ -177,9 +177,9 @@ public final class vs implements View.OnClickListener {
             default:
                 bw bwVar = oVar.d;
                 if (bwVar != null) {
-                    gl.g(bwVar.d.getText());
-                    if (gl.D3()) {
-                        Toast.makeText(oVar.M, sc6.M0(2131743839, null), 0).show();
+                    hl.g(bwVar.d.getText());
+                    if (hl.D3()) {
+                        Toast.makeText(oVar.M, xd6.M0(2131743839, null), 0).show();
                     }
                 }
                 m8 m8Var = oVar.I;

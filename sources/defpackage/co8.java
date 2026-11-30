@@ -1,36 +1,14 @@
 package defpackage;
-
-import android.graphics.Canvas;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.HashSet;
-public final class co8 extends View implements hqb {
-    public TextPaint a;
-    public int b;
-
+public final class co8 extends qp8 {
     @Override
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = getMeasuredWidth() / 2.0f;
-        float measuredHeight = getMeasuredHeight() / 2.0f;
-        TextPaint textPaint = this.a;
-        canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, textPaint);
-        en8.d().f(-gl.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - gl.M(1.5f), en8.d().e());
-        float descent = textPaint.descent();
-        canvas.drawText("+" + this.b, measuredWidth, (int) (measuredHeight - ((textPaint.ascent() + descent) / 2.0f)), textPaint);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.a.setColor(pqb.w0(null, pqb.a7, false));
-            invalidate();
-        } catch (Exception e) {
-            yc4.g(e, true);
+    public final void setOffset(float f) {
+        boolean z;
+        if (f == 0.0f) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+        setAutoPlayEnabled(z);
+        super.setOffset(f);
     }
 }

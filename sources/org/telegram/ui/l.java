@@ -22,9 +22,9 @@ public final class l extends rv0 {
                 iw iwVar = mVar.e;
                 cw cwVar = new cw(mVar.getContext());
                 mVar.r = cwVar;
-                iwVar.addView(cwVar, que.c(-1.0f, -1));
+                iwVar.addView(cwVar, rwe.c(-1.0f, -1));
                 mVar.r.h.setOnClickListener(new k1(mVar, (byte) 11));
-                gl.U3(mVar.r, mVar.n, 1.0f, true, false);
+                hl.U3(mVar.r, mVar.n, 1.0f, true, false);
             }
             cw cwVar2 = mVar.r;
             if (getWebView() != null) {
@@ -33,28 +33,28 @@ public final class l extends rv0 {
                 str2 = null;
             }
             TextView textView = cwVar2.e;
-            cwVar2.d.setText(sc6.M0(2131742545, null));
+            cwVar2.d.setText(xd6.M0(2131742472, null));
             String r = rv0.r(str2);
             if (r != null && Uri.parse(r) != null && Uri.parse(r).getAuthority() != null) {
-                M0 = sc6.a0(null, null, 2131742546, Uri.parse(r).getAuthority());
+                M0 = xd6.a0(null, null, 2131742473, Uri.parse(r).getAuthority());
             } else {
-                M0 = sc6.M0(2131742548, null);
+                M0 = xd6.M0(2131742475, null);
             }
-            textView.setText(yv3.m(gl.T2(M0), textView.getPaint().getFontMetricsInt(), false, null, 0));
+            textView.setText(bw3.m(hl.T2(M0), textView.getPaint().getFontMetricsInt(), false, null, 0));
             cwVar2.f.setText(str);
             cw cwVar3 = mVar.r;
-            int i = pqb.Gl;
-            if (gl.B(pqb.w0(null, i, false)) <= 0.721f) {
+            int i = xrb.Gl;
+            if (hl.B(xrb.w0(null, i, false)) <= 0.721f) {
                 z2 = true;
             } else {
                 z2 = false;
             }
             cwVar3.b(z2, false);
-            nrb.h(i, null, mVar.r);
+            vsb.h(i, null, mVar.r);
         }
         cw cwVar4 = mVar.r;
         mVar.n = z;
-        gl.U3(cwVar4, z, 1.0f, true, false);
+        hl.U3(cwVar4, z, 1.0f, true, false);
         invalidate();
     }
 
@@ -126,10 +126,10 @@ public final class l extends rv0 {
 
     @Override
     public final void S(String str, boolean z) {
-        m0d m0dVar;
+        e2d e2dVar;
         m mVar = this.U0;
         o oVar = mVar.M;
-        if (oVar.i0 != null && mVar == oVar.v0[0] && (m0dVar = mVar.F) != null && m0dVar.b() == null) {
+        if (oVar.i0 != null && mVar == oVar.v0[0] && (e2dVar = mVar.F) != null && e2dVar.b() == null) {
             mVar.F.d(getWebView());
         }
         super.S(str, z);

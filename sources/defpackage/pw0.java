@@ -7,8 +7,8 @@ public final class pw0 extends rv0 {
     public final byte U0;
     public final Object V0;
 
-    public pw0(Object obj, Context context, kqb kqbVar, int i, byte b) {
-        super(i, kqbVar, context, true);
+    public pw0(Object obj, Context context, trb trbVar, int i, byte b) {
+        super(i, trbVar, context, true);
         this.U0 = b;
         this.V0 = obj;
     }
@@ -27,11 +27,11 @@ public final class pw0 extends rv0 {
                     if (xw0Var.o()) {
                         r = xw0Var.x0.e;
                     } else {
-                        r = cec.r(ce7.s1(xw0Var.I).X1(Long.valueOf(xw0Var.J)));
+                        r = jfc.r(ef7.s1(xw0Var.I).X1(Long.valueOf(xw0Var.J)));
                     }
                     cwVar.a(r, str);
                     cw cwVar2 = xw0Var.Z0;
-                    if (gl.B(paint.getColor()) <= 0.721f) {
+                    if (hl.B(paint.getColor()) <= 0.721f) {
                         z2 = true;
                     } else {
                         z2 = false;
@@ -42,7 +42,7 @@ public final class pw0 extends rv0 {
                 }
                 cw cwVar3 = xw0Var.Z0;
                 xw0Var.X0 = z;
-                gl.U3(cwVar3, z, 1.0f, true, false);
+                hl.U3(cwVar3, z, 1.0f, true, false);
                 invalidate();
                 return;
             default:

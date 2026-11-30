@@ -1,76 +1,57 @@
 package defpackage;
+public final class d6c {
+    public static final d6c b;
+    public static final String c;
+    public final sq5 a;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-public final class d6c extends hn {
-    public final Paint s;
-    public final p76 w;
-    public final f6c x;
-
-    public d6c(f6c f6cVar, Context context) {
-        super(context, false, false, false);
-        this.x = f6cVar;
-        this.s = new Paint(1);
-        this.w = new p76();
+    static {
+        qq5 qq5Var = sq5.b;
+        b = new d6c(yc9.e);
+        String str = egc.a;
+        c = "0";
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        RectF rectF;
-        if (sc6.a0) {
-            rectF = gl.P;
-            rectF.set(getWidth() - d(), (getHeight() - gl.M(18.0f)) / 2.0f, getWidth(), (gl.M(18.0f) + getHeight()) / 2.0f);
-        } else {
-            rectF = gl.P;
-            rectF.set(0.0f, (getHeight() - gl.M(18.0f)) / 2.0f, d(), (gl.M(18.0f) + getHeight()) / 2.0f);
-        }
-        i6c i6cVar = this.x.n;
-        int i = pqb.Gj;
-        String[] strArr = i6c.R1;
-        int p1 = pqb.p1(0.1175f, pqb.v0(i, i6cVar.J0));
-        Paint paint = this.s;
-        paint.setColor(p1);
-        canvas.drawRoundRect(rectF, gl.M(4.0f), gl.M(4.0f), paint);
-        if (this.w.g(canvas)) {
-            invalidate();
-        }
-        super.onDraw(canvas);
+    public d6c(yc9 yc9Var) {
+        this.a = sq5.q(yc9Var);
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        RectF rectF;
-        i6c i6cVar = this.x.n;
-        int action = motionEvent.getAction();
-        p76 p76Var = this.w;
-        if (action == 0) {
-            String[] strArr = i6c.R1;
-            t76 t76Var = new t76(null, i6cVar.J0, motionEvent.getX(), motionEvent.getY(), 0);
-            t76Var.d(pqb.p1(0.1175f, pqb.v0(pqb.Gj, i6cVar.J0)));
-            i76 b = t76Var.b();
-            if (sc6.a0) {
-                rectF = gl.P;
-                rectF.set(getWidth() - d(), (getHeight() - gl.M(18.0f)) / 2.0f, getWidth(), (gl.M(18.0f) + getHeight()) / 2.0f);
-            } else {
-                rectF = gl.P;
-                rectF.set(0.0f, (getHeight() - gl.M(18.0f)) / 2.0f, d(), (gl.M(18.0f) + getHeight()) / 2.0f);
+    public final boolean a(int i) {
+        int i2 = 0;
+        while (true) {
+            sq5 sq5Var = this.a;
+            if (i2 >= sq5Var.size()) {
+                return false;
             }
-            b.addRect(rectF, Path.Direction.CW);
-            p76Var.a(t76Var, null);
-            invalidate();
+            c6c c6cVar = (c6c) sq5Var.get(i2);
+            boolean[] zArr = c6cVar.e;
+            int length = zArr.length;
+            int i3 = 0;
+            while (true) {
+                if (i3 >= length) {
+                    break;
+                } else if (zArr[i3]) {
+                    if (c6cVar.b.c == i) {
+                        return true;
+                    }
+                } else {
+                    i3++;
+                }
+            }
+            i2++;
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
         }
-        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (motionEvent.getAction() == 1) {
-                performClick();
-            }
-            p76Var.e(true);
-            invalidate();
+        if (obj != null && d6c.class == obj.getClass()) {
+            return this.a.equals(((d6c) obj).a);
         }
-        return super.onTouchEvent(motionEvent);
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

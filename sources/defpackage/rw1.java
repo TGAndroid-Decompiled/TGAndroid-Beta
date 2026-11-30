@@ -50,7 +50,7 @@ public final class rw1 extends AnimatorListenerAdapter {
                 chatActivityEnterView.x0 = f;
                 py1 py1Var = chatActivityEnterView.V0;
                 if (py1Var != null) {
-                    py1Var.Y();
+                    py1Var.Z();
                     return;
                 }
                 return;
@@ -81,9 +81,9 @@ public final class rw1 extends AnimatorListenerAdapter {
                     recordCircle.P = false;
                     recordCircle.invalidate();
                 }
-                aya ayaVar = chatActivityEnterView.L5;
-                if (ayaVar != null) {
-                    ayaVar.a();
+                hza hzaVar = chatActivityEnterView.L5;
+                if (hzaVar != null) {
+                    hzaVar.a();
                 }
                 Bitmap bitmap = chatActivityEnterView.O5;
                 if (bitmap != null) {

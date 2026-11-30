@@ -1,186 +1,83 @@
 package defpackage;
 
-import java.io.BufferedInputStream;
-import java.io.FilterInputStream;
-import java.io.IOException;
-public final class uj6 extends FilterInputStream {
-    public final byte a;
+import android.content.SharedPreferences;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import java.util.concurrent.CancellationException;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
+public final class uj6 implements uy2, OnSuccessListener, OnFailureListener {
+    public final zj6 a;
 
-    public uj6(BufferedInputStream bufferedInputStream, byte b) {
-        super(bufferedInputStream);
-        this.a = b;
+    public uj6(zj6 zj6Var) {
+        this.a = zj6Var;
     }
 
-    public static int a(int i) {
-        if (i >= 48 && i <= 57) {
-            return i - 48;
-        }
-        if (i >= 65 && i <= 70) {
-            return i - 55;
-        }
-        if (i >= 97 && i <= 102) {
-            return i - 87;
-        }
-        return 0;
-    }
-
-    public final void b(int i, byte[] bArr) {
-        int i2 = 0;
-        while (i2 < i) {
-            int read = read(bArr, i2, i - i2);
-            if (read > 0) {
-                i2 += read;
-            } else {
-                throw new es5(i2);
-            }
-        }
-    }
-
-    public final s1d c() {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        byte[] bArr;
-        byte[] bArr2 = new byte[8];
-        try {
-            b(2, bArr2);
-            byte b = bArr2[0];
-            if ((b & 128) != 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if ((b & 64) != 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if ((b & 32) != 0) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            if ((b & 16) != 0) {
-                z4 = true;
-            } else {
-                z4 = false;
-            }
-            int i = b & 15;
-            byte b2 = bArr2[1];
-            if ((b2 & 128) != 0) {
-                z5 = true;
-            } else {
-                z5 = false;
-            }
-            long j = b2 & Byte.MAX_VALUE;
-            if (j == 126) {
-                b(2, bArr2);
-                j = ((bArr2[0] & 255) << 8) | (bArr2[1] & 255);
-            } else if (j == 127) {
-                b(8, bArr2);
-                byte b3 = bArr2[0];
-                if ((b3 & 128) == 0) {
-                    j = ((b3 & 255) << 56) | ((bArr2[1] & 255) << 48) | ((bArr2[2] & 255) << 40) | ((bArr2[3] & 255) << 32) | ((bArr2[4] & 255) << 24) | ((bArr2[5] & 255) << 16) | ((bArr2[6] & 255) << 8) | (bArr2[7] & 255);
-                } else {
-                    throw new p1d(21, "The payload length of a frame is invalid.");
-                }
-            }
-            byte[] bArr3 = null;
-            if (z5) {
-                bArr = new byte[4];
-                b(4, bArr);
-            } else {
-                bArr = null;
-            }
-            if (2147483647L >= j) {
-                if (j != 0) {
-                    int i2 = (int) j;
-                    try {
-                        byte[] bArr4 = new byte[i2];
-                        b(i2, bArr4);
-                        if (z5 && bArr != null && bArr.length >= 4) {
-                            for (int i3 = 0; i3 < i2; i3++) {
-                                bArr4[i3] = (byte) (bArr4[i3] ^ bArr[i3 % 4]);
-                            }
-                        }
-                        bArr3 = bArr4;
-                    } catch (OutOfMemoryError e) {
-                        try {
-                            skip(j);
-                        } catch (IOException unused) {
-                        }
-                        throw new p1d(23, "OutOfMemoryError occurred during a trial to allocate a memory area for a frame's payload: " + e.getMessage(), e);
+    @Override
+    public final void onFailure(Exception exc) {
+        int i;
+        zj6 zj6Var = this.a;
+        ak6 ak6Var = zj6Var.h0;
+        if (!zj6Var.a0) {
+            if (exc instanceof ConnectionsManager.RequestException) {
+                String message = exc.getMessage();
+                if (message != null) {
+                    if (message.contains("SESSION_PASSWORD_NEEDED")) {
+                        TL_account.getPassword getpassword = new TL_account.getPassword();
+                        i = ((e) ak6Var).currentAccount;
+                        ConnectionsManager.getInstance(i).sendRequest(getpassword, new tj6(zj6Var, (byte) 1), 10);
+                        return;
                     }
+                    boolean z = g11.a;
+                    new e31(ak6Var.a0, null).f0(message, false);
                 }
-                ?? obj = new Object();
-                obj.a = z;
-                obj.b = z2;
-                obj.c = z3;
-                obj.d = z4;
-                obj.e = i;
-                obj.f = z5;
-                obj.c(bArr3);
-                return obj;
+            } else if (!(exc instanceof CancellationException)) {
+                ed4.g(exc, true);
             }
-            try {
-                skip(j);
-            } catch (IOException unused2) {
+            if (zj6Var.o()) {
+                zj6Var.t(false);
             }
-            throw new p1d(22, "The payload length of a frame exceeds the maximum array size in Java.");
-        } catch (es5 e2) {
-            if (e2.b == 0) {
-                throw new p1d(48, "No more WebSocket frame from the server.");
-            }
-            throw e2;
         }
     }
 
     @Override
-    public final int read() {
-        switch (this.a) {
-            case 0:
-                int read = ((FilterInputStream) this).in.read();
-                if (read == 61) {
-                    int read2 = ((FilterInputStream) this).in.read();
-                    int read3 = ((FilterInputStream) this).in.read();
-                    if (read2 == -1 || read3 == -1) {
-                        return -1;
-                    }
-                    if (read2 == 13 && read3 == 10) {
-                        return read();
-                    }
-                    if (read2 != 10 && read3 != 10) {
-                        return a(read3) | (a(read2) << 4);
-                    }
-                    return read3;
-                }
-                return read;
-            default:
-                return super.read();
+    public final void onSuccess(Object obj) {
+        TLRPC.auth_Authorization auth_authorization = (TLRPC.auth_Authorization) obj;
+        zj6 zj6Var = this.a;
+        ak6 ak6Var = zj6Var.h0;
+        if (zj6Var.a0) {
+            return;
+        }
+        if (auth_authorization instanceof TLRPC.TL_auth_authorizationSignUpRequired) {
+            TLRPC.TL_help_termsOfService tL_help_termsOfService = ((TLRPC.TL_auth_authorizationSignUpRequired) auth_authorization).terms_of_service;
+            if (tL_help_termsOfService != null) {
+                ak6Var.s0 = tL_help_termsOfService;
+            }
+            ak6Var.I1(5, true, ls2.l("fromFirebasePhoneNumberVerification", true), false);
+        } else if (auth_authorization instanceof TLRPC.TL_auth_authorization) {
+            ak6Var.B1((TLRPC.TL_auth_authorization) auth_authorization, false);
+        } else {
+            zj6Var.t(false);
         }
     }
 
     @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        switch (this.a) {
-            case 0:
-                int i3 = 0;
-                for (int i4 = 0; i4 < i2; i4++) {
-                    int read = read();
-                    if (read == -1) {
-                        if (i3 == 0) {
-                            return -1;
-                        }
-                        return i3;
-                    }
-                    bArr[i + i4] = (byte) read;
-                    i3++;
-                }
-                return i3;
-            default:
-                return super.read(bArr, i, i2);
-        }
+    public final void v(ry2 ry2Var) {
+        zj6 zj6Var = this.a;
+        zj6Var.L = true;
+        String str = ry2Var.c;
+        zj6Var.a.setText(str);
+        zj6Var.u(str, ry2Var);
+        zj6Var.G = ry2Var;
+        zj6Var.F = (byte) 0;
+        zj6Var.L = false;
+        SharedPreferences.Editor edit = ef7.e1().edit();
+        edit.putString("phone_code_last_matched_" + ry2Var.c, ry2Var.d).apply();
+        hl.e3(new pj6(zj6Var, (byte) 4), 300L);
+        wj6 wj6Var = zj6Var.b;
+        wj6Var.requestFocus();
+        wj6Var.setSelection(wj6Var.length());
     }
 }

@@ -1,59 +1,73 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-public final class sbb extends FrameLayout {
-    public final Paint a;
-    public final lm b;
-    public final kqb c;
-    public final vbb d;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class sbb extends TLObject {
+    public final TL_stories.StoryItem a;
+    public int b;
 
-    public sbb(vbb vbbVar, Context context, kqb kqbVar) {
-        super(context);
-        this.d = vbbVar;
-        this.c = kqbVar;
-        this.a = new Paint(1);
-        this.b = new lm(this, 0L, 350L, t43.h);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z;
-        int v0 = pqb.v0(pqb.h5, this.c);
-        Paint paint = this.a;
-        paint.setColor(v0);
-        vbb vbbVar = this.d;
-        float max = Math.max(0.0f, vbbVar.E0());
-        if (max < gl.m) {
-            z = true;
+    public sbb(TL_stories.StoryItem storyItem) {
+        int i;
+        int i2;
+        this.b = 0;
+        this.a = storyItem;
+        boolean z = storyItem.translated;
+        this.b = z ? 1 : 0;
+        if (storyItem.detectedLng != null) {
+            i = 2;
         } else {
-            z = false;
+            i = 0;
         }
-        lm lmVar = this.b;
-        float S1 = gl.S1(max, 0.0f, lmVar.d(z));
-        RectF rectF = gl.P;
-        rectF.set(vbbVar.u0, S1, getWidth() - vbbVar.u0, gl.M(14.0f) + getHeight());
-        float M = (1.0f - lmVar.c) * gl.M(14.0f);
-        canvas.drawRoundRect(rectF, M, M, paint);
-        vbbVar.q1.setTranslationY(Math.max(gl.M(8.0f) + gl.m, gl.M(14.0f) + S1));
-        canvas.save();
-        canvas.clipRect(vbbVar.u0, gl.M(14.0f) + gl.m, getWidth() - vbbVar.u0, getHeight());
-        super.dispatchDraw(canvas);
-        canvas.restore();
+        int i3 = (z ? 1 : 0) + i;
+        this.b = i3;
+        if (storyItem.translatedText != null) {
+            i2 = 4;
+        } else {
+            i2 = 0;
+        }
+        int i4 = i3 + i2;
+        this.b = i4;
+        this.b = i4 + (storyItem.translatedLng != null ? 8 : 0);
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        float y = motionEvent.getY();
-        vbb vbbVar = this.d;
-        if (y < vbbVar.E0()) {
-            vbbVar.dismiss();
-            return true;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        boolean z2 = true;
+        int readInt32 = inputSerializedData.readInt32(true);
+        this.b = readInt32;
+        if ((readInt32 & 1) == 0) {
+            z2 = false;
         }
-        return super.dispatchTouchEvent(motionEvent);
+        TL_stories.StoryItem storyItem = this.a;
+        storyItem.translated = z2;
+        if ((readInt32 & 2) != 0) {
+            storyItem.detectedLng = inputSerializedData.readString(z);
+        }
+        if ((this.b & 4) != 0) {
+            storyItem.translatedText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if ((this.b & 8) != 0) {
+            storyItem.translatedLng = inputSerializedData.readString(z);
+        }
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1);
+        outputSerializedData.writeInt32(this.b);
+        int i = this.b & 2;
+        TL_stories.StoryItem storyItem = this.a;
+        if (i != 0) {
+            outputSerializedData.writeString(storyItem.detectedLng);
+        }
+        if ((this.b & 4) != 0) {
+            storyItem.translatedText.serializeToStream(outputSerializedData);
+        }
+        if ((this.b & 8) != 0) {
+            outputSerializedData.writeString(storyItem.translatedLng);
+        }
     }
 }

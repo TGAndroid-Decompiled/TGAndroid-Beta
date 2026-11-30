@@ -19,30 +19,30 @@ public final class y42 implements yt2 {
         switch (this.a) {
             case 0:
                 View view = (View) obj;
-                boolean z4 = ChatAttachAlertPhotoLayout.t1;
-                if (view instanceof ba8) {
-                    ba8 ba8Var = (ba8) view;
-                    if (ba8Var.getPhotoEntry() != null && ba8Var.getPhotoEntry().M) {
+                boolean z4 = ChatAttachAlertPhotoLayout.x1;
+                if (view instanceof ib8) {
+                    ib8 ib8Var = (ib8) view;
+                    if (ib8Var.getPhotoEntry() != null && ib8Var.getPhotoEntry().M) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    ba8Var.c(z, Float.valueOf(250.0f));
-                    if (ba8Var.getPhotoEntry() != null && ba8Var.getPhotoEntry().c()) {
+                    ib8Var.c(z, Float.valueOf(250.0f));
+                    if (ib8Var.getPhotoEntry() != null && ib8Var.getPhotoEntry().c()) {
                         z2 = true;
                     } else {
                         z2 = false;
                     }
-                    ba8Var.setHighQuality(z2);
-                    if (ba8Var.getPhotoEntry() != null) {
-                        j = ba8Var.getPhotoEntry().N;
+                    ib8Var.setHighQuality(z2);
+                    if (ib8Var.getPhotoEntry() != null) {
+                        j = ib8Var.getPhotoEntry().N;
                     } else {
                         j = 0;
                     }
-                    if (ChatAttachAlertPhotoLayout.v1.size() <= 1) {
+                    if (ChatAttachAlertPhotoLayout.z1.size() <= 1) {
                         z3 = false;
                     }
-                    ba8Var.f(j, z3);
+                    ib8Var.f(j, z3);
                     return;
                 }
                 return;
@@ -51,15 +51,15 @@ public final class y42 implements yt2 {
                 return;
             case 2:
                 View view2 = (View) obj;
-                if (view2 instanceof yy9) {
-                    ((yy9) view2).a(false, true);
+                if (view2 instanceof f0a) {
+                    ((f0a) view2).a(false, true);
                     return;
                 }
                 return;
             default:
                 View view3 = (View) obj;
-                if (view3 instanceof yy9) {
-                    ((yy9) view3).a(false, true);
+                if (view3 instanceof f0a) {
+                    ((f0a) view3).a(false, true);
                     return;
                 }
                 return;

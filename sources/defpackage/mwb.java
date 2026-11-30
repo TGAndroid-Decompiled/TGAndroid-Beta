@@ -1,24 +1,27 @@
 package defpackage;
-public final class mwb extends nwb {
-    @Override
-    public final nwb B() {
-        super.s();
-        this.m = new fy();
-        return this;
+public class mwb {
+    public final String c;
+    public int d;
+    public final nwb e;
+    public long b = -1;
+    public final long a = System.currentTimeMillis();
+
+    public mwb(nwb nwbVar, String str) {
+        this.e = nwbVar;
+        this.c = str;
+        nwbVar.a++;
     }
 
-    @Override
-    public final jv5 s() {
-        B();
-        return this;
-    }
-
-    @Override
-    public final String toString() {
-        fy fyVar = this.m;
-        if (fyVar != null && fyVar.a > 0) {
-            return "<" + z() + " " + this.m.toString() + ">";
+    public String toString() {
+        String q;
+        StringBuilder sb = new StringBuilder(this.c);
+        sb.append(": ");
+        if (this.b < 0) {
+            q = "not done";
+        } else {
+            q = uv6.q(new StringBuilder(), this.b - this.a, "ms");
         }
-        return "<" + z() + ">";
+        sb.append(q);
+        return sb.toString();
     }
 }

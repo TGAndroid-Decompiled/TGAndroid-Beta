@@ -1,68 +1,29 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Point;
-import android.widget.LinearLayout;
-public final class qi extends LinearLayout {
-    public final byte a;
-    public boolean b;
-    public final cs7 c;
+public final class qi extends kt7 {
+    public final int[] z0;
 
-    public qi(Context context, cs7 cs7Var, byte b) {
-        super(context);
-        this.a = b;
-        this.c = cs7Var;
-        this.b = false;
+    public qi(Context context, trb trbVar, int[] iArr) {
+        super(context, trbVar);
+        this.z0 = iArr;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        int i3 = 5;
-        cs7 cs7Var = this.c;
-        switch (b) {
-            case 0:
-                pi piVar = (pi) cs7Var;
-                this.b = true;
-                Point point = gl.q;
-                if (point.x > point.y) {
-                    i3 = 3;
-                }
-                piVar.setItemCount(i3);
-                piVar.getLayoutParams().height = gl.M(42.0f) * i3;
-                this.b = false;
-                super.onMeasure(i, i2);
-                return;
-            default:
-                vi viVar = (vi) cs7Var;
-                this.b = true;
-                Point point2 = gl.q;
-                if (point2.x > point2.y) {
-                    i3 = 3;
-                }
-                viVar.setItemCount(i3);
-                viVar.getLayoutParams().height = gl.M(42.0f) * i3;
-                this.b = false;
-                super.onMeasure(i, i2);
-                return;
+    public final CharSequence d(int i) {
+        int i2 = this.z0[i];
+        if (i2 == 0) {
+            return xd6.M0(2131753834, null);
         }
-    }
-
-    @Override
-    public final void requestLayout() {
-        switch (this.a) {
-            case 0:
-                if (!this.b) {
-                    super.requestLayout();
-                    return;
-                }
-                return;
-            default:
-                if (!this.b) {
-                    super.requestLayout();
-                    return;
-                }
-                return;
+        if (i2 < 10080) {
+            return xd6.G(i2 / 1440, "Days", new Object[0]);
         }
+        if (i2 < 44640) {
+            return xd6.G(i2 / 1440, "Weeks", new Object[0]);
+        }
+        if (i2 < 525600) {
+            return xd6.G(i2 / 10080, "Months", new Object[0]);
+        }
+        return xd6.G(((i2 * 5) / 31) * 1440, "Years", new Object[0]);
     }
 }

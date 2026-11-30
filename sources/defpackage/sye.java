@@ -1,12 +1,36 @@
 package defpackage;
 
-import java.util.List;
-public interface sye extends List {
-    Object d(int i);
-
-    void e(gqe gqeVar);
-
-    List zzd();
-
-    sye zze();
+import j$.util.Objects;
+import java.util.ArrayList;
+public abstract class sye {
+    public static String a(ArrayList arrayList) {
+        int size = arrayList.size();
+        boolean z = false;
+        String str = null;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            String str2 = ((w5c) obj).a.g.t;
+            if (oi7.m(str2)) {
+                return "video/mp4";
+            }
+            if (oi7.i(str2)) {
+                z = true;
+            } else if (oi7.k(str2)) {
+                if (Objects.equals(str2, "image/heic")) {
+                    str = "image/heif";
+                } else if (Objects.equals(str2, "image/avif")) {
+                    str = "image/avif";
+                }
+            }
+        }
+        if (z) {
+            return "audio/mp4";
+        }
+        if (str != null) {
+            return str;
+        }
+        return "application/mp4";
+    }
 }

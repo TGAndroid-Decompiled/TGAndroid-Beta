@@ -1,42 +1,27 @@
 package defpackage;
+public final class hq8 {
+    public final String a;
+    public final String b;
+    public final int c;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-public final class hq8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final lq8 b;
-
-    public hq8(lq8 lq8Var, byte b) {
-        this.a = b;
-        this.b = lq8Var;
+    public hq8(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = str2.hashCode() + (str.hashCode() * 31);
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        lq8 lq8Var = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                if (lq8Var.getParent() != null) {
-                    ((ViewGroup) lq8Var.getParent()).removeView(lq8Var);
-                    return;
-                }
-                return;
-            case 1:
-                if (lq8Var.getParent() != null) {
-                    ((ViewGroup) lq8Var.getParent()).removeView(lq8Var);
-                    return;
-                }
-                return;
-            default:
-                super.onAnimationEnd(animator);
-                if (lq8Var.getParent() != null) {
-                    ((ViewGroup) lq8Var.getParent()).removeView(lq8Var);
-                    return;
-                }
-                return;
+    public final boolean equals(Object obj) {
+        if (obj instanceof hq8) {
+            hq8 hq8Var = (hq8) obj;
+            if (this.a.equals(hq8Var.a) && this.b.equals(hq8Var.b)) {
+                return true;
+            }
+            return false;
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.c;
     }
 }

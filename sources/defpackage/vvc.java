@@ -1,28 +1,111 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class vvc implements Runnable {
-    public final byte a;
-    public final wvc b;
+import android.content.Context;
+import android.opengl.EGL14;
+import android.opengl.EGLConfig;
+import android.opengl.EGLContext;
+import android.opengl.EGLDisplay;
+import android.opengl.EGLSurface;
+import android.os.Handler;
+import android.os.HandlerThread;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class vvc {
+    public final Context a;
+    public final Handler b;
+    public final int c;
+    public final byte d;
+    public final ArrayList e = new ArrayList();
+    public volatile xvc[] f = new xvc[0];
+    public final AtomicBoolean g = new AtomicBoolean();
+    public final int[] h = new int[2];
+    public EGLDisplay i = EGL14.EGL_NO_DISPLAY;
+    public EGLContext j = EGL14.EGL_NO_CONTEXT;
+    public EGLSurface k = EGL14.EGL_NO_SURFACE;
+    public EGLConfig l;
+    public gm3 m;
+    public gm3 n;
+    public gm3 o;
+    public long p;
+    public long q;
+    public int r;
 
-    public vvc(wvc wvcVar, byte b) {
-        this.a = b;
-        this.b = wvcVar;
+    public vvc(Context context, int i) {
+        this.a = context;
+        this.d = i;
+        this.c = Math.max(1, Math.min(192, Math.round(context.getResources().getDisplayMetrics().density * 42.0f)));
+        HandlerThread handlerThread = new HandlerThread("WalletDiamondTextures");
+        handlerThread.start();
+        this.b = new Handler(handlerThread.getLooper());
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        wvc wvcVar = this.b;
-        switch (b) {
-            case 0:
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wvcVar.getResourceProvider(), wvcVar.getParentActivity());
-                alertDialog$Builder.a.U = sc6.M0(2131742767, null);
-                b00.u(null, 2131747550, alertDialog$Builder, null);
+    public final void a() {
+        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
+        this.i = eglGetDisplay;
+        int[] iArr = new int[2];
+        if (EGL14.eglInitialize(eglGetDisplay, iArr, 0, iArr, 1)) {
+            EGLConfig[] eGLConfigArr = new EGLConfig[1];
+            int[] iArr2 = new int[1];
+            if (EGL14.eglChooseConfig(this.i, new int[]{12352, 64, 12339, 5, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12344}, 0, eGLConfigArr, 0, 1, iArr2, 0) && iArr2[0] != 0) {
+                EGLConfig eGLConfig = eGLConfigArr[0];
+                this.l = eGLConfig;
+                this.j = EGL14.eglCreateContext(this.i, eGLConfig, EGL14.EGL_NO_CONTEXT, new int[]{12440, 3, 12344}, 0);
+                EGLSurface eglCreatePbufferSurface = EGL14.eglCreatePbufferSurface(this.i, this.l, new int[]{12375, 1, 12374, 1, 12344}, 0);
+                this.k = eglCreatePbufferSurface;
+                if (EGL14.eglMakeCurrent(this.i, eglCreatePbufferSurface, eglCreatePbufferSurface, this.j)) {
+                    Context context = this.a;
+                    gm3 gm3Var = new gm3(context, 2);
+                    byte b = this.d;
+                    gm3Var.C = b;
+                    this.m = gm3Var;
+                    gm3 gm3Var2 = new gm3(context, 2);
+                    gm3Var2.C = b;
+                    this.n = gm3Var2;
+                    this.q = 0L;
+                    this.p = 0L;
+                    this.r = 0;
+                    return;
+                }
+                llb.g("Wallet EGL context failed");
                 return;
-            default:
-                wvcVar.b0();
-                return;
+            }
+            llb.g("Wallet EGL config failed");
+            return;
+        }
+        llb.g("Wallet EGL initialize failed");
+    }
+
+    public final void b() {
+        gm3 gm3Var = this.m;
+        if (gm3Var != null) {
+            gm3Var.b();
+        }
+        gm3 gm3Var2 = this.n;
+        if (gm3Var2 != null) {
+            gm3Var2.b();
+        }
+        gm3 gm3Var3 = this.o;
+        if (gm3Var3 != null) {
+            gm3Var3.b();
+        }
+        this.o = null;
+        this.n = null;
+        this.m = null;
+        EGLDisplay eGLDisplay = this.i;
+        EGLSurface eGLSurface = EGL14.EGL_NO_SURFACE;
+        EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, EGL14.EGL_NO_CONTEXT);
+        EGL14.eglDestroySurface(this.i, this.k);
+        EGL14.eglDestroyContext(this.i, this.j);
+        EGL14.eglTerminate(this.i);
+        EGL14.eglReleaseThread();
+        this.i = EGL14.EGL_NO_DISPLAY;
+        this.j = EGL14.EGL_NO_CONTEXT;
+        this.k = EGL14.EGL_NO_SURFACE;
+    }
+
+    public final void c() {
+        if (this.g.compareAndSet(false, true)) {
+            this.b.post(new zoc(this, (byte) 13));
         }
     }
 }

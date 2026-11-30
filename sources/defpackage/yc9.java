@@ -1,29 +1,54 @@
 package defpackage;
-public final class yc9 {
-    public static final yc9 c = new yc9(0, false);
-    public final byte a;
-    public final boolean b;
 
-    public yc9(int i, boolean z) {
-        this.a = i;
-        this.b = z;
+import j$.util.Objects;
+public final class yc9 extends sq5 {
+    public static final yc9 e = new yc9(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
+
+    public yc9(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && yc9.class == obj.getClass()) {
-                yc9 yc9Var = (yc9) obj;
-                if (this.a == yc9Var.a && this.b == yc9Var.b) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
+    @Override
+    public final Object get(int i) {
+        u0f.j(i, this.d);
+        Object obj = this.c[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    public final int hashCode() {
-        return (this.a << 1) + (this.b ? 1 : 0);
+    @Override
+    public final int i(int i, Object[] objArr) {
+        Object[] objArr2 = this.c;
+        int i2 = this.d;
+        System.arraycopy(objArr2, 0, objArr, i, i2);
+        return i + i2;
+    }
+
+    @Override
+    public final Object[] j() {
+        return this.c;
+    }
+
+    @Override
+    public final int k() {
+        return this.d;
+    }
+
+    @Override
+    public final int l() {
+        return 0;
+    }
+
+    @Override
+    public final boolean m() {
+        return false;
+    }
+
+    @Override
+    public final int size() {
+        return this.d;
     }
 }

@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class mu extends FrameLayout implements pob {
+public final class mu extends FrameLayout implements xpb {
     public final fu a;
     public final ju b;
     public bw c;
@@ -40,7 +40,7 @@ public final class mu extends FrameLayout implements pob {
         ju juVar = new ju(this);
         this.b = juVar;
         fuVar.setAdapter(juVar);
-        addView(fuVar, que.c(-2.0f, -1));
+        addView(fuVar, rwe.c(-2.0f, -1));
         setWillNotDraw(false);
     }
 
@@ -61,11 +61,11 @@ public final class mu extends FrameLayout implements pob {
         super.onAttachedToWindow();
         bw bwVar = this.c;
         if (bwVar != null) {
-            bwVar.i(this);
+            bwVar.k(this);
         }
         bw bwVar2 = this.d;
         if (bwVar2 != null) {
-            bwVar2.i(this);
+            bwVar2.k(this);
         }
     }
 
@@ -74,11 +74,11 @@ public final class mu extends FrameLayout implements pob {
         super.onDetachedFromWindow();
         bw bwVar = this.c;
         if (bwVar != null) {
-            bwVar.f(this);
+            bwVar.h(this);
         }
         bw bwVar2 = this.d;
         if (bwVar2 != null) {
-            bwVar2.f(this);
+            bwVar2.h(this);
         }
     }
 
@@ -110,7 +110,7 @@ public final class mu extends FrameLayout implements pob {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(sc6.M0(2131754891, null));
+        StringBuilder sb = new StringBuilder(xd6.M0(2131754891, null));
         if (this.c != null) {
             sb.append(", ");
             sb.append(this.c.d.getText());
@@ -125,10 +125,10 @@ public final class mu extends FrameLayout implements pob {
     @Override
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int i5 = this.e;
-        int M = gl.M(8.0f);
+        int M = hl.M(8.0f);
         int i6 = this.e;
         fu fuVar = this.a;
-        fuVar.layout(i5, M, fuVar.getMeasuredWidth() + i6, gl.M(8.0f) + fuVar.getMeasuredHeight());
+        fuVar.layout(i5, M, fuVar.getMeasuredWidth() + i6, hl.M(8.0f) + fuVar.getMeasuredHeight());
     }
 
     @Override
@@ -143,22 +143,22 @@ public final class mu extends FrameLayout implements pob {
         if (pageblockcollage != null) {
             int i5 = pageblockcollage.level;
             if (i5 > 0) {
-                int M2 = gl.M(18.0f) + gl.M(i5 * 14);
+                int M2 = hl.M(18.0f) + hl.M(i5 * 14);
                 this.e = M2;
                 this.f = M2;
-                i3 = km8.B(18.0f, M2, size);
+                i3 = tn8.B(18.0f, M2, size);
                 M = i3;
             } else {
                 this.e = 0;
-                this.f = gl.M(18.0f);
-                M = size - gl.M(36.0f);
+                this.f = hl.M(18.0f);
+                M = size - hl.M(36.0f);
                 i3 = size;
             }
             int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(i3, 1073741824);
             fu fuVar = this.a;
             fuVar.measure(makeMeasureSpec, 0);
             int measuredHeight = fuVar.getMeasuredHeight();
-            int M3 = gl.M(8.0f) + measuredHeight;
+            int M3 = hl.M(8.0f) + measuredHeight;
             this.h = M3;
             TL_iv.pageBlockCollage pageblockcollage2 = this.s;
             TL_iv.RichText richText = pageblockcollage2.caption.text;
@@ -169,9 +169,9 @@ public final class mu extends FrameLayout implements pob {
             bw n = o.n(oVar, muVar, null, richText, M, M3, pageblockcollage2, alignment, 0, this.x);
             muVar.c = n;
             if (n != null) {
-                int height = muVar.c.d.getHeight() + gl.M(4.0f);
+                int height = muVar.c.d.getHeight() + hl.M(4.0f);
                 muVar.n = height;
-                measuredHeight = ck9.w(4.0f, height, measuredHeight);
+                measuredHeight = jl9.v(4.0f, height, measuredHeight);
                 bw bwVar = muVar.c;
                 bwVar.s = muVar.f;
                 bwVar.w = muVar.h;
@@ -181,20 +181,20 @@ public final class mu extends FrameLayout implements pob {
             TL_iv.pageBlockCollage pageblockcollage3 = muVar.s;
             TL_iv.RichText richText2 = pageblockcollage3.caption.credit;
             if (muVar.x.H) {
-                alignment = c3b.a();
+                alignment = i4b.a();
             }
             bw n2 = o.n(oVar, muVar, null, richText2, M, 0, pageblockcollage3, alignment, 0, muVar.x);
             muVar.d = n2;
             if (n2 != null) {
-                measuredHeight += muVar.d.d.getHeight() + gl.M(4.0f);
+                measuredHeight += muVar.d.d.getHeight() + hl.M(4.0f);
                 bw bwVar2 = muVar.d;
                 bwVar2.s = muVar.f;
                 bwVar2.w = muVar.h + muVar.n;
             }
-            int M4 = gl.M(16.0f) + measuredHeight;
+            int M4 = hl.M(16.0f) + measuredHeight;
             TL_iv.pageBlockCollage pageblockcollage4 = muVar.s;
             if (pageblockcollage4.level > 0 && !pageblockcollage4.bottom) {
-                i4 = gl.M(8.0f) + M4;
+                i4 = hl.M(8.0f) + M4;
             } else {
                 i4 = M4;
             }

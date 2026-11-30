@@ -1,5 +1,5 @@
 package defpackage;
-public final class tp extends sp4 {
+public final class tp extends xp4 {
     public final cq s;
     public final fq w;
 
@@ -10,7 +10,7 @@ public final class tp extends sp4 {
     }
 
     @Override
-    public final ana b() {
+    public final hoa b() {
         return this.s;
     }
 

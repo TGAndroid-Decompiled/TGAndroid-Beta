@@ -33,34 +33,34 @@ public final class ht implements Runnable {
                 HttpGetFileTask.a((HttpGetFileTask) obj, f);
                 return;
             case 3:
-                iq8 iq8Var = (iq8) obj;
+                qr8 qr8Var = (qr8) obj;
                 int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-                ymc ymcVar = iq8Var.c;
-                int i2 = ymcVar.x;
+                hoc hocVar = qr8Var.c;
+                int i2 = hocVar.x;
                 if (i > 0) {
                     if (i2 < 2) {
-                        ymcVar.c(i2 + 1, true);
+                        hocVar.c(i2 + 1, true);
                     }
                 } else if (i2 > 0) {
-                    ymcVar.c(i2 - 1, true);
+                    hocVar.c(i2 - 1, true);
                 }
-                iq8Var.b = false;
+                qr8Var.b = false;
                 return;
             case 4:
-                ot9 ot9Var = ((dt9) obj).a;
-                if (ot9Var.t0 != f) {
-                    ot9Var.t0 = f;
-                    ot9Var.r();
-                    ot9Var.f.requestLayout();
+                vu9 vu9Var = ((ku9) obj).a;
+                if (vu9Var.t0 != f) {
+                    vu9Var.t0 = f;
+                    vu9Var.r();
+                    vu9Var.f.requestLayout();
                     return;
                 }
                 return;
             default:
-                au9 au9Var = (au9) obj;
-                au9Var.i = f;
-                b74 b74Var = au9Var.f;
-                if (b74Var != null) {
-                    b74Var.R(f);
+                jv9 jv9Var = (jv9) obj;
+                jv9Var.i = f;
+                d74 d74Var = jv9Var.f;
+                if (d74Var != null) {
+                    d74Var.R(f);
                     return;
                 }
                 return;

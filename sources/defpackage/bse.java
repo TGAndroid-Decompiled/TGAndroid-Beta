@@ -1,14 +1,17 @@
 package defpackage;
+public final class bse implements cu7 {
+    public static final bse a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class bse {
-    public static void a(Parcel parcel, Parcelable parcelable) {
-        if (parcelable != null) {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
-            return;
+    static {
+        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
-        parcel.writeInt(0);
+        throw new ClassCastException();
     }
 }

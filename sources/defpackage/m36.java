@@ -1,30 +1,30 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.Collections;
-import java.util.Set;
-public final class m36 implements bz8 {
-    public volatile Set a;
-    public volatile Set b;
+import android.animation.ValueAnimator;
+import org.telegram.ui.LaunchActivity;
+public final class m36 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final LaunchActivity b;
 
-    public final synchronized void a() {
-        for (bz8 bz8Var : this.a) {
-            this.b.add(bz8Var.get());
-        }
-        this.a = null;
+    public m36(LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = launchActivity;
     }
 
     @Override
-    public final Object get() {
-        if (this.b == null) {
-            synchronized (this) {
-                if (this.b == null) {
-                    this.b = Collections.newSetFromMap(new ConcurrentHashMap());
-                    a();
-                }
-            }
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.C1;
+                launchActivity.v0.invalidate();
+                return;
+            default:
+                String str2 = LaunchActivity.C1;
+                launchActivity.getClass();
+                launchActivity.D0(((Integer) valueAnimator.getAnimatedValue()).intValue());
+                return;
         }
-        return DesugarCollections.unmodifiableSet(this.b);
     }
 }

@@ -1,88 +1,52 @@
 package defpackage;
 
-import android.webkit.WebResourceResponse;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class j0d extends WebViewClient {
-    public boolean a = true;
-    public boolean b;
-    public final InputStream c;
-    public final o0d d;
+import android.util.LongSparseArray;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.WallpapersListActivity;
+public final class j0d extends d6 {
+    public final WallpapersListActivity a;
 
-    public j0d(o0d o0dVar, InputStream inputStream) {
-        this.d = o0dVar;
-        this.c = inputStream;
+    public j0d(WallpapersListActivity wallpapersListActivity) {
+        this.a = wallpapersListActivity;
     }
 
     @Override
-    public final WebResourceResponse shouldInterceptRequest(WebView webView, String str) {
-        sj6 sj6Var;
-        String str2;
-        InputStream a;
-        String str3;
-        sj6 sj6Var2;
-        if (this.a) {
-            this.a = false;
-            String w2 = gl.w2(null, 2131624069);
-            boolean z = g11.a;
-            return new WebResourceResponse("text/html", "UTF-8", new ByteArrayInputStream(me4.y("<script>\n", w2.replace("$DEBUG$", "true"), "\n</script>").getBytes(StandardCharsets.UTF_8)));
+    public final void b(int i) {
+        cpa cpaVar;
+        cpa cpaVar2;
+        WallpapersListActivity wallpapersListActivity = this.a;
+        LongSparseArray longSparseArray = wallpapersListActivity.f0;
+        if (i == -1) {
+            cpaVar = ((e) wallpapersListActivity).simpleActionBar;
+            if (cpaVar.y()) {
+                longSparseArray.clear();
+                cpaVar2 = ((e) wallpapersListActivity).simpleActionBar;
+                cpaVar2.x();
+                wallpapersListActivity.H0();
+                return;
+            }
+            wallpapersListActivity.finishFragment();
+        } else if (i == 4) {
+            if (wallpapersListActivity.getParentActivity() != null) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(wallpapersListActivity.getParentActivity());
+                String G = xd6.G(longSparseArray.size(), "DeleteBackground", new Object[0]);
+                id idVar = alertDialog$Builder.a;
+                idVar.S = G;
+                idVar.U = xd6.a0("DeleteChatBackgroundsAlert", null, 2131751511, new Object[0]);
+                alertDialog$Builder.j(xd6.M0(2131751555, null), new i0d(this));
+                alertDialog$Builder.g(xd6.M0(2131752562, null), null);
+                wallpapersListActivity.showDialog(idVar);
+                TextView textView = (TextView) idVar.c(-1);
+                if (textView != null) {
+                    vsb.X(textView, xrb.q7, null);
+                }
+            }
+        } else if (i == 3) {
+            gk3 gk3Var = new gk3(se4.j(3, "onlySelect", "dialogsType", true));
+            gk3Var.E2 = new i0d(this);
+            wallpapersListActivity.presentFragment(gk3Var);
         }
-        o0d o0dVar = this.d;
-        if (str != null && str.endsWith("/index.html")) {
-            str3 = "application/octet-stream";
-            if (this.b) {
-                i1d i1dVar = o0dVar.b;
-                if (i1dVar != null) {
-                    sj6Var2 = (sj6) ((ArrayList) i1dVar.c).get(0);
-                } else {
-                    sj6Var2 = null;
-                }
-                if (sj6Var2 == null) {
-                    return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
-                }
-                try {
-                    a = sj6Var2.a();
-                } catch (IOException e) {
-                    yc4.g(e, true);
-                    return new WebResourceResponse("text/plain", "utf-8", 503, "Server error", null, null);
-                }
-            } else {
-                this.b = true;
-                a = this.c;
-            }
-        } else {
-            i1d i1dVar2 = o0dVar.b;
-            if (i1dVar2 != null) {
-                sj6Var = (sj6) ((HashMap) i1dVar2.d).get(str);
-            } else {
-                sj6Var = null;
-            }
-            if (sj6Var == null) {
-                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
-            }
-            tj6 tj6Var = (tj6) sj6Var.a.get("content-type");
-            if (tj6Var == null) {
-                str2 = null;
-            } else {
-                str2 = tj6Var.a;
-            }
-            if (!"text/html".equalsIgnoreCase(str2) && !"text/css".equalsIgnoreCase(str2)) {
-                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
-            }
-            try {
-                a = sj6Var.a();
-                str3 = str2;
-            } catch (IOException e2) {
-                yc4.g(e2, true);
-                return new WebResourceResponse("text/plain", "utf-8", 503, "Server error", null, null);
-            }
-        }
-        return new WebResourceResponse(str3, null, a);
     }
 }

@@ -1,17 +1,22 @@
 package defpackage;
-public final class n2e implements us7 {
-    public static final n2e a = new Object();
+
+import java.util.concurrent.CancellationException;
+public final class n2e {
+    public static final n2e b;
+    public static final n2e c;
+    public final CancellationException a;
 
     static {
-        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
+        if (eef.d) {
+            c = null;
+            b = null;
+            return;
+        }
+        c = new n2e(null);
+        b = new n2e(null);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public n2e(CancellationException cancellationException) {
+        this.a = cancellationException;
     }
 }

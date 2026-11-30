@@ -46,7 +46,7 @@ public final class dh0 extends Drawable {
         this.i = ofFloat;
         ofFloat.addUpdateListener(new g0(this, (byte) 13));
         this.i.addListener(new t7(this, max, (byte) 1));
-        this.i.setInterpolator(t43.h);
+        this.i.setInterpolator(v43.h);
         this.i.setDuration(200L);
         this.i.start();
     }
@@ -75,18 +75,18 @@ public final class dh0 extends Drawable {
                 canvas.save();
                 canvas.scale(f, f, centerX, centerY);
             }
-            paint3.setStrokeWidth(gl.O(1.1f));
+            paint3.setStrokeWidth(hl.O(1.1f));
             float f2 = i;
             float f3 = width;
             float f4 = i2;
             float f5 = height;
             RectF rectF = this.h;
-            rectF.set((((f3 - gl.O(16.33f)) / 2.0f) + f2) - gl.O(1.33f), ((f5 - gl.O(10.33f)) / 2.0f) + f4, (((gl.O(16.33f) + f3) / 2.0f) + f2) - gl.O(1.33f), ((gl.O(10.33f) + f5) / 2.0f) + f4);
-            canvas.drawRoundRect(rectF, gl.O(2.33f), gl.O(2.33f), paint3);
-            rectF.set((((f3 - gl.O(13.0f)) / 2.0f) + f2) - gl.O(1.66f), ((f5 - gl.O(7.33f)) / 2.0f) + f4, Math.max(gl.O(1.1f), gl.O(13.0f) * this.g) + ((((f3 - gl.O(13.0f)) / 2.0f) + f2) - gl.O(1.66f)), ((gl.O(7.33f) + f5) / 2.0f) + f4);
-            canvas.drawRoundRect(rectF, gl.O(0.83f), gl.O(0.83f), paint);
+            rectF.set((((f3 - hl.O(16.33f)) / 2.0f) + f2) - hl.O(1.33f), ((f5 - hl.O(10.33f)) / 2.0f) + f4, (((hl.O(16.33f) + f3) / 2.0f) + f2) - hl.O(1.33f), ((hl.O(10.33f) + f5) / 2.0f) + f4);
+            canvas.drawRoundRect(rectF, hl.O(2.33f), hl.O(2.33f), paint3);
+            rectF.set((((f3 - hl.O(13.0f)) / 2.0f) + f2) - hl.O(1.66f), ((f5 - hl.O(7.33f)) / 2.0f) + f4, Math.max(hl.O(1.1f), hl.O(13.0f) * this.g) + ((((f3 - hl.O(13.0f)) / 2.0f) + f2) - hl.O(1.66f)), ((hl.O(7.33f) + f5) / 2.0f) + f4);
+            canvas.drawRoundRect(rectF, hl.O(0.83f), hl.O(0.83f), paint);
             float f6 = centerY;
-            rectF.set((((gl.O(17.5f) + f3) - gl.O(4.66f)) / 2.0f) + f2, f6 - gl.O(2.65f), ((gl.O(4.66f) + (gl.O(17.5f) + f3)) / 2.0f) + f2, gl.O(2.65f) + f6);
+            rectF.set((((hl.O(17.5f) + f3) - hl.O(4.66f)) / 2.0f) + f2, f6 - hl.O(2.65f), ((hl.O(4.66f) + (hl.O(17.5f) + f3)) / 2.0f) + f2, hl.O(2.65f) + f6);
             canvas.drawArc(rectF, -90.0f, 180.0f, false, paint2);
             if (f != 1.0f) {
                 canvas.restore();
@@ -96,12 +96,12 @@ public final class dh0 extends Drawable {
 
     @Override
     public final int getIntrinsicHeight() {
-        return gl.M(this.e * 24.0f);
+        return hl.M(this.e * 24.0f);
     }
 
     @Override
     public final int getIntrinsicWidth() {
-        return gl.M(this.e * 24.0f);
+        return hl.M(this.e * 24.0f);
     }
 
     @Override

@@ -24,7 +24,7 @@ public final class gt0 implements DialogInterface.OnCancelListener {
                 ConnectionsManager.getInstance(((kt0) obj).a).cancelRequest(i, true);
                 return;
             case 1:
-                ((xe1) obj).f0(i);
+                ((xe1) obj).g0(i);
                 return;
             case 2:
                 ((mu1) obj).a.getConnectionsManager().cancelRequest(i, true);
@@ -34,25 +34,25 @@ public final class gt0 implements DialogInterface.OnCancelListener {
                 ((ChatActivityEnterView) obj).E3.getConnectionsManager().cancelRequest(i, true);
                 return;
             case 4:
-                m92 m92Var = (m92) obj;
-                m92Var.O0 = false;
-                m92Var.b = null;
-                m92Var.getConnectionsManager().cancelRequest(i, true);
+                n92 n92Var = (n92) obj;
+                n92Var.O0 = false;
+                n92Var.b = null;
+                n92Var.getConnectionsManager().cancelRequest(i, true);
                 return;
             case 5:
-                ConnectionsManager.getInstance(((x14) ((u14) obj).c.b).G.d1).cancelRequest(i, true);
+                ConnectionsManager.getInstance(((a24) ((x14) obj).c.b).G.d1).cancelRequest(i, true);
                 return;
             case 6:
-                ConnectionsManager.getInstance(((ha5) obj).n1.a).cancelRequest(i, true);
+                ConnectionsManager.getInstance(((lb5) obj).n1.a).cancelRequest(i, true);
                 return;
             case 7:
-                ((yd6) obj).getConnectionsManager().cancelRequest(i, true);
+                ((df6) obj).getConnectionsManager().cancelRequest(i, true);
                 return;
             case 8:
-                ((h0a) obj).getConnectionsManager().cancelRequest(i, true);
+                ((o1a) obj).getConnectionsManager().cancelRequest(i, true);
                 return;
             default:
-                ((ntb) obj).b0(i);
+                ((vub) obj).c0(i);
                 return;
         }
     }

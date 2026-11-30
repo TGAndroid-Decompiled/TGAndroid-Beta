@@ -1,74 +1,189 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.view.View;
-public abstract class kpa extends jpa {
-    public Activity g0;
-    public final Rect h0;
-    public int i0;
-    public boolean j0;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class kpa extends r7 {
+    public final jpa A0;
+    public boolean B0;
+    public n7 C0;
+    public boolean D0;
+    public boolean E0;
 
-    public kpa(Context context, Activity activity) {
-        super(context, null);
-        this.h0 = new Rect();
-        setActivity(activity);
+    public kpa(Context context, jpa jpaVar, int i, int i2, boolean z, trb trbVar) {
+        super(context, null, i, i2, z, trbVar);
+        this.D0 = true;
+        this.E0 = true;
+        this.A0 = jpaVar;
+        setDelegate(new gpa(jpaVar));
     }
 
     @Override
-    public int Q() {
-        View rootView = getRootView();
-        Rect rect = this.h0;
-        getWindowVisibleDisplayFrame(rect);
-        int i = 0;
-        if (this.j0) {
-            int height = rootView.getHeight();
-            if (rect.top != 0) {
-                i = gl.m;
+    public final void F() {
+        n7 n7Var = this.C0;
+        if (n7Var != null) {
+            n7Var.k(getSearchField());
+        }
+    }
+
+    @Override
+    public final void G(boolean z) {
+        this.A0.a.F(z, true);
+    }
+
+    @Override
+    public final r7 K(n7 n7Var) {
+        this.C0 = n7Var;
+        return this;
+    }
+
+    @Override
+    public final r7 M() {
+        N();
+        return this;
+    }
+
+    @Override
+    public final r7 N() {
+        this.B0 = true;
+        this.A0.a.setSearchItem(this);
+        return this;
+    }
+
+    @Override
+    public final void P(CharSequence charSequence, boolean z) {
+        this.A0.a.setSearchFieldText(charSequence);
+    }
+
+    @Override
+    public final boolean T(boolean z) {
+        cpa cpaVar = this.A0.a;
+        if (cpaVar.L) {
+            cpaVar.o(z);
+            return false;
+        }
+        return cpaVar.F(z, true);
+    }
+
+    public final void X() {
+        if (!this.D0) {
+            super.setVisibility(8);
+        }
+    }
+
+    public final void Y(boolean z, boolean z2) {
+        boolean z3 = this.D0;
+        jpa jpaVar = this.A0;
+        if (z3 == z) {
+            if (!z && !z2 && getVisibility() != 8) {
+                super.setVisibility(8);
+                jpaVar.f = true;
+                jpaVar.requestLayout();
+                return;
+            } else if (z && getVisibility() != 0) {
+                super.setVisibility(0);
+                return;
+            } else {
+                return;
             }
-            return ((height - i) - gl.p1(rootView)) - (rect.bottom - rect.top);
         }
-        int height2 = (this.g0.getWindow().getDecorView().getHeight() - gl.p1(rootView)) - rootView.getBottom();
-        if (height2 <= Math.max(gl.M(10.0f), gl.m)) {
-            return 0;
+        this.D0 = z;
+        if (z) {
+            setEnabled(this.E0);
+            super.setVisibility(0);
+        } else {
+            this.E0 = isEnabled();
+            setEnabled(false);
+            if (!z2 || !isLaidOut() || !jpaVar.isLaidOut()) {
+                super.setVisibility(8);
+            }
         }
-        return height2;
+        if (!z2 || !jpaVar.a.z()) {
+            jpaVar.f = true;
+        }
+        jpaVar.requestLayout();
+    }
+
+    public jpa getParentMenu() {
+        return this.A0;
     }
 
     @Override
-    public void R() {
+    public EditTextBoldCursor getSearchField() {
+        return this.A0.a.getSearchField();
+    }
+
+    public n7 getSearchListener() {
+        return this.C0;
+    }
+
+    @Override
+    public mpa getSubMenuOverlay() {
+        return this.A0.a.getMenuOverlay();
+    }
+
+    @Override
+    public u47 getSubMenuOverlayHost() {
+        return this.A0.a;
+    }
+
+    @Override
+    public final boolean j() {
+        jpa jpaVar = this.A0;
+        if (jpaVar.b && !jpaVar.a.y()) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void o() {
+        this.A0.a.setSearchFieldText("");
+    }
+
+    @Override
+    public void setSearchFieldCaption(CharSequence charSequence) {
+        this.A0.a.setSearchFieldCaption(charSequence);
+    }
+
+    @Override
+    public void setSearchFieldHint(CharSequence charSequence) {
+        this.A0.a.setSearchFieldHint(charSequence);
+        setContentDescription(charSequence);
+    }
+
+    @Override
+    public void setVisibility(int i) {
         boolean z;
-        if (this.n == null && this.r.isEmpty()) {
+        jpa jpaVar = this.A0;
+        if (jpaVar != null && i != 4) {
+            boolean z2 = false;
+            if (i == 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            cpa cpaVar = jpaVar.a;
+            if (jpaVar.isLaidOut() && cpaVar.z() && (!jpaVar.b || (cpaVar.y() && cpaVar.getActionModeFactor() > 0.0f))) {
+                z2 = true;
+            }
+            Y(z, z2);
             return;
         }
-        this.i0 = Q();
-        Point point = gl.q;
-        if (point.x > point.y) {
-            z = true;
-        } else {
-            z = false;
-        }
-        post(new q58((byte) 16, this, z));
+        super.setVisibility(i);
     }
 
     @Override
-    public int getKeyboardHeight() {
-        return this.i0;
+    public final boolean v() {
+        return this.B0;
     }
 
     @Override
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        R();
+    public final boolean w() {
+        return this.A0.a.L;
     }
 
-    public void setActivity(Activity activity) {
-        this.g0 = activity;
-    }
-
-    public void setWithoutWindow(boolean z) {
-        this.j0 = z;
+    @Override
+    public final boolean x() {
+        return this.A0.a.L;
     }
 }

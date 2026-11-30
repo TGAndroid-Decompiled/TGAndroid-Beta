@@ -1,16 +1,17 @@
 package defpackage;
-
-import android.os.Build;
-public abstract class sud {
-    public static final int a;
+public final class sud implements cu7 {
+    public static final sud a = new Object();
 
     static {
-        int i;
-        if (Build.VERSION.SDK_INT >= 31) {
-            i = 33554432;
-        } else {
-            i = 0;
+        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
-        a = i;
+        throw new ClassCastException();
     }
 }

@@ -8,9 +8,9 @@ public final class xk0 implements View.OnLayoutChangeListener {
     public final Object c;
     public final Object d;
 
-    public xk0(in4 in4Var) {
+    public xk0(nn4 nn4Var) {
         this.a = (byte) 1;
-        this.d = in4Var;
+        this.d = nn4Var;
         this.b = new Rect();
         this.c = new Rect();
     }
@@ -23,21 +23,21 @@ public final class xk0 implements View.OnLayoutChangeListener {
         Object obj3 = this.b;
         switch (b) {
             case 0:
-                ((f1a) obj3).setProgress(yk0.m1);
-                ((f1a) obj2).setProgress(yk0.n1);
-                ((f1a) obj).setProgress(yk0.o1);
+                ((m2a) obj3).setProgress(yk0.m1);
+                ((m2a) obj2).setProgress(yk0.n1);
+                ((m2a) obj).setProgress(yk0.o1);
                 return;
             default:
                 Rect rect = (Rect) obj3;
                 rect.set(i, i2, i3, i4);
                 Rect rect2 = (Rect) obj2;
                 rect2.set(i5, i6, i7, i8);
-                in4 in4Var = (in4) obj;
-                gn4 gn4Var = in4Var.b;
-                if (gn4Var.e() && !rect.equals(rect2)) {
-                    in4Var.h = true;
-                    if (gn4Var.e()) {
-                        in4Var.c();
+                nn4 nn4Var = (nn4) obj;
+                ln4 ln4Var = nn4Var.b;
+                if (ln4Var.e() && !rect.equals(rect2)) {
+                    nn4Var.h = true;
+                    if (ln4Var.e()) {
+                        nn4Var.c();
                         return;
                     }
                     return;
@@ -46,10 +46,10 @@ public final class xk0 implements View.OnLayoutChangeListener {
         }
     }
 
-    public xk0(f1a f1aVar, f1a f1aVar2, f1a f1aVar3) {
+    public xk0(m2a m2aVar, m2a m2aVar2, m2a m2aVar3) {
         this.a = (byte) 0;
-        this.b = f1aVar;
-        this.c = f1aVar2;
-        this.d = f1aVar3;
+        this.b = m2aVar;
+        this.c = m2aVar2;
+        this.d = m2aVar3;
     }
 }

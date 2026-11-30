@@ -7,7 +7,7 @@ import android.graphics.RectF;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.HashSet;
-public final class nr extends LinearLayout implements hqb {
+public final class nr extends LinearLayout implements qrb {
     public static final int h = 0;
     public Paint a;
     public Paint b;
@@ -20,12 +20,12 @@ public final class nr extends LinearLayout implements hqb {
         this.e = f;
         this.f = true;
         TextView textView = this.d;
-        int w0 = pqb.w0(null, pqb.G6, false);
-        int i = pqb.I6;
-        textView.setTextColor(en2.f(f, w0, pqb.w0(null, i, false)));
+        int w0 = xrb.w0(null, xrb.G6, false);
+        int i = xrb.I6;
+        textView.setTextColor(fn2.f(f, w0, xrb.w0(null, i, false)));
         Paint paint = this.a;
-        paint.setColor(en2.f(f, en2.o(pqb.w0(null, pqb.M6, false), 63), pqb.w0(null, i, false)));
-        paint.setStrokeWidth(Math.max(2, gl.M(gl.S1(0.5f, 2.0f, f))));
+        paint.setColor(fn2.f(f, fn2.o(xrb.w0(null, xrb.M6, false), 63), xrb.w0(null, i, false)));
+        paint.setStrokeWidth(Math.max(2, hl.M(hl.S1(0.5f, 2.0f, f))));
         invalidate();
     }
 
@@ -42,7 +42,7 @@ public final class nr extends LinearLayout implements hqb {
         }
         if (z2) {
             ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(250L);
-            duration.setInterpolator(nt3.e);
+            duration.setInterpolator(rt3.e);
             duration.addUpdateListener(new g0(this, (byte) 6));
             duration.start();
             return;
@@ -54,12 +54,12 @@ public final class nr extends LinearLayout implements hqb {
     public final void draw(Canvas canvas) {
         Paint paint = this.a;
         float strokeWidth = paint.getStrokeWidth();
-        RectF rectF = gl.P;
+        RectF rectF = hl.P;
         mr mrVar = this.c;
         rectF.set(mrVar.getLeft() + strokeWidth, mrVar.getTop() + strokeWidth, mrVar.getRight() - strokeWidth, mrVar.getBottom() - strokeWidth);
-        canvas.drawRoundRect(rectF, gl.M(18.0f), gl.M(18.0f), this.b);
+        canvas.drawRoundRect(rectF, hl.M(18.0f), hl.M(18.0f), this.b);
         super.draw(canvas);
-        canvas.drawRoundRect(rectF, gl.M(18.0f), gl.M(18.0f), paint);
+        canvas.drawRoundRect(rectF, hl.M(18.0f), hl.M(18.0f), paint);
     }
 
     @Override
@@ -69,7 +69,7 @@ public final class nr extends LinearLayout implements hqb {
                 a(this.e);
             }
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
     }
 

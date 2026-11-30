@@ -1,13 +1,43 @@
 package defpackage;
 
-import android.view.View;
-public final class y95 extends rc5 {
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.TextView;
+import org.telegram.ui.LaunchActivity;
+public final class y95 extends TextView {
+    public final RectF a;
+    public final Paint b;
+
+    public y95(LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.a = new RectF();
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStyle(Paint.Style.FILL);
+        paint.setColor(-16711936);
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        RectF rectF = this.a;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawRoundRect(rectF, hl.M(8.0f), hl.M(8.0f), this.b);
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Paint paint = this.b;
+        paint.setColor(-16711936);
+        RectF rectF = this.a;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawRoundRect(rectF, hl.M(8.0f), hl.M(8.0f), paint);
+        super.onDraw(canvas);
+    }
+
     @Override
     public final void onMeasure(int i, int i2) {
-        if (gl.P1()) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(gl.M(420.0f), View.MeasureSpec.getSize(i)), 1073741824), i2);
-        } else {
-            super.onMeasure(i, i2);
-        }
+        super.onMeasure(i, i2);
     }
 }

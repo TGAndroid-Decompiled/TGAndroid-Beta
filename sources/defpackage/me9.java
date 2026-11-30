@@ -1,15 +1,28 @@
 package defpackage;
-public final class me9 implements gfc {
-    public final byte a;
-    public final xf9 b;
 
-    public me9(xf9 xf9Var, byte b) {
-        this.a = b;
-        this.b = xf9Var;
+import android.view.animation.Interpolator;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
+public final class me9 implements Iterable {
+    public final h96 a;
+
+    public me9(le9 le9Var, Interpolator interpolator, long j) {
+        this.a = new h96(new wn4(this, le9Var, false, (byte) 24), interpolator, j);
+    }
+
+    public final void h(Object obj, boolean z) {
+        List list;
+        if (obj != null) {
+            list = Collections.singletonList(obj);
+        } else {
+            list = null;
+        }
+        this.a.m(list, z);
     }
 
     @Override
-    public final void a(java.lang.Object r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.me9.a(java.lang.Object):void");
+    public final Iterator iterator() {
+        return this.a.b.iterator();
     }
 }

@@ -1,30 +1,13 @@
 package defpackage;
 
-import android.util.Pair;
-import java.util.HashMap;
-public final class cr7 {
-    public final long a;
-    public String b;
-    public final HashMap c;
-    public boolean d;
-    public long e;
-
-    public cr7(String str, long j, int i, long j2, long j3) {
-        HashMap hashMap = new HashMap();
-        this.c = hashMap;
-        this.a = j;
-        this.b = str;
-        hashMap.put(Integer.valueOf(i), new Pair(Long.valueOf(j2), Long.valueOf(j3)));
-        this.e = j2;
+import android.app.Notification;
+import android.app.Person;
+public abstract class cr7 {
+    public static Notification.MessagingStyle a(Person person) {
+        return new Notification.MessagingStyle(person);
     }
 
-    public final long a() {
-        long j = -1;
-        for (Pair pair : this.c.values()) {
-            if (j == -1 || j > ((Long) pair.first).longValue()) {
-                j = ((Long) pair.first).longValue();
-            }
-        }
-        return j;
+    public static Notification.MessagingStyle b(Notification.MessagingStyle messagingStyle, boolean z) {
+        return messagingStyle.setGroupConversation(z);
     }
 }

@@ -1,196 +1,59 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-public class mec extends FrameLayout {
-    public ValueAnimator a;
-    public float b;
-    public boolean c;
-    public Boolean d;
-    public final oec e;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class mec implements pkb {
+    public final byte a;
+    public final uv9 b;
 
-    public mec(oec oecVar, Context context) {
-        super(context);
-        this.e = oecVar;
-        this.c = false;
+    public mec(uv9 uv9Var, byte b) {
+        this.a = b;
+        this.b = uv9Var;
     }
 
     @Override
-    public void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(0, getPaddingTop(), getMeasuredWidth(), getMeasuredHeight());
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        float f;
-        int i2;
-        int i3;
-        boolean z;
-        boolean z2;
-        canvas.save();
-        oec oecVar = this.e;
-        Drawable drawable = oecVar.q1;
-        RectF rectF = oecVar.w1;
-        int M = gl.M(6.0f) + (oecVar.x1 - oecVar.t0);
-        int M2 = (oecVar.x1 - oecVar.t0) - gl.M(13.0f);
-        int M3 = gl.M(50.0f) + getMeasuredHeight();
-        int i4 = oecVar.t0;
-        int i5 = gl.m;
-        int i6 = M2 + i5;
-        int i7 = M + i5;
-        int i8 = (M3 + i4) - i5;
-        float translationY = getTranslationY() + i4 + i6;
-        int i9 = gl.m;
-        boolean z3 = true;
-        if (translationY < (i9 << 1)) {
-            int min = (int) Math.min(i9, ((i - i6) - oecVar.t0) - getTranslationY());
-            i6 -= min;
-            i8 += min;
-            f = 1.0f - Math.min(1.0f, (min << 1) / gl.m);
-        } else {
-            f = 1.0f;
-        }
-        float translationY2 = getTranslationY() + oecVar.t0 + i6;
-        float f2 = gl.m;
-        if (translationY2 < f2) {
-            i3 = (int) Math.min(f2, ((i2 - i6) - oecVar.t0) - getTranslationY());
-        } else {
-            i3 = 0;
-        }
-        drawable.setBounds(0, i6, getMeasuredWidth(), i8);
-        drawable.draw(canvas);
-        if (!oecVar.M1) {
-            if (f != 1.0f) {
-                pqb.s0.setColor(oecVar.z1);
-                rectF.set(oecVar.u0, oecVar.t0 + i6, getMeasuredWidth() - oecVar.u0, gl.M(24.0f) + oecVar.t0 + i6);
-                canvas.drawRoundRect(rectF, gl.M(12.0f) * f, gl.M(12.0f) * f, pqb.s0);
-            }
-            int M4 = gl.M(36.0f);
-            rectF.set((getMeasuredWidth() - M4) / 2, i7, (getMeasuredWidth() + M4) / 2, gl.M(4.0f) + i7);
-            pqb.s0.setColor(pqb.w0(null, oecVar.C1, false));
-            canvas.drawRoundRect(rectF, gl.M(2.0f), gl.M(2.0f), pqb.s0);
-        }
-        if (i3 > 0) {
-            pqb.s0.setColor(oecVar.z1);
-        }
-        if (i3 > gl.m / 2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        Boolean bool = this.d;
-        if (bool == null || bool.booleanValue() != z) {
-            if (gl.B(pqb.v0(pqb.h5, oecVar.J0)) > 0.721f) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if (gl.B(pqb.v(pqb.v0(pqb.s8, oecVar.J0), 855638016)) <= 0.721f) {
-                z3 = false;
-            }
-            this.d = Boolean.valueOf(z);
-            if (!z) {
-                z2 = z3;
-            }
-            gl.o3(oecVar.getWindow(), z2);
-        }
-        canvas.restore();
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            float y = motionEvent.getY();
-            oec oecVar = this.e;
-            if (y < oecVar.x1) {
-                oecVar.dismiss();
-                return true;
-            }
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.e.M0();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int M;
-        int size = View.MeasureSpec.getSize(i2);
-        this.c = true;
-        oec oecVar = this.e;
-        ry9 ry9Var = oecVar.n1;
-        int i3 = oecVar.u0;
-        setPadding(i3, gl.m, i3, 0);
-        this.c = false;
-        int paddingTop = size - getPaddingTop();
-        if (oecVar.d) {
-            M = gl.M(8.0f);
-            oecVar.r0(false);
-            int i4 = oecVar.x1;
-            if (i4 != 0) {
-                float f = i4;
-                this.b = f;
-                setTranslationY(f);
-                ValueAnimator valueAnimator = this.a;
-                if (valueAnimator != null) {
-                    valueAnimator.removeAllListeners();
-                    this.a.cancel();
+    public final Object n() {
+        SQLiteDatabase a;
+        byte b = this.a;
+        uv9 uv9Var = this.b;
+        switch (b) {
+            case 0:
+                uv9Var.getClass();
+                int i = rj2.e;
+                a3d a3dVar = new a3d((byte) 3, false);
+                a3dVar.b = null;
+                a3dVar.c = new ArrayList();
+                a3dVar.d = null;
+                a3dVar.e = "";
+                HashMap hashMap = new HashMap();
+                a = uv9Var.a();
+                a.beginTransaction();
+                try {
+                    rj2 rj2Var = (rj2) uv9.h(a.rawQuery("SELECT log_source, reason, events_dropped_count FROM log_event_dropped", new String[0]), new u78(uv9Var, hashMap, a3dVar, (byte) 10));
+                    a.setTransactionSuccessful();
+                    return rj2Var;
+                } finally {
                 }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(this.b, 0.0f);
-                this.a = ofFloat;
-                ofFloat.addUpdateListener(new h2c(this, (byte) 5));
-                this.a.setDuration(250L);
-                this.a.setInterpolator(gb.w);
-                this.a.addListener(new epb(this, (byte) 13));
-                this.a.start();
-            } else if (this.a != null) {
-                setTranslationY(this.b);
-            }
-        } else {
-            M = (paddingTop - ((paddingTop / 5) * 3)) + gl.M(8.0f);
-            oecVar.r0 = true;
+            default:
+                long e = uv9Var.b.e() - uv9Var.d.d;
+                a = uv9Var.a();
+                a.beginTransaction();
+                try {
+                    String[] strArr = {String.valueOf(e)};
+                    Cursor rawQuery = a.rawQuery("SELECT COUNT(*), transport_name FROM events WHERE timestamp_ms < ? GROUP BY transport_name", strArr);
+                    while (rawQuery.moveToNext()) {
+                        int i2 = rawQuery.getInt(0);
+                        uv9Var.e(i2, lg6.MESSAGE_TOO_OLD, rawQuery.getString(1));
+                    }
+                    rawQuery.close();
+                    int delete = a.delete("events", "timestamp_ms < ?", strArr);
+                    a.setTransactionSuccessful();
+                    a.endTransaction();
+                    return Integer.valueOf(delete);
+                } finally {
+                }
         }
-        if (ry9Var.getPaddingTop() != M) {
-            this.c = true;
-            ry9Var.setPadding(0, M, 0, 0);
-            this.c = false;
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, 1073741824));
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.e.J && super.onTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.c) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    @Override
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        invalidate();
     }
 }

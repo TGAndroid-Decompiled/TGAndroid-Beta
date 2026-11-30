@@ -8,10 +8,10 @@ public final class gi1 extends RadialProgressView {
     public final byte O;
     public final Object P;
 
-    public gi1(xo5 xo5Var, Context context, byte b) {
+    public gi1(bq5 bq5Var, Context context, byte b) {
         super(context, null);
         this.O = b;
-        this.P = xo5Var;
+        this.P = bq5Var;
     }
 
     @Override
@@ -19,9 +19,9 @@ public final class gi1 extends RadialProgressView {
         switch (this.O) {
             case 3:
                 super.invalidate();
-                af8 af8Var = ((PhotoViewer) this.P).f0;
-                if (af8Var != null) {
-                    af8Var.invalidate();
+                ig8 ig8Var = ((PhotoViewer) this.P).f0;
+                if (ig8Var != null) {
+                    ig8Var.invalidate();
                     return;
                 }
                 return;
@@ -42,25 +42,25 @@ public final class gi1 extends RadialProgressView {
                 return;
             case 1:
                 super.setAlpha(f);
-                ((vd5) obj).e.invalidate();
+                ((ze5) obj).e.invalidate();
                 return;
             case 2:
                 super.setAlpha(f);
-                ((hh6) obj).h.invalidate();
+                ((mi6) obj).h.invalidate();
                 return;
             default:
                 super.setAlpha(f);
-                af8 af8Var = ((PhotoViewer) obj).f0;
-                if (af8Var != null) {
-                    af8Var.invalidate();
+                ig8 ig8Var = ((PhotoViewer) obj).f0;
+                if (ig8Var != null) {
+                    ig8Var.invalidate();
                     return;
                 }
                 return;
         }
     }
 
-    public gi1(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper, kqb kqbVar) {
-        super(contextThemeWrapper, kqbVar);
+    public gi1(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper, trb trbVar) {
+        super(contextThemeWrapper, trbVar);
         this.O = (byte) 3;
         this.P = photoViewer;
     }

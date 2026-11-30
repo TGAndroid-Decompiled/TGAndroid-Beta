@@ -1,130 +1,162 @@
 package defpackage;
 
-import android.util.Pair;
+import android.graphics.Bitmap;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-public final class j17 implements d17, xr3 {
-    public final l17 a;
-    public final m17 b;
+import org.telegram.messenger.voip.CallAudioDevice;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_ephemeral;
+import org.webrtc.MediaSource;
+import org.webrtc.MediaStream;
+import org.webrtc.MediaStreamTrack;
+import org.webrtc.NativeLifecycleLock;
+public final class j17 implements xt2, u17, NativeLifecycleLock.NativePointerCallable, Vector.TLDeserializer, w6c, yj0, wn5, CallAudioDevice.SamplesCallback {
+    public final byte a;
 
-    public j17(m17 m17Var, l17 l17Var) {
-        this.b = m17Var;
-        this.a = l17Var;
+    public j17(byte b) {
+        this.a = b;
+    }
+
+    public static void c(Object obj) {
+        throw new AssertionError(obj);
     }
 
     @Override
-    public final void I(int i, z07 z07Var) {
-        Pair a = a(i, z07Var);
-        if (a != null) {
-            this.b.j.e(new i17(this, a, (byte) 0));
+    public final Object a(Bitmap bitmap) {
+        if (bitmap.getConfig() == Bitmap.Config.ALPHA_8) {
+            return bitmap;
+        }
+        return bitmap.extractAlpha();
+    }
+
+    @Override
+    public final void accept(Object obj) {
+        yj8 yj8Var = (yj8) obj;
+        switch (this.a) {
+            case 0:
+                yj8Var.a0();
+                return;
+            case 1:
+            case 4:
+            case 6:
+            case 10:
+            default:
+                yj8Var.stop();
+                return;
+            case 2:
+                yj8Var.E();
+                return;
+            case 3:
+                yj8Var.a();
+                return;
+            case 5:
+                yj8Var.t();
+                return;
+            case 7:
+                yj8Var.b();
+                return;
+            case 8:
+                yj8Var.L0();
+                return;
+            case 9:
+                yj8Var.S();
+                return;
+            case 11:
+                yj8Var.K0();
+                return;
+            case 12:
+                yj8Var.J0();
+                return;
         }
     }
 
     @Override
-    public final void N(int i, z07 z07Var, zj2 zj2Var) {
-        Pair a = a(i, z07Var);
-        if (a != null) {
-            this.b.j.e(new di6(this, a, zj2Var, (byte) 13));
+    public final Object apply(Object obj) {
+        zh7 zh7Var = (zh7) obj;
+        zh7Var.getClass();
+        g09 g09Var = yz8.a;
+        g09Var.getClass();
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        try {
+            g09Var.b(zh7Var, byteArrayOutputStream);
+        } catch (IOException unused) {
         }
+        return byteArrayOutputStream.toByteArray();
     }
 
     @Override
-    public final void O(int i, z07 z07Var, nb6 nb6Var, nu6 nu6Var, int i2) {
-        Pair a = a(i, z07Var);
-        if (a != null) {
-            this.b.j.e(new s87(this, a, nb6Var, nu6Var, i2, (byte) 21));
-        }
-    }
-
-    public final Pair a(int i, z07 z07Var) {
-        z07 z07Var2;
-        l17 l17Var = this.a;
-        z07 z07Var3 = null;
-        if (z07Var != null) {
-            int i2 = 0;
-            while (true) {
-                if (i2 < l17Var.c.size()) {
-                    if (((z07) l17Var.c.get(i2)).d == z07Var.d) {
-                        Object obj = z07Var.a;
-                        Object obj2 = l17Var.b;
-                        int i3 = ti8.n;
-                        z07Var2 = z07Var.a(Pair.create(obj2, obj));
-                        break;
-                    }
-                    i2++;
-                } else {
-                    z07Var2 = null;
-                    break;
+    public final boolean b(int i, int i2, int i3, int i4, int i5) {
+        if (i2 != 67 || i3 != 79 || i4 != 77 || (i5 != 77 && i != 2)) {
+            if (i2 == 77 && i3 == 76 && i4 == 76) {
+                if (i5 == 84 || i == 2) {
+                    return true;
                 }
+                return false;
             }
-            if (z07Var2 == null) {
-                return null;
-            }
-            z07Var3 = z07Var2;
+            return false;
         }
-        return Pair.create(Integer.valueOf(i + l17Var.d), z07Var3);
+        return true;
     }
 
     @Override
-    public final void i(int i, z07 z07Var, Exception exc) {
-        Pair a = a(i, z07Var);
-        if (a != null) {
-            this.b.j.e(new di6(this, a, exc, (byte) 14));
-        }
-    }
-
-    @Override
-    public final void j(int i, z07 z07Var, nu6 nu6Var) {
-        Pair a = a(i, z07Var);
-        if (a != null) {
-            this.b.j.e(new g17(this, a, nu6Var, (byte) 1));
-        }
-    }
-
-    @Override
-    public final void k(int i, z07 z07Var, nu6 nu6Var) {
-        Pair a = a(i, z07Var);
-        if (a != null) {
-            this.b.j.e(new g17(this, a, nu6Var, (byte) 0));
+    public final Object call(long j) {
+        switch (this.a) {
+            case 15:
+                return MediaSource.c(j);
+            case 16:
+                return MediaStream.h(j);
+            case 17:
+                return MediaStreamTrack.c(j);
+            case 18:
+                return MediaStreamTrack.d(j);
+            case 19:
+                return MediaStreamTrack.b(j);
+            default:
+                return MediaStreamTrack.a(j);
         }
     }
 
     @Override
-    public final void n(int i, z07 z07Var, int i2) {
-        Pair a = a(i, z07Var);
-        if (a != null) {
-            this.b.j.e(new oc4(this, a, i2, (byte) 9));
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 21:
+                return TLRPC.Peer.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return TL_account.WebBrowserSettings.TLdeserialize(inputSerializedData, i, z);
+            case 23:
+                return TLRPC.MessageEntity.TLdeserialize(inputSerializedData, i, z);
+            default:
+                return TL_ephemeral.EphemeralMessage.TLdeserialize(inputSerializedData, i, z);
         }
     }
 
     @Override
-    public final void s(int i, z07 z07Var, nb6 nb6Var, nu6 nu6Var) {
-        Pair a = a(i, z07Var);
-        if (a != null) {
-            this.b.j.e(new h17(this, a, nb6Var, nu6Var, (byte) 0));
+    public final Object l(d07 d07Var, cz6 cz6Var, int i) {
+        switch (this.a) {
+            case 1:
+                d07Var.getClass();
+                throw new ClassCastException();
+            case 4:
+                d07Var.getClass();
+                throw new ClassCastException();
+            case 6:
+                d07Var.getClass();
+                throw new ClassCastException();
+            default:
+                hof hofVar = d07Var.e;
+                d07Var.q(cz6Var);
+                hofVar.getClass();
+                return zre.c(new zda(-6));
         }
     }
 
     @Override
-    public final void u(int i, z07 z07Var, nb6 nb6Var, nu6 nu6Var) {
-        Pair a = a(i, z07Var);
-        if (a != null) {
-            this.b.j.e(new h17(this, a, nb6Var, nu6Var, (byte) 1));
-        }
-    }
-
-    @Override
-    public final void w(int i, z07 z07Var, nb6 nb6Var, nu6 nu6Var, IOException iOException, boolean z) {
-        Pair a = a(i, z07Var);
-        if (a != null) {
-            this.b.j.e(new k9a(this, a, nb6Var, nu6Var, iOException, z, (byte) 10));
-        }
-    }
-
-    @Override
-    public final void y(int i, z07 z07Var) {
-        Pair a = a(i, z07Var);
-        if (a != null) {
-            this.b.j.e(new i17(this, a, (byte) 1));
-        }
+    public final void onSamples(byte[] bArr, int i, int i2) {
+        NativeInstance.b(i, i2, bArr);
     }
 }

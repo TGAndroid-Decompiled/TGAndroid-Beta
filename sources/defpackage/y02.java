@@ -23,10 +23,10 @@ public final class y02 implements TextWatcher {
         int i;
         boolean z3;
         s12 s12Var = this.d;
-        hn hnVar = s12Var.t1;
+        in inVar = s12Var.t1;
         w02 w02Var = s12Var.M2;
         int i2 = s12Var.G3;
-        hn hnVar2 = s12Var.u1;
+        in inVar2 = s12Var.u1;
         if (this.b != TextUtils.isEmpty(editable)) {
             k12 k12Var = s12Var.v2;
             if (k12Var != null) {
@@ -39,7 +39,7 @@ public final class y02 implements TextWatcher {
             for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
                 editable.removeSpan(imageSpan);
             }
-            yv3.l(editable, w02Var.getEditText().getPaint().getFontMetricsInt(), false);
+            bw3.l(editable, w02Var.getEditText().getPaint().getFontMetricsInt(), false);
             this.a = false;
         }
         int codePointCount = Character.codePointCount(editable, 0, editable.length());
@@ -57,40 +57,40 @@ public final class y02 implements TextWatcher {
                 i = -9999;
             }
             long j = i;
-            String E = sc6.E(j, ',');
-            if (hnVar2.getVisibility() == 0) {
+            String E = xd6.E(j, ',');
+            if (inVar2.getVisibility() == 0) {
                 z3 = true;
             } else {
                 z3 = false;
             }
-            hnVar2.c(E, z3, true);
-            if (hnVar2.getVisibility() != 0) {
-                hnVar2.setVisibility(0);
-                hnVar2.setAlpha(0.0f);
-                hnVar2.setScaleX(0.5f);
-                hnVar2.setScaleY(0.5f);
+            inVar2.c(E, z3, true);
+            if (inVar2.getVisibility() != 0) {
+                inVar2.setVisibility(0);
+                inVar2.setAlpha(0.0f);
+                inVar2.setScaleX(0.5f);
+                inVar2.setScaleY(0.5f);
             }
-            hnVar2.animate().setListener(null).cancel();
-            hnVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
+            inVar2.animate().setListener(null).cancel();
+            inVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
             if (i < 0) {
-                nrb.U(hnVar2, pqb.p7, s12Var.J0);
+                vsb.U(inVar2, xrb.p7, s12Var.J0);
                 z2 = false;
             } else {
-                nrb.U(hnVar2, pqb.y6, s12Var.J0);
+                vsb.U(inVar2, xrb.y6, s12Var.J0);
                 z2 = true;
             }
-            hnVar.c(sc6.E(j, ','), false, true);
-            hnVar.setAlpha(1.0f);
+            inVar.c(xd6.E(j, ','), false, true);
+            inVar.setAlpha(1.0f);
         } else {
-            hnVar2.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new lb1(this, (byte) 12));
-            hnVar.setAlpha(0.0f);
+            inVar2.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new lb1(this, (byte) 12));
+            inVar.setAlpha(0.0f);
             z2 = true;
         }
         if (s12Var.R2 != z2) {
             s12Var.R2 = z2;
             s12Var.F2.invalidate();
         }
-        if (!s12Var.f4 && !ce7.s1(i2).M3() && !pdc.h(i2).p() && s12Var.F1 > ce7.s1(i2).l4.o1.f() && s12Var.F1 < ce7.s1(i2).l4.p1.f()) {
+        if (!s12Var.f4 && !ef7.s1(i2).M3() && !wec.h(i2).p() && s12Var.F1 > ef7.s1(i2).l4.p1.f() && s12Var.F1 < ef7.s1(i2).l4.q1.f()) {
             s12Var.f4 = true;
             s12Var.z1(this.c);
         }

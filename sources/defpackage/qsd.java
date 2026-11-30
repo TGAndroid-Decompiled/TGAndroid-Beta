@@ -1,51 +1,15 @@
 package defpackage;
-
-import java.io.Serializable;
-public final class qsd extends ysd implements Serializable {
-    public static final qsd b = new qsd((byte) 0);
-    public static final qsd c = new qsd((byte) 1);
+public final class qsd extends Throwable {
     public final byte a;
 
-    public qsd(byte b2) {
-        this.a = b2;
+    public qsd(String str, byte b) {
+        super(str);
+        this.a = b;
     }
 
     @Override
-    public final ysd a() {
-        switch (this.a) {
-            case 0:
-                return c;
-            default:
-                return b;
-        }
-    }
-
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                Comparable comparable = (Comparable) obj;
-                Comparable comparable2 = (Comparable) obj2;
-                comparable.getClass();
-                comparable2.getClass();
-                return comparable.compareTo(comparable2);
-            default:
-                Comparable comparable3 = (Comparable) obj;
-                Comparable comparable4 = (Comparable) obj2;
-                comparable3.getClass();
-                if (comparable3 == comparable4) {
-                    return 0;
-                }
-                return comparable4.compareTo(comparable3);
-        }
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                return "Ordering.natural()";
-            default:
-                return "Ordering.natural().reverse()";
-        }
+    public final Throwable fillInStackTrace() {
+        byte b = this.a;
+        return this;
     }
 }

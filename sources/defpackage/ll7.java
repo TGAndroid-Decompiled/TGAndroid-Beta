@@ -1,18 +1,25 @@
 package defpackage;
-public final class ll7 {
-    public final op5 a;
-    public final int[] b;
 
-    public ll7(rb9 rb9Var, int[] iArr, byte b) {
-        switch (b) {
-            case 1:
-                this.a = op5.q(rb9Var);
-                this.b = iArr;
-                return;
-            default:
-                this.a = op5.q(rb9Var);
-                this.b = iArr;
-                return;
-        }
+import java.io.FileInputStream;
+import java.nio.channels.FileLock;
+public final class ll7 extends lx2 {
+    public jm7 a;
+    public FileInputStream b;
+    public FileLock c;
+    public boolean d;
+    public Object e;
+    public final ml7 f;
+    public int h;
+
+    public ll7(ml7 ml7Var, kx2 kx2Var) {
+        super(kx2Var);
+        this.f = ml7Var;
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.e = obj;
+        this.h |= Integer.MIN_VALUE;
+        return this.f.e(null, this);
     }
 }

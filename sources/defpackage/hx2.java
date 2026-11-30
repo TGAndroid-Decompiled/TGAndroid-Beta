@@ -1,85 +1,112 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.ContextWrapper;
-import android.content.res.AssetManager;
-import android.content.res.Resources;
-import android.view.LayoutInflater;
-public final class hx2 extends ContextWrapper {
-    public int a;
-    public Resources.Theme b;
-    public LayoutInflater c;
-    public Resources d;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.HashSet;
+public final class hx2 extends View implements qrb {
+    public final Paint a;
+    public final Paint b;
+    public final RectF c;
+    public int d;
+    public long e;
+    public int f;
+    public int h;
+    public int n;
+    public int r;
 
     public hx2(Context context, int i) {
         super(context);
-        this.a = i;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        this.c = new RectF();
+        this.d = 0;
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setStrokeWidth(hl.M(2.0f));
+        paint2.setStyle(style);
+        paint2.setStrokeWidth(hl.M(2.0f));
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        if (i == 0) {
+            this.f = xrb.B7;
+            this.h = xrb.C7;
+        } else if (i == 1) {
+            this.f = xrb.D7;
+            this.h = xrb.E7;
+        } else if (i == 2) {
+            this.f = xrb.F7;
+            this.h = xrb.G7;
+        } else if (i == 3) {
+            this.f = xrb.H7;
+            this.h = xrb.I7;
+        }
+        updateColors();
     }
 
-    public final void a() {
-        if (this.b == null) {
-            this.b = getResources().newTheme();
-            Resources.Theme theme = getBaseContext().getTheme();
-            if (theme != null) {
-                this.b.setTo(theme);
-            }
-        }
-        this.b.applyStyle(this.a, true);
+    public final void a(int i, int i2) {
+        this.f = -1;
+        this.h = -1;
+        this.n = i;
+        this.r = i2;
+        updateColors();
     }
 
     @Override
-    public final void attachBaseContext(Context context) {
-        super.attachBaseContext(context);
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e = System.currentTimeMillis();
+        invalidate();
     }
 
     @Override
-    public final AssetManager getAssets() {
-        return getResources().getAssets();
+    public final void onDraw(Canvas canvas) {
+        if (getVisibility() != 0) {
+            return;
+        }
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.e;
+        this.e = currentTimeMillis;
+        this.d = (int) ((((float) (j * 360)) / 1000.0f) + this.d);
+        int measuredWidth = (getMeasuredWidth() / 2) - hl.M(9.0f);
+        int measuredHeight = (getMeasuredHeight() / 2) - hl.M(9.0f);
+        RectF rectF = this.c;
+        rectF.set(measuredWidth, measuredHeight, hl.M(18.0f) + measuredWidth, hl.M(18.0f) + measuredHeight);
+        canvas.drawCircle(getMeasuredWidth() / 2, getMeasuredHeight() / 2, hl.M(9.0f), this.a);
+        canvas.drawArc(rectF, this.d - 90, 90.0f, false, this.b);
+        invalidate();
     }
 
     @Override
-    public final Resources getResources() {
-        Resources resources = this.d;
-        if (resources == null) {
-            Resources resources2 = super.getResources();
-            this.d = resources2;
-            return resources2;
-        }
-        return resources;
+    public void setVisibility(int i) {
+        super.setVisibility(i);
+        this.e = System.currentTimeMillis();
+        invalidate();
     }
 
     @Override
-    public final Object getSystemService(String str) {
-        if ("layout_inflater".equals(str)) {
-            LayoutInflater layoutInflater = this.c;
-            if (layoutInflater == null) {
-                LayoutInflater cloneInContext = LayoutInflater.from(getBaseContext()).cloneInContext(this);
-                this.c = cloneInContext;
-                return cloneInContext;
-            }
-            return layoutInflater;
+    public final void updateColors() {
+        int i = this.f;
+        Paint paint = this.a;
+        if (i >= 0) {
+            paint.setColor(xrb.w0(null, i, false));
+        } else {
+            paint.setColor(this.n);
         }
-        return getBaseContext().getSystemService(str);
+        int i2 = this.h;
+        Paint paint2 = this.b;
+        if (i2 >= 0) {
+            paint2.setColor(xrb.w0(null, i2, false));
+        } else {
+            paint2.setColor(this.r);
+        }
+        invalidate();
     }
 
     @Override
-    public final Resources.Theme getTheme() {
-        Resources.Theme theme = this.b;
-        if (theme != null) {
-            return theme;
-        }
-        if (this.a == 0) {
-            this.a = 2131755303;
-        }
-        a();
-        return this.b;
-    }
-
-    @Override
-    public final void setTheme(int i) {
-        if (this.a != i) {
-            this.a = i;
-            a();
-        }
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

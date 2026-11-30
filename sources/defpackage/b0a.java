@@ -1,34 +1,48 @@
 package defpackage;
 
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-public final class b0a implements Runnable {
-    public final byte a;
-    public final h0a b;
-    public final TLRPC.EncryptedChat c;
+public final class b0a implements TextView.OnEditorActionListener {
+    public final a0a a;
+    public final int b;
+    public final TLRPC.Reaction c;
+    public final id[] d;
+    public final View e;
 
-    public b0a(h0a h0aVar, TLRPC.EncryptedChat encryptedChat, byte b) {
-        this.a = b;
-        this.b = h0aVar;
-        this.c = encryptedChat;
+    public b0a(a0a a0aVar, int i, TLRPC.Reaction reaction, id[] idVarArr, View view) {
+        this.a = a0aVar;
+        this.b = i;
+        this.c = reaction;
+        this.d = idVarArr;
+        this.e = view;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.EncryptedChat encryptedChat = this.c;
-        h0a h0aVar = this.b;
-        switch (b) {
-            case 0:
-                h0aVar.getNotificationCenter().k(36, encryptedChat);
-                h0aVar.w(encryptedChat, null);
-                return;
-            case 1:
-                h0aVar.getNotificationCenter().k(36, encryptedChat);
-                h0aVar.w(encryptedChat, null);
-                return;
-            default:
-                h0aVar.getNotificationCenter().k(36, encryptedChat);
-                return;
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 6) {
+            return false;
         }
+        a0a a0aVar = this.a;
+        String obj = a0aVar.getText().toString();
+        if (obj.length() > 12) {
+            hl.A3(a0aVar);
+            return true;
+        }
+        ef7.s1(this.b).w4(k89.d(this.c), obj);
+        id[] idVarArr = this.d;
+        id idVar = idVarArr[0];
+        if (idVar != null) {
+            idVar.dismiss();
+        }
+        if (idVarArr[0] == g0a.I) {
+            g0a.I = null;
+        }
+        View view = this.e;
+        if (view != null) {
+            view.requestFocus();
+        }
+        return true;
     }
 }

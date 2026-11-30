@@ -28,11 +28,11 @@ public final class ly implements View.OnClickListener {
                 ty tyVar = (ty) obj;
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    if (!cec.C(j)) {
+                    if (!jfc.C(j)) {
                         Bundle bundle = new Bundle();
                         if (j > 0) {
                             bundle.putLong("user_id", j);
-                            if (j == pdc.h(tyVar.a).e()) {
+                            if (j == wec.h(tyVar.a).e()) {
                                 bundle.putBoolean("my_profile", true);
                             }
                         } else {
@@ -51,46 +51,46 @@ public final class ly implements View.OnClickListener {
                 tyVar.dismiss();
                 return;
             case 1:
-                dk3 dk3Var = (dk3) obj;
-                ce7 messagesController = dk3Var.getMessagesController();
+                gk3 gk3Var = (gk3) obj;
+                ef7 messagesController = gk3Var.getMessagesController();
                 long j2 = this.b;
                 boolean p2 = messagesController.p2(j2, 0L, null);
                 if (!p2) {
-                    dk3Var.getNotificationsController().T(j2, 3, 0L);
+                    gk3Var.getNotificationsController().T(j2, 3, 0L);
                 } else {
-                    dk3Var.getNotificationsController().T(j2, 4, 0L);
+                    gk3Var.getNotificationsController().T(j2, 4, 0L);
                 }
-                e31.A(dk3Var, !p2, null).j();
-                dk3Var.finishPreviewFragment();
+                e31.A(gk3Var, !p2, null).j();
+                gk3Var.finishPreviewFragment();
                 return;
             case 2:
-                vy4 vy4Var = (vy4) obj;
+                qz4 qz4Var = (qz4) obj;
                 e S2 = LaunchActivity.S();
                 if (S2 != null) {
-                    vy4Var.dismiss();
+                    qz4Var.dismiss();
                     S2.presentFragment(ProfileActivity.P2(j));
                     return;
                 }
                 return;
             case 3:
-                kx5 kx5Var = (kx5) obj;
-                kx5Var.dismiss();
+                ny5 ny5Var = (ny5) obj;
+                ny5Var.dismiss();
                 TLRPC.TL_messages_importChatInvite tL_messages_importChatInvite = new TLRPC.TL_messages_importChatInvite();
-                tL_messages_importChatInvite.hash = kx5Var.m1;
-                ConnectionsManager.getInstance(kx5Var.a).sendRequestTyped(tL_messages_importChatInvite, null, new fw4(kx5Var, this.b, tL_messages_importChatInvite, (byte) 1), 2);
+                tL_messages_importChatInvite.hash = ny5Var.m1;
+                ConnectionsManager.getInstance(ny5Var.a).sendRequestTyped(tL_messages_importChatInvite, null, new ax4(ny5Var, this.b, tL_messages_importChatInvite, (byte) 1), 2);
                 return;
             case 4:
-                m88 m88Var = (m88) obj;
+                t98 t98Var = (t98) obj;
                 Bundle bundle2 = new Bundle();
                 if (j >= 0) {
                     bundle2.putLong("user_id", j);
                 } else {
                     bundle2.putLong("chat_id", -j);
                 }
-                m88Var.t0.L(new ProfileActivity(bundle2, null));
+                t98Var.z0.L(new ProfileActivity(bundle2, null));
                 return;
             default:
-                ((y79) obj).f.a(Long.valueOf(j));
+                ((e99) obj).f.a(Long.valueOf(j));
                 return;
         }
     }

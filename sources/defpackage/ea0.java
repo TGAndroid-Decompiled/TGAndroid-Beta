@@ -49,6 +49,6 @@ public final class ea0 {
     }
 
     public final String toString() {
-        return uv6.p(new StringBuilder("LogResponse{nextRequestWaitMillis="), this.a, "}");
+        return uv6.q(new StringBuilder("LogResponse{nextRequestWaitMillis="), this.a, "}");
     }
 }

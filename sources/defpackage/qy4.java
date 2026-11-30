@@ -1,75 +1,51 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-public final class qy4 extends View {
-    public final sy4 a;
-    public String b;
+public final class qy4 extends zbc {
+    public static final int b = 0;
 
-    public qy4(Context context) {
-        super(context);
-        sy4 sy4Var = new sy4(this, 1.0f);
-        this.a = sy4Var;
-        sy4Var.setCallback(this);
+    static {
+        zbc.h(new zbc());
     }
 
-    public final void a(int i, int i2) {
-        ((Paint) this.a.b).setShader(new LinearGradient(0.0f, 0.0f, gl.M(48.0f), gl.M(48.0f), new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-    }
-
-    public final void b(String str, boolean z) {
+    @Override
+    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
         int i;
-        this.b = str;
-        if (z) {
-            i = 10;
+        w6a w6aVar = (w6a) view;
+        jn2 jn2Var = accVar.l;
+        CharSequence charSequence = accVar.m;
+        CharSequence charSequence2 = accVar.n;
+        w6aVar.x.setVisibility(8);
+        w6aVar.I = null;
+        w6aVar.J = null;
+        de0 de0Var = w6aVar.c;
+        de0Var.setRoundRadius(hl.M(20.0f));
+        de0Var.setImageDrawable(jn2Var);
+        ff0 ff0Var = w6aVar.d;
+        ff0Var.k(charSequence);
+        boolean[] zArr = w6aVar.s;
+        zArr[0] = false;
+        w6aVar.setSubtitle(charSequence2);
+        xpa xpaVar = w6aVar.e;
+        if (zArr[0]) {
+            i = xrb.n5;
         } else {
-            i = 11;
+            i = xrb.r5;
         }
-        this.a.h(i, str, z);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int width = getWidth();
-        int height = getHeight();
-        sy4 sy4Var = this.a;
-        sy4Var.setBounds(0, 0, width, height);
-        sy4Var.draw(canvas);
-    }
-
-    public CharSequence getText() {
-        return this.b;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(gl.M(50.0f), gl.M(50.0f));
-    }
-
-    public void setBackdrop(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop) {
-        this.a.e(stargiftattributebackdrop, false, false);
-        invalidate();
-    }
-
-    public void setColor(int i) {
-        this.a.f(i);
-    }
-
-    public void setStrokeColor(int i) {
-        this.a.r.setColor(i);
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (this.a != drawable && !super.verifyDrawable(drawable)) {
-            return false;
+        vsb.W(xpaVar, i, w6aVar.a);
+        yg2 yg2Var = w6aVar.w;
+        if (yg2Var != null) {
+            yg2Var.setAlpha(1.0f);
         }
-        return true;
+        ff0Var.i(null);
+        w6aVar.setDivider(z);
+    }
+
+    @Override
+    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
+        w6a w6aVar = new w6a(context, false, false, trbVar, false);
+        w6aVar.setCellBackgroundVisible(false);
+        return w6aVar;
     }
 }

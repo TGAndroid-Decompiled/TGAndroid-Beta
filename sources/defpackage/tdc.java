@@ -1,14 +1,38 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class tdc {
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
+import java.util.Iterator;
+public abstract class tdc implements Iterator {
+    public final byte a;
 
-    public tdc(int i) {
-        this.a = i;
+    @Override
+    public final void remove() {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            case 4:
+                throw new UnsupportedOperationException();
+            case 5:
+                throw new UnsupportedOperationException();
+            case 6:
+                throw new UnsupportedOperationException();
+            case 7:
+                throw new UnsupportedOperationException();
+            case 8:
+                throw new UnsupportedOperationException();
+            case 9:
+                throw new UnsupportedOperationException();
+            case 10:
+                throw new UnsupportedOperationException();
+            case 11:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
     }
 }

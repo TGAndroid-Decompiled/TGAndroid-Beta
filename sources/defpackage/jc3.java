@@ -1,37 +1,22 @@
 package defpackage;
-public abstract class jc3 {
-    public static final int[] a;
+public final class jc3 {
+    public ub9 a;
+    public ub9 b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-    static {
-        int[] iArr = new int[a46.values().length];
-        try {
-            iArr[a46.ON_CREATE.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            iArr[a46.ON_START.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            iArr[a46.ON_RESUME.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            iArr[a46.ON_PAUSE.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            iArr[a46.ON_STOP.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            iArr[a46.ON_DESTROY.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            iArr[a46.ON_ANY.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        a = iArr;
+    public jc3(ub9 ub9Var, ub9 ub9Var2, int i, int i2, int i3, int i4) {
+        this.a = ub9Var;
+        this.b = ub9Var2;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
+    }
+
+    public final String toString() {
+        return "ChangeInfo{oldHolder=" + this.a + ", newHolder=" + this.b + ", fromX=" + this.c + ", fromY=" + this.d + ", toX=" + this.e + ", toY=" + this.f + '}';
     }
 }

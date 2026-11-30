@@ -1,18 +1,17 @@
 package defpackage;
-public enum rre {
-    BROADCAST_ACTION_UNSPECIFIED(0),
-    PURCHASES_UPDATED_ACTION(1),
-    LOCAL_PURCHASES_UPDATED_ACTION(2),
-    ALTERNATIVE_BILLING_ACTION(3);
-    
-    public final byte a;
+public final class rre implements cu7 {
+    public static final rre a = new Object();
 
-    rre(int i) {
-        this.a = i;
+    static {
+        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)));
     }
 
     @Override
-    public final String toString() {
-        return Integer.toString(this.a);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

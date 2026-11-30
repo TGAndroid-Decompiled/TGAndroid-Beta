@@ -2,16 +2,16 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Wallet.c;
-public final class nu0 implements zec {
+public final class nu0 implements ggc {
     public final byte a;
     public final Object b;
     public final Object c;
     public final Object d;
     public final Object e;
 
-    public nu0(hxc hxcVar, c cVar, TLRPC.User user, String str) {
+    public nu0(syc sycVar, c cVar, TLRPC.User user, String str) {
         this.a = (byte) 18;
-        this.b = hxcVar;
+        this.b = sycVar;
         this.c = cVar;
         this.e = user;
         this.d = str;

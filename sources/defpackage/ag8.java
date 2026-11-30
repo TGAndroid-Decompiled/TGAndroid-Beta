@@ -1,39 +1,56 @@
 package defpackage;
 
-import android.view.View;
-public final class ag8 implements View.OnClickListener {
-    public final byte a;
-    public final bg8 b;
-    public final Runnable c;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import org.telegram.ui.PhotoViewer;
+public final class ag8 extends q6b {
+    private final Path t0;
+    public boolean u0;
+    public final mm v0;
+    public final PhotoViewer w0;
 
-    public ag8(bg8 bg8Var, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = bg8Var;
-        this.c = runnable;
+    public ag8(PhotoViewer photoViewer) {
+        super(photoViewer.o5, photoViewer.F, photoViewer.w2, photoViewer.c0);
+        this.w0 = photoViewer;
+        this.t0 = new Path();
+        this.v0 = new mm(this, 0L, 420L, v43.h);
+    }
+
+    public final void m(boolean z, boolean z2) {
+        this.u0 = z;
+        if (!z2) {
+            this.v0.f(z, true);
+        }
+        invalidate();
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        bg8 bg8Var = this.b;
-        switch (b) {
-            case 0:
-                foa foaVar = bg8Var.d;
-                if (foaVar.I) {
-                    bg8Var.I = runnable;
-                    foaVar.a(true);
-                    return;
-                }
-                return;
-            default:
-                foa foaVar2 = bg8Var.d;
-                if (foaVar2.I) {
-                    bg8Var.I = runnable;
-                    foaVar2.a(true);
-                    return;
-                }
-                return;
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        this.t0.rewind();
+        Path.Direction direction = Path.Direction.CW;
+        this.t0.addRoundRect(this.n0, hl.M(this.r0), hl.M(this.r0), direction);
+        canvas.clipPath(this.t0);
+        canvas.translate(-getX(), -getY());
+        PhotoViewer photoViewer = this.w0;
+        if (this == photoViewer.u5 || this == photoViewer.v5) {
+            canvas.translate(-photoViewer.t5.getX(), -photoViewer.t5.getY());
         }
+        photoViewer.P(canvas, this.m0, -13948117, 855638016, false, true, false);
+        float d = this.v0.d(this.u0);
+        if (d > 0.0f) {
+            canvas.drawColor(xrb.p1(d, -1));
+        }
+        setTextColor(fn2.f(d, -1, -16777216));
+        canvas.restore();
+        super.onDraw(canvas);
+    }
+
+    @Override
+    public final void onDrawForeground(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.t0);
+        super.onDrawForeground(canvas);
+        canvas.restore();
     }
 }

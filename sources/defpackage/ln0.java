@@ -21,7 +21,7 @@ public final class ln0 implements Comparator {
             case 1:
                 return comparator.compare(((TLRPC.TL_help_country) obj).default_name, ((TLRPC.TL_help_country) obj2).default_name);
             default:
-                return comparator.compare(((py2) obj).a, ((py2) obj2).a);
+                return comparator.compare(((ry2) obj).a, ((ry2) obj2).a);
         }
     }
 }

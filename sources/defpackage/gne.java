@@ -1,38 +1,17 @@
 package defpackage;
+public final class gne implements cu7 {
+    public static final gne a = new Object();
 
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.util.Arrays;
-public abstract class gne implements Comparable {
-    public static int c(byte b) {
-        return (b >> 5) & 7;
+    static {
+        irb.z(irb.r(qtd.class, irb.v(irb.r(qtd.class, new isd(1)), 2)));
     }
 
-    public static gne d(byte... bArr) {
-        bArr.getClass();
-        vne vneVar = new vne(new ByteArrayInputStream(Arrays.copyOf(bArr, bArr.length)));
-        try {
-            return aaf.a(vneVar);
-        } finally {
-            try {
-                vneVar.close();
-            } catch (IOException unused) {
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
-    }
-
-    public int a() {
-        return 0;
-    }
-
-    public final gne b(Class cls) {
-        if (cls.isInstance(this)) {
-            return (gne) cls.cast(this);
-        }
-        throw new Exception(me4.q("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
-    }
-
-    public int zza() {
-        return c(Byte.MIN_VALUE);
+        throw new ClassCastException();
     }
 }

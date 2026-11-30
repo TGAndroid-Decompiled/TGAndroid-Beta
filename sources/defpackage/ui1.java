@@ -14,9 +14,9 @@ public final class ui1 implements RequestDelegate {
     public final Object d;
     public final Object e;
 
-    public ui1(ow3 ow3Var, boolean z, TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults, String str) {
+    public ui1(rw3 rw3Var, boolean z, TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults, String str) {
         this.a = (byte) 4;
-        this.c = ow3Var;
+        this.c = rw3Var;
         this.b = z;
         this.d = tL_messages_getInlineBotResults;
         this.e = str;
@@ -30,36 +30,36 @@ public final class ui1 implements RequestDelegate {
         Object obj3 = this.c;
         switch (b) {
             case 0:
-                gl.d3(new k9a((KeyEvent.Callback) ((kj1) obj3), tL_error, (Object) ((TwoStepVerificationActivity) obj), (Object) ((Activity) obj2), this.b, tLObject, (byte) 2));
+                hl.d3(new qaa((KeyEvent.Callback) ((kj1) obj3), tL_error, (Object) ((TwoStepVerificationActivity) obj), (Object) ((Activity) obj2), this.b, tLObject, (byte) 2));
                 return;
             case 1:
-                gl.d3(new dc7((Object) ((cv1) obj3), (Object) ((eq1) obj), (Object) tLObject, (Object) ((rm1) obj2), this.b, (byte) 7));
+                hl.d3(new fd7((Object) ((cv1) obj3), (Object) ((eq1) obj), (Object) tLObject, (Object) ((rm1) obj2), this.b, (byte) 7));
                 return;
             case 2:
-                gl.d3(new k9a((y92) obj3, (TLRPC.TL_channels_toggleUsername) obj, tLObject, (TLRPC.TL_username) obj2, this.b, tL_error));
+                hl.d3(new qaa((z92) obj3, (TLRPC.TL_channels_toggleUsername) obj, tLObject, (TLRPC.TL_username) obj2, this.b, tL_error));
                 return;
             case 3:
-                gl.d3(new k9a((s13) obj3, tLObject, (d51) obj, this.b, (HashSet) obj2, tL_error));
+                hl.d3(new qaa((t13) obj3, tLObject, (d51) obj, this.b, (HashSet) obj2, tL_error));
                 return;
             case 4:
-                gl.d3(new dc7((ow3) obj3, tLObject, this.b, (TLRPC.TL_messages_getInlineBotResults) obj, (String) obj2, (byte) 11));
+                hl.d3(new fd7((rw3) obj3, tLObject, this.b, (TLRPC.TL_messages_getInlineBotResults) obj, (String) obj2, (byte) 11));
                 return;
             case 5:
-                gl.d3(new dc7((f24) obj3, (String) obj, this.b, (String) obj2, tLObject, (byte) 12));
+                hl.d3(new fd7((i24) obj3, (String) obj, this.b, (String) obj2, tLObject, (byte) 12));
                 return;
             case 6:
-                gl.d3(new dc7((z84) obj3, tLObject, (TLRPC.TL_textWithEntities) obj, this.b, (hd) obj2, (byte) 13));
+                hl.d3(new fd7((b94) obj3, tLObject, (TLRPC.TL_textWithEntities) obj, this.b, (id) obj2, (byte) 13));
                 return;
             default:
-                gl.d3(new k9a((KeyEvent.Callback) ((kxa) obj3), tL_error, (Object) ((p55) obj2), (Object) ((TwoStepVerificationActivity) obj), this.b, tLObject, (byte) 13));
+                hl.d3(new qaa((KeyEvent.Callback) ((sya) obj3), tL_error, (Object) ((s65) obj2), (Object) ((TwoStepVerificationActivity) obj), this.b, tLObject, (byte) 13));
                 return;
         }
     }
 
-    public ui1(kxa kxaVar, p55 p55Var, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
+    public ui1(sya syaVar, s65 s65Var, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
         this.a = (byte) 7;
-        this.c = kxaVar;
-        this.e = p55Var;
+        this.c = syaVar;
+        this.e = s65Var;
         this.d = twoStepVerificationActivity;
         this.b = z;
     }

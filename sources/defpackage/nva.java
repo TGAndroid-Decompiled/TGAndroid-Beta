@@ -1,101 +1,103 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.text.TextUtils;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class nva extends xga {
-    public final kxa U2;
+public final class nva implements Runnable {
+    public final byte a;
+    public final sya b;
+    public final String c;
 
-    public nva(kxa kxaVar, Context context, String str, String str2, kqb kqbVar) {
-        super(context, null, null, str, null, false, str2, null, false, false, true, null, kqbVar);
-        this.U2 = kxaVar;
-        this.V1 = true;
+    public nva(sya syaVar, String str, byte b) {
+        this.a = b;
+        this.b = syaVar;
+        this.c = str;
     }
 
     @Override
-    public final void M0(ej6 ej6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        String str;
-        if (z) {
-            e31 j = j();
-            if (ej6Var.m() == 1) {
-                long j2 = ej6Var.j(0);
-                if (j2 == pdc.h(this.a).n) {
-                    w21 G = j.G(2131624187, 5000, gl.T2(sc6.a0(null, null, 2131748632, new Object[0])));
-                    G.s = false;
-                    G.u = true;
-                    G.j();
-                } else {
-                    int i2 = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
-                    int i3 = this.a;
-                    if (i2 < 0) {
-                        TLRPC.Chat M0 = ce7.s1(i3).M0(Long.valueOf(-j2));
-                        if (tL_forumTopic != null) {
-                            str = tL_forumTopic.title;
-                        } else {
-                            str = M0.title;
-                        }
-                        w21 G2 = j.G(2131624029, 5000, gl.T2(sc6.a0(null, null, 2131748636, str)));
-                        G2.s = false;
-                        G2.u = true;
-                        G2.j();
-                    } else {
-                        w21 G3 = j.G(2131624029, 5000, gl.T2(sc6.a0(null, null, 2131748636, ce7.s1(i3).X1(Long.valueOf(j2)).first_name)));
-                        G3.s = false;
-                        G3.u = true;
-                        G3.j();
-                    }
-                }
-            } else {
-                w21 Q = j.Q(2131624029, 36, gl.T2(sc6.G(ej6Var.m(), "LinkSharedToManyChats", Integer.valueOf(ej6Var.m()))));
-                Q.s = false;
-                Q.u = true;
-                Q.j();
-            }
-            try {
-                this.c.performHapticFeedback(3);
-            } catch (Exception unused) {
-            }
-        }
-    }
-
-    @Override
-    public final void N0(View view) {
-        ceb cebVar;
-        LaunchActivity launchActivity = LaunchActivity.H1;
-        if (launchActivity != null) {
-            if (view instanceof aha) {
-                cebVar = eeb.b((aha) view);
-            } else {
-                cebVar = null;
-            }
-            ArrayList arrayList = new ArrayList();
-            kxa kxaVar = this.U2;
-            y57 y57Var = kxaVar.C2;
-            if (y57Var != null) {
-                arrayList.add(y57Var);
-            } else if (kxaVar.s1() instanceof TL_stars.TL_starGiftUnique) {
-                long e = pdc.h(kxaVar.a).e();
-                TLRPC.TL_messageService tL_messageService = new TLRPC.TL_messageService();
-                tL_messageService.peer_id = ce7.s1(kxaVar.a).y1(e);
-                tL_messageService.from_id = ce7.s1(kxaVar.a).y1(e);
-                tL_messageService.date = ConnectionsManager.getInstance(kxaVar.a).getCurrentTime();
-                TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = new TLRPC.TL_messageActionStarGiftUnique();
-                tL_messageActionStarGiftUnique.gift = (TL_stars.TL_starGiftUnique) kxaVar.s1();
-                tL_messageActionStarGiftUnique.upgrade = true;
-                tL_messageService.action = tL_messageActionStarGiftUnique;
-                y57 y57Var2 = new y57(kxaVar.a, tL_messageService, false, false);
-                y57Var2.K5();
-                arrayList.add(y57Var2);
-            } else {
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                sya syaVar = this.b;
+                String str = this.c;
+                Context context = syaVar.getContext();
+                n01.w(context, ef7.s1(syaVar.a).l4.P1.f + str, false);
                 return;
-            }
-            jeb D = jeb.D(launchActivity, kxaVar.a);
-            D.S = new bu1(kxaVar, D, view, (byte) 1);
-            D.U(cebVar, rab.x(arrayList));
+            case 1:
+                sya syaVar2 = this.b;
+                String str2 = this.c;
+                Context context2 = syaVar2.getContext();
+                n01.w(context2, ef7.s1(syaVar2.a).l4.P1.f + str2, false);
+                return;
+            case 2:
+                sya syaVar3 = this.b;
+                String str3 = this.c;
+                Context context3 = syaVar3.getContext();
+                n01.w(context3, ef7.s1(syaVar3.a).l4.P1.f + str3, false);
+                return;
+            case 3:
+                sya syaVar4 = this.b;
+                String str4 = this.c;
+                Context context4 = syaVar4.getContext();
+                n01.w(context4, ef7.s1(syaVar4.a).l4.P1.f + str4, false);
+                return;
+            case 4:
+                sya syaVar5 = this.b;
+                String str5 = this.c;
+                long j = syaVar5.S1;
+                syaVar5.f2.setLoading(false);
+                if (!TextUtils.isEmpty(str5)) {
+                    syaVar5.dismiss();
+                    e Q = LaunchActivity.Q();
+                    if (Q != null) {
+                        if (Q instanceof cv1) {
+                            cv1 cv1Var = (cv1) Q;
+                            if (cv1Var.a() == j) {
+                                e31.b0(cv1Var).I(2131624034, xd6.M0(2131744745, null), hl.T2(xd6.a0(null, null, 2131744743, ig3.s(j)))).k(true);
+                                return;
+                            }
+                        }
+                        lq7 f = lq7.f(syaVar5.a);
+                        Long valueOf = Long.valueOf(j);
+                        Boolean bool = Boolean.FALSE;
+                        f.k(6, valueOf, bool);
+                        lq7.f(syaVar5.a).k(5, Long.valueOf(j), bool);
+                        cv1 fa = cv1.fa(j);
+                        fa.whenFullyVisible(new yaa(syaVar5, fa, (byte) 21));
+                        Q.presentFragment(fa);
+                        return;
+                    }
+                    return;
+                }
+                syaVar5.A2(0, true, null);
+                return;
+            case 5:
+                sya syaVar6 = this.b;
+                hl.g(this.c);
+                w21 k = syaVar6.j().k(false);
+                k.u = true;
+                k.j();
+                return;
+            case 6:
+                sya syaVar7 = this.b;
+                String str6 = this.c;
+                syaVar7.dismiss();
+                Context context5 = syaVar7.getContext();
+                n01.u(context5, "https://" + ef7.s1(syaVar7.a).N2 + "/" + str6);
+                return;
+            case 7:
+                sya syaVar8 = this.b;
+                String str7 = this.c;
+                Context context6 = syaVar8.getContext();
+                n01.w(context6, ef7.s1(syaVar8.a).l4.P1.f + str7, false);
+                return;
+            default:
+                sya syaVar9 = this.b;
+                String str8 = this.c;
+                Context context7 = syaVar9.getContext();
+                n01.w(context7, ef7.s1(syaVar9.a).l4.P1.f + str8, false);
+                return;
         }
     }
 }

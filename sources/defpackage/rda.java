@@ -1,54 +1,27 @@
 package defpackage;
+public final class rda {
+    public static final double f = Math.random();
+    public static final int g = 0;
+    public final mj4 a;
+    public final vj4 b;
+    public final uea c;
+    public final j54 d;
+    public final xx2 e;
 
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.SortedSet;
-public final class rda extends qda implements SortedSet {
-    @Override
-    public final Comparator comparator() {
-        return ((SortedSet) this.a).comparator();
+    public rda(mj4 mj4Var, vj4 vj4Var, uea ueaVar, j54 j54Var, xx2 xx2Var) {
+        mj4Var.getClass();
+        vj4Var.getClass();
+        ueaVar.getClass();
+        j54Var.getClass();
+        xx2Var.getClass();
+        this.a = mj4Var;
+        this.b = vj4Var;
+        this.c = ueaVar;
+        this.d = j54Var;
+        this.e = xx2Var;
     }
 
-    @Override
-    public final Object first() {
-        Iterator it = this.a.iterator();
-        it.getClass();
-        rl8 rl8Var = this.b;
-        rl8Var.getClass();
-        while (it.hasNext()) {
-            Object next = it.next();
-            if (rl8Var.apply(next)) {
-                return next;
-            }
-        }
-        kr5.n();
-        return null;
-    }
-
-    @Override
-    public final SortedSet headSet(Object obj) {
-        return new qda(((SortedSet) this.a).headSet(obj), this.b);
-    }
-
-    @Override
-    public final Object last() {
-        SortedSet sortedSet = (SortedSet) this.a;
-        while (true) {
-            Object last = sortedSet.last();
-            if (this.b.apply(last)) {
-                return last;
-            }
-            sortedSet = sortedSet.headSet(last);
-        }
-    }
-
-    @Override
-    public final SortedSet subSet(Object obj, Object obj2) {
-        return new qda(((SortedSet) this.a).subSet(obj, obj2), this.b);
-    }
-
-    @Override
-    public final SortedSet tailSet(Object obj) {
-        return new qda(((SortedSet) this.a).tailSet(obj), this.b);
+    public final java.lang.Object a(defpackage.lx2 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rda.a(lx2):java.lang.Object");
     }
 }

@@ -1,43 +1,32 @@
 package defpackage;
-public final class rfc {
-    public float a;
-    public float b;
-    public float c;
 
-    public rfc(float f) {
-        d(f);
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class rfc extends c4 {
+    public static final Parcelable.Creator<rfc> CREATOR = new rid((byte) 20);
+    public final boolean a;
+
+    public rfc(boolean z) {
+        this.a = z;
     }
 
-    public final boolean a(float f) {
-        float f2 = this.b;
-        float A = me4.A(this.c, f2, f, f2);
-        if (this.a != A) {
-            this.a = A;
-            return true;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof rfc) || this.a != ((rfc) obj).a) {
+            return false;
         }
-        return false;
+        return true;
     }
 
-    public final boolean b(float f) {
-        if (this.c != f) {
-            return true;
-        }
-        return false;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
     }
 
-    public final void c(boolean z) {
-        if (z) {
-            float f = this.c;
-            this.a = f;
-            this.b = f;
-            return;
-        }
-        this.b = this.a;
-    }
-
-    public final void d(float f) {
-        this.b = f;
-        this.c = f;
-        this.a = f;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        u2f.s(parcel, r);
     }
 }

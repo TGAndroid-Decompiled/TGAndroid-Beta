@@ -1,61 +1,66 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class yka extends ye8 {
-    public final zka a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class yka extends AnimatorListenerAdapter {
+    public final byte a;
+    public final yma b;
 
-    public yka(zka zkaVar) {
-        this.a = zkaVar;
+    public yka(yma ymaVar, byte b) {
+        this.a = b;
+        this.b = ymaVar;
     }
 
     @Override
-    public final boolean K() {
-        return true;
-    }
-
-    @Override
-    public final ff8 M(y57 y57Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        ImageReceiver imageReceiver;
-        ec2 ec2Var;
-        y57 messageObject;
-        bla blaVar = this.a.c;
-        xia xiaVar = blaVar.r;
-        if (xiaVar != null) {
-            int childCount = xiaVar.getChildCount();
-            for (int i2 = 0; i2 < childCount; i2++) {
-                View childAt = blaVar.r.getChildAt(i2);
-                if ((childAt instanceof ec2) && y57Var != null && (messageObject = (ec2Var = (ec2) childAt).getMessageObject()) != null && messageObject.e1() == y57Var.e1()) {
-                    ArrayList arrayList = messageObject.s0;
-                    if (arrayList != null && i >= 0 && i < arrayList.size()) {
-                        imageReceiver = ec2Var.V1(((Integer) messageObject.s0.get(i)).intValue());
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        yma ymaVar = this.b;
+        switch (b) {
+            case 0:
+                ymaVar.O0 = null;
+                return;
+            default:
+                r7 r7Var = ymaVar.q0;
+                ymaVar.i1 = null;
+                boolean z = ymaVar.l1;
+                tla[] tlaVarArr = ymaVar.n0;
+                int i = 4;
+                if (z) {
+                    tlaVarArr[1].setVisibility(8);
+                    if (r7Var != null && !ymaVar.q()) {
+                        if (ymaVar.s0()) {
+                            i = 8;
+                        }
+                        ymaVar.setSearchItemVisibility(i);
+                        ymaVar.r0 = 0.0f;
                     } else {
-                        imageReceiver = ec2Var.V1(i);
+                        ymaVar.r0 = ymaVar.V(0.0f);
+                        ymaVar.K1(0.0f);
                     }
+                    ymaVar.G1(false);
+                    ymaVar.A0 = (byte) 0;
                 } else {
-                    imageReceiver = null;
-                }
-                if (imageReceiver != null) {
-                    int[] iArr = new int[2];
-                    childAt.getLocationInWindow(iArr);
-                    ff8 ff8Var = new ff8();
-                    ff8Var.b = iArr[0];
-                    ff8Var.c = childAt.getPaddingTop() + iArr[1];
-                    ff8Var.d = blaVar.r;
-                    ff8Var.m = null;
-                    ff8Var.a = imageReceiver;
-                    if (z) {
-                        ff8Var.e = imageReceiver.p();
+                    tla tlaVar = tlaVarArr[0];
+                    tlaVarArr[0] = tlaVarArr[1];
+                    tlaVarArr[1] = tlaVar;
+                    tlaVar.setVisibility(8);
+                    if (r7Var != null && ymaVar.A0 == 2) {
+                        if (ymaVar.s0()) {
+                            i = 8;
+                        }
+                        ymaVar.setSearchItemVisibility(i);
                     }
-                    ff8Var.h = imageReceiver.z();
-                    ff8Var.j = 0;
-                    ff8Var.i = 0;
-                    return ff8Var;
+                    ymaVar.A0 = (byte) 0;
+                    ymaVar.g1(1.0f, tlaVarArr[0].F);
+                    ymaVar.S0();
+                    ymaVar.q1();
                 }
-            }
+                ymaVar.j1 = false;
+                ymaVar.B1 = false;
+                ymaVar.A1 = false;
+                ymaVar.setHeaderEnabled(true);
+                ymaVar.L0.setEnabled(true);
+                return;
         }
-        return null;
     }
 }

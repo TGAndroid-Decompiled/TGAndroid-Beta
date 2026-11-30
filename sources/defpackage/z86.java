@@ -1,130 +1,108 @@
 package defpackage;
 
-import android.content.res.Resources;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.animation.AccelerateInterpolator;
-import android.view.animation.AnimationUtils;
-public final class z86 implements View.OnTouchListener {
-    public static final int H = ViewConfiguration.getTapTimeout();
-    public boolean E;
-    public boolean F;
-    public final fs3 G;
-    public final p70 a;
-    public final AccelerateInterpolator b;
-    public final fs3 c;
-    public p1 d;
-    public final float[] e;
-    public final float[] f;
-    public final int h;
-    public final float[] n;
-    public final float[] r;
-    public final float[] s;
-    public boolean w;
-    public boolean x;
-    public boolean y;
+import java.util.List;
+public final class z86 implements hca {
+    public final hca a;
+    public final hca b;
 
-    public z86(fs3 fs3Var) {
-        ?? obj = new Object();
-        obj.d = Long.MIN_VALUE;
-        obj.f = -1L;
-        obj.e = 0L;
-        this.a = obj;
-        this.b = new AccelerateInterpolator();
-        float[] fArr = {0.0f, 0.0f};
-        this.e = fArr;
-        float[] fArr2 = {Float.MAX_VALUE, Float.MAX_VALUE};
-        this.f = fArr2;
-        float[] fArr3 = {0.0f, 0.0f};
-        this.n = fArr3;
-        float[] fArr4 = {0.0f, 0.0f};
-        this.r = fArr4;
-        float[] fArr5 = {Float.MAX_VALUE, Float.MAX_VALUE};
-        this.s = fArr5;
-        this.c = fs3Var;
-        float f = Resources.getSystem().getDisplayMetrics().density;
-        float f2 = ((int) ((1575.0f * f) + 0.5f)) / 1000.0f;
-        fArr5[0] = f2;
-        fArr5[1] = f2;
-        float f3 = ((int) ((f * 315.0f) + 0.5f)) / 1000.0f;
-        fArr4[0] = f3;
-        fArr4[1] = f3;
-        fArr2[0] = Float.MAX_VALUE;
-        fArr2[1] = Float.MAX_VALUE;
-        fArr[0] = 0.2f;
-        fArr[1] = 0.2f;
-        fArr3[0] = 0.001f;
-        fArr3[1] = 0.001f;
-        this.h = H;
-        obj.a = (short) 500;
-        obj.b = (short) 500;
-        this.G = fs3Var;
+    public z86(hca hcaVar, hca hcaVar2) {
+        hcaVar.getClass();
+        hcaVar2.getClass();
+        this.a = hcaVar;
+        this.b = hcaVar2;
     }
 
-    public static float b(float f, float f2, float f3) {
-        if (f > f3) {
-            return f3;
-        }
-        if (f < f2) {
-            return f2;
-        }
-        return f;
+    @Override
+    public final String a() {
+        return "kotlin.collections.LinkedHashMap";
     }
 
-    public final float a(float r4, float r5, float r6, int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.z86.a(float, float, float, int):float");
-    }
-
-    public final float c(float f, float f2) {
-        if (f2 != 0.0f && f < f2) {
-            if (f >= 0.0f) {
-                return 1.0f - (f / f2);
-            }
-            if (this.E) {
-                return 1.0f;
-            }
-        }
-        return 0.0f;
-    }
-
-    public final void d() {
-        short s = 0;
-        if (this.x) {
-            this.E = false;
-            return;
-        }
-        long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
-        p70 p70Var = this.a;
-        int i = (int) (currentAnimationTimeMillis - p70Var.d);
-        short s2 = p70Var.b;
-        if (i > s2) {
-            s = s2;
-        } else if (i >= 0) {
-            s = i;
-        }
-        p70Var.h = s;
-        p70Var.g = p70Var.a(currentAnimationTimeMillis);
-        p70Var.f = currentAnimationTimeMillis;
-    }
-
-    public final boolean e() {
-        fs3 fs3Var;
-        int count;
-        float f = this.a.c;
-        int abs = (int) (f / Math.abs(f));
-        if (abs != 0 && (count = (fs3Var = this.G).getCount()) != 0) {
-            int childCount = fs3Var.getChildCount();
-            int firstVisiblePosition = fs3Var.getFirstVisiblePosition();
-            int i = firstVisiblePosition + childCount;
-            if (abs <= 0 ? !(abs >= 0 || (firstVisiblePosition <= 0 && fs3Var.getChildAt(0).getTop() >= 0)) : !(i >= count && fs3Var.getChildAt(childCount - 1).getBottom() <= fs3Var.getHeight())) {
-                return true;
-            }
-        }
+    @Override
+    public final boolean c() {
         return false;
     }
 
     @Override
-    public final boolean onTouch(android.view.View r8, android.view.MotionEvent r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.z86.onTouch(android.view.View, android.view.MotionEvent):boolean");
+    public final int d(String str) {
+        str.getClass();
+        Integer b = ihb.b(str);
+        if (b != null) {
+            return b.intValue();
+        }
+        wd6.i(str.concat(" is not a valid map index"));
+        return 0;
+    }
+
+    @Override
+    public final g3f e() {
+        return rhb.d;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof z86) {
+                z86 z86Var = (z86) obj;
+                if (!xt5.a(this.a, z86Var.a) || !xt5.a(this.b, z86Var.b)) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final int f() {
+        return 2;
+    }
+
+    @Override
+    public final String g(int i) {
+        return String.valueOf(i);
+    }
+
+    @Override
+    public final List getAnnotations() {
+        return j34.a;
+    }
+
+    @Override
+    public final List h(int i) {
+        if (i >= 0) {
+            return j34.a;
+        }
+        qja.h(se4.o(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
+        return null;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + ((this.a.hashCode() + 710441009) * 31);
+    }
+
+    @Override
+    public final hca i(int i) {
+        if (i >= 0) {
+            int i2 = i % 2;
+            if (i2 != 0) {
+                if (i2 == 1) {
+                    return this.b;
+                }
+                llb.g("Unreached");
+                return null;
+            }
+            return this.a;
+        }
+        qja.h(se4.o(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
+        return null;
+    }
+
+    @Override
+    public final boolean isInline() {
+        return false;
+    }
+
+    public final String toString() {
+        return "kotlin.collections.LinkedHashMap(" + this.a + ", " + this.b + ')';
     }
 }

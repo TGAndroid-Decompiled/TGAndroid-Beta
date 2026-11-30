@@ -1,81 +1,77 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public abstract class s65 extends r65 {
-    public final ArrayList Q;
-    public boolean R;
+import java.util.Arrays;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class s65 implements ngc {
+    public final byte a = 0;
+    public final boolean b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public s65(boolean z) {
-        super(1000, z);
-        this.Q = new ArrayList(4);
-        this.R = true;
-    }
-
-    public boolean A1(View view) {
-        return false;
-    }
-
-    @Override
-    public final void Y0(defpackage.wh2 r22, defpackage.ka9 r23, defpackage.y56 r24, defpackage.x56 r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.s65.Y0(wh2, ka9, y56, x56):void");
+    public s65(a75 a75Var, w65 w65Var, c55 c55Var, boolean z, u45 u45Var) {
+        this.c = a75Var;
+        this.d = w65Var;
+        this.e = c55Var;
+        this.b = z;
+        this.f = u45Var;
     }
 
     @Override
-    public final void d1(wh2 wh2Var, int i, int i2) {
-        if (i >= 0) {
-            int r = r();
-            if (this.v) {
-                int i3 = r - 1;
-                for (int i4 = i3; i4 >= 0; i4--) {
-                    View q = q(i4);
-                    if (q.getBottom() + ((ViewGroup.MarginLayoutParams) ((z99) q.getLayoutParams())).bottomMargin <= i) {
-                        if (q.getHeight() + q.getTop() <= i) {
-                        }
-                    }
-                    c1(wh2Var, i3, i4);
+    public final void a(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
+        Object obj5 = this.c;
+        switch (b) {
+            case 0:
+                a75 a75Var = (a75) obj5;
+                w65 w65Var = (w65) obj4;
+                c55 c55Var = (c55) obj3;
+                u45 u45Var = (u45) obj2;
+                byte[] bArr = (byte[]) obj;
+                if (!a75Var.i(w65Var) && a75Var.A(w65Var)) {
+                    TL_wallet.tonConnectClaimRequest tonconnectclaimrequest = new TL_wallet.tonConnectClaimRequest();
+                    tonconnectclaimrequest.session_id = w65Var.a.id;
+                    tonconnectclaimrequest.msg_id = w65Var.b;
+                    tonconnectclaimrequest.app_request_id = w65Var.d;
+                    boolean z = this.b;
+                    tonconnectclaimrequest.declined = z;
+                    tonconnectclaimrequest.challenge_answer = bArr;
+                    a75Var.f.sendRequestTyped(tonconnectclaimrequest, new ic((byte) 0), new r65(a75Var, bArr, w65Var, c55Var, z, u45Var));
                     return;
                 }
-                return;
-            }
-            for (int i5 = 0; i5 < r; i5++) {
-                View q2 = q(i5);
-                if (q2.getBottom() + ((ViewGroup.MarginLayoutParams) ((z99) q2.getLayoutParams())).bottomMargin <= i) {
-                    if (q2.getHeight() + q2.getTop() <= i) {
-                    }
+                if (bArr != null) {
+                    Arrays.fill(bArr, (byte) 0);
                 }
-                c1(wh2Var, 0, i5);
+                c55Var.a("Request expired or wallet changed");
                 return;
-            }
+            default:
+                sya syaVar = (sya) obj5;
+                m01 m01Var = (m01) obj4;
+                Runnable runnable = (Runnable) obj3;
+                id idVar = (id) obj2;
+                if (((Boolean) obj).booleanValue()) {
+                    wec h = wec.h(syaVar.a);
+                    h.y = null;
+                    h.u(false);
+                    syaVar.a2(this.b, m01Var, runnable);
+                    return;
+                }
+                m01Var.c(false);
+                idVar.dismiss();
+                runnable.run();
+                return;
         }
     }
 
-    @Override
-    public final boolean e() {
-        return this.R;
+    public s65(sya syaVar, boolean z, m01 m01Var, Runnable runnable, id idVar) {
+        this.c = syaVar;
+        this.b = z;
+        this.d = m01Var;
+        this.e = runnable;
+        this.f = idVar;
     }
-
-    @Override
-    public final int[] p1(int i, int i2, int[] iArr) {
-        if (iArr == null || iArr.length != i + 1 || iArr[iArr.length - 1] != i2) {
-            iArr = new int[i + 1];
-        }
-        iArr[0] = 0;
-        for (int i3 = 1; i3 <= i; i3++) {
-            iArr[i3] = (int) Math.ceil((i3 / i) * i2);
-        }
-        return iArr;
-    }
-
-    @Override
-    public final void v1(int i, View view, boolean z) {
-        q65 q65Var = (q65) view.getLayoutParams();
-        Rect rect = q65Var.b;
-        int i2 = rect.top + rect.bottom + ((ViewGroup.MarginLayoutParams) q65Var).topMargin + ((ViewGroup.MarginLayoutParams) q65Var).bottomMargin;
-        w1(y99.s(false, this.K[q65Var.f], i, rect.left + rect.right + ((ViewGroup.MarginLayoutParams) q65Var).leftMargin + ((ViewGroup.MarginLayoutParams) q65Var).rightMargin, ((ViewGroup.MarginLayoutParams) q65Var).width), y99.s(true, this.q.k(), this.l, i2, ((ViewGroup.MarginLayoutParams) q65Var).height), view, z);
-    }
-
-    public abstract boolean z1(int i);
 }

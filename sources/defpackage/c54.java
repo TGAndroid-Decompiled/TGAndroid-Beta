@@ -1,48 +1,47 @@
 package defpackage;
 
-import java.util.UUID;
-public final class c54 implements tr3 {
-    public final sr3 a;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Locale;
+public enum c54 implements Parcelable {
+    NOT_SUPPORTED_ERR(9),
+    INVALID_STATE_ERR(11),
+    SECURITY_ERR(18),
+    NETWORK_ERR(19),
+    ABORT_ERR(20),
+    TIMEOUT_ERR(23),
+    ENCODING_ERR(27),
+    UNKNOWN_ERR(28),
+    CONSTRAINT_ERR(29),
+    DATA_ERR(30),
+    NOT_ALLOWED_ERR(35),
+    ATTESTATION_NOT_PRIVATE_ERR(36);
+    
+    public static final Parcelable.Creator<c54> CREATOR = new cpf((byte) 7);
+    public final byte a;
 
-    public c54(sr3 sr3Var) {
-        this.a = sr3Var;
+    c54(int i) {
+        this.a = i;
+    }
+
+    public static c54 a(int i) {
+        c54[] values;
+        for (c54 c54Var : values()) {
+            if (i == c54Var.a) {
+                return c54Var;
+            }
+        }
+        Locale locale = Locale.US;
+        throw new Exception(se4.o(i, "Error code ", " is not supported"));
     }
 
     @Override
-    public final UUID a() {
-        return p51.b;
+    public final int describeContents() {
+        return 0;
     }
 
     @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final int e() {
-        return 1;
-    }
-
-    @Override
-    public final boolean f(String str) {
-        return false;
-    }
-
-    @Override
-    public final sr3 g() {
-        return this.a;
-    }
-
-    @Override
-    public final ls4 h() {
-        return null;
-    }
-
-    @Override
-    public final void c(wr3 wr3Var) {
-    }
-
-    @Override
-    public final void d(wr3 wr3Var) {
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
     }
 }

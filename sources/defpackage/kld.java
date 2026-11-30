@@ -1,11 +1,83 @@
 package defpackage;
-public abstract class kld {
-    public static final j94 a;
-    public static final j94[] b;
 
-    static {
-        j94 j94Var = new j94("moduleinstall", 7L);
-        a = j94Var;
-        b = new j94[]{j94Var};
+import java.util.ListIterator;
+public final class kld extends tdc implements ListIterator {
+    public final int b;
+    public int c;
+    public final vld d;
+
+    public kld(vld vldVar, int i) {
+        super((byte) 8);
+        int size = vldVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = vldVar;
+            return;
+        }
+        js3.g(udf.c(i, size, "index"));
+        throw null;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        d85.m();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        d85.m();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

@@ -1,57 +1,127 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class wa extends sac {
-    public static final int b = 0;
+public final class wa extends odc {
+    public final byte n3 = 3;
+    public final Object o3;
 
-    static {
-        sac.h(new sac());
+    public wa(Context context, int i, wl8 wl8Var, kx8 kx8Var, kx8 kx8Var2, trb trbVar, wja wjaVar) {
+        super(context, i, 0, false, wl8Var, kx8Var, kx8Var2, trbVar, 3, 1);
+        this.o3 = wjaVar;
     }
 
     @Override
-    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+    public final boolean H0(float f) {
         int i;
-        xa xaVar = (xa) view;
-        if (tacVar.H == null) {
-            xaVar.setAsShowMore((eb) tacVar.I);
-            return;
+        switch (this.n3) {
+            case 1:
+                s12 s12Var = ((c22) this.o3).b;
+                int M = hl.M(30.0f) + s12Var.Y3[0];
+                if (!s12Var.a2) {
+                    i = hl.m;
+                } else {
+                    i = 0;
+                }
+                if (f < M + i) {
+                    return false;
+                }
+                return true;
+            default:
+                return super.H0(f);
         }
-        int i2 = tacVar.A;
-        String charSequence = tacVar.m.toString();
-        View.OnClickListener onClickListener = tacVar.E;
-        eb ebVar = (eb) tacVar.I;
-        ImageView imageView = xaVar.a;
-        imageView.setVisibility(0);
-        int i3 = ebVar.G;
-        int i4 = ebVar.I;
-        TextView textView = xaVar.b;
-        textView.setTextColor(i4);
-        int p1 = pqb.p1(0.6f, i4);
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        imageView.setColorFilter(new PorterDuffColorFilter(p1, mode));
-        ImageView imageView2 = xaVar.c;
-        imageView2.setColorFilter(new PorterDuffColorFilter(pqb.p1(0.6f, i4), mode));
-        imageView2.setBackground(pqb.Z(0, pqb.p1(0.15f, i4), gl.M(4.0f), gl.M(4.0f)));
-        if (i2 == 0) {
-            i = 2131232102;
-        } else {
-            i = 2131232362;
-        }
-        imageView.setImageResource(i);
-        textView.setText(charSequence);
-        imageView2.setOnClickListener(onClickListener);
-        xaVar.d.setColor(pqb.p1(0.1f, ebVar.I));
-        xaVar.e = z;
-        xaVar.setWillNotDraw(!z);
     }
 
     @Override
-    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
-        return new xa(context);
+    public final void I1() {
+        switch (this.n3) {
+            case 1:
+                c22 c22Var = (c22) this.o3;
+                c22Var.b.I1(c22Var, 0);
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void N1() {
+        switch (this.n3) {
+            case 2:
+                hl.e0(((meb) this.o3).b, new uk7(this, (byte) 2));
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final Integer Z0(int i) {
+        switch (this.n3) {
+            case 2:
+                return 0;
+            default:
+                return super.Z0(i);
+        }
+    }
+
+    @Override
+    public final void o0(int i) {
+        db dbVar;
+        switch (this.n3) {
+            case 0:
+                if (!canScrollVertically(1) && (dbVar = ((fb) this.o3).E) != null && dbVar.h) {
+                    dbVar.d();
+                    return;
+                }
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        byte b = this.n3;
+        Object obj = this.o3;
+        switch (b) {
+            case 1:
+                super.onLayout(z, i, i2, i3, i4);
+                c22 c22Var = (c22) obj;
+                c22Var.b.I1(c22Var, 0);
+                return;
+            case 2:
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+            case 3:
+                super.onLayout(z, i, i2, i3, i4);
+                ((wja) obj).p();
+                return;
+            case 4:
+                super.onLayout(z, i, i2, i3, i4);
+                ((ldc) obj).c = -1;
+                return;
+        }
+    }
+
+    public wa(meb mebVar, Activity activity, int i, tl7 tl7Var, fp6 fp6Var, j63 j63Var) {
+        super(activity, i, 0, false, tl7Var, fp6Var, null, j63Var, -1, 0);
+        this.o3 = mebVar;
+    }
+
+    public wa(fb fbVar, Activity activity, int i, c cVar, ua uaVar, xm5 xm5Var) {
+        super(activity, i, 0, false, cVar, uaVar, null, xm5Var);
+        this.o3 = fbVar;
+    }
+
+    public wa(c22 c22Var, Context context, int i, c cVar, w12 w12Var, w12 w12Var2, trb trbVar) {
+        super(context, i, 0, false, cVar, w12Var, w12Var2, trbVar);
+        this.o3 = c22Var;
+    }
+
+    public wa(ldc ldcVar, ldc ldcVar2, b8b b8bVar, kdc kdcVar, kdc kdcVar2) {
+        super(ldcVar2, b8bVar, kdcVar, kdcVar2);
+        this.o3 = ldcVar;
     }
 }

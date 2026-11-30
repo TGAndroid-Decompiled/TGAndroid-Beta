@@ -1,32 +1,38 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.p;
-public final class h48 implements x48 {
-    public final p a;
+public final class h48 implements zac {
+    public final byte a;
+    public final int b;
+    public final ogc c;
+    public final nu0 d;
+    public final m48 e;
+    public final igc f;
+    public final boolean h;
+    public final boolean n;
+    public final o34 r;
 
-    public h48(p pVar) {
-        this.a = pVar;
+    public h48(int i, ogc ogcVar, nu0 nu0Var, m48 m48Var, igc igcVar, boolean z, boolean z2, o34 o34Var, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = ogcVar;
+        this.d = nu0Var;
+        this.e = m48Var;
+        this.f = igcVar;
+        this.h = z;
+        this.n = z2;
+        this.r = o34Var;
     }
 
     @Override
-    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
-        return false;
-    }
-
-    @Override
-    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
-        p pVar = this.a;
-        pVar.J0 = tL_payments_validateRequestedInfo;
-        pVar.G0(tL_payments_validateRequestedInfo.info);
-    }
-
-    @Override
-    public final void b() {
-    }
-
-    @Override
-    public final void a(TL_account.Password password) {
+    public final void g(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
+        switch (this.a) {
+            case 0:
+                n48.a(this.b, this.c, this.d, tL_inputCheckPasswordSRP, this.e, this.f, this.h, this.n, this.r);
+                return;
+            default:
+                n48.a(this.b, this.c, this.d, tL_inputCheckPasswordSRP, this.e, this.f, this.h, this.n, this.r);
+                return;
+        }
     }
 }

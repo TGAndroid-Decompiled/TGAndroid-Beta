@@ -1,20 +1,34 @@
 package defpackage;
-public abstract class ora implements ah7 {
-    @Override
-    public final ip4 a() {
-        return null;
+
+import android.content.Context;
+import android.util.DisplayMetrics;
+import android.view.View;
+public final class ora extends f76 {
+    public final vuc r;
+
+    public ora(vuc vucVar, Context context) {
+        super(context);
+        this.r = vucVar;
     }
 
     @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public String toString() {
-        return "SCTE-35 splice command: type=".concat(getClass().getSimpleName());
+    public final void g(View view, pb9 pb9Var) {
+        wa waVar = this.r.a;
+        if (waVar != null) {
+            fb9 layoutManager = waVar.getLayoutManager();
+            layoutManager.getClass();
+            int[] iArr = {0, fb9.y(view) - layoutManager.E()};
+            int i = iArr[0];
+            int i2 = iArr[1];
+            int m = m(Math.max(Math.abs(i), Math.abs(i2)));
+            if (m > 0) {
+                pb9Var.b(i, i2, m, this.j);
+            }
+        }
     }
 
     @Override
-    public final void b(pu6 pu6Var) {
+    public final float l(DisplayMetrics displayMetrics) {
+        return 100.0f / displayMetrics.densityDpi;
     }
 }

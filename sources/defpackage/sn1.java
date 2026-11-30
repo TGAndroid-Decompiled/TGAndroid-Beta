@@ -5,39 +5,39 @@ import android.view.View;
 import org.telegram.ui.PhotoViewer;
 public final class sn1 implements View.OnClickListener {
     public final byte a;
-    public final gv5 b;
+    public final jw5 b;
 
-    public sn1(gv5 gv5Var, jc jcVar) {
+    public sn1(jw5 jw5Var, kc kcVar) {
         this.a = (byte) 1;
-        this.b = gv5Var;
+        this.b = jw5Var;
     }
 
     @Override
     public final void onClick(View view) {
         byte b = this.a;
-        gv5 gv5Var = this.b;
+        jw5 jw5Var = this.b;
         switch (b) {
             case 0:
-                gv5Var.s();
+                jw5Var.s();
                 return;
             case 1:
-                if (gv5Var.O) {
-                    gv5Var.v();
+                if (jw5Var.O) {
+                    jw5Var.v();
                     return;
                 }
                 return;
             case 2:
-                Drawable[] drawableArr = PhotoViewer.d9;
-                gv5Var.s();
+                Drawable[] drawableArr = PhotoViewer.e9;
+                jw5Var.s();
                 return;
             default:
-                gv5Var.s();
+                jw5Var.s();
                 return;
         }
     }
 
-    public sn1(gv5 gv5Var, byte b) {
+    public sn1(jw5 jw5Var, byte b) {
         this.a = b;
-        this.b = gv5Var;
+        this.b = jw5Var;
     }
 }

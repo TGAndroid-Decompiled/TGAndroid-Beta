@@ -1,35 +1,58 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class t58 extends da9 {
-    public final boolean a;
-    public final z58 b;
+import org.telegram.ui.p;
+public final class t58 extends d6 {
+    public final p a;
 
-    public t58(z58 z58Var, int i) {
-        this.b = z58Var;
-        this.a = i;
+    public t58(p pVar) {
+        this.a = pVar;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        nza nzaVar;
-        z58 z58Var = this.b;
-        z58Var.h();
-        if (z58Var.L != null) {
-            if (z58Var.K != null && z58Var.b()) {
-                z58Var.K.o(false);
+    public final void b(int i) {
+        p pVar = this.a;
+        if (i == -1) {
+            if (!pVar.Q0) {
+                pVar.finishFragment();
+            }
+        } else if (i == 1 && !pVar.Q0) {
+            if (pVar.v0 != 3) {
+                hl.u1(pVar.getParentActivity().getCurrentFocus());
+            }
+            byte b = pVar.v0;
+            if (b != 0) {
+                int i2 = 0;
+                if (b != 1) {
+                    if (b != 2) {
+                        if (b != 3) {
+                            if (b == 6) {
+                                pVar.F0(false);
+                                return;
+                            }
+                            return;
+                        }
+                        pVar.Z();
+                        return;
+                    }
+                    pVar.C0();
+                    return;
+                }
+                while (true) {
+                    w59[] w59VarArr = pVar.h;
+                    if (i2 >= w59VarArr.length) {
+                        break;
+                    } else if (w59VarArr[i2].b.f) {
+                        pVar.H0 = pVar.F0.shipping_options.get(i2);
+                        break;
+                    } else {
+                        i2++;
+                    }
+                }
+                pVar.h0();
                 return;
             }
-            return;
-        }
-        g68 g68Var = z58Var.q0;
-        if (this.a) {
-            nzaVar = g68Var.c;
-        } else {
-            nzaVar = g68Var.b;
-        }
-        if (nzaVar != null && z58Var.b()) {
-            nzaVar.a();
+            pVar.I0(true);
+            pVar.E0();
         }
     }
 }

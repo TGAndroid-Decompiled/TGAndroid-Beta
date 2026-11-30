@@ -1,155 +1,136 @@
 package defpackage;
 
+import android.os.SystemClock;
 import java.util.ArrayList;
 import java.util.HashMap;
-import org.telegram.messenger.a;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
 public final class fb4 {
-    public final ya4 a;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    public int i;
-    public int k;
-    public db4 l;
-    public final ArrayList b = new ArrayList();
-    public final HashMap c = new HashMap();
-    public final uw3 d = new uw3(this, (byte) 15);
-    public int j = 100;
+    public final nb4 a;
+    public final int b;
+    public final String c;
+    public final ArrayList d = new ArrayList();
+    public final xw3 e = new xw3(this, (byte) 14);
 
-    public fb4(ya4 ya4Var) {
-        this.a = ya4Var;
+    public fb4(int i, String str) {
+        this.b = i;
+        this.c = gb4.i(i);
+        this.a = new nb4(new js3((byte) 23), str, this);
     }
 
-    public final void a(int i, int i2, ArrayList arrayList) {
-        int intValue;
-        if (i == this.k && this.f) {
-            boolean z = false;
-            this.f = false;
-            int size = arrayList.size();
-            HashMap hashMap = this.c;
-            ArrayList arrayList2 = this.b;
-            if (i2 != -1 && i2 != -2) {
-                long j = 2000;
-                if (i2 >= 0) {
-                    d(Math.max(i2 * 1000, 2000L));
-                    return;
-                }
-                if (i2 == -3) {
-                    if (size > 1) {
-                        this.j = size / 2;
-                        d(0L);
-                        return;
-                    }
-                    db4 db4Var = (db4) arrayList2.remove(0);
-                    Integer num = (Integer) hashMap.remove(Long.valueOf(db4Var.c));
-                    if (num == null) {
-                        intValue = 1;
-                    } else {
-                        intValue = num.intValue() + 1;
-                    }
-                    if (intValue < 3) {
-                        arrayList2.add(db4Var);
-                        hashMap.put(Long.valueOf(db4Var.c), Integer.valueOf(intValue));
-                    }
-                    c();
-                    this.j = 100;
-                    int size2 = arrayList2.size();
-                    int i3 = 0;
-                    while (i3 < size2) {
-                        Object obj = arrayList2.get(i3);
-                        i3++;
-                        if (!hashMap.containsKey(Long.valueOf(((db4) obj).c))) {
-                            d(0L);
-                            return;
-                        }
-                    }
-                }
-                if (i2 != -5) {
-                    this.i = Math.min(this.i + 1, 8);
-                }
-                if (i2 == -3) {
-                    z = true;
-                }
-                this.h = z;
-                if (i2 != -5) {
-                    j = 2000 << (this.i - 1);
-                }
-                d(j);
-                return;
-            }
-            arrayList2.subList(0, size).clear();
-            int size3 = arrayList.size();
-            int i4 = 0;
-            while (i4 < size3) {
-                Object obj2 = arrayList.get(i4);
-                i4++;
-                hashMap.remove(Long.valueOf(((db4) obj2).c));
-            }
-            c();
-            this.j = 100;
-            this.i = 0;
-            if (!arrayList2.isEmpty()) {
-                d(0L);
-            }
-        }
-    }
-
-    public final void b() {
-        ya4 ya4Var = this.a;
-        if (!this.e) {
-            this.e = true;
-            ArrayList arrayList = new ArrayList();
-            String[] split = a.b.getSharedPreferences("feed_events", 0).getString("outbox" + ya4Var.a, "").split("\n");
-            int length = split.length;
-            boolean z = false;
-            for (int i = 0; i < length; i++) {
-                String trim = split[i].trim();
-                if (!trim.isEmpty()) {
-                    try {
-                        boolean startsWith = trim.startsWith("~");
-                        if (startsWith) {
-                            trim = trim.substring(1);
-                        }
-                        arrayList.add(db4.a(trim));
-                        z |= startsWith;
-                    } catch (RuntimeException unused) {
-                        z = true;
-                    }
-                }
-            }
-            this.b.addAll(0, arrayList);
-            if (z) {
-                c();
-            }
-        }
-    }
-
-    public final void c() {
-        StringBuilder sb = new StringBuilder();
-        ArrayList arrayList = this.b;
+    public final void a() {
+        LinkedHashMap linkedHashMap;
+        HashMap hashMap;
+        int i;
+        int i2;
+        long j;
+        String str;
+        hl.r(this.e);
+        int elapsedRealtime = (int) (SystemClock.elapsedRealtime() / 1000);
+        int i3 = 0;
+        gb4.a(gb4.j.d(0, 0, elapsedRealtime, true));
+        LinkedHashMap linkedHashMap2 = new LinkedHashMap();
+        HashMap hashMap2 = new HashMap();
+        ArrayList arrayList = this.d;
         int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            sb.append(((db4) obj).b());
-            sb.append('\n');
+        int i4 = 0;
+        while (i4 < size) {
+            Object obj = arrayList.get(i4);
+            i4++;
+            kb4 kb4Var = (kb4) obj;
+            TLRPC.InputPeer j2 = gb4.j(this.b, kb4Var.c, 0L, kb4Var.a, kb4Var.b);
+            if (j2 != null) {
+                StringBuilder sb = new StringBuilder();
+                sb.append(kb4Var.c);
+                if (j2 instanceof TLRPC.TL_inputPeerChannelFromMessage) {
+                    str = "/" + kb4Var.a + ":" + kb4Var.b;
+                } else {
+                    str = "";
+                }
+                sb.append(str);
+                String sb2 = sb.toString();
+                if (!linkedHashMap2.containsKey(sb2)) {
+                    linkedHashMap2.put(sb2, new ArrayList());
+                }
+                ((ArrayList) linkedHashMap2.get(sb2)).add(kb4Var);
+                hashMap2.put(sb2, j2);
+            }
         }
-        if (this.l != null) {
-            sb.append('~');
-            sb.append(this.l.b());
-            sb.append('\n');
-        }
-        ya4 ya4Var = this.a;
-        String sb2 = sb.toString();
-        a.b.getSharedPreferences("feed_events", 0).edit().putString("outbox" + ya4Var.a, sb2).apply();
-    }
-
-    public final void d(long j) {
-        if (!this.g && !this.f) {
-            this.g = true;
-            ab4.e.postRunnable(this.d, j);
+        arrayList.clear();
+        Iterator it = linkedHashMap2.keySet().iterator();
+        while (it.hasNext()) {
+            String str2 = (String) it.next();
+            List list = (List) linkedHashMap2.get(str2);
+            ArrayList arrayList2 = new ArrayList();
+            int i5 = i3;
+            while (i5 < list.size()) {
+                int i6 = i5 + 100;
+                arrayList2.add(list.subList(i5, Math.min(list.size(), i6)));
+                i5 = i6;
+            }
+            int size2 = arrayList2.size();
+            int i7 = i3;
+            while (i7 < size2) {
+                Object obj2 = arrayList2.get(i7);
+                i7++;
+                TLRPC.TL_messages_reportReadMetrics tL_messages_reportReadMetrics = new TLRPC.TL_messages_reportReadMetrics();
+                tL_messages_reportReadMetrics.peer = (TLRPC.InputPeer) hashMap2.get(str2);
+                tL_messages_reportReadMetrics.metrics = new ArrayList<>();
+                for (kb4 kb4Var2 : (List) obj2) {
+                    TLRPC.TL_inputMessageReadMetric tL_inputMessageReadMetric = new TLRPC.TL_inputMessageReadMetric();
+                    int i8 = kb4Var2.e;
+                    hb4 hb4Var = kb4Var2.j;
+                    tL_inputMessageReadMetric.msg_id = i8;
+                    Iterator it2 = it;
+                    tL_inputMessageReadMetric.view_id = kb4Var2.d;
+                    tL_inputMessageReadMetric.time_in_view_ms = kb4Var2.f;
+                    tL_inputMessageReadMetric.active_time_in_view_ms = kb4Var2.g;
+                    tL_inputMessageReadMetric.height_to_viewport_ratio_permille = kb4Var2.h;
+                    tL_inputMessageReadMetric.seen_range_ratio_permille = kb4Var2.i;
+                    tL_inputMessageReadMetric.flags = 24;
+                    tL_inputMessageReadMetric.surface = kb4Var2.k;
+                    tL_inputMessageReadMetric.event_time = kb4Var2.l;
+                    if (hb4Var != null) {
+                        String str3 = hb4Var.c;
+                        if (str3 != null) {
+                            i = 4;
+                        } else {
+                            i = 0;
+                        }
+                        Long l = hb4Var.a;
+                        if (l != null) {
+                            i2 = 3;
+                        } else {
+                            i2 = 0;
+                        }
+                        tL_inputMessageReadMetric.flags = 24 | i | i2;
+                        if (l != null) {
+                            j = l.longValue();
+                        } else {
+                            j = 0;
+                        }
+                        linkedHashMap = linkedHashMap2;
+                        hashMap = hashMap2;
+                        tL_inputMessageReadMetric.recommendation_id = j;
+                        tL_inputMessageReadMetric.recommendation_rank = hb4Var.b;
+                        tL_inputMessageReadMetric.recommendation_role = str3;
+                    } else {
+                        linkedHashMap = linkedHashMap2;
+                        hashMap = hashMap2;
+                    }
+                    tL_messages_reportReadMetrics.metrics.add(tL_inputMessageReadMetric);
+                    linkedHashMap2 = linkedHashMap;
+                    hashMap2 = hashMap;
+                    it = it2;
+                }
+                gb4.k(this.c, this.b, tL_messages_reportReadMetrics, new hf2((byte) 0), elapsedRealtime + 3600);
+                linkedHashMap2 = linkedHashMap2;
+                hashMap2 = hashMap2;
+                i3 = 0;
+                it = it;
+            }
         }
     }
 }

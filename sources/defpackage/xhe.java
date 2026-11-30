@@ -1,23 +1,19 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class xhe extends c4 {
-    public static final Parcelable.Creator<xhe> CREATOR = new d6e((byte) 16);
-    public final int a;
-    public final String b;
+import j$.util.Objects;
+import java.util.Comparator;
+public abstract class xhe {
+    public static final Comparator a;
 
-    public xhe(int i, String str) {
-        this.a = i;
-        this.b = str;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        a1f.l(parcel, 3, this.b);
-        a1f.s(parcel, r);
+    static {
+        Comparator comparator;
+        try {
+            Object[] enumConstants = Class.forName(xhe.class.getName().concat("$UnsafeComparator")).getEnumConstants();
+            Objects.requireNonNull(enumConstants);
+            comparator = (Comparator) enumConstants[0];
+        } catch (Throwable unused) {
+            comparator = she.a;
+        }
+        a = comparator;
     }
 }

@@ -1,93 +1,49 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.MenuItem;
-import android.view.View;
-import android.widget.AdapterView;
-import android.widget.FrameLayout;
-import android.widget.HeaderViewListAdapter;
-import android.widget.ListAdapter;
-import android.widget.PopupWindow;
-public abstract class t37 implements ana, d47, AdapterView.OnItemClickListener {
-    public Rect a;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class t37 implements Runnable {
+    public final TLRPC.Chat a;
+    public final String b;
+    public final long c;
+    public final ArrayList d;
+    public final ik6 e;
+    public final ef7 f;
+    public final x37 h;
 
-    public static int m(ListAdapter listAdapter, Context context, int i) {
-        int count = listAdapter.getCount();
-        FrameLayout frameLayout = null;
-        View view = null;
-        int i2 = 0;
-        int i3 = 0;
-        for (int i4 = 0; i4 < count; i4++) {
-            int itemViewType = listAdapter.getItemViewType(i4);
-            if (itemViewType != i3) {
-                view = null;
-                i3 = itemViewType;
-            }
-            if (frameLayout == null) {
-                frameLayout = new FrameLayout(context);
-            }
-            view = listAdapter.getView(i4, view, frameLayout);
-            view.measure(0, 0);
-            int measuredWidth = view.getMeasuredWidth();
-            if (measuredWidth >= i) {
-                return i;
-            }
-            if (measuredWidth > i2) {
-                i2 = measuredWidth;
-            }
+    public t37(x37 x37Var, TLRPC.Chat chat, String str, long j, ArrayList arrayList, ik6 ik6Var, ef7 ef7Var) {
+        this.h = x37Var;
+        this.a = chat;
+        this.b = str;
+        this.c = j;
+        this.d = arrayList;
+        this.e = ik6Var;
+        this.f = ef7Var;
+    }
+
+    @Override
+    public final void run() {
+        x37 x37Var = this.h;
+        if (x37Var.F != this) {
+            return;
         }
-        return i2;
-    }
-
-    @Override
-    public final boolean e(n37 n37Var) {
-        return false;
-    }
-
-    @Override
-    public final boolean i(n37 n37Var) {
-        return false;
-    }
-
-    public abstract void n(View view);
-
-    public abstract void o(boolean z);
-
-    @Override
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        g37 g37Var;
-        int i2;
-        ListAdapter listAdapter = (ListAdapter) adapterView.getAdapter();
-        if (listAdapter instanceof HeaderViewListAdapter) {
-            g37Var = (g37) ((HeaderViewListAdapter) listAdapter).getWrappedAdapter();
-        } else {
-            g37Var = (g37) listAdapter;
+        TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
+        tL_channels_getParticipants.channel = ef7.i1(this.a);
+        tL_channels_getParticipants.limit = 20;
+        tL_channels_getParticipants.offset = 0;
+        TLRPC.TL_channelParticipantsMentions tL_channelParticipantsMentions = new TLRPC.TL_channelParticipantsMentions();
+        int i = tL_channelParticipantsMentions.flags;
+        tL_channelParticipantsMentions.flags = i | 1;
+        tL_channelParticipantsMentions.q = this.b;
+        long j = this.c;
+        if (j != 0) {
+            tL_channelParticipantsMentions.flags = i | 3;
+            tL_channelParticipantsMentions.top_msg_id = (int) j;
         }
-        j37 j37Var = g37Var.a;
-        MenuItem menuItem = (MenuItem) listAdapter.getItem(i);
-        if (!(this instanceof hd1)) {
-            i2 = 0;
-        } else {
-            i2 = 4;
-        }
-        j37Var.q(menuItem, this, i2);
-    }
-
-    public abstract void p(int i);
-
-    public abstract void q(int i);
-
-    public abstract void r(PopupWindow.OnDismissListener onDismissListener);
-
-    public abstract void s(boolean z);
-
-    public abstract void t(int i);
-
-    public void l(j37 j37Var) {
-    }
-
-    @Override
-    public final void k(Context context, j37 j37Var) {
+        tL_channels_getParticipants.filter = tL_channelParticipantsMentions;
+        int i2 = x37Var.j0 + 1;
+        x37Var.j0 = i2;
+        x37Var.k0 = ConnectionsManager.getInstance(x37Var.f).sendRequest(tL_channels_getParticipants, new eu0(this, i2, this.d, this.e, this.f, (byte) 8));
     }
 }

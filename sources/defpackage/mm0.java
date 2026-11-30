@@ -8,7 +8,7 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.view.View;
 public final class mm0 extends View {
-    public final gn a;
+    public final hn a;
     public float b;
     public ValueAnimator c;
     public int d;
@@ -17,15 +17,15 @@ public final class mm0 extends View {
     public mm0(Context context) {
         super(context);
         this.b = 1.0f;
-        gn gnVar = new gn(false, false, true);
-        this.a = gnVar;
-        gnVar.n(0.3f, 250L, t43.h);
-        gnVar.setCallback(this);
-        gnVar.w(gl.M(11.5f));
-        gnVar.x(gl.o());
-        gnVar.u(-1);
-        gnVar.t("", true, true);
-        gnVar.b = 17;
+        hn hnVar = new hn(false, false, true);
+        this.a = hnVar;
+        hnVar.n(0.3f, 250L, v43.h);
+        hnVar.setCallback(this);
+        hnVar.w(hl.M(11.5f));
+        hnVar.x(hl.o());
+        hnVar.u(-1);
+        hnVar.t("", true, true);
+        hnVar.b = 17;
         Paint paint = new Paint(1);
         this.e = paint;
         paint.setColor(-6915073);
@@ -39,9 +39,9 @@ public final class mm0 extends View {
         if (i > 0) {
             setVisibility(0);
         }
-        gn gnVar = this.a;
+        hn hnVar = this.a;
         if (z) {
-            gnVar.a();
+            hnVar.a();
             if (i != this.d && i > 0) {
                 ValueAnimator valueAnimator = this.c;
                 if (valueAnimator != null) {
@@ -58,9 +58,9 @@ public final class mm0 extends View {
             }
         }
         this.d = i;
-        int length = gnVar.i.length();
-        gnVar.t("x" + i, z, true);
-        int length2 = gnVar.i.length();
+        int length = hnVar.i.length();
+        hnVar.t("x" + i, z, true);
+        int length2 = hnVar.i.length();
         invalidate();
         if (length != length2) {
             requestLayout();
@@ -71,22 +71,22 @@ public final class mm0 extends View {
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         canvas.save();
-        canvas.translate(gl.M(3.0f), gl.M(3.0f));
-        Rect rect = gl.Q;
-        int M = gl.M(8.0f);
-        gn gnVar = this.a;
-        rect.set(0, 0, M + ((int) gnVar.c()), gl.M(20.0f));
-        RectF rectF = gl.P;
+        canvas.translate(hl.M(3.0f), hl.M(3.0f));
+        Rect rect = hl.Q;
+        int M = hl.M(8.0f);
+        hn hnVar = this.a;
+        rect.set(0, 0, M + ((int) hnVar.c()), hl.M(20.0f));
+        RectF rectF = hl.P;
         rectF.set(rect);
         if (this.b != 1.0f) {
             canvas.save();
             float f = this.b;
             canvas.scale(f, f, rect.centerX(), rect.centerY());
         }
-        canvas.drawRoundRect(rectF, gl.M(10.0f), gl.M(10.0f), this.e);
-        rect.set(0, 0, (int) rectF.width(), gl.M(19.0f));
-        gnVar.setBounds(rect);
-        gnVar.draw(canvas);
+        canvas.drawRoundRect(rectF, hl.M(10.0f), hl.M(10.0f), this.e);
+        rect.set(0, 0, (int) rectF.width(), hl.M(19.0f));
+        hnVar.setBounds(rect);
+        hnVar.draw(canvas);
         if (this.b != 1.0f) {
             canvas.restore();
         }
@@ -95,6 +95,6 @@ public final class mm0 extends View {
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (this.a.e() + gl.M(15.0f)), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(26.0f), 1073741824));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (this.a.e() + hl.M(15.0f)), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(26.0f), 1073741824));
     }
 }

@@ -1,62 +1,40 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
-import org.webrtc.JniCommon;
-public final class x07 implements Runnable {
-    public final byte a;
-    public final long b;
+import android.os.Build;
+import android.text.TextUtils;
+public final class x07 {
+    public b17 a;
 
-    public x07(byte b, long j) {
-        this.a = b;
-        this.b = j;
+    public x07(String str, int i, int i2) {
+        if (str != null) {
+            if (!TextUtils.isEmpty(str)) {
+                if (Build.VERSION.SDK_INT >= 28) {
+                    b17 b17Var = new b17(str, i, i2);
+                    m55.b(i, i2, str);
+                    this.a = b17Var;
+                    return;
+                }
+                this.a = new b17(str, i, i2);
+                return;
+            }
+            wd6.i("packageName should be nonempty");
+            throw null;
+        }
+        p4d.j("package shouldn't be null");
+        throw null;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.b;
-        switch (b) {
-            case 0:
-                JniCommon.nativeReleaseRef(j);
-                return;
-            case 1:
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    S.presentFragment(cv1.ga(j));
-                    return;
-                }
-                return;
-            case 2:
-                e S2 = LaunchActivity.S();
-                if (S2 != null) {
-                    S2.presentFragment(cv1.ga(j));
-                    return;
-                }
-                return;
-            case 3:
-                xg8.d.remove(Long.valueOf(j));
-                return;
-            case 4:
-                e S3 = LaunchActivity.S();
-                if (S3 != null) {
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("user_id", j);
-                    bundle.putBoolean("my_profile", true);
-                    bundle.putBoolean("open_gifts", true);
-                    S3.presentFragment(new ProfileActivity(bundle, null));
-                    return;
-                }
-                return;
-            default:
-                e S4 = LaunchActivity.S();
-                if (S4 != null) {
-                    S4.presentFragment(cv1.ga(j));
-                    return;
-                }
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof x07)) {
+            return false;
+        }
+        return this.a.equals(((x07) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

@@ -41,13 +41,13 @@ public final class ow0 extends n22 {
                 xw0 xw0Var = (xw0) this.e0;
                 yp0 yp0Var = xw0Var.o0;
                 if (yp0Var != null) {
-                    yp0Var.setTranslationY(gl.M(24.0f) + f);
+                    yp0Var.setTranslationY(hl.M(24.0f) + f);
                 }
                 FrameLayout frameLayout = xw0Var.r0;
                 if (frameLayout != null) {
-                    int currentActionBarHeight = a.getCurrentActionBarHeight() - gl.M(24.0f);
-                    int M = gl.M(70.0f) + xw0Var.n.top;
-                    frameLayout.setTranslationY(xw0Var.x.getTranslationY() + gl.V1(xw0Var.h0, currentActionBarHeight, M));
+                    int currentActionBarHeight = a.getCurrentActionBarHeight() - hl.M(24.0f);
+                    int M = hl.M(70.0f) + xw0Var.n.top;
+                    frameLayout.setTranslationY(xw0Var.x.getTranslationY() + hl.V1(xw0Var.h0, currentActionBarHeight, M));
                     return;
                 }
                 return;

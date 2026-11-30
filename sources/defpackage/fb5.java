@@ -1,56 +1,60 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class fb5 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final hb5 b;
+import android.content.Context;
+import org.telegram.ui.LaunchActivity;
+public final class fb5 extends sb5 {
+    public final byte h = 0;
+    public final qa9 n;
 
-    public fb5(hb5 hb5Var, byte b) {
-        this.a = b;
-        this.b = hb5Var;
+    public fb5(ud5 ud5Var, Context context) {
+        super(context, true);
+        this.n = ud5Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        float f = 0.0f;
-        int i = 0;
-        hb5 hb5Var = this.b;
+    public final void onAttachedToWindow() {
+        byte b = this.h;
+        qa9 qa9Var = this.n;
         switch (b) {
             case 0:
-                hb5Var.F = false;
-                hb5Var.invalidate();
-                return;
-            case 1:
-                gb5 gb5Var = hb5Var.b0;
-                if (!hb5Var.W) {
-                    f = 1.0f;
-                }
-                hb5Var.a0 = f;
-                gb5Var.setAlpha(f);
-                if (hb5Var.W) {
-                    i = 8;
-                }
-                gb5Var.setVisibility(i);
-                hb5Var.a.invalidate();
-                return;
-            case 2:
-                super.onAnimationEnd(animator);
-                hb5Var.H0 = null;
-                db5 db5Var = hb5Var.a;
-                db5Var.setRotationY(0.0f);
-                if (!hb5Var.I0) {
-                    db5Var.d.a();
+                super.onAttachedToWindow();
+                lb5 lb5Var = ((gb5) qa9Var).N;
+                if (lb5Var.J1.getVisibility() == 0 && lb5Var.F4) {
+                    lb5Var.F0(this, true);
                     return;
                 }
                 return;
-            case 3:
-                hb5Var.F = false;
-                return;
             default:
-                hb5Var.F = false;
+                super.onAttachedToWindow();
+                ud5 ud5Var = (ud5) qa9Var;
+                if (ud5Var.r && getParticipant() != null) {
+                    ud5Var.E(this, true);
+                    return;
+                }
                 return;
         }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        byte b = this.h;
+        qa9 qa9Var = this.n;
+        switch (b) {
+            case 0:
+                super.onDetachedFromWindow();
+                lb5 lb5Var = ((gb5) qa9Var).N;
+                lb5 lb5Var2 = lb5.s5;
+                lb5Var.F0(this, false);
+                return;
+            default:
+                super.onDetachedFromWindow();
+                ((ud5) qa9Var).E(this, false);
+                return;
+        }
+    }
+
+    public fb5(gb5 gb5Var, LaunchActivity launchActivity) {
+        super(launchActivity, false);
+        this.n = gb5Var;
     }
 }

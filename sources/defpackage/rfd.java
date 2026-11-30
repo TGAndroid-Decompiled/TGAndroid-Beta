@@ -1,41 +1,30 @@
 package defpackage;
-
-import j$.util.Objects;
-public final class rfd extends hed {
-    public static final rfd w = new rfd(0, new Object[0]);
-    public final transient Object[] r;
+public final class rfd extends zfd {
+    public final transient int r;
     public final transient int s;
+    public final zfd w;
 
-    public rfd(int i, Object[] objArr) {
+    public rfd(zfd zfdVar, int i, int i2) {
         super((byte) 2);
-        this.r = objArr;
-        this.s = i;
+        this.w = zfdVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override
     public final Object get(int i) {
-        ccf.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+        xdf.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
     @Override
     public final int q() {
-        return this.s;
+        return this.w.s() + this.r + this.s;
     }
 
     @Override
     public final int s() {
-        return 0;
+        return this.w.s() + this.r;
     }
 
     @Override
@@ -45,6 +34,13 @@ public final class rfd extends hed {
 
     @Override
     public final Object[] v() {
-        return this.r;
+        return this.w.v();
+    }
+
+    @Override
+    public final zfd subList(int i, int i2) {
+        xdf.c(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

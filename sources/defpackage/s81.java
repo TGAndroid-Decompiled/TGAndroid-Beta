@@ -46,70 +46,70 @@ public final class s81 implements RequestDelegate {
                 }
                 return;
             case 1:
-                gl.d3(new hb7((mu1) obj, tLObject, z, (byte) 10));
+                hl.d3(new jc7((mu1) obj, tLObject, z, (byte) 10));
                 return;
             case 2:
-                m92 m92Var = (m92) obj;
+                n92 n92Var = (n92) obj;
                 if (tLObject instanceof TLRPC.Updates) {
-                    m92Var.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
-                    gl.d3(new odc((byte) 11, m92Var, z));
+                    n92Var.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
+                    hl.d3(new vec((byte) 11, n92Var, z));
                     return;
                 }
-                gl.d3(new h92(m92Var, (byte) 3));
+                hl.d3(new i92(n92Var, (byte) 3));
                 return;
             case 3:
-                gl.d3(new kg((ba2) obj, tL_error, tLObject, this.b, (byte) 9));
+                hl.d3(new lg((ca2) obj, tL_error, tLObject, this.b, (byte) 9));
                 return;
             case 4:
-                gl.d3(new hb7((su4) obj, tLObject, z, (byte) 21));
+                hl.d3(new jc7((bv4) obj, tLObject, z, (byte) 21));
                 return;
             case 5:
-                gl.d3(new kg((be5) obj, tL_error, tLObject, this.b, (byte) 21));
+                hl.d3(new lg((ff5) obj, tL_error, tLObject, this.b, (byte) 21));
                 return;
             case 6:
-                ce7 ce7Var = (ce7) obj;
+                ef7 ef7Var = (ef7) obj;
                 if (tL_error == null) {
                     TLRPC.Updates updates = (TLRPC.Updates) tLObject;
                     if (z) {
                         for (int i = 0; i < updates.updates.size(); i++) {
                             TLRPC.Update update = updates.updates.get(i);
                             if ((update instanceof TL_update.TL_updateMessagePoll) && (poll = ((TL_update.TL_updateMessagePoll) update).poll) != null && !poll.closed) {
-                                ce7Var.D0 = System.currentTimeMillis() - 4000;
+                                ef7Var.D0 = System.currentTimeMillis() - 4000;
                             }
                         }
                     }
-                    ce7Var.Y3(updates, false);
+                    ef7Var.Y3(updates, false);
                     return;
                 }
                 return;
             case 7:
-                gl.d3(new tc7((p28) obj, tL_error, tLObject, this.b, (byte) 7));
+                hl.d3(new vd7((w38) obj, tL_error, tLObject, this.b, (byte) 7));
                 return;
             case 8:
                 p pVar = (p) obj;
                 pVar.getClass();
-                gl.d3(new tc7(pVar, tL_error, tLObject, this.b, (byte) 9));
+                hl.d3(new vd7(pVar, tL_error, tLObject, this.b, (byte) 9));
                 return;
             case 9:
-                gl.d3(new a88((u88) obj, tL_error, tLObject, z));
+                hl.d3(new h98((ba8) obj, tL_error, tLObject, z));
                 return;
             case 10:
-                jb8 jb8Var = (jb8) obj;
+                qc8 qc8Var = (qc8) obj;
                 if (tLObject != null) {
-                    gl.d3(new zs6(jb8Var, tLObject, z, (byte) 11));
+                    hl.d3(new bu6(qc8Var, tLObject, z, (byte) 11));
                     return;
                 }
                 return;
             case 11:
-                gac gacVar = (gac) obj;
-                gacVar.getClass();
-                gl.d3(new tc7(gacVar, tL_error, tLObject, this.b, (byte) 19));
+                nbc nbcVar = (nbc) obj;
+                nbcVar.getClass();
+                hl.d3(new vd7(nbcVar, tL_error, tLObject, this.b, (byte) 19));
                 return;
             case 12:
                 ((VoIPService) obj).lambda$acknowledgeCall$13(z, tLObject, tL_error);
                 return;
             default:
-                gl.d3(new nyc((WallpapersListActivity) obj, tLObject, z, (byte) 0));
+                hl.d3(new f0d((WallpapersListActivity) obj, tLObject, z, (byte) 0));
                 return;
         }
     }

@@ -1,24 +1,17 @@
 package defpackage;
+public final class y4f implements cu7 {
+    public static final y4f a = new Object();
 
-import java.util.Arrays;
-public final class y4f {
-    public final Float a;
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof y4f)) {
-            return false;
-        }
-        y4f y4fVar = (y4f) obj;
-        if (txe.a(null, null) && txe.a(this.a, y4fVar.a) && txe.a(null, null)) {
-            return true;
-        }
-        return false;
+    static {
+        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, this.a, null});
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

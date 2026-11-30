@@ -15,7 +15,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
-public final class ln1 implements gj, le3, s9c, ed, xo5, pab, dx4, ijb {
+public final class ln1 implements hj, oe3, zac, fd, bq5, xbb, yx4, pkb {
     public final byte a;
     public final long b;
     public final Object c;
@@ -55,25 +55,25 @@ public final class ln1 implements gj, le3, s9c, ed, xo5, pab, dx4, ijb {
             tL_photos_uploadProfilePhoto.video_emoji_markup = videoSize;
             tL_photos_uploadProfilePhoto.flags |= 16;
         }
-        cv1Var.getConnectionsManager().sendRequest(tL_photos_uploadProfilePhoto, new as2(cv1Var, fileLocationArr, str, fileLocationArr2, this.b));
+        cv1Var.getConnectionsManager().sendRequest(tL_photos_uploadProfilePhoto, new bs2(cv1Var, fileLocationArr, str, fileLocationArr2, this.b));
     }
 
     @Override
-    public final ScheduledFuture a(final wbd wbdVar) {
+    public final ScheduledFuture a(final pdd pddVar) {
         byte b = this.a;
         Object obj = this.e;
         long j = this.b;
         Object obj2 = this.d;
-        final ke3 ke3Var = (ke3) this.c;
+        final ne3 ne3Var = (ne3) this.c;
         switch (b) {
             case 1:
-                return ke3Var.b.schedule(new ie3(ke3Var, (Runnable) obj2, wbdVar, (byte) 1), j, (TimeUnit) obj);
+                return ne3Var.b.schedule(new le3(ne3Var, (Runnable) obj2, pddVar, (byte) 1), j, (TimeUnit) obj);
             default:
                 final Callable callable = (Callable) obj2;
-                return ke3Var.b.schedule(new Callable() {
+                return ne3Var.b.schedule(new Callable() {
                     @Override
                     public final Object call() {
-                        return ke3.this.a.submit(new fe3(callable, wbdVar, (byte) 0));
+                        return ne3.this.a.submit(new ie3(callable, pddVar, (byte) 0));
                     }
                 }, j, (TimeUnit) obj);
         }
@@ -81,14 +81,14 @@ public final class ln1 implements gj, le3, s9c, ed, xo5, pab, dx4, ijb {
 
     @Override
     public final void b(TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
-        kxa kxaVar = (kxa) this.c;
-        ex4 ex4Var = (ex4) this.d;
+        sya syaVar = (sya) this.c;
+        zx4 zx4Var = (zx4) this.d;
         TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) this.e;
-        kxaVar.getClass();
-        if (ex4Var.F1) {
+        syaVar.getClass();
+        if (zx4Var.F1) {
             return;
         }
-        kxaVar.e1(tL_starGiftUnique, this.b, tL_textWithEntities, z, ex4Var);
+        syaVar.e1(tL_starGiftUnique, this.b, tL_textWithEntities, z, zx4Var);
     }
 
     @Override
@@ -97,28 +97,21 @@ public final class ln1 implements gj, le3, s9c, ed, xo5, pab, dx4, ijb {
     }
 
     @Override
-    public final Bitmap g(BitmapFactory.Options options) {
-        ro8 ro8Var = (ro8) this.c;
-        rab rabVar = (rab) this.d;
-        long j = this.b;
-        String str = (String) this.e;
-        if (rabVar.K) {
-            String str2 = rabVar.N;
-            if (str2 != null) {
-                return BitmapFactory.decodeFile(str2, options);
-            }
-            try {
-                return MediaStore.Video.Thumbnails.getThumbnail(ro8Var.getContext().getContentResolver(), j, 1, options);
-            } catch (Throwable unused) {
-                ro8Var.invalidate();
-                return null;
-            }
+    public final void g(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
+        e eVar = (e) this.c;
+        TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) this.d;
+        qs0 qs0Var = (qs0) this.e;
+        int currentAccount = eVar.getCurrentAccount();
+        boolean[] zArr = r35.a;
+        if (zArr[currentAccount]) {
+            return;
         }
-        return BitmapFactory.decodeFile(str, options);
+        zArr[currentAccount] = true;
+        r35.b(eVar, this.b, tL_inputCheckPasswordSRP, twoStepVerificationActivity, qs0Var, null);
     }
 
     @Override
-    public final ff8 getCloseIntoObject() {
+    public final ng8 getCloseIntoObject() {
         return null;
     }
 
@@ -128,36 +121,43 @@ public final class ln1 implements gj, le3, s9c, ed, xo5, pab, dx4, ijb {
     }
 
     @Override
-    public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-        e eVar = (e) this.c;
-        TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) this.d;
-        qs0 qs0Var = (qs0) this.e;
-        int currentAccount = eVar.getCurrentAccount();
-        boolean[] zArr = w25.a;
-        if (zArr[currentAccount]) {
-            return;
+    public final Bitmap h(BitmapFactory.Options options) {
+        zp8 zp8Var = (zp8) this.c;
+        zbb zbbVar = (zbb) this.d;
+        long j = this.b;
+        String str = (String) this.e;
+        if (zbbVar.K) {
+            String str2 = zbbVar.N;
+            if (str2 != null) {
+                return BitmapFactory.decodeFile(str2, options);
+            }
+            try {
+                return MediaStore.Video.Thumbnails.getThumbnail(zp8Var.getContext().getContentResolver(), j, 1, options);
+            } catch (Throwable unused) {
+                zp8Var.invalidate();
+                return null;
+            }
         }
-        zArr[currentAccount] = true;
-        w25.b(eVar, this.b, tL_inputCheckPasswordSRP, twoStepVerificationActivity, qs0Var, null);
+        return BitmapFactory.decodeFile(str, options);
     }
 
     @Override
-    public final Object j() {
+    public final Object n() {
         ba0 ba0Var = (ba0) this.c;
         Iterable iterable = (Iterable) this.d;
         ta0 ta0Var = (ta0) this.e;
-        mu9 mu9Var = (mu9) ba0Var.c;
-        mu9Var.getClass();
+        uv9 uv9Var = (uv9) ba0Var.c;
+        uv9Var.getClass();
         if (iterable.iterator().hasNext()) {
-            String concat = "UPDATE events SET num_attempts = num_attempts + 1 WHERE _id in ".concat(mu9.g(iterable));
-            SQLiteDatabase a = mu9Var.a();
+            String concat = "UPDATE events SET num_attempts = num_attempts + 1 WHERE _id in ".concat(uv9.g(iterable));
+            SQLiteDatabase a = uv9Var.a();
             a.beginTransaction();
             try {
                 a.compileStatement(concat).execute();
                 Cursor rawQuery = a.rawQuery("SELECT COUNT(*), transport_name FROM events WHERE num_attempts >= 16 GROUP BY transport_name", null);
                 while (rawQuery.moveToNext()) {
                     int i = rawQuery.getInt(0);
-                    mu9Var.e(i, gf6.MAX_RETRIES_REACHED, rawQuery.getString(1));
+                    uv9Var.e(i, lg6.MAX_RETRIES_REACHED, rawQuery.getString(1));
                 }
                 rawQuery.close();
                 a.compileStatement("DELETE FROM events WHERE num_attempts >= 16").execute();
@@ -166,12 +166,12 @@ public final class ln1 implements gj, le3, s9c, ed, xo5, pab, dx4, ijb {
                 a.endTransaction();
             }
         }
-        mu9Var.c(new l02(((xj2) ba0Var.g).e() + this.b, ta0Var));
+        uv9Var.c(new l02(((yj2) ba0Var.g).e() + this.b, ta0Var));
         return null;
     }
 
     @Override
-    public final void w(hd hdVar, int i) {
+    public final void u(id idVar, int i) {
         byte b = this.a;
         boolean z = false;
         Object obj = this.e;
@@ -180,22 +180,22 @@ public final class ln1 implements gj, le3, s9c, ed, xo5, pab, dx4, ijb {
         Object obj3 = this.c;
         switch (b) {
             case 4:
-                dd2 dd2Var = (dd2) obj3;
+                ed2 ed2Var = (ed2) obj3;
                 Runnable runnable = (Runnable) obj;
-                bh2 bh2Var = ((bh2[]) obj2)[0];
-                if (bh2Var != null && bh2Var.b()) {
+                ch2 ch2Var = ((ch2[]) obj2)[0];
+                if (ch2Var != null && ch2Var.b()) {
                     z = true;
                 }
-                ha5.r1(dd2Var, z, j, runnable);
+                lb5.r1(ed2Var, z, j, runnable);
                 return;
             default:
                 TLRPC.User user = (TLRPC.User) obj;
-                ProfileActivity profileActivity = ((it8) obj3).b;
+                ProfileActivity profileActivity = ((ru8) obj3).b;
                 profileActivity.N1 = true;
-                Bundle l = ks2.l("scrollToTopOnResume", true);
+                Bundle l = ls2.l("scrollToTopOnResume", true);
                 long j2 = -j;
                 l.putLong("chat_id", j2);
-                if (profileActivity.getMessagesController().C(l, (dk3) obj2, null, null)) {
+                if (profileActivity.getMessagesController().C(l, (gk3) obj2, null, null)) {
                     cv1 cv1Var = new cv1(l);
                     profileActivity.getNotificationCenter().n(profileActivity, 4);
                     profileActivity.getNotificationCenter().k(4, new Object[0]);
@@ -208,7 +208,7 @@ public final class ln1 implements gj, le3, s9c, ed, xo5, pab, dx4, ijb {
     }
 
     @Override
-    public final boolean x() {
+    public final boolean w() {
         return false;
     }
 
@@ -220,18 +220,18 @@ public final class ln1 implements gj, le3, s9c, ed, xo5, pab, dx4, ijb {
         Object obj3 = this.c;
         switch (b) {
             case 0:
-                ((cv1) obj3).R8((ArrayList) obj2, this.b, (ww9) obj, z, i);
+                ((cv1) obj3).Q8((ArrayList) obj2, this.b, (dy9) obj, z, i);
                 return;
             default:
-                go7 go7Var = (go7) obj3;
+                np7 np7Var = (np7) obj3;
                 ArrayList arrayList = (ArrayList) obj2;
-                ww9 ww9Var = (ww9) obj;
+                dy9 dy9Var = (dy9) obj;
                 if (z) {
-                    eaa B = eaa.B(go7Var.a.getCurrentAccount());
+                    kba B = kba.B(np7Var.a.getCurrentAccount());
                     long j = this.b;
                     B.p0(arrayList, j, false, false, true, i, 0, null, -1, 0L, 0L, null);
-                    gl.e3(new eo7(go7Var, j, (byte) 2), 400L);
-                    ww9Var.dismiss();
+                    hl.e3(new lp7(np7Var, j, (byte) 2), 400L);
+                    dy9Var.dismiss();
                     return;
                 }
                 return;
@@ -255,11 +255,11 @@ public final class ln1 implements gj, le3, s9c, ed, xo5, pab, dx4, ijb {
     }
 
     @Override
-    public final void S() {
+    public final void G(float f) {
     }
 
     @Override
-    public final void G(float f) {
+    public final void S() {
     }
 
     @Override

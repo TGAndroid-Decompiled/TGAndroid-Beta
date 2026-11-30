@@ -26,7 +26,7 @@ public abstract class z2 implements List, Collection {
             return false;
         }
         for (Object obj2 : this) {
-            if (us5.a(obj2, obj)) {
+            if (xt5.a(obj2, obj)) {
                 return true;
             }
         }
@@ -62,7 +62,7 @@ public abstract class z2 implements List, Collection {
         }
         Iterator it = collection.iterator();
         for (Object obj2 : this) {
-            if (!us5.a(obj2, it.next())) {
+            if (!xt5.a(obj2, it.next())) {
                 return false;
             }
         }
@@ -91,7 +91,7 @@ public abstract class z2 implements List, Collection {
     public int indexOf(Object obj) {
         int i = 0;
         for (Object obj2 : this) {
-            if (us5.a(obj2, obj)) {
+            if (xt5.a(obj2, obj)) {
                 return i;
             }
             i++;
@@ -116,7 +116,7 @@ public abstract class z2 implements List, Collection {
     public int lastIndexOf(Object obj) {
         ListIterator listIterator = listIterator(size());
         while (listIterator.hasPrevious()) {
-            if (us5.a(listIterator.previous(), obj)) {
+            if (xt5.a(listIterator.previous(), obj)) {
                 return listIterator.nextIndex();
             }
         }
@@ -161,11 +161,11 @@ public abstract class z2 implements List, Collection {
     @Override
     public Object[] toArray(Object[] objArr) {
         objArr.getClass();
-        return u93.c(this, objArr);
+        return x93.c(this, objArr);
     }
 
     public final String toString() {
-        return bm2.f(this, ", ", "[", "]", new a2(this, (byte) 0), 24);
+        return cm2.f(this, ", ", "[", "]", new a2(this, (byte) 0), 24);
     }
 
     @Override
@@ -190,6 +190,6 @@ public abstract class z2 implements List, Collection {
 
     @Override
     public Object[] toArray() {
-        return u93.b(this);
+        return x93.b(this);
     }
 }

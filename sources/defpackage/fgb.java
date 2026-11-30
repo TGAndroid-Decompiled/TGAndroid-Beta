@@ -1,10 +1,8 @@
 package defpackage;
-public final class fgb {
-    public final String a;
-    public final String b;
+public interface fgb {
+    void D(long j, int i, c98 c98Var);
 
-    public fgb(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
+    void j(boolean z);
+
+    boolean l(long j, int i, int i2, int i3, ggb ggbVar);
 }

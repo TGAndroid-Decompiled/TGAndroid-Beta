@@ -1,37 +1,52 @@
 package defpackage;
-public final class cye extends p9e {
-    private static final cye zzb;
-    private int zzd;
-    private int zze;
-
-    static {
-        ?? p9eVar = new p9e();
-        zzb = p9eVar;
-        p9e.k(cye.class, p9eVar);
-    }
-
-    public static cye n() {
-        return zzb;
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
+public abstract class cye {
+    public static Integer a(String str) {
+        if (str != null) {
+            switch (str.hashCode()) {
+                case -1118317585:
+                    if (str.equals("REPEAT_ALL_AND_SHUFFLE")) {
+                        return 3;
                     }
-                    return new r7e(zzb);
-                }
-                return new p9e();
+                    return null;
+                case -962896020:
+                    if (str.equals("REPEAT_SINGLE")) {
+                        return 2;
+                    }
+                    return null;
+                case 1645938909:
+                    if (str.equals("REPEAT_ALL")) {
+                        return 1;
+                    }
+                    return null;
+                case 1645952171:
+                    if (str.equals("REPEAT_OFF")) {
+                        return 0;
+                    }
+                    return null;
+                default:
+                    return null;
             }
-            return new iie(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", lyd.i});
         }
-        return (byte) 1;
+        return null;
+    }
+
+    public static String b(Integer num) {
+        if (num != null) {
+            int intValue = num.intValue();
+            if (intValue != 0) {
+                if (intValue != 1) {
+                    if (intValue != 2) {
+                        if (intValue != 3) {
+                            return null;
+                        }
+                        return "REPEAT_ALL_AND_SHUFFLE";
+                    }
+                    return "REPEAT_SINGLE";
+                }
+                return "REPEAT_ALL";
+            }
+            return "REPEAT_OFF";
+        }
+        return null;
     }
 }

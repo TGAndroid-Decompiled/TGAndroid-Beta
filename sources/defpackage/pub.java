@@ -1,124 +1,92 @@
 package defpackage;
 
-import android.net.Uri;
-import j$.util.Objects;
-public final class pub {
-    public static final String A;
-    public static final String B;
-    public static final String C;
-    public static final String D;
-    public static final String E;
-    public static final Object p = new Object();
-    public static final ju6 q;
-    public static final String r;
-    public static final String s;
-    public static final String t;
-    public static final String u;
-    public static final String v;
-    public static final String w;
-    public static final String x;
-    public static final String y;
-    public static final String z;
-    public Object a = p;
-    public ju6 b = q;
-    public Object c;
-    public long d;
-    public long e;
-    public long f;
-    public boolean g;
-    public boolean h;
-    public du6 i;
-    public boolean j;
-    public long k;
-    public long l;
-    public int m;
-    public int n;
-    public long o;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+public final class pub extends fc2 {
+    public final GestureDetector Md;
+    public final ll Nd;
+    public final ll Od;
+    public final int Pd;
+    public final qub Qd;
 
-    static {
-        wt6 wt6Var = new wt6();
-        wt6Var.a = "androidx.media3.common.Timeline";
-        wt6Var.b = Uri.EMPTY;
-        q = wt6Var.a();
-        r = "1";
-        s = "2";
-        t = "3";
-        u = "4";
-        v = "5";
-        w = "6";
-        x = "7";
-        y = "8";
-        z = "9";
-        A = "a";
-        B = "b";
-        C = "c";
-        D = "d";
-        E = "e";
+    public pub(qub qubVar, Context context, int i, trb trbVar, Context context2, int i2) {
+        super(context, i, false, null, trbVar);
+        this.Qd = qubVar;
+        this.Pd = i2;
+        this.Md = new GestureDetector(context2, new km3(this, (byte) 2));
+        v43 v43Var = v43.g;
+        this.Nd = new ll(this, 180L, v43Var, 0);
+        this.Od = new ll(this, 180L, v43Var, 0);
     }
 
-    public final boolean a() {
-        if (this.i != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void b(Object obj, ju6 ju6Var, Object obj2, long j, long j2, long j3, boolean z2, boolean z3, du6 du6Var, long j4, long j5, int i, int i2, long j6) {
-        this.a = obj;
-        if (ju6Var == null) {
-            ju6Var = q;
-        }
-        this.b = ju6Var;
-        this.c = obj2;
-        this.d = j;
-        this.e = j2;
-        this.f = j3;
-        this.g = z2;
-        this.h = z3;
-        this.i = du6Var;
-        this.k = j4;
-        this.l = j5;
-        this.m = i;
-        this.n = i2;
-        this.o = j6;
-        this.j = false;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && pub.class.equals(obj.getClass())) {
-                pub pubVar = (pub) obj;
-                if (Objects.equals(this.a, pubVar.a) && Objects.equals(this.b, pubVar.b) && Objects.equals(this.c, pubVar.c) && Objects.equals(this.i, pubVar.i) && this.d == pubVar.d && this.e == pubVar.e && this.f == pubVar.f && this.g == pubVar.g && this.h == pubVar.h && this.j == pubVar.j && this.k == pubVar.k && this.l == pubVar.l && this.m == pubVar.m && this.n == pubVar.n && this.o == pubVar.o) {
-                    return true;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        int v0;
+        int v02;
+        ue7 ue7Var;
+        a77 messageObject = getMessageObject();
+        ll llVar = this.Od;
+        ll llVar2 = this.Nd;
+        rb0 rb0Var = this.B7;
+        if (messageObject != null && getMessageObject().e1 >= 0) {
+            int i2 = getMessageObject().e1;
+            if (i2 >= 14) {
+                ve7 ve7Var = ef7.s1(wec.t0).F3;
+                if (ve7Var != null) {
+                    ue7Var = ve7Var.d(i2);
+                } else {
+                    ue7Var = null;
                 }
-                return false;
+                if (ue7Var != null) {
+                    int f = ue7Var.f();
+                    v0 = xrb.v0(xrb.p8[rb0.e(f)], this.dc);
+                    v02 = xrb.v0(xrb.q8[rb0.e(f)], this.dc);
+                } else {
+                    long j = i2;
+                    v0 = xrb.v0(xrb.p8[rb0.d(j)], this.dc);
+                    v02 = xrb.v0(xrb.q8[rb0.d(j)], this.dc);
+                }
+            } else {
+                long j2 = i2;
+                v0 = xrb.v0(xrb.p8[rb0.d(j2)], this.dc);
+                v02 = xrb.v0(xrb.q8[rb0.d(j2)], this.dc);
             }
-            return false;
+            rb0Var.h(llVar2.a(v0, false), llVar.a(v02, false));
+        } else {
+            llVar2.a(rb0Var.b(), false);
+            boolean z = rb0Var.g;
+            int i3 = rb0Var.e;
+            if (z) {
+                vrb i4 = xrb.I.i(false);
+                wrb wrbVar = xrb.I;
+                if (i4 != null) {
+                    i = i4.c;
+                } else {
+                    i = 0;
+                }
+                i3 = xrb.B(wrbVar, i, i3);
+            }
+            llVar.a(i3, false);
         }
-        return true;
+        if (getAvatarImage() != null && getAvatarImage().O0 != 0.0f) {
+            getAvatarImage().i0(getAvatarImage().L0, (getMeasuredHeight() - getAvatarImage().O0) - hl.M(4.0f), getAvatarImage().N0, getAvatarImage().O0);
+            getAvatarImage().q0((int) (getAvatarImage().O0 / 2.0f));
+            getAvatarImage().h(canvas, null);
+        } else if (this.Pd == 2) {
+            invalidate();
+        }
+        super.dispatchDraw(canvas);
     }
 
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2 = (this.b.hashCode() + ((this.a.hashCode() + 217) * 31)) * 31;
-        Object obj = this.c;
-        int i = 0;
-        if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.Qd.a()) {
+            return super.onTouchEvent(motionEvent);
         }
-        int i2 = (hashCode2 + hashCode) * 31;
-        du6 du6Var = this.i;
-        if (du6Var != null) {
-            i = du6Var.hashCode();
-        }
-        long j = this.d;
-        long j2 = this.e;
-        long j3 = this.f;
-        long j4 = this.k;
-        long j5 = this.l;
-        long j6 = this.o;
-        return ((((((((((((((((((((((i2 + i) * 31) + ((int) (j ^ (j >>> 32)))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0)) * 31) + (this.j ? 1 : 0)) * 31) + ((int) (j4 ^ (j4 >>> 32)))) * 31) + ((int) (j5 ^ (j5 >>> 32)))) * 31) + this.m) * 31) + this.n) * 31) + ((int) (j6 ^ (j6 >>> 32)));
+        this.Md.onTouchEvent(motionEvent);
+        return true;
     }
 }

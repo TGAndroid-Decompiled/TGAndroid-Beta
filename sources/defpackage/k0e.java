@@ -1,17 +1,17 @@
 package defpackage;
-public final class k0e implements us7 {
-    public static final k0e a = new Object();
-
-    static {
-        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
+public abstract class k0e {
+    public static final boolean a(char c, char c2, boolean z) {
+        if (c == c2) {
+            return true;
         }
-        throw new ClassCastException();
+        if (!z) {
+            return false;
+        }
+        char upperCase = Character.toUpperCase(c);
+        char upperCase2 = Character.toUpperCase(c2);
+        if (upperCase == upperCase2 || Character.toLowerCase(upperCase) == Character.toLowerCase(upperCase2)) {
+            return true;
+        }
+        return false;
     }
 }

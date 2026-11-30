@@ -1,95 +1,58 @@
 package defpackage;
+
+import java.util.Arrays;
 public final class zk4 {
-    public final ki0 a;
-    public final oi0 b;
-    public li0 c;
-    public final int d;
+    public long a;
+    public long b;
+    public long c;
+    public long d;
+    public long e;
+    public long f;
+    public final boolean[] g = new boolean[15];
+    public int h;
 
-    public zk4(mi0 mi0Var, oi0 oi0Var, long j, long j2, long j3, long j4, long j5, int i) {
-        this.b = oi0Var;
-        this.d = i;
-        this.a = new ki0(mi0Var, j, j2, j3, j4, j5);
-    }
-
-    public static int b(int i, byte[] bArr) {
-        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
-    }
-
-    public static int c(lb3 lb3Var, long j, w11 w11Var) {
-        if (j == lb3Var.d) {
-            return 0;
+    public final boolean a() {
+        if (this.d > 15 && this.h == 0) {
+            return true;
         }
-        w11Var.a = j;
-        return 1;
+        return false;
     }
 
-    public final int a(lb3 lb3Var, w11 w11Var) {
-        boolean z;
-        while (true) {
-            li0 li0Var = this.c;
-            li0Var.getClass();
-            long j = li0Var.f;
-            long j2 = li0Var.g;
-            long j3 = li0Var.h;
-            int i = ((j2 - j) > this.d ? 1 : ((j2 - j) == this.d ? 0 : -1));
-            oi0 oi0Var = this.b;
-            if (i <= 0) {
-                this.c = null;
-                oi0Var.f();
-                return c(lb3Var, j, w11Var);
-            }
-            long j4 = j3 - lb3Var.d;
-            if (j4 >= 0 && j4 <= 262144) {
-                lb3Var.m((int) j4, false);
-                z = true;
-            } else {
-                z = false;
-            }
-            if (!z) {
-                return c(lb3Var, j3, w11Var);
-            }
-            lb3Var.f = 0;
-            ni0 c = oi0Var.c(lb3Var, li0Var.b);
-            int i2 = c.a;
-            long j5 = c.b;
-            long j6 = c.c;
-            if (i2 != -3) {
-                if (i2 != -2) {
-                    if (i2 != -1) {
-                        if (i2 == 0) {
-                            long j7 = j6 - lb3Var.d;
-                            if (j7 >= 0 && j7 <= 262144) {
-                                lb3Var.m((int) j7, false);
-                            }
-                            this.c = null;
-                            oi0Var.f();
-                            return c(lb3Var, j6, w11Var);
-                        }
-                        wtb.i("Invalid case");
-                        return 0;
-                    }
-                    li0Var.e = j5;
-                    li0Var.g = j6;
-                    li0Var.h = li0.a(li0Var.b, li0Var.d, j5, li0Var.f, j6, li0Var.c);
-                } else {
-                    li0Var.d = j5;
-                    li0Var.f = j6;
-                    li0Var.h = li0.a(li0Var.b, j5, li0Var.e, j6, li0Var.g, li0Var.c);
+    public final void b(long j) {
+        long j2 = this.d;
+        if (j2 == 0) {
+            this.a = j;
+        } else if (j2 == 1) {
+            long j3 = j - this.a;
+            this.b = j3;
+            this.f = j3;
+            this.e = 1L;
+        } else {
+            long j4 = j - this.c;
+            int i = (int) (j2 % 15);
+            int i2 = (Math.abs(j4 - this.b) > 1000000L ? 1 : (Math.abs(j4 - this.b) == 1000000L ? 0 : -1));
+            boolean[] zArr = this.g;
+            if (i2 <= 0) {
+                this.e++;
+                this.f += j4;
+                if (zArr[i]) {
+                    zArr[i] = false;
+                    this.h--;
                 }
-            } else {
-                this.c = null;
-                oi0Var.f();
-                return c(lb3Var, j3, w11Var);
+            } else if (!zArr[i]) {
+                zArr[i] = true;
+                this.h++;
             }
         }
+        this.d++;
+        this.c = j;
     }
 
-    public final void d(long j) {
-        li0 li0Var = this.c;
-        if (li0Var != null && li0Var.a == j) {
-            return;
-        }
-        ki0 ki0Var = this.a;
-        this.c = new li0(j, ki0Var.a.c(j), ki0Var.c, ki0Var.d, ki0Var.e, ki0Var.f);
+    public final void c() {
+        this.d = 0L;
+        this.e = 0L;
+        this.f = 0L;
+        this.h = 0;
+        Arrays.fill(this.g, false);
     }
 }

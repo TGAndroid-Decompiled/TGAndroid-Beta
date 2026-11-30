@@ -1,53 +1,30 @@
 package defpackage;
+public final class brb implements Runnable {
+    public final byte a;
+    public final drb b;
+    public final crb c;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-public final class brb extends View {
-    public static final int c = 0;
-    public final Paint a;
-    public int[] b;
-
-    public brb(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new int[7];
+    public brb(drb drbVar, crb crbVar, byte b) {
+        this.a = b;
+        this.b = drbVar;
+        this.c = crbVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = getMeasuredWidth() * 0.5f;
-        float measuredHeight = getMeasuredHeight() * 0.5f;
-        float M = gl.M(5.0f);
-        float M2 = gl.M(20.0f) - M;
-        Paint.Style style = Paint.Style.FILL;
-        Paint paint = this.a;
-        paint.setStyle(style);
-        int i = 0;
-        paint.setColor(this.b[0]);
-        canvas.drawCircle(measuredWidth, measuredHeight, M, paint);
-        double d = 0.0d;
-        while (i < 6) {
-            i++;
-            paint.setColor(this.b[i]);
-            canvas.drawCircle((((float) Math.sin(d)) * M2) + measuredWidth, measuredHeight - (((float) Math.cos(d)) * M2), M, paint);
-            d += 1.0471975511965976d;
+    public final void run() {
+        byte b = this.a;
+        crb crbVar = this.c;
+        drb drbVar = this.b;
+        switch (b) {
+            case 0:
+                drbVar.a(crbVar);
+                return;
+            case 1:
+                drbVar.a(crbVar);
+                return;
+            default:
+                drbVar.a(crbVar);
+                return;
         }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setText(sc6.M0(2131751972, "ColorPickerMainColor"));
-        accessibilityNodeInfo.setClassName(Button.class.getName());
-        accessibilityNodeInfo.setEnabled(true);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(gl.M(62.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(62.0f), 1073741824));
     }
 }

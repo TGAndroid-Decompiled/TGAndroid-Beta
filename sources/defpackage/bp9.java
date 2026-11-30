@@ -1,69 +1,108 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class bp9 implements Iterator {
-    public byte a;
-    public Object b;
-    public int c;
-    public int d;
-    public final cp9 e;
+import android.graphics.Rect;
+import android.text.Layout;
+public final class bp9 implements iqb {
+    public final byte a;
+    public final Object b;
+    public final int c;
+    public final int d;
 
-    public bp9(cp9 cp9Var) {
-        this.e = cp9Var;
-        this.c = cp9Var.d;
-        this.d = cp9Var.c;
-    }
-
-    public final boolean a() {
-        this.a = (byte) 3;
-        int i = this.c;
-        if (i == 0) {
-            this.a = (byte) 2;
-            return false;
-        }
-        cp9 cp9Var = this.e;
-        Object[] objArr = cp9Var.a;
-        int i2 = this.d;
-        this.b = objArr[i2];
-        this.a = (byte) 1;
-        this.d = (i2 + 1) % cp9Var.b;
-        this.c = i - 1;
-        return true;
+    public bp9(Object obj, int i, int i2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final boolean hasNext() {
+    public final Layout a() {
         byte b = this.a;
-        if (b != 0) {
-            if (b == 1) {
-                return true;
-            }
-            if (b == 2) {
-                return false;
-            }
-            kr5.i("hasNext called when the iterator is in the FAILED state.");
-            return false;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return (Layout) obj;
+            case 1:
+                return (Layout) obj;
+            case 2:
+                return (Layout) obj;
+            default:
+                return ((iqb) obj).a();
         }
-        return a();
     }
 
     @Override
-    public final Object next() {
+    public final Rect c() {
         byte b = this.a;
-        if (b == 1) {
-            this.a = (byte) 0;
-            return this.b;
-        } else if (b != 2 && a()) {
-            this.a = (byte) 0;
-            return this.b;
-        } else {
-            kr5.n();
-            return null;
+        return null;
+    }
+
+    @Override
+    public final CharSequence getPrefix() {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+                return null;
+            default:
+                return ((iqb) this.b).getPrefix();
         }
     }
 
     @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public final int getRow() {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return 0;
+            case 2:
+                return 1;
+            default:
+                return ((iqb) this.b).getRow();
+        }
+    }
+
+    @Override
+    public final CharSequence getText() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((Layout) obj).getText();
+            case 1:
+                return ((Layout) obj).getText();
+            case 2:
+                return ((Layout) obj).getText();
+            default:
+                return ((iqb) obj).getText();
+        }
+    }
+
+    @Override
+    public final int getX() {
+        switch (this.a) {
+            case 0:
+                return this.c;
+            case 1:
+                return this.c;
+            case 2:
+                return this.c;
+            default:
+                return ((iqb) this.b).getX() + this.c;
+        }
+    }
+
+    @Override
+    public final int getY() {
+        switch (this.a) {
+            case 0:
+                return this.d;
+            case 1:
+                return this.d;
+            case 2:
+                return this.d;
+            default:
+                return ((iqb) this.b).getY() + this.d;
+        }
     }
 }

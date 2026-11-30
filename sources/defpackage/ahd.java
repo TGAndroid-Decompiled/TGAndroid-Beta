@@ -1,83 +1,60 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class ahd extends mcc implements ListIterator {
-    public final int b;
-    public int c;
-    public final qhd d;
+import java.util.Map;
+public final class ahd implements cu7 {
+    public static final ahd b = new ahd((byte) 0);
+    public static final ahd c = new ahd((byte) 1);
+    public static final ahd d = new ahd((byte) 2);
+    public static final ahd e = new ahd((byte) 3);
+    public static final ahd f = new ahd((byte) 4);
+    public static final ahd g = new ahd((byte) 5);
+    public static final ahd h = new ahd((byte) 6);
+    public static final ahd i = new ahd((byte) 7);
+    public final byte a;
 
-    public ahd(qhd qhdVar, int i) {
-        super((byte) 7);
-        int size = qhdVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = qhdVar;
-            return;
+    public ahd(byte b2) {
+        this.a = b2;
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                Map.Entry entry = (Map.Entry) obj;
+                du7 du7Var = (du7) obj2;
+                du7Var.a(ghd.f, entry.getKey());
+                du7Var.a(ghd.g, entry.getValue());
+                return;
+            case 1:
+                du7 du7Var2 = (du7) obj2;
+                throw new RuntimeException("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
+            case 2:
+                Map.Entry entry2 = (Map.Entry) obj;
+                du7 du7Var3 = (du7) obj2;
+                du7Var3.a(whd.f, entry2.getKey());
+                du7Var3.a(whd.g, entry2.getValue());
+                return;
+            case 3:
+                du7 du7Var4 = (du7) obj2;
+                throw new RuntimeException("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
+            case 4:
+                Map.Entry entry3 = (Map.Entry) obj;
+                du7 du7Var5 = (du7) obj2;
+                du7Var5.a(vrd.f, entry3.getKey());
+                du7Var5.a(vrd.g, entry3.getValue());
+                return;
+            case 5:
+                du7 du7Var6 = (du7) obj2;
+                throw new RuntimeException("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
+            case 6:
+                Map.Entry entry4 = (Map.Entry) obj;
+                du7 du7Var7 = (du7) obj2;
+                du7Var7.a(ztd.f, entry4.getKey());
+                du7Var7.a(ztd.g, entry4.getValue());
+                return;
+            default:
+                du7 du7Var8 = (du7) obj2;
+                throw new RuntimeException("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
         }
-        bv3.g(caf.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        kr5.n();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        kr5.n();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

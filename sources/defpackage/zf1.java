@@ -29,22 +29,22 @@ public final class zf1 implements Runnable {
         Context context = this.b;
         switch (b) {
             case 0:
-                n01.u(context, sc6.M0(2131752473, null));
+                n01.u(context, xd6.M0(2131752473, null));
                 return;
             case 1:
-                pqb.J(context, false);
+                xrb.J(context, false);
                 return;
             case 2:
-                new ve5(context).show();
+                new zf5(context).show();
                 return;
             case 3:
-                pb5.k(context);
+                tc5.k(context);
                 return;
             case 4:
-                n01.u(context, sc6.M0(2131744615, null));
+                n01.u(context, xd6.M0(2131744615, null));
                 return;
             case 5:
-                Activity X = gl.X(context);
+                Activity X = hl.X(context);
                 if (X == null) {
                     X = LaunchActivity.H1;
                 }
@@ -55,7 +55,7 @@ public final class zf1 implements Runnable {
                 return;
             case 6:
                 if (Build.VERSION.SDK_INT >= 28) {
-                    handler = uw8.a(Looper.getMainLooper());
+                    handler = dy8.a(Looper.getMainLooper());
                 } else {
                     handler = new Handler(Looper.getMainLooper());
                 }
@@ -65,7 +65,7 @@ public final class zf1 implements Runnable {
                 new ThreadPoolExecutor(0, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue()).execute(new zf1(context, (byte) 8));
                 return;
             case 8:
-                qjd.b(context, new hc((byte) 1), qjd.a, false);
+                qld.b(context, new ic((byte) 1), qld.a, false);
                 return;
             case 9:
                 n01.u(context, "https://promote.telegram.org/guidelines");
@@ -86,54 +86,54 @@ public final class zf1 implements Runnable {
                 n01.u(context, "https://promote.telegram.org/guidelines");
                 return;
             case 15:
-                new ve5(context).show();
+                new zf5(context).show();
                 return;
             case 16:
-                n01.u(context, sc6.M0(2131744615, null));
+                n01.u(context, xd6.M0(2131744615, null));
                 return;
             case 17:
-                n01.u(context, sc6.M0(2131744615, null));
+                n01.u(context, xd6.M0(2131744615, null));
                 return;
             case 18:
-                n01.u(context, sc6.M0(2131747453, null));
+                n01.u(context, xd6.M0(2131747453, null));
                 return;
             case 19:
-                n01.u(context, sc6.M0(2131744668, null));
+                n01.u(context, xd6.M0(2131744668, null));
                 return;
             case 20:
-                n01.u(context, sc6.M0(2131744615, null));
+                n01.u(context, xd6.M0(2131744615, null));
                 return;
             case 21:
-                n01.u(context, sc6.M0(2131744693, null));
+                n01.u(context, xd6.M0(2131744693, null));
                 return;
             case 22:
-                Activity X2 = gl.X(context);
+                Activity X2 = hl.X(context);
                 if (X2 instanceof LaunchActivity) {
-                    ((LaunchActivity) X2).t0(new PremiumPreviewFragment(0, o56.m1(10)));
+                    ((LaunchActivity) X2).t0(new PremiumPreviewFragment(0, s66.m1(10)));
                     return;
                 }
                 return;
             case 23:
-                Activity X3 = gl.X(context);
+                Activity X3 = hl.X(context);
                 if (X3 instanceof LaunchActivity) {
-                    ((LaunchActivity) X3).t0(new PremiumPreviewFragment(0, o56.m1(9)));
+                    ((LaunchActivity) X3).t0(new PremiumPreviewFragment(0, s66.m1(9)));
                     return;
                 }
                 return;
             case 24:
-                new ve5(context).show();
+                new zf5(context).show();
                 return;
             case 25:
-                n01.w(context, sc6.M0(2131743841, null), false);
+                n01.w(context, xd6.M0(2131743841, null), false);
                 return;
             case 26:
-                n01.w(context, sc6.M0(2131743841, null), false);
+                n01.w(context, xd6.M0(2131743841, null), false);
                 return;
             case 27:
-                new qtc(context.getApplicationContext(), 2131232838, 46, new jc((byte) 10));
+                new bvc(context.getApplicationContext(), 2131232838, 46, new kc((byte) 10));
                 return;
             case 28:
-                n01.u(context, sc6.M0(2131742566, null));
+                n01.u(context, xd6.M0(2131742493, null));
                 return;
             default:
                 z.d(context);

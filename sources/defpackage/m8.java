@@ -29,7 +29,7 @@ public class m8 extends PopupWindow {
     public boolean g;
     public ViewTreeObserver.OnScrollChangedListener h;
     public ViewTreeObserver i;
-    public on j;
+    public pn j;
 
     static {
         Field field = null;
@@ -47,7 +47,7 @@ public class m8 extends PopupWindow {
         this.b = true;
         this.c = (short) 150;
         this.f = -1L;
-        this.j = new on(null);
+        this.j = new pn((int[]) null);
         e();
     }
 
@@ -174,7 +174,7 @@ public class m8 extends PopupWindow {
                 } else {
                     f = -5.0f;
                 }
-                animatorSet3.playTogether(ObjectAnimator.ofFloat(viewGroup, property, translationY + gl.M(f)), ObjectAnimator.ofFloat(viewGroup, View.ALPHA, 0.0f));
+                animatorSet3.playTogether(ObjectAnimator.ofFloat(viewGroup, property, translationY + hl.M(f)), ObjectAnimator.ofFloat(viewGroup, View.ALPHA, 0.0f));
                 this.a.setDuration(this.c);
             }
             this.a.addListener(new g8(this, (byte) 1));
@@ -245,7 +245,7 @@ public class m8 extends PopupWindow {
             }
             k.invoke(this, Boolean.TRUE);
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
     }
 
@@ -317,7 +317,7 @@ public class m8 extends PopupWindow {
             super.showAsDropDown(view, i, i2);
             f(view);
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
     }
 

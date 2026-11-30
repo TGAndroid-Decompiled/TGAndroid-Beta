@@ -96,10 +96,10 @@ public final class y30 extends tf0 {
         hashMap2.put(41, "SMR Main");
     }
 
-    public static int c(dt7 dt7Var) {
-        int a = dt7Var.a(5);
+    public static int c(lu7 lu7Var) {
+        int a = lu7Var.a(5);
         if (a == 31) {
-            return dt7Var.a(6) + 32;
+            return lu7Var.a(6) + 32;
         }
         return a;
     }
@@ -115,15 +115,15 @@ public final class y30 extends tf0 {
         this.d = bArr;
         slice.get(bArr);
         slice.rewind();
-        dt7 dt7Var = new dt7(slice, (byte) 1);
-        this.e = c(dt7Var);
-        int a = dt7Var.a(4);
+        lu7 lu7Var = new lu7(slice, (byte) 1);
+        this.e = c(lu7Var);
+        int a = lu7Var.a(4);
         this.f = a;
         int i3 = 15;
         if (a == 15) {
-            this.g = dt7Var.a(24);
+            this.g = lu7Var.a(24);
         }
-        this.h = dt7Var.a(4);
+        this.h = lu7Var.a(4);
         int i4 = this.e;
         if (i4 != 5 && i4 != 29) {
             this.i = 0;
@@ -133,15 +133,15 @@ public final class y30 extends tf0 {
             if (i4 == 29) {
                 this.k = true;
             }
-            int a2 = dt7Var.a(4);
+            int a2 = lu7Var.a(4);
             this.l = a2;
             if (a2 == 15) {
-                this.m = dt7Var.a(24);
+                this.m = lu7Var.a(24);
             }
-            int c = c(dt7Var);
+            int c = c(lu7Var);
             this.e = c;
             if (c == 22) {
-                this.n = dt7Var.a(4);
+                this.n = lu7Var.a(4);
             }
         }
         int i5 = this.e;
@@ -159,124 +159,124 @@ public final class y30 extends tf0 {
             case 22:
             case 23:
                 int i6 = this.h;
-                this.t = dt7Var.a(1);
-                int a3 = dt7Var.a(1);
+                this.t = lu7Var.a(1);
+                int a3 = lu7Var.a(1);
                 this.u = a3;
                 if (a3 == 1) {
-                    this.v = dt7Var.a(14);
+                    this.v = lu7Var.a(14);
                 }
-                this.w = dt7Var.a(1);
+                this.w = lu7Var.a(1);
                 if (i6 != 0) {
                     if (i5 == 6 || i5 == 20) {
-                        this.x = dt7Var.a(3);
+                        this.x = lu7Var.a(3);
                     }
                     if (this.w == 1) {
                         if (i5 == 22) {
-                            this.y = dt7Var.a(5);
-                            this.z = dt7Var.a(11);
+                            this.y = lu7Var.a(5);
+                            this.z = lu7Var.a(11);
                         }
                         if (i5 == 17 || i5 == 19 || i5 == 20 || i5 == 23) {
-                            this.A = dt7Var.b();
-                            this.B = dt7Var.b();
-                            this.C = dt7Var.b();
+                            this.A = lu7Var.b();
+                            this.B = lu7Var.b();
+                            this.C = lu7Var.b();
                         }
-                        this.D = dt7Var.a(1);
+                        this.D = lu7Var.a(1);
                     }
                     this.E = true;
                     break;
                 } else {
-                    n1d.c("can't parse program_config_element yet");
+                    fhc.f("can't parse program_config_element yet");
                     return;
                 }
                 break;
             case 8:
-                n1d.c("can't parse CelpSpecificConfig yet");
+                fhc.f("can't parse CelpSpecificConfig yet");
                 return;
             case 9:
-                n1d.c("can't parse HvxcSpecificConfig yet");
+                fhc.f("can't parse HvxcSpecificConfig yet");
                 return;
             case 12:
-                n1d.c("can't parse TTSSpecificConfig yet");
+                fhc.f("can't parse TTSSpecificConfig yet");
                 return;
             case 13:
             case 14:
             case 15:
             case 16:
-                n1d.c("can't parse StructuredAudioSpecificConfig yet");
+                fhc.f("can't parse StructuredAudioSpecificConfig yet");
                 return;
             case 24:
-                n1d.c("can't parse ErrorResilientCelpSpecificConfig yet");
+                fhc.f("can't parse ErrorResilientCelpSpecificConfig yet");
                 return;
             case 25:
-                n1d.c("can't parse ErrorResilientHvxcSpecificConfig yet");
+                fhc.f("can't parse ErrorResilientHvxcSpecificConfig yet");
                 return;
             case 26:
             case 27:
-                int a4 = dt7Var.a(1);
+                int a4 = lu7Var.a(1);
                 this.F = a4;
                 if (a4 == 1) {
-                    int a5 = dt7Var.a(2);
+                    int a5 = lu7Var.a(2);
                     this.G = a5;
                     if (a5 != 1) {
-                        this.I = dt7Var.a(1);
-                        this.J = dt7Var.a(2);
-                        int a6 = dt7Var.a(1);
+                        this.I = lu7Var.a(1);
+                        this.J = lu7Var.a(2);
+                        int a6 = lu7Var.a(1);
                         this.K = a6;
                         if (a6 == 1) {
-                            this.L = dt7Var.a(1);
+                            this.L = lu7Var.a(1);
                         }
                     }
                     if (this.G != 0) {
-                        this.M = dt7Var.a(1);
-                        this.N = dt7Var.a(8);
-                        this.O = dt7Var.a(4);
-                        this.P = dt7Var.a(12);
-                        this.Q = dt7Var.a(2);
+                        this.M = lu7Var.a(1);
+                        this.N = lu7Var.a(8);
+                        this.O = lu7Var.a(4);
+                        this.P = lu7Var.a(12);
+                        this.Q = lu7Var.a(2);
                     }
-                    this.H = dt7Var.a(1);
+                    this.H = lu7Var.a(1);
                     this.T = true;
                     break;
                 } else {
-                    int a7 = dt7Var.a(1);
+                    int a7 = lu7Var.a(1);
                     this.R = a7;
                     if (a7 == 1) {
-                        this.S = dt7Var.a(2);
+                        this.S = lu7Var.a(2);
                         break;
                     }
                 }
                 break;
             case 28:
-                n1d.c("can't parse SSCSpecificConfig yet");
+                fhc.f("can't parse SSCSpecificConfig yet");
                 return;
             case 30:
-                this.o = dt7Var.a(1);
-                n1d.c("can't parse SpatialSpecificConfig yet");
+                this.o = lu7Var.a(1);
+                fhc.f("can't parse SpatialSpecificConfig yet");
                 return;
             case 32:
             case 33:
             case 34:
-                n1d.c("can't parse MPEG_1_2_SpecificConfig yet");
+                fhc.f("can't parse MPEG_1_2_SpecificConfig yet");
                 return;
             case 35:
-                n1d.c("can't parse DSTSpecificConfig yet");
+                fhc.f("can't parse DSTSpecificConfig yet");
                 return;
             case 36:
-                this.p = dt7Var.a(5);
-                n1d.c("can't parse ALSSpecificConfig yet");
+                this.p = lu7Var.a(5);
+                fhc.f("can't parse ALSSpecificConfig yet");
                 return;
             case 37:
             case 38:
-                n1d.c("can't parse SLSSpecificConfig yet");
+                fhc.f("can't parse SLSSpecificConfig yet");
                 return;
             case 39:
                 int i7 = this.h;
-                dt7Var.b();
-                dt7Var.b();
-                dt7Var.b();
-                dt7Var.b();
-                if (dt7Var.b()) {
-                    dt7Var.b();
-                    dt7Var.b();
+                lu7Var.b();
+                lu7Var.b();
+                lu7Var.b();
+                lu7Var.b();
+                if (lu7Var.b()) {
+                    lu7Var.b();
+                    lu7Var.b();
                     switch (i7) {
                         case 1:
                         case 2:
@@ -298,46 +298,46 @@ public final class y30 extends tf0 {
                             break;
                     }
                     for (int i8 = 0; i8 < i2; i8++) {
-                        dt7Var.b();
-                        dt7Var.a(4);
-                        dt7Var.a(4);
-                        dt7Var.a(3);
-                        dt7Var.a(2);
-                        boolean b = dt7Var.b();
-                        boolean b2 = dt7Var.b();
+                        lu7Var.b();
+                        lu7Var.a(4);
+                        lu7Var.a(4);
+                        lu7Var.a(3);
+                        lu7Var.a(2);
+                        boolean b = lu7Var.b();
+                        boolean b2 = lu7Var.b();
                         if (b) {
-                            dt7Var.a(2);
-                            dt7Var.b();
-                            dt7Var.a(2);
+                            lu7Var.a(2);
+                            lu7Var.b();
+                            lu7Var.a(2);
                         }
                         if (b2) {
-                            dt7Var.a(2);
-                            dt7Var.a(2);
-                            dt7Var.b();
+                            lu7Var.a(2);
+                            lu7Var.a(2);
+                            lu7Var.b();
                         }
-                        dt7Var.b();
+                        lu7Var.b();
                     }
                 }
-                while (dt7Var.a(4) != 0) {
-                    int a8 = dt7Var.a(4);
+                while (lu7Var.a(4) != 0) {
+                    int a8 = lu7Var.a(4);
                     if (a8 == i3) {
-                        i = dt7Var.a(8);
+                        i = lu7Var.a(8);
                         a8 += i;
                     } else {
                         i = 0;
                     }
                     if (i == 255) {
-                        a8 += dt7Var.a(16);
+                        a8 += lu7Var.a(16);
                     }
                     for (int i9 = 0; i9 < a8; i9++) {
-                        dt7Var.a(8);
+                        lu7Var.a(8);
                     }
                     i3 = 15;
                 }
                 break;
             case 40:
             case 41:
-                n1d.c("can't parse SymbolicMusicSpecificConfig yet");
+                fhc.f("can't parse SymbolicMusicSpecificConfig yet");
                 return;
         }
         int i10 = this.e;
@@ -354,41 +354,41 @@ public final class y30 extends tf0 {
                 case 27:
                     break;
                 default:
-                    if (this.i == 5 && (dt7Var.a.limit() << 3) - dt7Var.c >= 16) {
-                        int a9 = dt7Var.a(11);
+                    if (this.i == 5 && (lu7Var.a.limit() << 3) - lu7Var.c >= 16) {
+                        int a9 = lu7Var.a(11);
                         this.s = a9;
                         if (a9 == 695) {
-                            int c2 = c(dt7Var);
+                            int c2 = c(lu7Var);
                             this.i = c2;
                             if (c2 == 5) {
-                                boolean b3 = dt7Var.b();
+                                boolean b3 = lu7Var.b();
                                 this.j = b3;
                                 if (b3) {
-                                    int a10 = dt7Var.a(4);
+                                    int a10 = lu7Var.a(4);
                                     this.l = a10;
                                     if (a10 == 15) {
-                                        this.m = dt7Var.a(24);
+                                        this.m = lu7Var.a(24);
                                     }
-                                    if ((dt7Var.a.limit() << 3) - dt7Var.c >= 12) {
-                                        int a11 = dt7Var.a(11);
+                                    if ((lu7Var.a.limit() << 3) - lu7Var.c >= 12) {
+                                        int a11 = lu7Var.a(11);
                                         this.s = a11;
                                         if (a11 == 1352) {
-                                            this.k = dt7Var.b();
+                                            this.k = lu7Var.b();
                                         }
                                     }
                                 }
                             }
                             if (this.i == 22) {
-                                boolean b4 = dt7Var.b();
+                                boolean b4 = lu7Var.b();
                                 this.j = b4;
                                 if (b4) {
-                                    int a12 = dt7Var.a(4);
+                                    int a12 = lu7Var.a(4);
                                     this.l = a12;
                                     if (a12 == 15) {
-                                        this.m = dt7Var.a(24);
+                                        this.m = lu7Var.a(24);
                                     }
                                 }
-                                this.n = dt7Var.a(4);
+                                this.n = lu7Var.a(4);
                                 return;
                             }
                             return;
@@ -398,14 +398,14 @@ public final class y30 extends tf0 {
                     return;
             }
         }
-        int a13 = dt7Var.a(2);
+        int a13 = lu7Var.a(2);
         this.q = a13;
         if (a13 != 2 && a13 != 3) {
             if (a13 == 3) {
-                int a14 = dt7Var.a(1);
+                int a14 = lu7Var.a(1);
                 this.r = a14;
                 if (a14 == 0) {
-                    uj4.l("not implemented");
+                    oj4.i("not implemented");
                     return;
                 }
             }
@@ -414,7 +414,7 @@ public final class y30 extends tf0 {
             }
             return;
         }
-        n1d.c("can't parse ErrorProtectionSpecificConfig yet");
+        fhc.f("can't parse ErrorProtectionSpecificConfig yet");
     }
 
     public final boolean equals(Object obj) {
@@ -444,7 +444,7 @@ public final class y30 extends tf0 {
 
     public final String toString() {
         StringBuilder sb = new StringBuilder("AudioSpecificConfig{configBytes=");
-        sb.append(uhd.a(0, this.d));
+        sb.append(njd.a(0, this.d));
         sb.append(", audioObjectType=");
         sb.append(this.e);
         sb.append(" (");

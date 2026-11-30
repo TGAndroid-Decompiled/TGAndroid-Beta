@@ -23,7 +23,7 @@ public final class fx1 extends ImageView {
         float alpha;
         this.a = f;
         float f3 = -44.0f;
-        float M = gl.M(-44.0f) + this.a;
+        float M = hl.M(-44.0f) + this.a;
         ChatActivityEnterView chatActivityEnterView = this.b;
         float f4 = M + chatActivityEnterView.E + chatActivityEnterView.y;
         yw1 yw1Var = chatActivityEnterView.z2;
@@ -33,7 +33,7 @@ public final class fx1 extends ImageView {
         } else {
             f2 = 0.0f;
         }
-        float M2 = gl.M(f2);
+        float M2 = hl.M(f2);
         yw1 yw1Var2 = chatActivityEnterView.z2;
         if (yw1Var2 == null) {
             alpha = 0.0f;
@@ -45,7 +45,7 @@ public final class fx1 extends ImageView {
         if (yw1Var3 == null || yw1Var3.getVisibility() != 0) {
             f3 = 0.0f;
         }
-        float M3 = gl.M(f3);
+        float M3 = hl.M(f3);
         yw1 yw1Var4 = chatActivityEnterView.m2;
         if (yw1Var4 != null) {
             f5 = yw1Var4.getAlpha();

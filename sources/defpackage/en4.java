@@ -1,103 +1,45 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.animation.PathInterpolator;
-import android.widget.ListView;
-public final class en4 extends ListView {
-    public final gn4 a;
-    public final LinearGradient b;
-    public final Paint c;
-    public final Paint d;
-    public final Matrix e;
+import android.view.animation.Animation;
+import android.view.animation.Transformation;
+public final class en4 extends Animation {
+    public final byte a;
+    public final float b;
+    public final float c;
+    public final int d;
+    public final ln4 e;
 
-    public en4(gn4 gn4Var) {
-        super(gn4Var.a);
-        int[] iArr = new int[8];
-        PathInterpolator pathInterpolator = k25.i;
-        k25.a(pathInterpolator, -16777216, iArr);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        LinearGradient linearGradient = new LinearGradient(0.0f, gl.M(16.0f), 0.0f, 0.0f, iArr, (float[]) null, tileMode);
-        int[] iArr2 = new int[8];
-        k25.a(pathInterpolator, -16777216, iArr2);
-        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, gl.M(16.0f), iArr2, (float[]) null, tileMode);
-        this.b = linearGradient2;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.e = new Matrix();
-        paint.setShader(linearGradient);
-        PorterDuff.Mode mode = PorterDuff.Mode.DST_IN;
-        paint.setXfermode(new PorterDuffXfermode(mode));
-        paint2.setShader(linearGradient2);
-        paint2.setXfermode(new PorterDuffXfermode(mode));
-        this.a = gn4Var;
-        setVerticalScrollBarEnabled(false);
+    public en4(ln4 ln4Var, float f, float f2, int i, byte b) {
+        this.a = b;
+        this.e = ln4Var;
+        this.b = f;
+        this.c = f2;
+        this.d = i;
     }
 
     @Override
-    public final boolean awakenScrollBars() {
-        return super.awakenScrollBars();
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.a.d()) {
-            return true;
+    public final void applyTransformation(float f, Transformation transformation) {
+        byte b = this.a;
+        int i = this.d;
+        ln4 ln4Var = this.e;
+        float f2 = this.c;
+        float f3 = this.b;
+        switch (b) {
+            case 0:
+                float A = se4.A(f2, f3, f, f3);
+                ln4Var.getClass();
+                ln4Var.i.setX(A + (ln4Var.f.getWidth() - i));
+                float f4 = 1.0f - f;
+                ln4Var.l.setAlpha(f4);
+                ln4Var.j.setAlpha(f4);
+                return;
+            default:
+                float A2 = se4.A(f2, f3, f, f3);
+                ln4Var.getClass();
+                ln4Var.i.setX(A2 + (ln4Var.f.getWidth() - i));
+                ln4Var.l.setAlpha(f);
+                ln4Var.j.setAlpha(f);
+                return;
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        boolean z;
-        boolean z2;
-        float y = view.getY();
-        float height = y + view.getHeight();
-        if (y < gl.M(16.0f)) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (height > getHeight() - gl.M(16.0f)) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (!z && !z2) {
-            return super.drawChild(canvas, view, j);
-        }
-        canvas.saveLayer(0.0f, y, getWidth(), height, null);
-        boolean drawChild = super.drawChild(canvas, view, j);
-        if (z) {
-            canvas.drawRect(0.0f, 0.0f, getWidth(), gl.M(16.0f), this.c);
-        }
-        if (z2) {
-            canvas.drawRect(0.0f, getHeight() - gl.M(16.0f), getWidth(), getHeight(), this.d);
-        }
-        canvas.restore();
-        return drawChild;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        gn4 gn4Var = this.a;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gn4Var.I.getHeight() - gn4Var.H.getHeight(), 1073741824));
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        Matrix matrix = this.e;
-        matrix.reset();
-        matrix.postTranslate(0.0f, i2 - gl.M(16.0f));
-        this.b.setLocalMatrix(matrix);
     }
 }

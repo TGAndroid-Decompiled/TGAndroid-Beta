@@ -15,9 +15,9 @@ public final class nt implements RequestDelegate {
     public final Object f;
     public final Object g;
 
-    public nt(m01 m01Var, hd[] hdVarArr, int i, Uri uri, Context context, boolean z) {
+    public nt(m01 m01Var, id[] idVarArr, int i, Uri uri, Context context, boolean z) {
         this.d = m01Var;
-        this.e = hdVarArr;
+        this.e = idVarArr;
         this.b = i;
         this.f = uri;
         this.g = context;
@@ -33,19 +33,19 @@ public final class nt implements RequestDelegate {
         Object obj4 = this.d;
         switch (b) {
             case 0:
-                gl.d3(new dt((o) obj4, tLObject, this.b, (TLRPC.WebPage) obj3, (y57) obj2, this.c, (String) obj));
+                hl.d3(new dt((o) obj4, tLObject, this.b, (TLRPC.WebPage) obj3, (a77) obj2, this.c, (String) obj));
                 return;
             default:
-                gl.d3(new dt((m01) obj4, (hd[]) obj3, tLObject, this.b, (Uri) obj2, (Context) obj, this.c));
+                hl.d3(new dt((m01) obj4, (id[]) obj3, tLObject, this.b, (Uri) obj2, (Context) obj, this.c));
                 return;
         }
     }
 
-    public nt(o oVar, int i, TLRPC.WebPage webPage, y57 y57Var, boolean z, String str) {
+    public nt(o oVar, int i, TLRPC.WebPage webPage, a77 a77Var, boolean z, String str) {
         this.d = oVar;
         this.b = i;
         this.e = webPage;
-        this.f = y57Var;
+        this.f = a77Var;
         this.c = z;
         this.g = str;
     }

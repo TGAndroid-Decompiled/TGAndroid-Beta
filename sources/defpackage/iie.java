@@ -1,44 +1,49 @@
 package defpackage;
-public final class iie {
-    public final ezd a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
-
-    public iie(ezd ezdVar, String str, Object[] objArr) {
-        this.a = ezdVar;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
+public abstract class iie {
+    public static final xx2 a(xx2 xx2Var, xx2 xx2Var2, boolean z) {
+        Boolean bool = Boolean.FALSE;
+        boolean booleanValue = ((Boolean) xx2Var.fold(bool, new hn2((byte) 2))).booleanValue();
+        boolean booleanValue2 = ((Boolean) xx2Var2.fold(bool, new hn2((byte) 2))).booleanValue();
+        if (!booleanValue && !booleanValue2) {
+            return xx2Var.plus(xx2Var2);
         }
-        int i = charAt & 8191;
-        int i2 = 1;
-        int i3 = 13;
-        while (true) {
-            int i4 = i2 + 1;
-            char charAt2 = str.charAt(i2);
-            if (charAt2 >= 55296) {
-                i |= (charAt2 & 8191) << i3;
-                i3 += 13;
-                i2 = i4;
-            } else {
-                this.d = i | (charAt2 << i3);
-                return;
-            }
+        hn2 hn2Var = new hn2((byte) 3);
+        g34 g34Var = g34.a;
+        xx2 xx2Var3 = (xx2) xx2Var.fold(g34Var, hn2Var);
+        xx2 xx2Var4 = xx2Var2;
+        if (booleanValue2) {
+            xx2Var4 = xx2Var2.fold(g34Var, new hn2((byte) 4));
         }
+        return xx2Var3.plus(xx2Var4);
     }
 
-    public final int a() {
-        int i = this.d;
-        if ((i & 1) != 0) {
-            return 1;
+    public static final xx2 b(fy2 fy2Var, xx2 xx2Var) {
+        xx2 a = a(fy2Var.c(), xx2Var, true);
+        cd3 cd3Var = op3.a;
+        if (a != cd3Var && a.get(ak2.b) == null) {
+            return a.plus(cd3Var);
         }
-        if ((i & 4) == 4) {
-            return 3;
+        return a;
+    }
+
+    public static final wcc c(kx2 kx2Var, xx2 xx2Var, Object obj) {
+        wcc wccVar = null;
+        if ((kx2Var instanceof hy2) && xx2Var.get(xcc.a) != null) {
+            hy2 hy2Var = (hy2) kx2Var;
+            while (true) {
+                if (!(hy2Var instanceof mp3) && (hy2Var = hy2Var.getCallerFrame()) != null) {
+                    if (hy2Var instanceof wcc) {
+                        wccVar = (wcc) hy2Var;
+                        break;
+                    }
+                } else {
+                    break;
+                }
+            }
+            if (wccVar != null) {
+                wccVar.T(xx2Var, obj);
+            }
         }
-        return 2;
+        return wccVar;
     }
 }

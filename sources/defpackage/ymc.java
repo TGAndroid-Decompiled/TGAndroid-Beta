@@ -1,19 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-public final class ymc extends lq8 {
-    public final enc W;
+import android.view.View;
+import java.lang.ref.WeakReference;
+public final class ymc {
+    public final WeakReference a;
 
-    public ymc(enc encVar, Context context, float f, float f2) {
-        super(context, f, f2);
-        this.W = encVar;
+    public ymc(View view) {
+        this.a = new WeakReference(view);
     }
 
-    @Override
-    public final int[] getFloatingViewLocation() {
-        int[] iArr = new int[2];
-        enc encVar = this.W;
-        encVar.Z.getLocationOnScreen(iArr);
-        return new int[]{iArr[0], iArr[1], encVar.Z.getMeasuredWidth()};
+    public final void a(float f) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().alpha(f);
+        }
+    }
+
+    public final void b() {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().cancel();
+        }
+    }
+
+    public final void c(long j) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().setDuration(j);
+        }
+    }
+
+    public final void d(bnc bncVar) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            if (bncVar != null) {
+                view.animate().setListener(new fh8((Object) bncVar, view, (byte) 21));
+            } else {
+                view.animate().setListener(null);
+            }
+        }
+    }
+
+    public final void e(float f) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().translationY(f);
+        }
     }
 }

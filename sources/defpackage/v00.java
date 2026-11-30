@@ -3,7 +3,7 @@ package defpackage;
 import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import org.telegram.messenger.MediaController;
-public final class v00 implements zec {
+public final class v00 implements ggc {
     public final byte a;
     public final i20 b;
 
@@ -23,7 +23,7 @@ public final class v00 implements zec {
                 v7 v7Var = i20Var.Q1;
                 float floatValue = ((Float) obj).floatValue();
                 v7Var.getClass();
-                z.p0(true, (floatValue * 2.8f) + 0.2f);
+                z.o0(true, (floatValue * 2.8f) + 0.2f);
                 return;
             default:
                 Bitmap bitmap = (Bitmap) obj2;

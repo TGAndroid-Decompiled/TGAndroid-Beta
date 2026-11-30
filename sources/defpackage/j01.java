@@ -10,18 +10,18 @@ public final class j01 {
     public final int c;
     public final boolean d;
     public final Executor e;
-    public final ud9 f;
+    public final pi9 f;
 
-    public j01(int i, TLRPC.InputGroupCall inputGroupCall, int i2, boolean z, Executor executor, ud9 ud9Var) {
+    public j01(int i, TLRPC.InputGroupCall inputGroupCall, int i2, boolean z, Executor executor, pi9 pi9Var) {
         this.a = i;
         this.b = inputGroupCall;
         this.c = i2;
         this.d = z;
         this.e = executor;
-        this.f = ud9Var;
+        this.f = pi9Var;
     }
 
-    public final vg a(rz0 rz0Var, qz0 qz0Var) {
+    public final wg a(rz0 rz0Var, qz0 qz0Var) {
         int i;
         TLRPC.TL_upload_getFile tL_upload_getFile = new TLRPC.TL_upload_getFile();
         TLRPC.TL_inputGroupCallStream tL_inputGroupCallStream = new TLRPC.TL_inputGroupCallStream();
@@ -42,7 +42,7 @@ public final class j01 {
             i = 131072;
         }
         tL_upload_getFile.limit = i;
-        return new vg(this, ConnectionsManager.getInstance(this.a).sendRequest(tL_upload_getFile, new i01(this, qz0Var, (byte) 0), 2, 2, this.c), (byte) 2);
+        return new wg(this, ConnectionsManager.getInstance(this.a).sendRequest(tL_upload_getFile, new i01(this, qz0Var, (byte) 0), 2, 2, this.c), (byte) 2);
     }
 
     public final void b(ez0 ez0Var) {

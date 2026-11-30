@@ -4,7 +4,7 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.text.TextUtils;
 import java.util.ArrayList;
-public final class xx0 extends v74 {
+public final class xx0 extends x74 {
     public final RectF o;
     public final Rect p;
     public final zx0 q;
@@ -112,9 +112,9 @@ public final class xx0 extends v74 {
             rect.set((int) (rectF.left + bounds.left), (int) (rectF.centerY() + bounds.top), (int) (rectF.left + bounds.right), (int) (rectF.centerY() + bounds.bottom));
             v4Var.h(rect);
             if (TextUtils.isEmpty(str)) {
-                k2 = sc6.M0(2131751998, null);
+                k2 = xd6.M0(2131751998, null);
             } else {
-                k2 = b00.k(new StringBuilder(sc6.M0(2131751998, null)), ", ", str);
+                k2 = b00.k(new StringBuilder(xd6.M0(2131751998, null)), ", ", str);
             }
             v4Var.j(k2);
             return;
@@ -122,9 +122,9 @@ public final class xx0 extends v74 {
         rect.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
         v4Var.h(rect);
         if (TextUtils.isEmpty(str)) {
-            k = sc6.M0(2131747536, null);
+            k = xd6.M0(2131747536, null);
         } else {
-            k = b00.k(new StringBuilder(sc6.M0(2131747536, null)), ", ", str);
+            k = b00.k(new StringBuilder(xd6.M0(2131747536, null)), ", ", str);
         }
         v4Var.j(k);
     }

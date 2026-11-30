@@ -1,59 +1,12 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
-import java.util.logging.Level;
-public final class bud implements mud {
-    public static final l36 b = new l36(bud.class, (byte) 3);
-    public final Object a;
-
-    public bud(Object obj) {
-        this.a = obj;
+import java.io.IOException;
+public final class bud extends IOException {
+    public static bud a() {
+        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
     }
 
-    @Override
-    public final void c(Runnable runnable, Executor executor) {
-        if (executor != null) {
-            try {
-                executor.execute(runnable);
-                return;
-            } catch (Exception e) {
-                b.c().logp(Level.SEVERE, "com.google.common.util.concurrent.ImmediateFuture", "addListener", me4.q("RuntimeException while executing runnable ", runnable.toString(), " with executor ", String.valueOf(executor)), (Throwable) e);
-                return;
-            }
-        }
-        m6d.h("Executor was null.");
-    }
-
-    @Override
-    public final boolean cancel(boolean z) {
-        return false;
-    }
-
-    @Override
-    public final Object get(long j, TimeUnit timeUnit) {
-        timeUnit.getClass();
-        return this.a;
-    }
-
-    @Override
-    public final boolean isCancelled() {
-        return false;
-    }
-
-    @Override
-    public final boolean isDone() {
-        return true;
-    }
-
-    public final String toString() {
-        String obj = super.toString();
-        String obj2 = this.a.toString();
-        return obj + "[status=SUCCESS, result=[" + obj2 + "]]";
-    }
-
-    @Override
-    public final Object get() {
-        return this.a;
+    public static bud b() {
+        return new IOException("Failed to parse the message.");
     }
 }

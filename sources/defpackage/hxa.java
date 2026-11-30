@@ -1,84 +1,95 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-public final class hxa extends aq2 {
-    public final d51 c;
-    public final Paint d;
-    private final Path e;
-    public final long f;
-    public float h;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RadialGradient;
+import android.graphics.Shader;
+import android.graphics.drawable.ShapeDrawable;
+import android.graphics.drawable.shapes.OvalShape;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.tl.TL_stars;
+public final class hxa extends FrameLayout {
+    public final de0 a;
+    public final mxa b;
+    public final in c;
+    public TL_stars.starGiftAttributeBackdrop d;
+    public TL_stars.starGiftAttributePattern e;
+    public float f;
 
-    public hxa(d51 d51Var, int i) {
-        super(d51Var);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Path path = new Path();
-        this.e = path;
-        this.f = System.currentTimeMillis();
-        this.h = 1.0f;
-        this.c = d51Var;
-        ((Paint) this.b).setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setColor(i);
-        path.rewind();
-        path.moveTo(-gl.O(2.91f), gl.O(1.08f));
-        path.lineTo(0.0f, -gl.O(1.08f));
-        path.lineTo(gl.O(2.91f), gl.O(1.08f));
+    public hxa(Context context) {
+        super(context);
+        de0 de0Var = new de0(context);
+        this.a = de0Var;
+        de0Var.setRoundRadius(hl.M(13.0f));
+        addView(de0Var, rwe.d(26, 26.0f, 49, 0.0f, 11.33f, 0.0f, 0.0f));
+        mxa mxaVar = new mxa(context);
+        this.b = mxaVar;
+        mxaVar.e = hl.M(18.0f);
+        mxaVar.a.setStrokeWidth(hl.M(3.0f));
+        addView(mxaVar, rwe.d(48, 48.0f, 49, 0.0f, 0.66f, 0.0f, 0.0f));
+        in inVar = new in(context, false, false, false);
+        this.c = inVar;
+        inVar.setTypeface(hl.o());
+        inVar.setGravity(17);
+        inVar.setTextSize(hl.M(12.0f));
+        inVar.setTextColor(-1);
+        addView(inVar, rwe.d(-1, 14.0f, 48, 0.0f, 39.0f, 0.0f, 0.0f));
+        c(false, 0.0f);
+        c3f.a(this);
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        float f;
-        Paint paint = (Paint) this.b;
-        paint.setAlpha((int) (this.h * 255.0f));
-        canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint);
-        float currentTimeMillis = ((float) ((System.currentTimeMillis() - this.f) % 400)) / 400.0f;
-        Paint paint2 = this.d;
-        int alpha = paint2.getAlpha();
-        paint2.setAlpha((int) (alpha * this.h));
-        paint2.setStrokeWidth(gl.O(1.33f));
-        canvas.save();
-        ck9.n(dp1.e(1.166f, 2.0f, gl.O(2.16f) * 3.0f), 2.0f, getBounds().centerY(), getBounds().centerX(), canvas);
-        for (int i = 0; i < 4; i++) {
-            if (i == 0) {
-                f = 1.0f - currentTimeMillis;
-            } else if (i == 3) {
-                f = currentTimeMillis;
-            } else {
-                f = 1.0f;
-            }
-            paint2.setAlpha((int) (f * 255.0f * this.h));
-            canvas.save();
-            float S1 = gl.S1(0.5f, 1.0f, f);
-            canvas.scale(S1, S1);
-            canvas.drawPath(this.e, paint2);
-            canvas.restore();
-            canvas.translate(0.0f, gl.O(3.3260002f) * f);
+    public final void a(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop) {
+        this.d = stargiftattributebackdrop;
+        this.e = null;
+        de0 de0Var = this.a;
+        de0Var.setScaleX(1.0f);
+        de0Var.setScaleY(1.0f);
+        if (stargiftattributebackdrop != null) {
+            de0Var.setAlpha(1.0f);
+            OvalShape ovalShape = new OvalShape();
+            ovalShape.resize(hl.M(26.0f), hl.M(26.0f));
+            ShapeDrawable shapeDrawable = new ShapeDrawable(ovalShape);
+            shapeDrawable.setIntrinsicWidth(hl.M(26.0f));
+            shapeDrawable.setIntrinsicHeight(hl.M(26.0f));
+            shapeDrawable.getPaint().setShader(new RadialGradient(hl.M(13.0f), hl.M(13.0f), hl.M(13.0f), new int[]{stargiftattributebackdrop.center_color | (-16777216), stargiftattributebackdrop.edge_color | (-16777216)}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+            de0Var.setImageDrawable(shapeDrawable);
+            return;
         }
-        canvas.restore();
-        paint2.setAlpha(alpha);
-        d51 d51Var = this.c;
-        if (d51Var != null) {
-            d51Var.invalidate();
+        de0Var.setAlpha(1.0f);
+        de0Var.setImageDrawable(xrb.K(hl.M(26.0f), xrb.p1(0.25f, -1)));
+    }
+
+    public final void b(TL_stars.starGiftAttributePattern stargiftattributepattern) {
+        this.d = null;
+        this.e = stargiftattributepattern;
+        de0 de0Var = this.a;
+        if (stargiftattributepattern == null) {
+            de0Var.setAlpha(0.25f);
+            de0Var.setScaleX(0.75f);
+            de0Var.setScaleY(0.75f);
+            de0Var.setTranslationY(0.0f);
+            de0Var.setAnimatedEmojiDrawable(null);
+            de0Var.setImageResource(2131231979);
+            return;
         }
+        de0Var.setAlpha(1.0f);
+        de0Var.setScaleX(0.95f);
+        de0Var.setScaleY(0.95f);
+        de0Var.setTranslationY(hl.M(2.0f));
+        wl l = wl.l(wec.t0, 9, stargiftattributepattern.document);
+        l.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        de0Var.setAnimatedEmojiDrawable(l);
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return gl.M(18.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return gl.M(18.0f);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.h = i / 255.0f;
+    public final void c(boolean z, float f) {
+        this.f = f;
+        mxa mxaVar = this.b;
+        mxaVar.d = f;
+        if (!z) {
+            mxaVar.b.e(true, f);
+        }
+        mxaVar.invalidate();
+        this.c.c(Math.round(f * 100.0f) + "%", z, true);
     }
 }

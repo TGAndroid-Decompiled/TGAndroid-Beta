@@ -1,143 +1,115 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-public abstract class cx7 extends l99 {
-    public static final Paint k3;
-    public static final Paint l3;
-    private static Path m3;
-    public static final Paint n3;
-    public final Paint f3;
-    public final Paint g3;
-    public int h3;
-    public y88 i3;
-    public yt2 j3;
+import android.content.Intent;
+import android.text.TextUtils;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.ArrayList;
+public abstract class cx7 {
+    public static final l94[] a = new l94[0];
+    public static final l94 b;
+    public static final l94 c;
+    public static final did d;
 
     static {
-        Paint paint = new Paint(1);
-        k3 = paint;
-        Paint paint2 = new Paint(1);
-        l3 = paint2;
-        paint.setColor(-2013265920);
-        paint2.setColor(-1996488705);
-        m3 = new Path();
-        n3 = new Paint(1);
-    }
-
-    public cx7(Context context) {
-        super(context, null);
-        this.f3 = new Paint(1);
-        Paint paint = new Paint(1);
-        this.g3 = paint;
-        this.h3 = -1;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(gl.M(2.0f));
-        setPadding(gl.M(8.0f), gl.M(8.0f), gl.M(8.0f), gl.M(8.0f));
-        setLayoutManager(new r65(7));
-        setAdapter(new ax7(this, context));
-        setOverScrollMode(2);
-        setOnItemClickListener(new wh4(this, (byte) 14));
-    }
-
-    public static void C1(Canvas canvas, RectF rectF, int i) {
-        float f = rectF.left;
-        while (f <= rectF.right) {
-            float f2 = rectF.top;
-            while (f2 <= rectF.bottom) {
-                float f3 = i;
-                float f4 = f + f3;
-                float f5 = f2 + f3;
-                Paint paint = k3;
-                Canvas canvas2 = canvas;
-                canvas2.drawRect(f, f2, f4, f5, paint);
-                float f6 = i << 1;
-                float f7 = f + f6;
-                Paint paint2 = l3;
-                float f8 = f2;
-                canvas2.drawRect(f4, f8, f7, f5, paint2);
-                float f9 = f8 + f6;
-                canvas2.drawRect(f4, f5, f7, f9, paint);
-                canvas2.drawRect(f, f5, f4, f9, paint2);
-                canvas = canvas2;
-                f2 = f9;
+        l94 l94Var = new l94("vision.barcode", 1L);
+        l94 l94Var2 = new l94("vision.custom.ica", 1L);
+        l94 l94Var3 = new l94("vision.face", 1L);
+        l94 l94Var4 = new l94("vision.ica", 1L);
+        l94 l94Var5 = new l94("vision.ocr", 1L);
+        l94 l94Var6 = new l94("mlkit.langid", 1L);
+        b = l94Var6;
+        l94 l94Var7 = new l94("mlkit.nlclassifier", 1L);
+        l94 l94Var8 = new l94("tflite_dynamite", 1L);
+        l94 l94Var9 = new l94("mlkit.barcode.ui", 1L);
+        l94 l94Var10 = new l94("mlkit.smartreply", 1L);
+        c = new l94("mlkit.segmentation.subject", 1L);
+        kp kpVar = new kp((byte) 18);
+        kpVar.D("barcode", l94Var);
+        kpVar.D("custom_ica", l94Var2);
+        kpVar.D("face", l94Var3);
+        kpVar.D("ica", l94Var4);
+        kpVar.D("ocr", l94Var5);
+        kpVar.D("langid", l94Var6);
+        kpVar.D("nlclassifier", l94Var7);
+        kpVar.D("tflite_dynamite", l94Var8);
+        kpVar.D("barcode_ui", l94Var9);
+        kpVar.D("smart_reply", l94Var10);
+        dgd dgdVar = (dgd) kpVar.d;
+        if (dgdVar == null) {
+            did c2 = did.c(kpVar.b, (Object[]) kpVar.c, kpVar);
+            dgd dgdVar2 = (dgd) kpVar.d;
+            if (dgdVar2 == null) {
+                d = c2;
+                kp kpVar2 = new kp((byte) 18);
+                kpVar2.D("com.google.android.gms.vision.barcode", l94Var);
+                kpVar2.D("com.google.android.gms.vision.custom.ica", l94Var2);
+                kpVar2.D("com.google.android.gms.vision.face", l94Var3);
+                kpVar2.D("com.google.android.gms.vision.ica", l94Var4);
+                kpVar2.D("com.google.android.gms.vision.ocr", l94Var5);
+                kpVar2.D("com.google.android.gms.mlkit.langid", l94Var6);
+                kpVar2.D("com.google.android.gms.mlkit.nlclassifier", l94Var7);
+                kpVar2.D("com.google.android.gms.tflite_dynamite", l94Var8);
+                kpVar2.D("com.google.android.gms.mlkit_smartreply", l94Var10);
+                dgd dgdVar3 = (dgd) kpVar2.d;
+                if (dgdVar3 == null) {
+                    did.c(kpVar2.b, (Object[]) kpVar2.c, kpVar2);
+                    dgd dgdVar4 = (dgd) kpVar2.d;
+                    if (dgdVar4 == null) {
+                        return;
+                    }
+                    throw dgdVar4.a();
+                }
+                throw dgdVar3.a();
             }
-            f += i << 1;
-            canvas = canvas;
+            throw dgdVar2.a();
         }
+        throw dgdVar.a();
     }
 
-    public static void D1(float f, float f2, float f3, int i, Canvas canvas) {
-        Paint paint = n3;
-        paint.setColor(i);
-        if (paint.getAlpha() != 255) {
-            RectF rectF = gl.P;
-            rectF.set(f - f3, f2 - f3, f + f3, f2 + f3);
-            paint.setAlpha(255);
-            canvas.drawArc(rectF, -45.0f, -180.0f, true, paint);
-            m3.rewind();
-            m3.moveTo(rectF.centerX(), rectF.centerY());
-            m3.lineTo((float) (((rectF.width() / 2.0f) * 6.123233995736766E-17d) + rectF.centerX()), (float) (((rectF.height() / 2.0f) * (-1.0d)) + rectF.centerY()));
-            m3.moveTo(rectF.centerX(), rectF.centerY());
-            m3.lineTo((float) (((rectF.width() / 2.0f) * (-1.8369701987210297E-16d)) + rectF.centerX()), (float) (((rectF.height() / 2.0f) * (-1.0d)) + rectF.centerY()));
-            m3.addArc(rectF, -45.0f, 180.0f);
-            canvas.save();
-            canvas.clipPath(m3);
-            C1(canvas, rectF, gl.M(4.0f));
-            canvas.restore();
-            paint.setColor(i);
-            canvas.drawArc(rectF, -45.0f, 180.0f, true, paint);
+    public static void a(Context context) {
+        jfd jfdVar = zfd.n;
+        Object[] objArr = {"ica"};
+        t8f.a(1, objArr);
+        jhd jhdVar = new jhd(1, objArr);
+        a25.b.getClass();
+        if (u25.a(context) >= 221500000) {
+            int i = jhdVar.s;
+            l94[] l94VarArr = new l94[i];
+            for (int i2 = 0; i2 < i; i2++) {
+                l94 l94Var = (l94) d.get(jhdVar.get(i2));
+                r0f.h(l94Var);
+                l94VarArr[i2] = l94Var;
+            }
+            b(context, l94VarArr);
             return;
         }
-        canvas.drawCircle(f, f2, f3, paint);
+        Intent intent = new Intent();
+        intent.setClassName("com.google.android.gms", "com.google.android.gms.vision.DependencyBroadcastReceiverProxy");
+        intent.setAction("com.google.android.gms.vision.DEPENDENCY");
+        intent.putExtra("com.google.android.gms.vision.DEPENDENCIES", TextUtils.join(",", jhdVar));
+        intent.putExtra("requester_app_package", context.getApplicationInfo().packageName);
+        context.sendBroadcast(intent);
     }
 
-    public final void E1(boolean z, float f) {
-        float interpolation;
-        float f2;
-        if (z) {
-            interpolation = t43.g.getInterpolation(f);
+    public static void b(Context context, l94[] l94VarArr) {
+        Task e;
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(new jef(l94VarArr, (byte) 0));
+        r0f.a("APIs must not be empty.", !arrayList.isEmpty());
+        y15 y15Var = new y15(context, sb4.p, wn.g, x15.c);
+        fo b2 = fo.b(arrayList, true);
+        if (b2.a.isEmpty()) {
+            e = Tasks.forResult(new ij7(0, false));
         } else {
-            interpolation = t43.i.getInterpolation(f);
+            tnb b3 = unb.b();
+            b3.c = new l94[]{hnd.a};
+            b3.b = true;
+            b3.d = (char) 27304;
+            b3.a = new gbb(y15Var, b2, (byte) 11);
+            e = y15Var.e(0, b3.a());
         }
-        float childCount = 1.0f / (getChildCount() - 1);
-        for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
-            if (i == 0) {
-                if (interpolation == 1.0f) {
-                    f2 = 1.0f;
-                } else {
-                    f2 = 0.0f;
-                }
-                childAt.setAlpha(f2);
-            } else {
-                float f3 = i * childCount;
-                float min = Math.min(interpolation, f3) / f3;
-                childAt.setScaleX(min);
-                childAt.setScaleY(min);
-            }
-        }
-        invalidate();
-    }
-
-    public int getSelectedColorIndex() {
-        return this.h3;
-    }
-
-    public void setColorListener(yt2 yt2Var) {
-        this.j3 = yt2Var;
-    }
-
-    public void setColorPalette(y88 y88Var) {
-        this.i3 = y88Var;
-        getAdapter().f();
-    }
-
-    public void setSelectedColorIndex(int i) {
-        this.h3 = i;
-        getAdapter().f();
+        e.addOnFailureListener(new hed((byte) 4));
     }
 }

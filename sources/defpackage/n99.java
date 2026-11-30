@@ -1,57 +1,108 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-public abstract class n99 extends l99 {
-    public boolean f3;
+import android.os.Bundle;
+import java.lang.reflect.Constructor;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+public final class n99 implements k56 {
+    public final byte a;
+    public final Object b;
+
+    public n99(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
 
     @Override
-    public final void M0(Canvas canvas, RectF rectF, long j) {
-        super.M0(canvas, rectF, j);
-        int childCount = getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = getChildAt(i);
-            if (childAt instanceof m99) {
-                float x = childAt.getX();
-                float y = childAt.getY();
-                if (rectF.intersects(x, y, childAt.getWidth() + x, childAt.getHeight() + y)) {
-                    canvas.save();
-                    canvas.translate(x, y);
-                    m5b m5bVar = (m5b) ((m99) childAt);
-                    if (m5bVar.M) {
-                        m5bVar.b(canvas, this);
+    public final void b(n56 n56Var, d56 d56Var) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                mx9 mx9Var = (mx9) obj;
+                if (d56Var == d56.ON_CREATE) {
+                    n56Var.m().b(this);
+                    Bundle c = mx9Var.g().c("androidx.savedstate.Restarter");
+                    if (c != null) {
+                        ArrayList<String> stringArrayList = c.getStringArrayList("classes_to_restore");
+                        if (stringArrayList != null) {
+                            int size = stringArrayList.size();
+                            int i = 0;
+                            while (i < size) {
+                                String str = stringArrayList.get(i);
+                                i++;
+                                String str2 = str;
+                                try {
+                                    Class<? extends U> asSubclass = Class.forName(str2, false, n99.class.getClassLoader()).asSubclass(kx9.class);
+                                    asSubclass.getClass();
+                                    try {
+                                        Constructor declaredConstructor = asSubclass.getDeclaredConstructor(null);
+                                        declaredConstructor.setAccessible(true);
+                                        try {
+                                            Object newInstance = declaredConstructor.newInstance(null);
+                                            newInstance.getClass();
+                                            kx9 kx9Var = (kx9) newInstance;
+                                            if (mx9Var instanceof rlc) {
+                                                qlc f = ((rlc) mx9Var).f();
+                                                oo g = mx9Var.g();
+                                                f.getClass();
+                                                LinkedHashMap linkedHashMap = f.a;
+                                                Iterator it = new HashSet(linkedHashMap.keySet()).iterator();
+                                                while (it.hasNext()) {
+                                                    String str3 = (String) it.next();
+                                                    str3.getClass();
+                                                    mlc mlcVar = (mlc) linkedHashMap.get(str3);
+                                                    mlcVar.getClass();
+                                                    ywe.a(mlcVar, g, mx9Var.m());
+                                                }
+                                                if (!new HashSet(linkedHashMap.keySet()).isEmpty()) {
+                                                    g.g();
+                                                }
+                                            } else {
+                                                llb.g("Internal error: OnRecreation should be registered only on components that implement ViewModelStoreOwner");
+                                                return;
+                                            }
+                                        } catch (Exception e) {
+                                            fhc.g(b00.i("Failed to instantiate ", str2), e);
+                                            return;
+                                        }
+                                    } catch (NoSuchMethodException e2) {
+                                        throw new IllegalStateException("Class " + asSubclass.getSimpleName() + " must have default constructor in order to be automatically recreated", e2);
+                                    }
+                                } catch (ClassNotFoundException e3) {
+                                    fhc.g(uv6.o("Class ", str2, " wasn't found"), e3);
+                                    return;
+                                }
+                            }
+                            return;
+                        }
+                        llb.g("Bundle with restored state for the component \"androidx.savedstate.Restarter\" must contain list of strings by the key \"classes_to_restore\"");
+                        return;
                     }
-                    canvas.restore();
+                    return;
                 }
-            }
-        }
-    }
-
-    @Override
-    public void dispatchDraw(Canvas canvas) {
-        this.f3 = false;
-        for (int i = 0; i < getChildCount(); i++) {
-            if (getChildAt(i) instanceof m99) {
-                m99 m99Var = (m99) getChildAt(i);
-                canvas.save();
-                canvas.translate(m99Var.getX(), m99Var.getY());
-                m5b m5bVar = (m5b) m99Var;
-                if (m5bVar.M) {
-                    m5bVar.b(canvas, this);
+                j17.c("Next event must be ON_CREATE");
+                return;
+            case 1:
+                xv4[] xv4VarArr = (xv4[]) obj;
+                if (xv4VarArr.length <= 0) {
+                    if (xv4VarArr.length <= 0) {
+                        return;
+                    }
+                    xv4 xv4Var = xv4VarArr[0];
+                    throw null;
                 }
-                canvas.restore();
-            }
+                xv4 xv4Var2 = xv4VarArr[0];
+                throw null;
+            default:
+                if (d56Var == d56.ON_CREATE) {
+                    n56Var.m().b(this);
+                    ((hx9) obj).a();
+                    return;
+                }
+                throw new IllegalStateException(("Next event must be ON_CREATE, it was " + d56Var).toString());
         }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final void invalidate() {
-        if (this.f3) {
-            return;
-        }
-        super.invalidate();
-        this.f3 = true;
     }
 }

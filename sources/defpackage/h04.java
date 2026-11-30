@@ -1,31 +1,53 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class h04 extends yo {
-    public final x24 c;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class h04 implements Runnable {
+    public final byte a;
+    public final u24 b;
 
-    public h04(x24 x24Var) {
-        this.c = x24Var;
+    public h04(u24 u24Var, byte b) {
+        this.a = b;
+        this.b = u24Var;
     }
 
     @Override
-    public final int i(int i) {
-        x24 x24Var = this.c;
-        s24 s24Var = x24Var.A0;
-        r99 adapter = x24Var.E0.getAdapter();
-        p24 p24Var = x24Var.z0;
-        if (adapter == p24Var) {
-            if (i == 0) {
-                return p24Var.d;
-            }
-            if (i == p24Var.s || (p24Var.h.get(i) != null && !(p24Var.h.get(i) instanceof TLRPC.Document))) {
-                return p24Var.d;
-            }
-            return 1;
-        } else if (i != s24Var.y && (s24Var.r.get(i) == null || (s24Var.r.get(i) instanceof TLRPC.Document))) {
-            return 1;
-        } else {
-            return p24Var.d;
+    public final void run() {
+        byte b = this.a;
+        u24 u24Var = this.b;
+        switch (b) {
+            case 0:
+                m04 m04Var = u24Var.x.R.H0;
+                if (!m04Var.G) {
+                    m04Var.d(true);
+                    Utilities.B(new h04(u24Var, (byte) 1), new t24(u24Var, (byte) 0));
+                    return;
+                }
+                return;
+            default:
+                ArrayList arrayList = u24Var.r;
+                ArrayList arrayList2 = u24Var.h;
+                v24 v24Var = u24Var.x;
+                a34 a34Var = v24Var.R;
+                if (v24Var.N == u24Var.b) {
+                    arrayList2.remove(arrayList);
+                    v24Var.F = u24Var.c;
+                    v24Var.G = u24Var.d;
+                    v24Var.H = u24Var.e;
+                    v24Var.I = u24Var.f;
+                    v24Var.J = arrayList2;
+                    v24Var.K = u24Var.n;
+                    v24Var.L = new ArrayList(arrayList);
+                    a34Var.H0.d(false);
+                    xa9 adapter = a34Var.E0.getAdapter();
+                    v24 v24Var2 = a34Var.A0;
+                    if (adapter != v24Var2) {
+                        a34Var.E0.setAdapter(v24Var2);
+                    }
+                    v24Var.f();
+                    return;
+                }
+                return;
         }
     }
 }

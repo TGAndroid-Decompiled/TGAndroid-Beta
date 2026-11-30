@@ -1,202 +1,205 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import java.util.Set;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_account;
-public final class j97 implements Runnable {
-    public final byte a;
-    public final ce7 b;
-    public final TLObject c;
+import android.view.ViewPropertyAnimator;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class j97 extends nx0 {
+    public boolean A1;
+    public final ie0 l1;
+    public final boolean m1;
+    public final boolean n1;
+    public final nx7 o1;
+    public final EditTextBoldCursor p1;
+    public final xs0 q1;
+    public final d51 r1;
+    public final in s1;
+    public final oj t1;
+    public final oj u1;
+    public oj v1;
+    public long w1;
+    public int x1;
+    public boolean y1;
+    public final gn2[] z1;
 
-    public j97(ce7 ce7Var, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = ce7Var;
-        this.c = tLObject;
+    public j97(android.content.Context r38, int r39, long r40, defpackage.k97 r42, defpackage.cv1 r43, defpackage.trb r44, int r45, defpackage.ngc r46) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j97.<init>(android.content.Context, int, long, k97, cv1, trb, int, ngc):void");
+    }
+
+    public static String G0(long j) {
+        if (j <= 0) {
+            return xd6.M0(2131746811, null);
+        }
+        String x = xd6.x(j, true);
+        if (!x.isEmpty()) {
+            return Character.toUpperCase(x.charAt(0)) + x.substring(1);
+        }
+        return x;
+    }
+
+    public final void E0() {
+        boolean z;
+        float f;
+        boolean z2 = this.A1;
+        ie0 ie0Var = this.l1;
+        if (z2 && !this.J && ie0Var != null && this.b.getY() > hl.M(32.0f)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (this.y1 != z) {
+            this.y1 = z;
+            if (ie0Var != null) {
+                ie0Var.setEnabled(z);
+                ie0Var.setClickable(z);
+                ViewPropertyAnimator animate = ie0Var.animate();
+                float f2 = 0.6f;
+                float f3 = 1.0f;
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.6f;
+                }
+                ViewPropertyAnimator scaleX = animate.scaleX(f);
+                if (z) {
+                    f2 = 1.0f;
+                }
+                ViewPropertyAnimator scaleY = scaleX.scaleY(f2);
+                if (!z) {
+                    f3 = 0.0f;
+                }
+                tn8.s(scaleY, f3, 180L);
+            }
+        }
+    }
+
+    public final void F0(boolean z) {
+        boolean z2;
+        if (this.x1 == 0 && (this.v1.b >= 0 || this.w1 > 0)) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        d51 d51Var = this.r1;
+        if (d51Var.e0 != z2) {
+            d51Var.setEnabled(z2);
+            d51Var.setClickable(z2);
+            float f = 0.6f;
+            if (z) {
+                ViewPropertyAnimator animate = d51Var.animate();
+                if (z2) {
+                    f = 1.0f;
+                }
+                tn8.s(animate, f, 180L);
+                return;
+            }
+            if (z2) {
+                f = 1.0f;
+            }
+            d51Var.setAlpha(f);
+        }
+    }
+
+    public final void H0(oj ojVar, boolean z, boolean z2, boolean z3) {
+        int i;
+        boolean z4;
+        boolean z5;
+        float f;
+        oj ojVar2 = this.v1;
+        int i2 = this.x1;
+        this.x1 = 0;
+        if (ojVar != null) {
+            this.v1 = ojVar;
+            i = 0;
+        } else {
+            ojVar = oj.j(0L, pj.a);
+            this.v1 = ojVar;
+            i = this.x1 | 1;
+            this.x1 = i;
+        }
+        if (this.u1.b < ojVar.b) {
+            this.x1 = i | 4;
+        }
+        if (!ojVar.l() && this.t1.b > this.v1.b) {
+            this.x1 |= 2;
+        }
+        if (!z2 && ojVar2.b == this.v1.b) {
+            z4 = false;
+        } else {
+            z4 = true;
+        }
+        if (!z2 && i2 == this.x1) {
+            z5 = false;
+        } else {
+            z5 = true;
+        }
+        if (z5) {
+            nx7 nx7Var = this.o1;
+            if (this.x1 == 0) {
+                f = 0.0f;
+            } else {
+                f = 1.0f;
+            }
+            nx7Var.a(f);
+            nx7 nx7Var2 = this.o1;
+            int i3 = this.x1;
+            if ((i3 & 4) != 0) {
+                nx7Var2.setText(xd6.a0(null, null, 2131744063, this.u1.g()));
+            } else if ((i3 & 2) != 0) {
+                nx7Var2.setText(xd6.a0(null, null, 2131744062, this.t1.g()));
+            } else {
+                nx7Var2.setText(xd6.M0(2131746796, null));
+            }
+        }
+        if (z4 || z5) {
+            d51 d51Var = this.r1;
+            if (!this.n1) {
+                if (!this.v1.l()) {
+                    d51Var.i(h3b.Y0(false, xd6.a0(null, null, 2131746800, xd6.E(this.v1.a(), ',')), this.z1), z3, true);
+                } else {
+                    d51Var.i(xd6.M0(2131746801, null), z3, true);
+                }
+            } else {
+                d51Var.i(xd6.M0(2131746802, null), z3, true);
+            }
+            F0(z3);
+        }
+        if (z4) {
+            StringBuilder sb = new StringBuilder(10);
+            sb.append('~');
+            di0.h();
+            sb.append(di0.f("USD", 2, (long) (this.v1.c() * ef7.s1(this.a).l4.B3.i * 1.0E-5d * 100.0d), false));
+            this.s1.c(sb, z3, true);
+        }
+        if (z && z4) {
+            String b = this.v1.b();
+            this.p1.setText(b);
+            this.p1.setSelection(b.length());
+        }
     }
 
     @Override
-    public final void run() {
-        Set set;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        byte b = this.a;
-        boolean z4 = true;
-        ce7 ce7Var = this.b;
-        TLObject tLObject = this.c;
-        switch (b) {
-            case 0:
-                ce7Var.l2 = false;
-                SharedPreferences.Editor edit = ce7Var.X3.edit();
-                edit.putBoolean("EnableContactJoined", tLObject instanceof TLRPC.TL_boolFalse);
-                edit.commit();
-                ce7Var.getUserConfig().U = true;
-                ce7Var.getUserConfig().u(false);
-                return;
-            case 1:
-                if (tLObject instanceof TL_account.contentSettings) {
-                    ce7Var.c5 = (TL_account.contentSettings) tLObject;
-                    ce7Var.b5 = System.currentTimeMillis();
-                }
-                ce7Var.Z4 = false;
-                TL_account.contentSettings contentsettings = ce7Var.c5;
-                if (contentsettings != null && (set = ce7Var.L3) != null) {
-                    if (contentsettings.sensitive_enabled) {
-                        set.add("sensitive");
-                    } else {
-                        set.remove("sensitive");
-                    }
-                    SharedPreferences sharedPreferences = ce7Var.Y3;
-                    if (sharedPreferences != null) {
-                        sharedPreferences.edit().putStringSet("ignoreRestrictionReasons", ce7Var.L3).apply();
-                    }
-                }
-                ArrayList arrayList = ce7Var.a5;
-                if (arrayList != null) {
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        ((gfc) obj).a(ce7Var.c5);
-                    }
-                    ce7Var.a5.clear();
-                    ce7Var.a5 = null;
-                }
-                ce7Var.getNotificationCenter().k(247, new Object[0]);
-                return;
-            case 2:
-                TLRPC.TL_help_recentMeUrls tL_help_recentMeUrls = (TLRPC.TL_help_recentMeUrls) tLObject;
-                ce7Var.j4(tL_help_recentMeUrls.users, false);
-                ce7Var.c4(tL_help_recentMeUrls.chats, false);
-                ArrayList arrayList2 = ce7Var.s;
-                arrayList2.clear();
-                arrayList2.addAll(tL_help_recentMeUrls.urls);
-                ce7Var.getNotificationCenter().k(3, new Object[0]);
-                return;
-            case 3:
-                ce7Var.k2--;
-                if (tLObject instanceof TL_account.TL_reactionsNotifySettings) {
-                    TL_account.TL_reactionsNotifySettings tL_reactionsNotifySettings = (TL_account.TL_reactionsNotifySettings) tLObject;
-                    SharedPreferences.Editor edit2 = ce7Var.X3.edit();
-                    if (tL_reactionsNotifySettings.messages_notify_from != null) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    edit2.putBoolean("EnableReactionsMessages", z);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom = tL_reactionsNotifySettings.messages_notify_from;
-                    if (reactionNotificationsFrom != null) {
-                        edit2.putBoolean("EnableReactionsMessagesContacts", reactionNotificationsFrom instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    if (tL_reactionsNotifySettings.stories_notify_from != null) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    edit2.putBoolean("EnableReactionsStories", z2);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom2 = tL_reactionsNotifySettings.stories_notify_from;
-                    if (reactionNotificationsFrom2 != null) {
-                        edit2.putBoolean("EnableReactionsStoriesContacts", reactionNotificationsFrom2 instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    edit2.putBoolean("EnableReactionsPreview", tL_reactionsNotifySettings.show_previews);
-                    ce7Var.getNotificationsController().h0.a(tL_reactionsNotifySettings.sound, edit2, 0L, 0L, 4);
-                    edit2.apply();
-                }
-                if (ce7Var.k2 == 0) {
-                    ce7Var.getUserConfig().T = true;
-                    ce7Var.getUserConfig().u(false);
-                    return;
-                }
-                return;
-            case 4:
-                if (tLObject instanceof Vector) {
-                    Vector vector = (Vector) tLObject;
-                    int size2 = vector.objects.size();
-                    int i2 = 0;
-                    while (true) {
-                        ce7 ce7Var2 = this.b;
-                        if (i2 < size2) {
-                            TLRPC.DialogPeer dialogPeer = (TLRPC.DialogPeer) vector.objects.get(i2);
-                            if (dialogPeer instanceof TLRPC.TL_dialogPeer) {
-                                TLRPC.Peer peer = ((TLRPC.TL_dialogPeer) dialogPeer).peer;
-                                long j = peer.user_id;
-                                if (j == 0) {
-                                    long j2 = peer.chat_id;
-                                    if (j2 != 0) {
-                                        j = -j2;
-                                    } else {
-                                        j = -peer.channel_id;
-                                    }
-                                }
-                                long j3 = j;
-                                ce7Var2.getMessagesStorage().H1(j3, true);
-                                TLRPC.Dialog dialog = (TLRPC.Dialog) ce7Var2.R.f(j3);
-                                if (dialog != null && !dialog.unread_mark) {
-                                    dialog.unread_mark = true;
-                                    if (dialog.unread_count == 0) {
-                                        ce7Var2.p2(j3, 0L, null);
-                                    }
-                                }
-                            }
-                            i2++;
-                        } else {
-                            ce7Var2.getUserConfig().x = true;
-                            ce7Var2.getUserConfig().u(false);
-                            ce7Var2.getNotificationCenter().k(2, 256);
-                            ce7Var2.W1 = false;
-                            return;
-                        }
-                    }
-                } else {
-                    return;
-                }
-                break;
-            case 5:
-                if (tLObject instanceof TL_account.TL_reactionsNotifySettings) {
-                    TL_account.TL_reactionsNotifySettings tL_reactionsNotifySettings2 = (TL_account.TL_reactionsNotifySettings) tLObject;
-                    SharedPreferences.Editor edit3 = ce7Var.X3.edit();
-                    if (tL_reactionsNotifySettings2.messages_notify_from != null) {
-                        z3 = true;
-                    } else {
-                        z3 = false;
-                    }
-                    edit3.putBoolean("EnableReactionsMessages", z3);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom3 = tL_reactionsNotifySettings2.messages_notify_from;
-                    if (reactionNotificationsFrom3 != null) {
-                        edit3.putBoolean("EnableReactionsMessagesContacts", reactionNotificationsFrom3 instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    if (tL_reactionsNotifySettings2.stories_notify_from == null) {
-                        z4 = false;
-                    }
-                    edit3.putBoolean("EnableReactionsStories", z4);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom4 = tL_reactionsNotifySettings2.stories_notify_from;
-                    if (reactionNotificationsFrom4 != null) {
-                        edit3.putBoolean("EnableReactionsStoriesContacts", reactionNotificationsFrom4 instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    edit3.putBoolean("EnableReactionsPreview", tL_reactionsNotifySettings2.show_previews);
-                    ce7Var.getNotificationsController().h0.a(tL_reactionsNotifySettings2.sound, edit3, 0L, 0L, 4);
-                    edit3.apply();
-                    ce7Var.getNotificationCenter().k(43, new Object[0]);
-                    return;
-                }
-                return;
-            case 6:
-                ce7Var.K0 = false;
-                ArrayList arrayList3 = ce7Var.M0;
-                arrayList3.clear();
-                if (tLObject instanceof Vector) {
-                    arrayList3.addAll(((Vector) tLObject).objects);
-                }
-                ce7Var.getNotificationCenter().k(189, new Object[0]);
-                return;
-            default:
-                ce7Var.Y3((TLRPC.Updates) tLObject, false);
-                return;
+    public final boolean U(float f, float f2) {
+        ie0 ie0Var;
+        if (this.y1 && (ie0Var = this.l1) != null && f >= ie0Var.getX() && f <= ie0Var.getX() + ie0Var.getWidth() && f2 >= ie0Var.getY() && f2 <= ie0Var.getY() + ie0Var.getHeight()) {
+            return false;
         }
+        return super.U(f, f2);
+    }
+
+    @Override
+    public final void e0(float f) {
+        super.e0(f);
+        E0();
+    }
+
+    @Override
+    public final void show() {
+        super.show();
+        hl.e3(new hb6(this, (byte) 27), 50L);
+    }
+
+    @Override
+    public final void w() {
+        this.A1 = true;
+        E0();
     }
 }

@@ -1,17 +1,13 @@
 package defpackage;
-public final class u7f extends tcc {
-    @Override
-    public final void m(Object obj, long j, double d) {
-        this.a.putDouble(obj, j, d);
-    }
+public abstract class u7f {
+    public abstract void a();
 
-    @Override
-    public final void n(Object obj, long j, float f) {
-        this.a.putFloat(obj, j, f);
-    }
+    public abstract void c(boolean z);
 
-    @Override
-    public final void o(Object obj, long j, boolean z) {
-        this.a.putBoolean(obj, j, z);
+    public abstract void d();
+
+    public abstract void e();
+
+    public void b() {
     }
 }

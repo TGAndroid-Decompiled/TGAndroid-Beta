@@ -1,5 +1,5 @@
 package defpackage;
-public final class y0 implements gfc {
+public final class y0 implements ngc {
     public final byte a;
     public final Object b;
     public final Object c;

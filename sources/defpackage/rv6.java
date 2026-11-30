@@ -1,21 +1,70 @@
 package defpackage;
 
-import java.util.Comparator;
-public final class rv6 implements Comparator {
-    public static final rv6 b = new rv6((byte) 0);
-    public static final rv6 c = new rv6((byte) 1);
-    public static final rv6 d = new rv6((byte) 2);
-    public static final rv6 e = new rv6((byte) 3);
-    public static final rv6 f = new rv6((byte) 12);
-    public static final rv6 h = new rv6((byte) 13);
-    public final byte a;
+import android.net.Uri;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class rv6 {
+    public CharSequence A;
+    public CharSequence B;
+    public CharSequence C;
+    public Integer D;
+    public Integer E;
+    public CharSequence F;
+    public CharSequence G;
+    public CharSequence H;
+    public Integer I;
+    public Bundle J;
+    public sq5 K;
+    public CharSequence a;
+    public CharSequence b;
+    public CharSequence c;
+    public CharSequence d;
+    public CharSequence e;
+    public CharSequence f;
+    public CharSequence g;
+    public Long h;
+    public g69 i;
+    public g69 j;
+    public byte[] k;
+    public m31 l;
+    public Integer m;
+    public Uri n;
+    public Integer o;
+    public Integer p;
+    public Integer q;
+    public Boolean r;
+    public Boolean s;
+    public Integer t;
+    public Integer u;
+    public Integer v;
+    public Integer w;
+    public Integer x;
+    public Integer y;
+    public CharSequence z;
 
-    public rv6(byte b2) {
-        this.a = b2;
+    public rv6() {
+        qq5 qq5Var = sq5.b;
+        this.K = yc9.e;
     }
 
-    @Override
-    public final int compare(java.lang.Object r6, java.lang.Object r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rv6.compare(java.lang.Object, java.lang.Object):int");
+    public final void a(int i, byte[] bArr) {
+        if (this.k != null && i != 3 && Objects.equals(this.m, 3)) {
+            return;
+        }
+        this.k = (byte[]) bArr.clone();
+        this.l = null;
+        this.m = Integer.valueOf(i);
+    }
+
+    public final void b(byte[] bArr, Integer num) {
+        byte[] bArr2;
+        if (bArr == null) {
+            bArr2 = null;
+        } else {
+            bArr2 = (byte[]) bArr.clone();
+        }
+        this.k = bArr2;
+        this.l = null;
+        this.m = num;
     }
 }

@@ -1,31 +1,32 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_wallet;
-public final class owc implements gfc {
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class owc implements Runnable {
     public final byte a;
-    public final zwc b;
+    public final AtomicBoolean b;
+    public final ggc c;
 
-    public owc(zwc zwcVar, byte b) {
+    public owc(AtomicBoolean atomicBoolean, ggc ggcVar, byte b) {
         this.a = b;
-        this.b = zwcVar;
+        this.b = atomicBoolean;
+        this.c = ggcVar;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        zwc zwcVar = this.b;
+        ggc ggcVar = this.c;
+        AtomicBoolean atomicBoolean = this.b;
         switch (b) {
             case 0:
-                zwcVar.p0((String) obj);
+                WalletEngine2.lambda$emulateSend$20(atomicBoolean, ggcVar);
                 return;
             case 1:
-                zwcVar.r0 = (TL_wallet.walletTransaction) obj;
-                return;
-            case 2:
-                zwcVar.r0 = (TL_wallet.walletTransaction) obj;
+                WalletEngine2.lambda$emulateSendNFT$24(atomicBoolean, ggcVar);
                 return;
             default:
-                zwcVar.r0 = (TL_wallet.walletTransaction) obj;
+                WalletEngine2.lambda$emulateSendNFT$25(atomicBoolean, ggcVar);
                 return;
         }
     }

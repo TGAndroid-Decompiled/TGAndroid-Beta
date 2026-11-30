@@ -20,19 +20,19 @@ public final class sl1 implements ValueAnimator.AnimatorUpdateListener {
                 cv1Var.Sc();
                 return;
             case 1:
-                cv1Var.cb = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                cv1Var.N7();
+                cv1Var.db = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                cv1Var.M7();
                 return;
             case 2:
-                cv1Var.cb = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                cv1Var.N7();
+                cv1Var.db = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                cv1Var.M7();
                 return;
             case 3:
                 cv1Var.x3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 cv1Var.Sc();
                 return;
             default:
-                cv1Var.b9 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                cv1Var.c9 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 qt1 qt1Var = cv1Var.m1;
                 if (qt1Var != null) {
                     qt1Var.invalidate();

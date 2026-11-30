@@ -10,7 +10,7 @@ public final class hf0 extends RippleDrawable {
             try {
                 super.draw(canvas);
             } catch (Exception e) {
-                yc4.e("probably forgot to put setCallback", e);
+                ed4.e("probably forgot to put setCallback", e);
             }
         } finally {
             canvas.restoreToCount(save);

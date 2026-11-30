@@ -1,22 +1,16 @@
 package defpackage;
-public final class xna {
-    public static final xna a;
-    public static final xna b;
-    public static final xna[] c;
 
-    static {
-        ?? r0 = new Enum("GLASS", 0);
-        a = r0;
-        ?? r1 = new Enum("ACCENT", 1);
-        b = r1;
-        c = new xna[]{r0, r1};
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class xna extends c4 {
+    public static final Parcelable.Creator<xna> CREATOR = new bed((byte) 22);
+    public ArrayList a;
 
-    public static xna valueOf(String str) {
-        return (xna) Enum.valueOf(xna.class, str);
-    }
-
-    public static xna[] values() {
-        return (xna[]) c.clone();
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.n(parcel, 1, this.a);
+        u2f.s(parcel, r);
     }
 }

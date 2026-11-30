@@ -14,7 +14,7 @@ public class ContextUtils {
         if (context != null) {
             applicationContext = context;
         } else {
-            kr5.i("Application context cannot be null for ContextUtils.initialize.");
+            wd6.i("Application context cannot be null for ContextUtils.initialize.");
         }
     }
 }

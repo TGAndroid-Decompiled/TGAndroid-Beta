@@ -1,14 +1,15 @@
 package defpackage;
-
-import java.io.Closeable;
-import java.io.IOException;
 public abstract class ure {
-    public static void a(Closeable closeable) {
-        if (closeable != null) {
-            try {
-                closeable.close();
-            } catch (IOException unused) {
-            }
+    public final byte a = 1;
+
+    public abstract Object d();
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return d().toString();
+            default:
+                return super.toString();
         }
     }
 }

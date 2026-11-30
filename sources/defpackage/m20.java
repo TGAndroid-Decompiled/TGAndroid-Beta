@@ -6,7 +6,7 @@ import android.util.Log;
 import java.io.File;
 import org.json.JSONException;
 import org.json.JSONObject;
-public final class m20 implements dmf {
+public final class m20 implements vnf {
     public long a;
     public Object b;
     public Object c;
@@ -55,13 +55,13 @@ public final class m20 implements dmf {
     public final n20 a() {
         Object obj;
         boolean z;
-        if (!((qub) this.b).p() && (obj = this.c) != null) {
-            if (((qub) this.b).b(obj) != -1) {
+        if (!((xvb) this.b).p() && (obj = this.c) != null) {
+            if (((xvb) this.b).b(obj) != -1) {
                 z = true;
             } else {
                 z = false;
             }
-            yye.f(z);
+            u0f.f(z);
         }
         return new n20(this);
     }
@@ -70,18 +70,18 @@ public final class m20 implements dmf {
     public final qx zza() {
         long j = this.a;
         ?? obj = new Object();
-        obj.c = jcf.TYPE_THIN;
-        ewd ewdVar = new ewd((byte) 10);
-        ewdVar.d = ((jue) this.b).e.a();
-        ewdVar.b = (adf) this.c;
-        ewdVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
-        obj.e = new zif(ewdVar);
-        return new qx((f0c) obj, 0);
+        obj.c = bef.TYPE_THIN;
+        jwd jwdVar = new jwd((byte) 11);
+        jwdVar.d = ((cwe) this.b).e.a();
+        jwdVar.b = (sef) this.c;
+        jwdVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
+        obj.e = new rkf(jwdVar);
+        return new qx((ie4) obj, 0);
     }
 
     public m20() {
         this.a = 0L;
-        this.b = qub.a;
+        this.b = xvb.a;
         this.c = null;
     }
 

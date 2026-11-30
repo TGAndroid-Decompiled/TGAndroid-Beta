@@ -1,3 +1,3 @@
 package defpackage;
-public final class jx extends t73 {
+public final class jx extends w73 {
 }

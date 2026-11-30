@@ -4,7 +4,7 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import java.util.ArrayList;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class m extends v74 {
+public final class m extends x74 {
     public final int[] o;
     public final ChatActivityEnterView.RecordCircle p;
 
@@ -27,7 +27,7 @@ public final class m extends v74 {
             }
             ChatActivityEnterView.SlideTextView slideTextView = chatActivityEnterView.Z1;
             if (slideTextView != null && (rect = slideTextView.I) != null) {
-                RectF rectF = gl.P;
+                RectF rectF = hl.P;
                 rectF.set(rect);
                 ChatActivityEnterView.SlideTextView slideTextView2 = chatActivityEnterView.Z1;
                 int[] iArr = this.o;
@@ -64,17 +64,17 @@ public final class m extends v74 {
         ChatActivityEnterView chatActivityEnterView = ChatActivityEnterView.this;
         if (i == 1) {
             v4Var.h(chatActivityEnterView.H4);
-            v4Var.o(sc6.M0(2131745360, "Send"));
+            v4Var.o(xd6.M0(2131745360, "Send"));
         } else if (i == 2) {
             Rect rect2 = chatActivityEnterView.I4;
             RectF rectF = chatActivityEnterView.G4;
             rect2.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
             v4Var.h(chatActivityEnterView.I4);
-            v4Var.o(sc6.M0(2131744490, null));
+            v4Var.o(xd6.M0(2131744490, null));
         } else if (i == 3 && chatActivityEnterView.C2 != null) {
             ChatActivityEnterView.SlideTextView slideTextView = chatActivityEnterView.Z1;
             if (slideTextView != null && (rect = slideTextView.I) != null) {
-                Rect rect3 = gl.Q;
+                Rect rect3 = hl.Q;
                 rect3.set(rect);
                 ChatActivityEnterView.SlideTextView slideTextView2 = chatActivityEnterView.Z1;
                 int[] iArr = this.o;
@@ -84,7 +84,7 @@ public final class m extends v74 {
                 rect3.offset(-iArr[0], -iArr[1]);
                 v4Var.h(rect3);
             }
-            v4Var.o(sc6.M0(2131752562, "Cancel"));
+            v4Var.o(xd6.M0(2131752562, "Cancel"));
         }
     }
 }

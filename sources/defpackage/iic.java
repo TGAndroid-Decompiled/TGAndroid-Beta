@@ -1,6 +1,4 @@
 package defpackage;
 public interface iic {
-    void g(float f);
-
-    void h(float f);
+    void a(ug4 ug4Var);
 }

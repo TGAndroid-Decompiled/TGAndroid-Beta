@@ -6,18 +6,18 @@ import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
-public final class pw1 implements gj, g06, s9c {
+public final class pw1 implements hj, j16, zac {
     public final Object a;
     public final boolean b;
-    public final ap7 c;
+    public final hq7 c;
     public final Object d;
     public final Object e;
     public final Object f;
 
-    public pw1(cv1 cv1Var, y57 y57Var, eaa eaaVar, TL_keyboard.KeyboardButtonProto keyboardButtonProto, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
-        this.c = eaaVar;
+    public pw1(cv1 cv1Var, a77 a77Var, kba kbaVar, TL_keyboard.KeyboardButtonProto keyboardButtonProto, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
+        this.c = kbaVar;
         this.b = z;
-        this.d = y57Var;
+        this.d = a77Var;
         this.a = keyboardButtonProto;
         this.e = twoStepVerificationActivity;
         this.f = cv1Var;
@@ -33,7 +33,7 @@ public final class pw1 implements gj, g06, s9c {
         rt rtVar = (rt) this.f;
         RectF rectF = ProfileActivity.Z6;
         ((String[]) this.d)[0] = str;
-        if (str != null && ((!str.equals(str2) || str.equals("und")) && ((this.b && !og9.a0().contains(str)) || ((chat = profileActivity.F2) != null && ((chat.has_link || fd2.t0(chat)) && ("uk".equals(str) || "ru".equals(str))))))) {
+        if (str != null && ((!str.equals(str2) || str.equals("und")) && ((this.b && !vh9.b0().contains(str)) || ((chat = profileActivity.F2) != null && ((chat.has_link || gd2.t0(chat)) && ("uk".equals(str) || "ru".equals(str))))))) {
             z = true;
         } else {
             z = false;
@@ -43,8 +43,8 @@ public final class pw1 implements gj, g06, s9c {
     }
 
     @Override
-    public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-        ((eaa) this.c).m0(this.b, (y57) this.d, (TL_keyboard.KeyboardButtonProto) this.a, tL_inputCheckPasswordSRP, (TwoStepVerificationActivity) this.e, (cv1) this.f);
+    public final void g(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
+        ((kba) this.c).m0(this.b, (a77) this.d, (TL_keyboard.KeyboardButtonProto) this.a, tL_inputCheckPasswordSRP, (TwoStepVerificationActivity) this.e, (cv1) this.f);
     }
 
     @Override
@@ -52,17 +52,17 @@ public final class pw1 implements gj, g06, s9c {
         ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
         TLRPC.Document document = (TLRPC.Document) this.d;
         String str = (String) this.a;
-        u57 u57Var = (u57) this.f;
+        w67 w67Var = (w67) this.f;
         int i3 = ChatActivityEnterView.X7;
-        chatActivityEnterView.e(document, str, this.e, u57Var, this.b, z, i, i2);
+        chatActivityEnterView.e(document, str, this.e, w67Var, this.b, z, i, i2);
     }
 
-    public pw1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, Object obj, u57 u57Var, boolean z) {
+    public pw1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, Object obj, w67 w67Var, boolean z) {
         this.c = chatActivityEnterView;
         this.d = document;
         this.a = str;
         this.e = obj;
-        this.f = u57Var;
+        this.f = w67Var;
         this.b = z;
     }
 

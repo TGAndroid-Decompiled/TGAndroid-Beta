@@ -1,10 +1,10 @@
 package defpackage;
 public interface qg1 {
-    void a(cmd cmdVar);
+    void a(und undVar);
 
-    void b(cmd cmdVar);
+    void b(und undVar);
 
-    void c(cmd cmdVar);
+    void c(und undVar);
 
-    void d(cmd cmdVar);
+    void d(und undVar);
 }

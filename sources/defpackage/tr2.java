@@ -1,47 +1,67 @@
 package defpackage;
 
-import java.io.Serializable;
+import android.graphics.Paint;
+import android.util.Pair;
 import java.util.Arrays;
-import java.util.Comparator;
-public final class tr2 extends aw7 implements Serializable {
-    public final Comparator[] a;
+import java.util.List;
+public abstract class tr2 {
+    public static final List a = Arrays.asList("🏻", "🏼", "🏽", "🏾", "🏿");
+    public static final Paint b = new Paint(2);
 
-    public tr2(e51 e51Var, e51 e51Var2) {
-        this.a = new Comparator[]{e51Var, e51Var2};
-    }
-
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        int i = 0;
-        while (true) {
-            Comparator[] comparatorArr = this.a;
-            if (i >= comparatorArr.length) {
-                return 0;
+    public static rr2 a(String str, Integer num, Integer num2) {
+        Pair c;
+        if (str != null && (c = c(str)) != null) {
+            if (num == null) {
+                num = (Integer) c.first;
             }
-            int compare = comparatorArr[i].compare(obj, obj2);
-            if (compare != 0) {
-                return compare;
+            sr2 sr2Var = new sr2(num.intValue(), 0);
+            if (num2 == null) {
+                num2 = (Integer) c.second;
             }
-            i++;
+            sr2 sr2Var2 = new sr2(num2.intValue(), 1);
+            ?? xv3Var = new xv3();
+            xv3Var.c = sr2Var;
+            xv3Var.d = sr2Var2;
+            return xv3Var;
         }
+        return null;
     }
 
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public static int b(String str) {
+        if (str == null) {
+            return -1;
         }
-        if (obj instanceof tr2) {
-            return Arrays.equals(this.a, ((tr2) obj).a);
-        }
-        return false;
+        return a.indexOf(str.substring(str.length() - 2));
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(this.a);
-    }
-
-    public final String toString() {
-        return b00.k(new StringBuilder("Ordering.compound("), Arrays.toString(this.a), ")");
+    public static Pair c(String str) {
+        int i;
+        String[] split;
+        int i2 = -1;
+        if (str.startsWith("🤝")) {
+            if (str.length() != 2) {
+                if (str.length() == 4) {
+                    i = b(str);
+                    if (i >= 0) {
+                        i2 = i;
+                    }
+                    split = str.split("\u200d");
+                    if (split.length != 2 && split[0].startsWith("🫱") && split[1].startsWith("🫲")) {
+                        if (split[0].length() == 2 || (split[0].length() == 4 && (i = b(split[0])) >= 0)) {
+                            if (split[1].length() == 2 || (split[1].length() == 4 && (i2 = b(split[1])) >= 0)) {
+                                return new Pair(Integer.valueOf(i), Integer.valueOf(i2));
+                            }
+                            return null;
+                        }
+                        return null;
+                    }
+                    return null;
+                }
+            }
+            return new Pair(Integer.valueOf(i2), Integer.valueOf(i2));
+        }
+        i = -1;
+        split = str.split("\u200d");
+        return split.length != 2 ? null : null;
     }
 }

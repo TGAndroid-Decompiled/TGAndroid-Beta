@@ -1,40 +1,31 @@
 package defpackage;
 
-import java.util.WeakHashMap;
-public final class t86 implements Runnable {
-    public final byte a;
-    public final v86 b;
+import android.content.Context;
+import android.graphics.Canvas;
+public final class t86 extends xpa {
+    public final trb N0;
+    public final s86 O0;
+    public w86 P0;
 
-    public t86(v86 v86Var, byte b) {
-        this.a = b;
-        this.b = v86Var;
+    public t86(Context context, trb trbVar) {
+        super(context);
+        this.O0 = new s86(this);
+        this.N0 = trbVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        v86 v86Var = this.b;
-        switch (b) {
-            case 0:
-                fs3 fs3Var = v86Var.c;
-                if (fs3Var != null) {
-                    fs3Var.setListSelectionHidden(true);
-                    fs3Var.requestLayout();
-                    return;
-                }
-                return;
-            default:
-                fs3 fs3Var2 = v86Var.c;
-                if (fs3Var2 != null) {
-                    WeakHashMap weakHashMap = zjc.a;
-                    if (fs3Var2.isAttachedToWindow() && v86Var.c.getCount() > v86Var.c.getChildCount() && v86Var.c.getChildCount() <= v86Var.y) {
-                        v86Var.P.setInputMethodMode(2);
-                        v86Var.g();
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        canvas.translate(getLayoutX(), getLayoutY());
+        if (this.O0.g(canvas)) {
+            invalidate();
         }
+        canvas.restore();
+    }
+
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t86.onTouchEvent(android.view.MotionEvent):boolean");
     }
 }

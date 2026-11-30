@@ -1,5 +1,5 @@
 package defpackage;
-public final class b61 implements my5 {
+public final class b61 implements pz5 {
     public final byte a;
     public final e61 b;
     public final v51 c;
@@ -19,15 +19,15 @@ public final class b61 implements my5 {
             case 0:
                 v51Var.b = i;
                 e61Var.getMessagesController().i4.h(e61Var.e, e61Var.d);
-                gl.W3(e61Var.b);
+                hl.W3(e61Var.b);
                 return;
             default:
                 if (i == 4) {
                     e61Var.d.remove(v51Var);
-                    e61Var.X();
+                    e61Var.Y();
                 } else {
                     v51Var.b = i;
-                    gl.W3(e61Var.b);
+                    hl.W3(e61Var.b);
                 }
                 e61Var.getMessagesController().i4.h(e61Var.e, e61Var.d);
                 return;

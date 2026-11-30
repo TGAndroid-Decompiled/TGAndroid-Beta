@@ -1,32 +1,13 @@
 package defpackage;
+public final class r46 {
+    public static final r46[] a = {new Enum("SYNCHRONIZED", 0), new Enum("PUBLICATION", 1), new Enum("NONE", 2)};
+    r46 EF5;
 
-import android.animation.ValueAnimator;
-public final class r46 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final u46 b;
-    public final t46 c;
-
-    public r46(u46 u46Var, t46 t46Var, byte b) {
-        this.a = b;
-        this.b = u46Var;
-        this.c = t46Var;
+    public static r46 valueOf(String str) {
+        return (r46) Enum.valueOf(r46.class, str);
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        t46 t46Var = this.c;
-        u46 u46Var = this.b;
-        switch (b) {
-            case 0:
-                t46Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                u46Var.invalidate();
-                return;
-            default:
-                u46Var.getClass();
-                t46Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                u46Var.invalidate();
-                return;
-        }
+    public static r46[] values() {
+        return (r46[]) a.clone();
     }
 }

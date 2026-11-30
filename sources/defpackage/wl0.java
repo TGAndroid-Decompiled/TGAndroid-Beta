@@ -69,7 +69,7 @@ public final class wl0 extends Drawable {
             }
             paint3.setColor(-14145495);
             if (f > 0.0f) {
-                RectF rectF = gl.P;
+                RectF rectF = hl.P;
                 rectF.set(bounds);
                 canvas.drawRoundRect(rectF, f, f, paint3);
                 return;
@@ -83,7 +83,7 @@ public final class wl0 extends Drawable {
             if (tl0Var != null && tl0Var.c()) {
                 canvas.save();
                 getPadding(rect);
-                RectF rectF2 = gl.P;
+                RectF rectF2 = hl.P;
                 rectF2.set(bounds.left + rect.left, bounds.top + rect.top, bounds.right - rect.right, bounds.bottom - rect.bottom);
                 this.d.rewind();
                 this.d.addRoundRect(rectF2, f, f, Path.Direction.CW);
@@ -95,14 +95,14 @@ public final class wl0 extends Drawable {
             }
             canvas.restore();
             getPadding(rect);
-            RectF rectF3 = gl.P;
+            RectF rectF3 = hl.P;
             rectF3.set(bounds.left + rect.left, bounds.top + rect.top, bounds.right - rect.right, bounds.bottom - rect.bottom);
             paint3.setColor(1711276032);
             canvas.drawRoundRect(rectF3, f, f, paint3);
         } else {
             int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
             if (i > 0) {
-                RectF rectF4 = gl.P;
+                RectF rectF4 = hl.P;
                 rectF4.set(bounds);
                 if (tl0Var != null && tl0Var.c()) {
                     canvas.save();
@@ -124,7 +124,7 @@ public final class wl0 extends Drawable {
             }
             paint3.setColor(1711276032);
             if (i > 0) {
-                RectF rectF5 = gl.P;
+                RectF rectF5 = hl.P;
                 rectF5.set(bounds);
                 canvas.drawRoundRect(rectF5, f, f, paint3);
                 return;

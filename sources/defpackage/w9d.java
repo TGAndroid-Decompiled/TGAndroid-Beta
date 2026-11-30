@@ -1,52 +1,47 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import java.util.Set;
-public final class w9d extends n8d implements h15, i15 {
-    public static final rs5 l = bad.a;
-    public final Context c;
-    public final jb9 d;
-    public final rs5 e;
-    public final Set f;
-    public final f0c i;
-    public jna j;
-    public k9d k;
+import android.os.Process;
+import android.os.RemoteException;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.IllegalFormatException;
+import java.util.Locale;
+public final class w9d {
+    public final String a;
 
-    public w9d(Context context, jb9 jb9Var, f0c f0cVar) {
-        super((byte) 1);
-        this.c = context;
-        this.d = jb9Var;
-        this.i = f0cVar;
-        this.f = (Set) f0cVar.a;
-        this.e = l;
+    public w9d(String str) {
+        int myUid = Process.myUid();
+        int myPid = Process.myPid();
+        this.a = ("UID: [" + myUid + "]  PID: [" + myPid + "] ").concat(str);
     }
 
-    @Override
-    public final void U(qad qadVar) {
-        this.d.post(new ftd((Object) this, (Object) qadVar, false, (byte) 13));
-    }
-
-    @Override
-    public final void onConnected(Bundle bundle) {
-        this.j.B(this);
-    }
-
-    @Override
-    public final void onConnectionFailed(ft2 ft2Var) {
-        this.k.b(ft2Var);
-    }
-
-    @Override
-    public final void onConnectionSuspended(int i) {
-        k9d k9dVar = this.k;
-        i9d i9dVar = (i9d) k9dVar.f.s.get(k9dVar.b);
-        if (i9dVar != null) {
-            if (i9dVar.k) {
-                i9dVar.k(new ft2(17, null, null));
-            } else {
-                i9dVar.onConnectionSuspended(i);
+    public static String d(String str, String str2, Object... objArr) {
+        if (objArr.length > 0) {
+            try {
+                str2 = String.format(Locale.US, str2, objArr);
+            } catch (IllegalFormatException e) {
+                Log.e("PlayCore", "Unable to format ".concat(str2), e);
+                str2 = se4.r(str2, " [", TextUtils.join(", ", objArr), "]");
             }
+        }
+        return uv6.o(str, " : ", str2);
+    }
+
+    public final void a(RemoteException remoteException, String str, Object... objArr) {
+        if (Log.isLoggable("PlayCore", 6)) {
+            Log.e("PlayCore", d(this.a, str, objArr), remoteException);
+        }
+    }
+
+    public final void b(String str, Object... objArr) {
+        if (Log.isLoggable("PlayCore", 4)) {
+            Log.i("PlayCore", d(this.a, str, objArr));
+        }
+    }
+
+    public final void c(String str, Object... objArr) {
+        if (Log.isLoggable("PlayCore", 5)) {
+            Log.w("PlayCore", d(this.a, str, objArr));
         }
     }
 }

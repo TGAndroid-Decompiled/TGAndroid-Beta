@@ -1,7 +1,11 @@
 package defpackage;
-public final class kgb extends m1f {
-    public static final kgb b = new m1f();
-    public static final kgb c = new m1f();
-    public static final kgb d = new m1f();
-    public static final kgb e = new m1f();
+
+import android.graphics.Canvas;
+import android.view.View;
+public abstract class kgb {
+    public abstract void a(Canvas canvas, float f);
+
+    public abstract void b(boolean z);
+
+    public abstract void c(View view);
 }

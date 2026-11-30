@@ -1,25 +1,18 @@
 package defpackage;
-public final class rv5 extends mcc {
-    public final Object b;
-    public boolean c;
+public final class rv5 extends mx5 {
+    public final ws4 e;
 
-    public rv5(Object obj) {
-        super((byte) 0);
-        this.b = obj;
+    public rv5(ws4 ws4Var) {
+        this.e = ws4Var;
     }
 
     @Override
-    public final boolean hasNext() {
-        return !this.c;
+    public final boolean k() {
+        return false;
     }
 
     @Override
-    public final Object next() {
-        if (!this.c) {
-            this.c = true;
-            return this.b;
-        }
-        kr5.n();
-        return null;
+    public final void l(Throwable th) {
+        this.e.invoke(th);
     }
 }

@@ -1,17 +1,10 @@
 package defpackage;
-public final class nxd implements us7 {
-    public static final nxd a = new Object();
 
-    static {
-        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)), 3)), 4)));
-    }
-
+import java.util.concurrent.TimeoutException;
+public final class nxd extends TimeoutException {
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final synchronized Throwable fillInStackTrace() {
+        setStackTrace(new StackTraceElement[0]);
+        return this;
     }
 }

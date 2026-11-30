@@ -1,17 +1,15 @@
 package defpackage;
 
-import android.media.MediaDescription;
-import android.media.session.MediaSession;
-public abstract class ry6 {
-    public static MediaSession.QueueItem a(MediaDescription mediaDescription, long j) {
-        return new MediaSession.QueueItem(mediaDescription, j);
-    }
+import android.os.Build;
+import android.os.Bundle;
+public final class ry6 {
+    public byte a = 1;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public Bundle e;
 
-    public static MediaDescription b(MediaSession.QueueItem queueItem) {
-        return queueItem.getDescription();
-    }
-
-    public static long c(MediaSession.QueueItem queueItem) {
-        return queueItem.getQueueId();
+    public ry6() {
+        this.b = Build.VERSION.SDK_INT >= 30;
     }
 }

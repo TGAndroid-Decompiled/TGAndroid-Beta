@@ -1,4 +1,17 @@
 package defpackage;
-public abstract class oge {
-    public static final int a = 0;
+public final class oge implements cu7 {
+    public static final oge a = new Object();
+
+    static {
+        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -1,51 +1,51 @@
 package defpackage;
 
+import org.json.JSONException;
 import org.json.JSONObject;
-import org.telegram.tgnet.tl.TL_wallet;
 public final class t55 {
-    public final TL_wallet.tonConnectSession a;
-    public final int b;
-    public final int c;
-    public final String d;
-    public final String e;
-    public final w55 f;
-    public final byte[] g;
-    public final String h;
-    public final String i;
-    public final String j;
-    public final String k;
-    public final int l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public Runnable r;
+    public final int a;
+    public final long b;
+    public final u55 c;
 
-    public t55(TL_wallet.tonConnectPending tonconnectpending, TL_wallet.tonConnectRequest tonconnectrequest, JSONObject jSONObject, String str, byte[] bArr) {
-        w55 w55Var;
-        this.a = tonconnectpending.session;
-        this.b = tonconnectrequest.msg_id;
-        this.c = tonconnectrequest.expires;
-        tonconnectrequest.body.clone();
-        this.i = tonconnectrequest.trace_id;
-        this.d = jSONObject.getString("id");
-        this.e = jSONObject.optString("method");
-        int optInt = jSONObject.optInt("errorCode", -1);
-        this.l = optInt;
-        String str2 = null;
-        this.j = jSONObject.optString("errorMessage", null);
-        if (optInt < 0 && jSONObject.has("transaction")) {
-            w55Var = new w55(jSONObject.getJSONObject("transaction"));
+    public t55(u55 u55Var, int i, long j) {
+        this.c = u55Var;
+        this.a = i;
+        this.b = j;
+    }
+
+    public final void a(f3d f3dVar, j3d j3dVar, j3d j3dVar2, boolean z) {
+        Integer valueOf;
+        StringBuilder sb = new StringBuilder("websocket disconnected; closedByServer=");
+        sb.append(z);
+        sb.append(", serverCloseCode=");
+        Object obj = "none";
+        if (j3dVar == null) {
+            valueOf = "none";
         } else {
-            w55Var = null;
+            valueOf = Integer.valueOf(j3dVar.b());
         }
-        this.f = w55Var;
-        if (optInt < 0 && jSONObject.has("data")) {
-            str2 = jSONObject.getJSONObject("data").toString();
+        sb.append(valueOf);
+        sb.append(", clientCloseCode=");
+        if (j3dVar2 != null) {
+            obj = Integer.valueOf(j3dVar2.b());
         }
-        this.k = str2;
-        this.h = str;
-        this.g = (byte[]) bArr.clone();
+        sb.append(obj);
+        hl.d3(new nr6(this.c, f3dVar, this.a, sb.toString(), (byte) 25));
+    }
+
+    public final void b(f3d f3dVar, String str) {
+        StringBuilder sb = new StringBuilder("[gram-wallet-streaming] account=");
+        sb.append(this.c.a);
+        sb.append(" generation=");
+        int i = this.a;
+        sb.append(i);
+        sb.append(" receive <- ");
+        sb.append(str);
+        ed4.b(sb.toString());
+        try {
+            hl.d3(new nr6(this, f3dVar, i, new JSONObject(str), (byte) 26));
+        } catch (JSONException unused) {
+            hl.d3(new lh7(this, f3dVar, i, (byte) 29));
+        }
     }
 }

@@ -1,4 +1,4 @@
 package defpackage;
-public abstract class hhd {
-    public static final zj2 a = new zj2((byte) 20);
+public abstract class hhd extends j8d implements nhd {
+    public static final int b = 0;
 }

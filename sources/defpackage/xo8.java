@@ -1,25 +1,29 @@
 package defpackage;
-public final class xo8 {
-    public final rn4 a;
-    public final long b;
 
-    public xo8(zo8 zo8Var, rn4 rn4Var) {
-        long length;
-        long j;
-        this.a = rn4Var;
-        long length2 = ((zo8Var.b.length() + zo8Var.a.length()) << 1) + 128;
-        l36 l36Var = (l36) rn4Var.b;
-        if (l36Var == null) {
-            j = 1024;
-        } else {
-            long length3 = (((int[]) l36Var.b).length << 2) + 64;
-            if (((int[]) l36Var.c) == null) {
-                length = 0;
-            } else {
-                length = ((int[]) l36Var.c).length << 2;
-            }
-            j = length + length3;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class xo8 implements Runnable {
+    public final byte a;
+    public final PremiumPreviewFragment b;
+
+    public xo8(PremiumPreviewFragment premiumPreviewFragment, byte b) {
+        this.a = b;
+        this.b = premiumPreviewFragment;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        PremiumPreviewFragment premiumPreviewFragment = this.b;
+        switch (b) {
+            case 0:
+                premiumPreviewFragment.a.postOnAnimation(new xo8(premiumPreviewFragment, (byte) 2));
+                return;
+            case 1:
+                premiumPreviewFragment.getMediaDataController().U0(false);
+                return;
+            default:
+                premiumPreviewFragment.m0();
+                return;
         }
-        this.b = length2 + j;
     }
 }

@@ -1,21 +1,33 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
 import org.telegram.tgnet.TLRPC;
-public final class d8b implements RequestDelegate {
-    public final long a;
-    public final gfc b;
-    public final s8b c;
+import org.telegram.ui.ActionBar.e;
+public final class d8b extends dia {
+    public final p8b U2;
 
-    public d8b(s8b s8bVar, long j, gfc gfcVar) {
-        this.c = s8bVar;
-        this.a = j;
-        this.b = gfcVar;
+    public d8b(p8b p8bVar, Context context, String str, String str2, trb trbVar) {
+        super(context, null, str, false, str2, false, trbVar);
+        this.U2 = p8bVar;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        gl.d3(new h39(this, tLObject, this.a, this.b, (byte) 12));
+    public final void H() {
+        super.H();
+        e eVar = this.U2.F1;
+        if (eVar instanceof cv1) {
+            hl.W2(eVar.getParentActivity(), eVar.getClassGuid());
+            if (((cv1) eVar).a0.getVisibility() == 0) {
+                eVar.getFragmentView().requestLayout();
+            }
+        }
+    }
+
+    @Override
+    public final void M0(ik6 ik6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (!z) {
+            return;
+        }
+        hl.e3(new o69(this, ik6Var, i, (byte) 18), 100L);
     }
 }

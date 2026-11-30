@@ -1,39 +1,39 @@
 package defpackage;
 public final class xb1 implements Runnable {
     public final byte a;
-    public final zdb b;
+    public final gfb b;
 
-    public xb1(zdb zdbVar, byte b) {
+    public xb1(gfb gfbVar, byte b) {
         this.a = b;
-        this.b = zdbVar;
+        this.b = gfbVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        zdb zdbVar = this.b;
+        gfb gfbVar = this.b;
         switch (b) {
             case 0:
-                zdbVar.n();
+                gfbVar.n();
                 return;
             case 1:
-                zdbVar.K0 = false;
-                zdbVar.L0 = Integer.MIN_VALUE;
-                zdbVar.invalidate();
-                zdbVar.S0.setVisibility(0);
-                zdbVar.T0.setVisibility(0);
+                gfbVar.K0 = false;
+                gfbVar.L0 = Integer.MIN_VALUE;
+                gfbVar.invalidate();
+                gfbVar.S0.setVisibility(0);
+                gfbVar.T0.setVisibility(0);
                 return;
             default:
-                jeb jebVar = zdbVar.S1;
-                ydb ydbVar = jebVar.Y0;
-                if (ydbVar != null) {
-                    ydbVar.P = false;
-                    ydbVar.b();
-                    ydb ydbVar2 = jebVar.Y0;
-                    ydbVar2.m(0L);
-                    avb avbVar = ydbVar2.G;
-                    if (avbVar != null) {
-                        avbVar.setProgress(0L);
+                qfb qfbVar = gfbVar.S1;
+                ffb ffbVar = qfbVar.Y0;
+                if (ffbVar != null) {
+                    ffbVar.P = false;
+                    ffbVar.b();
+                    ffb ffbVar2 = qfbVar.Y0;
+                    ffbVar2.m(0L);
+                    hwb hwbVar = ffbVar2.G;
+                    if (hwbVar != null) {
+                        hwbVar.setProgress(0L);
                         return;
                     }
                     return;

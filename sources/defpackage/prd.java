@@ -1,18 +1,17 @@
 package defpackage;
+public final class prd implements cu7 {
+    public static final prd a = new Object();
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class prd extends fm5 {
-    public final Boolean b;
-    public final TaskCompletionSource c;
-
-    public prd(Boolean bool, TaskCompletionSource taskCompletionSource) {
-        this.b = bool;
-        this.c = taskCompletionSource;
+    static {
+        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)), 3)));
     }
 
     @Override
-    public final void T(Status status) {
-        u2f.a(status, this.b, this.c);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

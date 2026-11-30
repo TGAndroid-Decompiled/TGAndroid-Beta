@@ -1,113 +1,56 @@
 package defpackage;
 
-import android.content.Context;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.view.KeyEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.Calendar;
-import org.telegram.tgnet.TLRPC;
-public final class bla extends k99 {
-    public final Context c;
-    public final int d;
-    public final kqb e;
-    public final zka f;
-    public final ArrayList h = new ArrayList(10);
-    public final ArrayList n = new ArrayList();
-    public xia r;
-    public final sla s;
+import android.view.ViewTreeObserver;
+import androidx.recyclerview.widget.RecyclerView;
+public final class bla implements ViewTreeObserver.OnPreDrawListener {
+    public final byte a;
+    public final int b;
+    public final KeyEvent.Callback c;
 
-    public bla(sla slaVar, Context context, int i, kqb kqbVar) {
-        this.s = slaVar;
-        this.c = context;
-        this.d = i;
-        this.e = kqbVar;
-        this.f = new zka(this, i, kqbVar);
-        E();
+    public bla(KeyEvent.Callback callback, int i, byte b) {
+        this.a = b;
+        this.c = callback;
+        this.b = i;
     }
 
     @Override
-    public final boolean D(na9 na9Var) {
-        return false;
-    }
-
-    public final void E() {
-        ArrayList arrayList = this.n;
-        arrayList.clear();
-        ArrayList c = this.s.w1[8].c();
-        int i = 0;
-        for (int i2 = 0; i2 < c.size(); i2++) {
-            y57 y57Var = (y57) c.get(i2);
-            if (y57Var.X != i) {
-                int i3 = y57Var.k.date;
-                TLRPC.TL_message tL_message = new TLRPC.TL_message();
-                long j = i3;
-                tL_message.message = sc6.u(j, false);
-                tL_message.id = 0;
-                Calendar calendar = Calendar.getInstance();
-                calendar.setTimeInMillis(j * 1000);
-                calendar.set(11, 0);
-                calendar.set(12, 0);
-                calendar.set(13, 0);
-                calendar.set(14, 0);
-                tL_message.date = (int) (calendar.getTimeInMillis() / 1000);
-                y57 y57Var2 = new y57(this.d, tL_message, false, false);
-                y57Var2.D = 10;
-                y57Var2.U = 1;
-                y57Var2.l0 = true;
-                arrayList.add(y57Var2);
-                i = y57Var.X;
-            }
-            arrayList.add(y57Var);
-        }
-    }
-
-    @Override
-    public final int b() {
-        return this.n.size();
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.n;
-            if (i < arrayList.size()) {
-                return ((y57) arrayList.get(i)).U;
-            }
-            return 0;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void f() {
-        E();
-        super.f();
-    }
-
-    @Override
-    public final void t(na9 na9Var, int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.n;
-            if (i < arrayList.size()) {
-                y57 y57Var = (y57) arrayList.get(i);
-                int i2 = na9Var.f;
-                View view = na9Var.a;
-                if (i2 == 0) {
-                    ((ec2) view).z3(y57Var, null, false, false, false, false);
-                } else {
-                    ((fl1) view).setMessageObject(y57Var);
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        int i = this.b;
+        KeyEvent.Callback callback = this.c;
+        switch (b) {
+            case 0:
+                yma ymaVar = (yma) callback;
+                ymaVar.n0[i].getViewTreeObserver().removeOnPreDrawListener(this);
+                ymaVar.N(i);
+                return true;
+            default:
+                vfc vfcVar = (vfc) callback;
+                yz9 yz9Var = vfcVar.n1;
+                yz9Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                int childCount = yz9Var.getChildCount();
+                AnimatorSet animatorSet = new AnimatorSet();
+                for (int i2 = 0; i2 < childCount; i2++) {
+                    View childAt = yz9Var.getChildAt(i2);
+                    yz9Var.getClass();
+                    int S = RecyclerView.S(childAt);
+                    if (S >= i) {
+                        if (S == 1 && yz9Var.getAdapter() == vfcVar.o1 && (childAt instanceof p75)) {
+                            childAt = ((p75) childAt).getTextView();
+                        }
+                        childAt.setAlpha(0.0f);
+                        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt, View.ALPHA, 0.0f, 1.0f);
+                        ofFloat.setStartDelay((int) ((Math.min(yz9Var.getMeasuredHeight(), Math.max(0, childAt.getTop())) / yz9Var.getMeasuredHeight()) * 100.0f));
+                        ofFloat.setDuration(200L);
+                        animatorSet.playTogether(ofFloat);
+                    }
                 }
-            }
+                animatorSet.start();
+                return true;
         }
-    }
-
-    @Override
-    public final na9 x(ViewGroup viewGroup, int i) {
-        if (i == 0) {
-            ala alaVar = new ala(this.c, this.d, false, null, this.e);
-            alaVar.setDelegate(this.f);
-            return new na9(alaVar);
-        }
-        return new na9(new fl1(this.e, this.c, false));
     }
 }

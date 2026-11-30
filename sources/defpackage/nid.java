@@ -1,19 +1,6 @@
 package defpackage;
-public final class nid extends fld {
-    public static final nid a = new Object();
+public interface nid {
+    void b0(String str, long j, int i, zhd zhdVar, long j2, long j3);
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return 2040732332;
-    }
-
-    public final String toString() {
-        return "Optional.absent()";
-    }
+    void t0(String str, long j, long j2, long j3);
 }

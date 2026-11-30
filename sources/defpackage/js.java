@@ -192,7 +192,7 @@ public final class js implements Collection {
         switch (this.a) {
             case 0:
                 objArr.getClass();
-                return u93.c(this, objArr);
+                return x93.c(this, objArr);
             default:
                 ps psVar = (ps) this.b;
                 int i = psVar.c;

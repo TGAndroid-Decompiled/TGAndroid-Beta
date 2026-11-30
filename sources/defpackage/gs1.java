@@ -20,12 +20,15 @@ public final class gs1 implements ViewTreeObserver.OnPreDrawListener {
     @Override
     public final boolean onPreDraw() {
         a aVar;
-        l99 l99Var;
-        va vaVar;
+        ra9 ra9Var;
+        wa waVar;
         boolean z;
         f7 f7Var;
         f7 f7Var2;
         f7 f7Var3;
+        lsb lsbVar;
+        lsb lsbVar2;
+        lsb lsbVar3;
         byte b = this.a;
         int i = 0;
         float f = 0.0f;
@@ -43,18 +46,18 @@ public final class gs1 implements ViewTreeObserver.OnPreDrawListener {
                 }
                 if (f != x42Var.A0) {
                     x42Var.A0 = f;
-                    x42Var.g0();
+                    x42Var.h0();
                 }
                 return true;
             case 2:
                 Field field = EditTextBoldCursor.F1;
-                yl4 yl4Var = ((EditTextBoldCursor) obj).Z0;
-                if (yl4Var != null) {
-                    yl4Var.c();
+                dm4 dm4Var = ((EditTextBoldCursor) obj).Z0;
+                if (dm4Var != null) {
+                    dm4Var.c();
                 }
                 return true;
             case 3:
-                ((cv5) obj).invalidate();
+                ((fw5) obj).invalidate();
                 return true;
             case 4:
                 ProfileActivity profileActivity = (ProfileActivity) obj;
@@ -63,98 +66,112 @@ public final class gs1 implements ViewTreeObserver.OnPreDrawListener {
                 profileActivity.U3();
                 return true;
             case 5:
-                ina inaVar = (ina) obj;
-                if (inaVar.a && inaVar.b > 0) {
-                    inaVar.f("PRE_DRAW_BEFORE", null, 0, 0, true);
+                poa poaVar = (poa) obj;
+                if (poaVar.a && poaVar.b > 0) {
+                    poaVar.f("PRE_DRAW_BEFORE", null, 0, 0, true);
                 }
-                inaVar.s();
-                if (inaVar.h0 && (l99Var = inaVar.F) != null && !l99Var.e0()) {
-                    float p = inaVar.p();
+                poaVar.s();
+                if (poaVar.h0 && (ra9Var = poaVar.F) != null && !ra9Var.e0()) {
+                    float p = poaVar.p();
                     if (!Float.isInfinite(p)) {
-                        inaVar.h0 = false;
-                        inaVar.u(inaVar.F, Math.round(p - inaVar.V));
-                        inaVar.C();
+                        poaVar.h0 = false;
+                        poaVar.u(poaVar.F, Math.round(p - poaVar.V));
+                        poaVar.C();
                     }
                 }
-                if (inaVar.a && inaVar.b > 0) {
-                    inaVar.f("PRE_DRAW_AFTER", null, 0, 0, true);
-                    inaVar.b--;
-                    inaVar.c++;
+                if (poaVar.a && poaVar.b > 0) {
+                    poaVar.f("PRE_DRAW_AFTER", null, 0, 0, true);
+                    poaVar.b--;
+                    poaVar.c++;
                 }
                 return true;
             case 6:
-                ((k4b) obj).r0();
+                ((q5b) obj).s0();
                 return true;
             case 7:
-                otc otcVar = (otc) ((isb) obj).b;
-                if (otcVar.G) {
-                    otcVar.V0();
+                zuc zucVar = (zuc) ((qtb) obj).b;
+                if (zucVar.G) {
+                    zucVar.Z0();
                 }
                 return true;
             case 8:
-                dtc dtcVar = (dtc) obj;
-                otc otcVar2 = dtcVar.e;
-                if (otcVar2.a0 != null && (vaVar = otcVar2.a) != null) {
-                    if (otcVar2.r0 && !vaVar.canScrollVertically(1)) {
+                ouc oucVar = (ouc) obj;
+                zuc zucVar2 = oucVar.e;
+                if (zucVar2.f0 != null && (waVar = zucVar2.a) != null) {
+                    if (zucVar2.w0 && !waVar.canScrollVertically(1)) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    if (otcVar2.c0 != z) {
-                        otcVar2.c0 = z;
-                        otcVar2.a0.animate().cancel();
-                        s76 s76Var = otcVar2.a0;
+                    if (zucVar2.h0 != z) {
+                        zucVar2.h0 = z;
+                        zucVar2.f0.animate().cancel();
+                        v86 v86Var = zucVar2.f0;
                         if (z) {
-                            s76Var.setVisibility(0);
-                            otcVar2.a0.animate().alpha(1.0f).setDuration(180L).setInterpolator(t43.g).start();
+                            v86Var.setVisibility(0);
+                            zucVar2.f0.animate().alpha(1.0f).setDuration(180L).setInterpolator(v43.g).start();
                         } else {
-                            s76Var.setAlpha(0.0f);
-                            otcVar2.a0.setVisibility(4);
+                            v86Var.setAlpha(0.0f);
+                            zucVar2.f0.setVisibility(4);
                         }
                     }
                 }
-                otcVar2.d1();
-                View m = otcVar2.a.f3.m(otcVar2.h);
+                zucVar2.h1();
+                View m = zucVar2.a.f3.m(zucVar2.h);
                 if (m != null) {
                     f = m.getY();
                     i = m.getHeight();
                 }
-                if (m != dtcVar.a || f != dtcVar.b || i != dtcVar.c) {
-                    dtcVar.a = m;
-                    dtcVar.b = f;
-                    dtcVar.c = i;
-                    otcVar2.W0();
+                if (m != oucVar.a || f != oucVar.b || i != oucVar.c) {
+                    oucVar.a = m;
+                    oucVar.b = f;
+                    oucVar.c = i;
+                    zucVar2.a1();
                 }
                 return true;
             case 9:
-                tvc tvcVar = (tvc) obj;
-                auc aucVar = tvcVar.c;
-                float cardRotationX = aucVar.getCardRotationX();
-                float cardRotationY = aucVar.getCardRotationY();
-                if (cardRotationX != tvcVar.b0 || cardRotationY != tvcVar.c0) {
-                    tvcVar.b0 = cardRotationX;
-                    tvcVar.c0 = cardRotationY;
-                    tvcVar.M.invalidate();
+                dxc dxcVar = (dxc) obj;
+                lvc lvcVar = dxcVar.c;
+                float cardRotationX = lvcVar.getCardRotationX();
+                float cardRotationY = lvcVar.getCardRotationY();
+                if (cardRotationX != dxcVar.b0 || cardRotationY != dxcVar.c0) {
+                    dxcVar.b0 = cardRotationX;
+                    dxcVar.c0 = cardRotationY;
+                    dxcVar.M.invalidate();
+                }
+                return true;
+            case 10:
+                kyc kycVar = (kyc) ((f7) obj).c;
+                f7 f7Var4 = kycVar.x;
+                if (f7Var4 != null && kycVar.a0 != null && f7Var4.getHeight() > 0 && kycVar.a0.getHeight() > 0) {
+                    float paddingTop = kycVar.fragmentView.getPaddingTop();
+                    if (kycVar.w.getVisibility() == 0) {
+                        paddingTop = Math.max(paddingTop, (kycVar.w.getScaleY() * (kycVar.w.getContentBottom() - kycVar.w.getPivotY())) + kycVar.w.getPivotY() + kycVar.w.getY());
+                    }
+                    float max = Math.max(0.0f, Math.min(kycVar.fragmentView.getHeight() - kycVar.fragmentView.getPaddingBottom(), kycVar.a0.getY()) - paddingTop);
+                    float min = Math.min(1.0f, Math.max(0.0f, max - (Math.min(hl.M(12.0f), max / 4.0f) * 2.0f)) / kycVar.x.getHeight());
+                    kycVar.x.setPivotX(f7Var.getWidth() / 2.0f);
+                    kycVar.x.setPivotY(f7Var2.getHeight() / 2.0f);
+                    kycVar.x.setScaleX(min);
+                    kycVar.x.setScaleY(min);
+                    kycVar.x.setTranslationY((((max / 2.0f) + paddingTop) - f7Var3.getTop()) - (kycVar.x.getHeight() / 2.0f));
+                }
+                if (kycVar.b0 != null || kycVar.c0 < 1.0f) {
+                    kycVar.F0();
                 }
                 return true;
             default:
-                zwc zwcVar = (zwc) ((f7) obj).c;
-                f7 f7Var4 = zwcVar.x;
-                if (f7Var4 != null && zwcVar.a0 != null && f7Var4.getHeight() > 0 && zwcVar.a0.getHeight() > 0) {
-                    float paddingTop = zwcVar.fragmentView.getPaddingTop();
-                    if (zwcVar.w.getVisibility() == 0) {
-                        paddingTop = Math.max(paddingTop, (zwcVar.w.getScaleY() * (zwcVar.w.getContentBottom() - zwcVar.w.getPivotY())) + zwcVar.w.getPivotY() + zwcVar.w.getY());
-                    }
-                    float max = Math.max(0.0f, Math.min(zwcVar.fragmentView.getHeight() - zwcVar.fragmentView.getPaddingBottom(), zwcVar.a0.getY()) - paddingTop);
-                    float min = Math.min(1.0f, Math.max(0.0f, max - (Math.min(gl.M(12.0f), max / 4.0f) * 2.0f)) / zwcVar.x.getHeight());
-                    zwcVar.x.setPivotX(f7Var.getWidth() / 2.0f);
-                    zwcVar.x.setPivotY(f7Var2.getHeight() / 2.0f);
-                    zwcVar.x.setScaleX(min);
-                    zwcVar.x.setScaleY(min);
-                    zwcVar.x.setTranslationY((((max / 2.0f) + paddingTop) - f7Var3.getTop()) - (zwcVar.x.getHeight() / 2.0f));
-                }
-                if (zwcVar.b0 != null || zwcVar.c0 < 1.0f) {
-                    zwcVar.F0();
+                azc azcVar = (azc) obj;
+                lsb lsbVar4 = azcVar.n;
+                if (lsbVar4 != null && azcVar.F != null && lsbVar4.getHeight() > 0 && azcVar.F.getHeight() > 0) {
+                    float max2 = Math.max(azcVar.fragmentView.getPaddingTop(), azcVar.r.getY() + azcVar.r.getHeight());
+                    float max3 = Math.max(0.0f, Math.min(azcVar.fragmentView.getHeight() - azcVar.fragmentView.getPaddingBottom(), azcVar.F.getY()) - max2);
+                    float min2 = Math.min(1.0f, Math.max(0.0f, max3 - (Math.min(hl.M(12.0f), max3 / 4.0f) * 2.0f)) / azcVar.n.getHeight());
+                    azcVar.n.setPivotX(lsbVar.getWidth() / 2.0f);
+                    azcVar.n.setPivotY(lsbVar2.getHeight() / 2.0f);
+                    azcVar.n.setScaleX(min2);
+                    azcVar.n.setScaleY(min2);
+                    azcVar.n.setTranslationY((((max3 / 2.0f) + max2) - lsbVar3.getTop()) - (azcVar.n.getHeight() / 2.0f));
                 }
                 return true;
         }

@@ -15,19 +15,20 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
-public abstract class kr0 extends FrameLayout implements hqb, ap7 {
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public abstract class kr0 extends FrameLayout implements qrb, hq7 {
     public static LongSparseArray F;
     public static LongSparseArray G;
     public int E;
     public final e a;
     public final int b;
-    public final kqb c;
+    public final trb c;
     public final long d;
-    public final f8b e;
+    public final m9b e;
     public final ArrayList f;
     public final ArrayList h;
     public final uq0 n;
-    public final llc r;
+    public final tmc r;
     public Boolean s;
     public int w;
     public float x;
@@ -38,15 +39,15 @@ public abstract class kr0 extends FrameLayout implements hqb, ap7 {
         this.f = new ArrayList();
         this.h = new ArrayList();
         this.s = null;
-        this.w = gl.q.y;
-        this.E = Utilities.j(kha.q1, 6, 2);
+        this.w = hl.q.y;
+        this.E = Utilities.j(qia.q1, 6, 2);
         this.a = eVar;
         int currentAccount = eVar.getCurrentAccount();
         this.b = currentAccount;
-        kqb resourceProvider = eVar.getResourceProvider();
+        trb resourceProvider = eVar.getResourceProvider();
         this.c = resourceProvider;
         this.d = j;
-        setBackgroundColor(pqb.v(pqb.v0(pqb.d6, resourceProvider), pqb.p1(0.04f, pqb.v0(pqb.G6, resourceProvider))));
+        setBackgroundColor(xrb.v(xrb.v0(xrb.d6, resourceProvider), xrb.p1(0.04f, xrb.v0(xrb.G6, resourceProvider))));
         LongSparseArray longSparseArray = G;
         if (longSparseArray == null) {
             longSparseArray = new LongSparseArray();
@@ -60,24 +61,24 @@ public abstract class kr0 extends FrameLayout implements hqb, ap7 {
             longSparseArray3.put(j2, longSparseArray4);
             longSparseArray2 = longSparseArray4;
         }
-        f8b f8bVar = (f8b) longSparseArray2.get(j);
-        if (f8bVar == null) {
-            f8b f8bVar2 = new f8b(currentAccount, j, "", null);
-            longSparseArray2.put(j, f8bVar2);
-            f8bVar = f8bVar2;
+        m9b m9bVar = (m9b) longSparseArray2.get(j);
+        if (m9bVar == null) {
+            m9b m9bVar2 = new m9b(currentAccount, j, "", null);
+            longSparseArray2.put(j, m9bVar2);
+            m9bVar = m9bVar2;
         }
-        this.e = f8bVar;
-        oia oiaVar = (oia) this;
-        uq0 uq0Var = new uq0(oiaVar, context);
+        this.e = m9bVar;
+        vja vjaVar = (vja) this;
+        uq0 uq0Var = new uq0(vjaVar, context);
         this.n = uq0Var;
         uq0Var.setAllowDisallowInterceptTouch(true);
-        uq0Var.setAdapter(new bn0((byte) 1, context, oiaVar));
-        addView(uq0Var, que.e(-1, -1, 119));
-        llc l = uq0Var.l(9, true);
+        uq0Var.setAdapter(new bn0((byte) 1, context, vjaVar));
+        addView(uq0Var, rwe.e(-1, -1, 119));
+        tmc l = uq0Var.l(9, true);
         this.r = l;
         l.r = 12;
-        l.setPreTabClick(new tg0(oiaVar, (byte) 9));
-        addView(l, que.e(-1, 42, 48));
+        l.setPreTabClick(new tg0(vjaVar, (byte) 9));
+        addView(l, rwe.e(-1, 42, 48));
         i(false);
     }
 
@@ -88,16 +89,17 @@ public abstract class kr0 extends FrameLayout implements hqb, ap7 {
             s12Var.u1(1, false);
             s12Var.Q2 = true;
             s12Var.P2 = false;
-            s12Var.g3.setText(sc6.M0(2131752078, null));
-            s12Var.d2.g0();
-            s12Var.W3 = new vy6(this, s12Var, str, (byte) 10);
+            s12Var.g3.setText(xd6.M0(2131752078, null));
+            s12Var.d2.getClass();
+            ChatAttachAlertPhotoLayout.i0();
+            s12Var.W3 = new wz6(this, s12Var, str, (byte) 10);
             s12Var.a1();
             s12Var.show();
         }
     }
 
     public final void b(String str) {
-        f8b f8bVar;
+        m9b m9bVar;
         TLRPC.MessageMedia messageMedia;
         if (TextUtils.isEmpty(str)) {
             return;
@@ -108,26 +110,26 @@ public abstract class kr0 extends FrameLayout implements hqb, ap7 {
         while (true) {
             ArrayList arrayList = this.f;
             if (i < arrayList.size()) {
-                f8bVar = (f8b) arrayList.get(i);
-                if (f8bVar != null && TextUtils.equals(f8bVar.E, str)) {
+                m9bVar = (m9b) arrayList.get(i);
+                if (m9bVar != null && TextUtils.equals(m9bVar.E, str)) {
                     break;
                 }
                 i++;
             } else {
-                f8bVar = null;
+                m9bVar = null;
                 break;
             }
         }
-        if (f8bVar != null) {
-            ArrayList arrayList2 = f8bVar.i;
+        if (m9bVar != null) {
+            ArrayList arrayList2 = m9bVar.i;
             TL_bots.deletePreviewMedia deletepreviewmedia = new TL_bots.deletePreviewMedia();
             int i2 = this.b;
-            deletepreviewmedia.bot = ce7.s1(i2).o1(this.d);
+            deletepreviewmedia.bot = ef7.s1(i2).o1(this.d);
             deletepreviewmedia.lang_code = str;
             for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                TL_stories.StoryItem storyItem = ((y57) arrayList2.get(i3)).l;
+                TL_stories.StoryItem storyItem = ((a77) arrayList2.get(i3)).l;
                 if (storyItem != null && (messageMedia = storyItem.media) != null) {
-                    deletepreviewmedia.media.add(ce7.n5(messageMedia));
+                    deletepreviewmedia.media.add(ef7.n5(messageMedia));
                 }
             }
             ConnectionsManager.getInstance(i2).sendRequest(deletepreviewmedia, null);
@@ -136,15 +138,15 @@ public abstract class kr0 extends FrameLayout implements hqb, ap7 {
         this.r.e(-1, 0);
     }
 
-    public abstract boolean c(y57 y57Var);
+    public abstract boolean c(a77 a77Var);
 
     public final boolean d() {
-        f8b f8bVar;
+        m9b m9bVar;
         View currentView = this.n.getCurrentView();
-        if ((currentView instanceof gr0) && (f8bVar = ((gr0) currentView).a) != null) {
-            ArrayList arrayList = f8bVar.i;
+        if ((currentView instanceof gr0) && (m9bVar = ((gr0) currentView).a) != null) {
+            ArrayList arrayList = m9bVar.i;
             for (int i = 0; i < arrayList.size(); i++) {
-                if (!c((y57) arrayList.get(i))) {
+                if (!c((a77) arrayList.get(i))) {
                     return false;
                 }
             }
@@ -156,13 +158,13 @@ public abstract class kr0 extends FrameLayout implements hqb, ap7 {
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         View[] viewPages;
-        int i3 = ep7.A5;
+        int i3 = lq7.A5;
         uq0 uq0Var = this.n;
         int i4 = 0;
         if (i == i3) {
             Object obj = objArr[0];
-            f8b f8bVar = this.e;
-            if (obj == f8bVar) {
+            m9b m9bVar = this.e;
+            if (obj == m9bVar) {
                 i(true);
                 View[] viewPages2 = uq0Var.getViewPages();
                 int length = viewPages2.length;
@@ -170,7 +172,7 @@ public abstract class kr0 extends FrameLayout implements hqb, ap7 {
                     View view = viewPages2[i4];
                     if (view instanceof gr0) {
                         gr0 gr0Var = (gr0) view;
-                        if (gr0Var.a == f8bVar) {
+                        if (gr0Var.a == m9bVar) {
                             gr0Var.w.f();
                         }
                     }
@@ -186,7 +188,7 @@ public abstract class kr0 extends FrameLayout implements hqb, ap7 {
                     }
                 }
             }
-        } else if (i == ep7.y5) {
+        } else if (i == lq7.y5) {
             i(true);
             View[] viewPages3 = uq0Var.getViewPages();
             int length2 = viewPages3.length;
@@ -200,22 +202,22 @@ public abstract class kr0 extends FrameLayout implements hqb, ap7 {
         }
     }
 
-    public abstract boolean e(y57 y57Var);
+    public abstract boolean e(a77 a77Var);
 
     public final void f() {
-        f8b f8bVar;
+        m9b m9bVar;
         View currentView = this.n.getCurrentView();
-        if ((currentView instanceof gr0) && (f8bVar = ((gr0) currentView).a) != null) {
-            ArrayList arrayList = f8bVar.i;
+        if ((currentView instanceof gr0) && (m9bVar = ((gr0) currentView).a) != null) {
+            ArrayList arrayList = m9bVar.i;
             for (int i = 0; i < arrayList.size(); i++) {
-                if (!c((y57) arrayList.get(i))) {
-                    e((y57) arrayList.get(i));
+                if (!c((a77) arrayList.get(i))) {
+                    e((a77) arrayList.get(i));
                 }
             }
         }
     }
 
-    public abstract boolean g(y57 y57Var);
+    public abstract boolean g(a77 a77Var);
 
     public String getBotPreviewsSubtitle() {
         int i;
@@ -224,18 +226,18 @@ public abstract class kr0 extends FrameLayout implements hqb, ap7 {
         StringBuilder sb = new StringBuilder();
         View currentView = this.n.getCurrentView();
         if (currentView instanceof gr0) {
-            f8b f8bVar = ((gr0) currentView).a;
-            if (f8bVar != null) {
-                ArrayList arrayList = f8bVar.i;
+            m9b m9bVar = ((gr0) currentView).a;
+            if (m9bVar != null) {
+                ArrayList arrayList = m9bVar.i;
                 i = 0;
                 i2 = 0;
                 for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    y57 y57Var = (y57) arrayList.get(i3);
-                    TL_stories.StoryItem storyItem = y57Var.l;
+                    a77 a77Var = (a77) arrayList.get(i3);
+                    TL_stories.StoryItem storyItem = a77Var.l;
                     if (storyItem != null && (messageMedia = storyItem.media) != null) {
-                        if (y57.J4(messageMedia.document)) {
+                        if (a77.J4(messageMedia.document)) {
                             i2++;
-                        } else if (y57Var.l.media.photo != null) {
+                        } else if (a77Var.l.media.photo != null) {
                             i++;
                         }
                     }
@@ -245,16 +247,16 @@ public abstract class kr0 extends FrameLayout implements hqb, ap7 {
                 i2 = 0;
             }
             if (i == 0 && i2 == 0) {
-                return sc6.M0(2131752990, null);
+                return xd6.M0(2131752990, null);
             }
             if (i > 0) {
-                sb.append(sc6.G(i, "Images", new Object[0]));
+                sb.append(xd6.G(i, "Images", new Object[0]));
             }
             if (i2 > 0) {
                 if (sb.length() > 0) {
                     sb.append(", ");
                 }
-                sb.append(sc6.G(i2, "Videos", new Object[0]));
+                sb.append(xd6.G(i2, "Videos", new Object[0]));
             }
         }
         return sb.toString();
@@ -262,28 +264,28 @@ public abstract class kr0 extends FrameLayout implements hqb, ap7 {
 
     public String getCurrentLang() {
         View view;
-        f8b f8bVar;
+        m9b m9bVar;
         uq0 uq0Var = this.n;
         View[] viewPages = uq0Var.getViewPages();
         if (Math.abs(uq0Var.getCurrentPosition() - uq0Var.getPositionAnimated()) >= 0.5f || (view = viewPages[1]) == null) {
             view = viewPages[0];
         }
-        if ((view instanceof gr0) && (f8bVar = ((gr0) view).a) != null) {
-            return f8bVar.E;
+        if ((view instanceof gr0) && (m9bVar = ((gr0) view).a) != null) {
+            return m9bVar.E;
         }
         return null;
     }
 
-    public f8b getCurrentList() {
-        f8b f8bVar;
+    public m9b getCurrentList() {
+        m9b m9bVar;
         View currentView = this.n.getCurrentView();
-        if ((currentView instanceof gr0) && (f8bVar = ((gr0) currentView).a) != null) {
-            return f8bVar;
+        if ((currentView instanceof gr0) && (m9bVar = ((gr0) currentView).a) != null) {
+            return m9bVar;
         }
         return null;
     }
 
-    public l99 getCurrentListView() {
+    public ra9 getCurrentListView() {
         View currentView = this.n.getCurrentView();
         if (currentView instanceof gr0) {
             return ((gr0) currentView).f;
@@ -292,10 +294,10 @@ public abstract class kr0 extends FrameLayout implements hqb, ap7 {
     }
 
     public int getItemsCount() {
-        f8b f8bVar;
+        m9b m9bVar;
         View currentView = this.n.getCurrentView();
-        if ((currentView instanceof gr0) && (f8bVar = ((gr0) currentView).a) != null) {
-            return f8bVar.i.size();
+        if ((currentView instanceof gr0) && (m9bVar = ((gr0) currentView).a) != null) {
+            return m9bVar.i.size();
         }
         return 0;
     }
@@ -305,13 +307,13 @@ public abstract class kr0 extends FrameLayout implements hqb, ap7 {
     }
 
     public final void h() {
-        f8b f8bVar;
+        m9b m9bVar;
         View currentView = this.n.getCurrentView();
-        if ((currentView instanceof gr0) && (f8bVar = ((gr0) currentView).a) != null) {
-            ArrayList arrayList = f8bVar.i;
+        if ((currentView instanceof gr0) && (m9bVar = ((gr0) currentView).a) != null) {
+            ArrayList arrayList = m9bVar.i;
             for (int i = 0; i < arrayList.size(); i++) {
-                if (c((y57) arrayList.get(i))) {
-                    g((y57) arrayList.get(i));
+                if (c((a77) arrayList.get(i))) {
+                    g((a77) arrayList.get(i));
                 }
             }
         }
@@ -320,8 +322,8 @@ public abstract class kr0 extends FrameLayout implements hqb, ap7 {
     public final void i(boolean z) {
         boolean z2;
         float f;
-        f8b f8bVar;
-        rab rabVar;
+        m9b m9bVar;
+        zbb zbbVar;
         ArrayList arrayList = new ArrayList(this.e.G);
         ArrayList arrayList2 = this.h;
         int size = arrayList2.size();
@@ -334,7 +336,7 @@ public abstract class kr0 extends FrameLayout implements hqb, ap7 {
                 arrayList.add(str);
             }
         }
-        s8b O1 = ce7.s1(this.b).O1();
+        z9b O1 = ef7.s1(this.b).O1();
         long j = this.d;
         ArrayList E = O1.E(j);
         if (E != null) {
@@ -343,9 +345,9 @@ public abstract class kr0 extends FrameLayout implements hqb, ap7 {
             while (i2 < size2) {
                 Object obj2 = E.get(i2);
                 i2++;
-                r8b r8bVar = (r8b) obj2;
-                if (r8bVar != null && (rabVar = r8bVar.c) != null && rabVar.J0 == j && !TextUtils.isEmpty(rabVar.K0) && !arrayList.contains(rabVar.K0)) {
-                    arrayList.add(rabVar.K0);
+                y9b y9bVar = (y9b) obj2;
+                if (y9bVar != null && (zbbVar = y9bVar.c) != null && zbbVar.J0 == j && !TextUtils.isEmpty(zbbVar.K0) && !arrayList.contains(zbbVar.K0)) {
+                    arrayList.add(zbbVar.K0);
                 }
             }
         }
@@ -361,34 +363,34 @@ public abstract class kr0 extends FrameLayout implements hqb, ap7 {
             int i4 = 0;
             while (true) {
                 if (i4 < arrayList4.size()) {
-                    if (TextUtils.equals(((f8b) arrayList4.get(i4)).E, str2)) {
-                        f8bVar = (f8b) arrayList4.get(i4);
+                    if (TextUtils.equals(((m9b) arrayList4.get(i4)).E, str2)) {
+                        m9bVar = (m9b) arrayList4.get(i4);
                         break;
                     }
                     i4++;
                 } else {
-                    f8bVar = null;
+                    m9bVar = null;
                     break;
                 }
             }
-            if (f8bVar == null) {
-                f8b f8bVar2 = new f8b(this.b, this.d, str2, null);
-                f8bVar2.H(null);
-                f8bVar = f8bVar2;
+            if (m9bVar == null) {
+                m9b m9bVar2 = new m9b(this.b, this.d, str2, null);
+                m9bVar2.H(null);
+                m9bVar = m9bVar2;
             }
-            arrayList3.add(f8bVar);
+            arrayList3.add(m9bVar);
         }
         uq0 uq0Var = this.n;
         uq0Var.m(true);
-        SpannableString spannableString = new SpannableString("+ ".concat(sc6.M0(2131746430, null)));
-        fn2 fn2Var = new fn2(2131232158, 0);
-        fn2Var.I = 0.9f;
-        fn2Var.J = 0.9f;
-        fn2Var.H = 0.85f;
-        spannableString.setSpan(fn2Var, 0, 1, 33);
-        llc llcVar = this.r;
-        llcVar.a(-1, spannableString);
-        llcVar.y.f();
+        SpannableString spannableString = new SpannableString("+ ".concat(xd6.M0(2131746430, null)));
+        gn2 gn2Var = new gn2(2131232158, 0);
+        gn2Var.I = 0.9f;
+        gn2Var.J = 0.9f;
+        gn2Var.H = 0.85f;
+        spannableString.setSpan(gn2Var, 0, 1, 33);
+        tmc tmcVar = this.r;
+        tmcVar.a(-1, spannableString);
+        tmcVar.y.f();
         if (arrayList3.size() + 1 > 1) {
             z2 = true;
         } else {
@@ -415,11 +417,11 @@ public abstract class kr0 extends FrameLayout implements hqb, ap7 {
             } else {
                 f = -42.0f;
             }
-            llcVar.setTranslationY(gl.M(f));
+            tmcVar.setTranslationY(hl.M(f));
             if (z2) {
                 f3 = 42.0f;
             }
-            uq0Var.setTranslationY(gl.M(f3));
+            uq0Var.setTranslationY(hl.M(f3));
             return;
         }
         float f4 = this.x;
@@ -431,7 +433,7 @@ public abstract class kr0 extends FrameLayout implements hqb, ap7 {
         ofFloat.addUpdateListener(new g0(this, (byte) 17));
         this.y.addListener(new y7((byte) 6, this, z2));
         this.y.setDuration(320L);
-        this.y.setInterpolator(t43.h);
+        this.y.setInterpolator(v43.h);
         this.y.start();
     }
 
@@ -442,9 +444,9 @@ public abstract class kr0 extends FrameLayout implements hqb, ap7 {
             yq0 yq0Var = gr0Var.f;
             for (int i = 0; i < yq0Var.getChildCount(); i++) {
                 View childAt = yq0Var.getChildAt(i);
-                if (childAt instanceof vla) {
-                    vla vlaVar = (vla) childAt;
-                    vlaVar.i(gr0Var.a0.c(vlaVar.getMessageObject()), true);
+                if (childAt instanceof cna) {
+                    cna cnaVar = (cna) childAt;
+                    cnaVar.i(gr0Var.a0.c(cnaVar.getMessageObject()), true);
                 }
             }
         }
@@ -468,8 +470,8 @@ public abstract class kr0 extends FrameLayout implements hqb, ap7 {
             longSparseArray2 = longSparseArray4;
         }
         longSparseArray2.put(this.d, this);
-        ep7.f(i).b(this, ep7.A5);
-        ep7.f(i).b(this, ep7.y5);
+        lq7.f(i).b(this, lq7.A5);
+        lq7.f(i).b(this, lq7.y5);
     }
 
     @Override
@@ -485,8 +487,8 @@ public abstract class kr0 extends FrameLayout implements hqb, ap7 {
         if (longSparseArray2 != null) {
             longSparseArray2.remove(this.d);
         }
-        ep7.f(i).n(this, ep7.A5);
-        ep7.f(i).n(this, ep7.y5);
+        lq7.f(i).n(this, lq7.A5);
+        lq7.f(i).n(this, lq7.y5);
     }
 
     public void setVisibleHeight(int i) {
@@ -503,12 +505,12 @@ public abstract class kr0 extends FrameLayout implements hqb, ap7 {
 
     @Override
     public final void updateColors() {
-        kqb kqbVar = this.c;
+        trb trbVar = this.c;
         try {
-            setBackgroundColor(pqb.v(pqb.v0(pqb.d6, kqbVar), pqb.p1(0.04f, pqb.v0(pqb.G6, kqbVar))));
+            setBackgroundColor(xrb.v(xrb.v0(xrb.d6, trbVar), xrb.p1(0.04f, xrb.v0(xrb.G6, trbVar))));
             invalidate();
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
     }
 

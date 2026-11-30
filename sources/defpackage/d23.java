@@ -1,18 +1,8 @@
 package defpackage;
+public final class d23 extends l13 {
+    public final String d;
 
-import android.os.Bundle;
-import org.json.JSONObject;
-public final class d23 extends m13 {
-    public d23(String str, Bundle bundle) {
-        super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle);
-        if (str.length() != 0) {
-            try {
-                new JSONObject(str);
-                return;
-            } catch (Exception unused) {
-            }
-        }
-        kr5.i("registrationResponseJson must not be empty, and must be a valid JSON");
-        throw null;
+    public d23(java.lang.String r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d23.<init>(java.lang.String):void");
     }
 }

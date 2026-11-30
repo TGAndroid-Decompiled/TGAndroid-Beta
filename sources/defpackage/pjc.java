@@ -1,18 +1,26 @@
 package defpackage;
 
-import android.view.View;
-import android.view.WindowInsets;
-public abstract class pjc {
-    public static WindowInsets a(View view, WindowInsets windowInsets) {
-        int i = bkc.a;
-        return view.dispatchApplyWindowInsets(windowInsets);
+import org.telegram.messenger.video.VideoPlayerRewinder;
+public final class pjc implements Runnable {
+    public final byte a;
+    public final VideoPlayerRewinder b;
+
+    public pjc(VideoPlayerRewinder videoPlayerRewinder, byte b) {
+        this.a = b;
+        this.b = videoPlayerRewinder;
     }
 
-    public static WindowInsets b(View view, WindowInsets windowInsets) {
-        return view.onApplyWindowInsets(windowInsets);
-    }
-
-    public static void c(View view) {
-        view.requestApplyInsets();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        VideoPlayerRewinder videoPlayerRewinder = this.b;
+        switch (b) {
+            case 0:
+                VideoPlayerRewinder.a(videoPlayerRewinder);
+                return;
+            default:
+                VideoPlayerRewinder.b(videoPlayerRewinder);
+                return;
+        }
     }
 }

@@ -9,7 +9,7 @@ import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
-public final class hu0 implements gfc {
+public final class hu0 implements ngc {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -59,14 +59,14 @@ public final class hu0 implements gfc {
                     return;
                 }
             case 1:
-                gl.d3(new ga7((rv0) obj6, (File) obj, (hd) obj5, (String) obj4, (String) obj2, (String) obj3));
+                hl.d3(new ib7((rv0) obj6, (File) obj, (id) obj5, (String) obj4, (String) obj2, (String) obj3));
                 return;
             case 2:
-                gl.d3(new ga7((yf1) obj6, (TLRPC.ChannelParticipant) obj, (ArrayList) obj5, (ArrayList) obj4, (ArrayList) obj2, (ff1) obj3, (byte) 6));
+                hl.d3(new ib7((yf1) obj6, (TLRPC.ChannelParticipant) obj, (ArrayList) obj5, (ArrayList) obj4, (ArrayList) obj2, (ff1) obj3, (byte) 6));
                 return;
             case 3:
                 final cv1 cv1Var = (cv1) obj6;
-                ec2 ec2Var = (ec2) obj5;
+                fc2 fc2Var = (fc2) obj5;
                 String str5 = (String) obj4;
                 TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) obj2;
                 CharacterStyle characterStyle = (CharacterStyle) obj3;
@@ -76,29 +76,29 @@ public final class hu0 implements gfc {
                 } else {
                     userFull = null;
                 }
-                gv5 L = gv5.L(cv1Var, ec2Var);
-                ww9 ww9Var = new ww9(cv1Var.getParentActivity(), cv1Var.Ca);
-                L.p = new fm1(ww9Var, (byte) 1);
+                jw5 L = jw5.L(cv1Var, fc2Var);
+                dy9 dy9Var = new dy9(cv1Var.getParentActivity(), cv1Var.Da);
+                L.p = new fm1(dy9Var, (byte) 1);
                 ft ftVar = new ft(cv1Var, user, str5, (byte) 8);
-                gv5 M = L.M();
-                M.b(2131231246, sc6.M0(2131753741, null), new xn1(L, (byte) 0), false);
+                jw5 M = L.M();
+                M.b(2131231246, xd6.M0(2131753741, null), new xn1(L, (byte) 0), false);
                 M.k();
-                M.b(2131232052, sc6.M0(2131751674, null), new qn1(cv1Var, L, str5, (byte) 2), false);
-                M.b(2131231787, sc6.M0(2131754368, null), new fv0(ftVar, (byte) 27), false);
+                M.b(2131232052, xd6.M0(2131751674, null), new qn1(cv1Var, L, str5, (byte) 2), false);
+                M.b(2131231787, xd6.M0(2131754368, null), new fv0(ftVar, (byte) 27), false);
                 if (tL_contact == null && (user == null || !cv1Var.getContactsController().g0.containsKey(Long.valueOf(user.id)))) {
-                    L.b(2131232107, sc6.M0(2131754370, null), new b10(L, M, (byte) 4), false);
+                    L.b(2131232107, xd6.M0(2131754370, null), new b10(L, M, (byte) 4), false);
                     L.k();
                 }
                 if (user == null) {
-                    L.b(2131231843, sc6.M0(2131748853, null), new jl1(cv1Var, str5, (byte) 8), false);
-                    L.b(2131232093, sc6.M0(2131743166, null), new jl1(cv1Var, str5, (byte) 9), false);
-                    L.b(2131232111, sc6.M0(2131751717, null), new jl1(cv1Var, str5, (byte) 10), false);
+                    L.b(2131231843, xd6.M0(2131748853, null), new jl1(cv1Var, str5, (byte) 8), false);
+                    L.b(2131232093, xd6.M0(2131743166, null), new jl1(cv1Var, str5, (byte) 9), false);
+                    L.b(2131232111, xd6.M0(2131751717, null), new jl1(cv1Var, str5, (byte) 10), false);
                     L.k();
-                    L.p(13, -1, sc6.M0(2131747552, null));
+                    L.p(13, -1, xd6.M0(2131747552, null));
                 } else {
-                    L.b(2131232121, sc6.M0(2131745321, null), new yn1(cv1Var, user, (byte) 0), false);
-                    if (!cec.D(user)) {
-                        L.b(2131232091, sc6.M0(2131743165, null), new Runnable() {
+                    L.b(2131232121, xd6.M0(2131745321, null), new yn1(cv1Var, user, (byte) 0), false);
+                    if (!jfc.D(user)) {
+                        L.b(2131232091, xd6.M0(2131743165, null), new Runnable() {
                             @Override
                             public final void run() {
                                 boolean z;
@@ -113,7 +113,7 @@ public final class hu0 implements gfc {
                                         } else {
                                             z = false;
                                         }
-                                        pnc.m(user, false, z, cv1Var2.getParentActivity(), userFull2, cv1Var2.getAccountInstance());
+                                        yoc.m(user, false, z, cv1Var2.getParentActivity(), userFull2, cv1Var2.getAccountInstance());
                                         return;
                                     default:
                                         TLRPC.UserFull userFull3 = userFull;
@@ -122,12 +122,12 @@ public final class hu0 implements gfc {
                                         } else {
                                             z2 = false;
                                         }
-                                        pnc.m(user, true, z2, cv1Var2.getParentActivity(), userFull3, cv1Var2.getAccountInstance());
+                                        yoc.m(user, true, z2, cv1Var2.getParentActivity(), userFull3, cv1Var2.getAccountInstance());
                                         return;
                                 }
                             }
                         }, false);
-                        L.b(2131232427, sc6.M0(2131743255, null), new Runnable() {
+                        L.b(2131232427, xd6.M0(2131743255, null), new Runnable() {
                             @Override
                             public final void run() {
                                 boolean z;
@@ -142,7 +142,7 @@ public final class hu0 implements gfc {
                                         } else {
                                             z = false;
                                         }
-                                        pnc.m(user, false, z, cv1Var2.getParentActivity(), userFull2, cv1Var2.getAccountInstance());
+                                        yoc.m(user, false, z, cv1Var2.getParentActivity(), userFull2, cv1Var2.getAccountInstance());
                                         return;
                                     default:
                                         TLRPC.UserFull userFull3 = userFull;
@@ -151,20 +151,20 @@ public final class hu0 implements gfc {
                                         } else {
                                             z2 = false;
                                         }
-                                        pnc.m(user, true, z2, cv1Var2.getParentActivity(), userFull3, cv1Var2.getAccountInstance());
+                                        yoc.m(user, true, z2, cv1Var2.getParentActivity(), userFull3, cv1Var2.getAccountInstance());
                                         return;
                                 }
                             }
                         }, false);
                     }
-                    L.b(2131232093, sc6.M0(2131743166, null), new jl1(cv1Var, str5, (byte) 6), false);
-                    L.b(2131232111, sc6.M0(2131751717, null), new jl1(cv1Var, str5, (byte) 7), false);
+                    L.b(2131232093, xd6.M0(2131743166, null), new jl1(cv1Var, str5, (byte) 6), false);
+                    L.b(2131232111, xd6.M0(2131751717, null), new jl1(cv1Var, str5, (byte) 7), false);
                     L.k();
-                    L.n(user, sc6.M0(2131743190, null), new qn1(cv1Var, ww9Var, user, (byte) 1));
+                    L.n(user, xd6.M0(2131743190, null), new qn1(cv1Var, dy9Var, user, (byte) 1));
                 }
-                ww9Var.e(L);
-                if (characterStyle instanceof zac) {
-                    String url = ((zac) characterStyle).getURL();
+                dy9Var.e(L);
+                if (characterStyle instanceof gcc) {
+                    String url = ((gcc) characterStyle).getURL();
                     if (url != null) {
                         str = url;
                     }
@@ -177,45 +177,45 @@ public final class hu0 implements gfc {
                     }
                     SpannableString spannableString = new SpannableString(trim);
                     spannableString.setSpan(characterStyle, 0, spannableString.length(), 33);
-                    ww9Var.f(ec2Var, characterStyle, spannableString, false);
+                    dy9Var.f(fc2Var, characterStyle, spannableString, false);
                 } else {
-                    ww9Var.f(ec2Var, characterStyle, null, false);
+                    dy9Var.f(fc2Var, characterStyle, null, false);
                 }
-                cv1Var.showDialog(ww9Var);
+                cv1Var.showDialog(dy9Var);
                 return;
             case 4:
                 cv1 cv1Var2 = (cv1) obj6;
                 TLRPC.TL_document tL_document2 = (TLRPC.TL_document) obj5;
                 String str6 = (String) obj4;
-                u57 u57Var = (u57) obj3;
+                w67 w67Var = (w67) obj3;
                 Long l = (Long) obj;
                 int i2 = cv1Var2.g4;
                 Object obj7 = this.d;
                 if (i2 == 1) {
-                    ij.J(cv1Var2.getParentActivity(), cv1Var2.l6, new ot((Object) cv1Var2, (Object) tL_document2, obj7, str6, (byte) 3), cv1Var2.Ca);
+                    jj.J(cv1Var2.getParentActivity(), cv1Var2.l6, new ot((Object) cv1Var2, (Object) tL_document2, obj7, str6, (byte) 3), cv1Var2.Da);
                     tL_document = tL_document2;
                 } else {
                     tL_document = tL_document2;
-                    cv1Var2.getSendMessagesHelper().t0(tL_document, str6, cv1Var2.l6, cv1Var2.F5, cv1Var2.m4, null, cv1Var2.D5, u57Var, true, 0, 0, false, obj7, cv1Var2.W6(), l.longValue(), cv1Var2.j7(), cv1Var2.y5);
+                    cv1Var2.getSendMessagesHelper().t0(tL_document, str6, cv1Var2.l6, cv1Var2.F5, cv1Var2.m4, null, cv1Var2.D5, w67Var, true, 0, 0, false, obj7, cv1Var2.W6(), l.longValue(), cv1Var2.i7(), cv1Var2.y5);
                 }
-                cv1Var2.D7(false);
+                cv1Var2.C7(false);
                 cv1Var2.a0.j(tL_document);
                 cv1Var2.a0.setFieldText("");
                 return;
             case 5:
-                dk3 dk3Var = (dk3) obj6;
+                gk3 gk3Var = (gk3) obj6;
                 Long l2 = (Long) obj4;
                 Runnable runnable = (Runnable) obj;
-                ((hd) obj5).dismiss();
-                dk3Var.getMessagesController().c3(l2, null, 32);
-                xj3 xj3Var = dk3Var.E2;
-                dk3Var.removeSelfFromStack();
+                ((id) obj5).dismiss();
+                gk3Var.getMessagesController().c3(l2, null, 32);
+                ak3 ak3Var = gk3Var.E2;
+                gk3Var.removeSelfFromStack();
                 ((ii1) obj2).removeSelfFromStack();
                 ((e) obj3).finishFragment();
-                if (xj3Var != null) {
+                if (ak3Var != null) {
                     ArrayList arrayList = new ArrayList();
-                    arrayList.add(qg7.a(-l2.longValue(), 0L));
-                    xj3Var.q(dk3Var, arrayList, null, false, dk3Var.L2, dk3Var.M2, dk3Var.N2, null);
+                    arrayList.add(th7.a(-l2.longValue(), 0L));
+                    ak3Var.q(gk3Var, arrayList, null, false, gk3Var.L2, gk3Var.M2, gk3Var.N2, null);
                     return;
                 }
                 return;
@@ -224,23 +224,23 @@ public final class hu0 implements gfc {
                 ArrayList arrayList3 = (ArrayList) obj2;
                 ArrayList arrayList4 = (ArrayList) obj3;
                 Runnable runnable2 = (Runnable) obj;
-                x14 x14Var = ((w14) obj6).a;
-                String str7 = x14Var.w;
-                ArrayList arrayList5 = x14Var.r;
-                ArrayList arrayList6 = x14Var.h;
-                ArrayList arrayList7 = x14Var.s;
-                x24 x24Var = x14Var.G;
-                k14 k14Var = x24Var.Q;
+                a24 a24Var = ((z14) obj6).a;
+                String str7 = a24Var.w;
+                ArrayList arrayList5 = a24Var.r;
+                ArrayList arrayList6 = a24Var.h;
+                ArrayList arrayList7 = a24Var.s;
+                a34 a34Var = a24Var.G;
+                n14 n14Var = a34Var.Q;
                 if (((String) obj4).equals(str7)) {
-                    x24Var.W.d(false);
-                    x14Var.E = true;
-                    r99 adapter = k14Var.getAdapter();
-                    x14 x14Var2 = x24Var.T;
-                    if (adapter != x14Var2) {
-                        k14Var.setAdapter(x14Var2);
+                    a34Var.W.d(false);
+                    a24Var.E = true;
+                    xa9 adapter = n14Var.getAdapter();
+                    a24 a24Var2 = a34Var.T;
+                    if (adapter != a24Var2) {
+                        n14Var.setAdapter(a24Var2);
                     }
                     arrayList6.clear();
-                    arrayList6.addAll(x14Var.n);
+                    arrayList6.addAll(a24Var.n);
                     arrayList5.clear();
                     arrayList5.addAll(arrayList2);
                     arrayList7.clear();
@@ -250,82 +250,82 @@ public final class hu0 implements gfc {
                     while (i3 < size) {
                         Object obj8 = arrayList3.get(i3);
                         i3++;
-                        q14 q14Var = (q14) obj8;
-                        if (longSparseIntArray.indexOfKey(q14Var.c.id) < 0) {
-                            longSparseIntArray.append(q14Var.c.id, 1);
-                            arrayList7.add(q14Var);
+                        t14 t14Var = (t14) obj8;
+                        if (longSparseIntArray.indexOfKey(t14Var.c.id) < 0) {
+                            longSparseIntArray.append(t14Var.c.id, 1);
+                            arrayList7.add(t14Var);
                         }
                     }
                     int size2 = arrayList4.size();
                     while (i < size2) {
                         Object obj9 = arrayList4.get(i);
                         i++;
-                        q14 q14Var2 = (q14) obj9;
-                        if (longSparseIntArray.indexOfKey(q14Var2.c.id) < 0) {
-                            longSparseIntArray.append(q14Var2.c.id, 1);
-                            arrayList7.add(q14Var2);
+                        t14 t14Var2 = (t14) obj9;
+                        if (longSparseIntArray.indexOfKey(t14Var2.c.id) < 0) {
+                            longSparseIntArray.append(t14Var2.c.id, 1);
+                            arrayList7.add(t14Var2);
                         }
                     }
-                    x14Var.f();
+                    a24Var.f();
                     return;
                 }
                 return;
             case 7:
-                dm7 dm7Var = (dm7) obj4;
-                kqb kqbVar = (kqb) obj2;
+                fn7 fn7Var = (fn7) obj4;
+                trb trbVar = (trb) obj2;
                 co1 co1Var = (co1) obj3;
                 String str8 = (String) obj;
-                ((k65) obj6).d = false;
+                ((n75) obj6).d = false;
                 ((d51) obj5).setLoading(false);
                 if (str8 != null) {
-                    e31.d0(str8, dm7Var.F, kqbVar);
+                    e31.d0(str8, fn7Var.F, trbVar);
                 }
                 co1Var.run();
                 return;
             case 8:
-                kxa kxaVar = (kxa) obj6;
+                sya syaVar = (sya) obj6;
                 TL_stars.StarGift starGift = (TL_stars.StarGift) obj5;
                 TL_stars.StarGiftAttribute starGiftAttribute = (TL_stars.StarGiftAttribute) obj4;
                 z41[] z41VarArr = (z41[]) obj2;
                 boolean[] zArr = (boolean[]) obj3;
                 ArrayList arrayList8 = (ArrayList) obj;
                 if (arrayList8 != null) {
-                    new sta(kxaVar.getContext(), kxaVar.J0, kxaVar.a, starGift.title, arrayList8, false).show();
+                    new ava(syaVar.getContext(), syaVar.J0, syaVar.a, starGift.title, arrayList8, false).show();
                 } else {
-                    kxaVar.v2(z41VarArr[0], sc6.a0(null, null, 2131749996, bc.I0(starGiftAttribute.getRarityPermille())), false);
+                    syaVar.v2(z41VarArr[0], xd6.a0(null, null, 2131749996, cc.I0(starGiftAttribute.getRarityPermille())), false);
                 }
                 zArr[0] = false;
                 return;
             default:
-                gvb gvbVar = (gvb) obj4;
-                o0d o0dVar = (o0d) obj2;
-                gfc gfcVar = (gfc) obj3;
+                nwb nwbVar = (nwb) obj4;
+                g2d g2dVar = (g2d) obj2;
+                ngc ngcVar = (ngc) obj3;
                 JSONObject jSONObject = (JSONObject) obj;
-                gvb.a((fvb) obj6);
+                nwb.a((mwb) obj6);
                 if (!((boolean[]) obj5)[0]) {
-                    fvb d = gvb.d(gvbVar, "parseJSON");
+                    mwb d = nwb.d(nwbVar, "parseJSON");
                     try {
-                        o0dVar.c = o0dVar.i(o0dVar.a, jSONObject);
+                        g2dVar.c = g2dVar.i(g2dVar.a, jSONObject);
                     } catch (Exception e2) {
-                        gvb.c(gvbVar, "error: " + e2);
-                        yc4.g(e2, true);
+                        nwb.c(nwbVar, "error: " + e2);
+                        ed4.g(e2, true);
                     }
-                    gvb.a(d);
-                    gfcVar.a(o0dVar);
-                    TLRPC.TL_webPage tL_webPage = o0dVar.c;
+                    nwb.a(d);
+                    ngcVar.a(g2dVar);
+                    TLRPC.TL_webPage tL_webPage = g2dVar.c;
                     if (tL_webPage != null) {
-                        o0d.e.put(tL_webPage, o0dVar);
+                        g2d.e.put(tL_webPage, g2dVar);
                     }
-                    gvb.b(gvbVar);
+                    nwb.b(nwbVar);
                     return;
                 }
                 return;
         }
     }
 
-    public hu0(w14 w14Var, String str, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+    public hu0(z14 z14Var, String str, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
         this.a = (byte) 6;
-        this.b = w14Var;
+        this.b = z14Var;
         this.c = str;
         this.e = arrayList;
         this.d = arrayList2;

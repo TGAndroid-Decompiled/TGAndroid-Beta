@@ -1,139 +1,126 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_update;
-public final class mbc {
-    public final int a;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Rect;
+import android.os.Build;
+import android.util.Property;
+import android.view.View;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class mbc extends ScrollView {
+    public final int[] a;
+    public final Rect b;
     public boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean g;
-    public final ArrayList b = new ArrayList();
-    public final ibc f = new ibc(this, (byte) 0);
+    public final nbc d;
 
-    public mbc(int i) {
-        this.a = i;
-        if (!this.c && !this.d) {
-            this.d = true;
-            rg7.a0(i).a.c(new ibc(this, (byte) 2));
-        }
+    public mbc(nbc nbcVar, Context context) {
+        super(context);
+        this.d = nbcVar;
+        this.a = new int[2];
+        this.b = new Rect();
+        this.c = true;
     }
 
-    public final void a() {
-        this.b.clear();
-        d();
-        ep7.f(this.a).k(ep7.f3, new Object[0]);
-        e();
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        this.c = false;
+        super.onLayout(z, i, i2, i3, i4);
     }
 
-    public final void b(TL_update.TL_updateNewAuthorization tL_updateNewAuthorization) {
-        ArrayList arrayList;
-        int i = 0;
-        while (true) {
-            arrayList = this.b;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            lbc lbcVar = (lbc) arrayList.get(i);
-            if (lbcVar != null && !lbcVar.a && lbcVar.b == tL_updateNewAuthorization.hash) {
-                arrayList.remove(i);
-                i--;
-            }
-            i++;
-        }
-        if (tL_updateNewAuthorization.unconfirmed) {
-            arrayList.add(new lbc(this, tL_updateNewAuthorization));
-        }
-        ep7.f(this.a).k(ep7.f3, new Object[0]);
-        e();
-        d();
-    }
-
-    public final void c(TL_update.TL_updateNewBotConnection tL_updateNewBotConnection) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                lbc lbcVar = (lbc) arrayList.get(i);
-                if (lbcVar != null && lbcVar.a && lbcVar.c == tL_updateNewBotConnection.bot_id) {
-                    arrayList.remove(i);
-                    i--;
-                }
-                i++;
+    @Override
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        a aVar;
+        boolean z;
+        boolean z2;
+        Integer num;
+        float f;
+        a aVar2;
+        super.onScrollChanged(i, i2, i3, i4);
+        nbc nbcVar = this.d;
+        TextView textView = nbcVar.c;
+        if (textView != null) {
+            int[] iArr = this.a;
+            textView.getLocationOnScreen(iArr);
+            int measuredHeight = nbcVar.c.getMeasuredHeight() + iArr[1];
+            aVar = ((e) nbcVar).actionBar;
+            if (measuredHeight < aVar.getBottom()) {
+                z = true;
             } else {
-                arrayList.add(new lbc(this, tL_updateNewBotConnection));
-                ep7.f(this.a).k(ep7.f3, new Object[0]);
-                e();
-                d();
-                return;
+                z = false;
             }
-        }
-    }
-
-    public final void d() {
-        if (this.g) {
-            return;
-        }
-        if (this.d) {
-            this.e = true;
-            return;
-        }
-        this.g = true;
-        rg7.a0(this.a).a.c(new ibc(this, (byte) 1));
-    }
-
-    public final void e() {
-        ibc ibcVar = this.f;
-        gl.r(ibcVar);
-        ArrayList arrayList = this.b;
-        if (!arrayList.isEmpty()) {
-            int size = arrayList.size();
-            int i = 0;
-            long j = Long.MAX_VALUE;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                j = Math.min(j, ((lbc) obj).a());
+            if (nbcVar.c.getTag() == null) {
+                z2 = true;
+            } else {
+                z2 = false;
             }
-            if (j == Long.MAX_VALUE) {
-                return;
-            }
-            gl.e3(ibcVar, Math.max(0L, j * 1000));
-        }
-    }
-
-    public final void f(boolean z, ArrayList arrayList, gfc gfcVar) {
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        boolean[] zArr = new boolean[arrayList2.size()];
-        gfc[] gfcVarArr = new gfc[arrayList2.size()];
-        for (int i = 0; i < arrayList2.size(); i++) {
-            gfcVarArr[i] = new l32(zArr, i, z, (lbc) arrayList2.get(i));
-        }
-        Utilities.B(new dc7(this, zArr, arrayList2, z, gfcVar, (byte) 24), gfcVarArr);
-        if (z) {
-            HashSet hashSet = new HashSet();
-            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                hashSet.add(Long.valueOf(((lbc) arrayList2.get(i2)).b));
-            }
-            int i3 = 0;
-            while (true) {
-                ArrayList arrayList3 = this.b;
-                if (i3 >= arrayList3.size()) {
-                    break;
+            if (z != z2) {
+                TextView textView2 = nbcVar.c;
+                if (z) {
+                    num = null;
+                } else {
+                    num = 1;
                 }
-                if (hashSet.contains(Long.valueOf(((lbc) arrayList3.get(i3)).b))) {
-                    arrayList3.remove(i3);
-                    i3--;
+                textView2.setTag(num);
+                AnimatorSet animatorSet = nbcVar.L;
+                if (animatorSet != null) {
+                    animatorSet.cancel();
+                    nbcVar.L = null;
                 }
-                i3++;
+                AnimatorSet animatorSet2 = new AnimatorSet();
+                nbcVar.L = animatorSet2;
+                b81 b81Var = nbcVar.E;
+                float f2 = 0.0f;
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                float[] fArr = {f};
+                Property property = View.ALPHA;
+                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(b81Var, property, fArr);
+                aVar2 = ((e) nbcVar).actionBar;
+                xpa titleTextView = aVar2.getTitleTextView();
+                if (z) {
+                    f2 = 1.0f;
+                }
+                animatorSet2.playTogether(ofFloat, ObjectAnimator.ofFloat(titleTextView, property, f2));
+                nbcVar.L.setDuration(150L);
+                nbcVar.L.addListener(new mqb(this, (byte) 10));
+                nbcVar.L.start();
             }
-            if (!hashSet.isEmpty()) {
-                d();
-                ep7.f(this.a).k(ep7.f3, new Object[0]);
-                e();
-            }
+        }
+    }
+
+    @Override
+    public final void requestChildFocus(View view, View view2) {
+        if (Build.VERSION.SDK_INT < 29 && view2 != null && !this.c) {
+            scrollToDescendant(view2);
+        }
+        super.requestChildFocus(view, view2);
+    }
+
+    @Override
+    public final void requestLayout() {
+        this.c = true;
+        super.requestLayout();
+    }
+
+    @Override
+    public final void scrollToDescendant(View view) {
+        Rect rect = this.b;
+        view.getDrawingRect(rect);
+        offsetDescendantRectToMyCoords(view, rect);
+        rect.bottom = hl.M(120.0f) + rect.bottom;
+        int computeScrollDeltaToGetChildRectOnScreen = computeScrollDeltaToGetChildRectOnScreen(rect);
+        if (computeScrollDeltaToGetChildRectOnScreen < 0) {
+            computeScrollDeltaToGetChildRectOnScreen -= (getMeasuredHeight() - view.getMeasuredHeight()) / 2;
+        }
+        if (computeScrollDeltaToGetChildRectOnScreen != 0) {
+            smoothScrollBy(0, computeScrollDeltaToGetChildRectOnScreen);
         }
     }
 }

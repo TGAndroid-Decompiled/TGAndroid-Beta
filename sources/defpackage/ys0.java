@@ -2,16 +2,16 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class ys0 extends elc {
+public final class ys0 extends mmc {
     public final zs0[] a = new zs0[3];
     public final Context b;
-    public final p99 c;
+    public final va9 c;
     public final at0 d;
 
-    public ys0(at0 at0Var, Context context, p99 p99Var) {
+    public ys0(at0 at0Var, Context context, va9 va9Var) {
         this.d = at0Var;
         this.b = context;
-        this.c = p99Var;
+        this.c = va9Var;
     }
 
     @Override
@@ -43,7 +43,7 @@ public final class ys0 extends elc {
         } else {
             i2 = 2131744569;
         }
-        return sc6.M0(i2, null);
+        return xd6.M0(i2, null);
     }
 
     @Override

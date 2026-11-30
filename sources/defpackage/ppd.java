@@ -1,48 +1,45 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class ppd extends lnd {
-    public final transient ved c;
-    public final transient Object[] d;
-    public final transient int e;
+import android.os.BadParcelableException;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class ppd {
+    public static final int a = 0;
 
-    public ppd(ved vedVar, Object[] objArr, int i) {
-        this.c = vedVar;
-        this.d = objArr;
-        this.e = i;
+    static {
+        ppd.class.getClassLoader();
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.c.get(key))) {
-                return true;
-            }
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        return false;
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 
-    @Override
-    public final int h(Object[] objArr) {
-        return k().h(objArr);
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
+        }
+        throw new BadParcelableException(jl9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
     }
 
-    @Override
-    public final Iterator iterator() {
-        return k().listIterator(0);
+    public static void c(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+            return;
+        }
+        parcel.writeInt(1);
+        parcelable.writeToParcel(parcel, 0);
     }
 
-    @Override
-    public final smd n() {
-        return new ipd(this);
-    }
-
-    @Override
-    public final int size() {
-        return this.e;
+    public static void d(Parcel parcel, IInterface iInterface) {
+        if (iInterface == null) {
+            parcel.writeStrongBinder(null);
+        } else {
+            parcel.writeStrongBinder(iInterface.asBinder());
+        }
     }
 }

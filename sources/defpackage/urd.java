@@ -1,30 +1,17 @@
 package defpackage;
-public final class urd extends mcc {
-    public static final Object c = new Object();
-    public Object b;
+public final class urd implements cu7 {
+    public static final urd a = new Object();
 
-    public urd(Object obj) {
-        super((byte) 10);
-        this.b = obj;
+    static {
+        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.b != c) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        Object obj = this.b;
-        Object obj2 = c;
-        if (obj != obj2) {
-            this.b = obj2;
-            return obj;
-        }
-        kr5.n();
-        return null;
+        throw new ClassCastException();
     }
 }

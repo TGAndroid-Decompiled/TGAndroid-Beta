@@ -19,10 +19,10 @@ public final class yn1 implements Runnable {
         cv1 cv1Var = this.b;
         switch (b) {
             case 0:
-                cv1Var.presentFragment(cv1.ga(user.id));
+                cv1Var.presentFragment(cv1.fa(user.id));
                 return;
             default:
-                cv1Var.Ca(user);
+                cv1Var.Ba(user);
                 return;
         }
     }

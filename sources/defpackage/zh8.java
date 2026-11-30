@@ -1,54 +1,58 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.Pair;
-import android.util.SparseArray;
-import java.util.concurrent.CopyOnWriteArraySet;
+import android.os.Bundle;
+import android.os.Looper;
+import j$.util.DesugarCollections;
+import java.util.Map;
 public final class zh8 {
-    public static final hc q = new hc((byte) 2);
-    public final Context a;
-    public final xh8 b;
-    public final SparseArray c;
-    public final boolean d;
-    public final yd3 e;
-    public final ljb f;
-    public final CopyOnWriteArraySet g;
-    public final long h;
-    public final mhc i;
-    public iq j = new iq();
-    public njb k;
-    public Pair l;
-    public int m;
-    public byte n;
-    public long o;
-    public int p;
+    public byte a;
+    public Object b;
+    public Object c;
 
-    public zh8(bn3 bn3Var) {
-        long j;
-        this.a = (Context) bn3Var.d;
-        xh8 xh8Var = (xh8) bn3Var.f;
-        xh8Var.getClass();
-        this.b = xh8Var;
-        this.c = new SparseArray();
-        mp5 mp5Var = op5.b;
-        rb9 rb9Var = rb9.e;
-        this.d = bn3Var.a;
-        ljb ljbVar = (ljb) bn3Var.g;
-        this.f = ljbVar;
-        long j2 = bn3Var.c;
-        if (j2 != -9223372036854775807L) {
-            j = -j2;
-        } else {
-            j = -9223372036854775807L;
+    public zh8() {
+        this.b = DesugarCollections.synchronizedMap(new npa(0));
+        this.a = (byte) 0;
+    }
+
+    public final void a(String str, h56 h56Var) {
+        Map map = (Map) this.b;
+        if (!map.containsKey(str)) {
+            map.put(str, h56Var);
+            if (this.a > 0) {
+                new qc9(Looper.getMainLooper(), (byte) 4).post(new xy1(this, h56Var, str, (byte) 5));
+                return;
+            }
+            return;
         }
-        this.h = j;
-        mhc mhcVar = (mhc) bn3Var.h;
-        this.i = mhcVar;
-        this.e = new yd3((lhc) bn3Var.e, mhcVar, ljbVar);
-        this.g = new CopyOnWriteArraySet();
-        new ip4(new hp4());
-        this.o = -9223372036854775807L;
-        this.p = -1;
-        this.n = (byte) 0;
+        wd6.i(uv6.p("LifecycleCallback with tag ", str, " already added to this fragment.", new StringBuilder(str.length() + 59)));
+    }
+
+    public final void b(Bundle bundle) {
+        Bundle bundle2;
+        this.a = (byte) 1;
+        this.c = bundle;
+        for (Map.Entry entry : ((Map) this.b).entrySet()) {
+            h56 h56Var = (h56) entry.getValue();
+            if (bundle != null) {
+                bundle2 = bundle.getBundle((String) entry.getKey());
+            } else {
+                bundle2 = null;
+            }
+            h56Var.onCreate(bundle2);
+        }
+    }
+
+    public final void c(Bundle bundle) {
+        if (bundle != null) {
+            for (Map.Entry entry : ((Map) this.b).entrySet()) {
+                Bundle bundle2 = new Bundle();
+                ((h56) entry.getValue()).onSaveInstanceState(bundle2);
+                bundle.putBundle((String) entry.getKey(), bundle2);
+            }
+        }
+    }
+
+    public zh8(int i) {
+        this.a = i;
     }
 }

@@ -1,47 +1,27 @@
 package defpackage;
 
-import android.content.Context;
-import j$.util.DesugarCollections;
 import j$.util.Objects;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.Callable;
-public final class vo4 implements Callable {
-    public final byte a;
-    public final String b;
-    public final Context c;
-    public final int d;
-    public final Object e;
+public final class vo4 {
+    public String a;
+    public String b;
+    public List c;
 
-    public vo4(String str, Context context, Object obj, int i, byte b) {
-        this.a = b;
-        this.b = str;
-        this.c = context;
-        this.e = obj;
-        this.d = i;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof vo4)) {
+            return false;
+        }
+        vo4 vo4Var = (vo4) obj;
+        if (Objects.equals(this.a, vo4Var.a) && Objects.equals(this.b, vo4Var.b) && Objects.equals(this.c, vo4Var.c)) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final Object call() {
-        byte b = this.a;
-        int i = this.d;
-        Object obj = this.e;
-        Context context = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                Object[] objArr = {(so4) obj};
-                ArrayList arrayList = new ArrayList(1);
-                Object obj2 = objArr[0];
-                Objects.requireNonNull(obj2);
-                arrayList.add(obj2);
-                return yo4.b(str, context, DesugarCollections.unmodifiableList(arrayList), i);
-            default:
-                try {
-                    return yo4.b(str, context, (List) obj, i);
-                } catch (Throwable unused) {
-                    return new xo4(-3);
-                }
-        }
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c);
     }
 }

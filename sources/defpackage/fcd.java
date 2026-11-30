@@ -1,26 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-public final class fcd implements fkd, dt3, cr2, mmf {
-    @Override
-    public final int a(Context context, String str, boolean z) {
-        return ft3.d(context, str, z);
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class fcd extends fad {
+    public final byte c;
+    public final TaskCompletionSource d;
+
+    public fcd(sb4 sb4Var, TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 0);
+        this.c = b;
+        this.d = taskCompletionSource;
     }
 
     @Override
-    public final int b(Context context, String str) {
-        return ft3.a(context, str);
+    public final void T(Status status, gj7 gj7Var) {
+        switch (this.c) {
+            case 0:
+                n4f.b(status, gj7Var, this.d);
+                return;
+            default:
+                super.T(status, gj7Var);
+                return;
+        }
     }
 
     @Override
-    public final Object b0(jm2 jm2Var) {
-        return new fc9(jm2Var.d(pde.class));
-    }
-
-    @Override
-    public final byte[] c(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return bArr2;
+    public final void V(Status status, ij7 ij7Var) {
+        switch (this.c) {
+            case 1:
+                n4f.b(status, ij7Var, this.d);
+                return;
+            default:
+                super.V(status, ij7Var);
+                return;
+        }
     }
 }

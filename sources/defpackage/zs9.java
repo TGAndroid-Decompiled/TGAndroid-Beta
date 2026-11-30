@@ -1,26 +1,20 @@
 package defpackage;
+public final class zs9 {
+    public final int a;
+    public final long b;
+    public final long c;
+    public final char d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
 
-import android.content.DialogInterface;
-public final class zs9 implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final ot9 b;
-
-    public zs9(ot9 ot9Var, byte b) {
-        this.a = b;
-        this.b = ot9Var;
-    }
-
-    @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        ot9 ot9Var = this.b;
-        switch (b) {
-            case 0:
-                ot9Var.K0 = null;
-                return;
-            default:
-                ot9Var.dismiss();
-                return;
-        }
+    public zs9(int i, long j, long j2, long j3, boolean z, boolean z2, boolean z3) {
+        this.a = i;
+        this.b = j;
+        this.c = j2;
+        this.d = (int) j3;
+        this.e = z;
+        this.f = z2;
+        this.g = z3;
     }
 }

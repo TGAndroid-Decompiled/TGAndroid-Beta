@@ -1,5 +1,17 @@
 package defpackage;
-public final class zne {
-    public static final zne b = new zne();
-    public final jmd a = new jmd(new Object());
+public final class zne implements cu7 {
+    public static final zne a = new Object();
+
+    static {
+        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

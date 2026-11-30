@@ -1,67 +1,46 @@
 package defpackage;
-public final class tpe extends p9e {
-    private static final tpe zzb;
-    private int zzd;
-    private int zze = 0;
-    private Object zzf;
-    private int zzg;
-    private int zzh;
-
-    static {
-        tpe tpeVar = new tpe();
-        zzb = tpeVar;
-        p9e.k(tpe.class, tpeVar);
-    }
-
-    public static void o(tpe tpeVar, rre rreVar) {
-        tpeVar.zzh = rreVar.a;
-        tpeVar.zzd |= 2;
-    }
-
-    public static void p(tpe tpeVar, tve tveVar) {
-        tpeVar.zzf = tveVar;
-        tpeVar.zze = 4;
-    }
-
-    public static void q(tpe tpeVar, rye ryeVar) {
-        tpeVar.zzf = ryeVar;
-        tpeVar.zze = 3;
-    }
-
-    public static void r(tpe tpeVar, int i) {
-        tpeVar.zzg = i - 1;
-        tpeVar.zzd |= 1;
-    }
-
-    public static bpe s() {
-        return (bpe) zzb.f();
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new r7e(zzb);
-                }
-                return new tpe();
+public abstract class tpe {
+    public static ib4 a(long j, int i, long j2, float f, float f2, float f3, float f4, hb4 hb4Var) {
+        float f5 = f4 - f3;
+        float max = Math.max(f, f3);
+        float min = Math.min(f2, f4);
+        if (f5 > 0.0f && max < min) {
+            float f6 = f2 - f;
+            if (min - max >= Math.min(f6, f5) / 2.0f) {
+                return new ib4(j, i, j2, max - f, min - f, f6, f5, hb4Var);
             }
-            return new iie(zzb, "\u0004\u0005\u0001\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002<\u0000\u0003<\u0000\u0004<\u0000\u0005᠌\u0001", new Object[]{"zzf", "zze", "zzd", "zzg", lyd.c, zte.class, rye.class, tve.class, "zzh", lyd.e});
+            return null;
         }
-        return (byte) 1;
+        return null;
     }
 
-    public final tve n() {
-        if (this.zze == 4) {
-            return (tve) this.zzf;
+    public static String b(String str, boolean z) {
+        String str2;
+        if (str != null) {
+            if (str.indexOf(58) <= 0) {
+                str2 = "";
+            } else {
+                str2 = str.substring(0, str.indexOf(58)).toLowerCase();
+            }
+            String lowerCase = str.toLowerCase();
+            if (!str.startsWith("@") && !str2.equals("tg")) {
+                if (!str2.equals("http") && !str2.equals("https") && !str2.equals("tonsite")) {
+                    return null;
+                }
+                String str3 = lowerCase.substring(str2.length() + 1).replaceFirst("^//", "").split("[/?#:]", 2)[0];
+                if (!str3.equals("telegra.ph") && !str3.equals("te.legra.ph") && !str3.equals("graph.org")) {
+                    if (!str3.equals("telegram.org") || !lowerCase.matches(".*telegram\\.org/(faq|privacy|blog).*")) {
+                        if (!z) {
+                            return "external";
+                        }
+                        return "in_app";
+                    }
+                    return "iv";
+                }
+                return "iv";
+            }
+            return "in_app";
         }
-        return tve.o();
+        return null;
     }
 }

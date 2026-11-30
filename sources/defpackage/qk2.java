@@ -1,50 +1,65 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-public final class qk2 extends pk2 {
-    public SpannableStringBuilder c;
+import android.text.SpannableString;
+import android.text.style.CharacterStyle;
+import java.lang.reflect.Array;
+public class qk2 extends SpannableString {
+    public static final int b = 0;
+    public volatile boolean a;
+
+    public qk2(CharSequence charSequence) {
+        super(charSequence);
+        this.a = false;
+    }
+
+    public final int a(CharacterStyle characterStyle) {
+        return super.getSpanEnd(characterStyle);
+    }
+
+    public final int b(CharacterStyle characterStyle) {
+        return super.getSpanStart(characterStyle);
+    }
+
+    public final Object[] c(int i, int i2, Class cls) {
+        return super.getSpans(i, i2, cls);
+    }
 
     @Override
-    public final int getSpanEnd(Object obj) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.getSpanEnd(obj);
+    public int getSpanEnd(Object obj) {
+        if (!this.a) {
+            return -1;
         }
         return super.getSpanEnd(obj);
     }
 
     @Override
-    public final int getSpanFlags(Object obj) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.getSpanFlags(obj);
+    public int getSpanFlags(Object obj) {
+        if (!this.a) {
+            return 0;
         }
         return super.getSpanFlags(obj);
     }
 
     @Override
-    public final int getSpanStart(Object obj) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.getSpanStart(obj);
+    public int getSpanStart(Object obj) {
+        if (!this.a) {
+            return -1;
         }
         return super.getSpanStart(obj);
     }
 
     @Override
-    public final Object[] getSpans(int i, int i2, Class cls) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.getSpans(i, i2, cls);
+    public Object[] getSpans(int i, int i2, Class cls) {
+        if (!this.a) {
+            return (Object[]) Array.newInstance(cls, 0);
         }
         return super.getSpans(i, i2, cls);
     }
 
     @Override
-    public final int nextSpanTransition(int i, int i2, Class cls) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.nextSpanTransition(i, i2, cls);
+    public int nextSpanTransition(int i, int i2, Class cls) {
+        if (!this.a) {
+            return i2;
         }
         return super.nextSpanTransition(i, i2, cls);
     }

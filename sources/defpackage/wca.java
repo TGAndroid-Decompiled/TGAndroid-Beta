@@ -1,27 +1,24 @@
 package defpackage;
-public final class wca {
-    public final String a;
 
-    public wca(String str) {
-        str.getClass();
-        this.a = str;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.Switch;
+public final class wca implements View.OnClickListener {
+    public final fz1 a;
+    public final TLRPC.TL_authorization b;
+    public final yca c;
+
+    public wca(yca ycaVar, fz1 fz1Var, TLRPC.TL_authorization tL_authorization) {
+        this.c = ycaVar;
+        this.a = fz1Var;
+        this.b = tL_authorization;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if ((obj instanceof wca) && us5.a(this.a, ((wca) obj).a)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "SessionDetails(sessionId=" + this.a + ')';
+    @Override
+    public final void onClick(View view) {
+        Switch r3 = (Switch) this.a.f;
+        r3.c(!r3.h, true);
+        this.b.call_requests_disabled = !r3.h;
+        this.c.F0();
     }
 }

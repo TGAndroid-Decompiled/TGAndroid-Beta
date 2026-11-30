@@ -1,24 +1,40 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-public final class ow7 {
-    public Paint a;
-    public Paint b;
-    public View c;
-    public cq1 d;
-    public long e;
-    public RectF f;
-    public float g;
-    public float h;
-    public float i;
-    private Path j;
-    public boolean k;
-    public boolean l;
+import java.util.HashMap;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class ow7 implements Runnable {
+    public final byte a;
+    public final rw7 b;
 
-    public final void a(android.graphics.Canvas r28, int r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ow7.a(android.graphics.Canvas, int):void");
+    public ow7(rw7 rw7Var, byte b) {
+        this.a = b;
+        this.b = rw7Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        rw7 rw7Var = this.b;
+        switch (b) {
+            case 0:
+                EditTextBoldCursor editTextBoldCursor = rw7Var.r1;
+                editTextBoldCursor.requestFocus();
+                hl.F3(editTextBoldCursor);
+                return;
+            case 1:
+                dva dvaVar = rw7Var.n1;
+                if (dvaVar != null) {
+                    dvaVar.run();
+                }
+                rw7Var.dismiss();
+                return;
+            default:
+                int i = rw7Var.a;
+                String str = rw7Var.l1.slug;
+                HashMap hashMap = yv7.a;
+                uh7 a0 = uh7.a0(i);
+                a0.a.c(new ya7(a0, str, (byte) 24));
+                return;
+        }
     }
 }

@@ -1,180 +1,120 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.text.Editable;
-import android.text.TextUtils;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public abstract class yt3 extends FrameLayout implements hqb {
-    public boolean E;
-    public boolean a;
-    public final vt3 b;
-    public final kqb c;
-    public final int d;
-    public boolean e;
-    public int f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
-    public final kl w;
-    public int x;
-    public final gn y;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+public class yt3 extends View {
+    public final mob a;
+    public final Drawable b;
+    public final ImageReceiver c;
+    public final Rect d;
+    public final RectF e;
+    public jl0 f;
 
-    public yt3(Context context, jpa jpaVar, String str, boolean z, int i, kqb kqbVar) {
+    public yt3(Context context, String str) {
         super(context);
-        int i2;
-        this.f = -1;
-        this.r = true;
-        gn gnVar = new gn(false, true, true);
-        this.y = gnVar;
-        gnVar.n(0.2f, 160L, t43.h);
-        gnVar.w(gl.M(15.33f));
-        gnVar.b = 5;
-        this.d = i;
-        vt3 vt3Var = new vt3(this, context, jpaVar, kqbVar, z);
-        this.b = vt3Var;
-        hu3 editText = vt3Var.getEditText();
-        editText.setDelegate(new th2(this, editText, false, (byte) 24));
-        vt3Var.setWillNotDraw(false);
-        this.w = new kl(vt3Var);
-        gnVar.setCallback(vt3Var);
-        editText.setTextSize(1, 17.0f);
-        nrb.D(editText, pqb.H6, kqbVar);
-        int i3 = pqb.G6;
-        nrb.X(editText, i3, kqbVar);
-        editText.setBackground(null);
-        if (z) {
-            editText.setMaxLines(5);
-            editText.setSingleLine(false);
-        } else {
-            editText.setMaxLines(1);
-            editText.setSingleLine(true);
-        }
-        editText.setPadding(editText.getPaddingLeft(), editText.getPaddingTop(), gl.M(0.0f), editText.getPaddingBottom());
-        editText.setGravity((sc6.a0 ? 5 : 3) | 48);
-        if (z) {
-            i2 = 131072;
-        } else {
-            i2 = 0;
-        }
-        editText.setInputType(i2 | 573441);
-        editText.setRawInputType(573441);
-        editText.setHint(str);
-        nrb.l(editText, 30, i3, kqbVar);
-        this.c = kqbVar;
-        editText.setCursorSize(gl.M(19.0f));
-        editText.setCursorWidth(1.5f);
-        editText.addTextChangedListener(new wt3(this, i, editText, z));
-        editText.setOnFocusChangeListener(new xt3(this, (byte) 0));
-        addView(vt3Var, que.e(-1, -1, 48));
-        c();
+        this.d = new Rect();
+        this.e = new RectF();
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.c = imageReceiver;
+        imageReceiver.q0(hl.M(22.66f));
+        this.a = new mob(str, 14.0f, hl.o());
+        Drawable e = b00.e(context, 2131230875);
+        this.b = e;
+        e.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
     }
 
-    public int a() {
-        return vl.f();
+    public final void a(TLRPC.Photo photo, Object obj) {
+        TLRPC.PhotoSize x = zc4.x(photo.sizes, hl.M(48.0f), false, null, true);
+        TLRPC.PhotoSize x2 = zc4.x(photo.sizes, hl.M(24.0f), false, x, false);
+        this.c.Z(mp5.i(x, photo), "24_24", mp5.i(x2, photo), "24_24", null, 0L, null, obj, 0);
     }
 
-    public final void c() {
-        int i;
-        String valueOf;
-        vt3 vt3Var = this.b;
-        if (vt3Var != null && vt3Var.getEditText() != null) {
-            this.x = this.d - getText().length();
-            if ((TextUtils.isEmpty(getText()) && !this.e) || ((this.h && !this.n) || ((i = this.f) != -1 && this.x > i))) {
-                valueOf = "";
-            } else {
-                valueOf = String.valueOf(this.x);
-            }
-            this.y.t(valueOf, true, true);
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (!this.d.contains((int) motionEvent.getX(), (int) motionEvent.getY()) && motionEvent.getAction() == 0) {
+            return false;
         }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    public CharSequence getText() {
-        return this.b.getText();
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c.I();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c.K();
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        super.onDraw(canvas);
-        if (this.E) {
-            if (sc6.a0) {
-                M = 0.0f;
-            } else {
-                M = gl.M(22.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (sc6.a0) {
-                i = gl.M(22.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, pqb.j0);
+        float f;
+        int M;
+        ImageReceiver imageReceiver = this.c;
+        boolean B = imageReceiver.B();
+        if (B) {
+            f = 30.33f;
+        } else {
+            f = 11.33f;
+        }
+        int M2 = hl.M(19.0f) + ((int) Math.ceil(this.a.c)) + hl.M(f);
+        int M3 = hl.M(24.0f);
+        int width = (getWidth() - M2) / 2;
+        int height = getHeight() / 2;
+        int i = height - (M3 / 2);
+        int i2 = M2 + width;
+        Rect rect = this.d;
+        rect.set(width, i, i2, M3 + i);
+        rect.inset(-hl.M(4.0f), -hl.M(4.0f));
+        jl0 jl0Var = this.f;
+        if (jl0Var != null) {
+            jl0Var.setBounds(rect);
+            this.f.draw(canvas);
+        }
+        if (B) {
+            float f2 = height;
+            float M4 = (hl.M(22.66f) / 2.0f) + f2;
+            RectF rectF = this.e;
+            rectF.set(hl.M(0.66f) + width, f2 - (hl.M(22.66f) / 2.0f), hl.M(23.32f) + width, M4);
+            imageReceiver.k0(rectF);
+            imageReceiver.h(canvas, null);
+        }
+        this.a.c(width + M, height, 1.0f, -1, canvas);
+        Drawable drawable = this.b;
+        drawable.setBounds(i2 - hl.M(17.0f), height - hl.M(6.0f), i2 - hl.M(5.0f), hl.M(6.0f) + height);
+        drawable.draw(canvas);
+    }
+
+    public void setBlurredBackgroundDrawable(jl0 jl0Var) {
+        jl0Var.r(hl.M(4.0f));
+        jl0Var.s(hl.M(11.0f));
+        this.f = jl0Var;
+    }
+
+    public void setImage(String str) {
+        if (str == null) {
+            setImage((Bitmap) null);
+        } else {
+            Utilities.e.c(new ie3(this, str, (byte) 23));
         }
     }
 
-    @Override
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
-
-    public void setDivider(boolean z) {
-        this.E = z;
-        setWillNotDraw(!z);
-    }
-
-    public void setEmojiViewCacheType(int i) {
-        this.b.setEmojiViewCacheType(i);
-    }
-
-    public void setShowLimitOnFocus(boolean z) {
-        this.h = z;
-    }
-
-    public void setShowLimitWhenEmpty(boolean z) {
-        this.e = z;
-        if (z) {
-            c();
-        }
-    }
-
-    public void setShowLimitWhenNear(int i) {
-        this.f = i;
-        c();
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.a = true;
-        vt3 vt3Var = this.b;
-        vt3Var.setText(charSequence);
-        vt3Var.setSelection(vt3Var.getText().length());
-        this.a = false;
-    }
-
-    @Override
-    public final void updateColors() {
-        vt3 vt3Var = this.b;
-        if (vt3Var != null) {
-            try {
-                if (vt3Var.getEditText() != null) {
-                    vt3Var.getEditText().setCursorColor(pqb.v0(pqb.G6, this.c));
-                }
-            } catch (Exception e) {
-                yc4.g(e, true);
-            }
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    public void b(Editable editable) {
+    public void setImage(Bitmap bitmap) {
+        this.c.f0(bitmap);
+        invalidate();
     }
 }

@@ -12,7 +12,7 @@ import java.lang.reflect.Method;
 public final class fj0 {
     public final ej0 a;
     public final BiometricManager b;
-    public final aj4 c;
+    public final h44 c;
 
     public fj0(ej0 ej0Var) {
         BiometricManager biometricManager;
@@ -25,7 +25,7 @@ public final class fj0 {
             biometricManager = null;
         }
         this.b = biometricManager;
-        this.c = i <= 29 ? new aj4(context) : null;
+        this.c = i <= 29 ? new h44(context, (byte) 2) : null;
     }
 
     public final int a(int i) {
@@ -42,20 +42,20 @@ public final class fj0 {
                 return 1;
             }
             return dj0.a(biometricManager, i);
-        } else if (!kud.c(i)) {
+        } else if (!axd.c(i)) {
             return -2;
         } else {
             if (i != 0) {
                 ej0 ej0Var = this.a;
                 Context context = ej0Var.a;
-                if (uy5.a(context) != null) {
+                if (xz5.a(context) != null) {
                     int i4 = 0;
-                    if (kud.b(i)) {
-                        KeyguardManager a = uy5.a(context);
+                    if (axd.b(i)) {
+                        KeyguardManager a = xz5.a(context);
                         if (a == null) {
                             b4 = false;
                         } else {
-                            b4 = uy5.b(a);
+                            b4 = xz5.b(a);
                         }
                         if (b4) {
                             return 0;
@@ -71,7 +71,7 @@ public final class fj0 {
                             return cj0.a(biometricManager2);
                         }
                         Method c = cj0.c();
-                        if (c != null && (b3 = eie.b(eie.a())) != null) {
+                        if (c != null && (b3 = nke.b(nke.a())) != null) {
                             try {
                                 Object invoke = c.invoke(this.b, b3);
                                 if (invoke instanceof Integer) {
@@ -97,11 +97,11 @@ public final class fj0 {
                             }
                         }
                         if (i3 == 0) {
-                            KeyguardManager a2 = uy5.a(ej0Var.a);
+                            KeyguardManager a2 = xz5.a(ej0Var.a);
                             if (a2 == null) {
                                 b2 = false;
                             } else {
-                                b2 = uy5.b(a2);
+                                b2 = xz5.b(a2);
                             }
                             if (!b2) {
                                 i4 = b();
@@ -112,14 +112,14 @@ public final class fj0 {
                         }
                         return i3;
                     } else if (i2 == 28) {
-                        if (context == null || context.getPackageManager() == null || !mw7.a(context.getPackageManager())) {
+                        if (context == null || context.getPackageManager() == null || !tx7.a(context.getPackageManager())) {
                             return 12;
                         }
-                        KeyguardManager a3 = uy5.a(ej0Var.a);
+                        KeyguardManager a3 = xz5.a(ej0Var.a);
                         if (a3 == null) {
                             b = false;
                         } else {
-                            b = uy5.b(a3);
+                            b = xz5.b(a3);
                         }
                         if (!b) {
                             return b();
@@ -138,16 +138,16 @@ public final class fj0 {
     }
 
     public final int b() {
-        aj4 aj4Var = this.c;
-        if (aj4Var == null) {
+        h44 h44Var = this.c;
+        if (h44Var == null) {
             Log.e("BiometricManager", "Failure in canAuthenticate(). FingerprintManager was null.");
             return 1;
         }
-        Context context = aj4Var.a;
-        FingerprintManager c = zi4.c(context);
-        if (c != null && zi4.e(c)) {
-            FingerprintManager c2 = zi4.c(context);
-            if (c2 != null && zi4.d(c2)) {
+        Context context = (Context) h44Var.b;
+        FingerprintManager c = gj4.c(context);
+        if (c != null && gj4.e(c)) {
+            FingerprintManager c2 = gj4.c(context);
+            if (c2 != null && gj4.d(c2)) {
                 return 0;
             }
             return 11;

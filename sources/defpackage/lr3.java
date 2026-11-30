@@ -1,99 +1,107 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.NinePatchDrawable;
-import org.telegram.messenger.ImageReceiver;
-public abstract class lr3 {
-    public static final Rect a = new Rect();
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
+public final class lr3 implements Runnable {
+    public final byte a;
+    public final uh7 b;
+    public final mr3 c;
 
-    public static void a(Canvas canvas, Drawable drawable, float f, float f2, float f3) {
-        float O = f3 / gl.O(72.0f);
-        d(drawable, gl.O(9.66f) + (f - gl.O(36.0f)), gl.O(4.66f) + (f2 - gl.O(36.0f)), 53);
-        canvas.save();
-        canvas.scale(O, O, f, f2);
-        drawable.draw(canvas);
-        canvas.restore();
+    public lr3(uh7 uh7Var, mr3 mr3Var, byte b) {
+        this.a = b;
+        this.b = uh7Var;
+        this.c = mr3Var;
     }
 
-    public static void b(Canvas canvas, Drawable drawable, float f) {
-        if (drawable != null && f != 0.0f) {
-            if (f == 1.0f) {
-                drawable.draw(canvas);
-                return;
-            }
-            canvas.save();
-            canvas.scale(f, f, drawable.getBounds().exactCenterX(), drawable.getBounds().exactCenterY());
-            drawable.draw(canvas);
-            canvas.restore();
-        }
-    }
-
-    public static void c(Rect rect, float f, float f2, int i, int i2, int i3) {
-        int round;
-        int round2;
-        int i4 = i3 & 7;
-        if (i4 != 3) {
-            if (i4 != 5) {
-                round = Math.round(f - (i / 2.0f));
-            } else {
-                round = Math.round(f - i);
-            }
-        } else {
-            round = Math.round(f);
-        }
-        int i5 = i3 & 112;
-        if (i5 != 48) {
-            if (i5 != 80) {
-                round2 = Math.round(f2 - (i2 / 2.0f));
-            } else {
-                round2 = Math.round(f2 - i2);
-            }
-        } else {
-            round2 = Math.round(f2);
-        }
-        rect.set(round, round2, i + round, i2 + round2);
-    }
-
-    public static void d(Drawable drawable, float f, float f2, int i) {
-        if (drawable == null) {
-            return;
-        }
-        e(drawable, f, f2, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight(), i);
-    }
-
-    public static void e(Drawable drawable, float f, float f2, int i, int i2, int i3) {
-        if (drawable != null) {
-            Rect rect = a;
-            c(rect, f, f2, i, i2, i3);
-            drawable.setBounds(rect);
-        }
-    }
-
-    public static void f(ImageReceiver imageReceiver, float f, float f2, int i, int i2) {
-        if (imageReceiver != null) {
-            Rect rect = a;
-            c(rect, f, f2, i, i2, 17);
-            imageReceiver.j0(rect);
-        }
-    }
-
-    public static void g(Drawable drawable, int i, int i2, int i3, int i4) {
-        Rect rect = a;
-        if (drawable.getPadding(rect)) {
-            drawable.setBounds(i - rect.left, i2 - rect.top, i3 + rect.right, i4 + rect.bottom);
-        } else {
-            drawable.setBounds(i, i2, i3, i4);
-        }
-    }
-
-    public static void h(NinePatchDrawable ninePatchDrawable, Rect rect) {
-        Rect rect2 = a;
-        if (ninePatchDrawable.getPadding(rect2)) {
-            ninePatchDrawable.setBounds(rect.left - rect2.left, rect.top - rect2.top, rect.right + rect2.right, rect.bottom + rect2.bottom);
-        } else {
-            ninePatchDrawable.setBounds(rect);
+    @Override
+    public final void run() {
+        SQLiteDatabase sQLiteDatabase;
+        SQLiteDatabase sQLiteDatabase2;
+        byte b = this.a;
+        int i = 0;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        mr3 mr3Var = this.c;
+        uh7 uh7Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    try {
+                        sQLiteDatabase2 = uh7Var.b;
+                    } catch (Exception e) {
+                        ed4.g(e, true);
+                        if (sQLitePreparedStatement == null) {
+                            return;
+                        }
+                    }
+                    if (sQLiteDatabase2 != null) {
+                        sQLitePreparedStatement = sQLiteDatabase2.executeFast("REPLACE INTO story_drafts VALUES (?, ?, ?, ?)");
+                        sQLitePreparedStatement.requery();
+                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(true);
+                        mr3Var.b(nativeByteBuffer);
+                        NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(nativeByteBuffer.length());
+                        mr3Var.b(nativeByteBuffer2);
+                        sQLitePreparedStatement.bindLong(1, mr3Var.a);
+                        sQLitePreparedStatement.bindLong(2, mr3Var.b);
+                        sQLitePreparedStatement.bindByteBuffer(3, nativeByteBuffer2);
+                        if (mr3Var.G) {
+                            i = 1;
+                        } else if (mr3Var.M) {
+                            i = 2;
+                        }
+                        sQLitePreparedStatement.bindInteger(4, i);
+                        sQLitePreparedStatement.step();
+                        nativeByteBuffer2.reuse();
+                        sQLitePreparedStatement.dispose();
+                        sQLitePreparedStatement.dispose();
+                        return;
+                    }
+                    return;
+                } catch (Throwable th) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                    }
+                    throw th;
+                }
+            default:
+                try {
+                    try {
+                        sQLiteDatabase = uh7Var.b;
+                    } catch (Exception e2) {
+                        ed4.g(e2, true);
+                        if (sQLitePreparedStatement == null) {
+                            return;
+                        }
+                    }
+                    if (sQLiteDatabase != null) {
+                        sQLitePreparedStatement = sQLiteDatabase.executeFast("INSERT INTO story_drafts VALUES (?, ?, ?, ?)");
+                        sQLitePreparedStatement.requery();
+                        NativeByteBuffer nativeByteBuffer3 = new NativeByteBuffer(true);
+                        mr3Var.b(nativeByteBuffer3);
+                        NativeByteBuffer nativeByteBuffer4 = new NativeByteBuffer(nativeByteBuffer3.length());
+                        mr3Var.b(nativeByteBuffer4);
+                        sQLitePreparedStatement.bindLong(1, mr3Var.a);
+                        sQLitePreparedStatement.bindLong(2, mr3Var.b);
+                        sQLitePreparedStatement.bindByteBuffer(3, nativeByteBuffer4);
+                        if (mr3Var.G) {
+                            i = 1;
+                        } else if (mr3Var.M) {
+                            i = 2;
+                        }
+                        sQLitePreparedStatement.bindInteger(4, i);
+                        sQLitePreparedStatement.step();
+                        nativeByteBuffer4.reuse();
+                        sQLitePreparedStatement.dispose();
+                        sQLitePreparedStatement.dispose();
+                        return;
+                    }
+                    return;
+                } catch (Throwable th2) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                    }
+                    throw th2;
+                }
         }
     }
 }

@@ -1,40 +1,30 @@
 package defpackage;
-public final class yj9 implements Runnable {
-    public final byte a;
-    public final mi9 b;
-    public final int c;
 
-    public yj9(mi9 mi9Var, int i, byte b) {
+import android.animation.ValueAnimator;
+public final class yj9 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final nk9 b;
+
+    public yj9(nk9 nk9Var, byte b) {
         this.a = b;
-        this.b = mi9Var;
-        this.c = i;
+        this.b = nk9Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        int i = this.c;
-        mi9 mi9Var = this.b;
+        nk9 nk9Var = this.b;
         switch (b) {
             case 0:
-                mi9Var.O();
-                mi9Var.setSelection(Math.max(0, Math.min(i, mi9Var.length())));
-                return;
-            case 1:
-                mi9Var.O();
-                mi9Var.setSelection(Math.max(0, Math.min(i, mi9Var.length())));
-                return;
-            case 2:
-                mi9Var.O();
-                mi9Var.setSelection(Math.max(0, Math.min(i, mi9Var.length())));
-                return;
-            case 3:
-                mi9Var.O();
-                mi9Var.setSelection(Math.min(i, mi9Var.length()));
+                nk9Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nk9Var.z0();
+                nk9Var.Q.setTranslationX(hl.V1(nk9Var.J, nk9Var.H[0] - nk9Var.I[0], 0));
+                nk9Var.Q.setTranslationY(hl.V1(nk9Var.J, nk9Var.H[1] - nk9Var.I[1], 0));
+                nk9Var.P.invalidate();
                 return;
             default:
-                mi9Var.O();
-                mi9Var.setSelection(Math.max(0, Math.min(i, mi9Var.length())));
+                nk9Var.R0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nk9Var.b0();
                 return;
         }
     }

@@ -1,76 +1,89 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.view.ViewPropertyAnimator;
-import org.telegram.ui.PhotoViewer;
-public final class tc8 implements ha8 {
-    public final PhotoViewer a;
+import android.graphics.Paint;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class tc8 extends FrameLayout {
+    public rc8[] a;
+    public kq6[] b;
+    public int c;
+    public sc8 d;
+    public Paint e;
 
-    public tc8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
-    }
-
-    public final void a() {
-        boolean z;
-        int i;
-        gab gabVar;
-        Drawable[] drawableArr = PhotoViewer.d9;
-        PhotoViewer photoViewer = this.a;
-        if (photoViewer.o7 == null) {
-            return;
-        }
-        cic cicVar = photoViewer.k7;
-        boolean z2 = false;
-        if (cicVar != null && (gabVar = cicVar.b) != null && gabVar.f != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z && cicVar.d) {
-            z2 = true;
-        }
-        photoViewer.p0.Q(126, z);
-        photoViewer.p7.a(z2, true);
-        a8 a8Var = photoViewer.o7;
-        if (z2) {
-            i = 2131743233;
-        } else {
-            i = 2131743234;
-        }
-        a8Var.setSubtext(sc6.M0(i, null));
-    }
-
-    public final void b(boolean z) {
-        float f;
-        boolean z2 = !z;
-        Drawable[] drawableArr = PhotoViewer.d9;
-        PhotoViewer photoViewer = this.a;
-        if (photoViewer.W0.isClickable() != z2) {
-            photoViewer.W0.setClickable(z2);
-            photoViewer.W0.setVisibility(0);
-            photoViewer.W0.clearAnimation();
-            ViewPropertyAnimator animate = photoViewer.W0.animate();
-            if (!z) {
-                f = 1.0f;
+    public final void a(int i, kq6 kq6Var) {
+        this.b[i] = kq6Var;
+        rc8[] rc8VarArr = this.a;
+        if (kq6Var != null) {
+            uq6 uq6Var = kq6Var.d;
+            rc8 rc8Var = rc8VarArr[i];
+            de0 de0Var = rc8Var.a;
+            de0Var.r();
+            if (uq6Var != null && uq6Var.I != null) {
+                de0Var.s(uq6Var.J, uq6Var.K, true);
+                boolean z = uq6Var.b;
+                int i2 = uq6Var.C;
+                if (z) {
+                    StringBuilder l = jl9.l(i2, "vthumb://", ":");
+                    l.append(uq6Var.I);
+                    de0Var.p(l.toString(), null, xrb.R4);
+                } else {
+                    StringBuilder l2 = jl9.l(i2, "thumb://", ":");
+                    l2.append(uq6Var.I);
+                    de0Var.p(l2.toString(), null, xrb.R4);
+                }
             } else {
-                f = 0.0f;
+                de0Var.setImageDrawable(xrb.R4);
             }
-            animate.alpha(f).setInterpolator(t43.f).setDuration(150L).withEndAction(new q58((byte) 1, photoViewer, z2));
+            rc8Var.b.setText(kq6Var.c);
+            rc8Var.c.setText(String.format("%d", Integer.valueOf(kq6Var.e.size())));
+            return;
+        }
+        rc8VarArr[i].setVisibility(4);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int M;
+        View[] viewArr = this.a;
+        if (hl.P1()) {
+            M = ((hl.M(490.0f) - hl.M(12.0f)) - (hl.M(4.0f) * (this.c - 1))) / this.c;
+        } else {
+            M = ((hl.q.x - hl.M(12.0f)) - (hl.M(4.0f) * (this.c - 1))) / this.c;
+        }
+        for (int i3 = 0; i3 < this.c; i3++) {
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) viewArr[i3].getLayoutParams();
+            layoutParams.topMargin = hl.M(4.0f);
+            layoutParams.leftMargin = (hl.M(4.0f) + M) * i3;
+            layoutParams.width = M;
+            layoutParams.height = M;
+            layoutParams.gravity = 51;
+            viewArr[i3].setLayoutParams(layoutParams);
+        }
+        super.onMeasure(i, tn8.E(4.0f, M, 1073741824));
+    }
+
+    public void setAlbumsCount(int i) {
+        int i2;
+        int i3 = 0;
+        while (true) {
+            rc8[] rc8VarArr = this.a;
+            if (i3 < rc8VarArr.length) {
+                rc8 rc8Var = rc8VarArr[i3];
+                if (i3 < i) {
+                    i2 = 0;
+                } else {
+                    i2 = 4;
+                }
+                rc8Var.setVisibility(i2);
+                i3++;
+            } else {
+                this.c = i;
+                return;
+            }
         }
     }
 
-    public final void c() {
-        PhotoViewer photoViewer = this.a;
-        bic bicVar = photoViewer.G2;
-        if (bicVar == null) {
-            return;
-        }
-        bicVar.o0(((float) bicVar.U()) * photoViewer.B8);
-        photoViewer.G2.f0();
-        photoViewer.X7.setProgress(photoViewer.B8);
-        photoViewer.m();
-        h58 h58Var = new h58(this, (byte) 15);
-        photoViewer.I2 = h58Var;
-        gl.e3(h58Var, 860L);
+    public void setDelegate(sc8 sc8Var) {
+        this.d = sc8Var;
     }
 }

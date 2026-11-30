@@ -24,17 +24,17 @@ public final class vt1 implements Runnable {
                 return;
             case 1:
                 cv1 cv1Var2 = mu1Var.a;
-                new an8((e) cv1Var2, 8, true).show();
+                new io8((e) cv1Var2, 8, true).show();
                 cv1Var2.getMessagesController().O3();
                 return;
             case 2:
                 cv1 cv1Var3 = mu1Var.a;
-                new an8((e) cv1Var3, 8, true).show();
+                new io8((e) cv1Var3, 8, true).show();
                 cv1Var3.getMessagesController().O3();
                 return;
             case 3:
                 cv1 cv1Var4 = mu1Var.a;
-                new an8((e) cv1Var4, 8, true).show();
+                new io8((e) cv1Var4, 8, true).show();
                 cv1Var4.getMessagesController().O3();
                 return;
             case 4:
@@ -59,7 +59,7 @@ public final class vt1 implements Runnable {
                 return;
             default:
                 cv1 cv1Var7 = mu1Var.a;
-                cv1Var7.showDialog(new an8((e) cv1Var7, 39, false));
+                cv1Var7.showDialog(new io8((e) cv1Var7, 39, false));
                 return;
         }
     }

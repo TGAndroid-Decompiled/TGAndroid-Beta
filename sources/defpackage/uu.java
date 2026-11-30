@@ -9,17 +9,17 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class uu extends View implements pob, dw {
-    public final wj5 a;
+public final class uu extends View implements xpb, dw {
+    public final al5 a;
     public final dx b;
     public bw c;
     public int d;
     public int e;
     public TL_iv.pageBlockFooter f;
 
-    public uu(Activity activity, wj5 wj5Var, dx dxVar) {
+    public uu(Activity activity, al5 al5Var, dx dxVar) {
         super(activity);
-        this.a = wj5Var;
+        this.a = al5Var;
         this.b = dxVar;
     }
 
@@ -30,7 +30,7 @@ public final class uu extends View implements pob, dw {
             return -1;
         }
         int i = bwVar.s;
-        return km8.h(this.a, 18.0f, bwVar.k() + i);
+        return tn8.h(this.a, 18.0f, bwVar.m() + i);
     }
 
     @Override
@@ -40,7 +40,7 @@ public final class uu extends View implements pob, dw {
             return -1;
         }
         int i = bwVar.s;
-        return km8.C(this.a, 18.0f, bwVar.l() + i);
+        return tn8.C(this.a, 18.0f, bwVar.n() + i);
     }
 
     @Override
@@ -50,11 +50,11 @@ public final class uu extends View implements pob, dw {
             return -1;
         }
         int i = bwVar.s;
-        return km8.C(this.a, 18.0f, bwVar.m() + i);
+        return tn8.C(this.a, 18.0f, bwVar.o() + i);
     }
 
     public int getMinWidth() {
-        return km8.a(this);
+        return tn8.a(this);
     }
 
     @Override
@@ -70,7 +70,7 @@ public final class uu extends View implements pob, dw {
         super.onAttachedToWindow();
         bw bwVar = this.c;
         if (bwVar != null) {
-            bwVar.i(this);
+            bwVar.k(this);
         }
     }
 
@@ -79,7 +79,7 @@ public final class uu extends View implements pob, dw {
         super.onDetachedFromWindow();
         bw bwVar = this.c;
         if (bwVar != null) {
-            bwVar.f(this);
+            bwVar.h(this);
         }
     }
 
@@ -89,15 +89,15 @@ public final class uu extends View implements pob, dw {
             return;
         }
         bw bwVar = this.c;
-        wj5 wj5Var = this.a;
+        al5 al5Var = this.a;
         if (bwVar != null) {
             canvas.save();
             canvas.translate(this.d, this.e);
-            o.s(wj5Var, canvas, this, 0);
+            o.s(al5Var, canvas, this, 0);
             this.c.d(canvas, this);
             canvas.restore();
         }
-        o.r(canvas, wj5Var, this.f, getMeasuredHeight());
+        o.r(canvas, al5Var, this.f, getMeasuredHeight());
     }
 
     @Override
@@ -124,37 +124,37 @@ public final class uu extends View implements pob, dw {
         TL_iv.pageBlockFooter pageblockfooter = this.f;
         if (pageblockfooter != null) {
             int i4 = pageblockfooter.level;
-            wj5 wj5Var = this.a;
+            al5 al5Var = this.a;
             i3 = 0;
             if (i4 == 0) {
-                wj5Var.getClass();
-                this.e = gl.M(8.0f);
-                wj5Var.getClass();
-                this.d = gl.M(18.0f);
+                al5Var.getClass();
+                this.e = hl.M(8.0f);
+                al5Var.getClass();
+                this.d = hl.M(18.0f);
             } else {
                 this.e = 0;
-                wj5Var.getClass();
-                this.d = gl.M((this.f.level * 14) + 18);
+                al5Var.getClass();
+                this.d = hl.M((this.f.level * 14) + 18);
             }
             TL_iv.RichText richText = this.f.text;
-            wj5 wj5Var2 = this.a;
-            int h = km8.h(wj5Var2, 36.0f, size) - this.d;
+            al5 al5Var2 = this.a;
+            int h = tn8.h(al5Var2, 36.0f, size) - this.d;
             TL_iv.pageBlockFooter pageblockfooter2 = this.f;
             dx dxVar = this.b;
             if (dxVar != null && dxVar.H) {
-                alignment = c3b.a();
+                alignment = i4b.a();
             } else {
                 alignment = Layout.Alignment.ALIGN_NORMAL;
             }
             uuVar = this;
-            bw n = o.n(wj5Var2, uuVar, null, richText, h, 0, pageblockfooter2, alignment, 0, this.b);
+            bw n = o.n(al5Var2, uuVar, null, richText, h, 0, pageblockfooter2, alignment, 0, this.b);
             uuVar.c = n;
             if (n != null) {
                 int height = n.d.getHeight();
                 if (uuVar.f.level > 0) {
-                    C = km8.C(wj5Var, 8.0f, height);
+                    C = tn8.C(al5Var, 8.0f, height);
                 } else {
-                    C = km8.C(wj5Var, 16.0f, height);
+                    C = tn8.C(al5Var, 16.0f, height);
                 }
                 i3 = C;
                 bw bwVar = uuVar.c;

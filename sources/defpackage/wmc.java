@@ -1,20 +1,16 @@
 package defpackage;
 
-import org.webrtc.RendererCommon;
-public final class wmc implements RendererCommon.RendererEvents {
-    public final enc a;
+import android.graphics.RectF;
+import android.view.ViewGroup;
+public final class wmc {
+    public final ViewGroup a;
+    public final vmc b;
+    public final RectF c = new RectF();
+    public boolean d;
+    public boolean e;
 
-    public wmc(enc encVar) {
-        this.a = encVar;
-    }
-
-    @Override
-    public final void onFirstFrameRendered() {
-        gl.d3(new l1c(this, (byte) 25));
-    }
-
-    @Override
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
-        gl.d3(new bva((byte) 11));
+    public wmc(ViewGroup viewGroup, vmc vmcVar) {
+        this.a = viewGroup;
+        this.b = vmcVar;
     }
 }

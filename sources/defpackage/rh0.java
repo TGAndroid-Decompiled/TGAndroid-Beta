@@ -25,34 +25,34 @@ public final class rh0 extends View {
         Paint paint = this.c;
         for (int i2 = 0; i2 < this.d; i2++) {
             if (i2 < this.e) {
-                i = pqb.m5;
+                i = xrb.m5;
             } else {
-                i = pqb.t5;
+                i = xrb.t5;
             }
-            paint.setColor(pqb.w0(null, i, false));
+            paint.setColor(xrb.w0(null, i, false));
             if (i2 < this.e) {
                 bitmap = this.a;
             } else {
                 bitmap = this.b;
             }
-            canvas.drawBitmap(bitmap, gl.M(48.0f) * i2, 0.0f, paint);
+            canvas.drawBitmap(bitmap, hl.M(48.0f) * i2, 0.0f, paint);
         }
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
         byte b = this.d;
-        setMeasuredDimension(ck9.y(16.0f, b - 1, gl.M(32.0f) * b), gl.M(32.0f));
+        setMeasuredDimension(jl9.y(16.0f, b - 1, hl.M(32.0f) * b), hl.M(32.0f));
     }
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         int i;
         int i2;
-        float M = gl.M(-8.0f);
+        float M = hl.M(-8.0f);
         boolean z = false;
         for (int i3 = 0; i3 < this.d; i3++) {
-            if (motionEvent.getX() > M && motionEvent.getX() < gl.M(48.0f) + M && this.e != (i = i3 + 1)) {
+            if (motionEvent.getX() > M && motionEvent.getX() < hl.M(48.0f) + M && this.e != (i = i3 + 1)) {
                 this.e = i;
                 qh0 qh0Var = this.f;
                 if (qh0Var != null) {
@@ -67,12 +67,12 @@ public final class rh0 extends View {
                     } else {
                         i2 = 2131745360;
                     }
-                    textView.setText(sc6.M0(i2, null).toUpperCase());
+                    textView.setText(xd6.M0(i2, null).toUpperCase());
                 }
                 invalidate();
                 return true;
             }
-            M += gl.M(48.0f);
+            M += hl.M(48.0f);
         }
         return true;
     }

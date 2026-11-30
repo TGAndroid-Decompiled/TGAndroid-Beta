@@ -1,10 +1,26 @@
 package defpackage;
-public interface e1a {
-    CharSequence getContentDescription();
 
-    int i0();
+import androidx.recyclerview.widget.RecyclerView;
+public final class e1a extends kb9 {
+    public final byte a;
+    public final bn0 b;
 
-    void o(boolean z, float f);
+    public e1a(bn0 bn0Var, byte b) {
+        this.a = b;
+        this.b = bn0Var;
+    }
 
-    void x();
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        bn0 bn0Var = this.b;
+        switch (b) {
+            case 0:
+                ((mj3) bn0Var.c).U();
+                return;
+            default:
+                ((mj3) bn0Var.c).U();
+                return;
+        }
+    }
 }

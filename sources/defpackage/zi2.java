@@ -1,10 +1,21 @@
 package defpackage;
-public final class zi2 extends Exception {
-    public zi2(java.lang.String r1, java.lang.String r2) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zi2.<init>(java.lang.String, java.lang.String):void");
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class zi2 extends c4 {
+    public static final Parcelable.Creator<zi2> CREATOR = new h31((byte) 6);
+    public final boolean a;
+
+    public zi2(boolean z) {
+        this.a = z;
     }
 
-    public zi2(String str) {
-        this("android.credentials.ClearCredentialStateException.TYPE_UNKNOWN", str);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = u2f.r(parcel, 20293);
+        u2f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        u2f.s(parcel, r);
     }
 }

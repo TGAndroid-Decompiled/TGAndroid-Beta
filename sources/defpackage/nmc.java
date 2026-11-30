@@ -1,40 +1,45 @@
 package defpackage;
 
 import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
-public final class nmc implements View.OnClickListener {
-    public final byte a;
-    public final enc b;
-    public final VoIPService c;
+public final class nmc implements ga9, ha9 {
+    public final tmc a;
 
-    public nmc(enc encVar, VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = encVar;
-        this.c = voIPService;
+    public nmc(tmc tmcVar) {
+        this.a = tmcVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        VoIPService voIPService = this.c;
-        enc encVar = this.b;
-        switch (b) {
-            case 0:
-                gl.d3(new pmc(encVar, (byte) 8));
-                int i = encVar.M;
-                if (i > 0) {
-                    voIPService.sendCallRating(i);
-                    return;
-                }
-                return;
-            default:
-                gl.d3(new pmc(encVar, (byte) 10));
-                int i2 = encVar.M;
-                if (i2 > 0) {
-                    voIPService.sendCallRating(i2);
-                    return;
-                }
-                return;
+    public final boolean d(int i, View view) {
+        hgc hgcVar = this.a.b;
+        if (hgcVar == null) {
+            return false;
         }
+        return ((Boolean) hgcVar.g(Integer.valueOf(((rmc) view).a.a), view)).booleanValue();
+    }
+
+    @Override
+    public final void h(float f, float f2, int i, View view) {
+        tmc tmcVar = this.a;
+        smc smcVar = tmcVar.E;
+        if (smcVar == null || smcVar.b()) {
+            rmc rmcVar = (rmc) view;
+            if (i == tmcVar.G && tmcVar.E != null) {
+                return;
+            }
+            hgc hgcVar = tmcVar.m0;
+            if (hgcVar != null && ((Boolean) hgcVar.g(Integer.valueOf(rmcVar.a.a), Integer.valueOf(i))).booleanValue()) {
+                return;
+            }
+            tmcVar.e(rmcVar.a.a, i);
+        }
+    }
+
+    @Override
+    public final boolean r(View view) {
+        return false;
+    }
+
+    @Override
+    public final void m(View view, float f, float f2) {
     }
 }

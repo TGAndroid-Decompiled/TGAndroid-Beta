@@ -1,10 +1,11 @@
 package defpackage;
-
-import java.util.ArrayList;
 public final class b4d {
-    public float c;
-    public float a = Float.MAX_VALUE;
-    public float b = -3.4028235E38f;
-    public final StringBuilder d = new StringBuilder();
-    public final ArrayList e = new ArrayList();
+    public static final ara c = new ara((byte) 16);
+    public final c4d a;
+    public final int b;
+
+    public b4d(c4d c4dVar, int i) {
+        this.a = c4dVar;
+        this.b = i;
+    }
 }

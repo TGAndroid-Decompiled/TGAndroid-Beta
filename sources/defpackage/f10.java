@@ -16,28 +16,28 @@ public final class f10 implements Runnable {
     @Override
     public final void run() {
         FrameLayout frameLayout;
-        kqb kqbVar;
+        trb trbVar;
         byte b = this.a;
         TLRPC.TL_error tL_error = this.c;
         i20 i20Var = this.b;
         switch (b) {
             case 0:
                 frameLayout = (FrameLayout) i20Var.b;
-                kqbVar = i20Var.J0;
+                trbVar = i20Var.J0;
                 break;
             case 1:
                 frameLayout = (FrameLayout) i20Var.b;
-                kqbVar = i20Var.J0;
+                trbVar = i20Var.J0;
                 break;
             case 2:
                 frameLayout = (FrameLayout) i20Var.b;
-                kqbVar = i20Var.J0;
+                trbVar = i20Var.J0;
                 break;
             default:
                 frameLayout = (FrameLayout) i20Var.b;
-                kqbVar = i20Var.J0;
+                trbVar = i20Var.J0;
                 break;
         }
-        km8.u(frameLayout, kqbVar, tL_error, false);
+        tn8.u(frameLayout, trbVar, tL_error, false);
     }
 }

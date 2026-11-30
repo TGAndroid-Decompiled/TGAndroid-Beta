@@ -1,62 +1,43 @@
 package defpackage;
 
-import android.os.SystemClock;
-public final class if2 implements mn6 {
-    public long a;
-    public long b;
-    public boolean c;
-    public Object d;
-    public Object e;
+import java.util.Iterator;
+import java.util.List;
+import org.telegram.tgnet.ResultCallback;
+import org.telegram.tgnet.TLRPC;
+public final class if2 implements ResultCallback {
+    public final atb a;
+    public final gl1 b;
 
-    public final void a(long j) {
-        this.a = j;
-        if (this.c) {
-            ((ljb) this.d).getClass();
-            this.b = SystemClock.elapsedRealtime();
-        }
-    }
-
-    public final void b() {
-        if (!this.c) {
-            ((ljb) this.d).getClass();
-            this.b = SystemClock.elapsedRealtime();
-            this.c = true;
-        }
+    public if2(atb atbVar, gl1 gl1Var) {
+        this.a = atbVar;
+        this.b = gl1Var;
     }
 
     @Override
-    public final void c(qh8 qh8Var) {
-        if (this.c) {
-            a(g());
-        }
-        this.e = qh8Var;
-    }
-
-    @Override
-    public final qh8 f() {
-        return (qh8) this.e;
-    }
-
-    @Override
-    public final long g() {
-        long j;
-        long j2 = this.a;
-        if (this.c) {
-            ((ljb) this.d).getClass();
-            long elapsedRealtime = SystemClock.elapsedRealtime() - this.b;
-            qh8 qh8Var = (qh8) this.e;
-            if (qh8Var.a == 1.0f) {
-                j = xec.T(elapsedRealtime);
+    public final void onComplete(Object obj) {
+        gl1 gl1Var;
+        qz3 qz3Var;
+        Iterator it = ((List) obj).iterator();
+        do {
+            boolean hasNext = it.hasNext();
+            gl1Var = this.b;
+            if (hasNext) {
+                qz3Var = (qz3) it.next();
             } else {
-                j = elapsedRealtime * qh8Var.c;
+                gl1Var.onComplete(null);
+                return;
             }
-            return j + j2;
-        }
-        return j2;
+        } while (!this.a.equals(qz3Var.c));
+        qz3Var.k();
+        gl1Var.onComplete(qz3Var);
     }
 
     @Override
-    public final boolean h() {
-        return false;
+    public final void onError(TLRPC.TL_error tL_error) {
+        this.b.onComplete(null);
+    }
+
+    @Override
+    public final void onError(Throwable th) {
     }
 }

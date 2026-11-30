@@ -1,28 +1,52 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class a3c {
-    public TLRPC.TL_forumTopic a;
-    public vv9 b;
-    public final e3c c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.e;
+public final class a3c extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final r3c c;
 
-    public a3c(e3c e3cVar) {
-        this.c = e3cVar;
+    public a3c(r3c r3cVar, boolean z, byte b) {
+        this.a = b;
+        this.c = r3cVar;
+        this.b = z;
     }
 
-    public final long a() {
-        vv9 vv9Var = this.b;
-        if (vv9Var != null) {
-            return vv9Var.a;
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        float f;
+        int i;
+        byte b = this.a;
+        r3c r3cVar = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                r3cVar.V0(f);
+                if (z) {
+                    r3cVar.r0.setVisibility(8);
+                    return;
+                }
+                Activity parentActivity = r3cVar.getParentActivity();
+                i = ((e) r3cVar).classGuid;
+                hl.h3(parentActivity, i);
+                r3cVar.s0.setVisibility(8);
+                r3cVar.T0(true);
+                return;
+            default:
+                if (!z) {
+                    r3cVar.p0.setVisibility(8);
+                    return;
+                }
+                return;
         }
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        if (tL_forumTopic == null) {
-            return 0L;
-        }
-        int i = e3c.r0;
-        if (this.c.c) {
-            return fg3.n(tL_forumTopic.from_id);
-        }
-        return tL_forumTopic.id;
     }
 }

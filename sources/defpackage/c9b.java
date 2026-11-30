@@ -1,30 +1,26 @@
 package defpackage;
-
-import org.telegram.tgnet.tl.TL_stories;
 public final class c9b implements Runnable {
     public final byte a;
-    public final d9b b;
-    public final TL_stories.PeerStories c;
+    public final z9b b;
 
-    public c9b(d9b d9bVar, TL_stories.PeerStories peerStories, byte b) {
+    public c9b(z9b z9bVar, byte b) {
         this.a = b;
-        this.b = d9bVar;
-        this.c = peerStories;
+        this.b = z9bVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        TL_stories.PeerStories peerStories = this.c;
-        d9b d9bVar = this.b;
+        z9b z9bVar = this.b;
         switch (b) {
             case 0:
-                for (int i = 0; i < peerStories.stories.size(); i++) {
-                    d9bVar.l(fg3.n(peerStories.peer), peerStories.stories.get(i));
-                }
+                z9bVar.s = true;
+                z9bVar.l.edit().putBoolean("read_loaded", true).apply();
                 return;
+            case 1:
             default:
-                d9bVar.g(fg3.n(peerStories.peer), peerStories);
+                z9bVar.R = false;
+                z9bVar.S = null;
                 return;
         }
     }

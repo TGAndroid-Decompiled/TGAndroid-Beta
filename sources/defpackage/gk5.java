@@ -1,127 +1,64 @@
 package defpackage;
 
-import java.io.EOFException;
-public final class gk5 {
-    public final String a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final boolean e;
-    public final boolean f;
-    public final int g;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.Charset;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public abstract class gk5 {
+    public static final Map a;
+    public static final Pattern b;
 
-    public gk5(zm3 zm3Var) {
-        int L;
-        byte b;
-        byte b2;
-        boolean z;
-        boolean z2;
-        u49 u49Var = (u49) zm3Var.b;
-        long j = u49Var.b;
-        ui4 ui4Var = (ui4) zm3Var.d;
-        j51 j51Var = (j51) ui4Var.b;
-        int i = ((ik5) zm3Var.c).a;
-        byte b3 = 2;
-        if (i == 2) {
-            byte[] bArr = new byte[3];
-            int i2 = 0;
-            while (i2 < 3) {
-                int read = j51Var.read(bArr, i2, 3 - i2);
-                if (read > 0) {
-                    i2 += read;
+    static {
+        HashMap hashMap = new HashMap();
+        try {
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(gk5.class.getResourceAsStream("/org/commonmark/internal/util/entities.properties"), Charset.forName("UTF-8")));
+            while (true) {
+                String readLine = bufferedReader.readLine();
+                if (readLine != null) {
+                    if (readLine.length() != 0) {
+                        int indexOf = readLine.indexOf("=");
+                        hashMap.put(readLine.substring(0, indexOf), readLine.substring(indexOf + 1));
+                    }
                 } else {
-                    throw new EOFException();
+                    bufferedReader.close();
+                    hashMap.put("NewLine", "\n");
+                    a = hashMap;
+                    b = Pattern.compile("^&#[Xx]?");
+                    return;
                 }
             }
-            this.a = new String(bArr, "ISO-8859-1");
-        } else {
-            byte[] bArr2 = new byte[4];
-            int i3 = 0;
-            while (i3 < 4) {
-                int read2 = j51Var.read(bArr2, i3, 4 - i3);
-                if (read2 > 0) {
-                    i3 += read2;
-                } else {
-                    throw new EOFException();
-                }
-            }
-            this.a = new String(bArr2, "ISO-8859-1");
+        } catch (IOException e) {
+            js3.f("Failed reading data for HTML named character references", e);
         }
-        byte b4 = 8;
-        if (i == 2) {
-            L = ((ui4Var.J() & 255) << 16) | ((ui4Var.J() & 255) << 8) | (ui4Var.J() & 255);
-            this.c = L;
-        } else if (i == 3) {
-            L = ui4Var.K();
-            this.c = L;
-        } else {
-            L = ui4Var.L();
-            this.c = L;
-        }
-        if (i > 2) {
-            ui4Var.J();
-            byte J = ui4Var.J();
-            byte b5 = 64;
-            if (i == 3) {
-                b4 = 128;
-                b2 = 0;
-                b = 32;
-                b3 = 0;
-            } else {
-                b = 64;
-                b2 = 1;
-                b5 = 4;
-            }
-            if ((b4 & J) != 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.e = z;
-            if ((b3 & J) != 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            this.d = z2;
-            boolean z3 = (b5 & J) != 0;
-            this.f = z3;
-            if (i == 3) {
-                if (z) {
-                    this.g = ui4Var.K();
-                    L -= 4;
-                    this.c = L;
-                }
-                if (z3) {
-                    ui4Var.J();
-                    L--;
-                    this.c = L;
-                }
-                if ((J & b) != 0) {
-                    ui4Var.J();
-                    this.c = L - 1;
-                }
-            } else {
-                if ((b & J) != 0) {
-                    ui4Var.J();
-                    L--;
-                    this.c = L;
-                }
-                if (z3) {
-                    ui4Var.J();
-                    L--;
-                    this.c = L;
-                }
-                if ((J & b2) != 0) {
-                    this.g = ui4Var.L();
-                    this.c = L - 4;
-                }
-            }
-        }
-        this.b = (int) (u49Var.b - j);
     }
 
-    public final String toString() {
-        return String.format("%s[id=%s, bodysize=%d]", gk5.class.getSimpleName(), this.a, Integer.valueOf(this.c));
+    public static String a(String str) {
+        int i;
+        Matcher matcher = b.matcher(str);
+        if (matcher.find()) {
+            if (matcher.end() == 2) {
+                i = 10;
+            } else {
+                i = 16;
+            }
+            try {
+                int parseInt = Integer.parseInt(str.substring(matcher.end(), str.length() - 1), i);
+                if (parseInt == 0) {
+                    return "�";
+                }
+                return new String(Character.toChars(parseInt));
+            } catch (IllegalArgumentException unused) {
+                return "�";
+            }
+        }
+        String str2 = (String) a.get(ls2.m(1, 1, str));
+        if (str2 != null) {
+            return str2;
+        }
+        return str;
     }
 }

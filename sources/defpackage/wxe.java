@@ -1,32 +1,17 @@
 package defpackage;
+public final class wxe implements cu7 {
+    public static final wxe a = new Object();
 
-import android.os.Build;
-import java.lang.reflect.Field;
-public abstract class wxe {
-    public static Boolean a;
-    public static int b;
+    static {
+        irb.z(irb.q(mrd.class, new hpd(1)));
+    }
 
-    public static boolean a() {
-        Boolean bool;
-        int intValue;
-        Boolean bool2 = a;
-        if (bool2 != null) {
-            return bool2.booleanValue();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
-        try {
-            Field declaredField = Build.VERSION.class.getDeclaredField("SEM_PLATFORM_INT");
-            declaredField.setAccessible(true);
-            intValue = ((Integer) declaredField.get(null)).intValue();
-        } catch (Exception unused) {
-            bool = Boolean.FALSE;
-            a = bool;
-        }
-        if (intValue < 100000) {
-            return false;
-        }
-        b = intValue - 90000;
-        bool = Boolean.TRUE;
-        a = bool;
-        return bool.booleanValue();
+        throw new ClassCastException();
     }
 }

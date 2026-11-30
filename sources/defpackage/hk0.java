@@ -1,11 +1,11 @@
 package defpackage;
-public abstract class hk0 extends dk6 {
+public abstract class hk0 extends hl6 {
     @Override
-    public final void e(dk6 dk6Var) {
-        if (dk6Var instanceof hk0) {
-            this.b = dk6Var;
+    public final void e(hl6 hl6Var) {
+        if (hl6Var instanceof hk0) {
+            this.b = hl6Var;
         } else {
-            kr5.i("Parent of block must also be block (can not be inline)");
+            wd6.i("Parent of block must also be block (can not be inline)");
         }
     }
 }

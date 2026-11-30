@@ -1,77 +1,124 @@
 package defpackage;
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class t18 implements ed, sy2 {
-    public final byte a;
-    public final z28 b;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PasscodeActivity;
+public final class t18 extends rqa {
+    public final byte m0;
+    public final FrameLayout n0;
+    public final e o0;
 
-    public t18(z28 z28Var, byte b) {
-        this.a = b;
-        this.b = z28Var;
+    public t18(e eVar, Context context, FrameLayout frameLayout, byte b) {
+        super(context, null);
+        this.m0 = b;
+        this.o0 = eVar;
+        this.n0 = frameLayout;
     }
 
     @Override
-    public final void B(py2 py2Var) {
-        String str;
-        byte b = this.a;
-        z28 z28Var = this.b;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int measuredHeight;
+        cpa cpaVar;
+        int measuredHeight2;
+        byte b = this.m0;
+        e eVar = this.o0;
+        FrameLayout frameLayout = this.n0;
         switch (b) {
-            case 2:
-                z28Var.Z[5].setText(py2Var.a);
-                z28Var.s = py2Var.d;
+            case 0:
+                PasscodeActivity passcodeActivity = (PasscodeActivity) eVar;
+                if (passcodeActivity.w.getVisibility() != 8 && Q() >= hl.M(20.0f)) {
+                    if (passcodeActivity.n0()) {
+                        int measuredWidth = getMeasuredWidth();
+                        measuredHeight = Q() + (getMeasuredHeight() - hl.M(230.0f));
+                        frameLayout.layout(0, 0, measuredWidth, measuredHeight);
+                    } else {
+                        int measuredWidth2 = getMeasuredWidth();
+                        measuredHeight = getMeasuredHeight();
+                        frameLayout.layout(0, 0, measuredWidth2, measuredHeight);
+                    }
+                } else if (passcodeActivity.w.getVisibility() != 8) {
+                    int measuredWidth3 = getMeasuredWidth();
+                    measuredHeight = getMeasuredHeight() - hl.M(230.0f);
+                    frameLayout.layout(0, 0, measuredWidth3, measuredHeight);
+                } else {
+                    int measuredWidth4 = getMeasuredWidth();
+                    measuredHeight = getMeasuredHeight();
+                    frameLayout.layout(0, 0, measuredWidth4, measuredHeight);
+                }
+                cpaVar = ((e) passcodeActivity).simpleActionBar;
+                View view = cpaVar != null ? ((e) passcodeActivity).simpleActionBar : ((e) passcodeActivity).actionBar;
+                if (view != null && view.getParent() == this) {
+                    view.layout(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+                }
+                passcodeActivity.w.layout(0, measuredHeight, getMeasuredWidth(), hl.M(230.0f) + measuredHeight);
+                R();
                 return;
             default:
-                z28Var.Z[0].setText(py2Var.a);
-                if (z28Var.V0.indexOf(py2Var.a) != -1) {
-                    z28Var.a1 = true;
-                    String str2 = (String) z28Var.W0.get(py2Var.a);
-                    z28Var.Z[1].setText(str2);
-                    String str3 = (String) z28Var.Y0.get(str2);
-                    EditTextBoldCursor editTextBoldCursor = z28Var.Z[2];
-                    if (str3 != null) {
-                        str = str3.replace('X', (char) 8211);
+                ecb ecbVar = (ecb) frameLayout;
+                nbc nbcVar = (nbc) eVar;
+                if (nbcVar.f0.getVisibility() != 8 && Q() >= hl.M(20.0f)) {
+                    if (nbcVar.l0()) {
+                        int measuredWidth5 = getMeasuredWidth();
+                        measuredHeight2 = Q() + (getMeasuredHeight() - hl.M(230.0f));
+                        ecbVar.layout(0, 0, measuredWidth5, measuredHeight2);
                     } else {
-                        str = null;
+                        int measuredWidth6 = getMeasuredWidth();
+                        measuredHeight2 = getMeasuredHeight();
+                        ecbVar.layout(0, 0, measuredWidth6, measuredHeight2);
                     }
-                    editTextBoldCursor.setHintText(str);
-                    z28Var.a1 = false;
+                } else if (nbcVar.f0.getVisibility() != 8) {
+                    int measuredWidth7 = getMeasuredWidth();
+                    measuredHeight2 = getMeasuredHeight() - hl.M(230.0f);
+                    ecbVar.layout(0, 0, measuredWidth7, measuredHeight2);
+                } else {
+                    int measuredWidth8 = getMeasuredWidth();
+                    measuredHeight2 = getMeasuredHeight();
+                    ecbVar.layout(0, 0, measuredWidth8, measuredHeight2);
                 }
-                gl.e3(new q18(z28Var, (byte) 3), 300L);
-                z28Var.Z[2].requestFocus();
-                EditTextBoldCursor editTextBoldCursor2 = z28Var.Z[2];
-                editTextBoldCursor2.setSelection(editTextBoldCursor2.length());
+                nbcVar.f0.layout(0, measuredHeight2, getMeasuredWidth(), hl.M(230.0f) + measuredHeight2);
                 return;
         }
     }
 
     @Override
-    public final void w(hd hdVar, int i) {
-        byte b = this.a;
-        z28 z28Var = this.b;
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        cpa cpaVar;
+        byte b = this.m0;
+        FrameLayout frameLayout = this.n0;
+        e eVar = this.o0;
         switch (b) {
             case 0:
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    z28Var.getParentActivity().startActivity(intent);
-                    return;
-                } catch (Exception e) {
-                    yc4.g(e, true);
+                int size = View.MeasureSpec.getSize(i);
+                int size2 = View.MeasureSpec.getSize(i2);
+                setMeasuredDimension(size, size2);
+                PasscodeActivity passcodeActivity = (PasscodeActivity) eVar;
+                if (passcodeActivity.w.getVisibility() != 8 && Q() < hl.M(20.0f)) {
+                    i3 = size2 - hl.M(230.0f);
+                } else {
+                    i3 = size2;
+                }
+                frameLayout.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(i3, 1073741824));
+                passcodeActivity.w.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(230.0f), 1073741824));
+                cpaVar = ((e) passcodeActivity).simpleActionBar;
+                View view = cpaVar != null ? ((e) passcodeActivity).simpleActionBar : ((e) passcodeActivity).actionBar;
+                if (view != null && view.getParent() == this) {
+                    view.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, Integer.MIN_VALUE));
                     return;
                 }
-            case 1:
-                z28Var.finishFragment();
                 return;
-            case 2:
-            case 3:
             default:
-                z28Var.p1();
-                return;
-            case 4:
-                z28Var.q1();
+                int size3 = View.MeasureSpec.getSize(i);
+                int size4 = View.MeasureSpec.getSize(i2);
+                setMeasuredDimension(size3, size4);
+                nbc nbcVar = (nbc) eVar;
+                if (nbcVar.f0.getVisibility() != 8 && Q() < hl.M(20.0f)) {
+                    size4 -= hl.M(230.0f);
+                }
+                ((ecb) frameLayout).measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(size4, 1073741824));
+                nbcVar.f0.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(230.0f), 1073741824));
                 return;
         }
     }

@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import android.widget.FrameLayout;
 public abstract class ov1 extends FrameLayout {
-    public yc a;
+    public zc a;
     public mv1 b;
     public boolean c;
 
@@ -15,10 +15,10 @@ public abstract class ov1 extends FrameLayout {
         }
     }
 
-    public final void b(yc ycVar, FrameLayout.LayoutParams layoutParams) {
+    public final void b(zc zcVar, FrameLayout.LayoutParams layoutParams) {
         if (this.a == null) {
-            this.a = ycVar;
-            addView(ycVar, layoutParams);
+            this.a = zcVar;
+            addView(zcVar, layoutParams);
         }
     }
 
@@ -33,14 +33,14 @@ public abstract class ov1 extends FrameLayout {
     public void setEditMode(boolean z) {
         int i;
         this.c = z;
-        yc ycVar = this.a;
+        zc zcVar = this.a;
         int i2 = 0;
         if (z) {
             i = 8;
         } else {
             i = 0;
         }
-        ycVar.setVisibility(i);
+        zcVar.setVisibility(i);
         mv1 mv1Var = this.b;
         if (!z) {
             i2 = 8;

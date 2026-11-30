@@ -1,5 +1,5 @@
 package defpackage;
-public final class i90 extends f03 {
+public final class i90 extends g03 {
     public final j90 a;
     public final String b;
     public final String c;
@@ -14,8 +14,8 @@ public final class i90 extends f03 {
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof f03) {
-                i90 i90Var = (i90) ((f03) obj);
+            if (obj instanceof g03) {
+                i90 i90Var = (i90) ((g03) obj);
                 if (this.a.equals(i90Var.a) && this.b.equals(i90Var.b) && this.c.equals(i90Var.c) && this.d == i90Var.d) {
                     return true;
                 }
@@ -39,6 +39,6 @@ public final class i90 extends f03 {
         sb.append(", parameterValue=");
         sb.append(this.c);
         sb.append(", templateVersion=");
-        return uv6.p(sb, this.d, "}");
+        return uv6.q(sb, this.d, "}");
     }
 }

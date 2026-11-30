@@ -1,87 +1,222 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_aicompose;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.tgnet.tl.TL_chatlists;
-import org.telegram.tgnet.tl.TL_communities;
-import org.telegram.tgnet.tl.TL_feed;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
-public final class bkb implements Vector.TLDeserializer {
-    public final byte a;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import org.xml.sax.Attributes;
+import org.xml.sax.helpers.DefaultHandler;
+public final class bkb extends DefaultHandler {
+    public final HashMap E;
+    public boolean F;
+    public boolean G;
+    public StringBuilder H;
+    public boolean I;
+    public int J;
+    public ArrayList K;
+    public Canvas a;
+    public Bitmap b;
+    public final dkb c;
+    public final int d;
+    public final int e;
+    public float f;
+    public final Paint h;
+    public final RectF n;
+    public final RectF r;
+    public final Integer s;
+    public final float w;
+    public final int x;
+    public boolean y;
 
-    public bkb(byte b) {
-        this.a = b;
+    public bkb(int i, int i2, Integer num, boolean z, float f, int i3) {
+        this.f = 1.0f;
+        this.h = new Paint(1);
+        this.n = new RectF();
+        this.r = new RectF();
+        this.w = 1.0f;
+        this.y = false;
+        this.E = new HashMap();
+        this.I = false;
+        this.J = 0;
+        this.w = f;
+        this.d = i;
+        this.e = i2;
+        this.s = num;
+        this.x = i3;
+        if (z) {
+            this.c = new dkb();
+        }
+    }
+
+    public final void a(defpackage.gbb r2, java.lang.Integer r3, boolean r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bkb.a(gbb, java.lang.Integer, boolean):void");
+    }
+
+    public final boolean b(gbb gbbVar) {
+        if (!"none".equals(gbbVar.m("display"))) {
+            String m = gbbVar.m("fill");
+            if (m != null && m.startsWith("url(#")) {
+                m.substring(5, m.length() - 1);
+                return false;
+            }
+            Integer n = gbbVar.n("fill");
+            Paint paint = this.h;
+            if (n != null) {
+                a(gbbVar, n, true);
+                paint.setStyle(Paint.Style.FILL);
+                return true;
+            } else if (gbbVar.m("fill") == null && gbbVar.m("stroke") == null) {
+                paint.setStyle(Paint.Style.FILL);
+                Integer num = this.s;
+                if (num != null) {
+                    paint.setColor(num.intValue());
+                    return true;
+                }
+                paint.setColor(-16777216);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final boolean c(defpackage.gbb r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bkb.c(gbb):boolean");
     }
 
     @Override
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        switch (this.a) {
-            case 0:
-                return TL_account.Passkey.TLdeserialize(inputSerializedData, i, z);
-            case 1:
-                return TL_account.TL_businessWeeklyOpen.TLdeserialize(inputSerializedData, i, z);
-            case 2:
-                return TLRPC.EmojiStatus.TLdeserialize(inputSerializedData, i, z);
-            case 3:
-                return TLRPC.Theme.TLdeserialize(inputSerializedData, i, z);
-            case 4:
-                return TLRPC.WallPaper.TLdeserialize(inputSerializedData, i, z);
-            case 5:
-                return TL_account.WebDomainException.TLdeserialize(inputSerializedData, i, z);
-            case 6:
-                return TLRPC.ChatTheme.TLdeserialize(inputSerializedData, i, z);
-            case 7:
-                return TLRPC.TL_secureValue.TLdeserialize(inputSerializedData, i, z);
-            case 8:
-                return TLRPC.SecureValueError.TLdeserialize(inputSerializedData, i, z);
-            case 9:
-                return TLRPC.TL_authorization.TLdeserialize(inputSerializedData, i, z);
-            case 10:
-                return TL_account.TL_businessChatLink.TLdeserialize(inputSerializedData, i, z);
-            case 11:
-                return TL_account.TL_connectedBot.TLdeserialize(inputSerializedData, i, z);
-            case 12:
-                return TL_account.TL_contactBirthday.TLdeserialize(inputSerializedData, i, z);
-            case 13:
-                return TL_account.RequirementToContact.TLdeserialize(inputSerializedData, i, z);
-            case 14:
-                return TLRPC.PrivacyRule.TLdeserialize(inputSerializedData, i, z);
-            case 15:
-                return TLRPC.TL_webAuthorization.TLdeserialize(inputSerializedData, i, z);
-            case 16:
-                return TL_aicompose.AiComposeTone.TLdeserialize(inputSerializedData, i, z);
-            case 17:
-                return TLRPC.BotCommand.TLdeserialize(inputSerializedData, i, z);
-            case 18:
-                return TL_bots.botPreviewMedia.TLdeserialize(inputSerializedData, i, z);
-            case 19:
-                return TL_chatlists.TL_exportedChatlistInvite.TLdeserialize(inputSerializedData, i, z);
-            case 20:
-                return TL_communities.CommunityPeerRequest.TLdeserialize(inputSerializedData, i, z);
-            case 21:
-                return TL_feed.FeedItem.TLdeserialize(inputSerializedData, i, z);
-            case 22:
-                return TL_feed.InterestCategory.TLdeserialize(inputSerializedData, i, z);
-            case 23:
-                return TL_iv.PageBlock.TLdeserialize(inputSerializedData, i, z);
-            case 24:
-                return TLRPC.InputPhoto.TLdeserialize(inputSerializedData, i, z);
-            case 25:
-                return TL_keyboard.PageButton.TLdeserialize(inputSerializedData, i, z);
-            case 26:
-                return TL_iv.PageListItem.TLdeserialize(inputSerializedData, i, z);
-            case 27:
-                return TL_iv.PageListOrderedItem.TLdeserialize(inputSerializedData, i, z);
-            case 28:
-                return TL_iv.pageRelatedArticle.TLdeserialize(inputSerializedData, i, z);
-            default:
-                return TL_iv.pageTableRow.TLdeserialize(inputSerializedData, i, z);
+    public final void characters(char[] cArr, int i, int i2) {
+        StringBuilder sb = this.H;
+        if (sb != null) {
+            sb.append(cArr, i, i2);
         }
+    }
+
+    public final Bitmap d() {
+        return this.b;
+    }
+
+    public final List e() {
+        return this.K;
+    }
+
+    @Override
+    public final void endElement(String str, String str2, String str3) {
+        int indexOf;
+        if (this.I) {
+            int i = this.J - 1;
+            this.J = i;
+            if (i == 0) {
+                this.I = false;
+                return;
+            }
+            return;
+        }
+        str2.getClass();
+        char c = 65535;
+        switch (str2.hashCode()) {
+            case 103:
+                if (str2.equals("g")) {
+                    c = 0;
+                    break;
+                }
+                break;
+            case 3079438:
+                if (str2.equals("defs")) {
+                    c = 1;
+                    break;
+                }
+                break;
+            case 109780401:
+                if (str2.equals("style")) {
+                    c = 2;
+                    break;
+                }
+                break;
+            case 917656469:
+                if (str2.equals("clipPath")) {
+                    c = 3;
+                    break;
+                }
+                break;
+        }
+        switch (c) {
+            case 0:
+            case 1:
+            case 3:
+                this.G = false;
+                return;
+            case 2:
+                StringBuilder sb = this.H;
+                if (sb != null) {
+                    String[] split = sb.toString().split("\\}");
+                    for (int i2 = 0; i2 < split.length; i2++) {
+                        String replace = split[i2].trim().replace("\t", "").replace("\n", "");
+                        split[i2] = replace;
+                        if (replace.length() != 0 && split[i2].charAt(0) == '.' && (indexOf = split[i2].indexOf(123)) >= 0) {
+                            this.E.put(split[i2].substring(1, indexOf).trim(), new ckb(split[i2].substring(indexOf + 1)));
+                        }
+                    }
+                    this.H = null;
+                    return;
+                }
+                return;
+            default:
+                return;
+        }
+    }
+
+    public final void f() {
+        if (this.y) {
+            dkb dkbVar = this.c;
+            if (dkbVar != null) {
+                int[] iArr = dkb.u;
+                dkbVar.a.add(null);
+                return;
+            }
+            this.a.restore();
+        }
+    }
+
+    public final void g(Attributes attributes) {
+        boolean z;
+        String k = ekb.k("transform", attributes);
+        if (k != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.y = z;
+        if (z) {
+            Matrix n = ekb.n(k);
+            dkb dkbVar = this.c;
+            if (dkbVar != null) {
+                int[] iArr = dkb.u;
+                dkbVar.a.add(n);
+                return;
+            }
+            this.a.save();
+            this.a.concat(n);
+        }
+    }
+
+    @Override
+    public final void startElement(java.lang.String r27, java.lang.String r28, java.lang.String r29, org.xml.sax.Attributes r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bkb.startElement(java.lang.String, java.lang.String, java.lang.String, org.xml.sax.Attributes):void");
+    }
+
+    @Override
+    public final void endDocument() {
+    }
+
+    @Override
+    public final void startDocument() {
+    }
+
+    public bkb(int i, int i2, Integer num, boolean z) {
+        this(i, i2, num, z, 1.0f, 1);
     }
 }

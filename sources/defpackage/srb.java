@@ -1,83 +1,74 @@
 package defpackage;
 
-import android.text.TextUtils;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import org.json.JSONObject;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 public final class srb {
-    public final String a;
-    public final String b;
+    public String a = "";
+    public String b = "";
+    public String c = "";
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public boolean i;
+    public boolean j;
+    public float k;
+    public long l;
+    public long m;
+    public long n;
+    public boolean o;
+    public wrb p;
+    public vrb q;
+    public float r;
+    public ArrayList s;
+    public TLRPC.WallPaper t;
 
-    public srb(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public final void a() {
+        a.b.getSharedPreferences("themeconfig", 0).edit().remove(b()).commit();
+        tzc.e(this.a).delete();
+        tzc.e(this.b).delete();
     }
 
-    public static boolean a(srb srbVar, srb srbVar2) {
-        if (srbVar == srbVar2) {
-            return true;
+    public final String b() {
+        vrb vrbVar = this.q;
+        wrb wrbVar = this.p;
+        if (vrbVar != null) {
+            StringBuilder sb = new StringBuilder();
+            sb.append(wrbVar.a);
+            sb.append("_");
+            return jl9.k(sb, this.q.a, "_owp");
         }
-        if (srbVar != null && srbVar2 != null) {
-            return srbVar.equals(srbVar2);
-        }
-        return false;
+        return b00.k(new StringBuilder(), wrbVar.a, "_owp");
     }
 
-    public static srb c(TLRPC.ChatTheme chatTheme) {
-        if (chatTheme instanceof TLRPC.TL_chatTheme) {
-            return new srb(((TLRPC.TL_chatTheme) chatTheme).emoticon, null);
-        }
-        if (!(chatTheme instanceof TLRPC.TL_chatThemeUniqueGift)) {
-            return null;
-        }
-        return new srb(null, ((TLRPC.TL_chatThemeUniqueGift) chatTheme).gift.slug);
-    }
-
-    public static srb d(String str) {
-        return new srb(str, null);
-    }
-
-    public final boolean b() {
-        if (TextUtils.isEmpty(this.a) && TextUtils.isEmpty(this.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean equals(Object obj) {
-        String replace;
-        if (obj instanceof srb) {
-            srb srbVar = (srb) obj;
-            String str = null;
-            String str2 = this.a;
-            if (str2 == null) {
-                replace = null;
-            } else {
-                replace = str2.replace("️", "");
+    public final void c() {
+        try {
+            String b = b();
+            SharedPreferences.Editor edit = a.b.getSharedPreferences("themeconfig", 0).edit();
+            JSONObject jSONObject = new JSONObject();
+            jSONObject.put("wall", this.a);
+            jSONObject.put("owall", this.b);
+            jSONObject.put("pColor", this.d);
+            jSONObject.put("pGrColor", this.e);
+            jSONObject.put("pGrColor2", this.f);
+            jSONObject.put("pGrColor3", this.g);
+            jSONObject.put("pGrAngle", this.h);
+            String str = this.c;
+            if (str == null) {
+                str = "";
             }
-            String str3 = srbVar.a;
-            if (str3 != null) {
-                str = str3.replace("️", "");
-            }
-            if (TextUtils.equals(replace, str) && TextUtils.equals(this.b, srbVar.b)) {
-                return true;
-            }
-            return false;
+            jSONObject.put("wallSlug", str);
+            jSONObject.put("wBlur", this.i);
+            jSONObject.put("wMotion", this.j);
+            jSONObject.put("pIntensity", this.k);
+            edit.putString(b, jSONObject.toString());
+            edit.commit();
+        } catch (Throwable th) {
+            ed4.g(th, true);
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        String str = this.a;
-        if (str != null) {
-            i = str.replace("️", "").hashCode();
-        } else {
-            i = 0;
-        }
-        String str2 = this.b;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        }
-        return i ^ i2;
     }
 }

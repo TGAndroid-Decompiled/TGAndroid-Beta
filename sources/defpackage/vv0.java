@@ -17,7 +17,7 @@ public final class vv0 implements ValueAnimator.AnimatorUpdateListener {
         switch (b) {
             case 0:
                 xw0Var.S0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xw0Var.h();
+                xw0Var.i();
                 return;
             default:
                 xw0Var.F.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());

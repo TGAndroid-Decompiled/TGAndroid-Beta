@@ -1,8 +1,7 @@
 package defpackage;
-public final class iub {
-    public static final iub a = new Object();
-
-    public static eub a() {
-        return new eub(System.currentTimeMillis());
+public final class iub extends a77 {
+    @Override
+    public final boolean j5() {
+        return false;
     }
 }

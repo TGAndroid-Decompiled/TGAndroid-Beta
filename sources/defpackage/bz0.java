@@ -10,14 +10,14 @@ public final class bz0 {
     public final Object f;
     public final Object g;
 
-    public bz0(fnb fnbVar, int i, bz0 bz0Var, xe3 xe3Var, boolean z) {
+    public bz0(nob nobVar, int i, bz0 bz0Var, af3 af3Var, boolean z) {
         this.c = true;
         this.d = false;
-        this.e = fnbVar;
+        this.e = nobVar;
         this.b = i;
         this.a = z;
         this.f = bz0Var;
-        this.g = xe3Var;
+        this.g = af3Var;
     }
 
     public bz0(boolean z, int i, String str, String str2, MediaSessionCompat$Token mediaSessionCompat$Token, boolean z2, boolean z3) {

@@ -1,16 +1,16 @@
 package defpackage;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class x9d extends mmb {
-    public final lmb d;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class x9d implements bad, IInterface {
+    public final IBinder a;
 
-    public x9d(lmb lmbVar, j94[] j94VarArr, boolean z, int i) {
-        super(j94VarArr, z, i);
-        this.d = lmbVar;
+    public x9d(IBinder iBinder) {
+        this.a = iBinder;
     }
 
     @Override
-    public final void c(a15 a15Var, TaskCompletionSource taskCompletionSource) {
-        this.d.a.accept(a15Var, taskCompletionSource);
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

@@ -15,17 +15,17 @@ public class w41 {
     public boolean i;
     public float j;
 
-    public w41(zy7 zy7Var) {
+    public w41(g08 g08Var) {
         this.e = (byte) 0;
         this.h = 1.0f;
-        this.a = zy7Var;
+        this.a = g08Var;
         this.b = 1.5f;
         this.c = 1.0f;
         this.d = 2.0f;
     }
 
     public final float a(float f) {
-        return me4.A(1.0f, this.j, f, 1.0f - f) * this.h;
+        return se4.A(1.0f, this.j, f, 1.0f - f) * this.h;
     }
 
     public void b() {
@@ -61,7 +61,7 @@ public class w41 {
             boolean z2 = this.i;
             ValueAnimator valueAnimator2 = this.g;
             if (z2) {
-                valueAnimator2.setInterpolator(t43.f);
+                valueAnimator2.setInterpolator(v43.f);
                 this.g.setDuration(this.b * 60.0f);
                 this.g.setStartDelay(0L);
             } else {

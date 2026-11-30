@@ -2,77 +2,57 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.graphics.RectF;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class onb extends FrameLayout {
-    public static Paint d;
-    public final TextView a;
-    public int b;
-    public float c;
+public final class onb extends rqa {
+    public final cn3 m0;
+    public final trb n0;
+    public final mnb o0;
 
-    public onb(Context context) {
-        super(context);
-        int i;
-        int i2;
-        this.c = 1.0f;
-        if (d == null) {
-            d = new Paint(1);
-        }
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextColor(-14606047);
-        textView.setTextSize(1, 16.0f);
-        textView.setLines(1);
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        if (sc6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        textView.setGravity(i | 16);
-        textView.setPadding(0, 0, 0, gl.M(3.0f));
-        boolean z = sc6.a0;
-        int i3 = (z ? 5 : 3) | 48;
-        if (z) {
-            i2 = 21;
-        } else {
-            i2 = 57;
-        }
-        addView(textView, que.d(-1, -1.0f, i3, i2, 0.0f, z ? 57 : 21, 0.0f));
+    public onb(Context context, trb trbVar, mnb mnbVar) {
+        super(context, null);
+        this.n0 = trbVar;
+        this.o0 = mnbVar;
+        this.m0 = new cn3((byte) 8);
     }
 
     @Override
-    public float getAlpha() {
-        return this.c;
+    public final boolean O() {
+        return false;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int measuredWidth;
-        int i = this.b;
-        if (i != 0) {
-            d.setColor(i);
-            d.setAlpha((int) (this.c * 255.0f));
-            if (!sc6.a0) {
-                measuredWidth = gl.M(28.0f);
-            } else {
-                measuredWidth = getMeasuredWidth() - gl.M(28.0f);
-            }
-            canvas.drawCircle(measuredWidth, getMeasuredHeight() / 2, gl.M(10.0f), d);
+    public final boolean P() {
+        return false;
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.o0) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.save();
+            RectF rectF = hl.P;
+            rectF.set(0.0f, 0.0f, hl.M(45.0f), getHeight());
+            this.m0.r(canvas, rectF, 0, 1.0f);
+            canvas.restore();
+            canvas.restore();
+            return drawChild;
         }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final trb getResourceProvider() {
+        return this.n0;
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(50.0f), 1073741824));
-    }
-
-    @Override
-    public void setAlpha(float f) {
-        this.c = f;
-        invalidate();
+        super.onMeasure(i, i2);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(hl.q.x, 1073741824);
+        mnb mnbVar = this.o0;
+        mnbVar.measure(makeMeasureSpec, i2);
+        setMeasuredDimension(View.MeasureSpec.getSize(i), mnbVar.getMeasuredHeight() + hl.M(24.0f));
     }
 }

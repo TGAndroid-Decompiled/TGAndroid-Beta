@@ -15,9 +15,9 @@ public final class d32 implements Runnable {
         switch (b) {
             case 0:
                 if (f32Var.f != null) {
-                    f32Var.w = mqb.k(new StringBuilder("+"), f32Var.f.phone, d98.f());
+                    f32Var.w = irb.l(new StringBuilder("+"), f32Var.f.phone, ka8.f());
                     f32Var.s = f32Var.f;
-                    gl.d3(new d32(f32Var, (byte) 1));
+                    hl.d3(new d32(f32Var, (byte) 1));
                     return;
                 }
                 return;

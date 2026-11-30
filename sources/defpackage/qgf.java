@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class qgf {
+public final class qgf extends k8d implements gkf {
 }

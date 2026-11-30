@@ -14,12 +14,12 @@ public final class kj0 extends u40 {
         if (weakReference.get() != null && !((mj0) weakReference.get()).m && ((mj0) weakReference.get()).l) {
             mj0 mj0Var = (mj0) weakReference.get();
             qi0 qi0Var = new qi0(i, charSequence);
-            al7 al7Var = mj0Var.q;
-            if (al7Var == null) {
-                al7Var = new al7();
-                mj0Var.q = al7Var;
+            cm7 cm7Var = mj0Var.q;
+            if (cm7Var == null) {
+                cm7Var = new cm7();
+                mj0Var.q = cm7Var;
             }
-            mj0.f(al7Var, qi0Var);
+            mj0.f(cm7Var, qi0Var);
         }
     }
 
@@ -31,18 +31,18 @@ public final class kj0 extends u40 {
             if (gj0Var.b == -1) {
                 hj0 hj0Var = gj0Var.a;
                 int c = ((mj0) weakReference.get()).c();
-                if ((c & 32767) != 0 && !kud.b(c)) {
+                if ((c & 32767) != 0 && !axd.b(c)) {
                     i = 2;
                 }
                 gj0Var = new gj0(hj0Var, i);
             }
             mj0 mj0Var = (mj0) weakReference.get();
-            al7 al7Var = mj0Var.p;
-            if (al7Var == null) {
-                al7Var = new al7();
-                mj0Var.p = al7Var;
+            cm7 cm7Var = mj0Var.p;
+            if (cm7Var == null) {
+                cm7Var = new cm7();
+                mj0Var.p = cm7Var;
             }
-            mj0.f(al7Var, gj0Var);
+            mj0.f(cm7Var, gj0Var);
         }
     }
 }

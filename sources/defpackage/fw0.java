@@ -22,28 +22,28 @@ public final class fw0 implements RequestDelegate {
         int i = this.b;
         switch (b) {
             case 0:
-                gl.d3(new gw0(i, (byte) 0));
+                hl.d3(new gw0(i, (byte) 0));
                 return;
             case 1:
                 String str = LaunchActivity.C1;
-                gl.d3(new d26(tLObject, i, (byte) 1));
+                hl.d3(new g36(tLObject, i, (byte) 1));
                 return;
             case 2:
                 String str2 = LaunchActivity.C1;
-                gl.d3(new d26(tLObject, i, (byte) 0));
+                hl.d3(new g36(tLObject, i, (byte) 0));
                 return;
             case 3:
                 OpusDred.lambda$download$8(i, tLObject, tL_error);
                 return;
             case 4:
-                gl.d3(new d26(i, tLObject));
+                hl.d3(new g36(i, tLObject));
                 return;
             case 5:
-                VoIPGroupNotification.lambda$decline$3(i, tLObject, tL_error);
+                VoIPGroupNotification.a(i, tLObject, tL_error);
                 return;
             case 6:
                 if (tLObject instanceof TLRPC.TL_updates) {
-                    ce7.s1(i).Y3((TLRPC.TL_updates) tLObject, false);
+                    ef7.s1(i).Y3((TLRPC.TL_updates) tLObject, false);
                     return;
                 }
                 return;

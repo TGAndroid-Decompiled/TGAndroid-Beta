@@ -1,37 +1,20 @@
 package defpackage;
 
-import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
-import java.util.concurrent.Callable;
-public final class xma implements Callable {
-    public final byte a = 0;
-    public final Object b;
-    public final Object c;
+import android.content.Context;
+public final class xma {
+    public final int a;
+    public final int b;
+    public final wma c;
+    public final vma d;
+    public final yma e;
 
-    public xma(wh7 wh7Var, ir5 ir5Var) {
-        this.b = wh7Var;
-        this.c = ir5Var;
-    }
-
-    @Override
-    public final Object call() {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                return (zma) ((ShortcutInfoCompatSaverImpl) obj).b.get((String) obj2);
-            default:
-                int i = x6f.a;
-                w9f.O3();
-                int i2 = s9f.a;
-                w9f.O3();
-                int i3 = x6f.a;
-                return ((wh7) obj2).b.e((ir5) obj);
-        }
-    }
-
-    public xma(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, String str) {
-        this.c = shortcutInfoCompatSaverImpl;
-        this.b = str;
+    public xma(yma ymaVar, Context context, int i) {
+        this.e = ymaVar;
+        this.b = i;
+        int i2 = ymaVar.o2;
+        ymaVar.o2 = i2 + 1;
+        this.a = (i2 & 65535) | 65536;
+        this.c = new wma(this, context, i);
+        this.d = new vma(ymaVar, context, i, false);
     }
 }

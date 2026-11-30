@@ -9,9 +9,9 @@ import android.webkit.CookieManager;
 import android.widget.FrameLayout;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
-public final class j extends FrameLayout implements pob {
+public final class j extends FrameLayout implements xpb {
     public final i a;
-    public final e1d b;
+    public final w2d b;
     public bw c;
     public bw d;
     public int e;
@@ -30,9 +30,9 @@ public final class j extends FrameLayout implements pob {
         this.x = dxVar;
         setWillNotDraw(false);
         if (Looper.myLooper() == Looper.getMainLooper()) {
-            e1d e1dVar = new e1d(activity, false, new qu(this));
-            this.b = e1dVar;
-            addView(e1dVar);
+            w2d w2dVar = new w2d(activity, false, new qu(this));
+            this.b = w2dVar;
+            addView(w2dVar);
             oVar.O.add(this);
             i iVar = new i(this, activity);
             this.a = iVar;
@@ -62,13 +62,13 @@ public final class j extends FrameLayout implements pob {
                     iVar.destroy();
                 }
             } catch (Exception e) {
-                yc4.g(e, true);
+                ed4.g(e, true);
             }
         }
         this.w = null;
-        e1d e1dVar = this.b;
-        if (e1dVar != null) {
-            e1dVar.b();
+        w2d w2dVar = this.b;
+        if (w2dVar != null) {
+            w2dVar.b();
         }
     }
 
@@ -89,11 +89,11 @@ public final class j extends FrameLayout implements pob {
         super.onAttachedToWindow();
         bw bwVar = this.c;
         if (bwVar != null) {
-            bwVar.i(this);
+            bwVar.k(this);
         }
         bw bwVar2 = this.d;
         if (bwVar2 != null) {
-            bwVar2.i(this);
+            bwVar2.k(this);
         }
     }
 
@@ -105,11 +105,11 @@ public final class j extends FrameLayout implements pob {
         }
         bw bwVar = this.c;
         if (bwVar != null) {
-            bwVar.f(this);
+            bwVar.h(this);
         }
         bw bwVar2 = this.d;
         if (bwVar2 != null) {
-            bwVar2.f(this);
+            bwVar2.h(this);
         }
     }
 
@@ -141,7 +141,7 @@ public final class j extends FrameLayout implements pob {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(sc6.M0(2131754863, null));
+        StringBuilder sb = new StringBuilder(xd6.M0(2131754863, null));
         if (this.c != null) {
             sb.append(", ");
             sb.append(this.c.d.getText());
@@ -160,10 +160,10 @@ public final class j extends FrameLayout implements pob {
             int i5 = this.n;
             iVar.layout(i5, 0, iVar.getMeasuredWidth() + i5, iVar.getMeasuredHeight());
         }
-        e1d e1dVar = this.b;
-        if (e1dVar != null && e1dVar.getParent() == this) {
+        w2d w2dVar = this.b;
+        if (w2dVar != null && w2dVar.getParent() == this) {
             int i6 = this.n;
-            e1dVar.layout(i6, 0, e1dVar.getMeasuredWidth() + i6, e1dVar.getMeasuredHeight());
+            w2dVar.layout(i6, 0, w2dVar.getMeasuredWidth() + i6, w2dVar.getMeasuredHeight());
         }
     }
 

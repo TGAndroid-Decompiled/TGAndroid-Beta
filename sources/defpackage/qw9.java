@@ -1,115 +1,81 @@
 package defpackage;
 
-import android.content.Context;
-import android.database.sqlite.SQLiteDatabase;
-import android.database.sqlite.SQLiteOpenHelper;
-import java.util.Arrays;
-import java.util.List;
-public final class qw9 extends SQLiteOpenHelper {
-    public static final String c = "INSERT INTO global_log_event_state VALUES (" + System.currentTimeMillis() + ")";
-    public static final byte d = 7;
-    public static final List e = Arrays.asList(new pw9((byte) 0), new pw9((byte) 1), new pw9((byte) 2), new pw9((byte) 3), new pw9((byte) 4), new pw9((byte) 5), new pw9((byte) 6));
-    public final int a;
-    public boolean b;
+import java.nio.ByteBuffer;
+public final class qw9 extends h2 {
+    public static final yj3 n;
+    public static final yj3 r;
+    public static final yj3 s;
+    public static final yj3 w;
+    public long e;
+    public long[] f;
+    public int h;
 
-    public qw9(int i, Context context, String str) {
-        super(context, str, (SQLiteDatabase.CursorFactory) null, i);
-        this.b = false;
-        this.a = i;
+    static {
+        f94 f94Var = new f94(qw9.class, "SampleSizeBox.java");
+        n = f94Var.e(f94Var.d("getSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
+        f94Var.e(f94Var.d("setSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "long", "sampleSize", "void"));
+        f94Var.e(f94Var.d("getSampleSizeAtIndex", "com.coremedia.iso.boxes.SampleSizeBox", "int", "index", "long"));
+        r = f94Var.e(f94Var.d("getSampleCount", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
+        f94Var.e(f94Var.d("getSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "[J"));
+        s = f94Var.e(f94Var.d("setSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "[J", "sampleSizes", "void"));
+        w = f94Var.e(f94Var.d("toString", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "java.lang.String"));
     }
 
-    public static void a(SQLiteDatabase sQLiteDatabase, int i, int i2) {
-        List list = e;
-        if (i2 <= list.size()) {
-            while (i < i2) {
-                switch (((pw9) list.get(i)).a) {
-                    case 0:
-                        sQLiteDatabase.execSQL("CREATE TABLE events (_id INTEGER PRIMARY KEY, context_id INTEGER NOT NULL, transport_name TEXT NOT NULL, timestamp_ms INTEGER NOT NULL, uptime_ms INTEGER NOT NULL, payload BLOB NOT NULL, code INTEGER, num_attempts INTEGER NOT NULL,FOREIGN KEY (context_id) REFERENCES transport_contexts(_id) ON DELETE CASCADE)");
-                        sQLiteDatabase.execSQL("CREATE TABLE event_metadata (_id INTEGER PRIMARY KEY, event_id INTEGER NOT NULL, name TEXT NOT NULL, value TEXT NOT NULL,FOREIGN KEY (event_id) REFERENCES events(_id) ON DELETE CASCADE)");
-                        sQLiteDatabase.execSQL("CREATE TABLE transport_contexts (_id INTEGER PRIMARY KEY, backend_name TEXT NOT NULL, priority INTEGER NOT NULL, next_request_ms INTEGER NOT NULL)");
-                        sQLiteDatabase.execSQL("CREATE INDEX events_backend_id on events(context_id)");
-                        sQLiteDatabase.execSQL("CREATE UNIQUE INDEX contexts_backend_priority on transport_contexts(backend_name, priority)");
-                        break;
-                    case 1:
-                        sQLiteDatabase.execSQL("ALTER TABLE transport_contexts ADD COLUMN extras BLOB");
-                        sQLiteDatabase.execSQL("CREATE UNIQUE INDEX contexts_backend_priority_extras on transport_contexts(backend_name, priority, extras)");
-                        sQLiteDatabase.execSQL("DROP INDEX contexts_backend_priority");
-                        break;
-                    case 2:
-                        sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN payload_encoding TEXT");
-                        break;
-                    case 3:
-                        sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN inline BOOLEAN NOT NULL DEFAULT 1");
-                        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS event_payloads");
-                        sQLiteDatabase.execSQL("CREATE TABLE event_payloads (sequence_num INTEGER NOT NULL, event_id INTEGER NOT NULL, bytes BLOB NOT NULL,FOREIGN KEY (event_id) REFERENCES events(_id) ON DELETE CASCADE,PRIMARY KEY (sequence_num, event_id))");
-                        break;
-                    case 4:
-                        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS log_event_dropped");
-                        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS global_log_event_state");
-                        sQLiteDatabase.execSQL("CREATE TABLE log_event_dropped (log_source VARCHAR(45) NOT NULL,reason INTEGER NOT NULL,events_dropped_count BIGINT NOT NULL,PRIMARY KEY(log_source, reason))");
-                        sQLiteDatabase.execSQL("CREATE TABLE global_log_event_state (last_metrics_upload_ms BIGINT PRIMARY KEY)");
-                        sQLiteDatabase.execSQL(c);
-                        break;
-                    case 5:
-                        sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN product_id INTEGER");
-                        break;
-                    default:
-                        sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN pseudonymous_id TEXT");
-                        sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN experiment_ids_clear_blob BLOB");
-                        sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN experiment_ids_encrypted_blob BLOB");
-                        break;
-                }
-                i++;
+    @Override
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        this.e = tue.g(byteBuffer);
+        int a = zzd.a(tue.g(byteBuffer));
+        this.h = a;
+        if (this.e == 0) {
+            this.f = new long[a];
+            for (int i = 0; i < this.h; i++) {
+                this.f[i] = tue.g(byteBuffer);
+            }
+        }
+    }
+
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt((int) this.e);
+        if (this.e == 0) {
+            byteBuffer.putInt(this.f.length);
+            long[] jArr = this.f;
+            for (long j : jArr) {
+                byteBuffer.putInt((int) j);
             }
             return;
         }
-        StringBuilder p = ks2.p("Migration from ", i, " to ", i2, " was requested, but cannot be performed. Only ");
-        p.append(list.size());
-        p.append(" migrations are provided");
-        throw new IllegalArgumentException(p.toString());
+        byteBuffer.putInt(this.h);
     }
 
     @Override
-    public final void onConfigure(SQLiteDatabase sQLiteDatabase) {
-        this.b = true;
-        sQLiteDatabase.rawQuery("PRAGMA busy_timeout=0;", new String[0]).close();
-        sQLiteDatabase.setForeignKeyConstraintsEnabled(true);
-    }
-
-    @Override
-    public final void onCreate(SQLiteDatabase sQLiteDatabase) {
-        if (!this.b) {
-            onConfigure(sQLiteDatabase);
+    public final long getContentSize() {
+        int i;
+        if (this.e == 0) {
+            i = this.f.length << 2;
+        } else {
+            i = 0;
         }
-        a(sQLiteDatabase, 0, this.a);
+        return i + 12;
     }
 
-    @Override
-    public final void onDowngrade(SQLiteDatabase sQLiteDatabase, int i, int i2) {
-        sQLiteDatabase.execSQL("DROP TABLE events");
-        sQLiteDatabase.execSQL("DROP TABLE event_metadata");
-        sQLiteDatabase.execSQL("DROP TABLE transport_contexts");
-        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS event_payloads");
-        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS log_event_dropped");
-        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS global_log_event_state");
-        if (!this.b) {
-            onConfigure(sQLiteDatabase);
+    public final String toString() {
+        int length;
+        a3d b = f94.b(w, this, this);
+        qf9.a().getClass();
+        qf9.b(b);
+        StringBuilder sb = new StringBuilder("SampleSizeBox[sampleSize=");
+        dp1.r(f94.b(n, this, this));
+        sb.append(this.e);
+        sb.append(";sampleCount=");
+        dp1.r(f94.b(r, this, this));
+        if (this.e > 0) {
+            length = this.h;
+        } else {
+            length = this.f.length;
         }
-        a(sQLiteDatabase, 0, i2);
-    }
-
-    @Override
-    public final void onOpen(SQLiteDatabase sQLiteDatabase) {
-        if (!this.b) {
-            onConfigure(sQLiteDatabase);
-        }
-    }
-
-    @Override
-    public final void onUpgrade(SQLiteDatabase sQLiteDatabase, int i, int i2) {
-        if (!this.b) {
-            onConfigure(sQLiteDatabase);
-        }
-        a(sQLiteDatabase, i, i2);
+        return uv6.q(sb, length, "]");
     }
 }

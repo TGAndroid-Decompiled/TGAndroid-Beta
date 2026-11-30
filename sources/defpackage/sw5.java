@@ -1,22 +1,15 @@
 package defpackage;
-public final class sw5 extends rt4 implements ht4 {
-    public static final sw5 a = new rt4(3, tw5.class, "registerSelectForOnJoin", "registerSelectForOnJoin(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
+public final class sw5 extends v2 {
+    public static final sw5 e = new sw5(new Object[0]);
+    public final Object[] d;
+
+    public sw5(Object[] objArr) {
+        super(objArr.length, 0);
+        this.d = objArr;
+    }
 
     @Override
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        Object v;
-        tw5 tw5Var = (tw5) obj;
-        if (obj2 == null) {
-            int i = tw5.c;
-            do {
-                v = tw5Var.v();
-                if (!(v instanceof gq5)) {
-                    throw null;
-                }
-            } while (tw5Var.K(v) < 0);
-            dte.c(tw5Var, true, new ze6());
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object a(int i) {
+        return this.d[i];
     }
 }

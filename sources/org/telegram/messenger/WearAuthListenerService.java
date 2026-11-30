@@ -9,13 +9,13 @@ import android.util.Log;
 public class WearAuthListenerService extends Service implements qg1 {
     public static final int r = 0;
     public ComponentName a;
-    public iaf b;
-    public ucd c;
+    public acf b;
+    public med c;
     public Intent d;
     public Looper e;
     public boolean h;
     public final Object f = new Object();
-    public final pjd n = new pjd(new Object());
+    public final hld n = new hld(new Object());
 
     @Override
     public final android.os.IBinder onBind(android.content.Intent r4) {
@@ -36,11 +36,11 @@ public class WearAuthListenerService extends Service implements qg1 {
             looper = handlerThread.getLooper();
             this.e = looper;
         }
-        this.b = new iaf(this, looper);
+        this.b = new acf(this, looper);
         Intent intent = new Intent("com.google.android.gms.wearable.BIND_LISTENER");
         this.d = intent;
         intent.setComponent(this.a);
-        this.c = new ucd(this);
+        this.c = new med(this);
     }
 
     @Override
@@ -50,10 +50,10 @@ public class WearAuthListenerService extends Service implements qg1 {
         }
         synchronized (this.f) {
             this.h = true;
-            iaf iafVar = this.b;
-            if (iafVar != null) {
-                iafVar.getLooper().quit();
-                iafVar.a("quit");
+            acf acfVar = this.b;
+            if (acfVar != null) {
+                acfVar.getLooper().quit();
+                acfVar.a("quit");
             } else {
                 throw new IllegalStateException("onDestroy: mServiceHandler not set, did you override onCreate() but forget to call super.onCreate()? component=".concat(String.valueOf(this.a)));
             }
@@ -62,18 +62,18 @@ public class WearAuthListenerService extends Service implements qg1 {
     }
 
     @Override
-    public final void a(cmd cmdVar) {
+    public final void a(und undVar) {
     }
 
     @Override
-    public final void b(cmd cmdVar) {
+    public final void b(und undVar) {
     }
 
     @Override
-    public final void c(cmd cmdVar) {
+    public final void c(und undVar) {
     }
 
     @Override
-    public final void d(cmd cmdVar) {
+    public final void d(und undVar) {
     }
 }

@@ -24,19 +24,19 @@ public final class q3 extends AbstractCollection {
                 ((r3) obj).b();
                 return;
             case 1:
-                ((pk7) obj).b();
+                ((rl7) obj).b();
                 return;
             case 2:
-                ((up2) obj).clear();
+                ((vp2) obj).clear();
                 return;
             case 3:
                 ((AbstractMap) obj).clear();
                 return;
             case 4:
-                ((up2) obj).clear();
+                ((vp2) obj).clear();
                 return;
             case 5:
-                ((up2) obj).clear();
+                ((vp2) obj).clear();
                 return;
             case 6:
                 ((e3) obj).clear();
@@ -65,7 +65,7 @@ public final class q3 extends AbstractCollection {
                 }
                 return true;
             case 1:
-                return ((pk7) obj2).c(obj);
+                return ((rl7) obj2).c(obj);
             case 2:
             case 4:
             case 5:
@@ -104,34 +104,34 @@ public final class q3 extends AbstractCollection {
             case 0:
                 return ((r3) obj).h();
             case 1:
-                return new b3((pk7) obj, (byte) 0);
+                return new b3((rl7) obj, (byte) 0);
             case 2:
-                up2 up2Var = (up2) obj;
-                Map d = up2Var.d();
+                vp2 vp2Var = (vp2) obj;
+                Map d = vp2Var.d();
                 if (d != null) {
                     return d.values().iterator();
                 }
-                return new qp2(up2Var, (byte) 2);
+                return new rp2(vp2Var, (byte) 2);
             case 3:
-                return new o5c(((AbstractMap) obj).entrySet().iterator());
+                return new v6c(((AbstractMap) obj).entrySet().iterator());
             case 4:
-                up2 up2Var2 = (up2) obj;
-                Map m = up2Var2.m();
+                vp2 vp2Var2 = (vp2) obj;
+                Map m = vp2Var2.m();
                 if (m != null) {
                     return m.values().iterator();
                 }
-                return new jdd(up2Var2, (byte) 2);
+                return new bfd(vp2Var2, (byte) 2);
             case 5:
-                up2 up2Var3 = (up2) obj;
-                Map n = up2Var3.n();
+                vp2 vp2Var3 = (vp2) obj;
+                Map n = vp2Var3.n();
                 if (n != null) {
                     return n.values().iterator();
                 }
-                return new zfd(up2Var3, (byte) 2);
+                return new rhd(vp2Var3, (byte) 2);
             case 6:
-                return new tjd(((e3) obj).entrySet().iterator(), (byte) 0);
+                return new lld(((e3) obj).entrySet().iterator(), (byte) 0);
             default:
-                return new tjd(((e3) obj).entrySet().iterator(), (byte) 1);
+                return new lld(((e3) obj).entrySet().iterator(), (byte) 1);
         }
     }
 
@@ -152,7 +152,7 @@ public final class q3 extends AbstractCollection {
                     return super.remove(obj);
                 } catch (UnsupportedOperationException unused) {
                     for (Map.Entry entry2 : abstractMap.entrySet()) {
-                        if (sxe.a(obj, entry2.getValue())) {
+                        if (mze.a(obj, entry2.getValue())) {
                             abstractMap.remove(entry2.getKey());
                             return true;
                         }
@@ -165,7 +165,7 @@ public final class q3 extends AbstractCollection {
                     return super.remove(obj);
                 } catch (UnsupportedOperationException unused2) {
                     for (Map.Entry entry3 : e3Var.entrySet()) {
-                        if (c9f.a(obj, entry3.getValue())) {
+                        if (vaf.a(obj, entry3.getValue())) {
                             e3Var.remove(entry3.getKey());
                             return true;
                         }
@@ -178,7 +178,7 @@ public final class q3 extends AbstractCollection {
                     return super.remove(obj);
                 } catch (UnsupportedOperationException unused3) {
                     for (Map.Entry entry4 : e3Var2.entrySet()) {
-                        if (qbf.a(obj, entry4.getValue())) {
+                        if (kdf.a(obj, entry4.getValue())) {
                             e3Var2.remove(entry4.getKey());
                             return true;
                         }
@@ -227,7 +227,7 @@ public final class q3 extends AbstractCollection {
                             hashSet2.add(entry2.getKey());
                         }
                     }
-                    return ((ipf) e3Var.e).b().removeAll(hashSet2);
+                    return ((arf) e3Var.e).b().removeAll(hashSet2);
                 }
             case 7:
                 e3 e3Var2 = (e3) obj;
@@ -243,7 +243,7 @@ public final class q3 extends AbstractCollection {
                             hashSet3.add(entry3.getKey());
                         }
                     }
-                    return ((zed) e3Var2.e).b().removeAll(hashSet3);
+                    return ((rgd) e3Var2.e).b().removeAll(hashSet3);
                 }
         }
     }
@@ -285,7 +285,7 @@ public final class q3 extends AbstractCollection {
                             hashSet2.add(entry2.getKey());
                         }
                     }
-                    return ((ipf) e3Var.e).b().retainAll(hashSet2);
+                    return ((arf) e3Var.e).b().retainAll(hashSet2);
                 }
             case 7:
                 e3 e3Var2 = (e3) obj;
@@ -301,7 +301,7 @@ public final class q3 extends AbstractCollection {
                             hashSet3.add(entry3.getKey());
                         }
                     }
-                    return ((zed) e3Var2.e).b().retainAll(hashSet3);
+                    return ((rgd) e3Var2.e).b().retainAll(hashSet3);
                 }
         }
     }
@@ -314,15 +314,15 @@ public final class q3 extends AbstractCollection {
             case 0:
                 return ((r3) obj).l();
             case 1:
-                return ((pk7) obj).f;
+                return ((rl7) obj).f;
             case 2:
-                return ((up2) obj).size();
+                return ((vp2) obj).size();
             case 3:
                 return ((AbstractMap) obj).size();
             case 4:
-                return ((up2) obj).size();
+                return ((vp2) obj).size();
             case 5:
-                return ((up2) obj).size();
+                return ((vp2) obj).size();
             case 6:
                 return ((e3) obj).size();
             default:

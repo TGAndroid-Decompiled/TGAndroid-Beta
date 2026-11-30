@@ -2,50 +2,145 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.view.View;
-public final class ny2 extends View {
-    public final my2 a;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+public final class ny2 extends Drawable {
+    public final byte a = 0;
+    public final TextPaint b;
+    public String c;
+    public final RectF d;
+    public float e;
+    public final Paint f;
+    public final Object g;
 
-    public ny2(Context context, kqb kqbVar) {
-        super(context);
-        setVisibility(8);
-        my2 my2Var = new my2(this, true, kqbVar);
-        this.a = my2Var;
-        my2Var.F = true;
+    public ny2(vu9 vu9Var) {
+        this.g = vu9Var;
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        this.f = new Paint(1);
+        String M0 = xd6.M0(2131743118, null);
+        this.c = M0;
+        this.d = new RectF();
+        textPaint.setTextSize(hl.M(11.0f));
+        textPaint.setTypeface(hl.o());
+        textPaint.setColor(-1);
+        this.e = textPaint.measureText(M0);
     }
 
-    public float getEnterProgress() {
-        int i;
-        my2 my2Var = this.a;
-        float f = my2Var.l;
-        if (f != 1.0f && ((i = my2Var.c) == 0 || i == 1)) {
-            if (i == 0) {
-                return f;
-            }
-            return 1.0f - f;
-        } else if (my2Var.h != 0) {
-            return 1.0f;
-        } else {
-            return 0.0f;
+    @Override
+    public final void draw(Canvas canvas) {
+        byte b = this.a;
+        TextPaint textPaint = this.b;
+        Object obj = this.g;
+        Paint paint = this.f;
+        RectF rectF = this.d;
+        switch (b) {
+            case 0:
+                Rect bounds = getBounds();
+                rectF.set(bounds.left, bounds.top, bounds.right, bounds.bottom);
+                canvas.drawRoundRect(rectF, hl.M(12.0f), hl.M(12.0f), (TextPaint) paint);
+                Drawable drawable = (Drawable) obj;
+                drawable.setBounds(hl.M(2.0f) + bounds.left, hl.M(1.0f) + bounds.top, drawable.getIntrinsicWidth() + hl.M(2.0f) + bounds.left, drawable.getIntrinsicHeight() + hl.M(1.0f) + getBounds().top);
+                drawable.draw(canvas);
+                String str = this.c;
+                if (str != null) {
+                    canvas.drawText(str, hl.M(16.5f) + bounds.left, hl.M(13.0f) + bounds.top, textPaint);
+                    return;
+                }
+                return;
+            default:
+                Rect bounds2 = getBounds();
+                int i = bounds2.left;
+                int M = hl.M(6.0f) + bounds2.left;
+                float f = this.e;
+                rectF.set(hl.M(6.0f) + i, bounds2.top, jl9.v(16.0f, (int) Math.ceil(f), M), bounds2.bottom);
+                vu9 vu9Var = (vu9) obj;
+                paint.setColor(fn2.f(vu9Var.x0, -12761513, -1163700));
+                canvas.drawRoundRect(rectF, hl.M(9.0f), hl.M(9.0f), paint);
+                Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
+                canvas.drawText(this.c, rectF.centerX() - (f / 2.0f), ls2.B(fontMetrics.ascent, fontMetrics.descent, 2.0f, rectF.centerY()), textPaint);
+                if (vu9Var.w0) {
+                    paint.setColor(-1163700);
+                    canvas.drawCircle(rectF.right + hl.M(10.0f), rectF.centerY(), hl.M(4.0f), paint);
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        this.a.a(canvas);
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 0:
+                return hl.M(18.0f);
+            default:
+                return hl.M(18.0f);
+        }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.d(getMeasuredHeight(), getMeasuredWidth());
+    public final int getIntrinsicWidth() {
+        int i;
+        switch (this.a) {
+            case 0:
+                return (int) (hl.M(23.0f) + this.e);
+            default:
+                int v = jl9.v(16.0f, (int) Math.ceil(this.e), hl.M(6.0f));
+                if (((vu9) this.g).w0) {
+                    i = hl.M(14.0f);
+                } else {
+                    i = 0;
+                }
+                return v + i;
+        }
     }
 
-    public void setGravity(int i) {
-        this.a.z = i;
+    @Override
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+                return -1;
+            default:
+                return -3;
+        }
     }
 
-    public void setReverse(boolean z) {
-        this.a.C = z;
+    @Override
+    public final void setAlpha(int i) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void b(int i) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
+    }
+
+    private final void d(ColorFilter colorFilter) {
+    }
+
+    public ny2(Context context) {
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        this.f = textPaint2;
+        this.d = new RectF();
+        textPaint.setColor(-1);
+        textPaint.setTypeface(hl.o());
+        textPaint.setTextSize(hl.M(12.0f));
+        textPaint2.setColor(-6915073);
+        this.g = context.getDrawable(2131231935);
     }
 }

@@ -1,17 +1,28 @@
 package defpackage;
-public final class o6f implements us7 {
-    public static final o6f a = new Object();
 
-    static {
-        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)));
+import java.util.concurrent.Callable;
+public final class o6f implements Callable {
+    public final byte a;
+    public final ena b;
+
+    public o6f(ena enaVar, byte b) {
+        this.a = b;
+        this.b = enaVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
+    public final Object call() {
+        switch (this.a) {
+            case 0:
+                return this.b.a();
+            case 1:
+                return this.b.a();
+            case 2:
+                return this.b.a();
+            case 3:
+                return this.b.a();
+            default:
+                return this.b.a();
         }
-        throw new ClassCastException();
     }
 }

@@ -1,18 +1,16 @@
 package defpackage;
-public final class v5c extends ic3 {
-    public final i6c F;
+public interface v5c {
+    void a(long j, int i, int i2, int i3, u5c u5cVar);
 
-    public v5c(i6c i6cVar) {
-        this.F = i6cVar;
-    }
+    void b(i18 i18Var, int i, int i2);
 
-    @Override
-    public final void O() {
-        this.F.b.invalidate();
-    }
+    int c(l73 l73Var, int i, boolean z);
 
-    @Override
-    public final void P(na9 na9Var) {
-        this.F.b.invalidate();
-    }
+    void d(long j);
+
+    void e(int i, i18 i18Var);
+
+    int f(l73 l73Var, int i, boolean z);
+
+    void g(np4 np4Var);
 }

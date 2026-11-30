@@ -1,48 +1,97 @@
 package defpackage;
-public final class tdd implements wed {
-    public final byte a;
 
-    public tdd(int i) {
-        this.a = i;
+import android.app.Activity;
+import android.app.Fragment;
+import android.content.Intent;
+import android.os.Bundle;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.Map;
+import java.util.WeakHashMap;
+public final class tdd extends Fragment implements l56 {
+    public static final WeakHashMap b = new WeakHashMap();
+    public final zh8 a = new zh8();
+
+    @Override
+    public final void a(String str, h56 h56Var) {
+        this.a.a(str, h56Var);
     }
 
     @Override
-    public final Class annotationType() {
-        return wed.class;
+    public final h56 b(Class cls, String str) {
+        return (h56) cls.cast(((Map) this.a.b).get(str));
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof wed) {
-                wed wedVar = (wed) obj;
-                if (this.a == wedVar.zza() && oed.a.equals(wedVar.zzb())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        super.dump(str, fileDescriptor, printWriter, strArr);
+        for (h56 h56Var : ((Map) this.a.b).values()) {
+            h56Var.dump(str, fileDescriptor, printWriter, strArr);
         }
-        return true;
     }
 
     @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (oed.a.hashCode() ^ 2041407134);
+    public final Activity e() {
+        return getActivity();
     }
 
     @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + oed.a + ')';
+    public final void onActivityResult(int i, int i2, Intent intent) {
+        super.onActivityResult(i, i2, intent);
+        for (h56 h56Var : ((Map) this.a.b).values()) {
+            h56Var.onActivityResult(i, i2, intent);
+        }
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        this.a.b(bundle);
     }
 
     @Override
-    public final oed zzb() {
-        return oed.a;
+    public final void onDestroy() {
+        super.onDestroy();
+        zh8 zh8Var = this.a;
+        zh8Var.a = (byte) 5;
+        for (h56 h56Var : ((Map) zh8Var.b).values()) {
+            h56Var.onDestroy();
+        }
+    }
+
+    @Override
+    public final void onResume() {
+        super.onResume();
+        zh8 zh8Var = this.a;
+        zh8Var.a = (byte) 3;
+        for (h56 h56Var : ((Map) zh8Var.b).values()) {
+            h56Var.onResume();
+        }
+    }
+
+    @Override
+    public final void onSaveInstanceState(Bundle bundle) {
+        super.onSaveInstanceState(bundle);
+        this.a.c(bundle);
+    }
+
+    @Override
+    public final void onStart() {
+        super.onStart();
+        zh8 zh8Var = this.a;
+        zh8Var.a = (byte) 2;
+        for (h56 h56Var : ((Map) zh8Var.b).values()) {
+            h56Var.onStart();
+        }
+    }
+
+    @Override
+    public final void onStop() {
+        super.onStop();
+        zh8 zh8Var = this.a;
+        zh8Var.a = (byte) 4;
+        for (h56 h56Var : ((Map) zh8Var.b).values()) {
+            h56Var.onStop();
+        }
     }
 }

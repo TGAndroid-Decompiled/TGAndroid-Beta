@@ -1,43 +1,43 @@
 package defpackage;
-public abstract class wp4 implements o4c {
-    public final o4c a;
 
-    public wp4(o4c o4cVar) {
-        this.a = o4cVar;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewParent;
+public final class wp4 implements Runnable {
+    public final byte a;
+    public final xp4 b;
+
+    public wp4(xp4 xp4Var, byte b) {
+        this.a = b;
+        this.b = xp4Var;
     }
 
     @Override
-    public void a(long j, int i, int i2, int i3, n4c n4cVar) {
-        this.a.a(j, i, i2, i3, n4cVar);
-    }
-
-    @Override
-    public void b(b08 b08Var, int i, int i2) {
-        this.a.b(b08Var, i, i2);
-    }
-
-    @Override
-    public int c(i73 i73Var, int i, boolean z) {
-        return this.a.c(i73Var, i, z);
-    }
-
-    @Override
-    public final void d(long j) {
-        this.a.d(j);
-    }
-
-    @Override
-    public void e(int i, b08 b08Var) {
-        this.a.e(i, b08Var);
-    }
-
-    @Override
-    public int f(i73 i73Var, int i, boolean z) {
-        return this.a.f(i73Var, i, z);
-    }
-
-    @Override
-    public void g(ip4 ip4Var) {
-        this.a.g(ip4Var);
+    public final void run() {
+        byte b = this.a;
+        xp4 xp4Var = this.b;
+        switch (b) {
+            case 0:
+                ViewParent parent = xp4Var.d.getParent();
+                if (parent != null) {
+                    parent.requestDisallowInterceptTouchEvent(true);
+                    return;
+                }
+                return;
+            default:
+                xp4Var.a();
+                View view = xp4Var.d;
+                if (view.isEnabled() && !view.isLongClickable() && xp4Var.c()) {
+                    view.getParent().requestDisallowInterceptTouchEvent(true);
+                    long uptimeMillis = SystemClock.uptimeMillis();
+                    MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 3, 0.0f, 0.0f, 0);
+                    view.onTouchEvent(obtain);
+                    obtain.recycle();
+                    xp4Var.h = true;
+                    return;
+                }
+                return;
+        }
     }
 }

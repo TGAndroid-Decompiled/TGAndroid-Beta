@@ -1,99 +1,92 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-public final class ph4 extends iha {
-    public final byte m0;
-    public final k99 n0;
+import android.text.TextUtils;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class ph4 extends kb9 {
+    public final ci4 a;
 
-    public ph4(qh4 qh4Var, Context context) {
-        super(1, null, context);
-        this.m0 = (byte) 0;
-        this.n0 = qh4Var;
+    public ph4(ci4 ci4Var) {
+        this.a = ci4Var;
     }
 
     @Override
-    public final boolean d(y57 y57Var) {
-        long playlistTopicId;
-        long playlistTopicId2;
-        byte b = this.m0;
-        ArrayList arrayList = null;
-        k99 k99Var = this.n0;
-        switch (b) {
-            case 0:
-                vh4 vh4Var = ((qh4) k99Var).w;
-                if (!y57.Q4(y57Var.k) && !y57Var.g4()) {
-                    if (!y57Var.I3()) {
-                        return false;
-                    }
-                    String str = vh4Var.R;
-                    long j = vh4Var.F;
-                    long j2 = vh4Var.I;
-                    sp6 sp6Var = new sp6(str, j, j2, j2, vh4Var.E);
-                    sp6Var.g = vh4Var.O;
-                    sp6Var.h = vh4Var.w;
-                    sp6Var.f = vh4Var.P;
-                    sp6Var.i = vh4Var.K;
-                    return MediaController.z().r0(vh4Var.f, y57Var, 0L, true, sp6Var, 0L);
-                }
-                boolean W = MediaController.z().W(y57Var);
-                MediaController z = MediaController.z();
-                if (W) {
-                    arrayList = vh4Var.f;
-                }
-                z.v0(arrayList, false);
-                return W;
-            case 1:
-                pka pkaVar = (pka) k99Var;
-                if (!y57.Q4(y57Var.k) && !y57Var.g4()) {
-                    if (!y57Var.I3()) {
-                        return false;
-                    }
-                    MediaController z2 = MediaController.z();
-                    ArrayList arrayList2 = pkaVar.d;
-                    sla slaVar = pkaVar.w;
-                    long j3 = slaVar.f1;
-                    playlistTopicId = slaVar.getPlaylistTopicId();
-                    return z2.r0(arrayList2, y57Var, j3, true, null, playlistTopicId);
-                }
-                boolean W2 = MediaController.z().W(y57Var);
-                MediaController z3 = MediaController.z();
-                if (W2) {
-                    arrayList = pkaVar.d;
-                }
-                z3.v0(arrayList, false);
-                if (y57Var.g4()) {
-                    MediaController.z().n0(false);
-                }
-                return W2;
-            default:
-                fla flaVar = (fla) k99Var;
-                byte b2 = flaVar.d;
-                sla slaVar2 = flaVar.f;
-                if (!y57.Q4(y57Var.k) && !y57Var.g4()) {
-                    if (!y57Var.I3()) {
-                        return false;
-                    }
-                    MediaController z4 = MediaController.z();
-                    ArrayList arrayList3 = slaVar2.w1[b2].a;
-                    long j4 = slaVar2.f1;
-                    playlistTopicId2 = slaVar2.getPlaylistTopicId();
-                    return z4.r0(arrayList3, y57Var, j4, true, null, playlistTopicId2);
-                }
-                boolean W3 = MediaController.z().W(y57Var);
-                MediaController z5 = MediaController.z();
-                if (W3) {
-                    arrayList = slaVar2.w1[b2].a;
-                }
-                z5.v0(arrayList, false);
-                return W3;
+    public final void a(RecyclerView recyclerView, int i) {
+        if (i == 1) {
+            hl.u1(this.a.L.getCurrentFocus());
         }
     }
 
-    public ph4(k99 k99Var, Context context, kqb kqbVar, byte b) {
-        super(0, kqbVar, context);
-        this.m0 = b;
-        this.n0 = k99Var;
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        a77 a77Var;
+        ci4 ci4Var = this.a;
+        sh4 sh4Var = ci4Var.n0;
+        e76 e76Var = ci4Var.k0;
+        fm0 fm0Var = ci4Var.a;
+        xw3 xw3Var = ci4Var.o0;
+        if (recyclerView.getAdapter() != null && ci4Var.d != null) {
+            int K0 = e76Var.K0();
+            int M0 = e76Var.M0();
+            int abs = Math.abs(M0 - K0) + 1;
+            int b = recyclerView.getAdapter().b();
+            if (!ci4Var.N && abs > 0 && M0 >= b - 10 && !ci4Var.O) {
+                hl.d3(new xw3(this, (byte) 24));
+            }
+            if (ci4Var.d == ci4Var.V) {
+                if (i2 != 0 && !ci4Var.f.isEmpty() && TextUtils.isEmpty(ci4Var.R)) {
+                    hl.r(xw3Var);
+                    hl.e3(xw3Var, 1650L);
+                    fm0Var.a(true, true);
+                }
+                ub9 L = recyclerView.L(K0);
+                if (L != null && L.f == 0) {
+                    View view = L.a;
+                    if (view instanceof dna) {
+                        dna dnaVar = (dna) view;
+                        if (dnaVar.e <= 0) {
+                            a77Var = null;
+                        } else {
+                            a77Var = dnaVar.b[0];
+                        }
+                        if (a77Var != null) {
+                            int i3 = a77Var.k.date;
+                            sh4Var.getClass();
+                            String u = xd6.u(i3, false);
+                            if (!TextUtils.equals(sh4Var.c, u)) {
+                                sh4Var.c = u;
+                                sh4Var.a.t(u, true, true);
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            }
+            View pinnedHeader = ci4Var.b.getPinnedHeader();
+            if (pinnedHeader instanceof p75) {
+                p75 p75Var = (p75) pinnedHeader;
+                CharSequence text = p75Var.getText();
+                if (!TextUtils.isEmpty(text) && p75Var.getAlpha() > 0.0f) {
+                    String charSequence = text.toString();
+                    if (!TextUtils.equals(sh4Var.c, charSequence)) {
+                        sh4Var.c = charSequence;
+                        sh4Var.a.t(charSequence, true, true);
+                    }
+                    if (i2 != 0) {
+                        hl.r(xw3Var);
+                        hl.e3(xw3Var, 1650L);
+                        fm0Var.a(true, true);
+                        return;
+                    }
+                    return;
+                }
+            }
+            hl.r(xw3Var);
+            fm0Var.a(false, true);
+        }
     }
 }

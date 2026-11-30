@@ -1,40 +1,29 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import android.util.SparseArray;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class sod implements OnCompleteListener, Runnable {
-    public static final jb9 d = new Handler(Looper.getMainLooper());
-    public static final SparseArray e = new SparseArray(2);
-    public static final AtomicInteger f = new AtomicInteger();
-    public int a;
-    public uud b;
-    public Task c;
+import java.util.AbstractMap;
+public final class sod extends vld {
+    public final xod h;
 
-    public final void a() {
-        if (this.c != null && this.b != null) {
-            e.delete(this.a);
-            d.removeCallbacks(this);
-            uud uudVar = this.b;
-            if (uudVar != null) {
-                Task task = this.c;
-                int i = uud.d;
-                uudVar.a(task);
-            }
-        }
+    public sod(xod xodVar) {
+        super((byte) 1);
+        this.h = xodVar;
     }
 
     @Override
-    public final void onComplete(Task task) {
-        this.c = task;
-        a();
+    public final Object get(int i) {
+        xod xodVar = this.h;
+        udf.a(i, xodVar.r ? 1 : 0);
+        int i2 = i << 1;
+        Object[] objArr = xodVar.n;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
     @Override
-    public final void run() {
-        e.delete(this.a);
+    public final int size() {
+        return this.h.r ? 1 : 0;
     }
 }

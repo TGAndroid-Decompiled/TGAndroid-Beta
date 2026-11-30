@@ -1,44 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-public final class su7 implements gfc {
-    public final byte a;
-    public final Context b;
-    public final int c;
-    public final kqb d;
-    public final hu7 e;
-    public final Boolean f;
+import java.util.ListIterator;
+public final class su7 extends f16 implements us4 {
+    public final byte b;
+    public final yu7 c;
 
-    public su7(Context context, int i, kqb kqbVar, hu7 hu7Var, Boolean bool, byte b) {
-        this.a = b;
-        this.b = context;
-        this.c = i;
-        this.d = kqbVar;
-        this.e = hu7Var;
-        this.f = bool;
+    public su7(yu7 yu7Var, byte b) {
+        super(0);
+        this.b = b;
+        this.c = yu7Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        hu7 hu7Var = this.e;
+    public final Object invoke() {
+        ?? r3;
+        byte b = this.b;
+        edc edcVar = edc.a;
+        yu7 yu7Var = this.c;
         switch (b) {
             case 0:
-                e31 j = hu7Var.j();
-                ev7.t(this.b, this.c, this.d, j, (String) obj, this.f);
-                return;
+                yu7Var.a();
+                return edcVar;
             case 1:
-                e31 j2 = hu7Var.j();
-                ev7.t(this.b, this.c, this.d, j2, (String) obj, this.f);
-                return;
-            case 2:
-                e31 j3 = hu7Var.j();
-                ev7.t(this.b, this.c, this.d, j3, (String) obj, this.f);
-                return;
+                er4 er4Var = yu7Var.c;
+                if (er4Var == null) {
+                    ks ksVar = yu7Var.b;
+                    ListIterator listIterator = ksVar.listIterator(ksVar.c);
+                    while (true) {
+                        if (listIterator.hasPrevious()) {
+                            r3 = listIterator.previous();
+                            if (((er4) r3).a) {
+                            }
+                        } else {
+                            r3 = 0;
+                        }
+                    }
+                    er4Var = r3;
+                }
+                yu7Var.c = null;
+                if (er4Var != null) {
+                    er4Var.a();
+                }
+                return edcVar;
             default:
-                e31 j4 = hu7Var.j();
-                ev7.t(this.b, this.c, this.d, j4, (String) obj, this.f);
-                return;
+                yu7Var.a();
+                return edcVar;
         }
     }
 }

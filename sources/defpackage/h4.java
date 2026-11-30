@@ -1,33 +1,33 @@
 package defpackage;
 
 import java.util.List;
-public final class h4 implements n84 {
+public final class h4 implements p84 {
     public final g4 a = new g4(null, 0, "audio/ac4", (byte) 1);
-    public final b08 b = new b08(16384);
+    public final i18 b = new i18(16384);
     public boolean c;
 
     @Override
-    public final int b(o84 o84Var, w11 w11Var) {
-        b08 b08Var = this.b;
-        int read = ((lb3) o84Var).read(b08Var.a, 0, 16384);
+    public final int b(q84 q84Var, w11 w11Var) {
+        i18 i18Var = this.b;
+        int read = ((ob3) q84Var).read(i18Var.a, 0, 16384);
         if (read == -1) {
             return -1;
         }
-        b08Var.N(0);
-        b08Var.M(read);
+        i18Var.N(0);
+        i18Var.M(read);
         boolean z = this.c;
         g4 g4Var = this.a;
         if (!z) {
             g4Var.o = 0L;
             this.c = true;
         }
-        g4Var.b(b08Var);
+        g4Var.b(i18Var);
         return 0;
     }
 
     @Override
-    public final boolean c(defpackage.o84 r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.h4.c(o84):boolean");
+    public final boolean c(defpackage.q84 r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h4.c(q84):boolean");
     }
 
     @Override
@@ -38,19 +38,19 @@ public final class h4 implements n84 {
 
     @Override
     public final List e() {
-        mp5 mp5Var = op5.b;
-        return rb9.e;
+        qq5 qq5Var = sq5.b;
+        return yc9.e;
     }
 
     @Override
-    public final void f(p84 p84Var) {
-        this.a.h(p84Var, new b9c(0, 1));
-        p84Var.D();
-        p84Var.m0(new qc0(-9223372036854775807L));
+    public final void f(r84 r84Var) {
+        this.a.h(r84Var, new iac(0, 1));
+        r84Var.C();
+        r84Var.m0(new qc0(-9223372036854775807L));
     }
 
     @Override
-    public final n84 a() {
+    public final p84 a() {
         return this;
     }
 

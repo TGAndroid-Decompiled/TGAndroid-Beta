@@ -1,18 +1,15 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class vmb {
-    public final long a;
-    public final TLRPC.InputFile b;
-    public final TLRPC.InputEncryptedFile c;
-    public final byte[] d;
-    public final byte[] e;
+import android.graphics.Paint;
+import org.telegram.tgnet.tl.TL_iv;
+public interface vmb {
+    omb c(TL_iv.pageTableCell pagetablecell, int i);
 
-    public vmb(long j, TLRPC.InputFile inputFile, TLRPC.InputEncryptedFile inputEncryptedFile, byte[] bArr, byte[] bArr2) {
-        this.a = j;
-        this.b = inputFile;
-        this.c = inputEncryptedFile;
-        this.d = bArr;
-        this.e = bArr2;
-    }
+    Paint getHeaderPaint();
+
+    Paint getLinePaint();
+
+    Paint getStripPaint();
+
+    void j(omb ombVar, int i);
 }

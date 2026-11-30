@@ -1,32 +1,16 @@
 package defpackage;
+public final class e3a extends f3a {
+    public final long d;
+    public final long e;
 
-import android.animation.ValueAnimator;
-public final class e3a implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final h3a b;
-
-    public e3a(h3a h3aVar, byte b) {
-        this.a = b;
-        this.b = h3aVar;
+    public e3a(b69 b69Var, long j, long j2, long j3, long j4) {
+        super(b69Var, j, j2);
+        this.d = j3;
+        this.e = j4;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        h3a h3aVar = this.b;
-        switch (b) {
-            case 0:
-                h3aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h3aVar.W.i0.invalidate();
-                return;
-            case 1:
-                h3aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h3aVar.W.i0.invalidate();
-                return;
-            default:
-                h3aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h3aVar.W.i0.invalidate();
-                return;
-        }
+    public final f3a a() {
+        return new e3a(this.a, this.b, 0L, this.d, this.e);
     }
 }

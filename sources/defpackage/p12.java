@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class p12 extends k99 {
+public final class p12 extends qa9 {
     public int E;
     public int F;
     public int G;
@@ -34,7 +34,7 @@ public final class p12 extends k99 {
     }
 
     @Override
-    public final boolean D(na9 na9Var) {
+    public final boolean D(ub9 ub9Var) {
         return false;
     }
 
@@ -43,7 +43,7 @@ public final class p12 extends k99 {
         int i = this.K;
         s12 s12Var = this.L;
         if (s12Var.E3 == null && (s12Var.Z1 instanceof cv1) && !s12Var.B1) {
-            return ot6.d0(s12Var.G3).k1.size() + i;
+            return qu6.d0(s12Var.G3).k1.size() + i;
         }
         return i;
     }
@@ -85,37 +85,37 @@ public final class p12 extends k99 {
             this.K = 1;
             this.d = 0;
             int i2 = s12Var.C1;
-            if (i2 == 0 || svd.a(i2, 16)) {
+            if (i2 == 0 || uxd.a(i2, 16)) {
                 int i3 = this.K;
                 this.K = i3 + 1;
                 this.n = i3;
             }
             int i4 = this.L.C1;
-            if (i4 == 0 || svd.a(i4, 8192)) {
+            if (i4 == 0 || uxd.a(i4, 8192)) {
                 int i5 = this.K;
                 this.K = i5 + 1;
                 this.G = i5;
             }
             int i6 = this.L.C1;
-            if (i6 == 0 || svd.a(i6, 16384)) {
+            if (i6 == 0 || uxd.a(i6, 16384)) {
                 int i7 = this.K;
                 this.K = i7 + 1;
                 this.H = i7;
             }
             int i8 = this.L.C1;
-            if (i8 == 0 || svd.a(i8, 8)) {
+            if (i8 == 0 || uxd.a(i8, 8)) {
                 int i9 = this.K;
                 this.K = i9 + 1;
                 this.s = i9;
             }
             int i10 = this.L.C1;
-            if (i10 == 0 || svd.a(i10, 64)) {
+            if (i10 == 0 || uxd.a(i10, 64)) {
                 int i11 = this.K;
                 this.K = i11 + 1;
                 this.F = i11;
             }
             int i12 = this.L.C1;
-            if (i12 == 0 || svd.a(i12, 32768)) {
+            if (i12 == 0 || uxd.a(i12, 32768)) {
                 int i13 = this.K;
                 this.K = i13 + 1;
                 this.I = i13;
@@ -155,70 +155,70 @@ public final class p12 extends k99 {
                     }
                 }
             } else {
-                TLRPC.User h = ((cv1) eVar).h();
+                TLRPC.User i16 = ((cv1) eVar).i();
                 e eVar2 = this.L.Z1;
                 if (eVar2 instanceof cv1) {
                     chat = ((cv1) eVar2).e;
                 } else {
                     chat = null;
                 }
-                if (h == null || ((cv1) eVar2).getMessagesController().M1(h.id) <= 0) {
+                if (i16 == null || ((cv1) eVar2).getMessagesController().M1(i16.id) <= 0) {
                     z = false;
                 }
-                int i16 = this.K;
-                this.d = i16;
-                this.K = i16 + 2;
-                this.n = i16 + 1;
-                if (ce7.s1(this.L.G3).l4.v0.f && ((cv1) this.L.Z1).g4 == 0 && s12.c1(h)) {
-                    int i17 = this.K;
-                    this.K = i17 + 1;
-                    this.r = i17;
+                int i17 = this.K;
+                this.d = i17;
+                this.K = i17 + 2;
+                this.n = i17 + 1;
+                if (ef7.s1(this.L.G3).l4.v0.f && ((cv1) this.L.Z1).g4 == 0 && s12.c1(i16)) {
+                    int i18 = this.K;
+                    this.K = i18 + 1;
+                    this.r = i18;
                 }
                 s12 s12Var2 = this.L;
                 if (s12Var2.N3) {
-                    int i18 = this.K;
-                    this.K = i18 + 1;
-                    this.F = i18;
-                    ce7.s1(s12Var2.G3);
-                    boolean z2 = g11.a;
                     int i19 = this.K;
                     this.K = i19 + 1;
-                    this.J = i19;
+                    this.F = i19;
+                    ef7.s1(s12Var2.G3);
+                    boolean z2 = g11.a;
+                    int i20 = this.K;
+                    this.K = i20 + 1;
+                    this.J = i20;
                 }
                 s12 s12Var3 = this.L;
                 if (s12Var3.L3) {
-                    int i20 = this.K;
-                    this.K = i20 + 1;
-                    this.w = i20;
-                }
-                if (s12Var3.N3) {
                     int i21 = this.K;
                     this.K = i21 + 1;
-                    this.y = i21;
+                    this.w = i21;
                 }
-                int i22 = this.K;
-                int i23 = i22 + 1;
-                this.K = i23;
-                this.s = i22;
+                if (s12Var3.N3) {
+                    int i22 = this.K;
+                    this.K = i22 + 1;
+                    this.y = i22;
+                }
+                int i23 = this.K;
+                int i24 = i23 + 1;
+                this.K = i24;
+                this.s = i23;
                 if (s12Var3.M3) {
-                    this.K = i22 + 2;
-                    this.x = i23;
+                    this.K = i23 + 2;
+                    this.x = i24;
                 }
                 e eVar3 = s12Var3.Z1;
-                if ((eVar3 instanceof cv1) && ((cv1) eVar3).g4 == 0 && h != null && !z && !h.bot && !j39.f(s12Var3.G3).b.isEmpty()) {
-                    int i24 = this.K;
-                    this.K = i24 + 1;
-                    this.E = i24;
+                if ((eVar3 instanceof cv1) && ((cv1) eVar3).g4 == 0 && i16 != null && !z && !i16.bot && !p49.f(s12Var3.G3).b.isEmpty()) {
+                    int i25 = this.K;
+                    this.K = i25 + 1;
+                    this.E = i25;
                 }
                 s12 s12Var4 = this.L;
-                if ((s12Var4.I3 || s12Var4.J3) && !z && (chat == null || !fd2.p0(chat))) {
+                if ((s12Var4.I3 || s12Var4.J3) && !z && (chat == null || !gd2.p0(chat))) {
                     e eVar4 = this.L.Z1;
-                    if ((eVar4 instanceof cv1) && !((cv1) eVar4).W7() && !((cv1) this.L.Z1).y()) {
+                    if ((eVar4 instanceof cv1) && !((cv1) eVar4).V7() && !((cv1) this.L.Z1).x()) {
                         cv1 cv1Var = (cv1) this.L.Z1;
                         if (cv1Var.g4 != 5) {
                             this.e = this.K;
                             this.h.clear();
-                            ArrayList<TLRPC.TL_attachMenuBot> arrayList = ot6.d0(this.L.G3).b.bots;
+                            ArrayList<TLRPC.TL_attachMenuBot> arrayList = qu6.d0(this.L.G3).b.bots;
                             int size = arrayList.size();
                             while (i < size) {
                                 TLRPC.TL_attachMenuBot tL_attachMenuBot = arrayList.get(i);
@@ -227,9 +227,9 @@ public final class p12 extends k99 {
                                 if (tL_attachMenuBot2.show_in_attach_menu) {
                                     TLObject tLObject = cv1Var.e;
                                     if (tLObject == null) {
-                                        tLObject = cv1Var.h();
+                                        tLObject = cv1Var.i();
                                     }
-                                    if (ot6.v(tL_attachMenuBot2, tLObject)) {
+                                    if (qu6.v(tL_attachMenuBot2, tLObject)) {
                                         this.h.add(tL_attachMenuBot2);
                                     }
                                 }
@@ -246,12 +246,12 @@ public final class p12 extends k99 {
     }
 
     @Override
-    public final void t(defpackage.na9 r13, int r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p12.t(na9, int):void");
+    public final void t(defpackage.ub9 r13, int r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p12.t(ub9, int):void");
     }
 
     @Override
-    public final na9 x(ViewGroup viewGroup, int i) {
+    public final ub9 x(ViewGroup viewGroup, int i) {
         View m12Var;
         Context context = this.c;
         s12 s12Var = this.L;
@@ -262,11 +262,11 @@ public final class p12 extends k99 {
         }
         m12Var.setImportantForAccessibility(1);
         m12Var.setFocusable(true);
-        m12Var.setLayoutParams(new z99(-2, -1));
-        return new na9(m12Var);
+        m12Var.setLayoutParams(new gb9(-2, -1));
+        return new ub9(m12Var);
     }
 
     @Override
-    public final void y(na9 na9Var) {
+    public final void y(ub9 ub9Var) {
     }
 }

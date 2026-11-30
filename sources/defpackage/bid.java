@@ -1,71 +1,53 @@
 package defpackage;
 
 import android.text.TextUtils;
-import android.util.Log;
-import java.net.UnknownHostException;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.ArrayList;
 public abstract class bid {
-    public static final Object a = new Object();
+    public static final String[] a = {"bluestacks", "memuhyperv", "virtualbox"};
 
-    public static String a(String str, Throwable th) {
-        String replace;
-        if (th == null) {
-            replace = null;
-        } else {
-            synchronized (a) {
-                Throwable th2 = th;
+    public static boolean a() {
+        File file = new File("/proc/bus/input/devices");
+        ArrayList arrayList = null;
+        if (file.canRead()) {
+            try {
+                ArrayList arrayList2 = new ArrayList();
+                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(new FileInputStream(file)));
                 while (true) {
-                    if (th2 != null) {
-                        if (th2 instanceof UnknownHostException) {
-                            replace = "UnknownHostException (no network)";
-                            break;
-                        }
-                        th2 = th2.getCause();
-                    } else {
-                        replace = Log.getStackTraceString(th).trim().replace("\t", "    ");
+                    String readLine = bufferedReader.readLine();
+                    if (readLine == null) {
                         break;
+                    } else if (readLine.startsWith("N: Name=\"")) {
+                        String substring = readLine.substring(9, readLine.length() - 1);
+                        if (!TextUtils.isEmpty(substring)) {
+                            arrayList2.add(substring);
+                        }
+                    }
+                }
+                bufferedReader.close();
+                arrayList = arrayList2;
+            } catch (IOException e) {
+                ed4.g(e, true);
+            }
+        }
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                String str = (String) obj;
+                for (int i2 = 0; i2 < 3; i2++) {
+                    if (str.toLowerCase().contains(a[i2])) {
+                        return true;
                     }
                 }
             }
         }
-        if (!TextUtils.isEmpty(replace)) {
-            return str + "\n  " + replace.replace("\n", "\n  ") + '\n';
-        }
-        return str;
-    }
-
-    public static void b(String str, String str2) {
-        synchronized (a) {
-            Log.d(str, a(str2, null));
-        }
-    }
-
-    public static void c(String str, String str2) {
-        synchronized (a) {
-            Log.e(str, a(str2, null));
-        }
-    }
-
-    public static void d(String str, String str2, Throwable th) {
-        synchronized (a) {
-            Log.e(str, a(str2, th));
-        }
-    }
-
-    public static void e(String str, String str2) {
-        synchronized (a) {
-            Log.i(str, a(str2, null));
-        }
-    }
-
-    public static void f(String str, String str2) {
-        synchronized (a) {
-            Log.w(str, a(str2, null));
-        }
-    }
-
-    public static void g(String str, String str2, Throwable th) {
-        synchronized (a) {
-            Log.w(str, a(str2, th));
-        }
+        return false;
     }
 }

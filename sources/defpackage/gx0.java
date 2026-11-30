@@ -47,10 +47,10 @@ public final class gx0 extends AnimatorListenerAdapter {
                 if (animatorSet != null && animatorSet.equals(animator)) {
                     nx0Var.A0 = null;
                     nx0Var.B0 = (byte) 0;
-                    nx0Var.x();
+                    nx0Var.w();
                     ix0 ix0Var = nx0Var.z0;
                     if (ix0Var != null) {
-                        ix0Var.x();
+                        ix0Var.w();
                     }
                     if (nx0Var.K) {
                         nx0Var.c.setLayerType(0, null);
@@ -62,7 +62,7 @@ public final class gx0 extends AnimatorListenerAdapter {
                     }
                 }
                 if (nx0Var.L0) {
-                    ep7.e().k(100, 512);
+                    lq7.e().k(100, 512);
                 }
                 nx0Var.M0.e();
                 return;
@@ -71,9 +71,9 @@ public final class gx0 extends AnimatorListenerAdapter {
                 if (animatorSet2 != null && animatorSet2.equals(animator)) {
                     nx0Var.A0 = null;
                     nx0Var.B0 = (byte) 0;
-                    gl.d3(new fv0(this, (byte) 5));
+                    hl.d3(new fv0(this, (byte) 5));
                 }
-                ep7.e().k(100, 512);
+                lq7.e().k(100, 512);
                 return;
         }
     }

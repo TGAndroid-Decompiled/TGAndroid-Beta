@@ -30,16 +30,16 @@ public enum yw0 {
     public final void a() {
         long[] jArr = this.c;
         if (Build.VERSION.SDK_INT >= 26) {
-            Vibrator vibrator = gl.J;
+            Vibrator vibrator = hl.J;
             if (vibrator == null) {
                 vibrator = (Vibrator) a.b.getSystemService("vibrator");
-                gl.J = vibrator;
+                hl.J = vibrator;
             }
             Vibrator vibrator2 = vibrator;
             if (this.d == null) {
                 if (vibrator2 == null) {
                     vibrator2 = (Vibrator) a.b.getSystemService("vibrator");
-                    gl.J = vibrator2;
+                    hl.J = vibrator2;
                 }
                 if (!vibrator2.hasAmplitudeControl()) {
                     this.d = VibrationEffect.createWaveform(jArr, -1);
@@ -50,10 +50,10 @@ public enum yw0 {
             vibrator.vibrate((VibrationEffect) this.d);
             return;
         }
-        Vibrator vibrator3 = gl.J;
+        Vibrator vibrator3 = hl.J;
         if (vibrator3 == null) {
             vibrator3 = (Vibrator) a.b.getSystemService("vibrator");
-            gl.J = vibrator3;
+            hl.J = vibrator3;
         }
         vibrator3.vibrate(jArr, -1);
     }

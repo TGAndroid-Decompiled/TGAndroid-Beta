@@ -1,6 +1,7 @@
 package defpackage;
 
 import android.content.DialogInterface;
+import j$.util.concurrent.ConcurrentHashMap;
 import org.telegram.messenger.MediaController;
 import org.telegram.ui.LaunchActivity;
 public final class bo1 implements DialogInterface.OnCancelListener {
@@ -25,11 +26,11 @@ public final class bo1 implements DialogInterface.OnCancelListener {
                 zArr[0] = true;
                 return;
             case 2:
-                String[] strArr = MediaController.W1;
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
                 zArr[0] = true;
                 return;
             case 3:
-                String[] strArr2 = MediaController.W1;
+                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
                 zArr[0] = true;
                 return;
             default:

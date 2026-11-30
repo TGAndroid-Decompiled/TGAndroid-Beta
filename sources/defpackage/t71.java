@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class t71 extends iha {
+public final class t71 extends oia {
     public final o71 m0;
     public final u71 n0;
 

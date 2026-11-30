@@ -1,67 +1,109 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class ne3 extends koa implements zgb {
-    public final String r;
-    public final ihb s;
+import java.util.Collection;
+import java.util.List;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+public final class ne3 implements ScheduledExecutorService, AutoCloseable {
+    public final ExecutorService a;
+    public final ScheduledExecutorService b;
 
-    public ne3(String str, ihb ihbVar) {
-        super(new ehb[2], new fhb[2]);
-        this.r = str;
-        q(1024);
-        this.s = ihbVar;
+    public ne3(ExecutorService executorService, ScheduledExecutorService scheduledExecutorService) {
+        this.a = executorService;
+        this.b = scheduledExecutorService;
     }
 
     @Override
-    public final ba3 f() {
-        return new ehb();
+    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
+        return this.a.awaitTermination(j, timeUnit);
     }
 
     @Override
-    public final da3 g() {
-        return new poa(this);
+    public final void close() {
+        a3.c(this);
     }
 
     @Override
-    public final String getName() {
-        return this.r;
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
     }
 
     @Override
-    public final z93 h(Throwable th) {
-        return new Exception("Unexpected decode error", th);
+    public final List invokeAll(Collection collection) {
+        return this.a.invokeAll(collection);
     }
 
     @Override
-    public final z93 i(ba3 ba3Var, da3 da3Var, boolean z) {
-        ehb ehbVar = (ehb) ba3Var;
-        fhb fhbVar = (fhb) da3Var;
-        try {
-            ByteBuffer byteBuffer = ehbVar.c;
-            byteBuffer.getClass();
-            byte[] array = byteBuffer.array();
-            int limit = byteBuffer.limit();
-            ihb ihbVar = this.s;
-            if (z) {
-                ihbVar.reset();
-            }
-            ygb j = ihbVar.j(0, limit, array);
-            long j2 = ehbVar.e;
-            long j3 = ehbVar.r;
-            fhbVar.timeUs = j2;
-            fhbVar.a = j;
-            if (j3 != Long.MAX_VALUE) {
-                j2 = j3;
-            }
-            fhbVar.b = j2;
-            fhbVar.shouldBeSkipped = false;
-            return null;
-        } catch (ahb e) {
-            return e;
-        }
+    public final Object invokeAny(Collection collection) {
+        return this.a.invokeAny(collection);
     }
 
     @Override
-    public final void b(long j) {
+    public final boolean isShutdown() {
+        return this.a.isShutdown();
+    }
+
+    @Override
+    public final boolean isTerminated() {
+        return this.a.isTerminated();
+    }
+
+    @Override
+    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
+        return new pe3(new ln1(this, runnable, j, timeUnit, (byte) 1));
+    }
+
+    @Override
+    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        return new pe3(new ke3(this, runnable, j, j2, timeUnit, (byte) 0));
+    }
+
+    @Override
+    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        return new pe3(new ke3(this, runnable, j, j2, timeUnit, (byte) 1));
+    }
+
+    @Override
+    public final void shutdown() {
+        throw new UnsupportedOperationException("Shutting down is not allowed.");
+    }
+
+    @Override
+    public final List shutdownNow() {
+        throw new UnsupportedOperationException("Shutting down is not allowed.");
+    }
+
+    @Override
+    public final Future submit(Callable callable) {
+        return this.a.submit(callable);
+    }
+
+    @Override
+    public final List invokeAll(Collection collection, long j, TimeUnit timeUnit) {
+        return this.a.invokeAll(collection, j, timeUnit);
+    }
+
+    @Override
+    public final Object invokeAny(Collection collection, long j, TimeUnit timeUnit) {
+        return this.a.invokeAny(collection, j, timeUnit);
+    }
+
+    @Override
+    public final Future submit(Runnable runnable, Object obj) {
+        return this.a.submit(runnable, obj);
+    }
+
+    @Override
+    public final Future submit(Runnable runnable) {
+        return this.a.submit(runnable);
+    }
+
+    @Override
+    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
+        return new pe3(new ln1(this, callable, j, timeUnit, (byte) 2));
     }
 }

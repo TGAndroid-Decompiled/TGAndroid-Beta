@@ -1,19 +1,7 @@
 package defpackage;
-
-import android.graphics.drawable.Drawable;
-public abstract class r4b extends Drawable {
-    public final void a() {
-        rh2 d = rh2.d();
-        rh2.c();
-        d.d.add(this);
-    }
-
-    public abstract void c(boolean z);
-
-    public abstract void d();
-
-    public abstract void e();
-
-    public void b(int i) {
+public final class r4b extends lc3 {
+    @Override
+    public final long K(long j, long j2, long j3) {
+        return j;
     }
 }

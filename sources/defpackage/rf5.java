@@ -1,52 +1,57 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class rf5 extends AnimatorListenerAdapter {
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class rf5 implements Runnable {
     public final byte a;
-    public final boolean b;
-    public final sf5 c;
+    public final tf5 b;
+    public final String c;
+    public final int d;
 
-    public rf5(sf5 sf5Var, boolean z, byte b) {
+    public rf5(tf5 tf5Var, String str, int i, byte b) {
         this.a = b;
-        this.c = sf5Var;
-        this.b = z;
+        this.b = tf5Var;
+        this.c = str;
+        this.d = i;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        jv1 jv1Var;
-        fu fuVar;
-        byte b = this.a;
-        float f = 0.0f;
-        boolean z = this.b;
-        sf5 sf5Var = this.c;
-        switch (b) {
+    public final void run() {
+        long j;
+        ArrayList arrayList = null;
+        switch (this.a) {
             case 0:
-                if (z) {
-                    f = 1.0f;
-                }
-                sf5Var.x = f;
-                sf5Var.e.setTranslationY(f * gl.M(48.0f));
-                sf5Var.e.setPadding(0, 0, 0, (int) (sf5Var.x * gl.M(48.0f)));
-                return;
-            default:
-                if (z) {
-                    f = 1.0f;
-                }
-                sf5Var.F = f;
-                sf5Var.n.setScaleX(gl.S1(0.95f, 1.0f, f));
-                sf5Var.n.setScaleY(gl.S1(0.95f, 1.0f, sf5Var.F));
-                lr1 lr1Var = sf5Var.f;
-                if (lr1Var != null && (jv1Var = lr1Var.a) != null && (fuVar = jv1Var.a4) != null) {
-                    fuVar.setScaleX(gl.S1(1.0f, 0.95f, sf5Var.F));
-                    sf5Var.f.a.a4.setScaleY(gl.S1(1.0f, 0.95f, sf5Var.F));
-                }
-                sf5Var.h.setAlpha(sf5Var.F);
-                if (!z) {
-                    sf5Var.h.setVisibility(8);
+                tf5 tf5Var = this.b;
+                String str = this.c;
+                int i = this.d;
+                if (tf5Var.e != null) {
+                    tf5Var.e = null;
+                    hl.d3(new rf5(tf5Var, str, i, (byte) 1));
                     return;
                 }
+                return;
+            default:
+                tf5 tf5Var2 = this.b;
+                String str2 = this.c;
+                int i2 = this.d;
+                tf5Var2.e = null;
+                if (!gd2.T(tf5Var2.x.P1) && tf5Var2.x.Q1 != null) {
+                    arrayList = new ArrayList(tf5Var2.x.Q1.participants.participants);
+                }
+                ArrayList arrayList2 = arrayList;
+                if (arrayList2 != null) {
+                    Utilities.g.c(new nr6(tf5Var2, str2, i2, arrayList2, (byte) 27));
+                } else {
+                    tf5Var2.h = false;
+                }
+                jz9 jz9Var = tf5Var2.d;
+                boolean w = gd2.w(3, tf5Var2.x.P1);
+                if (gd2.T(tf5Var2.x.P1)) {
+                    j = tf5Var2.x.P1.id;
+                } else {
+                    j = 0;
+                }
+                jz9Var.g(str2, w, false, true, false, j, false, 2, i2);
                 return;
         }
     }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class qk0 extends n54 {
+public final class qk0 extends p54 {
     public final Thread w;
 
     public qk0(Thread thread) {

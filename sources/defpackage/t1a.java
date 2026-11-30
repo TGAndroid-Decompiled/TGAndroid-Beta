@@ -1,117 +1,61 @@
 package defpackage;
 
-import java.math.RoundingMode;
-import java.util.ArrayList;
-public abstract class t1a extends y1a {
-    public final long d;
-    public final long e;
-    public final ArrayList f;
-    public final long g;
-    public final long h;
-    public final long i;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+import java.lang.reflect.Method;
+import org.telegram.ui.SecretMediaViewer;
+public final class t1a extends AnimatorListenerAdapter {
+    public final byte a;
+    public final tf8 b;
 
-    public t1a(v49 v49Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, long j6, long j7) {
-        super(v49Var, j, j2);
-        this.d = j3;
-        this.e = j4;
-        this.f = arrayList;
-        this.i = j5;
-        this.g = j6;
-        this.h = j7;
+    public t1a(tf8 tf8Var, byte b) {
+        this.a = b;
+        this.b = tf8Var;
     }
 
-    public final long c(long j, long j2) {
-        long e = e(j);
-        if (e != -1) {
-            return e;
-        }
-        return (int) (g((j2 - this.h) + this.i, j) - d(j, j2));
-    }
-
-    public final long d(long j, long j2) {
-        int i = (e(j) > (-1L) ? 1 : (e(j) == (-1L) ? 0 : -1));
-        long j3 = this.d;
-        if (i == 0) {
-            long j4 = this.g;
-            if (j4 != -9223372036854775807L) {
-                return Math.max(j3, g((j2 - this.h) - j4, j));
-            }
-        }
-        return j3;
-    }
-
-    public abstract long e(long j);
-
-    public final long f(long j, long j2) {
-        long j3 = this.b;
-        long j4 = this.d;
-        ArrayList arrayList = this.f;
-        if (arrayList != null) {
-            return (((w1a) arrayList.get((int) (j - j4))).b * 1000000) / j3;
-        }
-        long e = e(j2);
-        if (e != -1 && j == (j4 + e) - 1) {
-            return j2 - h(j);
-        }
-        return (this.e * 1000000) / j3;
-    }
-
-    public final long g(long j, long j2) {
-        long e = e(j2);
-        int i = (e > 0L ? 1 : (e == 0L ? 0 : -1));
-        long j3 = this.d;
-        if (i != 0) {
-            if (this.f == null) {
-                long j4 = (j / ((this.e * 1000000) / this.b)) + j3;
-                if (j4 >= j3) {
-                    if (e == -1) {
-                        return j4;
-                    }
-                    return Math.min(j4, (j3 + e) - 1);
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        tf8 tf8Var = this.b;
+        switch (b) {
+            case 0:
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) tf8Var.b;
+                secretMediaViewer.Y.getNextView().setText((CharSequence) null);
+                qf8 qf8Var = secretMediaViewer.Z;
+                qf8Var.l0 = false;
+                if (qf8Var.m0 >= 0) {
+                    ((ViewGroup.MarginLayoutParams) qf8Var.o0.getLayoutParams()).topMargin = qf8Var.m0;
+                    qf8Var.m0 = -1;
+                    qf8Var.requestLayout();
+                    return;
                 }
-            } else {
-                long j5 = (e + j3) - 1;
-                long j6 = j3;
-                while (j6 <= j5) {
-                    long j7 = ((j5 - j6) / 2) + j6;
-                    int i2 = (h(j7) > j ? 1 : (h(j7) == j ? 0 : -1));
-                    if (i2 < 0) {
-                        j6 = j7 + 1;
-                    } else if (i2 > 0) {
-                        j5 = j7 - 1;
-                    } else {
-                        return j7;
+                return;
+            default:
+                ((SecretMediaViewer) tf8Var.b).Y.setTranslationY(0.0f);
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                qf8 qf8Var = ((SecretMediaViewer) this.b.b).Z;
+                Method method = qf8Var.f0;
+                if (method != null) {
+                    try {
+                        method.invoke(qf8Var, null);
+                        return;
+                    } catch (Exception e) {
+                        ed4.g(e, true);
+                        return;
                     }
                 }
-                if (j6 == j3) {
-                    return j6;
-                }
-                return j5;
-            }
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
         }
-        return j3;
-    }
-
-    public final long h(long j) {
-        long j2;
-        ArrayList arrayList = this.f;
-        long j3 = j - this.d;
-        if (arrayList != null) {
-            j2 = ((w1a) arrayList.get((int) j3)).a - this.c;
-        } else {
-            j2 = j3 * this.e;
-        }
-        long j4 = j2;
-        String str = xec.a;
-        return xec.b0(j4, 1000000L, this.b, RoundingMode.DOWN);
-    }
-
-    public abstract v49 i(ce9 ce9Var, long j);
-
-    public boolean j() {
-        if (this.f != null) {
-            return true;
-        }
-        return false;
     }
 }

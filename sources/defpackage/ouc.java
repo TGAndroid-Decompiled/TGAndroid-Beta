@@ -1,25 +1,36 @@
 package defpackage;
-public final class ouc implements at3 {
-    public final byte a;
-    public final uuc b;
 
-    public ouc(uuc uucVar, byte b) {
-        this.a = b;
-        this.b = uucVar;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class ouc extends FrameLayout {
+    public View a;
+    public float b;
+    public int c;
+    public final gs1 d;
+    public final zuc e;
+
+    public ouc(zuc zucVar, Context context) {
+        super(context);
+        this.e = zucVar;
+        this.d = new gs1(this, (byte) 8);
     }
 
     @Override
-    public final void a(hsa hsaVar, float f, float f2) {
-        byte b = this.a;
-        uuc uucVar = this.b;
-        switch (b) {
-            case 0:
-                uucVar.c.setScaleX(f);
-                uucVar.c.setScaleY(f);
-                return;
-            default:
-                uucVar.Q = f2;
-                return;
-        }
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        getViewTreeObserver().addOnPreDrawListener(this.d);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        getViewTreeObserver().removeOnPreDrawListener(this.d);
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.e.a1();
     }
 }

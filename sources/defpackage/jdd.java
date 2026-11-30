@@ -1,29 +1,54 @@
 package defpackage;
-public final class jdd extends sp2 {
-    public final byte f;
-    public final up2 h;
 
-    public jdd(up2 up2Var, byte b) {
-        super(up2Var, (byte) 0);
-        this.f = b;
-        this.h = up2Var;
+import android.os.IInterface;
+import android.os.Parcel;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.common.api.Status;
+public final class jdd extends j8d implements IInterface {
+    public final byte b;
+    public final mdd c;
+
+    public jdd(mdd mddVar, byte b) {
+        super("com.google.android.gms.auth.api.signin.internal.ISignInCallbacks", (byte) 2);
+        this.b = b;
+        this.c = mddVar;
     }
 
     @Override
-    public final Object b(int i) {
-        byte b = this.f;
-        up2 up2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = up2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new afd(up2Var, i);
+    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
+        mdd mddVar = this.c;
+        byte b = this.b;
+        switch (i) {
+            case 101:
+                GoogleSignInAccount googleSignInAccount = (GoogleSignInAccount) ddd.a(parcel, GoogleSignInAccount.CREATOR);
+                Status status = (Status) ddd.a(parcel, Status.CREATOR);
+                ddd.b(parcel);
+                p4d.b();
+                return false;
+            case 102:
+                Status status2 = (Status) ddd.a(parcel, Status.CREATOR);
+                ddd.b(parcel);
+                switch (b) {
+                    case 0:
+                        mddVar.a(status2);
+                        break;
+                    default:
+                        throw new UnsupportedOperationException();
+                }
+            case 103:
+                Status status3 = (Status) ddd.a(parcel, Status.CREATOR);
+                ddd.b(parcel);
+                switch (b) {
+                    case 1:
+                        mddVar.a(status3);
+                        break;
+                    default:
+                        throw new UnsupportedOperationException();
+                }
             default:
-                Object[] objArr2 = up2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
+                return false;
         }
+        parcel2.writeNoException();
+        return true;
     }
 }

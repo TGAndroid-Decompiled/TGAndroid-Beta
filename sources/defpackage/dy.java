@@ -7,7 +7,7 @@ public enum dy implements Parcelable {
     INDIRECT("indirect"),
     DIRECT("direct");
     
-    public static final Parcelable.Creator<dy> CREATOR = new zgd((byte) 10);
+    public static final Parcelable.Creator<dy> CREATOR = new rid((byte) 10);
     public final String a;
 
     dy(String str) {
@@ -21,7 +21,7 @@ public enum dy implements Parcelable {
                 return dyVar;
             }
         }
-        throw new Exception(me4.y("Attestation conveyance preference ", str, " not supported"));
+        throw new Exception(uv6.o("Attestation conveyance preference ", str, " not supported"));
     }
 
     @Override

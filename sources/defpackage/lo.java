@@ -10,18 +10,18 @@ import android.view.ActionMode;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.Button;
-public final class lo extends Button implements rvb {
-    public final ko a;
+public final class lo extends Button implements xwb {
+    public final sv4 a;
     public final pq b;
     public ip c;
 
     public lo(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, 2130968648);
-        pvb.a(context);
-        rtb.a(getContext(), this);
-        ko koVar = new ko(this);
-        this.a = koVar;
-        koVar.g(attributeSet, 2130968648);
+        vwb.a(context);
+        zub.a(getContext(), this);
+        sv4 sv4Var = new sv4(this);
+        this.a = sv4Var;
+        sv4Var.h(attributeSet, 2130968648);
         pq pqVar = new pq(this);
         this.b = pqVar;
         pqVar.f(attributeSet, 2130968648);
@@ -42,9 +42,9 @@ public final class lo extends Button implements rvb {
     @Override
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        ko koVar = this.a;
-        if (koVar != null) {
-            koVar.b();
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            sv4Var.b();
         }
         pq pqVar = this.b;
         if (pqVar != null) {
@@ -54,7 +54,7 @@ public final class lo extends Button implements rvb {
 
     @Override
     public int getAutoSizeMaxTextSize() {
-        if (wlc.b) {
+        if (enc.b) {
             return super.getAutoSizeMaxTextSize();
         }
         pq pqVar = this.b;
@@ -66,7 +66,7 @@ public final class lo extends Button implements rvb {
 
     @Override
     public int getAutoSizeMinTextSize() {
-        if (wlc.b) {
+        if (enc.b) {
             return super.getAutoSizeMinTextSize();
         }
         pq pqVar = this.b;
@@ -78,7 +78,7 @@ public final class lo extends Button implements rvb {
 
     @Override
     public int getAutoSizeStepGranularity() {
-        if (wlc.b) {
+        if (enc.b) {
             return super.getAutoSizeStepGranularity();
         }
         pq pqVar = this.b;
@@ -90,7 +90,7 @@ public final class lo extends Button implements rvb {
 
     @Override
     public int[] getAutoSizeTextAvailableSizes() {
-        if (wlc.b) {
+        if (enc.b) {
             return super.getAutoSizeTextAvailableSizes();
         }
         pq pqVar = this.b;
@@ -102,7 +102,7 @@ public final class lo extends Button implements rvb {
 
     @Override
     public int getAutoSizeTextType() {
-        if (wlc.b) {
+        if (enc.b) {
             if (super.getAutoSizeTextType() == 1) {
                 return 1;
             }
@@ -117,21 +117,21 @@ public final class lo extends Button implements rvb {
 
     @Override
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return a3f.d(super.getCustomSelectionActionModeCallback());
+        return t4f.d(super.getCustomSelectionActionModeCallback());
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        ko koVar = this.a;
-        if (koVar != null) {
-            return koVar.e();
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            return sv4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        ko koVar = this.a;
-        if (koVar != null) {
-            return koVar.f();
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            return sv4Var.g();
         }
         return null;
     }
@@ -160,7 +160,7 @@ public final class lo extends Button implements rvb {
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         pq pqVar = this.b;
-        if (pqVar != null && !wlc.b) {
+        if (pqVar != null && !enc.b) {
             pqVar.i.a();
         }
     }
@@ -171,7 +171,7 @@ public final class lo extends Button implements rvb {
         pq pqVar = this.b;
         if (pqVar != null) {
             zq zqVar = pqVar.i;
-            if (!wlc.b && zqVar.f()) {
+            if (!enc.b && zqVar.f()) {
                 zqVar.a();
             }
         }
@@ -185,7 +185,7 @@ public final class lo extends Button implements rvb {
 
     @Override
     public final void setAutoSizeTextTypeUniformWithConfiguration(int i, int i2, int i3, int i4) {
-        if (wlc.b) {
+        if (enc.b) {
             super.setAutoSizeTextTypeUniformWithConfiguration(i, i2, i3, i4);
             return;
         }
@@ -197,7 +197,7 @@ public final class lo extends Button implements rvb {
 
     @Override
     public final void setAutoSizeTextTypeUniformWithPresetSizes(int[] iArr, int i) {
-        if (wlc.b) {
+        if (enc.b) {
             super.setAutoSizeTextTypeUniformWithPresetSizes(iArr, i);
             return;
         }
@@ -209,7 +209,7 @@ public final class lo extends Button implements rvb {
 
     @Override
     public void setAutoSizeTextTypeWithDefaults(int i) {
-        if (wlc.b) {
+        if (enc.b) {
             super.setAutoSizeTextTypeWithDefaults(i);
             return;
         }
@@ -222,24 +222,24 @@ public final class lo extends Button implements rvb {
     @Override
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        ko koVar = this.a;
-        if (koVar != null) {
-            koVar.h();
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            sv4Var.i();
         }
     }
 
     @Override
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        ko koVar = this.a;
-        if (koVar != null) {
-            koVar.i(i);
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            sv4Var.j(i);
         }
     }
 
     @Override
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(a3f.e(callback, this));
+        super.setCustomSelectionActionModeCallback(t4f.e(callback, this));
     }
 
     public void setEmojiCompatEnabled(boolean z) {
@@ -248,7 +248,7 @@ public final class lo extends Button implements rvb {
 
     @Override
     public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((sme) getEmojiTextViewHelper().b.b).a(inputFilterArr));
+        super.setFilters(((uoe) getEmojiTextViewHelper().b.b).a(inputFilterArr));
     }
 
     public void setSupportAllCaps(boolean z) {
@@ -259,16 +259,16 @@ public final class lo extends Button implements rvb {
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        ko koVar = this.a;
-        if (koVar != null) {
-            koVar.m(colorStateList);
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            sv4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        ko koVar = this.a;
-        if (koVar != null) {
-            koVar.n(mode);
+        sv4 sv4Var = this.a;
+        if (sv4Var != null) {
+            sv4Var.q(mode);
         }
     }
 
@@ -297,7 +297,7 @@ public final class lo extends Button implements rvb {
 
     @Override
     public final void setTextSize(int i, float f) {
-        boolean z = wlc.b;
+        boolean z = enc.b;
         if (z) {
             super.setTextSize(i, f);
             return;

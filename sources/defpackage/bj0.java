@@ -17,14 +17,14 @@ import java.security.Signature;
 import java.util.concurrent.Executor;
 import javax.crypto.Cipher;
 import javax.crypto.Mac;
-public class bj0 extends eq4 {
+public class bj0 extends jq4 {
     public final Handler l0 = new Handler(Looper.getMainLooper());
     public mj0 m0;
 
     @Override
     public final void H() {
         this.V = true;
-        if (Build.VERSION.SDK_INT == 29 && kud.b(this.m0.c())) {
+        if (Build.VERSION.SDK_INT == 29 && axd.b(this.m0.c())) {
             mj0 mj0Var = this.m0;
             mj0Var.o = true;
             this.l0.postDelayed(new aj0(mj0Var, (byte) 2), 250L);
@@ -35,7 +35,7 @@ public class bj0 extends eq4 {
     public final void I() {
         this.V = true;
         if (Build.VERSION.SDK_INT < 29 && !this.m0.m) {
-            hq4 k = k();
+            mq4 k = k();
             if (k == null || !k.isChangingConfigurations()) {
                 O(0);
             }
@@ -47,32 +47,32 @@ public class bj0 extends eq4 {
             if (S()) {
                 this.m0.j = i;
                 if (i == 1) {
-                    V(10, dne.a(n(), 10));
+                    V(10, ape.a(n(), 10));
                 }
             }
             mj0 mj0Var = this.m0;
-            th2 th2Var = mj0Var.g;
-            if (th2Var == null) {
-                th2Var = new th2((byte) 14);
-                mj0Var.g = th2Var;
+            uh2 uh2Var = mj0Var.g;
+            if (uh2Var == null) {
+                uh2Var = new uh2((byte) 14);
+                mj0Var.g = uh2Var;
             }
-            CancellationSignal cancellationSignal = (CancellationSignal) th2Var.b;
+            CancellationSignal cancellationSignal = (CancellationSignal) uh2Var.b;
             if (cancellationSignal != null) {
                 try {
                     ya1.a(cancellationSignal);
                 } catch (NullPointerException e) {
                     Log.e("CancelSignalProvider", "Got NPE while canceling biometric authentication.", e);
                 }
-                th2Var.b = null;
+                uh2Var.b = null;
             }
-            o31 o31Var = (o31) th2Var.c;
+            o31 o31Var = (o31) uh2Var.c;
             if (o31Var != null) {
                 try {
-                    o31Var.g();
+                    o31Var.h();
                 } catch (NullPointerException e2) {
                     Log.e("CancelSignalProvider", "Got NPE while canceling fingerprint authentication.", e2);
                 }
-                th2Var.c = null;
+                uh2Var.c = null;
             }
         }
     }
@@ -104,22 +104,22 @@ public class bj0 extends eq4 {
     public final void Q() {
         this.m0.k = false;
         if (t()) {
-            hr4 p = p();
-            xi4 xi4Var = (xi4) p.D("androidx.biometric.FingerprintDialogFragment");
-            if (xi4Var != null) {
-                if (xi4Var.t()) {
-                    xi4Var.O(false);
+            mr4 p = p();
+            ej4 ej4Var = (ej4) p.D("androidx.biometric.FingerprintDialogFragment");
+            if (ej4Var != null) {
+                if (ej4Var.t()) {
+                    ej4Var.O(false);
                     return;
                 }
                 kd0 kd0Var = new kd0(p);
-                kd0Var.h(xi4Var);
+                kd0Var.h(ej4Var);
                 kd0Var.e(true, true);
             }
         }
     }
 
     public final boolean R() {
-        if (Build.VERSION.SDK_INT <= 28 && kud.b(this.m0.c())) {
+        if (Build.VERSION.SDK_INT <= 28 && axd.b(this.m0.c())) {
             return true;
         }
         return false;
@@ -128,7 +128,7 @@ public class bj0 extends eq4 {
     public final boolean S() {
         int i = Build.VERSION.SDK_INT;
         if (i >= 28) {
-            hq4 k = k();
+            mq4 k = k();
             if (k != null && this.m0.e != null) {
                 String str = Build.MANUFACTURER;
                 String str2 = Build.MODEL;
@@ -153,7 +153,7 @@ public class bj0 extends eq4 {
                 return false;
             }
             Context n = n();
-            if (n == null || n.getPackageManager() == null || !mw7.a(n.getPackageManager())) {
+            if (n == null || n.getPackageManager() == null || !tx7.a(n.getPackageManager())) {
                 return true;
             }
             return false;
@@ -163,12 +163,12 @@ public class bj0 extends eq4 {
 
     public final void T() {
         String str;
-        hq4 k = k();
+        mq4 k = k();
         if (k == null) {
             Log.e("BiometricFragment", "Failed to check device credential. Client FragmentActivity not found.");
             return;
         }
-        KeyguardManager a = uy5.a(k);
+        KeyguardManager a = xz5.a(k);
         if (a == null) {
             U(12, q(2131689618));
             return;
@@ -230,7 +230,7 @@ public class bj0 extends eq4 {
             if (executor == null) {
                 executor = new zi0((byte) 1);
             }
-            executor.execute(new ut4(this, gj0Var, false, (byte) 3));
+            executor.execute(new zt4(this, gj0Var, false, (byte) 3));
         }
         P();
     }
@@ -241,12 +241,12 @@ public class bj0 extends eq4 {
         }
         this.m0.d(2);
         mj0 mj0Var = this.m0;
-        al7 al7Var = mj0Var.y;
-        if (al7Var == null) {
-            al7Var = new al7();
-            mj0Var.y = al7Var;
+        cm7 cm7Var = mj0Var.y;
+        if (cm7Var == null) {
+            cm7Var = new cm7();
+            mj0Var.y = cm7Var;
         }
-        mj0.f(al7Var, charSequence);
+        mj0.f(cm7Var, charSequence);
     }
 
     public final void Y() {
@@ -267,13 +267,13 @@ public class bj0 extends eq4 {
             r5 = null;
             r5 = null;
             r5 = null;
-            zm3 zm3Var = null;
+            cn3 cn3Var = null;
             if (S()) {
                 Context applicationContext = K().getApplicationContext();
-                FingerprintManager c = zi4.c(applicationContext);
-                if (c != null && zi4.e(c)) {
-                    FingerprintManager c2 = zi4.c(applicationContext);
-                    if (c2 != null && zi4.d(c2)) {
+                FingerprintManager c = gj4.c(applicationContext);
+                if (c != null && gj4.e(c)) {
+                    FingerprintManager c2 = gj4.c(applicationContext);
+                    if (c2 != null && gj4.d(c2)) {
                         i = 0;
                     } else {
                         i = 11;
@@ -282,7 +282,7 @@ public class bj0 extends eq4 {
                     i = 12;
                 }
                 if (i != 0) {
-                    U(i, dne.a(applicationContext, i));
+                    U(i, ape.a(applicationContext, i));
                     return;
                 } else if (t()) {
                     this.m0.u = true;
@@ -295,13 +295,13 @@ public class bj0 extends eq4 {
                         }
                     }
                     this.l0.postDelayed(new si0(this, (byte) 1), 500L);
-                    xi4 xi4Var = new xi4();
-                    hr4 p = p();
-                    xi4Var.y0 = false;
-                    xi4Var.z0 = true;
+                    ej4 ej4Var = new ej4();
+                    mr4 p = p();
+                    ej4Var.y0 = false;
+                    ej4Var.z0 = true;
                     kd0 kd0Var = new kd0(p);
                     kd0Var.o = true;
-                    kd0Var.f(0, xi4Var, "androidx.biometric.FingerprintDialogFragment");
+                    kd0Var.f(0, ej4Var, "androidx.biometric.FingerprintDialogFragment");
                     kd0Var.e(false, true);
                     mj0 mj0Var2 = this.m0;
                     mj0Var2.j = (byte) 0;
@@ -309,15 +309,15 @@ public class bj0 extends eq4 {
                     if (hj0Var != null) {
                         Cipher cipher = hj0Var.b;
                         if (cipher != null) {
-                            zm3Var = new zm3(cipher);
+                            cn3Var = new cn3(cipher);
                         } else {
                             Signature signature = hj0Var.a;
                             if (signature != null) {
-                                zm3Var = new zm3(signature);
+                                cn3Var = new cn3(signature);
                             } else {
                                 Mac mac = hj0Var.c;
                                 if (mac != null) {
-                                    zm3Var = new zm3(mac);
+                                    cn3Var = new cn3(mac);
                                 } else if (Build.VERSION.SDK_INT >= 30 && hj0Var.d != null) {
                                     Log.e("CryptoObjectUtils", "Identity credential is not supported by FingerprintManager.");
                                 }
@@ -325,15 +325,15 @@ public class bj0 extends eq4 {
                         }
                     }
                     mj0 mj0Var3 = this.m0;
-                    th2 th2Var = mj0Var3.g;
-                    if (th2Var == null) {
-                        th2Var = new th2((byte) 14);
-                        mj0Var3.g = th2Var;
+                    uh2 uh2Var = mj0Var3.g;
+                    if (uh2Var == null) {
+                        uh2Var = new uh2((byte) 14);
+                        mj0Var3.g = uh2Var;
                     }
-                    o31 o31Var = (o31) th2Var.c;
+                    o31 o31Var = (o31) uh2Var.c;
                     if (o31Var == null) {
                         o31Var = new o31((byte) 1);
-                        th2Var.c = o31Var;
+                        uh2Var.c = o31Var;
                     }
                     mj0 mj0Var4 = this.m0;
                     v40 v40Var = mj0Var4.f;
@@ -341,10 +341,10 @@ public class bj0 extends eq4 {
                         v40Var = new v40(new kj0(mj0Var4));
                         mj0Var4.f = v40Var;
                     }
-                    wbd wbdVar = v40Var.b;
-                    if (wbdVar == null) {
-                        wbdVar = new wbd(v40Var, (byte) 8);
-                        v40Var.b = wbdVar;
+                    pdd pddVar = v40Var.b;
+                    if (pddVar == null) {
+                        pddVar = new pdd(v40Var, (byte) 8);
+                        v40Var.b = pddVar;
                     }
                     try {
                         synchronized (o31Var) {
@@ -357,15 +357,15 @@ public class bj0 extends eq4 {
                             }
                             cancellationSignal = (CancellationSignal) o31Var.c;
                         }
-                        FingerprintManager c3 = zi4.c(applicationContext);
+                        FingerprintManager c3 = gj4.c(applicationContext);
                         if (c3 != null) {
-                            zi4.a(c3, zi4.g(zm3Var), cancellationSignal, new yi4(wbdVar));
+                            gj4.a(c3, gj4.g(cn3Var), cancellationSignal, new fj4(pddVar));
                             return;
                         }
                         return;
                     } catch (NullPointerException e) {
                         Log.e("BiometricFragment", "Got NPE while authenticating with fingerprint.", e);
-                        U(1, dne.a(applicationContext, 1));
+                        U(1, ape.a(applicationContext, 1));
                         return;
                     }
                 } else {
@@ -425,21 +425,21 @@ public class bj0 extends eq4 {
             if (i2 >= 30) {
                 yi0.a(d, c4);
             } else if (i2 >= 29) {
-                xi0.b(d, kud.b(c4));
+                xi0.b(d, axd.b(c4));
             }
             BiometricPrompt c5 = wi0.c(d);
             Context n = n();
-            BiometricPrompt.CryptoObject b = eie.b(this.m0.e);
+            BiometricPrompt.CryptoObject b = nke.b(this.m0.e);
             mj0 mj0Var8 = this.m0;
-            th2 th2Var2 = mj0Var8.g;
-            if (th2Var2 == null) {
-                th2Var2 = new th2((byte) 14);
-                mj0Var8.g = th2Var2;
+            uh2 uh2Var2 = mj0Var8.g;
+            if (uh2Var2 == null) {
+                uh2Var2 = new uh2((byte) 14);
+                mj0Var8.g = uh2Var2;
             }
-            CancellationSignal cancellationSignal3 = (CancellationSignal) th2Var2.b;
+            CancellationSignal cancellationSignal3 = (CancellationSignal) uh2Var2.b;
             if (cancellationSignal3 == null) {
                 cancellationSignal3 = ya1.b();
-                th2Var2.b = cancellationSignal3;
+                uh2Var2.b = cancellationSignal3;
             }
             zi0 zi0Var = new zi0((byte) 0);
             mj0 mj0Var9 = this.m0;
@@ -490,48 +490,48 @@ public class bj0 extends eq4 {
         if (k() == null) {
             return;
         }
-        mj0 mj0Var = (mj0) new us8(k()).n(mj0.class);
+        mj0 mj0Var = (mj0) new du8(k()).j(mj0.class);
         this.m0 = mj0Var;
-        al7 al7Var = mj0Var.p;
-        if (al7Var == null) {
-            al7Var = new al7();
-            mj0Var.p = al7Var;
+        cm7 cm7Var = mj0Var.p;
+        if (cm7Var == null) {
+            cm7Var = new cm7();
+            mj0Var.p = cm7Var;
         }
-        al7Var.d(this, new ti0(this, (byte) 0));
+        cm7Var.d(this, new ti0(this, (byte) 0));
         mj0 mj0Var2 = this.m0;
-        al7 al7Var2 = mj0Var2.q;
-        if (al7Var2 == null) {
-            al7Var2 = new al7();
-            mj0Var2.q = al7Var2;
+        cm7 cm7Var2 = mj0Var2.q;
+        if (cm7Var2 == null) {
+            cm7Var2 = new cm7();
+            mj0Var2.q = cm7Var2;
         }
-        al7Var2.d(this, new ui0(this, (byte) 0));
+        cm7Var2.d(this, new ui0(this, (byte) 0));
         mj0 mj0Var3 = this.m0;
-        al7 al7Var3 = mj0Var3.r;
-        if (al7Var3 == null) {
-            al7Var3 = new al7();
-            mj0Var3.r = al7Var3;
+        cm7 cm7Var3 = mj0Var3.r;
+        if (cm7Var3 == null) {
+            cm7Var3 = new cm7();
+            mj0Var3.r = cm7Var3;
         }
-        al7Var3.d(this, new wj6(this, (byte) 9));
+        cm7Var3.d(this, new al6(this, (byte) 8));
         mj0 mj0Var4 = this.m0;
-        al7 al7Var4 = mj0Var4.s;
-        if (al7Var4 == null) {
-            al7Var4 = new al7();
-            mj0Var4.s = al7Var4;
+        cm7 cm7Var4 = mj0Var4.s;
+        if (cm7Var4 == null) {
+            cm7Var4 = new cm7();
+            mj0Var4.s = cm7Var4;
         }
-        al7Var4.d(this, new wbd(this, (byte) 10));
+        cm7Var4.d(this, new pdd(this, (byte) 10));
         mj0 mj0Var5 = this.m0;
-        al7 al7Var5 = mj0Var5.t;
-        if (al7Var5 == null) {
-            al7Var5 = new al7();
-            mj0Var5.t = al7Var5;
+        cm7 cm7Var5 = mj0Var5.t;
+        if (cm7Var5 == null) {
+            cm7Var5 = new cm7();
+            mj0Var5.t = cm7Var5;
         }
-        al7Var5.d(this, new ti0(this, (byte) 1));
+        cm7Var5.d(this, new ti0(this, (byte) 1));
         mj0 mj0Var6 = this.m0;
-        al7 al7Var6 = mj0Var6.v;
-        if (al7Var6 == null) {
-            al7Var6 = new al7();
-            mj0Var6.v = al7Var6;
+        cm7 cm7Var6 = mj0Var6.v;
+        if (cm7Var6 == null) {
+            cm7Var6 = new cm7();
+            mj0Var6.v = cm7Var6;
         }
-        al7Var6.d(this, new ui0(this, (byte) 1));
+        cm7Var6.d(this, new ui0(this, (byte) 1));
     }
 }

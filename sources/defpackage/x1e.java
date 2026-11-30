@@ -1,26 +1,17 @@
 package defpackage;
-public abstract class x1e {
-    public static tx2 a(tx2 tx2Var, ux2 ux2Var) {
-        ux2Var.getClass();
-        if (us5.a(tx2Var.getKey(), ux2Var)) {
-            return tx2Var;
-        }
-        return null;
+public final class x1e implements cu7 {
+    public static final x1e a = new Object();
+
+    static {
+        irb.z(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, new isd(1)), 2)), 3)));
     }
 
-    public static vx2 b(tx2 tx2Var, ux2 ux2Var) {
-        ux2Var.getClass();
-        if (us5.a(tx2Var.getKey(), ux2Var)) {
-            return d34.a;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
-        return tx2Var;
-    }
-
-    public static vx2 c(tx2 tx2Var, vx2 vx2Var) {
-        vx2Var.getClass();
-        if (vx2Var == d34.a) {
-            return tx2Var;
-        }
-        return (vx2) vx2Var.fold(tx2Var, new gn2((byte) 1));
+        throw new ClassCastException();
     }
 }

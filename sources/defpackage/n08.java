@@ -1,114 +1,94 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PasscodeActivity;
-import org.telegram.ui.ProxyListActivity;
-public final class n08 extends d6 {
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+public final class n08 implements Runnable {
     public final byte a;
-    public final Object b;
-    public final e c;
+    public final r08 b;
+    public final mga c;
 
-    public n08(e eVar, Object obj, byte b) {
+    public n08(r08 r08Var, mga mgaVar, byte b) {
         this.a = b;
-        this.c = eVar;
-        this.b = obj;
+        this.b = r08Var;
+        this.c = mgaVar;
     }
 
     @Override
-    public final void b(int i) {
-        int i2;
-        int i3;
+    public final void run() {
+        boolean z;
+        boolean z2;
+        float f;
         byte b = this.a;
-        Object obj = this.b;
-        int i4 = 0;
-        e eVar = this.c;
+        mga mgaVar = this.c;
+        r08 r08Var = this.b;
         switch (b) {
             case 0:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) eVar;
-                if (i == -1) {
-                    passcodeActivity.finishFragment();
-                    return;
-                } else if (i == 1) {
-                    passcodeActivity.E = !passcodeActivity.E;
-                    gl.e3(new an7(this, (a8) obj, (byte) 21), 150L);
-                    passcodeActivity.h.setText("");
-                    xk2[] xk2VarArr = passcodeActivity.n.f;
-                    int length = xk2VarArr.length;
-                    while (i4 < length) {
-                        xk2VarArr[i4].setText("");
-                        i4++;
-                    }
-                    passcodeActivity.x0();
-                    return;
-                } else {
+                r08Var.c = mgaVar;
+                RectF rectF = r08Var.h;
+                if (rectF == null) {
+                    rectF = new RectF();
+                    r08Var.h = rectF;
+                }
+                r08Var.c.a(rectF);
+                es8 es8Var = r08Var.a;
+                if (es8Var != null) {
+                    es8Var.a0();
                     return;
                 }
+                return;
             default:
-                ProxyListActivity proxyListActivity = (ProxyListActivity) eVar;
-                ArrayList arrayList = proxyListActivity.F;
-                if (i != -1) {
-                    if (i != 0) {
-                        if (i == 1) {
-                            StringBuilder sb = new StringBuilder();
-                            int size = arrayList.size();
-                            while (i4 < size) {
-                                Object obj2 = arrayList.get(i4);
-                                i4++;
-                                jha jhaVar = (jha) obj2;
-                                if (sb.length() > 0) {
-                                    sb.append("\n\n");
-                                }
-                                sb.append(jhaVar.a.e());
-                            }
-                            Intent intent = new Intent("android.intent.action.SEND");
-                            intent.setType("text/plain");
-                            intent.putExtra("android.intent.extra.TEXT", sb.toString());
-                            if (arrayList.size() > 1) {
-                                i3 = 2131745177;
-                            } else {
-                                i3 = 2131745178;
-                            }
-                            Intent createChooser = Intent.createChooser(intent, sc6.M0(i3, null));
-                            createChooser.setFlags(268435456);
-                            ((Context) obj).startActivity(createChooser);
-                            s20 s20Var = proxyListActivity.a;
-                            if (s20Var != null) {
-                                s20Var.F();
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                    }
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(proxyListActivity.getParentActivity());
-                    if (arrayList.size() > 1) {
-                        i2 = 2131751467;
+                if (mgaVar != null && r08Var.q == 0) {
+                    r08Var.q = wqb.b(r08Var.g);
+                }
+                boolean z3 = r08Var.H;
+                if (mgaVar != null) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (z3 != z) {
+                    if (mgaVar != null) {
+                        z2 = true;
                     } else {
-                        i2 = 2131751468;
+                        z2 = false;
                     }
-                    String M0 = sc6.M0(i2, null);
-                    hd hdVar = alertDialog$Builder.a;
-                    hdVar.U = M0;
-                    alertDialog$Builder.g(sc6.M0(2131752562, null), null);
-                    hdVar.S = sc6.M0(2131751466, null);
-                    alertDialog$Builder.j(sc6.M0(2131751555, null), new t08(this, (byte) 23));
-                    proxyListActivity.showDialog(hdVar);
-                    TextView textView = (TextView) hdVar.c(-1);
-                    if (textView != null) {
-                        nrb.X(textView, pqb.q7, null);
+                    r08Var.H = z2;
+                    ValueAnimator valueAnimator = r08Var.K;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                        r08Var.K = null;
+                    }
+                    float f2 = r08Var.I;
+                    if (r08Var.H) {
+                        f = 1.0f;
+                    } else {
+                        f = 0.0f;
+                    }
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+                    r08Var.K = ofFloat;
+                    ofFloat.addUpdateListener(new m08(r08Var, (byte) 0));
+                    r08Var.K.addListener(new q08(r08Var, (byte) 0));
+                    r08Var.K.setInterpolator(v43.h);
+                    r08Var.K.start();
+                    r08Var.d = mgaVar;
+                    es8 es8Var2 = r08Var.a;
+                    if (es8Var2 != null) {
+                        es8Var2.a0();
+                    }
+                    if (r08Var.H) {
+                        yw0.SELECTION_CHANGE.a();
                         return;
                     }
                     return;
-                } else if (arrayList.isEmpty()) {
-                    proxyListActivity.finishFragment();
+                } else if (mgaVar != r08Var.d) {
+                    r08Var.d = mgaVar;
+                    es8 es8Var3 = r08Var.a;
+                    if (es8Var3 != null) {
+                        es8Var3.a0();
+                        return;
+                    }
                     return;
                 } else {
-                    proxyListActivity.a.F();
                     return;
                 }
         }

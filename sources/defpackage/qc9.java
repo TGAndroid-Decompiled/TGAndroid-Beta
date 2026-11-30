@@ -1,26 +1,27 @@
 package defpackage;
 
-import org.webrtc.RenderSynchronizer;
-public final class qc9 implements Runnable {
-    public final byte a;
-    public final RenderSynchronizer b;
-
-    public qc9(RenderSynchronizer renderSynchronizer, byte b) {
-        this.a = b;
-        this.b = renderSynchronizer;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        RenderSynchronizer renderSynchronizer = this.b;
+import android.os.Handler;
+import android.os.Looper;
+public class qc9 extends Handler {
+    public qc9(Looper looper, byte b) {
+        super(looper);
         switch (b) {
-            case 0:
-                RenderSynchronizer.a(renderSynchronizer);
+            case 3:
+                super(looper);
+                Looper.getMainLooper();
+                return;
+            case 4:
+                super(looper);
+                Looper.getMainLooper();
                 return;
             default:
-                RenderSynchronizer.c(renderSynchronizer);
+                Looper.getMainLooper();
                 return;
         }
+    }
+
+    public qc9(Looper looper, Handler.Callback callback) {
+        super(looper, callback);
+        Looper.getMainLooper();
     }
 }

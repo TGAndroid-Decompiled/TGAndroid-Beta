@@ -1,19 +1,17 @@
 package defpackage;
+public final class bte implements cu7 {
+    public static final bte a = new Object();
 
-import java.io.Serializable;
-import java.util.Arrays;
-public abstract class bte {
-    public static final Object a(bl7 bl7Var, bm8 bm8Var, Serializable serializable) {
-        bl7Var.getClass();
-        bm8Var.getClass();
-        Object obj = bl7Var.a.get(bm8Var);
-        if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            obj = Arrays.copyOf(bArr, bArr.length);
-        }
+    static {
+        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            return serializable;
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
-        return obj;
+        throw new ClassCastException();
     }
 }

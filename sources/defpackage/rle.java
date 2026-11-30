@@ -1,131 +1,81 @@
 package defpackage;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Base64;
 import java.util.Arrays;
-public final class rle extends gne {
-    public final die a;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class rle extends c4 {
+    public static final Parcelable.Creator<rle> CREATOR = new xqe((byte) 4);
+    public final boolean a;
+    public final wje b;
 
-    public rle(die dieVar) {
-        this.a = dieVar;
+    public rle(boolean z, wje wjeVar) {
+        this.a = z;
+        this.b = wjeVar;
     }
 
-    @Override
-    public final int compareTo(Object obj) {
-        gne gneVar = (gne) obj;
-        int zza = gneVar.zza();
-        int c = gne.c((byte) 64);
-        if (c != zza) {
-            return c - gneVar.zza();
+    public final JSONObject b() {
+        byte[] p;
+        try {
+            JSONObject jSONObject = new JSONObject();
+            if (this.a) {
+                jSONObject.put("enabled", true);
+            }
+            wje wjeVar = this.b;
+            if (wjeVar == null) {
+                p = null;
+            } else {
+                p = wjeVar.p();
+            }
+            if (p != null) {
+                JSONObject jSONObject2 = new JSONObject();
+                jSONObject2.put("first", Base64.encodeToString(Arrays.copyOf(p, 32), 11));
+                if (p.length == 64) {
+                    jSONObject2.put("second", Base64.encodeToString(Arrays.copyOfRange(p, 32, 64), 11));
+                }
+                jSONObject.put("results", jSONObject2);
+            }
+            return jSONObject;
+        } catch (JSONException e) {
+            fhc.g("Error encoding AuthenticationExtensionsPrfOutputs to JSON object", e);
+            return null;
         }
-        die dieVar = ((rle) gneVar).a;
-        die dieVar2 = this.a;
-        byte[] bArr = dieVar2.b;
-        int length = bArr.length;
-        byte[] bArr2 = dieVar.b;
-        if (length != bArr2.length) {
-            return bArr.length - bArr2.length;
-        }
-        return ege.a.compare(dieVar2.p(), dieVar.p());
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || rle.class != obj.getClass()) {
+        if (obj instanceof rle) {
+            rle rleVar = (rle) obj;
+            if (this.a == rleVar.a && nze.a(this.b, rleVar.b)) {
+                return true;
+            }
             return false;
         }
-        return this.a.equals(((rle) obj).a);
+        return false;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(gne.c((byte) 64)), this.a});
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
     }
 
     public final String toString() {
-        cee ceeVar;
-        int i;
-        boolean z;
-        iee ieeVar = zee.d;
-        zee zeeVar = ieeVar.c;
-        if (zeeVar == null) {
-            cee ceeVar2 = ieeVar.a;
-            char[] cArr = ceeVar2.b;
-            int i2 = 0;
-            while (true) {
-                if (i2 < cArr.length) {
-                    char c = cArr[i2];
-                    if (c >= 'a' && c <= 'z') {
-                        int i3 = 0;
-                        while (true) {
-                            if (i3 < cArr.length) {
-                                char c2 = cArr[i3];
-                                if (c2 >= 'A' && c2 <= 'Z') {
-                                    z = true;
-                                    break;
-                                }
-                                i3++;
-                            } else {
-                                z = false;
-                                break;
-                            }
-                        }
-                        if (!z) {
-                            char[] cArr2 = new char[cArr.length];
-                            for (int i4 = 0; i4 < cArr.length; i4++) {
-                                char c3 = cArr[i4];
-                                if (c3 >= 97 && c3 <= 122) {
-                                    c3 ^= 32;
-                                }
-                                cArr2[i4] = (char) c3;
-                            }
-                            ceeVar = new cee(ceeVar2.a.concat(".upperCase()"), cArr2);
-                            byte[] bArr = ceeVar.g;
-                            if (ceeVar2.h && !ceeVar.h) {
-                                byte[] copyOf = Arrays.copyOf(bArr, bArr.length);
-                                for (i = 65; i <= 90; i++) {
-                                    int i5 = i | 32;
-                                    byte b = bArr[i];
-                                    byte b2 = bArr[i5];
-                                    if (b == -1) {
-                                        copyOf[i] = b2;
-                                    } else {
-                                        char c4 = (char) i;
-                                        char c5 = (char) i5;
-                                        if (b2 == -1) {
-                                            copyOf[i5] = b;
-                                        } else {
-                                            wtb.i(b8f.a("Can't ignoreCase() since '%s' and '%s' encode different values", Character.valueOf(c4), Character.valueOf(c5)));
-                                            return null;
-                                        }
-                                    }
-                                }
-                                ceeVar = new cee(ceeVar.a.concat(".ignoreCase()"), ceeVar.b, copyOf, true);
-                            }
-                        } else {
-                            wtb.i("Cannot call upperCase() on a mixed-case alphabet");
-                            return null;
-                        }
-                    } else {
-                        i2++;
-                    }
-                } else {
-                    ceeVar = ceeVar2;
-                    break;
-                }
-            }
-            if (ceeVar == ceeVar2) {
-                zeeVar = ieeVar;
-            } else {
-                zeeVar = new iee(ceeVar);
-            }
-            ieeVar.c = zeeVar;
-        }
-        byte[] p = this.a.p();
-        return me4.y("h'", zeeVar.c(p.length, p), "'");
+        return uv6.o("AuthenticationExtensionsPrfOutputs{", b().toString(), "}");
     }
 
     @Override
-    public final int zza() {
-        return gne.c((byte) 64);
+    public final void writeToParcel(Parcel parcel, int i) {
+        byte[] p;
+        int r = u2f.r(parcel, 20293);
+        u2f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        wje wjeVar = this.b;
+        if (wjeVar == null) {
+            p = null;
+        } else {
+            p = wjeVar.p();
+        }
+        u2f.c(parcel, 2, p);
+        u2f.s(parcel, r);
     }
 }

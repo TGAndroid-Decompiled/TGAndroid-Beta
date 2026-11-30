@@ -36,17 +36,17 @@ public final class bq0 extends rf0 {
 
     public final void a(long j, long j2, TLRPC.JoinChatBotResult joinChatBotResult) {
         this.a.get(j2, 0L);
-        getNotificationCenter().k(ep7.T5, new aq0(j, joinChatBotResult));
+        getNotificationCenter().k(lq7.T5, new aq0(j, joinChatBotResult));
         HashSet hashSet = xw0.b1;
         if (hashSet != null) {
             Iterator it = hashSet.iterator();
             while (it.hasNext()) {
                 xw0 xw0Var = (xw0) it.next();
-                d2d d2dVar = xw0Var.x0;
-                if (d2dVar != null && d2dVar.g == 5) {
-                    long j3 = d2dVar.b;
+                u3d u3dVar = xw0Var.x0;
+                if (u3dVar != null && u3dVar.g == 5) {
+                    long j3 = u3dVar.b;
                     if (j3 == j || j3 == 0) {
-                        TLObject tLObject = d2dVar.q;
+                        TLObject tLObject = u3dVar.q;
                         if ((tLObject instanceof TLRPC.TL_webViewResultUrl) && ((TLRPC.TL_webViewResultUrl) tLObject).query_id == j2) {
                             xw0Var.m(false);
                             return;
@@ -64,8 +64,8 @@ public final class bq0 extends rf0 {
         }
         TLRPC.User X1 = getMessagesController().X1(Long.valueOf(j2));
         if (!z) {
-            if (!t1f.b(this.currentAccount, j2) && !getMessagesController().T3.contains(Long.valueOf(j2))) {
-                ij.n(Q, X1, new zp0(this, j, j2, j3), new jc((byte) 10));
+            if (!o3f.b(this.currentAccount, j2) && !getMessagesController().T3.contains(Long.valueOf(j2))) {
+                jj.n(Q, X1, new zp0(this, j, j2, j3), new kc((byte) 10));
                 return;
             } else {
                 c(j, j2, j3, true);
@@ -74,7 +74,7 @@ public final class bq0 extends rf0 {
         }
         this.a.put(j3, j2);
         e Q2 = LaunchActivity.Q();
-        d2d b2 = d2d.b(this.currentAccount, j, j2, null, null, 5, 0, 0L, null, false, null, null, 0, false, false);
+        u3d b2 = u3d.b(this.currentAccount, j, j2, null, null, 5, 0, 0L, null, false, null, null, 0, false, false);
         b2.d = j3;
         xw0 xw0Var = new xw0(LaunchActivity.H1, null);
         xw0Var.B(false);

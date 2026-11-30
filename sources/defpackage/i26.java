@@ -1,50 +1,50 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
+import android.os.Bundle;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class i26 implements ed {
-    public final byte a;
-    public final int b;
-    public final HashMap c;
-    public final boolean d;
-    public final boolean e;
+public final class i26 implements Runnable {
+    public final byte a = 1;
+    public final LaunchActivity b;
+    public final byte[] c;
+    public final int d;
+    public final Integer e;
+    public final String f;
+    public final int h;
+    public final long n;
+    public final Object r;
+    public final Object s;
+    public final Object w;
 
-    public i26(int i, HashMap hashMap, boolean z, boolean z2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = hashMap;
-        this.d = z;
-        this.e = z2;
+    public i26(LaunchActivity launchActivity, Bundle bundle, byte[] bArr, int i, Integer num, String str, int i2, long j, vt vtVar, e eVar) {
+        this.b = launchActivity;
+        this.r = bundle;
+        this.c = bArr;
+        this.d = i;
+        this.e = num;
+        this.f = str;
+        this.h = i2;
+        this.n = j;
+        this.s = vtVar;
+        this.w = eVar;
     }
 
     @Override
-    public final void w(hd hdVar, int i) {
-        switch (this.a) {
-            case 0:
-                int i2 = this.b;
-                HashMap hashMap = this.c;
-                boolean z = this.d;
-                boolean z2 = this.e;
-                String str = LaunchActivity.C1;
-                Utilities.e.c(new ev2(uv2.r(i2), hashMap, z, z2, false, (byte) 0));
-                return;
-            case 1:
-                int i3 = this.b;
-                HashMap hashMap2 = this.c;
-                boolean z3 = this.d;
-                boolean z4 = this.e;
-                String str2 = LaunchActivity.C1;
-                Utilities.e.c(new ev2(uv2.r(i3), hashMap2, z3, z4, true, (byte) 0));
-                return;
-            default:
-                int i4 = this.b;
-                HashMap hashMap3 = this.c;
-                boolean z5 = this.d;
-                boolean z6 = this.e;
-                String str3 = LaunchActivity.C1;
-                Utilities.e.c(new ev2(uv2.r(i4), hashMap3, z5, z6, true, (byte) 0));
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i26.run():void");
+    }
+
+    public i26(LaunchActivity launchActivity, TLObject tLObject, Integer num, Integer num2, byte[] bArr, long j, Runnable runnable, String str, int i, int i2) {
+        this.b = launchActivity;
+        this.r = tLObject;
+        this.e = num;
+        this.s = num2;
+        this.c = bArr;
+        this.n = j;
+        this.w = runnable;
+        this.f = str;
+        this.d = i;
+        this.h = i2;
     }
 }

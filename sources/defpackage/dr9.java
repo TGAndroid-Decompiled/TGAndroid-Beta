@@ -1,44 +1,30 @@
 package defpackage;
-public final class dr9 implements Runnable {
-    public final byte a;
-    public final tr9 b;
-    public final pr9 c;
 
-    public dr9(tr9 tr9Var, pr9 pr9Var, Exception exc) {
-        this.a = (byte) 2;
-        this.b = tr9Var;
-        this.c = pr9Var;
-    }
+import android.hardware.camera2.CameraCharacteristics;
+import android.util.Range;
+import android.util.Size;
+public final class dr9 {
+    public final String a;
+    public final ts9 b;
+    public final CameraCharacteristics c;
+    public final Size d;
+    public final int e;
+    public final us9 f;
+    public final vs9 g;
+    public final Range h;
+    public final kp i;
+    public final float j;
 
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                tr9 tr9Var = this.b;
-                pr9 pr9Var = this.c;
-                ((wmb) tr9Var.e).c(pr9Var.a);
-                return;
-            case 1:
-                tr9 tr9Var2 = this.b;
-                pr9 pr9Var2 = this.c;
-                ((wmb) tr9Var2.e).c(pr9Var2.a);
-                return;
-            default:
-                tr9 tr9Var3 = this.b;
-                pr9 pr9Var3 = this.c;
-                qr9 qr9Var = tr9Var3.e;
-                long j = pr9Var3.a;
-                wmb wmbVar = (wmb) qr9Var;
-                synchronized (wmbVar) {
-                    wmbVar.c(j);
-                }
-                return;
-        }
-    }
-
-    public dr9(tr9 tr9Var, pr9 pr9Var, int i, byte b) {
-        this.a = b;
-        this.b = tr9Var;
-        this.c = pr9Var;
+    public dr9(String str, ts9 ts9Var, CameraCharacteristics cameraCharacteristics, Size size, int i, us9 us9Var, vs9 vs9Var, Range range, kp kpVar, float f) {
+        this.a = str;
+        this.b = ts9Var;
+        this.c = cameraCharacteristics;
+        this.d = size;
+        this.e = i;
+        this.f = us9Var;
+        this.g = vs9Var;
+        this.h = range;
+        this.i = kpVar;
+        this.j = f;
     }
 }

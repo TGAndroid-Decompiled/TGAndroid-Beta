@@ -1,16 +1,66 @@
 package defpackage;
-public interface o4c {
-    void a(long j, int i, int i2, int i3, n4c n4cVar);
 
-    void b(b08 b08Var, int i, int i2);
+import android.content.Context;
+import android.os.Build;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.ArrayDeque;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public final class o4c {
+    public final Context a;
+    public final ei7 b;
+    public final er9 c;
+    public final ScheduledThreadPoolExecutor e;
+    public final m4c g;
+    public final ps d = new npa(0);
+    public boolean f = false;
 
-    int c(i73 i73Var, int i, boolean z);
+    public o4c(ei7 ei7Var, m4c m4cVar, er9 er9Var, Context context, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
+        this.b = ei7Var;
+        this.g = m4cVar;
+        this.c = er9Var;
+        this.a = context;
+        this.e = scheduledThreadPoolExecutor;
+    }
 
-    void d(long j);
+    public static boolean a() {
+        if (!Log.isLoggable("FirebaseMessaging", 3)) {
+            if (Build.VERSION.SDK_INT != 23 || !Log.isLoggable("FirebaseMessaging", 3)) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
 
-    void e(int i, b08 b08Var);
+    public final void b(w1c w1cVar) {
+        synchronized (this.d) {
+            String str = w1cVar.c;
+            if (!this.d.containsKey(str)) {
+                return;
+            }
+            ArrayDeque arrayDeque = (ArrayDeque) this.d.get(str);
+            TaskCompletionSource taskCompletionSource = (TaskCompletionSource) arrayDeque.poll();
+            if (taskCompletionSource != null) {
+                taskCompletionSource.setResult(null);
+            }
+            if (arrayDeque.isEmpty()) {
+                this.d.remove(str);
+            }
+        }
+    }
 
-    int f(i73 i73Var, int i, boolean z);
+    public final synchronized void c(boolean z) {
+        this.f = z;
+    }
 
-    void g(ip4 ip4Var);
+    public final boolean d() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o4c.d():boolean");
+    }
+
+    public final void e(long j) {
+        this.e.schedule(new q4c(this, this.a, this.b, Math.min(Math.max(30L, j << 1), 28800L)), j, TimeUnit.SECONDS);
+        c(true);
+    }
 }

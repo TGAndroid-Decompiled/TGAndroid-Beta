@@ -1,17 +1,19 @@
 package defpackage;
-public final class ise implements us7 {
-    public static final ise a = new Object();
 
-    static {
-        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)));
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+public abstract class ise {
+    public abstract void b();
+
+    public abstract void c(Canvas canvas);
+
+    public boolean d() {
+        return false;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public abstract void e(float f);
+
+    public void a(Rect rect, RectF rectF) {
     }
 }

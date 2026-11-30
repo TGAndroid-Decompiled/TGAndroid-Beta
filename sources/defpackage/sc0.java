@@ -1,31 +1,31 @@
 package defpackage;
 
 import java.util.List;
-public final class sc0 implements n84 {
-    public final b08 a;
+public final class sc0 implements p84 {
+    public final i18 a;
     public final rc0 b;
     public final boolean c;
-    public final rlf d;
+    public final jnf d;
     public byte e;
-    public p84 f;
+    public r84 f;
     public tc0 g;
     public long h;
-    public ci2[] i;
+    public di2[] i;
     public long j;
-    public ci2 k;
+    public di2 k;
     public int l;
     public long m;
     public long n;
     public int o;
     public boolean p;
 
-    public sc0(int i, rlf rlfVar) {
-        this.d = rlfVar;
+    public sc0(int i, jnf jnfVar) {
+        this.d = jnfVar;
         this.c = (i & 1) == 0;
-        this.a = new b08(12);
+        this.a = new i18(12);
         this.b = new Object();
-        this.f = new cdf((byte) 22);
-        this.i = new ci2[0];
+        this.f = new uef((byte) 22);
+        this.i = new di2[0];
         this.m = -1L;
         this.n = -1L;
         this.l = -1;
@@ -33,18 +33,18 @@ public final class sc0 implements n84 {
     }
 
     @Override
-    public final int b(defpackage.o84 r26, defpackage.w11 r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sc0.b(o84, w11):int");
+    public final int b(defpackage.q84 r26, defpackage.w11 r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sc0.b(q84, w11):int");
     }
 
     @Override
-    public final boolean c(o84 o84Var) {
-        b08 b08Var = this.a;
-        ((lb3) o84Var).d(b08Var.a, 0, 12, false);
-        b08Var.N(0);
-        if (b08Var.o() == 1179011410) {
-            b08Var.O(4);
-            if (b08Var.o() == 541677121) {
+    public final boolean c(q84 q84Var) {
+        i18 i18Var = this.a;
+        ((ob3) q84Var).d(i18Var.a, 0, 12, false);
+        i18Var.N(0);
+        if (i18Var.o() == 1179011410) {
+            i18Var.O(4);
+            if (i18Var.o() == 541677121) {
                 return true;
             }
         }
@@ -53,14 +53,14 @@ public final class sc0 implements n84 {
 
     @Override
     public final void d(long j, long j2) {
-        ci2[] ci2VarArr;
+        di2[] di2VarArr;
         this.j = -1L;
         this.k = null;
-        for (ci2 ci2Var : this.i) {
-            if (ci2Var.l == 0) {
-                ci2Var.j = 0;
+        for (di2 di2Var : this.i) {
+            if (di2Var.l == 0) {
+                di2Var.j = 0;
             } else {
-                ci2Var.j = ci2Var.o[xec.f(ci2Var.n, j, true)];
+                di2Var.j = di2Var.o[egc.f(di2Var.n, j, true)];
             }
         }
         if (j == 0) {
@@ -77,22 +77,22 @@ public final class sc0 implements n84 {
 
     @Override
     public final List e() {
-        mp5 mp5Var = op5.b;
-        return rb9.e;
+        qq5 qq5Var = sq5.b;
+        return yc9.e;
     }
 
     @Override
-    public final void f(p84 p84Var) {
+    public final void f(r84 r84Var) {
         this.e = (byte) 0;
         if (this.c) {
-            p84Var = new si4(p84Var, this.d);
+            r84Var = new zi4(r84Var, this.d);
         }
-        this.f = p84Var;
+        this.f = r84Var;
         this.j = -1L;
     }
 
     @Override
-    public final n84 a() {
+    public final p84 a() {
         return this;
     }
 

@@ -1,24 +1,21 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-public abstract class pxd {
-    public static void a(InputStream inputStream, ByteArrayOutputStream byteArrayOutputStream) {
-        inputStream.getClass();
-        byte[] bArr = new byte[8192];
-        int read = inputStream.read(bArr);
-        while (read >= 0) {
-            byteArrayOutputStream.write(bArr, 0, read);
-            read = inputStream.read(bArr);
-        }
-    }
+import java.nio.charset.Charset;
+public final class pxd {
+    public static final yrd b = new yrd((byte) 1);
+    public final dyd a;
 
-    public static final byte[] b(InputStream inputStream) {
-        inputStream.getClass();
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream(Math.max(8192, inputStream.available()));
-        a(inputStream, byteArrayOutputStream);
-        byte[] byteArray = byteArrayOutputStream.toByteArray();
-        byteArray.getClass();
-        return byteArray;
+    public pxd() {
+        vzd vzdVar;
+        try {
+            vzdVar = (vzd) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
+        } catch (Exception unused) {
+            vzdVar = b;
+        }
+        vzd[] vzdVarArr = {yrd.b, vzdVar};
+        ?? obj = new Object();
+        obj.a = vzdVarArr;
+        Charset charset = ksd.a;
+        this.a = obj;
     }
 }

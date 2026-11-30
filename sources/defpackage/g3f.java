@@ -1,17 +1,24 @@
 package defpackage;
-public final class g3f implements us7 {
-    public static final g3f a = new Object();
+public abstract class g3f {
+    public final byte a = 1;
 
-    static {
-        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
+    public final int hashCode() {
+        switch (this.a) {
+            case 1:
+                return toString().hashCode();
+            default:
+                return super.hashCode();
+        }
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                String b = hc9.a(getClass()).b();
+                b.getClass();
+                return b;
+            default:
+                return super.toString();
         }
-        throw new ClassCastException();
     }
 }

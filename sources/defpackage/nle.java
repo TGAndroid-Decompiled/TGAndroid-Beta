@@ -1,12 +1,16 @@
 package defpackage;
-public abstract class nle {
-    public boolean a(int i, int i2) {
-        return true;
+
+import android.os.IBinder;
+import android.os.IInterface;
+public final class nle implements IInterface {
+    public final IBinder a;
+
+    public nle(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    public abstract boolean b(int i, int i2);
-
-    public abstract int c();
-
-    public abstract int d();
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

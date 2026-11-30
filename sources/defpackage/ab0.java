@@ -39,7 +39,7 @@ public final class ab0 extends nx0 {
 
     public final void E0() {
         boolean z;
-        Activity parentActivity = ((dk3) this.m1).getParentActivity();
+        Activity parentActivity = ((gk3) this.m1).getParentActivity();
         boolean z2 = false;
         if (parentActivity.checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") == 0) {
             z = true;
@@ -78,7 +78,7 @@ public final class ab0 extends nx0 {
             case 0:
                 super.H();
                 ob0 ob0Var = (ob0) this.m1;
-                gl.W2(ob0Var.getParentActivity(), ob0Var.getClassGuid());
+                hl.W2(ob0Var.getParentActivity(), ob0Var.getClassGuid());
                 ob0Var.T = null;
                 return;
             default:

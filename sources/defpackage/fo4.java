@@ -1,21 +1,24 @@
 package defpackage;
-public final class fo4 implements gfc {
-    public final byte a = 1;
-    public final ux1 b;
-    public final vl5 c;
+public final class fo4 implements pn4 {
+    public final byte a;
+    public final ec9 b;
 
-    public fo4(ux1 ux1Var, vl5 vl5Var) {
-        this.b = ux1Var;
-        this.c = vl5Var;
+    public fo4(ec9 ec9Var, byte b) {
+        this.a = b;
+        this.b = ec9Var;
     }
 
     @Override
-    public final void a(java.lang.Object r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fo4.a(java.lang.Object):void");
-    }
-
-    public fo4(vl5 vl5Var, ux1 ux1Var) {
-        this.c = vl5Var;
-        this.b = ux1Var;
+    public final Object c(Object obj, kx2 kx2Var) {
+        byte b = this.a;
+        ec9 ec9Var = this.b;
+        switch (b) {
+            case 0:
+                ec9Var.a = obj;
+                throw new j1(this);
+            default:
+                ec9Var.a = obj;
+                throw new j1(this);
+        }
     }
 }

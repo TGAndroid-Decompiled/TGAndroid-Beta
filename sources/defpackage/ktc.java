@@ -1,136 +1,87 @@
 package defpackage;
 
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.animation.DecelerateInterpolator;
-import android.widget.Scroller;
-import java.util.ArrayList;
-public final class ktc extends ba9 {
-    public va a;
-    public va c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public float g;
-    public float h;
-    public final otc j;
-    public final t52 b = new t52(this);
-    public final snc i = new snc(this, (byte) 8);
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
+public final class ktc implements ngc {
+    public final byte a;
+    public final zuc b;
 
-    public ktc(otc otcVar) {
-        this.j = otcVar;
+    public ktc(zuc zucVar, byte b) {
+        this.a = b;
+        this.b = zucVar;
     }
 
     @Override
-    public final boolean a(int r7, int r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ktc.a(int, int):boolean");
-    }
-
-    public final void b(va vaVar) {
-        va vaVar2 = this.c;
-        if (vaVar2 != null) {
-            vaVar2.removeCallbacks(this.i);
-        }
-        this.c = vaVar;
-        va vaVar3 = this.a;
-        if (vaVar3 != vaVar) {
-            t52 t52Var = this.b;
-            if (vaVar3 != null) {
-                ArrayList arrayList = vaVar3.x0;
-                if (arrayList != null) {
-                    arrayList.remove(t52Var);
-                }
-                this.a.setOnFlingListener(null);
-            }
-            this.a = vaVar;
-            if (vaVar != null) {
-                if (vaVar.getOnFlingListener() == null) {
-                    this.a.j(t52Var);
-                    this.a.setOnFlingListener(this);
-                    new Scroller(this.a.getContext(), new DecelerateInterpolator());
-                    f();
+    public final void a(Object obj) {
+        byte b = this.a;
+        int i = 0;
+        zuc zucVar = this.b;
+        switch (b) {
+            case 0:
+                Boolean bool = (Boolean) obj;
+                zucVar.J0.setClickable(!bool.booleanValue());
+                zucVar.K0.setClickable(!bool.booleanValue());
+                if (bool.booleanValue()) {
+                    zucVar.k0 = 1;
+                    zucVar.x0.setPosition(1);
+                    zucVar.x0.post(new gtc(zucVar, (byte) 9));
                     return;
                 }
-                wtb.i("An instance of OnFlingListener already set.");
-            }
-        }
-    }
-
-    public final void c() {
-        this.e = false;
-        this.f = false;
-        this.d = false;
-        va vaVar = this.c;
-        if (vaVar != null) {
-            vaVar.removeCallbacks(this.i);
-        }
-    }
-
-    public final View d(y99 y99Var) {
-        va vaVar;
-        if (!this.e && (vaVar = this.c) != null && vaVar.getScrollState() == 0) {
-            otc otcVar = this.j;
-            hcc p0 = otcVar.p0();
-            if ((p0 == null || p0.getScrollState() == 0) && this.d) {
-                this.d = false;
-                if (otcVar.r0()) {
-                    View m = y99Var.m(0);
-                    View m2 = y99Var.m(y99Var.A() - 1);
-                    if (m == null) {
-                        return m2;
-                    }
-                    if (m2 == null || Math.abs(new int[]{0, y99.y(m) - y99Var.E()}[1]) < Math.abs(new int[]{0, y99.y(m2) - y99Var.E()}[1])) {
-                        return m;
-                    }
-                    return m2;
-                }
-                return null;
-            }
-            return null;
-        }
-        return null;
-    }
-
-    public final void e(MotionEvent motionEvent) {
-        boolean z;
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            c();
-            this.e = true;
-            this.g = motionEvent.getX();
-            this.h = motionEvent.getY();
-        } else if (actionMasked == 3) {
-            c();
-        } else if (actionMasked == 2 || actionMasked == 1) {
-            float abs = Math.abs(motionEvent.getX() - this.g);
-            float abs2 = Math.abs(motionEvent.getY() - this.h);
-            if (abs2 > ViewConfiguration.get(this.c.getContext()).getScaledTouchSlop() && abs2 > abs * 1.5f) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.f = z;
-            if (!z) {
-                this.d = false;
-            }
-            if (actionMasked == 1) {
-                this.e = false;
-            }
-        }
-    }
-
-    public final void f() {
-        y99 layoutManager;
-        View d;
-        va vaVar = this.a;
-        if (vaVar != null && (layoutManager = vaVar.getLayoutManager()) != null && (d = d(layoutManager)) != null) {
-            int[] iArr = {0, y99.y(d) - layoutManager.E()};
-            int i = iArr[0];
-            if (i == 0 && iArr[1] == 0) {
                 return;
-            }
-            this.a.z0(i, iArr[1], null);
+            case 1:
+                zucVar.q0 = ((String) obj).trim().toLowerCase(Locale.ROOT);
+                odc[] odcVarArr = zucVar.z0;
+                odc odcVar = odcVarArr[1];
+                if (odcVar != null) {
+                    zuc.f1(odcVar, true);
+                    odcVarArr[1].y0(0);
+                    odcVarArr[1].post(new gtc(zucVar, (byte) 9));
+                    return;
+                }
+                return;
+            case 2:
+                float floatValue = ((Float) obj).floatValue();
+                if (zucVar.I0 != floatValue) {
+                    zucVar.I0 = floatValue;
+                    float x = dp1.x(floatValue, 0.6f, 1.0f, 0.0f);
+                    int i2 = 0;
+                    while (true) {
+                        int childCount = zucVar.H0.getChildCount();
+                        lsb lsbVar = zucVar.H0;
+                        if (i2 < childCount) {
+                            View childAt = lsbVar.getChildAt(i2);
+                            childAt.setAlpha(x);
+                            childAt.setPivotY(0.0f);
+                            childAt.setScaleY(1.0f - floatValue);
+                            i2++;
+                        } else {
+                            if (floatValue != 0.0f) {
+                                i = 4;
+                            }
+                            lsbVar.setImportantForAccessibility(i);
+                            zucVar.H0.requestLayout();
+                            return;
+                        }
+                    }
+                } else {
+                    return;
+                }
+            case 3:
+                zucVar.G0((String) obj);
+                return;
+            default:
+                TLRPC.User user = (TLRPC.User) obj;
+                if (!zucVar.isFinished) {
+                    if (user == null) {
+                        hl.d3(new gtc(zucVar, (byte) 17));
+                        return;
+                    } else {
+                        zucVar.presentFragment(new kyc(user));
+                        return;
+                    }
+                }
+                return;
         }
     }
 }

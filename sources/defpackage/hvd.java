@@ -1,8 +1,13 @@
 package defpackage;
 public abstract class hvd {
-    public void a() {
+    public boolean a() {
+        return false;
     }
 
-    public void b(int i, int i2) {
+    public abstract void c();
+
+    public abstract void d();
+
+    public void b() {
     }
 }

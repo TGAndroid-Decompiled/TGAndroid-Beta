@@ -1,35 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-public final class qla extends pla {
-    public final rla H;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class qla implements Runnable {
+    public final byte a;
+    public final rla b;
+    public final String c;
 
-    public qla(rla rlaVar, Context context, int i) {
-        super(rlaVar.e, context, i, false);
-        this.H = rlaVar;
+    public qla(rla rlaVar, String str, byte b) {
+        this.a = b;
+        this.b = rlaVar;
+        this.c = str;
     }
 
     @Override
-    public final void f() {
-        boolean z;
-        super.f();
-        rla rlaVar = this.H;
-        sla slaVar = rlaVar.e;
-        int i = rlaVar.a;
-        int[] iArr = sla.t2;
-        nka P = slaVar.P(i);
-        if (P != null && P.n.getVisibility() == 0) {
-            rlaVar.d.f();
-        }
-        if (P != null) {
-            jja jjaVar = P.w;
-            l8b l8bVar = this.s;
-            if (l8bVar != null && (l8bVar.k() || (slaVar.d0() && this.s.g() > 0))) {
-                z = true;
-            } else {
-                z = false;
-            }
-            jjaVar.e(z, true);
+    public final void run() {
+        long j;
+        switch (this.a) {
+            case 0:
+                rla rlaVar = this.b;
+                String str = this.c;
+                rlaVar.getClass();
+                hl.d3(new qla(rlaVar, str, (byte) 1));
+                return;
+            default:
+                rla rlaVar2 = this.b;
+                String str2 = this.c;
+                ArrayList arrayList = null;
+                rlaVar2.f = null;
+                if (!gd2.T(rlaVar2.n) && rlaVar2.s.g1 != null) {
+                    arrayList = new ArrayList(rlaVar2.s.g1.participants.participants);
+                }
+                rlaVar2.r = 2;
+                if (arrayList != null) {
+                    Utilities.g.c(new oq9(rlaVar2, str2, arrayList, (byte) 22));
+                } else {
+                    rlaVar2.r = 1;
+                }
+                jz9 jz9Var = rlaVar2.e;
+                if (gd2.T(rlaVar2.n)) {
+                    j = rlaVar2.n.id;
+                } else {
+                    j = 0;
+                }
+                jz9Var.g(str2, false, false, true, false, j, false, 2, 1);
+                return;
         }
     }
 }

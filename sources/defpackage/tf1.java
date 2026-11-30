@@ -19,10 +19,10 @@ public final class tf1 implements cl1 {
         if (j < 0) {
             Bundle bundle = new Bundle();
             bundle.putLong("chat_id", -j);
-            if (ce7.s1(yf1.l0(yf1Var)).C(bundle, yf1Var, null, null)) {
+            if (ef7.s1(yf1.m0(yf1Var)).C(bundle, yf1Var, null, null)) {
                 yf1Var.presentFragment(new cv1(bundle), true);
             }
-        } else if (j != pdc.h(yf1.m0(yf1Var)).e()) {
+        } else if (j != wec.h(yf1.n0(yf1Var)).e()) {
             Bundle k = uv6.k(j, "user_id");
             yf1Var.I0(k, j);
             ProfileActivity profileActivity = new ProfileActivity(k, null);
@@ -56,20 +56,20 @@ public final class tf1 implements cl1 {
     @Override
     public final void o(fl1 fl1Var) {
         yf1 yf1Var = this.a.n;
-        y57 messageObject = fl1Var.getMessageObject();
+        a77 messageObject = fl1Var.getMessageObject();
         if (messageObject.D == 22) {
             yh1 yh1Var = new yh1(a());
             yh1Var.m0 = yf1Var;
             yf1Var.presentFragment(yh1Var);
             return;
         }
-        PhotoViewer.q0().T1(null, yf1Var, null);
-        TLRPC.PhotoSize x = tc4.x(messageObject.p0, 640, false, null, false);
+        PhotoViewer.r0().T1(null, yf1Var, null);
+        TLRPC.PhotoSize x = zc4.x(messageObject.p0, 640, false, null, false);
         if (x != null) {
-            PhotoViewer.q0().k1(x.location, io5.i(x, messageObject.k.action.photo), yf1Var.D0);
+            PhotoViewer.r0().k1(x.location, mp5.i(x, messageObject.k.action.photo), yf1Var.D0);
             return;
         }
-        PhotoViewer.q0().l1(messageObject, null, 0L, 0L, 0L, yf1Var.D0);
+        PhotoViewer.r0().l1(messageObject, null, 0L, 0L, 0L, yf1Var.D0);
     }
 
     @Override
@@ -95,20 +95,20 @@ public final class tf1 implements cl1 {
             tL_messages_getExportedChatInvite.link = tL_chatInviteExported.link;
             yf1Var.C0 = true;
             final boolean[] zArr = new boolean[1];
-            hd hdVar = new hd(3, null, yf1Var.getParentActivity());
-            hdVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
+            id idVar = new id(3, null, yf1Var.getParentActivity());
+            idVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
                 @Override
                 public final void onCancel(DialogInterface dialogInterface) {
                     tf1.this.a.n.C0 = false;
                     zArr[0] = true;
                 }
             });
-            hdVar.q(300L);
-            yf1Var.getConnectionsManager().bindRequestToGuid(yf1Var.getConnectionsManager().sendRequest(tL_messages_getExportedChatInvite, new au0(this, tL_chatInviteExported, zArr, hdVar, (byte) 2)), yf1.n0(yf1Var));
+            idVar.q(300L);
+            yf1Var.getConnectionsManager().bindRequestToGuid(yf1Var.getConnectionsManager().sendRequest(tL_messages_getExportedChatInvite, new au0(this, tL_chatInviteExported, zArr, idVar, (byte) 2)), yf1.o0(yf1Var));
         } else if (obj instanceof TLRPC.TL_messages_exportedChatInvite) {
             yf1Var.d1((TLRPC.TL_messages_exportedChatInvite) obj, yf1Var.B0);
         } else {
-            ks2.v(null, 2131748659, e31.b0(yf1Var), 2131624080, 36);
+            ls2.u(null, 2131748659, e31.b0(yf1Var), 2131624080, 36);
         }
     }
 
@@ -129,7 +129,7 @@ public final class tf1 implements cl1 {
     }
 
     @Override
-    public final void k(fl1 fl1Var, String str) {
+    public final void l(fl1 fl1Var, String str) {
     }
 
     @Override
@@ -141,7 +141,7 @@ public final class tf1 implements cl1 {
     }
 
     @Override
-    public final void q(fl1 fl1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    public final void r(fl1 fl1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
     }
 
     @Override

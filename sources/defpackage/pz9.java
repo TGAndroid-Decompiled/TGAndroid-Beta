@@ -1,13 +1,9 @@
 package defpackage;
-public final class pz9 extends ic3 {
-    public final kj3 F;
 
-    public pz9(kj3 kj3Var) {
-        this.F = kj3Var;
-    }
-
+import org.telegram.messenger.MediaController;
+public final class pz9 extends oia {
     @Override
-    public final void P(na9 na9Var) {
-        this.F.invalidate();
+    public final boolean d(a77 a77Var) {
+        return MediaController.z().V(a77Var);
     }
 }

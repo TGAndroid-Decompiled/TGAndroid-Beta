@@ -1,73 +1,67 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class xe4 extends FrameLayout implements hqb {
-    public final Paint a;
-    public final float[] b;
-    private Path c;
-    public float d;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class xe4 implements RequestDelegate {
+    public final byte a;
+    public final mf4 b;
 
-    public xe4(Activity activity) {
-        super(activity);
-        Paint paint = new Paint();
-        this.a = paint;
-        this.b = new float[8];
-        this.c = new Path();
-        setWillNotDraw(false);
-        paint.setColor(pqb.w0(null, pqb.Fi, false));
-    }
-
-    public final void a(float f, float f2) {
-        float[] fArr = this.b;
-        fArr[7] = f;
-        fArr[6] = f;
-        fArr[1] = f;
-        fArr[0] = f;
-        fArr[5] = f2;
-        fArr[4] = f2;
-        fArr[3] = f2;
-        fArr[2] = f2;
+    public xe4(mf4 mf4Var, byte b) {
+        this.a = b;
+        this.b = mf4Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float measuredWidth = getMeasuredWidth() / 2.0f;
-        this.c.rewind();
-        RectF rectF = gl.P;
-        rectF.set(0.0f, 0.0f, measuredWidth - gl.V1(this.d, 0, gl.M(4.0f)), getMeasuredHeight());
-        a(gl.M(8.0f), gl.V1(this.d, 0, gl.M(8.0f)));
-        Path path = this.c;
-        Path.Direction direction = Path.Direction.CW;
-        float[] fArr = this.b;
-        path.addRoundRect(rectF, fArr, direction);
-        Path path2 = this.c;
-        Paint paint = this.a;
-        canvas.drawPath(path2, paint);
-        this.c.rewind();
-        rectF.set(measuredWidth + gl.V1(this.d, 0, gl.M(4.0f)), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        a(gl.V1(this.d, 0, gl.M(8.0f)), gl.M(8.0f));
-        this.c.addRoundRect(rectF, fArr, direction);
-        canvas.drawPath(this.c, paint);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.a.setColor(pqb.w0(null, pqb.Fi, false));
-            invalidate();
-        } catch (Exception e) {
-            yc4.g(e, true);
+    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final mf4 mf4Var = this.b;
+        switch (b) {
+            case 0:
+                hl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        mf4 mf4Var2 = mf4Var;
+                        switch (b2) {
+                            case 0:
+                                mf4Var2.F = 0;
+                                if (tL_error2 == null) {
+                                    ls2.u(null, 2131750699, e31.b0(mf4Var2), 2131623990, 36);
+                                    return;
+                                }
+                                return;
+                            default:
+                                mf4Var2.f0(tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                mf4Var.getClass();
+                hl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        mf4 mf4Var2 = mf4Var;
+                        switch (b2) {
+                            case 0:
+                                mf4Var2.F = 0;
+                                if (tL_error2 == null) {
+                                    ls2.u(null, 2131750699, e31.b0(mf4Var2), 2131623990, 36);
+                                    return;
+                                }
+                                return;
+                            default:
+                                mf4Var2.f0(tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

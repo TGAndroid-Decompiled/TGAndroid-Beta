@@ -1,104 +1,41 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextUtils;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class d2d {
-    public int a;
-    public long b;
-    public long c;
-    public long d;
-    public String e;
-    public String f;
-    public int g;
-    public int h;
-    public long i;
-    public TLRPC.BotApp j;
-    public boolean k;
-    public String l;
-    public TLRPC.User m;
-    public byte n;
-    public boolean o;
-    public boolean p;
-    public TLObject q;
-    public long r;
+public final class d2d implements ngc {
+    public final byte a;
+    public final e2d b;
 
-    public static d2d b(int i, long j, long j2, String str, String str2, int i2, int i3, long j3, TLRPC.BotApp botApp, boolean z, String str3, TLRPC.User user, int i4, boolean z2, boolean z3) {
-        ?? obj = new Object();
-        obj.a = i;
-        obj.b = j;
-        obj.c = j2;
-        obj.e = str;
-        obj.f = str2;
-        obj.g = i2;
-        obj.h = i3;
-        obj.i = j3;
-        obj.j = botApp;
-        obj.k = z;
-        obj.l = str3;
-        obj.m = user;
-        obj.n = i4;
-        obj.o = z2;
-        obj.p = z3;
-        if (!z2 && !z3 && !TextUtils.isEmpty(str2)) {
-            try {
-                Uri parse = Uri.parse(str2);
-                obj.o = TextUtils.equals(parse.getQueryParameter("mode"), "compact");
-                obj.p = TextUtils.equals(parse.getQueryParameter("mode"), "fullscreen");
-                return obj;
-            } catch (Exception e) {
-                yc4.g(e, true);
-            }
-        }
-        return obj;
+    public d2d(e2d e2dVar, byte b) {
+        this.a = b;
+        this.b = e2dVar;
     }
 
-    public final void a(TLObject tLObject) {
-        this.q = tLObject;
-        this.r = System.currentTimeMillis();
-    }
-
-    public final boolean equals(Object obj) {
-        long j;
-        long j2;
-        long j3;
-        if (obj instanceof d2d) {
-            d2d d2dVar = (d2d) obj;
-            if (this.a == d2dVar.a && this.b == d2dVar.b && this.c == d2dVar.c && TextUtils.equals(this.f, d2dVar.f) && this.g == d2dVar.g && this.h == d2dVar.h) {
-                TLRPC.BotApp botApp = this.j;
-                long j4 = 0;
-                if (botApp == null) {
-                    j = 0;
-                } else {
-                    j = botApp.id;
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        e2d e2dVar = this.b;
+        g2d g2dVar = (g2d) obj;
+        switch (b) {
+            case 0:
+                e2dVar.l = null;
+                e2dVar.i = true;
+                TLRPC.TL_webPage tL_webPage = e2dVar.j;
+                if (tL_webPage != null) {
+                    g2d.o(tL_webPage);
                 }
-                TLRPC.BotApp botApp2 = d2dVar.j;
-                if (botApp2 == null) {
-                    j2 = 0;
-                } else {
-                    j2 = botApp2.id;
+                e2dVar.j = g2dVar.c;
+                e2dVar.c();
+                return;
+            default:
+                e2dVar.l = null;
+                e2dVar.i = true;
+                TLRPC.TL_webPage tL_webPage2 = e2dVar.j;
+                if (tL_webPage2 != null) {
+                    g2d.o(tL_webPage2);
                 }
-                if (j == j2 && this.k == d2dVar.k && TextUtils.equals(this.l, d2dVar.l)) {
-                    TLRPC.User user = this.m;
-                    if (user == null) {
-                        j3 = 0;
-                    } else {
-                        j3 = user.id;
-                    }
-                    TLRPC.User user2 = d2dVar.m;
-                    if (user2 != null) {
-                        j4 = user2.id;
-                    }
-                    if (j3 == j4 && this.n == d2dVar.n) {
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
+                e2dVar.j = g2dVar.c;
+                e2dVar.c();
+                return;
         }
-        return false;
     }
 }

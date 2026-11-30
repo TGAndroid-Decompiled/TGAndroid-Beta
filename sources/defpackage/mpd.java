@@ -1,17 +1,19 @@
 package defpackage;
-public final class mpd implements us7 {
-    public static final mpd a = new Object();
+public final class mpd extends ngd {
+    public final transient Object[] e;
 
-    static {
-        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)));
+    public mpd(Object[] objArr) {
+        super((byte) 2);
+        this.e = objArr;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final java.lang.Object get(java.lang.Object r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mpd.get(java.lang.Object):java.lang.Object");
+    }
+
+    @Override
+    public final int size() {
+        return 1;
     }
 }

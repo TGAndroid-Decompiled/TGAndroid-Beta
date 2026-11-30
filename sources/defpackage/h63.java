@@ -1,31 +1,13 @@
 package defpackage;
-public final class h63 extends q38 {
-    public final byte c;
-    public final float d;
-
-    public h63(float f, byte b) {
-        super(0, Float.valueOf(Math.max(f, 0.0f)));
-        this.c = b;
-        switch (b) {
-            case 1:
-                super(2, Float.valueOf(Math.max(f, 0.0f)));
-                this.d = Math.max(f, 0.0f);
-                return;
-            default:
-                this.d = Math.max(f, 0.0f);
-                return;
-        }
-    }
-
+public final class h63 extends id {
     @Override
-    public final String toString() {
-        byte b = this.c;
-        float f = this.d;
-        switch (b) {
-            case 0:
-                return "[Dash: length=" + f + "]";
-            default:
-                return "[Gap: length=" + f + "]";
+    public final int e(int i) {
+        if (i == xrb.h5) {
+            return -14277082;
         }
+        if (i != xrb.j5 && i != xrb.H5 && i != xrb.A5) {
+            return xrb.v0(i, this.S0);
+        }
+        return -1;
     }
 }

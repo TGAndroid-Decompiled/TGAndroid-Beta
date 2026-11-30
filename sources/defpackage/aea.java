@@ -1,37 +1,51 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class aea extends sac {
-    public static final int b = 0;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import org.json.JSONObject;
+public final class aea extends c4 {
+    public static final Parcelable.Creator<aea> CREATOR = new xyd((byte) 4);
+    public final qv6 a;
+    public String b;
+    public final JSONObject c;
 
-    static {
-        sac.h(new sac());
+    public aea(qv6 qv6Var, JSONObject jSONObject) {
+        this.a = qv6Var;
+        this.c = jSONObject;
     }
 
-    @Override
-    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
-        ((bea) view).set(tacVar.A);
-    }
-
-    @Override
-    public final boolean c(tac tacVar, tac tacVar2) {
-        if (tacVar.A == tacVar2.A) {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
         }
-        return false;
-    }
-
-    @Override
-    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
-        return new bea(context, kqbVar);
-    }
-
-    @Override
-    public final boolean e(tac tacVar, tac tacVar2) {
-        if (tacVar.d == tacVar2.d) {
-            return true;
+        if (!(obj instanceof aea)) {
+            return false;
         }
-        return false;
+        aea aeaVar = (aea) obj;
+        if (!ez5.a(this.c, aeaVar.c)) {
+            return false;
+        }
+        return nze.a(this.a, aeaVar.a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, String.valueOf(this.c)});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        String jSONObject;
+        JSONObject jSONObject2 = this.c;
+        if (jSONObject2 == null) {
+            jSONObject = null;
+        } else {
+            jSONObject = jSONObject2.toString();
+        }
+        this.b = jSONObject;
+        int r = u2f.r(parcel, 20293);
+        u2f.k(parcel, 2, this.a, i);
+        u2f.l(parcel, 3, this.b);
+        u2f.s(parcel, r);
     }
 }

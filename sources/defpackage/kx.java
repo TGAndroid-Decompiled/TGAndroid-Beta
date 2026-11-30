@@ -28,7 +28,7 @@ public final class kx extends sf0 {
                     inputStream.close();
                 }
             } catch (IOException e) {
-                throw new t73(e, 2000);
+                throw new w73(e, 2000);
             }
         } finally {
             this.c = null;
@@ -45,11 +45,11 @@ public final class kx extends sf0 {
     }
 
     @Override
-    public final long open(w73 w73Var) {
+    public final long open(z73 z73Var) {
         int i;
         try {
-            Uri uri = w73Var.a;
-            long j = w73Var.e;
+            Uri uri = z73Var.a;
+            long j = z73Var.e;
             this.b = uri;
             String path = uri.getPath();
             path.getClass();
@@ -58,11 +58,11 @@ public final class kx extends sf0 {
             } else if (path.startsWith("/")) {
                 path = path.substring(1);
             }
-            transferInitializing(w73Var);
+            transferInitializing(z73Var);
             InputStream open = this.a.open(path, 1);
             this.c = open;
             if (open.skip(j) >= j) {
-                long j2 = w73Var.f;
+                long j2 = z73Var.f;
                 if (j2 != -1) {
                     this.d = j2;
                 } else {
@@ -73,10 +73,10 @@ public final class kx extends sf0 {
                     }
                 }
                 this.e = true;
-                transferStarted(w73Var);
+                transferStarted(z73Var);
                 return this.d;
             }
-            throw new t73((Exception) null, 2008);
+            throw new w73((Exception) null, 2008);
         } catch (jx e) {
             throw e;
         } catch (IOException e2) {
@@ -85,7 +85,7 @@ public final class kx extends sf0 {
             } else {
                 i = 2000;
             }
-            throw new t73(e2, i);
+            throw new w73(e2, i);
         }
     }
 
@@ -100,11 +100,11 @@ public final class kx extends sf0 {
                 try {
                     i2 = (int) Math.min(j, i2);
                 } catch (IOException e) {
-                    throw new t73(e, 2000);
+                    throw new w73(e, 2000);
                 }
             }
             InputStream inputStream = this.c;
-            String str = xec.a;
+            String str = egc.a;
             int read = inputStream.read(bArr, i, i2);
             if (read != -1) {
                 long j2 = this.d;

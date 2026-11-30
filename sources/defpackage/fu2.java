@@ -14,8 +14,8 @@ public final class fu2 implements Runnable {
     public final Object f;
     public final Object h;
 
-    public fu2(lu2 lu2Var, TLRPC.FileLocation fileLocation, TLRPC.InputFile inputFile, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
-        this.c = lu2Var;
+    public fu2(mu2 mu2Var, TLRPC.FileLocation fileLocation, TLRPC.InputFile inputFile, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
+        this.c = mu2Var;
         this.d = fileLocation;
         this.f = inputFile;
         this.h = tLObject;
@@ -33,10 +33,10 @@ public final class fu2 implements Runnable {
         Object obj5 = this.c;
         switch (b) {
             case 0:
-                ((lu2) obj5).e0((TLRPC.FileLocation) obj4, (TLRPC.InputFile) obj2, (TLObject) obj, (TLRPC.FileLocation) obj3, this.b);
+                ((mu2) obj5).f0((TLRPC.FileLocation) obj4, (TLRPC.InputFile) obj2, (TLObject) obj, (TLRPC.FileLocation) obj3, this.b);
                 return;
             default:
-                ot6 ot6Var = (ot6) obj5;
+                qu6 qu6Var = (qu6) obj5;
                 boolean[] zArr = (boolean[]) obj4;
                 ArrayList arrayList = (ArrayList) obj3;
                 Context context = (Context) obj2;
@@ -44,7 +44,7 @@ public final class fu2 implements Runnable {
                 if (!zArr[0]) {
                     zArr[0] = true;
                     for (int i = 0; i < arrayList.size(); i++) {
-                        ot6Var.k2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
+                        qu6Var.k2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
                     }
                     return;
                 }
@@ -52,8 +52,8 @@ public final class fu2 implements Runnable {
         }
     }
 
-    public fu2(ot6 ot6Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
-        this.c = ot6Var;
+    public fu2(qu6 qu6Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
+        this.c = qu6Var;
         this.d = zArr;
         this.e = arrayList;
         this.f = context;

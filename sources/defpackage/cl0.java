@@ -2,7 +2,7 @@ package defpackage;
 
 import android.graphics.Color;
 public class cl0 implements bl0 {
-    public final kqb a;
+    public final trb a;
     public final int b;
     public final float c;
     public int d;
@@ -12,10 +12,10 @@ public class cl0 implements bl0 {
     public int n;
     public int r;
 
-    public cl0(kqb kqbVar, int i, float f) {
+    public cl0(trb trbVar, int i, float f) {
         this.n = -1;
-        this.r = nrb.b;
-        this.a = kqbVar;
+        this.r = vsb.b;
+        this.a = trbVar;
         this.b = i;
         this.c = f;
         d();
@@ -24,7 +24,7 @@ public class cl0 implements bl0 {
     @Override
     public final float B0() {
         if (b()) {
-            return gl.O(1.0f);
+            return hl.O(1.0f);
         }
         return -1.0f;
     }
@@ -32,7 +32,7 @@ public class cl0 implements bl0 {
     @Override
     public final float D0() {
         if (b()) {
-            return gl.O(2.25f);
+            return hl.O(2.25f);
         }
         return -1.0f;
     }
@@ -46,35 +46,35 @@ public class cl0 implements bl0 {
     @Override
     public int X() {
         a();
-        if (b() && Color.alpha(pqb.v0(this.n, this.a)) != 0) {
+        if (b() && Color.alpha(xrb.v0(this.n, this.a)) != 0) {
             return 0;
         }
         return this.f;
     }
 
     public final void a() {
-        if (this.r != nrb.b) {
+        if (this.r != vsb.b) {
             d();
         }
     }
 
     public final boolean b() {
-        if (this.n >= 0 && pqb.g1(this.a)) {
+        if (this.n >= 0 && xrb.g1(this.a)) {
             return true;
         }
         return false;
     }
 
     public boolean c() {
-        if (gl.B(pqb.v0(this.b, this.a)) < 0.721f) {
+        if (hl.B(xrb.v0(this.b, this.a)) < 0.721f) {
             return true;
         }
         return false;
     }
 
     public final void d() {
-        this.r = nrb.b;
-        this.d = pqb.p1(this.c, pqb.v0(this.b, this.a));
+        this.r = vsb.b;
+        this.d = xrb.p1(this.c, xrb.v0(this.b, this.a));
         if (c()) {
             this.f = 687865855;
             this.h = 352321535;
@@ -87,22 +87,22 @@ public class cl0 implements bl0 {
     }
 
     @Override
-    public final int m0() {
+    public final float m1() {
+        return hl.O(0.6f);
+    }
+
+    @Override
+    public final int p0() {
         if (b()) {
-            return pqb.v0(this.n, this.a);
+            return xrb.v0(this.n, this.a);
         }
         return 0;
     }
 
     @Override
-    public final float m1() {
-        return gl.O(0.6f);
-    }
-
-    @Override
-    public final int o1() {
+    public final int p1() {
         if (b()) {
-            return pqb.v0(pqb.ya, this.a);
+            return xrb.v0(xrb.ya, this.a);
         }
         return 0;
     }
@@ -110,7 +110,7 @@ public class cl0 implements bl0 {
     @Override
     public int x0() {
         a();
-        if (b() && Color.alpha(pqb.v0(this.n, this.a)) != 0) {
+        if (b() && Color.alpha(xrb.v0(this.n, this.a)) != 0) {
             return 0;
         }
         return this.h;
@@ -120,12 +120,12 @@ public class cl0 implements bl0 {
     public int x1() {
         a();
         if (b()) {
-            return pqb.v0(pqb.xa, this.a);
+            return xrb.v0(xrb.xa, this.a);
         }
         return this.e;
     }
 
-    public cl0(int i, kqb kqbVar) {
-        this(kqbVar, i, l96.e(262144) ? 0.85f : 0.76f);
+    public cl0(int i, trb trbVar) {
+        this(trbVar, i, oa6.e(262144) ? 0.85f : 0.76f);
     }
 }

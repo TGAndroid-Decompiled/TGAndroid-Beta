@@ -28,23 +28,23 @@ public final class zx1 implements TextWatcher {
         switch (b) {
             case 0:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) view;
-                if (this.b && !chatActivityEnterView.G3 && chatActivityEnterView.H3 <= 0 && (wx1Var = chatActivityEnterView.F0) != null && wx1Var.hasFocus() && editable != null && !TextUtils.isEmpty(editable.toString().trim()) && (cv1Var = chatActivityEnterView.E3) != null && !cv1Var.y() && !chatActivityEnterView.k6 && chatActivityEnterView.l() != 0 && ec.b(chatActivityEnterView.R, chatActivityEnterView.l()) != null) {
-                    gl.e3(new io1(this, (byte) 13), 250L);
+                if (this.b && !chatActivityEnterView.G3 && chatActivityEnterView.H3 <= 0 && (wx1Var = chatActivityEnterView.F0) != null && wx1Var.hasFocus() && editable != null && !TextUtils.isEmpty(editable.toString().trim()) && (cv1Var = chatActivityEnterView.E3) != null && !cv1Var.x() && !chatActivityEnterView.k6 && chatActivityEnterView.l() != 0 && fc.b(chatActivityEnterView.R, chatActivityEnterView.l()) != null) {
+                    hl.e3(new io1(this, (byte) 13), 250L);
                     return;
                 }
                 return;
             case 1:
-                ng6 ng6Var = (ng6) view;
-                ImageView imageView = ng6Var.f;
+                sh6 sh6Var = (sh6) view;
+                ImageView imageView = sh6Var.f;
                 if (this.b) {
                     if (imageView.getVisibility() != 0 && !TextUtils.isEmpty(editable)) {
-                        if (ng6Var.E) {
+                        if (sh6Var.E) {
                             imageView.callOnClick();
                         }
-                        gl.U3(imageView, true, 0.1f, true, true);
+                        hl.U3(imageView, true, 0.1f, true, true);
                         return;
                     } else if (imageView.getVisibility() != 8 && TextUtils.isEmpty(editable)) {
-                        gl.U3(imageView, false, 0.1f, true, true);
+                        hl.U3(imageView, false, 0.1f, true, true);
                         return;
                     } else {
                         return;
@@ -52,13 +52,13 @@ public final class zx1 implements TextWatcher {
                 }
                 return;
             case 2:
-                vv8 vv8Var = (vv8) view;
+                ex8 ex8Var = (ex8) view;
                 if (!this.b && editable.length() > 12) {
                     this.b = true;
                     editable.delete(12, editable.length());
-                    gl.A3(vv8Var);
+                    hl.A3(ex8Var);
                     try {
-                        vv8Var.performHapticFeedback(3, 2);
+                        ex8Var.performHapticFeedback(3, 2);
                     } catch (Exception unused) {
                     }
                     this.b = false;
@@ -66,21 +66,21 @@ public final class zx1 implements TextWatcher {
                 }
                 return;
             default:
-                hob hobVar = (hob) view;
-                fob fobVar = hobVar.s0;
-                if (this.b && hobVar.y0 > 0 && hobVar.z0 > 0 && !hobVar.B0 && fobVar.getLayout() != null) {
-                    int height = fobVar.getLayout().getHeight();
-                    float f = gl.q.y / 3.0f;
+                ppb ppbVar = (ppb) view;
+                npb npbVar = ppbVar.s0;
+                if (this.b && ppbVar.y0 > 0 && ppbVar.z0 > 0 && !ppbVar.B0 && npbVar.getLayout() != null) {
+                    int height = npbVar.getLayout().getHeight();
+                    float f = hl.q.y / 3.0f;
                     float f2 = height;
-                    if (f2 > f && (j = Utilities.j((int) ((f / f2) * hobVar.getBaseFontSize()), hobVar.z0, hobVar.y0)) != hobVar.getBaseFontSize()) {
-                        hobVar.setBaseFontSize(j);
-                        Runnable runnable = hobVar.A0;
+                    if (f2 > f && (j = Utilities.j((int) ((f / f2) * ppbVar.getBaseFontSize()), ppbVar.z0, ppbVar.y0)) != ppbVar.getBaseFontSize()) {
+                        ppbVar.setBaseFontSize(j);
+                        Runnable runnable = ppbVar.A0;
                         if (runnable != null) {
                             runnable.run();
                         }
                     }
                 }
-                hobVar.t();
+                ppbVar.t();
                 return;
         }
     }
@@ -112,9 +112,9 @@ public final class zx1 implements TextWatcher {
         byte b = this.a;
     }
 
-    public zx1(ng6 ng6Var, boolean z) {
+    public zx1(sh6 sh6Var, boolean z) {
         this.a = (byte) 1;
-        this.c = ng6Var;
+        this.c = sh6Var;
         this.b = z;
     }
 

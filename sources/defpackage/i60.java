@@ -1,21 +1,21 @@
 package defpackage;
-public final class i60 implements us7 {
+public final class i60 implements cu7 {
     public static final i60 a = new Object();
-    public static final ob4 b = ob4.c("pc");
-    public static final ob4 c = ob4.c("symbol");
-    public static final ob4 d = ob4.c("file");
-    public static final ob4 e = ob4.c("offset");
-    public static final ob4 f = ob4.c("importance");
+    public static final ub4 b = ub4.c("pc");
+    public static final ub4 c = ub4.c("symbol");
+    public static final ub4 d = ub4.c("file");
+    public static final ub4 e = ub4.c("offset");
+    public static final ub4 f = ub4.c("importance");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        xz2 xz2Var = (xz2) obj;
-        vs7 vs7Var = (vs7) obj2;
-        vs7Var.g(b, ((c90) xz2Var).a);
-        c90 c90Var = (c90) xz2Var;
-        vs7Var.a(c, c90Var.b);
-        vs7Var.a(d, c90Var.c);
-        vs7Var.g(e, c90Var.d);
-        vs7Var.e(f, c90Var.e);
+        yz2 yz2Var = (yz2) obj;
+        du7 du7Var = (du7) obj2;
+        du7Var.g(b, ((c90) yz2Var).a);
+        c90 c90Var = (c90) yz2Var;
+        du7Var.a(c, c90Var.b);
+        du7Var.a(d, c90Var.c);
+        du7Var.g(e, c90Var.d);
+        du7Var.e(f, c90Var.e);
     }
 }

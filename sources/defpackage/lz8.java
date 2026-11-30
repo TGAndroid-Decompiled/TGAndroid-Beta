@@ -1,92 +1,31 @@
 package defpackage;
-
-import android.os.SystemClock;
-import org.telegram.tgnet.RequestTimeDelegate;
-public final class lz8 implements RequestTimeDelegate {
+public final class lz8 implements Runnable {
     public final byte a;
-    public final jha b;
+    public final rz8 b;
 
-    public lz8(jha jhaVar, byte b) {
+    public lz8(rz8 rz8Var, byte b) {
         this.a = b;
-        this.b = jhaVar;
+        this.b = rz8Var;
     }
 
     @Override
-    public final void run(final long j) {
+    public final void run() {
         byte b = this.a;
-        final jha jhaVar = this.b;
+        rz8 rz8Var = this.b;
         switch (b) {
             case 0:
-                gl.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        long j2 = j;
-                        jha jhaVar2 = jhaVar;
-                        switch (b2) {
-                            case 0:
-                                jhaVar2.e = SystemClock.elapsedRealtime();
-                                jhaVar2.c = false;
-                                if (j2 == -1) {
-                                    jhaVar2.d = false;
-                                    jhaVar2.b = 0L;
-                                } else {
-                                    jhaVar2.b = j2;
-                                    jhaVar2.d = true;
-                                }
-                                ep7.e().k(282, jhaVar2);
-                                return;
-                            default:
-                                jhaVar2.e = SystemClock.elapsedRealtime();
-                                jhaVar2.c = false;
-                                if (j2 == -1) {
-                                    jhaVar2.d = false;
-                                    jhaVar2.b = 0L;
-                                } else {
-                                    jhaVar2.b = j2;
-                                    jhaVar2.d = true;
-                                }
-                                ep7.e().k(282, jhaVar2);
-                                return;
-                        }
-                    }
-                });
+                rz8Var.e0 = true;
+                return;
+            case 1:
+                rz8Var.u();
                 return;
             default:
-                gl.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        long j2 = j;
-                        jha jhaVar2 = jhaVar;
-                        switch (b2) {
-                            case 0:
-                                jhaVar2.e = SystemClock.elapsedRealtime();
-                                jhaVar2.c = false;
-                                if (j2 == -1) {
-                                    jhaVar2.d = false;
-                                    jhaVar2.b = 0L;
-                                } else {
-                                    jhaVar2.b = j2;
-                                    jhaVar2.d = true;
-                                }
-                                ep7.e().k(282, jhaVar2);
-                                return;
-                            default:
-                                jhaVar2.e = SystemClock.elapsedRealtime();
-                                jhaVar2.c = false;
-                                if (j2 == -1) {
-                                    jhaVar2.d = false;
-                                    jhaVar2.b = 0L;
-                                } else {
-                                    jhaVar2.b = j2;
-                                    jhaVar2.d = true;
-                                }
-                                ep7.e().k(282, jhaVar2);
-                                return;
-                        }
-                    }
-                });
+                if (!rz8Var.k0) {
+                    dw6 dw6Var = rz8Var.J;
+                    dw6Var.getClass();
+                    dw6Var.h(rz8Var);
+                    return;
+                }
                 return;
         }
     }

@@ -1,33 +1,15 @@
 package defpackage;
-public final class y68 implements Runnable {
+public final class y68 implements ngc {
     public final byte a;
-    public final Runnable b;
-    public final long c;
+    public final z68 b;
 
-    public y68(Runnable runnable, long j, byte b) {
+    public y68(z68 z68Var, byte b) {
         this.a = b;
-        this.b = runnable;
-        this.c = j;
+        this.b = z68Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                Runnable runnable = this.b;
-                gl.r(runnable);
-                gl.e3(runnable, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
-                return;
-            case 1:
-                Runnable runnable2 = this.b;
-                gl.r(runnable2);
-                gl.e3(runnable2, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
-                return;
-            default:
-                Runnable runnable3 = this.b;
-                gl.r(runnable3);
-                gl.e3(runnable3, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
-                return;
-        }
+    public final void a(java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y68.a(java.lang.Object):void");
     }
 }

@@ -1,388 +1,61 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.text.SpannableStringBuilder;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import java.util.Locale;
-import org.telegram.messenger.b;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-public final class ig6 extends ppa {
-    public Bundle E;
-    public boolean F;
-    public GoogleSignInAccount G;
-    public int H;
-    public int I;
-    public String J;
-    public String K;
-    public String L;
-    public String M;
-    public String N;
-    public boolean O;
-    public int P;
-    public final boolean Q;
-    public final hg6 R;
-    public boolean S;
-    public final cg6 T;
-    public final cg6 U;
-    public final cg6 V;
-    public boolean W;
-    public final gg6 a;
-    public final vi6 a0;
-    public final TextView b;
-    public final fsa c;
-    public final TextView d;
-    public final FrameLayout e;
-    public final TextView f;
-    public final FrameLayout h;
-    public final wb n;
-    public final wb r;
-    public final TextView s;
-    public final wi6 w;
-    public final m49 x;
-    public boolean y;
+import android.content.LocusId;
+import android.os.Build;
+import android.text.TextUtils;
+public final class ig6 {
+    public final String a;
+    public final LocusId b;
 
-    public ig6(defpackage.vi6 r30, android.content.Context r31, boolean r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ig6.<init>(vi6, android.content.Context, boolean):void");
-    }
-
-    @Override
-    public final void g() {
-        if (this.I != 0) {
-            gl.r(this.V);
-        }
-    }
-
-    @Override
-    public String getHeaderName() {
-        return sc6.M0(2131743266, null);
-    }
-
-    @Override
-    public final void h(String str) {
-        TLRPC.TL_auth_signIn tL_auth_signIn;
-        int i;
-        if (!this.F) {
-            gl.r(this.U);
-            gg6 gg6Var = this.a;
-            gg6Var.e = true;
-            xk2[] xk2VarArr = gg6Var.f;
-            if (xk2VarArr != null) {
-                for (xk2 xk2Var : xk2VarArr) {
-                    xk2Var.B(0.0f);
-                }
-            }
-            String code = gg6Var.getCode();
-            int length = code.length();
-            vi6 vi6Var = this.a0;
-            if (length == 0 && this.G == null) {
-                if (vi6Var.getParentActivity() == null) {
-                    return;
-                }
-                try {
-                    gg6Var.performHapticFeedback(3, 2);
-                } catch (Exception unused) {
-                }
-                for (xk2 xk2Var2 : gg6Var.f) {
-                    xk2Var2.A(1.0f);
-                }
-                gg6Var.f[0].requestFocus();
-                gl.B3(10.0f, gg6Var, new cg6(this, (byte) 1));
+    public ig6(String str) {
+        if (!TextUtils.isEmpty(str)) {
+            this.a = str;
+            if (Build.VERSION.SDK_INT >= 29) {
+                this.b = rr.c(str);
                 return;
-            }
-            this.F = true;
-            vi6Var.A1(0, true);
-            if (vi6Var.G == 3) {
-                TL_account.verifyEmail verifyemail = new TL_account.verifyEmail();
-                verifyemail.purpose = new TLRPC.TL_emailVerifyPurposeLoginChange();
-                TLRPC.TL_emailVerificationCode tL_emailVerificationCode = new TLRPC.TL_emailVerificationCode();
-                tL_emailVerificationCode.code = code;
-                verifyemail.verification = tL_emailVerificationCode;
-                tL_auth_signIn = verifyemail;
-            } else if (this.O) {
-                TL_account.verifyEmail verifyemail2 = new TL_account.verifyEmail();
-                TLRPC.TL_emailVerifyPurposeLoginSetup tL_emailVerifyPurposeLoginSetup = new TLRPC.TL_emailVerifyPurposeLoginSetup();
-                tL_emailVerifyPurposeLoginSetup.phone_number = this.M;
-                tL_emailVerifyPurposeLoginSetup.phone_code_hash = this.N;
-                verifyemail2.purpose = tL_emailVerifyPurposeLoginSetup;
-                TLRPC.TL_emailVerificationCode tL_emailVerificationCode2 = new TLRPC.TL_emailVerificationCode();
-                tL_emailVerificationCode2.code = code;
-                verifyemail2.verification = tL_emailVerificationCode2;
-                tL_auth_signIn = verifyemail2;
             } else {
-                TLRPC.TL_auth_signIn tL_auth_signIn2 = new TLRPC.TL_auth_signIn();
-                tL_auth_signIn2.phone_number = this.M;
-                tL_auth_signIn2.phone_code_hash = this.N;
-                if (this.G != null) {
-                    TLRPC.TL_emailVerificationGoogle tL_emailVerificationGoogle = new TLRPC.TL_emailVerificationGoogle();
-                    tL_emailVerificationGoogle.token = this.G.b;
-                    tL_auth_signIn2.email_verification = tL_emailVerificationGoogle;
-                } else {
-                    TLRPC.TL_emailVerificationCode tL_emailVerificationCode3 = new TLRPC.TL_emailVerificationCode();
-                    tL_emailVerificationCode3.code = code;
-                    tL_auth_signIn2.email_verification = tL_emailVerificationCode3;
-                }
-                tL_auth_signIn2.flags |= 2;
-                tL_auth_signIn = tL_auth_signIn2;
-            }
-            gg6Var.e = true;
-            xk2[] xk2VarArr2 = gg6Var.f;
-            if (xk2VarArr2 != null) {
-                for (xk2 xk2Var3 : xk2VarArr2) {
-                    xk2Var3.B(0.0f);
-                }
-            }
-            i = ((e) vi6Var).currentAccount;
-            ConnectionsManager.getInstance(i).sendRequest(tL_auth_signIn, new zf6(this, code, (byte) 0), 10);
-        }
-    }
-
-    @Override
-    public final void j() {
-        if (this.y) {
-            this.y = false;
-        } else {
-            gl.e3(new cg6(this, (byte) 8), vi6.A0);
-        }
-    }
-
-    @Override
-    public final void k(Bundle bundle) {
-        Bundle bundle2 = bundle.getBundle("emailcode_params");
-        this.E = bundle2;
-        if (bundle2 != null) {
-            m(bundle2, true);
-        }
-        String string = bundle.getString("emailcode_code");
-        if (string != null) {
-            this.a.setText(string);
-        }
-    }
-
-    @Override
-    public final void l(Bundle bundle) {
-        String code = this.a.getCode();
-        if (code != null && code.length() != 0) {
-            bundle.putString("emailcode_code", code);
-        }
-        Bundle bundle2 = this.E;
-        if (bundle2 != null) {
-            bundle.putBundle("emailcode_params", bundle2);
-        }
-    }
-
-    @Override
-    public final void m(Bundle bundle, boolean z) {
-        int i;
-        int i2;
-        xk2[] xk2VarArr;
-        if (bundle != null) {
-            this.E = bundle;
-            this.M = bundle.getString("phoneFormated");
-            this.N = this.E.getString("phoneHash");
-            this.J = this.E.getString("phone");
-            this.K = this.E.getString("ephone");
-            this.O = this.E.getBoolean("setup");
-            this.P = this.E.getInt("length");
-            this.L = this.E.getString("email");
-            this.H = this.E.getInt("resetAvailablePeriod");
-            this.I = this.E.getInt("resetPendingDate");
-            vi6 vi6Var = this.a0;
-            byte b = vi6Var.G;
-            int i3 = 8;
-            FrameLayout frameLayout = this.h;
-            fsa fsaVar = this.c;
-            if (b == 3) {
-                fsaVar.setText(sc6.a0(null, null, 2131752099, this.L));
-                gl.U3(frameLayout, false, 1.0f, true, false);
-            } else if (this.Q) {
-                fsaVar.setText(sc6.a0(null, null, 2131743265, this.L));
-                gl.U3(frameLayout, false, 1.0f, true, false);
-            } else {
-                gl.U3(frameLayout, true, 1.0f, true, false);
-                if (this.I == 0) {
-                    i = 0;
-                } else {
-                    i = 8;
-                }
-                this.n.setVisibility(i);
-                if (this.I != 0) {
-                    i2 = 0;
-                } else {
-                    i2 = 8;
-                }
-                this.r.setVisibility(i2);
-                if (this.I != 0) {
-                    q();
-                }
-            }
-            int i4 = this.P;
-            gg6 gg6Var = this.a;
-            gg6Var.b(i4, 1);
-            for (xk2 xk2Var : gg6Var.f) {
-                xk2Var.setShowSoftInputOnFocusCompat(gl.B1());
-                xk2Var.addTextChangedListener(new b7(this, (byte) 27));
-                xk2Var.setOnFocusChangeListener(new ts0(this, (byte) 6));
-            }
-            gg6Var.setText("");
-            if (!this.O && vi6Var.G != 3) {
-                String string = this.E.getString("emailPattern");
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(string);
-                int indexOf = string.indexOf(42);
-                int lastIndexOf = string.lastIndexOf(42);
-                if (indexOf != lastIndexOf && indexOf != -1 && lastIndexOf != -1) {
-                    ?? obj = new Object();
-                    obj.a |= 256;
-                    obj.b = indexOf;
-                    int i5 = lastIndexOf + 1;
-                    obj.c = i5;
-                    spannableStringBuilder.setSpan(new ipb(obj, 0), indexOf, i5, 0);
-                }
-                fsaVar.setText(gl.n0(sc6.M0(2131752101, null), spannableStringBuilder));
-            }
-            if (bundle.getBoolean("googleSignInAllowed") && b.b.hasServices()) {
-                i3 = 0;
-            }
-            this.w.setVisibility(i3);
-            this.d.setVisibility(i3);
-            vi6Var.L1(gg6Var.f[0]);
-            gg6Var.requestFocus();
-            if (!z && bundle.containsKey("nextType")) {
-                gl.e3(this.U, bundle.getInt("timeout"));
-            }
-            if (this.I != 0) {
-                gl.e3(this.V, 1000L);
-            }
-        }
-    }
-
-    public final void n(Runnable runnable) {
-        if (this.G != null) {
-            runnable.run();
-            return;
-        }
-        int i = 0;
-        while (true) {
-            gg6 gg6Var = this.a;
-            xk2[] xk2VarArr = gg6Var.f;
-            if (i < xk2VarArr.length) {
-                gg6Var.postDelayed(new rl3(this, i, (byte) 19), i * 75);
-                i++;
-            } else {
-                gg6Var.postDelayed(new c76(this, runnable, (byte) 12), (xk2VarArr.length * 75) + 400);
+                this.b = null;
                 return;
             }
         }
+        wd6.i("id cannot be empty");
+        throw null;
     }
 
-    public final void o() {
-        if (this.W) {
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        this.W = true;
-        Bundle bundle = new Bundle();
-        bundle.putString("phone", this.J);
-        bundle.putString("ephone", this.K);
-        bundle.putString("phoneFormated", this.M);
-        TLRPC.TL_auth_resetLoginEmail tL_auth_resetLoginEmail = new TLRPC.TL_auth_resetLoginEmail();
-        tL_auth_resetLoginEmail.phone_number = this.M;
-        tL_auth_resetLoginEmail.phone_code_hash = this.N;
-        this.a0.getConnectionsManager().sendRequest(tL_auth_resetLoginEmail, new ag6(this, bundle, tL_auth_resetLoginEmail, (byte) 0), 10);
+        if (obj == null || ig6.class != obj.getClass()) {
+            return false;
+        }
+        String str = ((ig6) obj).a;
+        String str2 = this.a;
+        if (str2 == null) {
+            if (str == null) {
+                return true;
+            }
+            return false;
+        }
+        return str2.equals(str);
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        removeCallbacks(this.T);
-        removeCallbacks(this.U);
-    }
-
-    public final void p(boolean z) {
-        boolean z2;
-        float f;
-        gl.S3(this.f, z);
-        if (!z && this.a0.G != 3 && !this.Q) {
-            z2 = true;
+    public final int hashCode() {
+        int hashCode;
+        String str = this.a;
+        if (str == null) {
+            hashCode = 0;
         } else {
-            z2 = false;
+            hashCode = str.hashCode();
         }
-        gl.S3(this.h, z2);
-        wi6 wi6Var = this.w;
-        if (wi6Var.getVisibility() != 8) {
-            if (z) {
-                f = 8.0f;
-            } else {
-                f = 16.0f;
-            }
-            wi6Var.setLayoutParams(que.d(-1, 16.0f, 17, 0.0f, 0.0f, 0.0f, f));
-            wi6Var.requestLayout();
-        }
+        return 31 + hashCode;
     }
 
-    public final void q() {
-        String str;
-        String a0;
-        int currentTimeMillis = (int) (this.I - (System.currentTimeMillis() / 1000));
-        int i = this.I;
-        wb wbVar = this.r;
-        if (i > 0 && currentTimeMillis > 0) {
-            int i2 = currentTimeMillis / 86400;
-            int i3 = currentTimeMillis % 86400;
-            int i4 = i3 / 3600;
-            int i5 = i3 % 3600;
-            int i6 = i5 / 60;
-            int i7 = i5 % 60;
-            if (i4 >= 16) {
-                i2++;
-            }
-            if (i2 != 0) {
-                a0 = sc6.a0(null, null, 2131748480, sc6.G(i2, "Days", new Object[0]));
-            } else {
-                if (i4 == 0) {
-                    str = "";
-                } else {
-                    str = String.format(Locale.ROOT, "%02d:", Integer.valueOf(i4));
-                }
-                StringBuilder sb = new StringBuilder(str);
-                Locale locale = Locale.ROOT;
-                sb.append(String.format(locale, "%02d:", Integer.valueOf(i6)));
-                sb.append(String.format(locale, "%02d", Integer.valueOf(i7)));
-                a0 = sc6.a0(null, null, 2131748480, sb.toString());
-            }
-            String a02 = sc6.a0(null, null, 2131748479, a0);
-            SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(a02);
-            int indexOf = a02.indexOf(42);
-            int lastIndexOf = a02.lastIndexOf(42);
-            if (indexOf != lastIndexOf && indexOf != -1 && lastIndexOf != -1) {
-                valueOf.replace(lastIndexOf, lastIndexOf + 1, (CharSequence) "");
-                valueOf.replace(indexOf, indexOf + 1, (CharSequence) "");
-                valueOf.setSpan(new fp4(pqb.q6, this.a0.getResourceProvider()), indexOf, lastIndexOf - 1, 33);
-            }
-            wbVar.setText(valueOf);
-            gl.e3(this.V, 1000L);
-            return;
-        }
-        wbVar.setVisibility(0);
-        wbVar.setText(sc6.M0(2131748477, null));
-        gl.e3(new cg6(this, (byte) 0), 1000L);
-    }
-
-    @Override
-    public final void updateColors() {
-        this.b.setTextColor(pqb.w0(null, pqb.G6, false));
-        int i = pqb.D6;
-        this.c.setTextColor(pqb.w0(null, i, false));
-        int i2 = pqb.q6;
-        this.d.setTextColor(pqb.w0(null, i2, false));
-        this.w.updateColors();
-        this.f.setTextColor(pqb.w0(null, i2, false));
-        this.n.setTextColor(pqb.w0(null, i2, false));
-        this.r.setTextColor(pqb.w0(null, i, false));
-        this.s.setTextColor(pqb.w0(null, pqb.q7, false));
-        this.a.invalidate();
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("LocusIdCompat[");
+        int length = this.a.length();
+        sb.append(length + "_chars");
+        sb.append("]");
+        return sb.toString();
     }
 }

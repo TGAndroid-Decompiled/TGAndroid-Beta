@@ -1,17 +1,18 @@
 package defpackage;
-public final class ymd implements us7 {
-    public static final ymd a = new Object();
+public abstract class ymd {
+    public static final Object a = new Object();
+    public static int b;
+    public static boolean c;
 
-    static {
-        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
+    public static void a() {
+        synchronized (a) {
+            if (c) {
+                return;
+            }
+            c = true;
+            Thread thread = new Thread(new jwa((byte) 22), "widget-engine-memory");
+            thread.setDaemon(true);
+            thread.start();
         }
-        throw new ClassCastException();
     }
 }

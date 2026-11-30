@@ -22,7 +22,7 @@ public final class kx0 extends AnimatorListenerAdapter {
                 if (animatorSet != null && animatorSet.equals(animator)) {
                     lx0Var.h = null;
                 }
-                ep7.e().k(100, 512);
+                lq7.e().k(100, 512);
                 return;
             case 1:
                 lx0Var.E = 0.0f;
@@ -40,8 +40,8 @@ public final class kx0 extends AnimatorListenerAdapter {
             default:
                 nx0 nx0Var3 = lx0Var.H;
                 nx0Var3.b.setTranslationY(0.0f);
-                nx0Var3.e0();
-                nx0Var3.n0(nx0Var3.b.getTranslationY());
+                nx0Var3.f0();
+                nx0Var3.o0(nx0Var3.b.getTranslationY());
                 lx0Var.invalidate();
                 return;
         }

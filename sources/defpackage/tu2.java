@@ -1,44 +1,41 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class tu2 implements TextWatcher {
-    public final EditTextBoldCursor a;
+import android.content.Context;
+import org.telegram.ui.ContactsActivity;
+public final class tu2 extends yu2 {
+    public final ContactsActivity P;
 
-    public tu2(EditTextBoldCursor editTextBoldCursor) {
-        this.a = editTextBoldCursor;
+    public tu2(ContactsActivity contactsActivity, Context context, int i, boolean z, ik6 ik6Var, int i2) {
+        super(context, i, z, ik6Var, i2);
+        this.P = contactsActivity;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        try {
-            String obj = editable.toString();
-            if (!obj.isEmpty()) {
-                int intValue = Utilities.z(obj).intValue();
-                EditTextBoldCursor editTextBoldCursor = this.a;
-                if (intValue < 0) {
-                    editTextBoldCursor.setText("0");
-                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                } else if (intValue > 300) {
-                    editTextBoldCursor.setText("300");
-                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                } else if (!obj.equals(String.valueOf(intValue))) {
-                    editTextBoldCursor.setText(String.valueOf(intValue));
-                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
+    public final int R() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tu2.R():int");
+    }
+
+    @Override
+    public final void f() {
+        boolean z = false;
+        X(false);
+        ContactsActivity contactsActivity = this.P;
+        ra9 ra9Var = contactsActivity.d;
+        if (ra9Var != null && ra9Var.getAdapter() == this) {
+            int b = b();
+            boolean z2 = contactsActivity.G;
+            ra9 ra9Var2 = contactsActivity.d;
+            if (z2) {
+                if (b != 2) {
+                    z = true;
                 }
+                ra9Var2.setFastScrollVisible(z);
+                return;
             }
-        } catch (Exception e) {
-            yc4.g(e, true);
+            if (b != 0) {
+                z = true;
+            }
+            ra9Var2.setFastScrollVisible(z);
         }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

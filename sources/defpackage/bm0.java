@@ -12,7 +12,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
-public final class bm0 implements gfc {
+public final class bm0 implements ngc {
     public final byte a;
 
     public bm0(yh1 yh1Var) {
@@ -21,14 +21,14 @@ public final class bm0 implements gfc {
 
     @Override
     public final void a(Object obj) {
-        y57 messageObject;
-        y57 messageObject2;
+        a77 messageObject;
+        a77 messageObject2;
         int i;
         switch (this.a) {
             case 0:
                 View view = (View) obj;
-                if (view instanceof bb) {
-                    ((bb) view).setChecked(false);
+                if (view instanceof cb) {
+                    ((cb) view).setChecked(false);
                     return;
                 }
                 return;
@@ -43,14 +43,14 @@ public final class bm0 implements gfc {
                 return;
             case 4:
                 View view2 = (View) obj;
-                if ((view2 instanceof ec2) && (messageObject = ((ec2) view2).getMessageObject()) != null) {
+                if ((view2 instanceof fc2) && (messageObject = ((fc2) view2).getMessageObject()) != null) {
                     messageObject.M1 = true;
                     return;
                 }
                 return;
             case 5:
                 View view3 = (View) obj;
-                if ((view3 instanceof ec2) && (messageObject2 = ((ec2) view3).getMessageObject()) != null) {
+                if ((view3 instanceof fc2) && (messageObject2 = ((fc2) view3).getMessageObject()) != null) {
                     messageObject2.M1 = true;
                     messageObject2.H = true;
                     return;
@@ -58,8 +58,8 @@ public final class bm0 implements gfc {
                 return;
             case 6:
                 View view4 = (View) obj;
-                if (view4 instanceof e39) {
-                    ((e39) view4).c.invalidate();
+                if (view4 instanceof k49) {
+                    ((k49) view4).c.invalidate();
                     return;
                 }
                 return;
@@ -73,7 +73,7 @@ public final class bm0 implements gfc {
                 ((View) obj).setTranslationY(0.0f);
                 return;
             case 9:
-                ((xg3) ((View) obj)).invalidate();
+                ((ah3) ((View) obj)).invalidate();
                 return;
             case 10:
                 SurfaceTexture surfaceTexture = (SurfaceTexture) obj;
@@ -91,18 +91,18 @@ public final class bm0 implements gfc {
                 ((View) obj).invalidate();
                 return;
             case 13:
-                ((j65) obj).a();
+                ((m75) obj).a();
                 return;
             case 14:
-                ((j65) obj).b();
+                ((m75) obj).b();
                 return;
             case 15:
                 ((Boolean) obj).getClass();
                 return;
             case 16:
                 View view7 = (View) obj;
-                if (view7 instanceof bb) {
-                    ((bb) view7).setChecked(false);
+                if (view7 instanceof cb) {
+                    ((cb) view7).setChecked(false);
                     return;
                 }
                 return;
@@ -111,13 +111,13 @@ public final class bm0 implements gfc {
                 return;
             case 18:
                 View view8 = (View) obj;
-                if (view8 instanceof j27) {
-                    j27 j27Var = (j27) view8;
-                    j27Var.b.invalidate();
-                    j27Var.c.invalidate();
+                if (view8 instanceof l37) {
+                    l37 l37Var = (l37) view8;
+                    l37Var.b.invalidate();
+                    l37Var.c.invalidate();
                     return;
-                } else if (view8 instanceof e39) {
-                    ((e39) view8).c.invalidate();
+                } else if (view8 instanceof k49) {
+                    ((k49) view8).c.invalidate();
                     return;
                 } else {
                     view8.invalidate();
@@ -133,15 +133,15 @@ public final class bm0 implements gfc {
                     }
                     return;
                 }
-                gl.d3(new uh6((byte) 7));
+                hl.d3(new zi6((byte) 7));
                 return;
             case 20:
                 SurfaceTexture surfaceTexture2 = (SurfaceTexture) obj;
-                Drawable[] drawableArr = PhotoViewer.d9;
+                Drawable[] drawableArr = PhotoViewer.e9;
                 return;
             case 21:
                 SurfaceTexture surfaceTexture3 = (SurfaceTexture) obj;
-                Drawable[] drawableArr2 = PhotoViewer.d9;
+                Drawable[] drawableArr2 = PhotoViewer.e9;
                 if (surfaceTexture3 != null) {
                     surfaceTexture3.release();
                     return;
@@ -153,32 +153,32 @@ public final class bm0 implements gfc {
                 return;
             case 23:
                 View view9 = (View) obj;
-                if (view9 instanceof e39) {
-                    ((e39) view9).d.a(false, true);
+                if (view9 instanceof k49) {
+                    ((k49) view9).d.a(false, true);
                     return;
                 }
                 return;
             case 24:
                 HashSet hashSet = (HashSet) obj;
-                String str = sc6.D0().B.f;
-                hashSet.addAll(og9.a0());
-                SharedPreferences.Editor edit = ce7.e1().edit();
+                String str = xd6.D0().B.f;
+                hashSet.addAll(vh9.b0());
+                SharedPreferences.Editor edit = ef7.e1().edit();
                 if (hashSet.size() == 1 && TextUtils.equals((CharSequence) hashSet.iterator().next(), str)) {
                     edit.remove("translate_button_restricted_languages");
                 } else {
                     edit.putStringSet("translate_button_restricted_languages", hashSet);
                 }
                 edit.putInt("translate_button_restricted_languages_version", 2).apply();
-                og9.s = false;
+                vh9.s = false;
                 for (int i2 = 0; i2 < 4; i2++) {
                     try {
-                        ce7.s1(i2).j4.f();
+                        ef7.s1(i2).j4.f();
                     } catch (Exception unused) {
                     }
                 }
                 return;
             case 25:
-                ep7 e = ep7.e();
+                lq7 e = lq7.e();
                 if (((Boolean) obj).booleanValue()) {
                     i = 99;
                 } else {
@@ -196,15 +196,15 @@ public final class bm0 implements gfc {
                 return;
             case 28:
                 View view11 = (View) obj;
-                if (view11 instanceof m5b) {
-                    ((m5b) view11).a(true);
+                if (view11 instanceof s6b) {
+                    ((s6b) view11).a(true);
                     return;
                 }
                 return;
             default:
                 View view12 = (View) obj;
-                if (view12 instanceof m5b) {
-                    ((m5b) view12).c(true);
+                if (view12 instanceof s6b) {
+                    ((s6b) view12).c(true);
                     return;
                 }
                 return;

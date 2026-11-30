@@ -1,65 +1,43 @@
 package defpackage;
-public final class e98 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public String e;
+public final class e98 implements Runnable {
+    public final byte a;
+    public final o98 b;
 
-    public final String a(String str, String str2, String str3) {
-        StringBuilder sb = new StringBuilder(20);
-        boolean z = false;
-        int i = 0;
-        boolean z2 = false;
-        boolean z3 = false;
-        for (int i2 = 0; i2 < this.e.length(); i2++) {
-            char charAt = this.e.charAt(i2);
-            if (charAt != '#') {
-                if (charAt != '(') {
-                    if (charAt != 'c') {
-                        if (charAt == 'n') {
-                            if (str3 != null) {
-                                sb.append(str3);
-                            }
-                            z2 = true;
-                        }
-                    } else {
-                        if (str2 != null) {
-                            sb.append(str2);
-                        }
-                        z = true;
-                    }
-                } else if (i < str.length()) {
-                    z3 = true;
+    public e98(o98 o98Var, byte b) {
+        this.a = b;
+        this.b = o98Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        o98 o98Var = this.b;
+        switch (b) {
+            case 0:
+                t98 t98Var = o98Var.x;
+                p98 p98Var = t98Var.G1;
+                if (p98Var != null) {
+                    jgb jgbVar = ((agb) p98Var).d;
+                    jgbVar.Z0 = false;
+                    jgbVar.U();
                 }
-                if (charAt == ' ' && i2 > 0) {
-                    int i3 = i2 - 1;
-                    if (this.e.charAt(i3) == 'n') {
-                        if (str3 == null) {
-                        }
-                    }
-                    if (this.e.charAt(i3) == 'c' && str2 == null) {
-                    }
-                }
-                if (i < str.length() || (z3 && charAt == ')')) {
-                    sb.append(this.e.substring(i2, i2 + 1));
-                    if (charAt == ')') {
-                        z3 = false;
-                    }
-                }
-            } else if (i < str.length()) {
-                int i4 = i + 1;
-                sb.append(str.substring(i, i4));
-                i = i4;
-            } else if (z3) {
-                sb.append(" ");
-            }
+                t98Var.c1(false);
+                t98Var.X2 = true;
+                t98Var.A0.E(true);
+                return;
+            case 1:
+                t98 t98Var2 = o98Var.x;
+                t98Var2.J3 = true;
+                t98Var2.setActive(false);
+                return;
+            case 2:
+                t98 t98Var3 = o98Var.x;
+                t98Var3.J3 = true;
+                t98Var3.setActive(false);
+                return;
+            default:
+                ((agb) o98Var.x.G1).g(false);
+                return;
         }
-        if (str2 != null && !z) {
-            sb.insert(0, str2.concat(" "));
-        } else if (str3 != null && !z2) {
-            sb.insert(0, str3);
-        }
-        return sb.toString();
     }
 }

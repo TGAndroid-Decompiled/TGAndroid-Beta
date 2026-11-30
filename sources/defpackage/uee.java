@@ -1,14 +1,17 @@
 package defpackage;
-public enum uee {
-    DEFAULT(0),
-    UNMETERED_ONLY(1),
-    UNMETERED_OR_DAILY(2),
-    FAST_IF_RADIO_AWAKE(3),
-    NEVER(4);
-    
-    public final byte a;
+public final class uee implements cu7 {
+    public static final uee a = new Object();
 
-    uee(int i) {
-        this.a = i;
+    static {
+        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

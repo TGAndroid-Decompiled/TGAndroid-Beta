@@ -14,7 +14,7 @@ public final class yu0 implements View.OnLongClickListener {
         WebView.HitTestResult hitTestResult = this.a.getHitTestResult();
         if (hitTestResult.getType() == 7) {
             final String extra = hitTestResult.getExtra();
-            gl.d3(new Runnable(this) {
+            hl.d3(new Runnable(this) {
                 public final yu0 b;
 
                 {
@@ -31,7 +31,7 @@ public final class yu0 implements View.OnLongClickListener {
             return false;
         } else {
             final String extra2 = hitTestResult.getExtra();
-            gl.d3(new Runnable(this) {
+            hl.d3(new Runnable(this) {
                 public final yu0 b;
 
                 {

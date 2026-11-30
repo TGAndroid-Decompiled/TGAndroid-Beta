@@ -1,80 +1,69 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class ik9 implements zl9 {
-    public final t17 a;
-    public final mk0 b;
-    public final String c;
-    public final xk9 d;
+import android.widget.HorizontalScrollView;
+public final class ik9 extends HorizontalScrollView {
+    public final cn3 a;
+    public final mm b;
+    public final mm c;
+    public final nk9 d;
 
-    public ik9(xk9 xk9Var, t17 t17Var, mk0 mk0Var, String str) {
-        this.d = xk9Var;
-        this.a = t17Var;
-        this.b = mk0Var;
-        this.c = str;
+    public ik9(nk9 nk9Var, Context context) {
+        super(context);
+        this.d = nk9Var;
+        this.a = new cn3((byte) 8);
+        v43 v43Var = v43.h;
+        this.b = new mm(300L, this, v43Var);
+        this.c = new mm(300L, this, v43Var);
     }
 
     @Override
-    public final void a() {
-        t17 t17Var = this.a;
-        t17Var.a = (byte) 3;
-        xk9 xk9Var = this.d;
-        xk9Var.h4.remove(t17Var);
-        xk9Var.t3.remove(this.b);
-        xk9Var.g3.O(true);
-        xk9Var.p3.onContentChanged();
-    }
-
-    @Override
-    public final void e(TLRPC.Document document) {
-        String str = this.c;
-        document.localPath = str;
-        xk9 xk9Var = this.d;
-        tc4.H(xk9Var.n3).f0(str, document);
-        t17 t17Var = this.a;
-        t17Var.h = document;
-        t17Var.a = (byte) 2;
-        TL_iv.PageBlock pageBlock = this.b.b;
-        if (pageBlock instanceof TL_iv.pageBlockDocument) {
-            ((TL_iv.pageBlockDocument) pageBlock).document_id = document.id;
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.b.d(canScrollHorizontally(-1));
+        float d2 = this.c.d(canScrollHorizontally(1));
+        int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
+        if (i <= 0 && d2 <= 0.0f) {
+            canvas2 = canvas;
+        } else {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(getScrollX(), 0.0f, getWidth() + getScrollX(), getHeight(), 255, 31);
         }
-        xk9Var.h4.remove(t17Var);
-        xk9Var.g3.O(false);
-        xk9Var.p3.onContentChanged();
-    }
-
-    @Override
-    public final void g(float f) {
-        this.a.f = f;
-        mk0 mk0Var = this.b;
-        xk9 xk9Var = this.d;
-        View F1 = xk9Var.F1(mk0Var);
-        if (F1 instanceof gi9) {
-            gi9 gi9Var = (gi9) F1;
-            gi9Var.g(gi9Var.h());
-            gi9Var.m();
-            gi9Var.n(false);
-            gi9Var.requestLayout();
-            gi9Var.invalidate();
+        super.dispatchDraw(canvas2);
+        if (i <= 0 && d2 <= 0.0f) {
+            return;
         }
-        xk9Var.p3.onContentChanged();
+        canvas2.save();
+        cn3 cn3Var = this.a;
+        if (i > 0) {
+            RectF rectF = hl.P;
+            rectF.set(getScrollX(), 0.0f, hl.M(48.0f) + getScrollX(), getHeight());
+            cn3Var.r(canvas2, rectF, 0, d);
+        }
+        if (d2 > 0.0f) {
+            RectF rectF2 = hl.P;
+            rectF2.set((getWidth() + getScrollX()) - hl.M(48.0f), 0.0f, getWidth() + getScrollX(), getHeight());
+            cn3Var.r(canvas2, rectF2, 2, d2);
+        }
+        canvas2.restore();
     }
 
     @Override
-    public final void c(TLRPC.Photo photo) {
-    }
-
-    @Override
-    public final void d(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void f(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void b(int i, int i2) {
+    public final void onMeasure(int i, int i2) {
+        int mode = View.MeasureSpec.getMode(i);
+        if (mode == 1073741824) {
+            super.onMeasure(i, i2);
+            return;
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
+        int measuredWidth = getMeasuredWidth();
+        int i3 = this.d.l0;
+        if (mode == Integer.MIN_VALUE) {
+            i3 = Math.min(i3, View.MeasureSpec.getSize(i));
+        }
+        setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
     }
 }

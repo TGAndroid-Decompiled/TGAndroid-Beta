@@ -14,13 +14,13 @@ import android.view.ViewConfiguration;
 import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.a;
 public abstract class n22 extends FrameLayout {
-    public static final noa c0 = new noa(new h22((byte) 2), new h22((byte) 3));
+    public static final upa c0 = new upa(new h22((byte) 2), new h22((byte) 3));
     public Runnable E;
     public Runnable F;
     public m22 G;
-    public hsa H;
+    public pta H;
     public int I;
-    public kv4 J;
+    public fw4 J;
     public boolean K;
     public boolean L;
     public boolean M;
@@ -36,7 +36,7 @@ public abstract class n22 extends FrameLayout {
     public long W;
     public Object a;
     public float a0;
-    public final hk4 b;
+    public final bj4 b;
     public float b0;
     public boolean c;
     public boolean d;
@@ -46,7 +46,7 @@ public abstract class n22 extends FrameLayout {
     public float n;
     public float r;
     public boolean s;
-    public hsa w;
+    public pta w;
     public boolean x;
     public nv0 y;
 
@@ -61,16 +61,16 @@ public abstract class n22 extends FrameLayout {
         this.N = true;
         this.S = 0.0f;
         this.T = false;
-        this.U = gl.M(60.0f);
+        this.U = hl.M(60.0f);
         this.V = true;
-        this.b = new hk4(context, new l22(this, ViewConfiguration.get(context).getScaledTouchSlop(), (byte) 0));
-        Point point = gl.q;
+        this.b = new bj4(context, new l22(this, ViewConfiguration.get(context).getScaledTouchSlop(), (byte) 0));
+        Point point = hl.q;
         if (point.x > point.y) {
             f = 8.0f;
         } else {
             f = 64.0f;
         }
-        this.I = gl.M(f);
+        this.I = hl.M(f);
     }
 
     public final void a(boolean z, boolean z2) {
@@ -97,8 +97,8 @@ public abstract class n22 extends FrameLayout {
 
     public final void c() {
         setTranslationY(Math.max(this.e, this.f + this.r));
-        gl.r(new io1(this, (byte) 20));
-        gl.d3(new io1(this, (byte) 20));
+        hl.r(new io1(this, (byte) 20));
+        hl.d3(new io1(this, (byte) 20));
         Runnable runnable = this.E;
         if (runnable != null) {
             runnable.run();
@@ -119,18 +119,18 @@ public abstract class n22 extends FrameLayout {
         if (canvas.isHardwareAccelerated()) {
             Object obj = this.a;
             if (obj != null) {
-                RenderNode f = rm0.f(obj);
-                f.setPosition(0, 0, getWidth(), getHeight());
-                recordingCanvas = f.beginRecording();
+                RenderNode g = rm0.g(obj);
+                g.setPosition(0, 0, getWidth(), getHeight());
+                recordingCanvas = g.beginRecording();
             } else {
                 recordingCanvas = canvas;
             }
             super.dispatchDraw(recordingCanvas);
             Object obj2 = this.a;
             if (obj2 != null) {
-                RenderNode f2 = rm0.f(obj2);
-                f2.endRecording();
-                canvas.drawRenderNode(f2);
+                RenderNode g2 = rm0.g(obj2);
+                g2.endRecording();
+                canvas.drawRenderNode(g2);
                 return;
             }
             return;
@@ -187,13 +187,13 @@ public abstract class n22 extends FrameLayout {
                             float y = motionEvent.getY();
                             float f3 = this.a0;
                             float f4 = this.b0;
-                            Typeface typeface = gl.a;
+                            Typeface typeface = hl.a;
                             float f5 = f3 - x;
                             float f6 = f4 - y;
                             float sqrt = (float) Math.sqrt((f6 * f6) + (f5 * f5));
                             long eventTime = motionEvent.getEventTime() - this.W;
-                            if (this.G != null && (eventTime > 250 || sqrt > gl.M(200.0f))) {
-                                this.G.e(!z);
+                            if (this.G != null && (eventTime > 250 || sqrt > hl.M(200.0f))) {
+                                this.G.d(!z);
                             } else if (z2) {
                                 d((-this.f) + this.e);
                             }
@@ -210,25 +210,25 @@ public abstract class n22 extends FrameLayout {
     }
 
     public final void e(float f, boolean z, Runnable runnable) {
-        hsa hsaVar;
+        pta ptaVar;
         if (this.K && !z) {
             f = (-getOffsetY()) + getTopActionBarOffsetY();
         }
-        if (this.r != f && ((hsaVar = this.H) == null || ((float) hsaVar.m.i) != f)) {
+        if (this.r != f && ((ptaVar = this.H) == null || ((float) ptaVar.m.i) != f)) {
             this.n = f;
-            hsa hsaVar2 = this.w;
-            if (hsaVar2 != null) {
-                hsaVar2.d();
+            pta ptaVar2 = this.w;
+            if (ptaVar2 != null) {
+                ptaVar2.d();
             }
-            hsa hsaVar3 = this.H;
-            if (hsaVar3 != null) {
-                hsaVar3.d();
+            pta ptaVar3 = this.H;
+            if (ptaVar3 != null) {
+                ptaVar3.d();
             }
-            hsa hsaVar4 = new hsa(this, c0, f);
-            hsaVar4.m = dp1.j(f, 1200.0f, 1.0f);
-            hsaVar4.a(new y11(this, runnable, (byte) 3));
-            this.H = hsaVar4;
-            hsaVar4.h();
+            pta ptaVar4 = new pta(this, c0, f);
+            ptaVar4.m = dp1.j(f, 1200.0f, 1.0f);
+            ptaVar4.a(new y11(this, runnable, (byte) 3));
+            this.H = ptaVar4;
+            ptaVar4.h();
             return;
         }
         if (runnable != null) {
@@ -263,13 +263,13 @@ public abstract class n22 extends FrameLayout {
     public final void onConfigurationChanged(Configuration configuration) {
         float f;
         super.onConfigurationChanged(configuration);
-        Point point = gl.q;
+        Point point = hl.q;
         if (point.x > point.y) {
             f = 8.0f;
         } else {
             f = 64.0f;
         }
-        this.I = gl.M(f);
+        this.I = hl.M(f);
     }
 
     @Override
@@ -314,8 +314,8 @@ public abstract class n22 extends FrameLayout {
         }
     }
 
-    public void setIsKeyboardVisible(kv4 kv4Var) {
-        this.J = kv4Var;
+    public void setIsKeyboardVisible(fw4 fw4Var) {
+        this.J = fw4Var;
     }
 
     public void setOffsetY(final float f) {
@@ -324,27 +324,27 @@ public abstract class n22 extends FrameLayout {
             this.h = f;
             return;
         }
-        hsa hsaVar = this.w;
-        if (hsaVar != null) {
-            hsaVar.d();
+        pta ptaVar = this.w;
+        if (ptaVar != null) {
+            ptaVar.d();
         }
         final float f2 = this.f;
         final float f3 = f - f2;
-        if (Math.abs((this.r + f2) - this.e) <= gl.M(1.0f)) {
+        if (Math.abs((this.r + f2) - this.e) <= hl.M(1.0f)) {
             z = true;
         } else {
             z = false;
         }
         if (!this.s) {
-            hsa hsaVar2 = this.w;
-            if (hsaVar2 != null) {
-                hsaVar2.d();
+            pta ptaVar2 = this.w;
+            if (ptaVar2 != null) {
+                ptaVar2.d();
             }
-            hsa hsaVar3 = new hsa(new tl4(f2));
-            hsaVar3.m = dp1.j(f, 1400.0f, 1.0f);
-            hsaVar3.b(new at3() {
+            pta ptaVar3 = new pta(new yl4(f2));
+            ptaVar3.m = dp1.j(f, 1400.0f, 1.0f);
+            ptaVar3.b(new et3() {
                 @Override
-                public final void a(hsa hsaVar4, float f4, float f5) {
+                public final void a(pta ptaVar4, float f4, float f5) {
                     float f6;
                     n22 n22Var = n22.this;
                     n22Var.f = f4;
@@ -357,27 +357,27 @@ public abstract class n22 extends FrameLayout {
                         f6 = (f4 - f8) / f7;
                     }
                     if (z) {
-                        n22Var.r = bwe.a(n22Var.r - (Math.max(0.0f, f7) * f6), (-n22Var.f) + n22Var.e, (n22Var.getHeight() - n22Var.f) + n22Var.e);
+                        n22Var.r = xxe.a(n22Var.r - (Math.max(0.0f, f7) * f6), (-n22Var.f) + n22Var.e, (n22Var.getHeight() - n22Var.f) + n22Var.e);
                     }
-                    hsa hsaVar5 = n22Var.H;
-                    if (hsaVar5 != null) {
-                        isa isaVar = hsaVar5.m;
+                    pta ptaVar5 = n22Var.H;
+                    if (ptaVar5 != null) {
+                        qta qtaVar = ptaVar5.m;
                         float f9 = n22Var.e;
-                        if (((float) isaVar.i) == (-f8) + f9) {
-                            isaVar.i = (-f) + f9;
+                        if (((float) qtaVar.i) == (-f8) + f9) {
+                            qtaVar.i = (-f) + f9;
                         }
                     }
                     n22Var.c();
                 }
             });
-            hsaVar3.a(new k22(this, f, (byte) 0));
-            this.w = hsaVar3;
-            hsaVar3.h();
+            ptaVar3.a(new k22(this, f, (byte) 0));
+            this.w = ptaVar3;
+            ptaVar3.h();
             return;
         }
         this.f = f;
         if (z) {
-            this.r = bwe.a(this.r - Math.max(0.0f, f3), (-this.f) + this.e, (getHeight() - this.f) + this.e);
+            this.r = xxe.a(this.r - Math.max(0.0f, f3), (-this.f) + this.e, (getHeight() - this.f) + this.e);
         }
         c();
     }

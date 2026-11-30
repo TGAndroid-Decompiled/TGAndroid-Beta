@@ -1,149 +1,122 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
-import android.text.TextUtils;
-import android.text.style.ImageSpan;
+import android.view.KeyEvent;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashMap;
-public final class w1b extends LinearLayout {
-    public static HashMap F;
-    public boolean E;
-    public final int a;
-    public final rb0 b;
-    public final de0 c;
-    public final de0 d;
-    public int e;
-    public final TextView f;
-    public final LinearLayout.LayoutParams h;
-    public final s76 n;
-    public final TextView r;
-    public final TextView s;
-    public final SpannableString w;
-    public final SpannableString x;
-    public boolean y;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class w1b implements View.OnClickListener {
+    public final byte a = 0;
+    public final int b;
+    public final boolean c;
+    public final trb d;
+    public final long e;
+    public final KeyEvent.Callback f;
+    public final Object h;
+    public final Object n;
+    public final Context r;
+    public final Object s;
 
-    public w1b(int i, kqb kqbVar, Context context) {
-        super(context);
-        this.e = 1;
-        this.a = i;
-        setOrientation(0);
-        c81 c81Var = new c81(this, context, kqbVar);
-        addView(c81Var, que.p(72, -1, 0.0f, 115));
-        de0 de0Var = new de0(context);
-        this.d = de0Var;
-        de0Var.setRoundRadius(gl.M(46.0f));
-        c81Var.addView(de0Var, que.d(46, 46.0f, 16, 13.0f, 0.0f, 13.0f, 0.0f));
-        this.b = new rb0((kqb) null);
-        de0 de0Var2 = new de0(context);
-        this.c = de0Var2;
-        de0Var2.setRoundRadius(gl.M(46.0f));
-        c81Var.addView(de0Var2, que.d(46, 46.0f, 16, 13.0f, 0.0f, 13.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.setGravity(19);
-        addView(linearLayout, que.p(-2, -1, 1.0f, 119));
-        TextView textView = new TextView(context);
-        this.f = textView;
-        textView.setTypeface(gl.o());
-        int i2 = pqb.G6;
-        nrb.X(textView, i2, kqbVar);
-        textView.setTextSize(1, 16.0f);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setSingleLine(true);
-        LinearLayout.LayoutParams k = que.k(0.0f, 0.0f, 0.0f, 4.33f, -1, -2);
-        this.h = k;
-        linearLayout.addView(textView, k);
-        s76 s76Var = new s76(context, null);
-        this.n = s76Var;
-        nrb.X(s76Var, i2, kqbVar);
-        s76Var.setTextSize(1, 13.0f);
-        s76Var.setEllipsize(truncateAt);
-        s76Var.setSingleLine(true);
-        linearLayout.addView(s76Var, que.k(0.0f, 0.0f, 0.0f, 0.33f, -1, -2));
-        TextView textView2 = new TextView(context);
-        this.r = textView2;
-        nrb.X(textView2, pqb.z6, kqbVar);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setEllipsize(truncateAt);
-        textView2.setSingleLine(true);
-        linearLayout.addView(textView2, que.o(-1, -2));
-        TextView textView3 = new TextView(context);
-        this.s = textView3;
-        textView3.setTypeface(gl.o());
-        textView3.setTextSize(1, 15.3f);
-        textView3.setGravity(5);
-        addView(textView3, que.q(-2, -2, 0.0f, 21, 8, 0, 20, 0));
-        SpannableString spannableString = new SpannableString("⭐️");
-        this.w = spannableString;
-        Drawable e = b00.e(context, 2131232778);
-        e.setBounds(0, 0, gl.M(21.0f), gl.M(21.0f));
-        spannableString.setSpan(new ImageSpan(e), 0, spannableString.length(), 33);
-        SpannableString spannableString2 = new SpannableString("TON");
-        this.x = spannableString2;
-        fn2 fn2Var = new fn2(0, b00.e(context, 2131231964));
-        fn2Var.d = false;
-        fn2Var.c(gl.M(18.0f));
-        fn2Var.s = gl.M(0.5f);
-        spannableString2.setSpan(fn2Var, 0, spannableString2.length(), 33);
-    }
-
-    public static in2 a(int i, String str) {
-        if (i != 44) {
-            return tba.a(i, str);
-        }
-        HashMap hashMap = F;
-        if (hashMap == null) {
-            hashMap = new HashMap();
-            F = hashMap;
-        }
-        in2 in2Var = (in2) hashMap.get(str);
-        if (in2Var == null) {
-            HashMap hashMap2 = F;
-            in2 a = tba.a(44, str);
-            hashMap2.put(str, a);
-            return a;
-        }
-        return in2Var;
+    public w1b(d51 d51Var, int i, TL_stars.StarsSubscription starsSubscription, nx0[] nx0VarArr, long j, Activity activity, trb trbVar, boolean z, String str) {
+        this.f = d51Var;
+        this.b = i;
+        this.h = starsSubscription;
+        this.n = nx0VarArr;
+        this.e = j;
+        this.r = activity;
+        this.d = trbVar;
+        this.c = z;
+        this.s = str;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
+    public final void onClick(View view) {
         int i;
-        super.onDraw(canvas);
-        if (this.E) {
-            if (sc6.a0) {
-                M = 0.0f;
-            } else {
-                M = gl.M(72.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (sc6.a0) {
-                i = gl.M(72.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawRect(f, measuredHeight, measuredWidth - i, getMeasuredHeight(), pqb.j0);
+        String str;
+        byte b = this.a;
+        Object obj = this.s;
+        boolean z = this.c;
+        Object obj2 = this.n;
+        Object obj3 = this.h;
+        KeyEvent.Callback callback = this.f;
+        switch (b) {
+            case 0:
+                d51 d51Var = (d51) callback;
+                TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) obj3;
+                nx0[] nx0VarArr = (nx0[]) obj2;
+                Activity activity = (Activity) this.r;
+                String str2 = (String) obj;
+                if (!d51Var.R) {
+                    int i2 = this.b;
+                    e1b v = e1b.v(i2, false);
+                    long j = this.e;
+                    vy vyVar = new vy(d51Var, starsSubscription, i2, nx0VarArr, j, (byte) 12);
+                    if (v.f.amount < starsSubscription.pricing.amount) {
+                        long j2 = starsSubscription.pricing.amount;
+                        if (z) {
+                            i = 8;
+                        } else if (j < 0) {
+                            i = 2;
+                        } else {
+                            i = 7;
+                        }
+                        new x2b(activity, this.d, j2, i, str2, vyVar, j).show();
+                        return;
+                    }
+                    vyVar.run();
+                    return;
+                }
+                return;
+            default:
+                y3b y3bVar = (y3b) callback;
+                a77 a77Var = (a77) obj3;
+                cv1 cv1Var = (cv1) obj2;
+                TLRPC.Chat chat = (TLRPC.Chat) obj;
+                if (!y3bVar.N1) {
+                    long value = y3bVar.s1.getValue();
+                    if ((y3bVar.L1 != null || (a77Var != null && cv1Var != null)) && y3bVar.R1 == null) {
+                        int i3 = this.b;
+                        if (ef7.s1(i3).x2()) {
+                            i5.b(i3);
+                            return;
+                        }
+                        e1b v2 = e1b.v(i3, false);
+                        nc7 nc7Var = new nc7(y3bVar, value, v2, a77Var, cv1Var, (byte) 21);
+                        if (v2.e && v2.m().amount < value) {
+                            Context context = this.r;
+                            trb trbVar = this.d;
+                            long j3 = this.e;
+                            if (z) {
+                                new x2b(context, trbVar, value, 17, ig3.r(i3, j3), nc7Var, j3).show();
+                                return;
+                            }
+                            if (chat == null) {
+                                str = "";
+                            } else {
+                                str = chat.title;
+                            }
+                            new x2b(context, trbVar, value, 5, str, nc7Var, j3).show();
+                            return;
+                        }
+                        nc7Var.run();
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        if (this.y) {
-            f = 71.0f;
-        } else {
-            f = 58.0f;
-        }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(gl.M(f), 1073741824));
+    public w1b(y3b y3bVar, a77 a77Var, cv1 cv1Var, int i, boolean z, Context context, trb trbVar, long j, TLRPC.Chat chat) {
+        this.f = y3bVar;
+        this.h = a77Var;
+        this.n = cv1Var;
+        this.b = i;
+        this.c = z;
+        this.r = context;
+        this.d = trbVar;
+        this.e = j;
+        this.s = chat;
     }
 }

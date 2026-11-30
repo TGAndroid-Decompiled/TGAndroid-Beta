@@ -1,18 +1,5 @@
 package defpackage;
 public abstract class zld {
-    public static final j94 a;
-    public static final j94 b;
-    public static final j94[] c;
-
-    static {
-        j94 j94Var = new j94("GET_CREDENTIAL", 1L);
-        a = j94Var;
-        j94 j94Var2 = new j94("CREDENTIAL_REGISTRY", 1L);
-        j94 j94Var3 = new j94("CLEAR_REGISTRY", 2L);
-        j94 j94Var4 = new j94("CLEAR_CREATION_OPTIONS", 1L);
-        j94 j94Var5 = new j94("CLEAR_CREDENTIAL_STATE", 1L);
-        j94 j94Var6 = new j94("CREATE_CREDENTIAL", 3L);
-        b = j94Var6;
-        c = new j94[]{j94Var, j94Var2, j94Var3, j94Var4, j94Var5, j94Var6, new j94("REGISTER_CREATION_OPTIONS", 1L), new j94("REGISTER_EXPORT", 1L), new j94("IMPORT_CREDENTIALS", 1L), new j94("SIGNAL_CREDENTIAL_STATE", 1L), new j94("CLEAR_EXPORT", 1L), new j94("IMPORT_CREDENTIALS_FOR_DEVICE_SETUP", 3L), new j94("EXPORT_CREDENTIALS_TO_DEVICE_SETUP", 3L), new j94("GET_CREDENTIAL_TRANSFER_CAPABILITIES", 3L)};
-    }
+    public static final float[][] a = {new float[]{1.1f, 27.0f, 1.05f, 23.0f, 1.15f, 33.0f, 3.8f, 1.0f, -1.0f, 1.0f, 1.0f, 2.0f, 3.0f}, new float[]{0.83f, 27.0f, 0.79f, 23.0f, 0.86f, 33.0f, 3.8f, 1.0f, -1.0f, 0.6f, 1.0f, 2.0f, 3.0f}, new float[]{1.1f, 27.0f, 1.05f, 23.0f, 1.15f, 18.0f, 3.8f, 1.0f, -1.0f, 1.2f, 1.0f, 2.0f, 3.0f}, new float[]{0.83f, 13.0f, 0.79f, 11.0f, 0.86f, 16.0f, 3.8f, 1.0f, -1.0f, 0.6f, 1.0f, 1.0f, 1.5f}};
+    public static final float[] b = {20.0f, 10.0f, 17.5f, 6.0f, 85.0f, 55.0f, 26.0f, 50.0f, 40.0f, 5.0f, 7.0f, 9.0f, 33.0f, 46.0f, 24.0f, 0.0f, 30.0f, 45.0f, 67.0f, 15.0f, 70.0f, 139.0f, 100.0f, 61.0f, 193.0f, 4.0f, 2.0f, 100.0f, 55.0f, 0.3f, 100.0f, 30.0f, 1.5f, 2.5f, 0.0f, 1.0f, 1.3f, 200.0f, 0.7f, 207.0f, 0.0f, 0.0f, 3.5f, 0.0f, 1.5f, 2.5f, 34.0f, 27.0f, 360.0f, 780.0f, 1.1f, 920.0f, 1.0f, 10.0f};
 }

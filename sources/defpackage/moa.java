@@ -1,4 +1,8 @@
 package defpackage;
 public interface moa {
-    void b(Object obj, float f);
+    float c0();
+
+    int h0();
+
+    void t(boolean z);
 }

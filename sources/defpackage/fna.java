@@ -1,8 +1,10 @@
 package defpackage;
-public interface fna {
-    float e0();
 
-    int j0();
-
-    void t(boolean z);
+import android.content.Context;
+public abstract class fna {
+    public static final boolean a(Context context, String str) {
+        context.getClass();
+        str.getClass();
+        return context.deleteSharedPreferences(str);
+    }
 }

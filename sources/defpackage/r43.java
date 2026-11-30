@@ -1,31 +1,28 @@
 package defpackage;
 
-import android.hardware.biometrics.BiometricPrompt;
-import java.security.Signature;
-import javax.crypto.Cipher;
-import javax.crypto.Mac;
-public abstract class r43 {
-    public static BiometricPrompt.CryptoObject a(Signature signature) {
-        return new BiometricPrompt.CryptoObject(signature);
-    }
+import android.media.MediaCodec;
+import android.os.Build;
+public final class r43 {
+    public byte[] a;
+    public byte[] b;
+    public byte c;
+    public int[] d;
+    public int[] e;
+    public int f;
+    public int g;
+    public int h;
+    public final MediaCodec.CryptoInfo i;
+    public final q43 j;
 
-    public static BiometricPrompt.CryptoObject b(Cipher cipher) {
-        return new BiometricPrompt.CryptoObject(cipher);
-    }
-
-    public static BiometricPrompt.CryptoObject c(Mac mac) {
-        return new BiometricPrompt.CryptoObject(mac);
-    }
-
-    public static Cipher d(BiometricPrompt.CryptoObject cryptoObject) {
-        return cryptoObject.getCipher();
-    }
-
-    public static Mac e(BiometricPrompt.CryptoObject cryptoObject) {
-        return cryptoObject.getMac();
-    }
-
-    public static Signature f(BiometricPrompt.CryptoObject cryptoObject) {
-        return cryptoObject.getSignature();
+    public r43() {
+        q43 q43Var;
+        MediaCodec.CryptoInfo cryptoInfo = new MediaCodec.CryptoInfo();
+        this.i = cryptoInfo;
+        if (Build.VERSION.SDK_INT >= 24) {
+            q43Var = new q43(cryptoInfo);
+        } else {
+            q43Var = null;
+        }
+        this.j = q43Var;
     }
 }

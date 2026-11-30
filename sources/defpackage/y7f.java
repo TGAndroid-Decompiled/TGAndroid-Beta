@@ -1,17 +1,17 @@
 package defpackage;
-public final class y7f {
-    public final boolean equals(Object obj) {
-        if (obj == this || (obj instanceof y7f)) {
-            return true;
+public final class y7f implements cu7 {
+    public static final y7f a = new Object();
+
+    static {
+        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return 1269983555;
-    }
-
-    public final String toString() {
-        return "MLKitLoggingOptions{libraryName=vision-common, enableFirelog=true, firelogEventType=1}";
+        throw new ClassCastException();
     }
 }

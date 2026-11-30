@@ -1,47 +1,97 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import android.content.SharedPreferences;
-import org.telegram.ui.DataSettingsActivity;
-public final class m73 implements DialogInterface.OnClickListener {
-    public final DataSettingsActivity a;
-    public final SharedPreferences b;
-    public final int c;
+import android.net.Uri;
+import android.util.Base64;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
+public final class m73 extends sf0 {
+    public z73 a;
+    public byte[] b;
+    public int c;
+    public int d;
 
-    public m73(DataSettingsActivity dataSettingsActivity, SharedPreferences sharedPreferences, int i) {
-        this.a = dataSettingsActivity;
-        this.b = sharedPreferences;
-        this.c = i;
+    @Override
+    public final void close() {
+        if (this.b != null) {
+            this.b = null;
+            transferEnded();
+        }
+        this.a = null;
     }
 
     @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        int i2;
-        DataSettingsActivity dataSettingsActivity = this.a;
-        dataSettingsActivity.getClass();
-        if (i != 0) {
-            i2 = 3;
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        i2 = -1;
-                    } else {
-                        i2 = 2;
-                    }
-                } else {
-                    i2 = 1;
+    public final Uri getUri() {
+        z73 z73Var = this.a;
+        if (z73Var != null) {
+            return z73Var.a;
+        }
+        return null;
+    }
+
+    @Override
+    public final long open(z73 z73Var) {
+        byte[] decode;
+        transferInitializing(z73Var);
+        this.a = z73Var;
+        Uri uri = z73Var.a;
+        long j = z73Var.f;
+        Uri normalizeScheme = uri.normalizeScheme();
+        String scheme = normalizeScheme.getScheme();
+        u0f.h("data".equals(scheme), "Unsupported scheme: %s", scheme);
+        String schemeSpecificPart = normalizeScheme.getSchemeSpecificPart();
+        String str = egc.a;
+        String[] split = schemeSpecificPart.split(",", -1);
+        if (split.length == 2) {
+            String str2 = split[1];
+            if (split[0].contains(";base64")) {
+                try {
+                    decode = Base64.decode(str2, 0);
+                    this.b = decode;
+                } catch (IllegalArgumentException e) {
+                    throw new l18(b00.i("Error while parsing Base64 encoded string: ", str2), e, true, 0);
                 }
+            } else {
+                decode = URLDecoder.decode(str2, StandardCharsets.US_ASCII.name()).getBytes(StandardCharsets.UTF_8);
+                this.b = decode;
             }
-        } else {
-            i2 = 0;
+            long j2 = z73Var.e;
+            if (j2 <= decode.length) {
+                int i = (int) j2;
+                this.c = i;
+                int length = decode.length - i;
+                this.d = length;
+                int i2 = (j > (-1L) ? 1 : (j == (-1L) ? 0 : -1));
+                if (i2 != 0) {
+                    this.d = (int) Math.min(length, j);
+                }
+                transferStarted(z73Var);
+                if (i2 != 0) {
+                    return j;
+                }
+                return this.d;
+            }
+            this.b = null;
+            throw new w73(2008);
         }
-        if (i2 != -1) {
-            this.b.edit().putInt("VoipDataSaving", i2).commit();
-            dataSettingsActivity.V = true;
+        throw new l18("Unexpected URI format: " + normalizeScheme, null, true, 0);
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
         }
-        s20 s20Var = dataSettingsActivity.a;
-        if (s20Var != null) {
-            s20Var.g(this.c);
+        int i3 = this.d;
+        if (i3 == 0) {
+            return -1;
         }
+        int min = Math.min(i2, i3);
+        byte[] bArr2 = this.b;
+        String str = egc.a;
+        System.arraycopy(bArr2, this.c, bArr, i, min);
+        this.c += min;
+        this.d -= min;
+        bytesTransferred(min);
+        return min;
     }
 }

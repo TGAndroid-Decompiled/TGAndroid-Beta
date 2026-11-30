@@ -20,15 +20,15 @@ public final class ol1 implements ValueAnimator.AnimatorUpdateListener {
         switch (b) {
             case 0:
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                cv1Var.Y9 = gl.M(30.0f) * floatValue;
-                cv1Var.N7();
+                cv1Var.Z9 = hl.M(30.0f) * floatValue;
+                cv1Var.M7();
                 fl1Var.setAlpha(floatValue);
                 return;
             default:
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                cv1Var.Y9 = gl.M(30.0f) * floatValue2;
-                cv1Var.N7();
-                cv1Var.P7();
+                cv1Var.Z9 = hl.M(30.0f) * floatValue2;
+                cv1Var.M7();
+                cv1Var.O7();
                 fl1Var.setAlpha(floatValue2);
                 return;
         }

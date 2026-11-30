@@ -1,34 +1,160 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class pxc extends sac {
-    public static final int b = 0;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class pxc extends FrameLayout {
+    public final ImageView a;
+    public final ctc b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public int h;
+    public float n;
+    public float r;
+    public boolean s;
+    public ValueAnimator w;
+    public pta x;
 
-    static {
-        sac.h(new sac());
+    public pxc(Context context) {
+        super(context);
+        this.e = 1.0f;
+        this.h = -1;
+        setClipChildren(false);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setImageResource(2131231964);
+        imageView.setScaleX(0.7407407f);
+        imageView.setScaleY(0.7407407f);
+        addView(imageView, rwe.c(-1.0f, -1));
+        ctc ctcVar = new ctc(this, context, new zoc(this, (byte) 16));
+        this.b = ctcVar;
+        addView(ctcVar, rwe.c(-1.0f, -1));
     }
 
-    @Override
-    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
-        qxc qxcVar = (qxc) view;
-        TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) tacVar.H;
-        qxcVar.getClass();
-        TL_wallet.tonConnectManifest tonconnectmanifest = tonconnectsession.manifest;
-        if (tonconnectmanifest != null) {
-            TLRPC.WebDocument webDocument = tonconnectmanifest.icon;
-            if (webDocument != null) {
-                qxcVar.b.q(io5.p(g0d.c(webDocument)), "28_28", null, tonconnectsession.manifest);
-            }
-            qxcVar.c.setText(tonconnectsession.manifest.name);
-            qxcVar.d.setText(gl.K0(tonconnectsession.manifest.url, false));
+    public final void a(float f) {
+        if (this.x == null) {
+            pta ptaVar = new pta(new yl4(this.e));
+            this.x = ptaVar;
+            qta qtaVar = new qta(f);
+            qtaVar.a(0.55f);
+            qtaVar.b(280.0f);
+            ptaVar.m = qtaVar;
+            this.x.f(0.001f);
+            this.x.b(new h10(this, (byte) 20));
         }
+        this.x.c(f);
+    }
+
+    public final void b() {
+        this.h = -1;
+        if (getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(false);
+        }
+        this.f = (float) Math.IEEEremainder((this.f + this.c) - c(), 6.283185307179586d);
+        this.s = true;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.w = ofFloat;
+        ofFloat.setDuration(350L);
+        this.w.setInterpolator(v43.h);
+        this.w.addUpdateListener(new sm1(this, (float) Math.IEEEremainder(this.d, 6.283185307179586d), (byte) 9));
+        this.w.start();
+        a(1.0f);
+    }
+
+    public final float c() {
+        return ((float) (((SystemClock.uptimeMillis() / 1000.0d) * 0.5961171984672546d) % 6.283185307179586d)) + this.f;
     }
 
     @Override
-    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
-        return new qxc(context, kqbVar);
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.b.setPaused(false);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        this.b.setPaused(true);
+        ValueAnimator valueAnimator = this.w;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        pta ptaVar = this.x;
+        if (ptaVar != null) {
+            ptaVar.d();
+        }
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        ctc ctcVar = this.b;
+        int i = 0;
+        if (ctcVar.n && ctcVar.getVisibility() == 0) {
+            int actionMasked = motionEvent.getActionMasked();
+            if (actionMasked != 0) {
+                if (actionMasked != 1) {
+                    if (actionMasked != 2) {
+                        if (actionMasked != 3) {
+                            if (actionMasked != 6) {
+                                if (this.h != -1) {
+                                }
+                            } else if (motionEvent.getPointerId(motionEvent.getActionIndex()) == this.h) {
+                                if (motionEvent.getActionIndex() == 0) {
+                                    i = 1;
+                                }
+                                this.h = motionEvent.getPointerId(i);
+                                this.n = motionEvent.getX(i);
+                                this.r = motionEvent.getY(i);
+                                return true;
+                            }
+                            return true;
+                        }
+                    } else {
+                        int i2 = this.h;
+                        if (i2 != -1) {
+                            int findPointerIndex = motionEvent.findPointerIndex(i2);
+                            if (findPointerIndex < 0) {
+                                b();
+                                return true;
+                            }
+                            float f = 0.013962634f / hl.p;
+                            this.c = se4.A(motionEvent.getX(findPointerIndex), this.n, f, this.c);
+                            this.d = se4.A(motionEvent.getY(findPointerIndex), this.r, f, this.d);
+                            this.n = motionEvent.getX(findPointerIndex);
+                            this.r = motionEvent.getY(findPointerIndex);
+                            return true;
+                        }
+                    }
+                }
+                if (this.h != -1) {
+                    b();
+                }
+                return true;
+            }
+            if (!this.s && this.e <= 1.001f) {
+                this.c = c();
+                this.d = 0.0f;
+            }
+            ValueAnimator valueAnimator = this.w;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.w = null;
+            }
+            this.s = false;
+            this.h = motionEvent.getPointerId(0);
+            this.n = motionEvent.getX();
+            this.r = motionEvent.getY();
+            if (getParent() != null) {
+                getParent().requestDisallowInterceptTouchEvent(true);
+            }
+            a(3.0f);
+            return true;
+        }
+        return false;
     }
 }

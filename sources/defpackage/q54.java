@@ -1,100 +1,117 @@
 package defpackage;
-public final class q54 implements jv9 {
-    public final ip4 a;
-    public long[] c;
-    public boolean d;
-    public r54 e;
-    public boolean f;
-    public int h;
-    public final uy6 b = new uy6((byte) 25);
-    public long n = -9223372036854775807L;
 
-    public q54(r54 r54Var, ip4 ip4Var, boolean z) {
-        this.a = ip4Var;
-        this.e = r54Var;
-        this.c = r54Var.b;
-        b(r54Var, z);
+import j$.util.Objects;
+import java.util.Arrays;
+public final class q54 implements di7 {
+    public static final np4 g;
+    public static final np4 h;
+    public final String a;
+    public final String b;
+    public final long c;
+    public final long d;
+    public final byte[] e;
+    public int f;
+
+    static {
+        mp4 mp4Var = new mp4();
+        mp4Var.s = oi7.n("application/id3");
+        g = new np4(mp4Var);
+        mp4 mp4Var2 = new mp4();
+        mp4Var2.s = oi7.n("application/x-scte35");
+        h = new np4(mp4Var2);
+    }
+
+    public q54(String str, String str2, long j, long j2, byte[] bArr) {
+        this.a = str;
+        this.b = str2;
+        this.c = j;
+        this.d = j2;
+        this.e = bArr;
     }
 
     @Override
-    public final int a() {
-        return 0;
-    }
-
-    public final void b(r54 r54Var, boolean z) {
-        long j;
-        int i = this.h;
-        long j2 = -9223372036854775807L;
-        if (i == 0) {
-            j = -9223372036854775807L;
-        } else {
-            j = this.c[i - 1];
+    public final np4 a() {
+        String str = this.a;
+        str.getClass();
+        char c = 65535;
+        switch (str.hashCode()) {
+            case -1468477611:
+                if (str.equals("urn:scte:scte35:2014:bin")) {
+                    c = 0;
+                    break;
+                }
+                break;
+            case -795945609:
+                if (str.equals("https://aomedia.org/emsg/ID3")) {
+                    c = 1;
+                    break;
+                }
+                break;
+            case 1303648457:
+                if (str.equals("https://developer.apple.com/streaming/emsg-id3")) {
+                    c = 2;
+                    break;
+                }
+                break;
         }
-        this.d = z;
-        this.e = r54Var;
-        long[] jArr = r54Var.b;
-        this.c = jArr;
-        long j3 = this.n;
-        if (j3 != -9223372036854775807L) {
-            int b = xec.b(jArr, j3, true);
-            this.h = b;
-            if (this.d && b == this.c.length) {
-                j2 = j3;
-            }
-            this.n = j2;
-        } else if (j != -9223372036854775807L) {
-            this.h = xec.b(jArr, j, false);
-        }
-    }
-
-    @Override
-    public final int i(vn4 vn4Var, ba3 ba3Var, int i) {
-        boolean z;
-        int i2 = this.h;
-        if (i2 == this.c.length) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z && !this.d) {
-            ba3Var.setFlags(4);
-            return -4;
-        } else if ((i & 2) == 0 && this.f) {
-            if (z) {
-                return -3;
-            }
-            if ((i & 1) == 0) {
-                this.h = i2 + 1;
-            }
-            if ((i & 4) == 0) {
-                byte[] t = this.b.t(this.e.a[i2]);
-                ba3Var.c(t.length);
-                ba3Var.c.put(t);
-            }
-            ba3Var.e = this.c[i2];
-            ba3Var.setFlags(1);
-            return -4;
-        } else {
-            vn4Var.c = this.a;
-            this.f = true;
-            return -5;
+        switch (c) {
+            case 0:
+                return h;
+            case 1:
+            case 2:
+                return g;
+            default:
+                return null;
         }
     }
 
     @Override
-    public final boolean k() {
+    public final byte[] c() {
+        if (a() != null) {
+            return this.e;
+        }
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && q54.class == obj.getClass()) {
+                q54 q54Var = (q54) obj;
+                if (this.c == q54Var.c && this.d == q54Var.d && Objects.equals(this.a, q54Var.a) && this.b.equals(q54Var.b) && Arrays.equals(this.e, q54Var.e)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
         return true;
     }
 
-    @Override
-    public final int o(long j) {
-        int max = Math.max(this.h, xec.b(this.c, j, true));
-        int i = max - this.h;
-        this.h = max;
-        return i;
+    public final int hashCode() {
+        int i;
+        int i2 = this.f;
+        if (i2 == 0) {
+            String str = this.a;
+            if (str != null) {
+                i = str.hashCode();
+            } else {
+                i = 0;
+            }
+            int j = ls2.j((527 + i) * 31, 31, this.b);
+            long j2 = this.c;
+            long j3 = this.d;
+            int hashCode = Arrays.hashCode(this.e) + ((((j + ((int) (j2 ^ (j2 >>> 32)))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31);
+            this.f = hashCode;
+            return hashCode;
+        }
+        return i2;
+    }
+
+    public final String toString() {
+        return "EMSG: scheme=" + this.a + ", id=" + this.d + ", durationMs=" + this.c + ", value=" + this.b;
     }
 
     @Override
-    public final void g() {
+    public final void b(rv6 rv6Var) {
     }
 }

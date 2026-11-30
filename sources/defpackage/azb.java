@@ -1,35 +1,58 @@
 package defpackage;
-public enum azb extends izb {
+public enum azb extends p0c {
     public azb() {
-        super("DoctypeSystemIdentifier_singleQuoted", 63);
+        super("BeforeAttributeName", 33);
     }
 
     @Override
-    public final void c(swb swbVar, kk1 kk1Var) {
-        jwb jwbVar = swbVar.m;
+    public final void c(zxb zxbVar, kk1 kk1Var) {
         char d = kk1Var.d();
+        bzb bzbVar = p0c.Y;
         if (d != 0) {
-            if (d != '\'') {
-                dxb dxbVar = izb.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        jwbVar.g.append(d);
+            if (d != ' ') {
+                if (d != '\"' && d != '\'') {
+                    if (d != '/') {
+                        kyb kybVar = p0c.a;
+                        if (d != 65535) {
+                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                                switch (d) {
+                                    case '<':
+                                    case '=':
+                                        break;
+                                    case '>':
+                                        zxbVar.k();
+                                        zxbVar.c = kybVar;
+                                        return;
+                                    default:
+                                        zxbVar.i.A();
+                                        kk1Var.q();
+                                        zxbVar.c = bzbVar;
+                                        return;
+                                }
+                            } else {
+                                return;
+                            }
+                        } else {
+                            zxbVar.l(this);
+                            zxbVar.c = kybVar;
+                            return;
+                        }
+                    } else {
+                        zxbVar.c = p0c.f0;
                         return;
                     }
-                    swbVar.l(this);
-                    swbVar.j();
-                    swbVar.c = dxbVar;
-                    return;
                 }
-                swbVar.m(this);
-                swbVar.j();
-                swbVar.c = dxbVar;
+                zxbVar.m(this);
+                zxbVar.i.A();
+                zxbVar.i.u(d);
+                zxbVar.c = bzbVar;
                 return;
             }
-            swbVar.c = izb.C0;
             return;
         }
-        swbVar.m(this);
-        jwbVar.g.append((char) 65533);
+        zxbVar.m(this);
+        zxbVar.i.A();
+        kk1Var.q();
+        zxbVar.c = bzbVar;
     }
 }

@@ -1,157 +1,63 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Application;
-import android.app.Fragment;
-import android.os.Build;
-import android.os.Bundle;
-public class ae9 extends Fragment {
-    public static final int b = 0;
-    public ui4 a;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+public final class ae9 implements TextureView.SurfaceTextureListener {
+    public final tl0 a;
+    public final ee9 b;
 
-    public static final class a implements Application.ActivityLifecycleCallbacks {
-        public static final zd9 Companion = new Object();
-
-        public static final void registerIn(Activity activity) {
-            Companion.getClass();
-            zd9.a(activity);
-        }
-
-        @Override
-        public void onActivityCreated(Activity activity, Bundle bundle) {
-            activity.getClass();
-        }
-
-        @Override
-        public void onActivityDestroyed(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override
-        public void onActivityPaused(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override
-        public void onActivityPostCreated(Activity activity, Bundle bundle) {
-            activity.getClass();
-            int i = ae9.b;
-            yd9.a(activity, a46.ON_CREATE);
-        }
-
-        @Override
-        public void onActivityPostResumed(Activity activity) {
-            activity.getClass();
-            int i = ae9.b;
-            yd9.a(activity, a46.ON_RESUME);
-        }
-
-        @Override
-        public void onActivityPostStarted(Activity activity) {
-            activity.getClass();
-            int i = ae9.b;
-            yd9.a(activity, a46.ON_START);
-        }
-
-        @Override
-        public void onActivityPreDestroyed(Activity activity) {
-            activity.getClass();
-            int i = ae9.b;
-            yd9.a(activity, a46.ON_DESTROY);
-        }
-
-        @Override
-        public void onActivityPrePaused(Activity activity) {
-            activity.getClass();
-            int i = ae9.b;
-            yd9.a(activity, a46.ON_PAUSE);
-        }
-
-        @Override
-        public void onActivityPreStopped(Activity activity) {
-            activity.getClass();
-            int i = ae9.b;
-            yd9.a(activity, a46.ON_STOP);
-        }
-
-        @Override
-        public void onActivityResumed(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override
-        public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
-            activity.getClass();
-            bundle.getClass();
-        }
-
-        @Override
-        public void onActivityStarted(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override
-        public void onActivityStopped(Activity activity) {
-            activity.getClass();
-        }
-    }
-
-    public final void a(a46 a46Var) {
-        if (Build.VERSION.SDK_INT < 29) {
-            Activity activity = getActivity();
-            activity.getClass();
-            yd9.a(activity, a46Var);
-        }
+    public ae9(ee9 ee9Var, tl0 tl0Var) {
+        this.b = ee9Var;
+        this.a = tl0Var;
     }
 
     @Override
-    public final void onActivityCreated(Bundle bundle) {
-        super.onActivityCreated(bundle);
-        a(a46.ON_CREATE);
-    }
-
-    @Override
-    public final void onDestroy() {
-        super.onDestroy();
-        a(a46.ON_DESTROY);
-        this.a = null;
-    }
-
-    @Override
-    public final void onPause() {
-        super.onPause();
-        a(a46.ON_PAUSE);
-    }
-
-    @Override
-    public final void onResume() {
-        super.onResume();
-        ui4 ui4Var = this.a;
-        if (ui4Var != null) {
-            ((wq8) ui4Var.b).a();
-        }
-        a(a46.ON_RESUME);
-    }
-
-    @Override
-    public final void onStart() {
-        super.onStart();
-        ui4 ui4Var = this.a;
-        if (ui4Var != null) {
-            wq8 wq8Var = (wq8) ui4Var.b;
-            int i = wq8Var.a + 1;
-            wq8Var.a = i;
-            if (i == 1 && wq8Var.d) {
-                wq8Var.f.e(a46.ON_START);
-                wq8Var.d = false;
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        if (surfaceTexture != null) {
+            ee9 ee9Var = this.b;
+            if (ee9Var.d == null) {
+                ce9 ce9Var = new ce9(ee9Var, surfaceTexture, this.a);
+                ee9Var.d = ce9Var;
+                ce9Var.n = i;
+                ce9Var.r = i2;
+                ee9Var.i();
+                ee9Var.post(new zd9(this, (byte) 1));
+                r08 r08Var = ee9Var.c;
+                if (r08Var.v) {
+                    r08Var.f.f(new p08(r08Var, r08Var.w, (byte) 0));
+                    r08Var.w = null;
+                    r08Var.v = false;
+                }
             }
         }
-        a(a46.ON_START);
     }
 
     @Override
-    public final void onStop() {
-        super.onStop();
-        a(a46.ON_STOP);
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        ee9 ee9Var = this.b;
+        if (ee9Var.d != null && !ee9Var.E) {
+            r08 r08Var = ee9Var.c;
+            r08Var.f.f(new co7(r08Var, new zd9(this, (byte) 2), (byte) 20));
+        }
+        return true;
+    }
+
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        ee9 ee9Var = this.b;
+        ce9 ce9Var = ee9Var.d;
+        if (ce9Var == null) {
+            return;
+        }
+        ce9Var.n = i;
+        ce9Var.r = i2;
+        ee9Var.i();
+        ce9 ce9Var2 = ee9Var.d;
+        ce9Var2.postRunnable(ce9Var2.x);
+        ee9Var.d.postRunnable(new zd9(this, (byte) 0));
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

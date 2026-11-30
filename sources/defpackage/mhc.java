@@ -1,65 +1,45 @@
 package defpackage;
+public abstract class mhc extends lhc {
+    public v48[] a;
+    public String b;
+    public int c;
 
-import android.util.Range;
-public final class mhc {
-    public long a;
-    public long b;
-    public double c;
-    public Range d;
-
-    public mhc() {
-        Range range = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d));
-        this.d = range;
-        this.c = ((Double) range.getUpper()).doubleValue();
-        this.a = -9223372036854775807L;
-        this.b = -9223372036854775807L;
+    public mhc(mhc mhcVar) {
+        this.a = null;
+        this.c = 0;
+        this.b = mhcVar.b;
+        this.a = zze.e(mhcVar.a);
     }
 
-    public final void a(long j, long j2) {
-        boolean z;
-        double doubleValue;
-        long j3;
-        boolean z2 = false;
-        if (j != -9223372036854775807L) {
-            z = true;
-        } else {
-            z = false;
+    public v48[] getPathData() {
+        return this.a;
+    }
+
+    public String getPathName() {
+        return this.b;
+    }
+
+    public void setPathData(v48[] v48VarArr) {
+        if (!zze.a(this.a, v48VarArr)) {
+            this.a = zze.e(v48VarArr);
+            return;
         }
-        yye.f(z);
-        if (j2 != -9223372036854775807L) {
-            z2 = true;
-        }
-        yye.f(z2);
-        long j4 = this.a;
-        if (j4 != -9223372036854775807L) {
-            if (this.b != -9223372036854775807L && j != j4) {
-                doubleValue = (j2 - j3) / (j - j4);
-                this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
-                this.a = j;
-                this.b = j2;
+        v48[] v48VarArr2 = this.a;
+        for (int i = 0; i < v48VarArr.length; i++) {
+            v48VarArr2[i].a = v48VarArr[i].a;
+            int i2 = 0;
+            while (true) {
+                float[] fArr = v48VarArr[i].b;
+                if (i2 < fArr.length) {
+                    v48VarArr2[i].b[i2] = fArr[i2];
+                    i2++;
+                }
             }
         }
-        doubleValue = ((Double) this.d.getUpper()).doubleValue();
-        this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
-        this.a = j;
-        this.b = j2;
     }
 
-    public final void b() {
-        this.c = ((Double) this.d.getUpper()).doubleValue();
-        this.a = -9223372036854775807L;
-        this.b = -9223372036854775807L;
-    }
-
-    public final void c(float f) {
-        boolean z;
-        if (f > 0.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        yye.f(z);
-        this.d = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d / f));
-        b();
+    public mhc() {
+        this.a = null;
+        this.c = 0;
     }
 }

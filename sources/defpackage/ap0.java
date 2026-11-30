@@ -8,7 +8,7 @@ import android.view.animation.OvershootInterpolator;
 import android.widget.FrameLayout;
 public abstract class ap0 extends FrameLayout {
     public ObjectAnimator a;
-    public u29 b;
+    public a49 b;
     public fu c;
     public Paint d;
     public float e;
@@ -30,7 +30,7 @@ public abstract class ap0 extends FrameLayout {
         fu fuVar = this.c;
         jl0 jl0Var = this.r;
         if (jl0Var != null) {
-            jl0Var.setBounds(0, ((int) this.h) - gl.M(25.0f), getMeasuredWidth(), gl.M(5.0f) + getMeasuredHeight());
+            jl0Var.setBounds(0, ((int) this.h) - hl.M(25.0f), getMeasuredWidth(), hl.M(5.0f) + getMeasuredHeight());
             fuVar.invalidateOutline();
             fuVar.invalidate();
         }
@@ -41,11 +41,11 @@ public abstract class ap0 extends FrameLayout {
             this.f = true;
             a();
             fu fuVar = this.c;
-            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(fuVar, FrameLayout.TRANSLATION_Y, fuVar.getTranslationY(), (getMeasuredHeight() - this.h) + gl.M(40.0f));
+            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(fuVar, FrameLayout.TRANSLATION_Y, fuVar.getTranslationY(), (getMeasuredHeight() - this.h) + hl.M(40.0f));
             this.a = ofFloat;
             ofFloat.addListener(new h0(this, (byte) 23));
             this.a.setDuration(150L);
-            this.a.setInterpolator(t43.f);
+            this.a.setInterpolator(v43.f);
             this.a.start();
             ep0 ep0Var = ((tx1) this).w.m0;
             if (ep0Var != null) {
@@ -66,20 +66,20 @@ public abstract class ap0 extends FrameLayout {
             this.a.setInterpolator(new OvershootInterpolator(0.8f));
         } else {
             ofFloat.setDuration(150L);
-            this.a.setInterpolator(t43.f);
+            this.a.setInterpolator(v43.f);
         }
         this.a.start();
     }
 
     @Override
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.h - gl.M(24.0f)) {
+        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.h - hl.M(24.0f)) {
             return false;
         }
         return super.dispatchTouchEvent(motionEvent);
     }
 
-    public l99 getListView() {
+    public ra9 getListView() {
         return this.c;
     }
 
@@ -93,7 +93,7 @@ public abstract class ap0 extends FrameLayout {
         fu fuVar = this.c;
         super.onMeasure(i, i2);
         if (this.n && !this.f) {
-            fuVar.setTranslationY(gl.M(16.0f) + (fuVar.getMeasuredHeight() - fuVar.getPaddingTop()));
+            fuVar.setTranslationY(hl.M(16.0f) + (fuVar.getMeasuredHeight() - fuVar.getPaddingTop()));
             d(true);
             this.n = false;
         }
@@ -169,7 +169,7 @@ public abstract class ap0 extends FrameLayout {
         if (z || z) {
             return;
         }
-        if (this.c.getTranslationY() > gl.M(16.0f)) {
+        if (this.c.getTranslationY() > hl.M(16.0f)) {
             c();
         } else {
             d(false);
@@ -178,8 +178,8 @@ public abstract class ap0 extends FrameLayout {
 
     public void setBackgroundDrawable(jl0 jl0Var) {
         this.r = jl0Var;
-        jl0Var.s(gl.M(22.0f));
-        this.r.r(gl.M(5.0f));
+        jl0Var.s(hl.M(22.0f));
+        this.r.r(hl.M(5.0f));
         fu fuVar = this.c;
         dl0 dl0Var = jl0Var.T;
         if (dl0Var == null) {

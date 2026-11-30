@@ -1,85 +1,118 @@
 package defpackage;
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LanguageSelectActivity;
-import org.telegram.ui.LaunchActivity;
-public final class od implements ed, c18 {
-    public final byte a;
-    public final LaunchActivity b;
+import android.app.Activity;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.content.res.TypedArray;
+import android.util.TypedValue;
+import android.view.ContextThemeWrapper;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import java.util.WeakHashMap;
+public final class od extends id {
+    public static final int[] v1 = {16842932, 16842933};
+    public int l1;
+    public int m1;
+    public FrameLayout n1;
+    public ViewGroup o1;
+    public View p1;
+    public DialogInterface.OnShowListener q1;
+    public DialogInterface.OnDismissListener r1;
+    public boolean s1;
+    public short t1;
+    public final c1 u1;
 
-    public od(LaunchActivity launchActivity, byte b) {
-        this.a = b;
-        this.b = launchActivity;
+    public od(int i, trb trbVar, Context context) {
+        super(i, trbVar, context);
+        this.s1 = false;
+        this.t1 = (short) 0;
+        this.u1 = new c1(this, (byte) 9);
+    }
+
+    public static Activity s(Context context) {
+        if (context instanceof Activity) {
+            return (Activity) context;
+        }
+        if (context instanceof ContextThemeWrapper) {
+            return s(((ContextThemeWrapper) context).getBaseContext());
+        }
+        return null;
     }
 
     @Override
-    public final void a(e18 e18Var) {
-        String str = LaunchActivity.C1;
-        kha.B = false;
-        LaunchActivity launchActivity = this.b;
-        Intent intent = launchActivity.K0;
-        if (intent != null) {
-            launchActivity.V(intent, launchActivity.L0, launchActivity.M0, true, null, false, true);
-            launchActivity.K0 = null;
-        }
-        launchActivity.p0.getView().setVisibility(0);
-        launchActivity.p0.W(true, true);
-        ActionBarLayout actionBarLayout = launchActivity.p0;
-        e lastFragment = actionBarLayout.getLastFragment();
-        if (lastFragment != null) {
-            lastFragment.setTitleOverlayText(actionBarLayout.N0, actionBarLayout.O0, actionBarLayout.P0);
-        }
-        if (gl.P1()) {
-            ActionBarLayout actionBarLayout2 = launchActivity.q0;
-            if (actionBarLayout2 != null) {
-                actionBarLayout2.W(true, true);
-                if (launchActivity.q0.getView().getVisibility() == 4) {
-                    launchActivity.q0.getView().setVisibility(0);
-                }
-            }
-            ActionBarLayout actionBarLayout3 = launchActivity.r0;
-            if (actionBarLayout3 != null) {
-                actionBarLayout3.W(true, true);
-                launchActivity.r0.getView().setVisibility(0);
-            }
-        }
-        ep7.e().k(ep7.o0, e18Var);
-        try {
-            dr7.n(pdc.t0).Y();
-        } catch (Exception e) {
-            yc4.g(e, true);
-        }
+    public final void dismiss() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.od.dismiss():void");
     }
 
     @Override
-    public final void w(hd hdVar, int i) {
-        byte b = this.a;
-        LaunchActivity launchActivity = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    launchActivity.startActivity(intent);
-                    return;
-                } catch (Exception e) {
-                    yc4.g(e, true);
-                    return;
-                }
-            case 1:
-                launchActivity.t0(new LanguageSelectActivity());
-                return;
-            case 2:
-                launchActivity.t0(new a71());
-                return;
-            default:
-                String str = LaunchActivity.C1;
-                ce7.s1(launchActivity.P).J3(2);
-                return;
+    public final boolean isShowing() {
+        if (t().indexOfChild(this.n1) != -1 && !this.s1) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final void q(long j) {
+        if (isShowing()) {
+            return;
+        }
+        this.t1 = (int) j;
+        show();
+    }
+
+    @Override
+    public final void setOnDismissListener(DialogInterface.OnDismissListener onDismissListener) {
+        this.r1 = onDismissListener;
+    }
+
+    @Override
+    public final void setOnShowListener(DialogInterface.OnShowListener onShowListener) {
+        this.q1 = onShowListener;
+    }
+
+    @Override
+    public final void show() {
+        TypedValue typedValue = new TypedValue();
+        getContext().getTheme().resolveAttribute(16842926, typedValue, true);
+        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(typedValue.resourceId, v1);
+        this.l1 = obtainStyledAttributes.getResourceId(0, -1);
+        this.m1 = obtainStyledAttributes.getResourceId(1, -1);
+        obtainStyledAttributes.recycle();
+        this.k0 = true;
+        ViewGroup f = f(false);
+        this.o1 = f;
+        f.setClickable(true);
+        WindowManager.LayoutParams attributes = getWindow().getAttributes();
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        frameLayout.setOnClickListener(new k1(this, (byte) 7));
+        View view = new View(getContext());
+        this.p1 = view;
+        view.setBackgroundColor(xrb.p1(attributes.dimAmount, -16777216));
+        frameLayout.addView(this.p1, new FrameLayout.LayoutParams(-1, -1));
+        FrameLayout frameLayout2 = new FrameLayout(getContext());
+        frameLayout2.addView(this.o1, new FrameLayout.LayoutParams(-1, -2, 17));
+        frameLayout.addView(frameLayout2, new FrameLayout.LayoutParams(attributes.width, -2, 17));
+        this.n1 = frameLayout;
+        t().addView(this.n1);
+        FrameLayout frameLayout3 = this.n1;
+        WeakHashMap weakHashMap = hlc.a;
+        xkc.c(frameLayout3);
+        zkc.i(this.n1, new kd(frameLayout2, (byte) 0));
+        this.n1.setVisibility(4);
+        long j = this.t1;
+        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        c1 c1Var = this.u1;
+        if (i == 0) {
+            c1Var.run();
+        } else {
+            hl.e3(c1Var, j);
+        }
+    }
+
+    public final ViewGroup t() {
+        return (ViewGroup) s(getContext()).getWindow().getDecorView();
     }
 }

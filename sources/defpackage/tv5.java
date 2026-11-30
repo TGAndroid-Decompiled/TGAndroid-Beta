@@ -1,26 +1,16 @@
 package defpackage;
-public abstract class tv5 {
-    public static final Integer a;
-
+public abstract class tv5 extends zg0 {
     static {
-        Integer num;
-        Object obj;
-        Integer num2 = null;
-        try {
-            obj = Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
-        } catch (Throwable unused) {
-        }
-        if (obj instanceof Integer) {
-            num = (Integer) obj;
-            if (num != null && num.intValue() > 0) {
-                num2 = num;
+        qg6.a(tv5.class);
+    }
+
+    public static byte[] d(String str) {
+        byte[] bArr = new byte[4];
+        if (str != null) {
+            for (int i = 0; i < Math.min(4, str.length()); i++) {
+                bArr[i] = (byte) str.charAt(i);
             }
-            a = num2;
         }
-        num = null;
-        if (num != null) {
-            num2 = num;
-        }
-        a = num2;
+        return bArr;
     }
 }

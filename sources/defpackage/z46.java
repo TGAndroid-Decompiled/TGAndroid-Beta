@@ -1,43 +1,24 @@
 package defpackage;
+public final class z46 {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final long b;
+    public final mda c;
 
-import android.view.View;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class z46 implements ed, b99 {
-    public final byte a;
-    public final o56 b;
-
-    public z46(o56 o56Var, byte b) {
-        this.a = b;
-        this.b = o56Var;
+    static {
+        String str = egc.a;
+        d = "0";
+        e = "1";
+        f = "4";
+        g = "5";
     }
 
-    @Override
-    public final boolean e(int i, View view) {
-        o56 o56Var = this.b;
-        o56Var.n1.getOnItemClickListener().e(i, view);
-        if (o56Var.c2 != 19) {
-            try {
-                view.performHapticFeedback(0);
-            } catch (Exception unused) {
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final void w(hd hdVar, int i) {
-        byte b = this.a;
-        o56 o56Var = this.b;
-        switch (b) {
-            case 0:
-                o56Var.F2.presentFragment(new PremiumPreviewFragment(0, null));
-                o56Var.dismiss();
-                hdVar.dismiss();
-                return;
-            default:
-                hdVar.dismiss();
-                o56Var.a1();
-                return;
-        }
+    public z46(int i, long j, mda mdaVar) {
+        this.a = i;
+        this.b = j;
+        this.c = mdaVar;
     }
 }

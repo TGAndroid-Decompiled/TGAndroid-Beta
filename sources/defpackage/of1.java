@@ -9,25 +9,25 @@ import org.telegram.messenger.MediaController;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 public final class of1 extends wf1 {
-    public final wxc h0;
-    public final yf1 i0;
+    public final ozc n0;
+    public final yf1 o0;
 
     public of1(yf1 yf1Var, Context context) {
         super(yf1Var, context);
-        this.i0 = yf1Var;
-        this.h0 = new wxc();
+        this.o0 = yf1Var;
+        this.n0 = new ozc();
     }
 
     @Override
     public final void T(Drawable drawable) {
-        if (drawable instanceof pi7) {
-            ((pi7) drawable).o();
+        if (drawable instanceof sj7) {
+            ((sj7) drawable).o();
         }
-        wxc wxcVar = this.h0;
-        j05 c = wxcVar.c(drawable);
-        wxcVar.a(c);
-        Typeface typeface = gl.a;
-        yf1 yf1Var = this.i0;
+        ozc ozcVar = this.n0;
+        e15 c = ozcVar.c(drawable);
+        ozcVar.a(c);
+        Typeface typeface = hl.a;
+        yf1 yf1Var = this.o0;
         yf1Var.a.a = c;
         mz1 mz1Var = yf1Var.X;
         if (mz1Var != null) {
@@ -37,9 +37,9 @@ public final class of1 extends wf1 {
 
     @Override
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        si4 si4Var = si4.f;
-        if (si4Var != null && si4Var.a) {
-            tb0 tb0Var = (tb0) si4.r().d;
+        zi4 zi4Var = zi4.f;
+        if (zi4Var != null && zi4Var.a) {
+            tb0 tb0Var = (tb0) zi4.t().d;
             if (tb0Var != null) {
                 tb0Var.onTouchEvent(motionEvent);
                 return true;
@@ -52,12 +52,12 @@ public final class of1 extends wf1 {
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        y57 y57Var = MediaController.z().v0;
-        if (y57Var != null && y57Var.g4() && y57Var.T != 0) {
-            long B0 = y57.B0(y57Var.k);
-            yf1 yf1Var = this.i0;
+        a77 a77Var = MediaController.z().v0;
+        if (a77Var != null && a77Var.g4() && a77Var.T != 0) {
+            long B0 = a77.B0(a77Var.k);
+            yf1 yf1Var = this.o0;
             if (B0 == (-yf1Var.f.id)) {
-                MediaController.z().t0(yf1Var.M0(false), yf1Var.f0, yf1Var.e0, true);
+                MediaController.z().s0(yf1Var.M0(false), yf1Var.f0, yf1Var.e0, true);
             }
         }
     }
@@ -75,10 +75,10 @@ public final class of1 extends wf1 {
         a aVar4;
         int size = View.MeasureSpec.getSize(i);
         int size2 = View.MeasureSpec.getSize(i2);
-        yf1 yf1Var = this.i0;
-        j05 j05Var = yf1Var.a.a;
-        if (j05Var instanceof k05) {
-            ((k05) j05Var).b(size, size2);
+        yf1 yf1Var = this.o0;
+        e15 e15Var = yf1Var.a.a;
+        if (e15Var instanceof f15) {
+            ((f15) e15Var).b(size, size2);
         }
         setMeasuredDimension(size, size2);
         int paddingTop = size2 - getPaddingTop();
@@ -103,7 +103,7 @@ public final class of1 extends wf1 {
                             measureChildWithMargins(childAt, i, 0, i2, 0);
                         }
                     } else {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(Math.max(gl.M(10.0f), View.MeasureSpec.getSize(i2)) + (yf1Var.e << 1), 1073741824));
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(Math.max(hl.M(10.0f), View.MeasureSpec.getSize(i2)) + (yf1Var.e << 1), 1073741824));
                     }
                 }
             }

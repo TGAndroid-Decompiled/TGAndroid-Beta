@@ -1,48 +1,128 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class rwb extends c4 {
-    public static final Parcelable.Creator<rwb> CREATOR = new zgd((byte) 9);
-    public final pwb a;
-    public final String b;
+import java.math.RoundingMode;
+public final class rwb {
+    public long a;
+    public long b;
+    public long c;
+    public final ThreadLocal d = new ThreadLocal();
 
-    static {
-        new rwb("supported", null);
-        new rwb("not-supported", null);
+    public rwb(long j) {
+        g(j);
     }
 
-    public rwb(String str, String str2) {
-        vye.h(str);
-        try {
-            this.a = pwb.a(str);
-            this.b = str2;
-        } catch (qwb e) {
-            throw new IllegalArgumentException(e);
+    public final synchronized long a(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof rwb)) {
-            return false;
+        if (!f()) {
+            long j2 = this.a;
+            if (j2 == 9223372036854775806L) {
+                Long l = (Long) this.d.get();
+                l.getClass();
+                j2 = l.longValue();
+            }
+            this.b = j2 - j;
+            notifyAll();
         }
-        rwb rwbVar = (rwb) obj;
-        if (!w7f.a(this.a, rwbVar.a) || !w7f.a(this.b, rwbVar.b)) {
-            return false;
+        this.c = j;
+        return j + this.b;
+    }
+
+    public final synchronized long b(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
         }
-        return true;
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            String str = egc.a;
+            long b0 = egc.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
+            long j3 = (4294967296L + b0) / 8589934592L;
+            long j4 = ((j3 - 1) * 8589934592L) + j;
+            long j5 = (j3 * 8589934592L) + j;
+            if (Math.abs(j4 - b0) < Math.abs(j5 - b0)) {
+                j = j4;
+            } else {
+                j = j5;
+            }
+        }
+        long j6 = j;
+        String str2 = egc.a;
+        return a(egc.b0(j6, 1000000L, 90000L, RoundingMode.DOWN));
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+    public final synchronized long c(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            String str = egc.a;
+            long b0 = egc.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
+            long j3 = b0 / 8589934592L;
+            Long.signum(j3);
+            long j4 = (j3 * 8589934592L) + j;
+            long j5 = ((j3 + 1) * 8589934592L) + j;
+            if (j4 >= b0) {
+                j = j4;
+            } else {
+                j = j5;
+            }
+        }
+        long j6 = j;
+        String str2 = egc.a;
+        return a(egc.b0(j6, 1000000L, 90000L, RoundingMode.DOWN));
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.l(parcel, 2, this.a.a);
-        a1f.l(parcel, 3, this.b);
-        a1f.s(parcel, r);
+    public final synchronized long d() {
+        long j;
+        j = this.a;
+        return (j == Long.MAX_VALUE || j == 9223372036854775806L) ? -9223372036854775807L : -9223372036854775807L;
+    }
+
+    public final synchronized long e() {
+        return this.b;
+    }
+
+    public final synchronized boolean f() {
+        boolean z;
+        if (this.b != -9223372036854775807L) {
+            z = true;
+        } else {
+            z = false;
+        }
+        return z;
+    }
+
+    public final synchronized void g(long j) {
+        long j2;
+        this.a = j;
+        if (j == Long.MAX_VALUE) {
+            j2 = 0;
+        } else {
+            j2 = -9223372036854775807L;
+        }
+        this.b = j2;
+        this.c = -9223372036854775807L;
+    }
+
+    public final synchronized void h(long j, boolean z) {
+        boolean z2;
+        if (this.a == 9223372036854775806L) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        u0f.p(z2);
+        if (f()) {
+            return;
+        }
+        if (z) {
+            this.d.set(Long.valueOf(j));
+        } else {
+            while (!f()) {
+                wait();
+            }
+        }
     }
 }

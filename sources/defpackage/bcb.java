@@ -1,64 +1,36 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class bcb implements gfc {
-    public final byte a;
-    public final jcb b;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+public final class bcb {
+    public final r98 a;
+    public final mm b;
+    public final TextPaint c;
+    public final StaticLayout d;
+    public final float e;
+    public final float f;
+    public float g;
+    public boolean h;
+    public int i;
 
-    public bcb(jcb jcbVar, byte b) {
-        this.a = b;
-        this.b = jcbVar;
-    }
-
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        jcb jcbVar = this.b;
-        switch (b) {
-            case 0:
-                ocb ocbVar = jcbVar.a0;
-                ocbVar.m1 = (TLRPC.InputPeer) obj;
-                HashSet hashSet = ocbVar.u1;
-                hashSet.clear();
-                if (ocbVar.E1 && ocbVar.A1) {
-                    ocbVar.A1 = false;
-                }
-                gfc gfcVar = ocbVar.Q1;
-                if (gfcVar != null) {
-                    gfcVar.a(ocbVar.m1);
-                }
-                vcb vcbVar = ocbVar.R1;
-                if (vcbVar != null) {
-                    vcbVar.a(new HashSet(hashSet));
-                }
-                jcbVar.h(true);
-                return;
-            case 1:
-                ocb ocbVar2 = jcbVar.a0;
-                int i = ocb.X1;
-                ocbVar2.H0(new mcb(5, ocbVar2.a, (ArrayList) obj), new z78(ocbVar2, (byte) 1), false);
-                return;
-            case 2:
-                ocb ocbVar3 = jcbVar.a0;
-                HashSet hashSet2 = ocbVar3.u1;
-                hashSet2.add(Integer.valueOf(((m8b) obj).a));
-                jcbVar.h(true);
-                vcb vcbVar2 = ocbVar3.R1;
-                if (vcbVar2 != null) {
-                    vcbVar2.a(new HashSet(hashSet2));
-                    return;
-                }
-                return;
-            default:
-                String str = (String) obj;
-                if (str != null && str.isEmpty()) {
-                    str = null;
-                }
-                jcbVar.J = str;
-                jcbVar.h(false);
-                return;
+    public bcb(t98 t98Var, r98 r98Var) {
+        float f;
+        this.a = r98Var;
+        this.b = new mm(t98Var, 0L, 360L, v43.h);
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        textPaint.setTextSize(hl.M(14.0f));
+        textPaint.setColor(-1);
+        textPaint.setShadowLayer(hl.M(3.0f), 0.0f, hl.M(1.0f), 805306368);
+        StaticLayout staticLayout = new StaticLayout(xd6.M0(2131744126, null), textPaint, hl.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.d = staticLayout;
+        if (staticLayout.getLineCount() > 0) {
+            f = staticLayout.getLineLeft(0);
+        } else {
+            f = 0.0f;
         }
+        this.e = f;
+        this.f = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
     }
 }

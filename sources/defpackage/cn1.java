@@ -5,16 +5,16 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.LaunchActivity;
-public final class cn1 implements xj8, xj3 {
+public final class cn1 implements gl8, ak3 {
     public final boolean a;
     public final int b;
     public final Object c;
     public final Object d;
 
-    public cn1(cv1 cv1Var, boolean z, y57 y57Var, int i) {
+    public cn1(cv1 cv1Var, boolean z, a77 a77Var, int i) {
         this.c = cv1Var;
         this.a = z;
-        this.d = y57Var;
+        this.d = a77Var;
         this.b = i;
     }
 
@@ -27,11 +27,11 @@ public final class cn1 implements xj8, xj3 {
     public final void a(TLRPC.MessageMedia messageMedia) {
         int i;
         cv1 cv1Var = (cv1) this.c;
-        y57 y57Var = (y57) this.d;
+        a77 a77Var = (a77) this.d;
         if (this.a) {
             TLRPC.TL_messages_appendTodoList tL_messages_appendTodoList = new TLRPC.TL_messages_appendTodoList();
-            tL_messages_appendTodoList.peer = cv1Var.getMessagesController().j1(y57.B0(y57Var.k));
-            tL_messages_appendTodoList.msg_id = y57Var.e1();
+            tL_messages_appendTodoList.peer = cv1Var.getMessagesController().j1(a77.B0(a77Var.k));
+            tL_messages_appendTodoList.msg_id = a77Var.e1();
             if (messageMedia instanceof TLRPC.TL_messageMediaToDo) {
                 TLRPC.TL_messageMediaToDo tL_messageMediaToDo = (TLRPC.TL_messageMediaToDo) messageMedia;
                 int i2 = 0;
@@ -53,54 +53,54 @@ public final class cn1 implements xj8, xj3 {
                     i3 = Math.max(i3, todoItem.id);
                     i++;
                 }
-                TLRPC.MessageMedia messageMedia2 = y57Var.k.media;
+                TLRPC.MessageMedia messageMedia2 = a77Var.k.media;
                 if (messageMedia2 instanceof TLRPC.TL_messageMediaToDo) {
                     tL_messageMediaToDo.completions = ((TLRPC.TL_messageMediaToDo) messageMedia2).completions;
                 }
             }
-            y57Var.k.media = messageMedia;
+            a77Var.k.media = messageMedia;
             cv1Var.getConnectionsManager().sendRequest(tL_messages_appendTodoList, null);
             return;
         }
         if (messageMedia instanceof TLRPC.TL_messageMediaToDo) {
-            TLRPC.MessageMedia messageMedia3 = y57Var.k.media;
+            TLRPC.MessageMedia messageMedia3 = a77Var.k.media;
             if (messageMedia3 instanceof TLRPC.TL_messageMediaToDo) {
                 ((TLRPC.TL_messageMediaToDo) messageMedia).completions = ((TLRPC.TL_messageMediaToDo) messageMedia3).completions;
             }
         }
-        y57Var.k.media = messageMedia;
-        cv1Var.getSendMessagesHelper().s(y57Var, null, null, null, null, null, null, null, false, false, null);
+        a77Var.k.media = messageMedia;
+        cv1Var.getSendMessagesHelper().s(a77Var, null, null, null, null, null, null, null, false, false, null);
     }
 
     @Override
-    public final boolean q(dk3 dk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, k2c k2cVar) {
+    public final boolean q(gk3 gk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, r3c r3cVar) {
         LaunchActivity launchActivity = (LaunchActivity) this.c;
         String str = (String) this.d;
         String str2 = LaunchActivity.C1;
-        long j = ((qg7) arrayList.get(0)).a;
+        long j = ((th7) arrayList.get(0)).a;
         Bundle bundle = new Bundle();
         bundle.putBoolean("scrollToTopOnResume", true);
         bundle.putBoolean("hasUrl", this.a);
-        if (fg3.B(j)) {
+        if (ig3.B(j)) {
             bundle.putInt("enc_id", (int) (4294967295L & j));
-        } else if (fg3.D(j)) {
+        } else if (ig3.D(j)) {
             bundle.putLong("user_id", j);
         } else {
             bundle.putLong("chat_id", -j);
         }
         int i3 = this.b;
-        if (!ce7.s1(i3).C(bundle, dk3Var, null, null)) {
+        if (!ef7.s1(i3).C(bundle, gk3Var, null, null)) {
             return true;
         }
-        ep7.f(i3).k(ep7.s, new Object[0]);
-        ot6.d0(i3).U1(j, 0L, str, null, null, null, null, 0L, false, false, null);
-        vl5 N = launchActivity.N();
+        lq7.f(i3).k(lq7.s, new Object[0]);
+        qu6.d0(i3).U1(j, 0L, str, null, null, null, null, 0L, false, false, null);
+        zm5 N = launchActivity.N();
         ((ActionBarLayout) N).U(new cv1(bundle), true, false);
         return true;
     }
 
     @Override
-    public final boolean s(dk3 dk3Var) {
+    public final boolean s(gk3 gk3Var) {
         return false;
     }
 

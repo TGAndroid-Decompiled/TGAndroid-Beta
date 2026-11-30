@@ -1,6 +1,12 @@
 package defpackage;
-public final class lne extends IllegalArgumentException {
-    public lne(int i, int i2) {
-        super(b00.h(i, i2, "Unpaired surrogate at index ", " of "));
+public abstract class lne {
+    public boolean a(int i, int i2) {
+        return true;
     }
+
+    public abstract boolean b(int i, int i2);
+
+    public abstract int c();
+
+    public abstract int d();
 }

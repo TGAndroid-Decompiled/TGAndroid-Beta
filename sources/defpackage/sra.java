@@ -1,12 +1,24 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
-public final class sra extends ora {
-    public final List a;
+import java.net.Socket;
+import javax.net.SocketFactory;
+import javax.net.ssl.SSLSocketFactory;
+public final class sra {
+    public final SocketFactory a;
+    public final ra b;
+    public final short c;
+    public int d = 1;
+    public short e = 250;
+    public boolean f;
+    public Socket g;
 
-    public sra(ArrayList arrayList) {
-        this.a = DesugarCollections.unmodifiableList(arrayList);
+    public sra(SocketFactory socketFactory, ra raVar, int i, b1f b1fVar, SSLSocketFactory sSLSocketFactory) {
+        this.a = socketFactory;
+        this.b = raVar;
+        this.c = i;
+    }
+
+    public final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sra.a():void");
     }
 }

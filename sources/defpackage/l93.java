@@ -1,10 +1,13 @@
 package defpackage;
 
-import android.view.MotionEvent;
 import android.view.View;
-public final class l93 implements View.OnTouchListener {
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class l93 extends FrameLayout {
+    public TextView a;
+
     @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        return true;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
     }
 }

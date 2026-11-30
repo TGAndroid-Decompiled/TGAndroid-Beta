@@ -1,51 +1,31 @@
 package defpackage;
 
-import android.graphics.RectF;
-import j$.util.function.Consumer$CC;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.function.Consumer;
-import org.telegram.ui.ProfileActivity;
-public final class zr8 implements Consumer {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+public final class zr8 implements i09 {
+    public final byte a = 0;
+    public final i09 b;
+    public final h44 c;
 
-    public zr8(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public zr8(h44 h44Var, i09 i09Var) {
+        this.c = h44Var;
+        this.b = i09Var;
     }
 
     @Override
-    public final void accept(Object obj) {
+    public final Object mo8get() {
         byte b = this.a;
-        Object obj2 = this.b;
+        h44 h44Var = this.c;
+        i09 i09Var = this.b;
         switch (b) {
             case 0:
-                ProfileActivity profileActivity = (ProfileActivity) obj2;
-                RectF rectF = ProfileActivity.Z6;
-                HashSet hashSet = profileActivity.n5;
-                ArrayList arrayList = new ArrayList((HashSet) obj);
-                int i = 0;
-                while (i < arrayList.size()) {
-                    if (profileActivity.getMessagesController().h4.f(profileActivity.f1, ((Integer) arrayList.get(i)).intValue()) == null) {
-                        arrayList.remove(i);
-                        i--;
-                    }
-                    i++;
-                }
-                hashSet.clear();
-                hashSet.addAll(arrayList);
-                profileActivity.a4(true);
-                return;
+                return new yr8((Context) h44Var.b, (tgc) i09Var.mo8get());
             default:
-                gl.d3(new h0b((h8b) obj2, (List) obj, (byte) 9));
-                return;
+                return new rd9((sr) i09Var.mo8get(), (xx2) h44Var.b);
         }
     }
 
-    public final Consumer andThen(Consumer consumer) {
-        byte b = this.a;
-        return Consumer$CC.$default$andThen(this, consumer);
+    public zr8(i09 i09Var, h44 h44Var) {
+        this.b = i09Var;
+        this.c = h44Var;
     }
 }

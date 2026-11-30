@@ -41,7 +41,7 @@ public class TL_toncenter {
 
         @Override
         public Vector<onrampProviderInfo> deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserialize(inputSerializedData, i, z, new dkb((byte) 16));
+            return Vector.TLDeserialize(inputSerializedData, i, z, new klb((byte) 27));
         }
 
         @Override
@@ -91,7 +91,7 @@ public class TL_toncenter {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.state = inputSerializedData.readString(z);
             }
-            this.methods = Vector.deserialize(inputSerializedData, new dkb((byte) 17), z);
+            this.methods = Vector.deserialize(inputSerializedData, new klb((byte) 28), z);
         }
 
         @Override

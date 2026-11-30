@@ -1,40 +1,45 @@
 package defpackage;
 
-import org.telegram.ui.Components.RadialProgressView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
 import org.telegram.ui.PhotoViewer;
-public final class nf8 implements Runnable {
+public final class nf8 extends AnimatorListenerAdapter {
     public final byte a;
-    public final pf8 b;
+    public final byte b;
+    public final PhotoViewer c;
 
-    public nf8(pf8 pf8Var, byte b) {
+    public nf8(PhotoViewer photoViewer, int i, byte b) {
         this.a = b;
-        this.b = pf8Var;
+        this.c = photoViewer;
+        this.b = i;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        pf8 pf8Var = this.b;
+        byte b2 = this.b;
+        PhotoViewer photoViewer = this.c;
         switch (b) {
             case 0:
-                ne8 ne8Var = pf8Var.a;
-                RadialProgressView radialProgressView = ne8Var.n;
-                a8 a8Var = ne8Var.r;
-                radialProgressView.setVisibility(4);
-                if (ne8Var.G) {
-                    ne8Var.G = false;
-                    ne8Var.setPlaybackSpeed(ne8Var.F);
-                }
-                a8Var.setEnabled(true);
-                a8Var.setAlpha(1.0f);
-                PhotoViewer photoViewer = ne8Var.b;
-                if (photoViewer != null) {
-                    photoViewer.s();
-                    return;
-                }
+                of8 of8Var = photoViewer.O1;
+                of8Var.e.setVisibility(0);
+                FrameLayout frameLayout = of8Var.r;
+                frameLayout.setVisibility(0);
+                frameLayout.setTranslationY(hl.M(18.0f));
+                ViewPropertyAnimator translationY = frameLayout.animate().alpha(1.0f).translationY(0.0f);
+                v43 v43Var = v43.h;
+                tn8.t(translationY, v43Var, 320L);
+                of8Var.x.animate().alpha(1.0f).translationX(0.0f).setInterpolator(v43Var).setDuration(320L).start();
+                photoViewer.t4 = b2;
+                photoViewer.p6 = null;
+                photoViewer.n6 = -1;
                 return;
             default:
-                pf8Var.a.h.setVisibility(4);
+                photoViewer.t4 = b2;
+                photoViewer.p6 = null;
+                photoViewer.n6 = -1;
                 return;
         }
     }

@@ -2,19 +2,19 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class hr0 extends sac {
+public final class hr0 extends zbc {
     public static final int b = 0;
 
     static {
-        sac.h(new sac());
+        zbc.h(new zbc());
     }
 
     @Override
-    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
         ir0 ir0Var = (ir0) view;
-        k7c k7cVar = (k7c) tacVar.H;
-        ir0Var.a.setText(k7cVar.b);
-        ir0Var.b.setText(k7cVar.c);
+        r8c r8cVar = (r8c) accVar.H;
+        ir0Var.a.setText(r8cVar.b);
+        ir0Var.b.setText(r8cVar.c);
         if (ir0Var.c != z) {
             ir0Var.invalidate();
         }
@@ -23,7 +23,7 @@ public final class hr0 extends sac {
     }
 
     @Override
-    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
+    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
         return new ir0(context);
     }
 }

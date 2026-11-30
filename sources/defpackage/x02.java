@@ -43,9 +43,9 @@ public final class x02 implements uu0 {
     @Override
     public final boolean h() {
         int i = this.e.G3;
-        ot6 d0 = ot6.d0(i);
+        qu6 d0 = qu6.d0(i);
         long j = this.d;
-        if (!d0.l(j) && !ce7.s1(i).T3.contains(Long.valueOf(j))) {
+        if (!d0.l(j) && !ef7.s1(i).T3.contains(Long.valueOf(j))) {
             return false;
         }
         return true;
@@ -60,7 +60,7 @@ public final class x02 implements uu0 {
         } else {
             i = 2131231275;
         }
-        gl.M3(backButton, i);
+        hl.M3(backButton, i);
     }
 
     @Override
@@ -87,27 +87,27 @@ public final class x02 implements uu0 {
         o22 o22Var = this.b;
         p pVar = null;
         if (z) {
-            hd hdVar = new hd(3, null, s12Var.getContext());
-            hdVar.q(150L);
-            wza.v(i, false).X(null, inputInvoice, (TLRPC.TL_payments_paymentFormStars) tLObject, new tc(hdVar, (byte) 4), new ux1(o22Var, str, (byte) 3));
-            gl.u1(o22Var);
+            id idVar = new id(3, null, s12Var.getContext());
+            idVar.q(150L);
+            e1b.v(i, false).X(null, inputInvoice, (TLRPC.TL_payments_paymentFormStars) tLObject, new uc(idVar, (byte) 4), new ux1(o22Var, str, (byte) 3));
+            hl.u1(o22Var);
             return;
         }
         if (tLObject instanceof TLRPC.PaymentForm) {
             TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject;
-            ce7.s1(i).j4(paymentForm.users, false);
+            ef7.s1(i).j4(paymentForm.users, false);
             pVar = new p(paymentForm, null, str, eVar);
         } else if (tLObject instanceof TLRPC.PaymentReceipt) {
             pVar = new p((TLRPC.PaymentReceipt) tLObject);
         }
         if (pVar != null) {
             o22Var.J();
-            gl.u1(o22Var);
-            iw7 iw7Var = new iw7(eVar.getParentActivity());
-            iw7Var.show();
-            pVar.a1 = new he(iw7Var, o22Var, str, (byte) 21);
+            hl.u1(o22Var);
+            ox7 ox7Var = new ox7(eVar.getParentActivity());
+            ox7Var.show();
+            pVar.a1 = new ie(ox7Var, o22Var, str, (byte) 21);
             pVar.Z0 = s12Var.J0;
-            iw7Var.c(pVar);
+            ox7Var.c(pVar);
         }
     }
 
@@ -119,30 +119,30 @@ public final class x02 implements uu0 {
         float f3;
         s12 s12Var = this.e;
         RadialProgressView radialProgressView = s12Var.z3;
-        hn hnVar = s12Var.B3;
+        in inVar = s12Var.B3;
         k12 k12Var = s12Var.v2;
         o22 o22Var = this.b;
         if (k12Var == o22Var) {
             if (o22Var.Q || this.c != null) {
-                hnVar.setClickable(z2);
+                inVar.setClickable(z2);
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
                 if (j != 0) {
                     spannableStringBuilder.append((CharSequence) "* ");
                     spannableStringBuilder.append((CharSequence) str);
-                    spannableStringBuilder.setSpan(new gm(j, 1.4f, hnVar.getPaint().getFontMetricsInt()), 0, 1, 33);
-                    hnVar.setText(spannableStringBuilder);
+                    spannableStringBuilder.setSpan(new hm(j, 1.4f, inVar.getPaint().getFontMetricsInt()), 0, 1, 33);
+                    inVar.setText(spannableStringBuilder);
                 } else {
-                    hnVar.setText(str);
+                    inVar.setText(str);
                 }
-                hnVar.setTextColor(i2);
-                hnVar.setEmojiColor(i2);
+                inVar.setTextColor(i2);
+                inVar.setEmojiColor(i2);
                 boolean z5 = rv0.R0;
-                if (en2.h(i) >= 0.30000001192092896d) {
+                if (fn2.h(i) >= 0.30000001192092896d) {
                     i3 = 301989888;
                 } else {
                     i3 = 385875967;
                 }
-                hnVar.setBackground(pqb.g0(i, i3));
+                inVar.setBackground(xrb.g0(i, i3));
                 float f4 = 0.0f;
                 float f5 = 1.0f;
                 if (s12Var.A3 != z) {
@@ -233,13 +233,13 @@ public final class x02 implements uu0 {
         }
         sv0Var.c(sv0Var.b, i5, s12Var.J0);
         ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(200L);
-        duration.setInterpolator(t43.f);
+        duration.setInterpolator(v43.f);
         final o22 o22Var = this.b;
         duration.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
             @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int f = en2.f(floatValue, i4, i2);
+                int f = fn2.f(floatValue, i4, i2);
                 s12 s12Var2 = x02.this.e;
                 s12Var2.k4 = f;
                 s12Var2.j4 = true;
@@ -270,7 +270,7 @@ public final class x02 implements uu0 {
             e eVar = s12Var.Z1;
             if (eVar instanceof cv1) {
                 pr1 pr1Var = ((cv1) eVar).a0;
-                pr1Var.setFieldText("@" + cec.p(user) + " " + str);
+                pr1Var.setFieldText("@" + jfc.p(user) + " " + str);
             }
             s12Var.a(true);
             return;
@@ -284,11 +284,11 @@ public final class x02 implements uu0 {
         bundle.putBoolean("allowUsers", arrayList.contains("users"));
         bundle.putBoolean("allowChannels", arrayList.contains("channels"));
         bundle.putBoolean("allowBots", arrayList.contains("bots"));
-        dk3 dk3Var = new dk3(bundle);
-        iw7 iw7Var = new iw7(s12Var.getContext());
-        dk3Var.E2 = new ot((Object) this, (Object) user, (Object) iw7Var, str, (byte) 5);
-        iw7Var.show();
-        iw7Var.c(dk3Var);
+        gk3 gk3Var = new gk3(bundle);
+        ox7 ox7Var = new ox7(s12Var.getContext());
+        gk3Var.E2 = new ot((Object) this, (Object) user, (Object) ox7Var, str, (byte) 5);
+        ox7Var.show();
+        ox7Var.c(gk3Var);
     }
 
     @Override
@@ -305,7 +305,7 @@ public final class x02 implements uu0 {
         s12Var.w0(false);
         s12Var.getWindow().setSoftInputMode(48);
         s12Var.dismiss();
-        gl.e3(new jc((byte) 10), 150L);
+        hl.e3(new kc((byte) 10), 150L);
     }
 
     @Override

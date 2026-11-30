@@ -12,11 +12,11 @@ public final class ra0 {
                 this.a = z;
                 return;
             } else {
-                m6d.h("Null osCodeName");
+                p4d.j("Null osCodeName");
                 throw null;
             }
         }
-        m6d.h("Null osRelease");
+        p4d.j("Null osRelease");
         throw null;
     }
 

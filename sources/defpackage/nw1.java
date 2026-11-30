@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class nw1 implements dfc {
+public final class nw1 implements kgc {
     public final byte a;
     public final ChatActivityEnterView b;
     public final long c;
@@ -26,7 +26,7 @@ public final class nw1 implements dfc {
                 ChatActivityEnterView chatActivityEnterView = this.b;
                 chatActivityEnterView.C1((TL_iv.RichMessage) obj);
                 if (chatActivityEnterView.c() && num.intValue() == 0) {
-                    ij.J(chatActivityEnterView.D3, j, new kx1(chatActivityEnterView), chatActivityEnterView.K4);
+                    jj.J(chatActivityEnterView.D3, j, new kx1(chatActivityEnterView), chatActivityEnterView.K4);
                     return;
                 } else {
                     chatActivityEnterView.F1(bool.booleanValue(), num.intValue(), num2.intValue(), 0L, true);
@@ -43,7 +43,7 @@ public final class nw1 implements dfc {
                     chatActivityEnterView2.w0();
                     return;
                 } else if (chatActivityEnterView2.c() && num3.intValue() == 0) {
-                    ij.J(chatActivityEnterView2.D3, j, new hx1(chatActivityEnterView2, (byte) 2), chatActivityEnterView2.K4);
+                    jj.J(chatActivityEnterView2.D3, j, new hx1(chatActivityEnterView2, (byte) 2), chatActivityEnterView2.K4);
                     return;
                 } else {
                     chatActivityEnterView2.F1(bool2.booleanValue(), num3.intValue(), num4.intValue(), 0L, true);

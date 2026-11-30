@@ -1,17 +1,24 @@
 package defpackage;
-public final class lfe implements us7 {
-    public static final lfe a = new Object();
 
-    static {
-        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)));
+import android.os.Bundle;
+public final class lfe extends udd {
+    public final hg0 g;
+
+    public lfe(hg0 hg0Var, int i, Bundle bundle) {
+        super(hg0Var, i, bundle);
+        this.g = hg0Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final boolean a() {
+        this.g.o.a(gt2.f);
+        return true;
+    }
+
+    @Override
+    public final void b(gt2 gt2Var) {
+        hg0 hg0Var = this.g;
+        hg0Var.o.a(gt2Var);
+        hg0Var.s(gt2Var);
     }
 }

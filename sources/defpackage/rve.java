@@ -1,25 +1,17 @@
 package defpackage;
+public final class rve implements cu7 {
+    public static final rve a = new Object();
 
-import java.util.Map;
-public abstract class rve {
-    public static int a(int i) {
-        if (i < 3) {
-            xyd.b(i, "expectedSize");
-            return i + 1;
-        } else if (i < 1073741824) {
-            return (int) Math.ceil(i / 0.75d);
-        } else {
-            return Integer.MAX_VALUE;
-        }
+    static {
+        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)), 3)));
     }
 
-    public static boolean b(Map map, Object obj) {
-        if (map == obj) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
-        if (obj instanceof Map) {
-            return map.entrySet().equals(((Map) obj).entrySet());
-        }
-        return false;
+        throw new ClassCastException();
     }
 }

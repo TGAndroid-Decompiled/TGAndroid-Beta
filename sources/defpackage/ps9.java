@@ -1,69 +1,111 @@
 package defpackage;
 
-import j$.util.Objects;
-import org.telegram.messenger.a;
+import java.io.File;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.Components.r;
 public final class ps9 implements Runnable {
-    public final byte a;
-    public final us9 b;
+    public final byte a = 1;
+    public final at9 b;
+    public final ws9 c;
+    public final long d;
+    public final File e;
+    public final boolean f;
 
-    public ps9(us9 us9Var, byte b) {
-        this.a = b;
-        this.b = us9Var;
+    public ps9(at9 at9Var, ws9 ws9Var, long j, File file, boolean z) {
+        this.b = at9Var;
+        this.c = ws9Var;
+        this.d = j;
+        this.e = file;
+        this.f = z;
+    }
+
+    private final void a() {
+        at9 at9Var = this.b;
+        ws9 ws9Var = this.c;
+        File file = this.e;
+        long j = this.d;
+        boolean z = this.f;
+        synchronized (at9Var.g) {
+            if (!at9Var.I && !ws9Var.d && !ws9Var.e) {
+                ws9Var.e = true;
+                ((eob) at9Var.e).b(ws9Var.a, file.length(), file);
+                at9Var.i.post(new ps9(at9Var, ws9Var, j, file, z));
+            }
+        }
     }
 
     @Override
     public final void run() {
-        ts9 ts9Var;
-        byte b = this.a;
-        us9 us9Var = this.b;
-        switch (b) {
+        dob dobVar;
+        dob dobVar2;
+        switch (this.a) {
             case 0:
-                us9Var.Q = null;
-                us9Var.J();
+                a();
                 return;
             default:
-                boolean z = us9Var.w;
-                if (!z) {
-                    au9 au9Var = us9Var.O;
-                    if (au9Var != null) {
-                        if (us9Var.P) {
-                            us9Var.P = false;
-                            yz0 yz0Var = au9Var.e;
-                            Objects.requireNonNull(yz0Var);
-                            au9Var.b.post(new hz0(yz0Var, (byte) 7));
-                            return;
-                        }
-                        return;
-                    }
-                    us9Var.P = false;
-                    if (!z && au9Var == null) {
-                        if (!us9Var.G) {
-                            us9Var.G = true;
-                            gl.d3(new ya6(us9Var, (byte) 3));
-                        }
-                        au9 au9Var2 = new au9(us9Var.e, us9Var.f, us9Var.k(), new ss9(us9Var));
-                        us9Var.O = au9Var2;
-                        zt9 zt9Var = us9Var.U;
-                        if (zt9Var != null) {
-                            ts9Var = new ts9(us9Var, zt9Var);
+                at9 at9Var = this.b;
+                ws9 ws9Var = this.c;
+                long j = this.d;
+                File file = this.e;
+                boolean z = this.f;
+                int i = at9Var.b0;
+                if (i != 10 && i != 9) {
+                    at9Var.x(8);
+                    at9Var.m.b("output completed: generation=" + ws9Var.a + ", durationMs=" + j + ", size=" + file.length() + ", hasAudio=" + z);
+                    at9Var.m("completed");
+                    bj4 bj4Var = at9Var.d;
+                    long j2 = ws9Var.a;
+                    r rVar = (r) bj4Var.b;
+                    zs5 zs5Var = rVar.W;
+                    if (zs5Var != null) {
+                        rVar.W = null;
+                        rVar.m0 = true;
+                        eob eobVar = rVar.U;
+                        if (eobVar == null) {
+                            dobVar2 = null;
                         } else {
-                            ts9Var = null;
+                            synchronized (eobVar) {
+                                cob cobVar = (cob) eobVar.c.get(Long.valueOf(j2));
+                                if (cobVar != null && !cobVar.e) {
+                                    dobVar = new dob(Math.max(cobVar.c, file.length()), cobVar.f, cobVar.g, cobVar.h, cobVar.i);
+                                } else {
+                                    dobVar = new dob(file.length(), null, null, null, null);
+                                }
+                            }
+                            dobVar2 = dobVar;
                         }
-                        us9Var.V = ts9Var;
-                        au9Var2.l(ts9Var, null);
-                        au9 au9Var3 = us9Var.O;
-                        float f = us9Var.H;
-                        au9Var3.getClass();
-                        au9Var3.b.post(new ht(au9Var3, f, (byte) 5));
-                        us9Var.O.k(a.o());
-                        au9 au9Var4 = us9Var.O;
-                        au9Var4.getClass();
-                        au9Var4.b.post(new rs9(au9Var4, (byte) 3));
+                        nic i2 = rVar.i(file, j, dobVar2);
+                        i2.t = !z;
+                        uq6 uq6Var = new uq6(0, file.getAbsolutePath(), 0, true, 0, 0);
+                        uq6Var.x = zs5Var.c;
+                        uq6Var.y = zs5Var.d;
+                        rVar.f.F(uq6Var, i2, zs5Var.a, zs5Var.b, false, zs5Var.e);
+                        eob eobVar2 = rVar.U;
+                        if (eobVar2 != null) {
+                            eobVar2.d(false);
+                        }
+                        rVar.U = null;
+                        MediaController.z().b0(false);
+                        if (rVar.b0) {
+                            rVar.b0 = false;
+                            rVar.Q = null;
+                        }
+                    }
+                    if (at9Var.H) {
+                        at9Var.s();
                         return;
                     }
                     return;
                 }
                 return;
         }
+    }
+
+    public ps9(at9 at9Var, ws9 ws9Var, File file, long j, boolean z) {
+        this.b = at9Var;
+        this.c = ws9Var;
+        this.e = file;
+        this.d = j;
+        this.f = z;
     }
 }

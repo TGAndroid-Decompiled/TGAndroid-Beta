@@ -1,31 +1,38 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class nzb extends AnimatorListenerAdapter {
-    public final byte a;
-    public final rzb b;
-
-    public nzb(rzb rzbVar, byte b) {
-        this.a = b;
-        this.b = rzbVar;
+public enum nzb extends p0c {
+    public nzb() {
+        super("CommentStartDash", 45);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        rzb rzbVar = this.b;
-        switch (b) {
-            case 0:
-                rzbVar.w = 0;
-                rzbVar.n.setVisibility(8);
+    public final void c(zxb zxbVar, kk1 kk1Var) {
+        pxb pxbVar = zxbVar.n;
+        char d = kk1Var.d();
+        ozb ozbVar = p0c.k0;
+        if (d != 0) {
+            if (d != '-') {
+                kyb kybVar = p0c.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        pxbVar.e.append(d);
+                        zxbVar.c = ozbVar;
+                        return;
+                    }
+                    zxbVar.l(this);
+                    zxbVar.i();
+                    zxbVar.c = kybVar;
+                    return;
+                }
+                zxbVar.m(this);
+                zxbVar.i();
+                zxbVar.c = kybVar;
                 return;
-            case 1:
-                rzbVar.w = 0;
-                return;
-            default:
-                rzbVar.G.setVisibility(8);
-                return;
+            }
+            zxbVar.c = p0c.j0;
+            return;
         }
+        zxbVar.m(this);
+        pxbVar.e.append((char) 65533);
+        zxbVar.c = ozbVar;
     }
 }

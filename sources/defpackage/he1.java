@@ -22,8 +22,8 @@ public final class he1 {
     public boolean l;
     public float m;
     public float n;
-    public pic o;
-    public om8 p;
+    public xjc o;
+    public hk8 p;
 
     public he1(int i, int i2, int i3) {
         Paint paint = new Paint(1);
@@ -36,16 +36,16 @@ public final class he1 {
         this.l = false;
         this.m = 1.2f;
         this.n = 1.0f;
-        int M = gl.M(i3);
+        int M = hl.M(i3);
         this.e = M;
         float f = M;
         Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        this.b = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, en2.o(-1, i), 0}, (float[]) null, tileMode);
-        this.d = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, en2.o(-1, i2), 0}, (float[]) null, tileMode);
+        this.b = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, fn2.o(-1, i), 0}, (float[]) null, tileMode);
+        this.d = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, fn2.o(-1, i2), 0}, (float[]) null, tileMode);
         paint.setShader(this.b);
         paint2.setShader(this.d);
         paint2.setStyle(Paint.Style.STROKE);
-        paint2.setStrokeWidth(gl.M(2.0f));
+        paint2.setStrokeWidth(hl.M(2.0f));
     }
 
     public final void a(float f, Canvas canvas, RectF rectF, View view) {
@@ -64,8 +64,8 @@ public final class he1 {
     public final void b(int i, int i2) {
         float f = this.e;
         Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        this.b = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, en2.o(i, i2), 0}, (float[]) null, tileMode);
-        this.d = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, en2.o(i, 204), 0}, (float[]) null, tileMode);
+        this.b = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, fn2.o(i, i2), 0}, (float[]) null, tileMode);
+        this.d = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, fn2.o(i, 204), 0}, (float[]) null, tileMode);
         this.a.setShader(this.b);
         this.c.setShader(this.d);
     }
@@ -84,9 +84,9 @@ public final class he1 {
                     this.g = f;
                     if (f > this.m) {
                         this.g = 0.0f;
-                        om8 om8Var = this.p;
-                        if (om8Var != null) {
-                            om8Var.run();
+                        hk8 hk8Var = this.p;
+                        if (hk8Var != null) {
+                            hk8Var.run();
                         }
                     }
                     this.h = currentTimeMillis;

@@ -1,24 +1,109 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class s1c extends lu5 {
-    public final long u2;
-    public final u1c v2;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.Utilities;
+public final class s1c extends FrameLayout {
+    public final byte a;
+    public float b;
+    public boolean c;
+    public Object d;
 
-    public s1c(u1c u1cVar, Context context, int i, ej6 ej6Var, long j, e eVar, long j2) {
-        super(context, i, ej6Var, j, eVar, null);
-        this.v2 = u1cVar;
-        this.u2 = j2;
+    public s1c(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
     @Override
-    public final boolean N0() {
-        TLRPC.Chat M0 = this.v2.b.getMessagesController().M0(Long.valueOf(this.u2));
-        if (M0 != null && fd2.y(3, M0)) {
-            return true;
+    public final void dispatchDraw(Canvas canvas) {
+        float f = 1.0f;
+        switch (this.a) {
+            case 0:
+                float f2 = ((1.0f - this.b) * 0.2f) + 0.8f;
+                canvas.save();
+                canvas.scale(f2, f2, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f);
+                super.dispatchDraw(canvas);
+                canvas.restore();
+                if (isPressed()) {
+                    float f3 = this.b;
+                    if (f3 != 1.0f) {
+                        this.b = Utilities.i(f3 + 0.16f, 1.0f, 0.0f);
+                        invalidate();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                boolean z = this.c;
+                float f4 = this.b;
+                int i = 1;
+                if (z) {
+                    float f5 = f4 + 0.013333334f;
+                    this.b = f5;
+                    if (f5 > 1.0f) {
+                        this.c = false;
+                        this.b = 1.0f;
+                    } else {
+                        f = f5;
+                    }
+                } else {
+                    f = f4 - 0.013333334f;
+                    this.b = f;
+                    if (f < 0.0f) {
+                        this.c = true;
+                        this.b = 0.0f;
+                        f = 0.0f;
+                    }
+                }
+                TextView textView = (TextView) this.d;
+                float interpolation = v43.f.getInterpolation(f) * hl.M(8.0f);
+                if (xd6.a0) {
+                    i = -1;
+                }
+                textView.setTranslationX(interpolation * i);
+                invalidate();
+                return;
         }
-        return false;
+    }
+
+    @Override
+    public final void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        switch (this.a) {
+            case 0:
+                super.setPressed(z);
+                if (this.c != z) {
+                    this.c = z;
+                    invalidate();
+                    if (z && (valueAnimator = (ValueAnimator) this.d) != null) {
+                        valueAnimator.removeAllListeners();
+                        ((ValueAnimator) this.d).cancel();
+                    }
+                    if (!z) {
+                        float f = this.b;
+                        if (f != 0.0f) {
+                            ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                            this.d = ofFloat;
+                            ofFloat.addUpdateListener(new opa(this, (byte) 27));
+                            ((ValueAnimator) this.d).addListener(new mqb(this, (byte) 4));
+                            b00.o(5.0f, (ValueAnimator) this.d);
+                            ((ValueAnimator) this.d).setDuration(350L);
+                            ((ValueAnimator) this.d).start();
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                super.setPressed(z);
+                return;
+        }
     }
 }

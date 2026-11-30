@@ -1,7 +1,20 @@
 package defpackage;
+public final class psd implements Runnable {
+    public final zxd a;
+    public final ewd b;
 
-import java.util.Collection;
-import java.util.Set;
-public interface psd extends Collection {
-    Set zza();
+    public psd(zxd zxdVar, ewd ewdVar) {
+        this.a = zxdVar;
+        this.b = ewdVar;
+    }
+
+    @Override
+    public final void run() {
+        if (this.a.a == this) {
+            ewd ewdVar = this.b;
+            if (gtd.h.f(this.a, this, zxd.h(ewdVar))) {
+                zxd.j(this.a);
+            }
+        }
+    }
 }

@@ -1,55 +1,48 @@
 package defpackage;
 
-import android.os.Bundle;
-import j$.util.Objects;
-public final class tg5 extends a59 {
-    public static final String d;
-    public static final String e;
-    public final boolean b;
-    public final boolean c;
+import android.content.Context;
+import android.util.SparseArray;
+public final class tg5 extends yma {
+    public final wg5 x2;
 
-    static {
-        String str = xec.a;
-        d = "1";
-        e = "2";
-    }
-
-    public tg5() {
-        this.b = false;
-        this.c = false;
+    public tg5(wg5 wg5Var, Context context, qma qmaVar, wg5 wg5Var2, sg5 sg5Var, trb trbVar) {
+        super(context, 0L, qmaVar, 0, null, null, null, 8, 0, wg5Var2, sg5Var, 0, trbVar, null);
+        this.x2 = wg5Var;
     }
 
     @Override
-    public final boolean b() {
-        return this.b;
+    public final int getInitialTab() {
+        return 8;
     }
 
     @Override
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(a59.a, 0);
-        bundle.putBoolean(d, this.b);
-        bundle.putBoolean(e, this.c);
-        return bundle;
+    public final String getStoriesHashtag() {
+        return this.x2.b;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof tg5) {
-            tg5 tg5Var = (tg5) obj;
-            if (this.c == tg5Var.c && this.b == tg5Var.b) {
-                return true;
-            }
-            return false;
-        }
-        return false;
+    @Override
+    public final String getStoriesHashtagUsername() {
+        return this.x2.c;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
+    @Override
+    public final boolean q0() {
+        return true;
     }
 
-    public tg5(boolean z) {
-        this.b = true;
-        this.c = z;
+    @Override
+    public final void J0(SparseArray sparseArray) {
+    }
+
+    @Override
+    public final void R0(boolean z) {
+    }
+
+    @Override
+    public final void T0(float f) {
+    }
+
+    @Override
+    public final void l1(boolean z) {
     }
 }

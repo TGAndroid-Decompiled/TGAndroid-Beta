@@ -1,41 +1,24 @@
 package defpackage;
-public final class jef extends imf {
-    private static final mmf zzb = new Object();
-    private static final jef zzd;
-    private int zze;
-    private boolean zzg;
-    private boolean zzh;
-    private vif zzi;
-    private boolean zzj;
-    private long zzl;
-    private long zzm;
-    private String zzf = "";
-    private lmf zzk = jmf.d;
+public final class jef implements bx7 {
+    public final byte a;
+    public final l94[] b;
 
-    static {
-        jef jefVar = new jef();
-        zzd = jefVar;
-        imf.e(jef.class, jefVar);
+    public jef(l94[] l94VarArr, byte b) {
+        this.a = b;
+        this.b = l94VarArr;
     }
 
     @Override
-    public final Object h(int i, imf imfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzd;
-                    }
-                    return new hmf(zzd);
-                }
-                return new jef();
-            }
-            return new fof(zzd, "\u0001\b\u0000\u0001\u0001\b\b\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဇ\u0001\u0003ဉ\u0003\u0004ဇ\u0004\u0005ࠬ\u0006ဇ\u0002\u0007ဂ\u0005\bဂ\u0006", new Object[]{"zze", "zzf", "zzg", "zzi", "zzj", "zzk", zh7.y, "zzh", "zzl", "zzm"});
+    public final l94[] a() {
+        byte b = this.a;
+        l94[] l94VarArr = this.b;
+        switch (b) {
+            case 0:
+                l94[] l94VarArr2 = cx7.a;
+                return l94VarArr;
+            default:
+                l94[] l94VarArr3 = cx7.a;
+                return l94VarArr;
         }
-        return (byte) 1;
     }
 }

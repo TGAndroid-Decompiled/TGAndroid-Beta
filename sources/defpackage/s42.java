@@ -16,10 +16,10 @@ public final class s42 implements yt2 {
         x42 x42Var = this.b;
         switch (b) {
             case 0:
-                x42Var.S((u15) obj);
+                x42Var.S((p25) obj);
                 return;
             default:
-                x42Var.Z((Location) obj);
+                x42Var.a0((Location) obj);
                 return;
         }
     }

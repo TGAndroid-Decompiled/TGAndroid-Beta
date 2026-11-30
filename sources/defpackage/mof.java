@@ -1,35 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.util.Log;
-public final class mof {
-    public final Context a;
-    public int b;
-    public byte c = 0;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class mof extends c4 {
+    public static final Parcelable.Creator<mof> CREATOR = new cpf((byte) 4);
 
-    public mof(Context context) {
-        this.a = context;
-    }
-
-    public final synchronized int a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mof.a():int");
-    }
-
-    public final synchronized int b() {
-        PackageInfo packageInfo;
-        if (this.b == 0) {
-            try {
-                packageInfo = e6d.a(this.a).a(0, "com.google.android.gms");
-            } catch (PackageManager.NameNotFoundException e) {
-                Log.w("Metadata", "Failed to find package ".concat(e.toString()));
-                packageInfo = null;
-            }
-            if (packageInfo != null) {
-                this.b = packageInfo.versionCode;
-            }
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof mof)) {
+            return false;
         }
-        return this.b;
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.FALSE});
+    }
+
+    public final String toString() {
+        return "DevicePublicKeyExtension{devicePublicKey=false}";
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.q(parcel, 1, 4);
+        parcel.writeInt(0);
+        u2f.s(parcel, r);
     }
 }

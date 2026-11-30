@@ -1,12 +1,14 @@
 package defpackage;
 
-import java.io.File;
-public final class bp6 extends File {
-    @Override
-    public final boolean delete() {
-        if (g11.a) {
-            yc4.d("delete voice file");
-        }
-        return super.delete();
-    }
+import android.media.MediaCodecInfo;
+public interface bp6 {
+    boolean R(String str, MediaCodecInfo.CodecCapabilities codecCapabilities);
+
+    int V();
+
+    MediaCodecInfo e(int i);
+
+    boolean t0();
+
+    boolean v(String str, String str2, MediaCodecInfo.CodecCapabilities codecCapabilities);
 }

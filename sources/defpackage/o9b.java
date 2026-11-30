@@ -1,40 +1,113 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class o9b implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final v9b b;
-    public final float c;
-    public final float d;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stories;
+public final class o9b {
+    public final int a;
+    public final long b;
+    public final boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public final ArrayList g = new ArrayList();
+    public final ArrayList h = new ArrayList();
+    public boolean i;
+    public final z9b j;
 
-    public o9b(v9b v9bVar, float f, float f2, byte b) {
-        this.a = b;
-        this.b = v9bVar;
-        this.c = f;
-        this.d = f2;
+    public o9b(int i, long j, z9b z9bVar) {
+        boolean z;
+        this.j = z9bVar;
+        this.a = i;
+        this.b = j;
+        if (j == wec.h(i).e()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.c = z;
+        d();
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.d;
-        float f2 = this.c;
-        v9b v9bVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                v9bVar.setScrollY((int) gl.S1(f2, 0.0f, floatValue));
-                u9b u9bVar = v9bVar.b0;
-                u9bVar.x = gl.S1(f, 0.0f, floatValue);
-                u9bVar.invalidate();
+    public final boolean a() {
+        if ((this.c || this.j.h(this.b)) && this.f && this.h.size() < ef7.s1(this.a).l4.A.f()) {
+            return true;
+        }
+        return false;
+    }
+
+    public final t9b b(int i) {
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.h;
+            if (i2 < arrayList.size()) {
+                t9b t9bVar = (t9b) arrayList.get(i2);
+                if (i == t9bVar.a) {
+                    return t9bVar;
+                }
+                i2++;
+            } else {
+                return null;
+            }
+        }
+    }
+
+    public final int c(int i) {
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.h;
+            if (i2 < arrayList.size()) {
+                if (i == ((t9b) arrayList.get(i2)).a) {
+                    return i2;
+                }
+                i2++;
+            } else {
+                return -1;
+            }
+        }
+    }
+
+    public final void d() {
+        if (!this.e && !this.f) {
+            this.e = true;
+            boolean z = this.d;
+            long j = this.b;
+            int i = this.a;
+            if (!z) {
+                uh7 a0 = uh7.a0(i);
+                a0.a.c(new is6(a0, j, new it8(this, (byte) 1), (byte) 15));
                 return;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                v9bVar.setScrollY((int) gl.S1(f2, Math.min((v9bVar.getMeasuredHeight() - v9bVar.u0) - gl.M(64.0f), v9bVar.r0.getBottom() - v9bVar.getMeasuredHeight()), floatValue2));
-                u9b u9bVar2 = v9bVar.b0;
-                u9bVar2.x = gl.S1(f, 1.0f, floatValue2);
-                u9bVar2.invalidate();
-                return;
+            }
+            TL_stories.TL_getAlbums tL_getAlbums = new TL_stories.TL_getAlbums();
+            tL_getAlbums.peer = ef7.s1(i).j1(j);
+            ConnectionsManager.getInstance(i).sendRequest(tL_getAlbums, new pt9(this, (byte) 11));
+        }
+    }
+
+    public final void e() {
+        TL_stories.TL_reorderAlbums tL_reorderAlbums = new TL_stories.TL_reorderAlbums();
+        int i = this.a;
+        tL_reorderAlbums.peer = ef7.s1(i).j1(this.b);
+        tL_reorderAlbums.order = new ArrayList<>();
+        ArrayList arrayList = this.h;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            tL_reorderAlbums.order.add(Integer.valueOf(((t9b) obj).a));
+        }
+        ConnectionsManager.getInstance(i).sendRequest(tL_reorderAlbums, null);
+    }
+
+    public final void f(boolean z) {
+        int i = this.a;
+        uh7 a0 = uh7.a0(i);
+        gp3 gp3Var = a0.a;
+        long j = this.b;
+        gp3Var.c(new dh7(a0, j, this.h, (byte) 3));
+        if (z) {
+            lq7.f(i).k(lq7.k3, Long.valueOf(j), this);
         }
     }
 }

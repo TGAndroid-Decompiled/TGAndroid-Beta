@@ -1,55 +1,47 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class qg implements View.OnClickListener {
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+public final class qg implements fd {
     public final byte a;
-    public final nx0 b;
+    public final Context b;
 
-    public qg(nx0 nx0Var, byte b) {
+    public qg(Context context, byte b) {
         this.a = b;
-        this.b = nx0Var;
+        this.b = context;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void u(id idVar, int i) {
         byte b = this.a;
-        nx0 nx0Var = this.b;
+        Context context = this.b;
         switch (b) {
             case 0:
-                nx0Var.dismiss();
-                return;
-            case 1:
-                nx0Var.I(((Integer) view.getTag()).intValue());
-                return;
-            case 2:
-                nx0Var.dismiss();
-                return;
-            case 3:
-                nx0Var.dismiss();
-                return;
-            case 4:
-                e Q = LaunchActivity.Q();
-                if (Q != null) {
-                    Q.presentFragment(new PremiumPreviewFragment(0, "contact"));
-                    nx0Var.dismiss();
+                try {
+                    context.startActivity(new Intent("android.settings.MANAGE_UNKNOWN_APP_SOURCES", Uri.parse("package:" + context.getPackageName())));
+                    return;
+                } catch (Exception e) {
+                    ed4.g(e, true);
                     return;
                 }
+            case 1:
+                n01.u(context, g11.g);
                 return;
-            case 5:
-                nx0Var.dismiss();
-                return;
-            case 6:
-                nx0Var.dismiss();
-                return;
-            case 7:
-                nx0Var.dismiss();
-                return;
+            case 2:
+                try {
+                    context.startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+                    return;
+                } catch (Exception unused) {
+                    return;
+                }
             default:
-                nx0Var.dismiss();
-                return;
+                try {
+                    context.startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+                    return;
+                } catch (Exception unused2) {
+                    return;
+                }
         }
     }
 }

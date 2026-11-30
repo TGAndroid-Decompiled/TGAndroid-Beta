@@ -10,12 +10,12 @@ public final class tm1 implements Runnable {
     public final Object e;
     public final Object f;
 
-    public tm1(cv1 cv1Var, int i, int i2, CharacterStyle characterStyle, ec2 ec2Var) {
+    public tm1(cv1 cv1Var, int i, int i2, CharacterStyle characterStyle, fc2 fc2Var) {
         this.d = cv1Var;
         this.b = i;
         this.c = i2;
         this.e = characterStyle;
-        this.f = ec2Var;
+        this.f = fc2Var;
     }
 
     @Override
@@ -29,23 +29,23 @@ public final class tm1 implements Runnable {
         switch (b) {
             case 0:
                 cv1 cv1Var = (cv1) obj3;
-                cv1Var.mc = i;
-                cv1Var.nc = b2;
-                cv1Var.oc = (CharacterStyle) obj2;
-                ((ec2) obj).invalidate();
+                cv1Var.pc = i;
+                cv1Var.qc = b2;
+                cv1Var.rc = (CharacterStyle) obj2;
+                ((fc2) obj).invalidate();
                 return;
             default:
-                rtc rtcVar = (rtc) obj;
-                gl.d3(new nvb((utc) obj3, new qtc(((Context) obj2).getApplicationContext(), i, b2, rtcVar), rtcVar, (byte) 28));
+                cvc cvcVar = (cvc) obj;
+                hl.d3(new twb((fvc) obj3, new bvc(((Context) obj2).getApplicationContext(), i, b2, cvcVar), cvcVar, (byte) 28));
                 return;
         }
     }
 
-    public tm1(utc utcVar, Context context, int i, int i2, rtc rtcVar) {
-        this.d = utcVar;
+    public tm1(fvc fvcVar, Context context, int i, int i2, cvc cvcVar) {
+        this.d = fvcVar;
         this.e = context;
         this.b = i;
         this.c = i2;
-        this.f = rtcVar;
+        this.f = cvcVar;
     }
 }

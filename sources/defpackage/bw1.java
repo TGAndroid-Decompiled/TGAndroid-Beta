@@ -28,7 +28,7 @@ public final class bw1 implements Runnable {
             case 0:
                 int i = ChatActivityEnterView.X7;
                 if (eVar != 0) {
-                    new an8(eVar, 11, false).show();
+                    new io8(eVar, 11, false).show();
                     return;
                 } else if (eVar.getContext() instanceof LaunchActivity) {
                     ((LaunchActivity) eVar.getContext()).t0(new PremiumPreviewFragment(0, null));
@@ -40,7 +40,7 @@ public final class bw1 implements Runnable {
                 eVar.presentFragment(new StickersActivity(0, null));
                 return;
             case 2:
-                eVar.presentFragment(new otc());
+                eVar.presentFragment(new zuc());
                 return;
             case 3:
                 ?? obj = new Object();
@@ -95,7 +95,7 @@ public final class bw1 implements Runnable {
             case 26:
             case 28:
             default:
-                ck9.o(0, eVar);
+                jl9.n(0, eVar);
                 return;
             case 9:
                 eVar.presentFragment(new WallpapersListActivity(0));
@@ -111,15 +111,15 @@ public final class bw1 implements Runnable {
                 return;
             case 14:
             case 15:
-                ck9.o(3, eVar);
+                jl9.n(3, eVar);
                 return;
             case 16:
-                an8 an8Var = new an8(eVar, 5, false);
-                an8Var.G0();
-                eVar.showDialog(an8Var);
+                io8 io8Var = new io8(eVar, 5, false);
+                io8Var.G0();
+                eVar.showDialog(io8Var);
                 return;
             case 21:
-                ck9.o(1, eVar);
+                jl9.n(1, eVar);
                 return;
             case 23:
                 eVar.presentFragment(new NotificationsSettingsActivity());

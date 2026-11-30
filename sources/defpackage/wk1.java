@@ -189,7 +189,7 @@ public final class wk1 {
                 float x = this.d - motionEvent.getX();
                 float y = this.e - motionEvent.getY();
                 if (motionEvent.getAction() == 1 && System.currentTimeMillis() - this.f < 300) {
-                    if (Math.sqrt((y * y) + (x * x)) < gl.M(10.0f)) {
+                    if (Math.sqrt((y * y) + (x * x)) < hl.M(10.0f)) {
                         float f3 = (this.d - pf0.l1) / this.b;
                         float f4 = this.l;
                         float f5 = this.k;
@@ -211,7 +211,7 @@ public final class wk1 {
                         }
                         this.g = ValueAnimator.ofFloat(0.0f, 1.0f);
                         this.a.a(f2, f, true);
-                        this.g.addUpdateListener(new zl(this, f5, f2, f4, f, (byte) 1));
+                        this.g.addUpdateListener(new am(this, f5, f2, f4, f, (byte) 1));
                         this.g.setInterpolator(pf0.D1);
                         this.g.start();
                     }

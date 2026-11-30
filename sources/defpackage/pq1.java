@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class pq1 implements jg7 {
+public final class pq1 implements mh7 {
     public final boolean a;
     public final qq1 b;
 
@@ -17,11 +17,11 @@ public final class pq1 implements jg7 {
             TLRPC.User user = cv1Var.f;
             boolean z2 = this.a;
             if (user != null || z2) {
-                rg7 messagesStorage = cv1Var.getMessagesStorage();
-                messagesStorage.a.c(new sf7(messagesStorage, cv1Var.l6, new oq1((byte) 1, this, z2), (byte) 0));
+                uh7 messagesStorage = cv1Var.getMessagesStorage();
+                messagesStorage.a.c(new vg7(messagesStorage, cv1Var.l6, new oq1((byte) 1, this, z2), (byte) 0));
                 return;
             }
         }
-        cv1Var.Ha(cv1Var.s4, z);
+        cv1Var.Ga(cv1Var.s4, z);
     }
 }

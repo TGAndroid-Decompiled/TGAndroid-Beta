@@ -1,46 +1,16 @@
 package defpackage;
 
-import android.view.WindowInsets;
-public abstract class g5d {
-    public static int a(int i) {
-        int statusBars;
-        int i2 = 0;
-        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
-            if ((i & i3) != 0) {
-                if (i3 != 1) {
-                    if (i3 != 2) {
-                        if (i3 != 4) {
-                            if (i3 != 8) {
-                                if (i3 != 16) {
-                                    if (i3 != 32) {
-                                        if (i3 != 64) {
-                                            if (i3 == 128) {
-                                                statusBars = WindowInsets.Type.displayCutout();
-                                            }
-                                        } else {
-                                            statusBars = WindowInsets.Type.tappableElement();
-                                        }
-                                    } else {
-                                        statusBars = WindowInsets.Type.mandatorySystemGestures();
-                                    }
-                                } else {
-                                    statusBars = WindowInsets.Type.systemGestures();
-                                }
-                            } else {
-                                statusBars = WindowInsets.Type.ime();
-                            }
-                        } else {
-                            statusBars = WindowInsets.Type.captionBar();
-                        }
-                    } else {
-                        statusBars = WindowInsets.Type.navigationBars();
-                    }
-                } else {
-                    statusBars = WindowInsets.Type.statusBars();
-                }
-                i2 |= statusBars;
-            }
-        }
-        return i2;
-    }
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+public final class g5d {
+    public Canvas a;
+    public int b;
+    public Object c;
+    public int d;
+    public int e;
+    public Bitmap f;
+    public final Matrix g = new Matrix();
+    public float h;
+    public km2 i;
 }

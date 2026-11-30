@@ -1,39 +1,73 @@
 package defpackage;
-public final class b33 implements Runnable {
-    public final byte a;
-    public final e33 b;
-    public final Throwable c;
 
-    public b33(e33 e33Var, Throwable th, byte b) {
-        this.a = b;
-        this.b = e33Var;
-        this.c = th;
+import android.content.Intent;
+import android.os.Bundle;
+import android.os.CancellationSignal;
+import android.os.Parcel;
+import android.os.ResultReceiver;
+import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
+import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.Set;
+import java.util.concurrent.Executor;
+public abstract class b33 {
+    public static final w23 a = new Object();
+    public static final Set b;
+    public static final boolean c;
+    public static final int d = 0;
+
+    static {
+        Set set;
+        Integer[] numArr = {7, 20};
+        int length = numArr.length;
+        if (length != 0) {
+            if (length != 1) {
+                set = new LinkedHashSet(dn6.b(numArr.length));
+                for (Integer num : numArr) {
+                    set.add(num);
+                }
+            } else {
+                set = Collections.singleton(numArr[0]);
+                set.getClass();
+            }
+        } else {
+            set = m34.a;
+        }
+        b = set;
+        c = true;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Throwable th = this.c;
-        e33 e33Var = this.b;
-        switch (b) {
-            case 0:
-                q23 q23Var = e33Var.f;
-                if (q23Var != null) {
-                    q23Var.B(new b23(new i1((byte) 26), th.getMessage()));
-                    return;
-                } else {
-                    us5.e("callback");
-                    throw null;
-                }
-            default:
-                q23 q23Var2 = e33Var.f;
-                if (q23Var2 != null) {
-                    q23Var2.B(new e13(th.getMessage(), (byte) 2));
-                    return;
-                } else {
-                    us5.e("callback");
-                    throw null;
-                }
+    public static void a(ResultReceiver resultReceiver, Intent intent, String str) {
+        resultReceiver.getClass();
+        intent.putExtra("TYPE", str);
+        intent.putExtra("ACTIVITY_REQUEST_CODE", c ? 1 : 0);
+        intent.putExtra("RESULT_RECEIVER", c(resultReceiver));
+        intent.setFlags(65536);
+    }
+
+    public static boolean b(Bundle bundle, kt4 kt4Var, Executor executor, s23 s23Var, CancellationSignal cancellationSignal) {
+        executor.getClass();
+        s23Var.getClass();
+        if (!bundle.getBoolean("FAILURE_RESPONSE")) {
+            return false;
         }
+        Object invoke = kt4Var.invoke(bundle.getString("EXCEPTION_TYPE"), bundle.getString("EXCEPTION_MESSAGE"));
+        CredentialProviderPlayServicesImpl.Companion.getClass();
+        if (!o33.a(cancellationSignal)) {
+            executor.execute(new mv2(s23Var, invoke, (byte) 18));
+            return true;
+        }
+        return true;
+    }
+
+    public static ResultReceiver c(ResultReceiver resultReceiver) {
+        Parcel obtain = Parcel.obtain();
+        obtain.getClass();
+        resultReceiver.getClass();
+        resultReceiver.writeToParcel(obtain, 0);
+        obtain.setDataPosition(0);
+        ResultReceiver resultReceiver2 = (ResultReceiver) ResultReceiver.CREATOR.createFromParcel(obtain);
+        obtain.recycle();
+        return resultReceiver2;
     }
 }

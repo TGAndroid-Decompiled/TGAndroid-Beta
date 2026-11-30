@@ -2,7 +2,7 @@ package defpackage;
 
 import android.net.Uri;
 import org.telegram.ui.o;
-public final class pt implements yec {
+public final class pt implements fgc {
     public final o a;
     public final String b;
     public final boolean[] c;
@@ -24,7 +24,7 @@ public final class pt implements yec {
         o oVar = this.a;
         vt vtVar = this.d;
         if (vtVar != null) {
-            vtVar.c = new ef2(oVar, vtVar, (byte) 25);
+            vtVar.c = new ff2(oVar, vtVar, (byte) 25);
         } else {
             sw swVar = oVar.L;
             if (swVar != null) {

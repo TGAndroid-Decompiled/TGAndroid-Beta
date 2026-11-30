@@ -42,7 +42,7 @@ public final class ph0 {
         try {
             return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionName;
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
             return "";
         }
     }
@@ -51,7 +51,7 @@ public final class ph0 {
         try {
             return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode;
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
             return 0;
         }
     }
@@ -90,7 +90,7 @@ public final class ph0 {
             }
             this.h = true;
             this.g = false;
-            new nj5(new y0(this, runnable, (byte) 3)).execute("https://telegram.org/dl/android/apk-public-beta.json");
+            new rk5(new y0(this, runnable, (byte) 3)).execute("https://telegram.org/dl/android/apk-public-beta.json");
         }
     }
 
@@ -98,7 +98,7 @@ public final class ph0 {
         if (!this.j && TextUtils.isEmpty(this.d)) {
             this.j = true;
             this.k = 0.0f;
-            ep7.e().k(ep7.U4, new Object[0]);
+            lq7.e().k(lq7.U4, new Object[0]);
             if (TextUtils.isEmpty(this.f)) {
                 if (!z) {
                     a(new nh0(this, (byte) 1), true);
@@ -108,7 +108,7 @@ public final class ph0 {
                     return;
                 }
             }
-            HttpGetFileTask overrideExtension = new HttpGetFileTask(new gfc(this) {
+            HttpGetFileTask overrideExtension = new HttpGetFileTask(new ngc(this) {
                 public final ph0 b;
 
                 {
@@ -121,15 +121,15 @@ public final class ph0 {
                     ph0 ph0Var = this.b;
                     switch (b) {
                         case 0:
-                            gl.d3(new z20(ph0Var, (File) obj, (byte) 6));
+                            hl.d3(new z20(ph0Var, (File) obj, (byte) 6));
                             return;
                         default:
                             ph0Var.k = ((Float) obj).floatValue();
-                            ep7.e().k(298, new Object[0]);
+                            lq7.e().k(298, new Object[0]);
                             return;
                     }
                 }
-            }, new gfc(this) {
+            }, new ngc(this) {
                 public final ph0 b;
 
                 {
@@ -142,11 +142,11 @@ public final class ph0 {
                     ph0 ph0Var = this.b;
                     switch (b) {
                         case 0:
-                            gl.d3(new z20(ph0Var, (File) obj, (byte) 6));
+                            hl.d3(new z20(ph0Var, (File) obj, (byte) 6));
                             return;
                         default:
                             ph0Var.k = ((Float) obj).floatValue();
-                            ep7.e().k(298, new Object[0]);
+                            lq7.e().k(298, new Object[0]);
                             return;
                     }
                 }

@@ -19,37 +19,37 @@ public final class v20 implements Runnable {
             case 0:
                 h30 h30Var = this.b;
                 f30 f30Var = this.c;
-                h30Var.g.G(f30Var.a, f30Var.b);
+                h30Var.g.Q(f30Var.a, f30Var.b);
                 return;
             case 1:
                 h30 h30Var2 = this.b;
                 f30 f30Var2 = this.c;
-                th2 th2Var = h30Var2.g;
+                uh2 uh2Var = h30Var2.g;
                 long j = f30Var2.a;
-                th2Var.getClass();
+                uh2Var.getClass();
                 return;
             case 2:
                 h30 h30Var3 = this.b;
                 f30 f30Var3 = this.c;
-                h30Var3.g.G(f30Var3.a, f30Var3.b);
+                h30Var3.g.Q(f30Var3.a, f30Var3.b);
                 return;
             case 3:
                 h30 h30Var4 = this.b;
                 f30 f30Var4 = this.c;
-                th2 th2Var2 = h30Var4.g;
+                uh2 uh2Var2 = h30Var4.g;
                 long j2 = f30Var4.a;
-                th2Var2.getClass();
+                uh2Var2.getClass();
                 return;
             default:
                 h30 h30Var5 = this.b;
                 f30 f30Var5 = this.c;
-                th2 th2Var3 = h30Var5.g;
+                uh2 uh2Var3 = h30Var5.g;
                 long j3 = f30Var5.a;
-                synchronized (((u20) th2Var3.c).c) {
-                    file = (File) ((u20) th2Var3.c).d.remove(Long.valueOf(j3));
+                synchronized (((u20) uh2Var3.c).c) {
+                    file = (File) ((u20) uh2Var3.c).d.remove(Long.valueOf(j3));
                 }
                 if (file != null) {
-                    ((u20) th2Var3.c).a.post(new t20(th2Var3, j3, (xo6) th2Var3.b, file, (byte) 0));
+                    ((u20) uh2Var3.c).a.post(new t20(uh2Var3, j3, (aq6) uh2Var3.b, file, (byte) 0));
                     return;
                 }
                 return;

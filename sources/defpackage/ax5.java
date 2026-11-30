@@ -1,6 +1,4 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-public interface ax5 {
-    void a(TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3);
+public final class ax5 extends r53 {
+    public String g;
 }

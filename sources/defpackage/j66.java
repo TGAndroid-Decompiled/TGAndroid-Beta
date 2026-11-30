@@ -1,24 +1,20 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-public final class j66 extends jc0 {
-    public final c81 e;
+import java.util.ArrayList;
+public final class j66 implements View.OnClickListener {
+    public final k66 a;
 
-    public j66(c81 c81Var, Context context) {
-        super(context, false);
-        this.e = c81Var;
+    public j66(k66 k66Var) {
+        this.a = k66Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int h;
-        int min = Math.min(3, ((l66) this.e.d).x);
-        if (min == 0) {
-            h = 0;
-        } else {
-            h = dp1.h(min, 1, 20, 32);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(gl.M(h), 1073741824), i2);
+    public final void onClick(View view) {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(((kb) view.getParent()).getCurrentChannel());
+        s66 s66Var = this.a.c;
+        int i = s66.R2;
+        s66Var.p1(arrayList);
     }
 }

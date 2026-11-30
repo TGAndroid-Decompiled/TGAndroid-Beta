@@ -1,44 +1,17 @@
 package defpackage;
-public final class mhe extends die {
-    public final int d;
-    public final int e;
+public final class mhe implements cu7 {
+    public static final mhe a = new Object();
 
-    public mhe(byte[] bArr, int i, int i2) {
-        super(bArr);
-        die.n(i, i + i2, bArr.length);
-        this.d = i;
-        this.e = i2;
+    static {
+        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)));
     }
 
     @Override
-    public final byte h(int i) {
-        int i2 = this.e;
-        if (((i2 - (i + 1)) | i) < 0) {
-            if (i < 0) {
-                throw new ArrayIndexOutOfBoundsException(ck9.k(i, "Index < 0: "));
-            }
-            throw new ArrayIndexOutOfBoundsException(b00.h(i, i2, "Index > length: ", ", "));
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
-        return this.b[this.d + i];
-    }
-
-    @Override
-    public final byte i(int i) {
-        return this.b[this.d + i];
-    }
-
-    @Override
-    public final int j() {
-        return this.d;
-    }
-
-    @Override
-    public final int k() {
-        return this.e;
-    }
-
-    @Override
-    public final void l(int i, byte[] bArr) {
-        System.arraycopy(this.b, this.d, bArr, 0, i);
+        throw new ClassCastException();
     }
 }

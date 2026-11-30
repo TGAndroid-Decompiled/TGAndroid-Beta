@@ -1,6 +1,13 @@
 package defpackage;
 
-import android.graphics.Canvas;
-public interface z47 {
-    void a(Canvas canvas);
+import android.transition.Transition;
+import android.widget.PopupWindow;
+public abstract class z47 {
+    public static void a(PopupWindow popupWindow, Transition transition) {
+        popupWindow.setEnterTransition(transition);
+    }
+
+    public static void b(PopupWindow popupWindow, Transition transition) {
+        popupWindow.setExitTransition(transition);
+    }
 }

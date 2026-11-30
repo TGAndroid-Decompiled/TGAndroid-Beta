@@ -2,18 +2,18 @@ package defpackage;
 
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class wf2 implements vd2 {
+public final class wf2 implements wd2 {
     public final TLObject a;
-    public final kg2 b;
+    public final lg2 b;
 
-    public wf2(kg2 kg2Var, TLObject tLObject) {
-        this.b = kg2Var;
+    public wf2(lg2 lg2Var, TLObject tLObject) {
+        this.b = lg2Var;
         this.a = tLObject;
     }
 
     @Override
     public final void a(TLRPC.User user) {
-        this.b.u0(user);
+        this.b.v0(user);
     }
 
     @Override

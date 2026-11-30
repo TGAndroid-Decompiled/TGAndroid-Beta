@@ -10,10 +10,10 @@ public class rp extends SeekBar {
 
     public rp(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, 2130968924);
-        rtb.a(getContext(), this);
+        zub.a(getContext(), this);
         sp spVar = new sp(this);
         this.a = spVar;
-        spVar.z(attributeSet, 2130968924);
+        spVar.K(attributeSet, 2130968924);
     }
 
     @Override
@@ -39,6 +39,6 @@ public class rp extends SeekBar {
     @Override
     public final synchronized void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        this.a.a0(canvas);
+        this.a.b0(canvas);
     }
 }

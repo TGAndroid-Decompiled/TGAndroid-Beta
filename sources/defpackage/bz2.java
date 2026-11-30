@@ -1,40 +1,38 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.io.File;
-import java.io.FilenameFilter;
-import java.util.ArrayList;
-public final class bz2 implements FilenameFilter {
-    public final byte a;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class bz2 extends zbc {
+    public static final int b = 0;
 
-    public bz2(byte b) {
-        this.a = b;
+    static {
+        zbc.h(new zbc());
     }
 
     @Override
-    public final boolean accept(File file, String str) {
-        switch (this.a) {
-            case 0:
-                return str.startsWith("aqs.");
-            case 1:
-                return str.startsWith(".ae");
-            case 2:
-                Object[] objArr = {"trigger-type-anomaly", "trigger-type-oom"};
-                ArrayList arrayList = new ArrayList(2);
-                for (int i = 0; i < 2; i++) {
-                    Object obj = objArr[i];
-                    Objects.requireNonNull(obj);
-                    arrayList.add(obj);
-                }
-                return DesugarCollections.unmodifiableList(arrayList).contains(str);
-            case 3:
-                return str.startsWith("event");
-            default:
-                if (!str.startsWith("event") || str.endsWith("_")) {
-                    return false;
-                }
-                return true;
-        }
+    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
+        n6a n6aVar = (n6a) view;
+        n6aVar.w = (TLRPC.TL_help_country) accVar.H;
+        n6aVar.f();
+        n6aVar.setDivider(z);
+        n6aVar.c(accVar.e, false);
+    }
+
+    @Override
+    public final boolean c(acc accVar, acc accVar2) {
+        return accVar.I(accVar2);
+    }
+
+    @Override
+    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
+        n6a n6aVar = new n6a(context, trbVar);
+        n6aVar.setBackground(null);
+        return n6aVar;
+    }
+
+    @Override
+    public final boolean e(acc accVar, acc accVar2) {
+        return accVar.J(accVar2);
     }
 }

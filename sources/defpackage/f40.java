@@ -6,14 +6,14 @@ import android.media.AudioTrack;
 import android.os.Handler;
 public final class f40 {
     public final AudioTrack a;
-    public final wj6 b;
+    public final al6 b;
     public final Handler c;
     public d40 d;
 
-    public f40(AudioTrack audioTrack, wj6 wj6Var) {
+    public f40(AudioTrack audioTrack, al6 al6Var) {
         this.a = audioTrack;
-        this.b = wj6Var;
-        Handler q = xec.q(null);
+        this.b = al6Var;
+        Handler q = egc.q(null);
         this.c = q;
         ?? r0 = new AudioRouting.OnRoutingChangedListener() {
             @Override

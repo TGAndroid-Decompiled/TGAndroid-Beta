@@ -1,24 +1,37 @@
 package defpackage;
 
-import android.app.AppOpsManager;
-import android.os.Process;
-import android.text.TextUtils;
-import org.telegram.messenger.a;
+import java.util.Map;
 public abstract class e6f {
-    public static boolean a() {
-        try {
-            Class cls = Integer.TYPE;
-            if (((Integer) AppOpsManager.class.getMethod("checkOpNoThrow", cls, cls, String.class).invoke((AppOpsManager) a.b.getSystemService("appops"), 10020, Integer.valueOf(Process.myUid()), a.b.getPackageName())).intValue() == 0) {
-                return true;
+    public static oac a(oac oacVar, String[] strArr, Map map) {
+        int i = 0;
+        if (oacVar == null) {
+            if (strArr == null) {
+                return null;
             }
-            return false;
-        } catch (Exception e) {
-            yc4.g(e, true);
-            return true;
+            if (strArr.length == 1) {
+                return (oac) map.get(strArr[0]);
+            }
+            if (strArr.length > 1) {
+                oac oacVar2 = new oac();
+                int length = strArr.length;
+                while (i < length) {
+                    oacVar2.a((oac) map.get(strArr[i]));
+                    i++;
+                }
+                return oacVar2;
+            }
+        } else if (strArr != null) {
+            if (strArr.length == 1) {
+                oacVar.a((oac) map.get(strArr[0]));
+                return oacVar;
+            } else if (strArr.length > 1) {
+                int length2 = strArr.length;
+                while (i < length2) {
+                    oacVar.a((oac) map.get(strArr[i]));
+                    i++;
+                }
+            }
         }
-    }
-
-    public static boolean b() {
-        return !TextUtils.isEmpty(gl.k1("ro.miui.ui.version.name"));
+        return oacVar;
     }
 }

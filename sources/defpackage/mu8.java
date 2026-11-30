@@ -1,94 +1,75 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class mu8 extends Drawable {
-    public final gn a;
-    public final Paint b;
-    public int c;
-    public float d;
-    public float e;
-    public final mj1 f;
-    public fl1 g;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class mu8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final ProfileActivity c;
 
-    public mu8(String str) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.d = 1.0f;
-        this.e = 1.0f;
-        this.f = new mj1(this);
-        gn gnVar = new gn(false, false, false);
-        this.a = gnVar;
-        gnVar.setCallback(new in(this, (byte) 7));
-        gnVar.t(str, true, true);
-        gnVar.w(gl.M(11.0f));
-        gnVar.b = 17;
-        paint.setColor(520093696);
+    public mu8(ProfileActivity profileActivity, boolean z, byte b) {
+        this.a = b;
+        this.c = profileActivity;
+        this.b = z;
     }
 
-    public final void a(int i) {
-        Paint paint = this.b;
-        if (paint.getColor() != i) {
-            paint.setColor(i);
-            invalidateSelf();
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 1:
+                this.c.g0 = null;
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
         }
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        float f = this.d * this.e;
-        if (f <= 0.0f) {
-            return;
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        xd5 xd5Var;
+        byte b = this.a;
+        boolean z = this.b;
+        ProfileActivity profileActivity = this.c;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.Z6;
+                profileActivity.f4(z);
+                profileActivity.Y.setClickable(true);
+                if (z) {
+                    kpa kpaVar = profileActivity.U0;
+                    if (kpaVar.G.getWidth() != 0 && !kpaVar.e.isFocused()) {
+                        kpaVar.e.requestFocus();
+                        hl.F3(kpaVar.e);
+                    }
+                }
+                profileActivity.N2(true);
+                profileActivity.W1 = null;
+                profileActivity.fragmentView.invalidate();
+                if (z) {
+                    profileActivity.Y4 = true;
+                    profileActivity.i3();
+                    Activity parentActivity = profileActivity.getParentActivity();
+                    i = ((e) profileActivity).classGuid;
+                    hl.W2(parentActivity, i);
+                    profileActivity.P.setPreventMoving(false);
+                    return;
+                }
+                return;
+            default:
+                if (profileActivity.g0 != null && (xd5Var = profileActivity.h0) != null) {
+                    if (!z) {
+                        xd5Var.setVisibility(4);
+                    }
+                    profileActivity.g0 = null;
+                    return;
+                }
+                return;
         }
-        RectF rectF = gl.P;
-        rectF.set(getBounds());
-        canvas.save();
-        float a = this.f.a(0.1f);
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        Paint paint = this.b;
-        int alpha = paint.getAlpha();
-        paint.setAlpha((int) (alpha * f));
-        canvas.drawRoundRect(rectF, gl.M(20.0f), gl.M(20.0f), paint);
-        paint.setAlpha(alpha);
-        int i = this.c;
-        gn gnVar = this.a;
-        gnVar.u(i);
-        gnVar.C = (int) (f * 255.0f);
-        gnVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-        gnVar.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final int getAlpha() {
-        return (int) (this.d * 255.0f);
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return gl.M(17.33f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return (int) (this.a.d + gl.M(11.0f));
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.d = i / 255.0f;
-        invalidateSelf();
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

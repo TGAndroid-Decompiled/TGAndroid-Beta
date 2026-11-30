@@ -1,23 +1,36 @@
 package defpackage;
 
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class lb2 extends ClickableSpan {
-    public final TLRPC.User a;
-    public final mb2 b;
+import android.text.Spanned;
+import java.util.Comparator;
+public final class lb2 implements Comparator {
+    public final byte a;
+    public final Spanned b;
 
-    public lb2(mb2 mb2Var, TLRPC.User user) {
-        this.b = mb2Var;
-        this.a = user;
+    public lb2(Spanned spanned, byte b) {
+        this.a = b;
+        this.b = spanned;
     }
 
     @Override
-    public final void onClick(View view) {
-        ec2 ec2Var = this.b.a;
-        yb2 yb2Var = ec2Var.fb;
-        if (yb2Var != null) {
-            yb2Var.W(ec2Var, this.a, 0.0f, 0.0f);
+    public final int compare(Object obj, Object obj2) {
+        int spanStart;
+        int spanStart2;
+        byte b = this.a;
+        Spanned spanned = this.b;
+        switch (b) {
+            case 0:
+                spanStart = spanned.getSpanStart((tk2) obj2);
+                spanStart2 = spanned.getSpanStart((tk2) obj);
+                break;
+            case 1:
+                spanStart = spanned.getSpanStart((dqb) obj2);
+                spanStart2 = spanned.getSpanStart((dqb) obj);
+                break;
+            default:
+                spanStart = spanned.getSpanStart((vn9) obj2);
+                spanStart2 = spanned.getSpanStart((vn9) obj);
+                break;
         }
+        return spanStart - spanStart2;
     }
 }

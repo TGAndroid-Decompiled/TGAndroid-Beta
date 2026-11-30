@@ -1,4 +1,4 @@
 package defpackage;
-public interface ew9 extends k46 {
-    oo g();
+public abstract class ew9 {
+    public abstract void a(cw9 cw9Var);
 }

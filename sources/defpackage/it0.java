@@ -41,7 +41,7 @@ public final class it0 {
             this.h = true;
             TL_payments.getSuggestedStarRefBots getsuggestedstarrefbots = new TL_payments.getSuggestedStarRefBots();
             int i = this.a;
-            getsuggestedstarrefbots.peer = ce7.s1(i).j1(this.b);
+            getsuggestedstarrefbots.peer = ef7.s1(i).j1(this.b);
             getsuggestedstarrefbots.limit = 20;
             int i2 = this.g;
             if (i2 == 3) {
@@ -59,7 +59,7 @@ public final class it0 {
             } else {
                 getsuggestedstarrefbots.offset = "";
             }
-            ConnectionsManager.getInstance(i).sendRequest(getsuggestedstarrefbots, new xe(this, (byte) 7));
+            ConnectionsManager.getInstance(i).sendRequest(getsuggestedstarrefbots, new ye(this, (byte) 7));
         }
     }
 }

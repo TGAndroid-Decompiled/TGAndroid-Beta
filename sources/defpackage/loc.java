@@ -1,37 +1,44 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.content.Intent;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-public final class loc implements RequestDelegate {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+public final class loc implements n4 {
+    public final noc a;
 
-    public loc(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+    public loc(noc nocVar) {
+        this.a = nocVar;
     }
 
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
-        switch (b) {
-            case 0:
-                VoIPService.lambda$startConferenceGroupCall$44((ArrayList) obj3, (ArrayList) obj2, (ioc) obj, tLObject, tL_error);
-                return;
-            default:
-                gl.d3(new qx4((Object) ((ha5) obj3), (Object) ((hd) obj2), tLObject, (TLObject) ((TL_phone.exportGroupCallInvite) obj), tL_error, (byte) 5));
-                return;
+    public final void a() {
+        noc nocVar = this.a;
+        if (nocVar.p0 == 17) {
+            Intent intent = new Intent(nocVar.b, VoIPService.class);
+            intent.putExtra("user_id", nocVar.d.id);
+            intent.putExtra("is_outgoing", true);
+            intent.putExtra("start_incall_activity", false);
+            intent.putExtra("video_call", nocVar.U0);
+            intent.putExtra("can_video_call", nocVar.U0);
+            intent.putExtra("account", nocVar.a);
+            try {
+                nocVar.b.startService(intent);
+            } catch (Throwable th) {
+                ed4.g(th, true);
+            }
+        } else if (nocVar.b.checkSelfPermission("android.permission.RECORD_AUDIO") != 0) {
+            nocVar.b.requestPermissions(new String[]{"android.permission.RECORD_AUDIO"}, 101);
+        } else if (VoIPService.getSharedState() != null) {
+            nocVar.i(new y1c(this, (byte) 29));
+        }
+    }
+
+    public final void b() {
+        noc nocVar = this.a;
+        if (nocVar.p0 == 17) {
+            nocVar.u0.b();
+        } else if (VoIPService.getSharedState() != null) {
+            VoIPService.getSharedState().declineIncomingCall();
+        } else {
+            nocVar.u0.b();
         }
     }
 }

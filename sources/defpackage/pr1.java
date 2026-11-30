@@ -14,8 +14,8 @@ public final class pr1 extends ChatActivityEnterView {
     public int a8;
     public final cv1 b8;
 
-    public pr1(cv1 cv1Var, Activity activity, jpa jpaVar, cv1 cv1Var2, boolean z, kqb kqbVar) {
-        super(activity, jpaVar, cv1Var2, z, kqbVar);
+    public pr1(cv1 cv1Var, Activity activity, rqa rqaVar, cv1 cv1Var2, boolean z, trb trbVar) {
+        super(activity, rqaVar, cv1Var2, z, trbVar);
         this.b8 = cv1Var;
     }
 
@@ -23,37 +23,37 @@ public final class pr1 extends ChatActivityEnterView {
     public final void R0(boolean z) {
         super.R0(z);
         cv1 cv1Var = this.b8;
-        jm1 jm1Var = cv1Var.dc;
+        jm1 jm1Var = cv1Var.gc;
         if (jm1Var != null) {
-            gl.d3(jm1Var);
-            cv1Var.dc = null;
+            hl.d3(jm1Var);
+            cv1Var.gc = null;
         }
     }
 
     public final void X2() {
         a aVar;
-        t43 t43Var;
-        t43 t43Var2;
+        v43 v43Var;
+        v43 v43Var2;
         cv1 cv1Var = this.b8;
         aVar = ((e) cv1Var).actionBar;
-        if (!aVar.z() && !cv1Var.b8()) {
+        if (!aVar.y() && !cv1Var.a8()) {
             int backgroundTop = getBackgroundTop();
             int i = cv1Var.d0;
             if (i != 0 && backgroundTop != i && this.Y7 == cv1Var.m1.getMeasuredHeight()) {
                 int i2 = (this.I2 + cv1Var.d0) - backgroundTop;
                 setAnimatedTop(i2);
                 this.n2.invalidate();
-                ValueAnimator valueAnimator = cv1Var.N9;
+                ValueAnimator valueAnimator = cv1Var.O9;
                 if (valueAnimator != null) {
                     valueAnimator.removeAllListeners();
-                    cv1Var.N9.cancel();
+                    cv1Var.O9.cancel();
                 }
                 View view = this.v2;
                 if (view != null && view.getVisibility() == 0) {
                     this.v2.setTranslationY(((1.0f - getTopViewEnterProgress()) * this.v2.getLayoutParams().height) + this.I2);
                 }
                 ValueAnimator ofFloat = ValueAnimator.ofFloat(i2, 0.0f);
-                cv1Var.N9 = ofFloat;
+                cv1Var.O9 = ofFloat;
                 ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
                     public final pr1 b;
 
@@ -74,8 +74,8 @@ public final class pr1 extends ChatActivityEnterView {
                                 if (view2 != null && view2.getVisibility() == 0) {
                                     pr1Var.v2.setTranslationY(((1.0f - pr1Var.getTopViewEnterProgress()) * pr1Var.v2.getLayoutParams().height) + floatValue);
                                 } else {
-                                    cv1Var2.N7();
-                                    cv1Var2.P7();
+                                    cv1Var2.M7();
+                                    cv1Var2.O7();
                                 }
                                 pr1Var.n2.invalidate();
                                 pr1Var.invalidate();
@@ -86,20 +86,20 @@ public final class pr1 extends ChatActivityEnterView {
                         }
                     }
                 });
-                cv1Var.N9.addListener(new lb1(this, (byte) 6));
-                cv1Var.N9.setDuration(H0());
-                ValueAnimator valueAnimator2 = cv1Var.N9;
-                t43 t43Var3 = ib2.V;
-                if (this.F1 > 0 && SystemClock.uptimeMillis() < this.F1 && (t43Var2 = this.G1) != null) {
-                    t43Var3 = t43Var2;
+                cv1Var.O9.addListener(new lb1(this, (byte) 6));
+                cv1Var.O9.setDuration(H0());
+                ValueAnimator valueAnimator2 = cv1Var.O9;
+                v43 v43Var3 = jb2.V;
+                if (this.F1 > 0 && SystemClock.uptimeMillis() < this.F1 && (v43Var2 = this.G1) != null) {
+                    v43Var3 = v43Var2;
                 }
-                valueAnimator2.setInterpolator(t43Var3);
-                cv1Var.N9.setStartDelay(getLineAnimationDelay());
-                if (!cv1Var.M9) {
-                    cv1Var.N9.start();
+                valueAnimator2.setInterpolator(v43Var3);
+                cv1Var.O9.setStartDelay(getLineAnimationDelay());
+                if (!cv1Var.N9) {
+                    cv1Var.O9.start();
                 }
-                cv1Var.N7();
-                cv1Var.P7();
+                cv1Var.M7();
+                cv1Var.O7();
                 cv1Var.d0 = 0;
             } else if (this.Y7 != cv1Var.m1.getMeasuredHeight()) {
                 cv1Var.d0 = 0;
@@ -129,8 +129,8 @@ public final class pr1 extends ChatActivityEnterView {
                                 if (view2 != null && view2.getVisibility() == 0) {
                                     pr1Var.v2.setTranslationY(((1.0f - pr1Var.getTopViewEnterProgress()) * pr1Var.v2.getLayoutParams().height) + floatValue);
                                 } else {
-                                    cv1Var2.N7();
-                                    cv1Var2.P7();
+                                    cv1Var2.M7();
+                                    cv1Var2.O7();
                                 }
                                 pr1Var.n2.invalidate();
                                 pr1Var.invalidate();
@@ -141,17 +141,17 @@ public final class pr1 extends ChatActivityEnterView {
                         }
                     }
                 });
-                ValueAnimator valueAnimator3 = cv1Var.O9;
+                ValueAnimator valueAnimator3 = cv1Var.P9;
                 if (valueAnimator3 != null) {
                     valueAnimator3.cancel();
                 }
-                cv1Var.O9 = ofFloat2;
+                cv1Var.P9 = ofFloat2;
                 ofFloat2.setDuration(H0());
-                t43 t43Var4 = ib2.V;
-                if (this.F1 > 0 && SystemClock.uptimeMillis() < this.F1 && (t43Var = this.G1) != null) {
-                    t43Var4 = t43Var;
+                v43 v43Var4 = jb2.V;
+                if (this.F1 > 0 && SystemClock.uptimeMillis() < this.F1 && (v43Var = this.G1) != null) {
+                    v43Var4 = v43Var;
                 }
-                ofFloat2.setInterpolator(t43Var4);
+                ofFloat2.setInterpolator(v43Var4);
                 ofFloat2.setStartDelay(getLineAnimationDelay());
                 ofFloat2.start();
                 this.c4 = false;
@@ -159,11 +159,11 @@ public final class pr1 extends ChatActivityEnterView {
             this.Y7 = cv1Var.m1.getMeasuredHeight();
             return;
         }
-        ValueAnimator valueAnimator4 = cv1Var.O9;
+        ValueAnimator valueAnimator4 = cv1Var.P9;
         if (valueAnimator4 != null) {
             valueAnimator4.cancel();
         }
-        ValueAnimator valueAnimator5 = cv1Var.N9;
+        ValueAnimator valueAnimator5 = cv1Var.O9;
         if (valueAnimator5 != null) {
             valueAnimator5.cancel();
         }
@@ -191,11 +191,11 @@ public final class pr1 extends ChatActivityEnterView {
         cv1 cv1Var = this.b8;
         if (cv1Var.a0 != null) {
             if (cv1Var.A0 != null) {
-                if (cv1Var.cb <= 0.0f) {
+                if (cv1Var.db <= 0.0f) {
                     aVar = ((e) cv1Var).actionBar;
                     if (aVar != null) {
                         aVar2 = ((e) cv1Var).actionBar;
-                        if (aVar2.z()) {
+                        if (aVar2.y()) {
                             return;
                         }
                     }
@@ -213,7 +213,7 @@ public final class pr1 extends ChatActivityEnterView {
 
     @Override
     public final void o1() {
-        if (this.b8.db != null) {
+        if (this.b8.eb != null) {
             return;
         }
         super.o1();
@@ -240,17 +240,17 @@ public final class pr1 extends ChatActivityEnterView {
         boolean z;
         super.setVisibility(i);
         cv1 cv1Var = this.b8;
-        vnf vnfVar = cv1Var.yd;
+        npf npfVar = cv1Var.Bd;
         boolean z2 = false;
         if (i == 0) {
             z = true;
         } else {
             z = false;
         }
-        if (getMeasuredWidth() > 0 && !cv1Var.od) {
+        if (getMeasuredWidth() > 0 && !cv1Var.rd) {
             z2 = true;
         }
-        vnfVar.s(1, z, z2);
+        npfVar.s(1, z, z2);
     }
 
     @Override

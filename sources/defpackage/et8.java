@@ -1,15 +1,36 @@
 package defpackage;
-public final class et8 extends yd6 {
-    public final byte X0;
 
-    public et8(int i, byte b) {
-        super(i);
-        this.X0 = b;
+import android.app.Activity;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
+public final class et8 implements View.OnClickListener {
+    public final byte a;
+    public final ProfileActivity b;
+    public final String c;
+
+    public et8(ProfileActivity profileActivity, String str, byte b) {
+        this.a = b;
+        this.b = profileActivity;
+        this.c = str;
     }
 
     @Override
-    public final boolean h0() {
-        byte b = this.X0;
-        return true;
+    public final void onClick(View view) {
+        byte b = this.a;
+        String str = this.c;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.Z6;
+                Activity parentActivity = profileActivity.getParentActivity();
+                n01.u(parentActivity, "https://" + profileActivity.getMessagesController().N2 + "/nft/" + str);
+                return;
+            default:
+                RectF rectF2 = ProfileActivity.Z6;
+                Activity parentActivity2 = profileActivity.getParentActivity();
+                n01.u(parentActivity2, "https://" + profileActivity.getMessagesController().N2 + "/nft/" + str);
+                return;
+        }
     }
 }

@@ -1,38 +1,206 @@
 package defpackage;
 
-import java.util.concurrent.Executors;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.concurrent.atomic.AtomicLong;
-public final class fd3 implements ThreadFactory {
-    public final byte a;
-    public final Object b;
+import android.util.Log;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.NoSuchElementException;
+public final class fd3 {
+    public final ViewGroup a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public boolean d;
+    public boolean e;
 
-    public fd3() {
-        this.a = (byte) 0;
-        this.b = new AtomicInteger(0);
+    public fd3(ViewGroup viewGroup) {
+        viewGroup.getClass();
+        this.a = viewGroup;
+        this.b = new ArrayList();
+        this.c = new ArrayList();
     }
 
-    @Override
-    public final Thread newThread(Runnable runnable) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                Thread thread = new Thread(runnable);
-                thread.setName("arch_disk_io_" + ((AtomicInteger) obj).getAndIncrement());
-                return thread;
-            case 1:
-                Thread newThread = Executors.defaultThreadFactory().newThread(new a64(runnable, (byte) 0));
-                newThread.setName("awaitEvenIfOnMainThread task continuation executor" + ((AtomicLong) obj).getAndIncrement());
-                return newThread;
-            default:
-                return ((ThreadFactory) obj).newThread(new yu9(runnable, (byte) 4));
+    public final void a(ArrayList arrayList, boolean z) {
+        if (mr4.K(2)) {
+            Log.v("FragmentManager", "Collecting Effects");
+        }
+        Iterator it = arrayList.iterator();
+        if (!it.hasNext()) {
+            ListIterator listIterator = arrayList.listIterator(arrayList.size());
+            if (!listIterator.hasPrevious()) {
+                if (mr4.K(2)) {
+                    Log.v("FragmentManager", "Executing operations from null to null");
+                }
+                if (!arrayList.isEmpty()) {
+                    ksa ksaVar = (ksa) b00.g(1, arrayList);
+                    throw null;
+                }
+                throw new NoSuchElementException("List is empty.");
+            }
+            ksa ksaVar2 = (ksa) listIterator.previous();
+            throw null;
+        }
+        ksa ksaVar3 = (ksa) it.next();
+        throw null;
+    }
+
+    public final void b() {
+        if (!this.a.isAttachedToWindow()) {
+            c();
+            this.e = false;
+            return;
+        }
+        synchronized (this.b) {
+            ArrayList arrayList = new ArrayList(this.c);
+            this.c.clear();
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ksa ksaVar = (ksa) obj;
+                if (this.b.isEmpty()) {
+                    ksaVar.getClass();
+                } else {
+                    throw null;
+                }
+            }
+            int size2 = arrayList.size();
+            int i2 = 0;
+            while (i2 < size2) {
+                Object obj2 = arrayList.get(i2);
+                i2++;
+                ksa ksaVar2 = (ksa) obj2;
+                if (this.d) {
+                    if (mr4.K(2)) {
+                        Log.v("FragmentManager", "SpecialEffectsController: Completing non-seekable operation " + ksaVar2);
+                    }
+                    ksaVar2.b();
+                    throw null;
+                }
+                if (mr4.K(2)) {
+                    Log.v("FragmentManager", "SpecialEffectsController: Cancelling operation " + ksaVar2);
+                }
+                ksaVar2.a(this.a);
+                this.d = false;
+                this.c.add(ksaVar2);
+            }
+            if (!this.b.isEmpty()) {
+                e();
+                ArrayList arrayList2 = new ArrayList(this.b);
+                if (arrayList2.isEmpty()) {
+                    return;
+                }
+                this.b.clear();
+                this.c.addAll(arrayList2);
+                if (mr4.K(2)) {
+                    Log.v("FragmentManager", "SpecialEffectsController: Executing pending operations");
+                }
+                a(arrayList2, this.e);
+                throw null;
+            }
         }
     }
 
-    public fd3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public final void c() {
+        String str;
+        String str2;
+        if (mr4.K(2)) {
+            Log.v("FragmentManager", "SpecialEffectsController: Forcing all operations to complete");
+        }
+        boolean isAttachedToWindow = this.a.isAttachedToWindow();
+        synchronized (this.b) {
+            e();
+            d(this.b);
+            ArrayList arrayList = new ArrayList(this.c);
+            int size = arrayList.size();
+            int i = 0;
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                ((ksa) obj).getClass();
+            }
+            int size2 = arrayList.size();
+            int i3 = 0;
+            while (i3 < size2) {
+                Object obj2 = arrayList.get(i3);
+                i3++;
+                ksa ksaVar = (ksa) obj2;
+                if (mr4.K(2)) {
+                    if (isAttachedToWindow) {
+                        str2 = "";
+                    } else {
+                        str2 = "Container " + this.a + " is not attached to window. ";
+                    }
+                    Log.v("FragmentManager", "SpecialEffectsController: " + str2 + "Cancelling running operation " + ksaVar);
+                }
+                ksaVar.a(this.a);
+            }
+            ArrayList arrayList2 = new ArrayList(this.b);
+            int size3 = arrayList2.size();
+            int i4 = 0;
+            while (i4 < size3) {
+                Object obj3 = arrayList2.get(i4);
+                i4++;
+                ((ksa) obj3).getClass();
+            }
+            int size4 = arrayList2.size();
+            while (i < size4) {
+                Object obj4 = arrayList2.get(i);
+                i++;
+                ksa ksaVar2 = (ksa) obj4;
+                if (mr4.K(2)) {
+                    if (isAttachedToWindow) {
+                        str = "";
+                    } else {
+                        str = "Container " + this.a + " is not attached to window. ";
+                    }
+                    Log.v("FragmentManager", "SpecialEffectsController: " + str + "Cancelling pending operation " + ksaVar2);
+                }
+                ksaVar2.a(this.a);
+            }
+        }
+    }
+
+    public final void d(ArrayList arrayList) {
+        if (arrayList.size() <= 0) {
+            ArrayList arrayList2 = new ArrayList();
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((ksa) obj).getClass();
+                im2.d(null, arrayList2);
+            }
+            List k = cm2.k(cm2.m(arrayList2));
+            int size2 = k.size();
+            for (int i2 = 0; i2 < size2; i2++) {
+                jsa jsaVar = (jsa) k.get(i2);
+                jsaVar.getClass();
+                ViewGroup viewGroup = this.a;
+                viewGroup.getClass();
+                if (!jsaVar.a) {
+                    jsaVar.c(viewGroup);
+                }
+                jsaVar.a = true;
+            }
+            return;
+        }
+        ksa ksaVar = (ksa) arrayList.get(0);
+        throw null;
+    }
+
+    public final void e() {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((ksa) obj).getClass();
+        }
     }
 }

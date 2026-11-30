@@ -1,6 +1,15 @@
 package defpackage;
-public interface vhc {
-    boolean k();
+public final class vhc {
+    public final byte a;
+    public final byte b;
 
-    void t(boolean z, float[] fArr);
+    public vhc(int i) {
+        this.a = (byte) (i & 224);
+        this.b = (byte) (i & 31);
+    }
+
+    public vhc(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
 }

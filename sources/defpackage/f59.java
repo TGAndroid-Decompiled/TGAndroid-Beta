@@ -1,258 +1,232 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.content.res.AssetFileDescriptor;
-import android.content.res.Resources;
-import android.net.Uri;
-import android.text.TextUtils;
-import java.io.EOFException;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.nio.channels.FileChannel;
-import java.util.List;
-public final class f59 extends sf0 {
-    public final Context a;
-    public w73 b;
-    public AssetFileDescriptor c;
-    public FileInputStream d;
-    public long e;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import android.text.Editable;
+import android.text.Layout;
+import android.text.Spannable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.LeadingMarginSpan;
+import android.text.style.MetricAffectingSpan;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.TreeSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+public final class f59 implements LeadingMarginSpan {
+    public final float[] E;
+    private final Path F;
+    public final Paint G;
+    public final float[] H;
+    private final Path I;
+    public int J;
+    public bd4 K;
+    public SpannableString L;
+    public final boolean a;
+    public boolean b = true;
+    public int c;
+    public int d;
+    public boolean e;
     public boolean f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public final e59 s;
+    public zk w;
+    public final Drawable x;
+    public final Paint y;
 
-    public f59(Context context) {
-        super(false);
-        this.a = context.getApplicationContext();
+    public f59(boolean z, boolean z2, e59 e59Var) {
+        Paint paint = new Paint(1);
+        this.y = paint;
+        this.E = new float[8];
+        this.F = new Path();
+        Paint paint2 = new Paint(1);
+        this.G = paint2;
+        this.H = new float[8];
+        this.I = new Path();
+        this.J = -1;
+        this.a = z;
+        this.s = e59Var;
+        this.e = z2;
+        this.x = b00.e(a.b, 2131231973);
+        paint2.setColor(this.J);
+        paint.setColor(fn2.o(this.J, 30));
     }
 
-    @Deprecated
-    public static Uri buildRawResourceUri(int i) {
-        return Uri.parse("rawresource:///" + i);
-    }
-
-    @Override
-    public final void close() {
-        this.b = null;
-        try {
-            try {
-                FileInputStream fileInputStream = this.d;
-                if (fileInputStream != null) {
-                    fileInputStream.close();
-                }
-                this.d = null;
-                try {
-                    try {
-                        AssetFileDescriptor assetFileDescriptor = this.c;
-                        if (assetFileDescriptor != null) {
-                            assetFileDescriptor.close();
-                        }
-                    } catch (IOException e) {
-                        throw new t73(null, e, 2000);
-                    }
-                } finally {
-                    this.c = null;
-                    if (this.f) {
-                        this.f = false;
-                        transferEnded();
-                    }
-                }
-            } catch (IOException e2) {
-                throw new t73(null, e2, 2000);
-            }
-        } catch (Throwable th) {
-            this.d = null;
-            try {
-                try {
-                    AssetFileDescriptor assetFileDescriptor2 = this.c;
-                    if (assetFileDescriptor2 != null) {
-                        assetFileDescriptor2.close();
-                    }
-                    this.c = null;
-                    if (this.f) {
-                        this.f = false;
-                        transferEnded();
-                    }
-                    throw th;
-                } catch (IOException e3) {
-                    throw new t73(null, e3, 2000);
-                }
-            } finally {
-                this.c = null;
-                if (this.f) {
-                    this.f = false;
-                    transferEnded();
-                }
-            }
-        }
-    }
-
-    @Override
-    public final Uri getUri() {
-        w73 w73Var = this.b;
-        if (w73Var != null) {
-            return w73Var.a;
-        }
-        return null;
-    }
-
-    @Override
-    public final long open(w73 w73Var) {
-        String host;
-        Resources resourcesForApplication;
-        int parseInt;
+    public static void c(SpannableStringBuilder spannableStringBuilder) {
         int i;
-        Resources resources;
-        long j;
-        long min;
-        this.b = w73Var;
-        transferInitializing(w73Var);
-        Uri uri = w73Var.a;
-        long j2 = w73Var.f;
-        long j3 = w73Var.e;
-        Uri normalizeScheme = uri.normalizeScheme();
-        boolean equals = TextUtils.equals("rawresource", normalizeScheme.getScheme());
-        Context context = this.a;
-        if (equals) {
-            resources = context.getResources();
-            List<String> pathSegments = normalizeScheme.getPathSegments();
-            if (pathSegments.size() == 1) {
-                try {
-                    i = Integer.parseInt(pathSegments.get(0));
-                } catch (NumberFormatException unused) {
-                    throw new t73("Resource identifier must be an integer.", null, 1004);
-                }
+        int i2;
+        int i3;
+        TreeSet treeSet = new TreeSet();
+        HashMap hashMap = new HashMap();
+        e59[] e59VarArr = (e59[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), e59.class);
+        int i4 = 0;
+        while (true) {
+            int i5 = 1;
+            if (i4 >= e59VarArr.length) {
+                break;
+            }
+            e59 e59Var = e59VarArr[i4];
+            int spanStart = spannableStringBuilder.getSpanStart(e59Var);
+            int spanEnd = spannableStringBuilder.getSpanEnd(e59Var);
+            treeSet.add(Integer.valueOf(spanStart));
+            Integer valueOf = Integer.valueOf(spanStart);
+            if (hashMap.containsKey(Integer.valueOf(spanStart))) {
+                i2 = ((Integer) hashMap.get(Integer.valueOf(spanStart))).intValue();
             } else {
-                throw new t73("rawresource:// URI must have exactly one path element, found " + pathSegments.size(), null, 2000);
+                i2 = 0;
             }
-        } else if (TextUtils.equals("android.resource", normalizeScheme.getScheme())) {
-            String path = normalizeScheme.getPath();
-            path.getClass();
-            if (path.startsWith("/")) {
-                path = path.substring(1);
+            if (e59Var.a.e) {
+                i5 = 16;
             }
-            if (TextUtils.isEmpty(normalizeScheme.getHost())) {
-                host = context.getPackageName();
+            hashMap.put(valueOf, Integer.valueOf(i2 | i5));
+            treeSet.add(Integer.valueOf(spanEnd));
+            Integer valueOf2 = Integer.valueOf(spanEnd);
+            if (hashMap.containsKey(Integer.valueOf(spanEnd))) {
+                i3 = ((Integer) hashMap.get(Integer.valueOf(spanEnd))).intValue();
             } else {
-                host = normalizeScheme.getHost();
+                i3 = 0;
             }
-            if (host.equals(context.getPackageName())) {
-                resourcesForApplication = context.getResources();
-            } else {
-                try {
-                    resourcesForApplication = context.getPackageManager().getResourcesForApplication(host);
-                } catch (PackageManager.NameNotFoundException e) {
-                    throw new t73("Package in android.resource:// URI not found. Check http://g.co/dev/packagevisibility.", e, 2005);
-                }
-            }
-            if (path.matches("\\d+")) {
-                try {
-                    parseInt = Integer.parseInt(path);
-                } catch (NumberFormatException unused2) {
-                    throw new t73("Resource identifier must be an integer.", null, 1004);
-                }
-            } else {
-                parseInt = resourcesForApplication.getIdentifier(me4.y(host, ":", path), "raw", null);
-                if (parseInt == 0) {
-                    throw new t73("Resource not found.", null, 2005);
-                }
-            }
-            i = parseInt;
-            resources = resourcesForApplication;
-        } else {
-            throw new t73("Unsupported URI scheme (" + normalizeScheme.getScheme() + "). Only android.resource is supported.", null, 1004);
+            hashMap.put(valueOf2, Integer.valueOf(i3 | 2));
+            spannableStringBuilder.removeSpan(e59Var);
+            spannableStringBuilder.removeSpan(e59Var.a);
+            i4++;
         }
-        try {
-            AssetFileDescriptor openRawResourceFd = resources.openRawResourceFd(i);
-            if (openRawResourceFd != null) {
-                this.c = openRawResourceFd;
-                long length = openRawResourceFd.getLength();
-                FileInputStream fileInputStream = new FileInputStream(this.c.getFileDescriptor());
-                this.d = fileInputStream;
-                int i2 = (length > (-1L) ? 1 : (length == (-1L) ? 0 : -1));
-                try {
-                    if (i2 != 0 && j3 > length) {
-                        throw new t73(null, null, 2008);
-                    }
-                    long startOffset = this.c.getStartOffset();
-                    long skip = fileInputStream.skip(startOffset + j3) - startOffset;
-                    if (skip == j3) {
-                        if (i2 == 0) {
-                            FileChannel channel = fileInputStream.getChannel();
-                            if (channel.size() == 0) {
-                                this.e = -1L;
-                                j = -1;
-                            } else {
-                                j = channel.size() - channel.position();
-                                this.e = j;
-                                if (j < 0) {
-                                    throw new t73(null, null, 2008);
-                                }
-                            }
-                        } else {
-                            j = length - skip;
-                            this.e = j;
-                            if (j < 0) {
-                                throw new t73(2008);
-                            }
-                        }
-                        int i3 = (j2 > (-1L) ? 1 : (j2 == (-1L) ? 0 : -1));
-                        if (i3 != 0) {
-                            if (j == -1) {
-                                min = j2;
-                            } else {
-                                min = Math.min(j, j2);
-                            }
-                            this.e = min;
-                        }
-                        this.f = true;
-                        transferStarted(w73Var);
-                        if (i3 != 0) {
-                            return j2;
-                        }
-                        return this.e;
-                    }
-                    throw new t73(null, null, 2008);
-                } catch (e59 e2) {
-                    throw e2;
-                } catch (IOException e3) {
-                    throw new t73(null, e3, 2000);
+        Iterator it = treeSet.iterator();
+        int i6 = 0;
+        int i7 = 0;
+        boolean z = false;
+        while (it.hasNext()) {
+            Integer num = (Integer) it.next();
+            int intValue = num.intValue();
+            int intValue2 = ((Integer) hashMap.get(num)).intValue();
+            if (i6 != intValue) {
+                int i8 = intValue - 1;
+                if (i8 >= 0 && i8 < spannableStringBuilder.length() && spannableStringBuilder.charAt(i8) == '\n') {
+                    i = intValue - 1;
+                } else {
+                    i = intValue;
+                }
+                if (i7 > 0) {
+                    e(spannableStringBuilder, i6, i, z);
+                }
+                i6 = intValue + 1;
+                if (i6 >= spannableStringBuilder.length() || spannableStringBuilder.charAt(intValue) != '\n') {
+                    i6 = intValue;
                 }
             }
-            throw new t73("Resource is compressed: " + normalizeScheme, null, 2000);
-        } catch (Resources.NotFoundException e4) {
-            throw new t73(null, e4, 2005);
+            if ((intValue2 & 2) != 0) {
+                i7--;
+            }
+            if ((intValue2 & 1) != 0 || (intValue2 & 16) != 0) {
+                i7++;
+                if ((intValue2 & 16) != 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+            }
+        }
+        if (i6 < spannableStringBuilder.length() && i7 > 0) {
+            e(spannableStringBuilder, i6, spannableStringBuilder.length(), z);
         }
     }
 
+    public static void d(Spannable spannable, int i, int i2, boolean z) {
+        f59[] f59VarArr = (f59[]) spannable.getSpans(i, i2, f59.class);
+        if (f59VarArr != null && f59VarArr.length > 0) {
+            return;
+        }
+        int j = Utilities.j(i, spannable.length(), 0);
+        int j2 = Utilities.j(i2, spannable.length(), 0);
+        ?? metricAffectingSpan = new MetricAffectingSpan();
+        f59 f59Var = new f59(false, z, metricAffectingSpan);
+        metricAffectingSpan.a = f59Var;
+        f59Var.c = j;
+        f59Var.d = j2;
+        spannable.setSpan(metricAffectingSpan, j, j2, 33);
+        spannable.setSpan(f59Var, j, j2, 33);
+    }
+
+    public static int e(Editable editable, int i, int i2, boolean z) {
+        if (editable == 0) {
+            return -1;
+        }
+        int j = Utilities.j(i, editable.length(), 0);
+        int j2 = Utilities.j(i2, editable.length(), 0);
+        if (j > 0 && editable.charAt(j - 1) != '\n') {
+            editable.insert(j, "\n");
+            j++;
+            j2++;
+        }
+        int i3 = j2 + 1;
+        if (j2 >= editable.length() || editable.charAt(j2) != '\n') {
+            editable.insert(j2, "\n");
+        }
+        ?? metricAffectingSpan = new MetricAffectingSpan();
+        f59 f59Var = new f59(true, z, metricAffectingSpan);
+        metricAffectingSpan.a = f59Var;
+        f59Var.c = j;
+        f59Var.d = j2;
+        editable.setSpan(f59Var, Utilities.j(j, editable.length(), 0), Utilities.j(j2, editable.length(), 0), 33);
+        editable.setSpan(metricAffectingSpan, Utilities.j(j, editable.length(), 0), Utilities.j(j2, editable.length(), 0), 33);
+        editable.insert(Utilities.j(j2, editable.length(), 0), "\ufeff");
+        editable.delete(Utilities.j(j2, editable.length(), 0), Utilities.j(i3, editable.length(), 0));
+        return i3;
+    }
+
+    public static java.util.ArrayList f(defpackage.pu3 r20, android.text.Layout r21, java.util.ArrayList r22, boolean[] r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f59.f(pu3, android.text.Layout, java.util.ArrayList, boolean[]):java.util.ArrayList");
+    }
+
+    public static ArrayList g(Layout layout, ArrayList arrayList) {
+        f59[] f59VarArr;
+        if (layout == null) {
+            if (arrayList != null) {
+                arrayList.clear();
+                return arrayList;
+            }
+        } else {
+            CharSequence text = layout.getText();
+            if (text != null && (text instanceof Spanned)) {
+                Spanned spanned = (Spanned) text;
+                if (arrayList != null) {
+                    arrayList.clear();
+                }
+                for (f59 f59Var : (f59[]) spanned.getSpans(0, spanned.length(), f59.class)) {
+                    boolean z = f59Var.n;
+                    b59 b59Var = new b59(null, layout, spanned, f59Var);
+                    if (arrayList == null) {
+                        arrayList = new ArrayList();
+                    }
+                    arrayList.add(b59Var);
+                }
+                return arrayList;
+            } else if (arrayList != null) {
+                arrayList.clear();
+            }
+        }
+        return arrayList;
+    }
+
     @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
+    public final int getLeadingMargin(boolean z) {
+        float f;
+        if (this.b) {
+            f = 8.0f;
+        } else {
+            f = 10.0f;
         }
-        long j = this.e;
-        if (j != 0) {
-            if (j != -1) {
-                try {
-                    i2 = (int) Math.min(j, i2);
-                } catch (IOException e) {
-                    throw new t73(null, e, 2000);
-                }
-            }
-            FileInputStream fileInputStream = this.d;
-            String str = xec.a;
-            int read = fileInputStream.read(bArr, i, i2);
-            long j2 = this.e;
-            if (read == -1) {
-                if (j2 != -1) {
-                    throw new t73("End of stream reached having not read sufficient data.", new EOFException(), 2000);
-                }
-            } else {
-                if (j2 != -1) {
-                    this.e = j2 - read;
-                }
-                bytesTransferred(read);
-                return read;
-            }
-        }
-        return -1;
+        return hl.M(f);
+    }
+
+    @Override
+    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
     }
 }

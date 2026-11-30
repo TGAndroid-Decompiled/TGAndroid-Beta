@@ -1,14 +1,20 @@
 package defpackage;
 public final class h74 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final bna d;
+    public final n74 a;
 
-    public h74(int i, int i2, int i3, bna bnaVar) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = bnaVar;
+    public h74(n74 n74Var) {
+        this.a = n74Var;
+    }
+
+    public final void a() {
+        n74 n74Var = this.a;
+        if (!n74Var.M) {
+            if (n74Var.U) {
+                n74Var.T.getClass();
+            } else if (!n74Var.k0) {
+                return;
+            }
+        }
+        n74Var.h.h(2);
     }
 }

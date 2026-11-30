@@ -1,16 +1,18 @@
 package defpackage;
-
-import android.text.TextPaint;
-import java.util.ArrayList;
 public final class e4d {
-    public static final TextPaint b = new TextPaint();
-    public final ArrayList a;
+    public CharSequence c;
+    public long a = 0;
+    public long b = 0;
+    public byte d = 2;
+    public float e = -3.4028235E38f;
+    public boolean f = true;
+    public int g = 0;
+    public float h = -3.4028235E38f;
+    public int i = Integer.MIN_VALUE;
+    public float j = 1.0f;
+    public int k = Integer.MIN_VALUE;
 
-    public e4d(ArrayList arrayList) {
-        this.a = arrayList;
-    }
-
-    public static defpackage.e4d a(java.lang.String r38, defpackage.lvb r39, float r40) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.e4d.a(java.lang.String, lvb, float):e4d");
+    public final defpackage.w43 a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e4d.a():w43");
     }
 }

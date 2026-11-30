@@ -1,45 +1,53 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-public abstract class t34 {
-    public static final int[] a = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 36, -1, -1, -1, 37, 38, -1, -1, -1, -1, 39, 40, -1, 41, 42, 43, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 44, -1, -1, -1, -1, -1, -1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, -1, -1, -1, -1, -1};
-    public static final Charset b = StandardCharsets.ISO_8859_1;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class t34 extends e {
+    public long a;
+    public TLRPC.Chat b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public p34 f;
+    public qo0 h;
 
-    public static void a(java.lang.String r8, defpackage.xh7 r9, defpackage.qj0 r10, java.nio.charset.Charset r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t34.a(java.lang.String, xh7, qj0, java.nio.charset.Charset):void");
+    @Override
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(2131231246);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new ug2(this, (byte) 15));
+        this.simpleActionBar.setTitle(xd6.M0(2131743628, null));
+        FrameLayout frameLayout = new FrameLayout(context);
+        p34 p34Var = new p34(this, new u82(this, (byte) 27), new yu3(this, (byte) 6), null, (byte) 0);
+        this.f = p34Var;
+        p34Var.u1();
+        this.f.setSectionsDrawBackground(true);
+        frameLayout.addView(this.f, rwe.e(-1, -1, 119));
+        this.fragmentView = frameLayout;
+        return frameLayout;
     }
 
-    public static defpackage.u4c b(java.lang.String r27, defpackage.a54 r28, java.util.AbstractMap r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t34.b(java.lang.String, a54, java.util.AbstractMap):u4c");
+    @Override
+    public final ra9 getListViewForSimpleGlass() {
+        return this.f;
     }
 
-    public static boolean c(String str) {
-        byte[] bytes = str.getBytes(sfb.b);
-        int length = bytes.length;
-        if (length % 2 != 0) {
-            return false;
-        }
-        for (int i = 0; i < length; i += 2) {
-            int i2 = bytes[i] & 255;
-            if ((i2 < 129 || i2 > 159) && (i2 < 224 || i2 > 235)) {
-                return false;
-            }
-        }
+    @Override
+    public final boolean isSupportEdgeToEdge() {
         return true;
     }
 
-    public static boolean d(int i, ogc ogcVar, a54 a54Var) {
-        int i2 = ogcVar.d;
-        bnd bndVar = ogcVar.c[a54Var.ordinal()];
-        byte b2 = bndVar.a;
-        int i3 = 0;
-        for (ngc ngcVar : (ngc[]) bndVar.b) {
-            i3 += ngcVar.a;
-        }
-        if (i2 - (i3 * b2) < (i + 7) / 8) {
-            return false;
-        }
+    @Override
+    public final boolean onFragmentCreate() {
+        this.b = getMessagesController().M0(Long.valueOf(-this.a));
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
         return true;
     }
 }

@@ -1,27 +1,35 @@
 package defpackage;
+public final class q15 implements Runnable {
+    public final byte a;
+    public final az3 b;
+    public final int c;
 
-import com.google.android.gms.location.LocationRequest;
-public final class q15 implements pk5 {
-    public LocationRequest a;
-
-    public final void a() {
-        this.a.c = 1000L;
+    public q15(az3 az3Var, int i, byte b) {
+        this.a = b;
+        this.b = az3Var;
+        this.c = i;
     }
 
-    public final void b() {
-        LocationRequest locationRequest = this.a;
-        long j = locationRequest.c;
-        long j2 = locationRequest.b;
-        if (j == j2 / 6) {
-            locationRequest.c = 166L;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        az3 az3Var = this.b;
+        switch (b) {
+            case 0:
+                oy6 oy6Var = ((s15) ((cn3) az3Var.f).d).d;
+                if (oy6Var != null) {
+                    oy6Var.j(i);
+                    return;
+                }
+                return;
+            default:
+                oy6 oy6Var2 = ((s15) ((cn3) az3Var.f).d).d;
+                if (oy6Var2 != null) {
+                    oy6Var2.k(i);
+                    return;
+                }
+                return;
         }
-        if (locationRequest.r == j2) {
-            locationRequest.r = 1000L;
-        }
-        locationRequest.b = 1000L;
-    }
-
-    public final void c() {
-        this.a.a = 100;
     }
 }

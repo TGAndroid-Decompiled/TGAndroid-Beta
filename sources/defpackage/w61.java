@@ -1,7 +1,7 @@
 package defpackage;
 
 import j$.util.Objects;
-public final class w61 extends ja {
+public final class w61 extends ka {
     public final int c;
     public String d;
     public String e;

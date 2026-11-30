@@ -1,6 +1,6 @@
 package defpackage;
-public final class vm6 {
-    public int a;
-    public int b = 5;
-    public long c;
+
+import java.util.Map;
+public interface vm6 extends Map {
+    Object a();
 }

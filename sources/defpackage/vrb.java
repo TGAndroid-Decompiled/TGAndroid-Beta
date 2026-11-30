@@ -1,194 +1,141 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import android.graphics.Color;
+import android.util.SparseIntArray;
 import org.telegram.tgnet.TLRPC;
-public final class vrb implements no5, a99, jyc, ed {
-    public final byte a;
-    public final ftb b;
+public final class vrb {
+    public int a;
+    public wrb b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public boolean i;
+    public long j;
+    public long k;
+    public long l;
+    public long m;
+    public float p;
+    public boolean q;
+    public TLRPC.TL_theme r;
+    public TLRPC.TL_wallPaper s;
+    public int t;
+    public String u;
+    public String v;
+    public TLRPC.InputFile w;
+    public TLRPC.InputFile x;
+    public srb y;
+    public boolean z;
+    public int n = 45;
+    public String o = "";
+    public final float[] A = new float[3];
 
-    public vrb(ftb ftbVar, byte b) {
-        this.a = b;
-        this.b = ftbVar;
-    }
-
-    @Override
-    public final boolean C(View view) {
-        return false;
-    }
-
-    @Override
-    public final void d(float f, float f2, int i, View view) {
-        if (view instanceof ec2) {
-            ec2 ec2Var = (ec2) view;
-            boolean E2 = ec2Var.E2(f);
-            ftb ftbVar = this.b;
-            if (E2) {
-                if (ec2Var.getMessageObject().O3()) {
-                    ftbVar.c1(3, true);
-                    return;
-                } else {
-                    ftbVar.c1(1, true);
-                    return;
+    public static int a(SparseIntArray sparseIntArray, int... iArr) {
+        int i = 0;
+        int i2 = 0;
+        int i3 = 0;
+        int i4 = 0;
+        for (int i5 = 0; i5 < iArr.length; i5++) {
+            if (sparseIntArray.indexOfKey(iArr[i5]) >= 0) {
+                try {
+                    int i6 = sparseIntArray.get(iArr[i5]);
+                    i2 += Color.red(i6);
+                    i3 += Color.green(i6);
+                    i4 += Color.blue(i6);
+                    i++;
+                } catch (Exception unused) {
                 }
             }
-            ftbVar.c1(2, true);
+        }
+        if (i == 0) {
+            return 0;
+        }
+        return Color.argb(255, i2 / i, i3 / i, i4 / i);
+    }
+
+    public static int c(SparseIntArray sparseIntArray, int i) {
+        int i2;
+        int indexOfKey = sparseIntArray.indexOfKey(i);
+        if (indexOfKey < 0 && (i2 = xrb.im.get(i, -1)) >= 0) {
+            indexOfKey = sparseIntArray.indexOfKey(i2);
+        }
+        if (indexOfKey >= 0) {
+            return sparseIntArray.valueAt(indexOfKey);
+        }
+        return xrb.hm[i];
+    }
+
+    public static void g(SparseIntArray sparseIntArray) {
+        for (int i = xrb.qb; i < xrb.xb; i++) {
+            sparseIntArray.delete(i);
+            sparseIntArray.put(i, xrb.hm[i]);
+        }
+        for (int i2 = xrb.yb; i2 < xrb.Kc; i2++) {
+            sparseIntArray.delete(i2);
+            sparseIntArray.put(i2, xrb.hm[i2]);
+        }
+        for (int i3 = xrb.Lc; i3 < xrb.Tc; i3++) {
+            sparseIntArray.delete(i3);
+            sparseIntArray.put(i3, xrb.hm[i3]);
         }
     }
 
-    @Override
-    public final void e(int i, int i2) {
-        ftb ftbVar = this.b;
-        if (!ftbVar.G1) {
-            return;
+    public final int b(int i, int i2) {
+        float[] fArr = this.A;
+        Color.colorToHSV(i2, fArr);
+        float f = fArr[0];
+        Color.colorToHSV(i, fArr);
+        float f2 = fArr[1];
+        if (f2 <= 0.0f) {
+            fArr[0] = f;
         }
-        ftbVar.z0.getBackground();
-        float f = 1.0f;
-        if (ftbVar.D0 != null) {
-            f = (ftbVar.z0.getScaleX() - 1.0f) / (ftbVar.A1 - 1.0f);
-        }
-        ftbVar.z0.setTranslationX(i * f);
-        ftbVar.z0.setTranslationY(i2 * f);
+        fArr[1] = irb.f(f2, 0.6f, 1.0f, 0.0f);
+        fArr[2] = Math.max(0.0f, Math.min(1.0f, fArr[2] - 0.05f));
+        return Color.HSVToColor(30, fArr);
     }
 
-    @Override
-    public final void v(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        ftb ftbVar = this.b;
-        if (!(ftbVar.D1 instanceof uyc)) {
-            Drawable t = imageReceiver.t();
-            if (z && t != null) {
-                gsb gsbVar = ftbVar.a;
-                gl.q(t);
-                gsbVar.k(ftbVar.P0(t), t, Float.valueOf(ftbVar.n1));
-                if (!z2 && ftbVar.H1 && ftbVar.y1 == null) {
-                    ftbVar.z0.getImageReceiver().B0 = false;
-                    ftbVar.m1();
-                    ftbVar.z0.getImageReceiver().B0 = true;
-                }
-                ftbVar.W0();
+    public final boolean d(android.util.SparseIntArray r21, android.util.SparseIntArray r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vrb.d(android.util.SparseIntArray, android.util.SparseIntArray):boolean");
+    }
+
+    public final int e(int i, int i2, boolean z) {
+        int f = fn2.f(0.25f, i, i2);
+        float[] fArr = this.A;
+        Color.colorToHSV(f, fArr);
+        float f2 = 0.1f;
+        fArr[1] = Math.max(0.0f, Math.min(1.0f, fArr[1] - 0.1f));
+        float f3 = fArr[2];
+        if (!z) {
+            f2 = 0.0f;
+        }
+        fArr[2] = irb.f(f3, f2, 1.0f, 0.0f);
+        return Color.HSVToColor(51, fArr);
+    }
+
+    public final int f(int i, float f, boolean z) {
+        if (z) {
+            return 520093695;
+        }
+        float[] fArr = this.A;
+        Color.colorToHSV(i, fArr);
+        if (fArr[1] > 0.0f) {
+            float f2 = fArr[2];
+            if (f2 < 1.0f && f2 > 0.0f) {
+                fArr[0] = xxe.a(fArr[0] + 0.22f, 0.0f, 1.0f);
+                fArr[1] = xxe.a(fArr[1] - 0.35f, 0.0f, 1.0f);
+                fArr[2] = xxe.a(fArr[2] - 0.65f, 0.0f, 1.0f);
+                return Color.HSVToColor(90, fArr);
             }
         }
+        fArr[0] = f;
+        fArr[1] = 0.2f;
+        fArr[2] = xxe.a(fArr[2] - 0.65f, 0.0f, 1.0f);
+        return Color.HSVToColor(90, fArr);
     }
 
-    @Override
-    public final void w(hd hdVar, int i) {
-        boolean z;
-        byte b = this.a;
-        ftb ftbVar = this.b;
-        switch (b) {
-            case 3:
-                ftbVar.u0.getActionBarMenuOnItemClick().b(4);
-                return;
-            case 4:
-                ftbVar.O0(false);
-                return;
-            case 5:
-                nqb nqbVar = ftbVar.w;
-                if (nqbVar.j == 4294967296L) {
-                    nqbVar.j = 0L;
-                    nqbVar.k = 0L;
-                    nqbVar.l = 0L;
-                    nqbVar.m = 0L;
-                    ftbVar.q1(false);
-                    pqb.r1(false, false);
-                }
-                ftbVar.x = true;
-                pqb.t1(true);
-                ftbVar.c1(2, false);
-                return;
-            case 6:
-                nqb nqbVar2 = ftbVar.w;
-                if (pqb.a1() && pqb.I.j0.d != 0) {
-                    jqb jqbVar = nqbVar2.y;
-                    nqbVar2.j = jqbVar.d;
-                    nqbVar2.k = jqbVar.e;
-                    nqbVar2.l = jqbVar.f;
-                    nqbVar2.m = jqbVar.g;
-                    nqbVar2.n = jqbVar.h;
-                    String str = jqbVar.c;
-                    nqbVar2.o = str;
-                    float f = jqbVar.k;
-                    nqbVar2.p = f;
-                    ftbVar.n1 = f;
-                    if (str != null && !"c".equals(str)) {
-                        int size = ftbVar.W0.size();
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 < size) {
-                                TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) ftbVar.W0.get(i2);
-                                if (tL_wallPaper.pattern && nqbVar2.o.equals(tL_wallPaper.slug)) {
-                                    ftbVar.Y0 = tL_wallPaper;
-                                } else {
-                                    i2++;
-                                }
-                            }
-                        }
-                    } else {
-                        ftbVar.Y0 = null;
-                    }
-                    ftbVar.x = true;
-                    ayc aycVar = ftbVar.L0[1];
-                    if (ftbVar.Y0 != null) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    aycVar.a(z, true);
-                    ftbVar.q1(false);
-                    pqb.r1(false, false);
-                }
-                Drawable background = ftbVar.z0.getBackground();
-                if (background instanceof pi7) {
-                    pi7 pi7Var = (pi7) background;
-                    pi7Var.r(100, null);
-                    boolean o = pqb.I.o();
-                    float f2 = ftbVar.n1;
-                    if (o) {
-                        if (f2 < 0.0f) {
-                            ftbVar.z0.getImageReceiver().W(pi7Var.k);
-                        }
-                        cz0 cz0Var = ftbVar.V0;
-                        if (cz0Var != null) {
-                            cz0Var.setTwoSided(true);
-                        }
-                    } else if (f2 < 0.0f) {
-                        ftbVar.n1 = -f2;
-                    }
-                }
-                cz0 cz0Var2 = ftbVar.V0;
-                if (cz0Var2 != null) {
-                    cz0Var2.setProgress(ftbVar.n1);
-                }
-                pqb.t1(true);
-                ftbVar.c1(2, false);
-                return;
-            default:
-                nqb nqbVar3 = ftbVar.w;
-                if (nqbVar3.j == 4294967296L) {
-                    nqbVar3.j = 0L;
-                    nqbVar3.k = 0L;
-                    nqbVar3.l = 0L;
-                    nqbVar3.m = 0L;
-                    ftbVar.q1(false);
-                    pqb.r1(false, false);
-                }
-                ftbVar.x = true;
-                pqb.t1(true);
-                ftbVar.c1(2, false);
-                return;
-        }
-    }
-
-    @Override
-    public final void r(ImageReceiver imageReceiver) {
-    }
-
-    @Override
-    public final void z(int i, Drawable drawable) {
-    }
-
-    @Override
-    public final void u(View view, float f, float f2) {
+    public final int h(int r6, int r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vrb.h(int, int):int");
     }
 }

@@ -1,17 +1,19 @@
 package defpackage;
-public final class h1f implements us7 {
-    public static final h1f a = new Object();
 
-    static {
-        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)), 3)), 4)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class h1f extends c4 {
+    public static final Parcelable.Creator<h1f> CREATOR = new xqe((byte) 20);
+    public final byte[] a;
+
+    public h1f(byte[] bArr) {
+        this.a = bArr;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.c(parcel, 2, this.a);
+        u2f.s(parcel, r);
     }
 }

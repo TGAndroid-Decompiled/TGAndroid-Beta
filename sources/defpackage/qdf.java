@@ -1,35 +1,13 @@
 package defpackage;
-public final class qdf extends imf {
-    private static final qdf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private paf zzg;
 
-    static {
-        ?? imfVar = new imf();
-        zzb = imfVar;
-        imf.e(qdf.class, imfVar);
-    }
-
-    @Override
-    public final Object h(int i, imf imfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new hmf(zzb);
-                }
-                return new imf();
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+public abstract class qdf {
+    public static boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, alf alfVar, Object obj, Object obj2) {
+        while (!atomicReferenceFieldUpdater.compareAndSet(alfVar, obj, obj2)) {
+            if (atomicReferenceFieldUpdater.get(alfVar) != obj && atomicReferenceFieldUpdater.get(alfVar) != obj) {
+                return false;
             }
-            return new fof(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဋ\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", rlf.n, "zzf", "zzg"});
         }
-        return (byte) 1;
+        return true;
     }
 }

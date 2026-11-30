@@ -1,27 +1,13 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class of8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final pf8 b;
+import android.content.Context;
+import android.graphics.Bitmap;
+import org.telegram.ui.PhotoViewer;
+public final class of8 extends qn6 {
+    public final PhotoViewer L;
 
-    public of8(pf8 pf8Var, byte b) {
-        this.a = b;
-        this.b = pf8Var;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        pf8 pf8Var = this.b;
-        switch (b) {
-            case 0:
-                pf8Var.a.n.setVisibility(8);
-                return;
-            default:
-                pf8Var.a.h.setVisibility(8);
-                return;
-        }
+    public of8(PhotoViewer photoViewer, Context context, int i, Bitmap bitmap, Bitmap bitmap2, int i2, mq6 mq6Var) {
+        super(context, i, bitmap, bitmap2, i2, mq6Var);
+        this.L = photoViewer;
     }
 }

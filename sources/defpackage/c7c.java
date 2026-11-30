@@ -1,24 +1,18 @@
 package defpackage;
-public final class c7c implements g06, f06 {
-    public final r7c a;
-    public final y57 b;
-    public final long c;
-    public final int d;
+public final class c7c extends lc3 {
+    public final p7c F;
 
-    public c7c(r7c r7cVar, y57 y57Var, long j, int i) {
-        this.a = r7cVar;
-        this.b = y57Var;
-        this.c = j;
-        this.d = i;
+    public c7c(p7c p7cVar) {
+        this.F = p7cVar;
     }
 
     @Override
-    public final void a(String str) {
-        gl.d3(new y6c(this.a, str, this.b, this.c, this.d, (byte) 1));
+    public final void O() {
+        this.F.b.invalidate();
     }
 
     @Override
-    public final void l(Exception exc) {
-        gl.d3(new y87(this.a, this.b, this.c, this.d, (byte) 20));
+    public final void P(ub9 ub9Var) {
+        this.F.b.invalidate();
     }
 }

@@ -1,70 +1,56 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLRPC;
-public final class id7 {
-    public static int q = 10;
-    public int a;
-    public String b;
-    public int d;
-    public volatile int e;
-    public int f;
-    public int g;
-    public int m;
-    public boolean n;
-    public final int o;
-    public boolean p;
-    public ArrayList c = new ArrayList();
-    public ArrayList h = new ArrayList();
-    public ArrayList i = new ArrayList();
-    public final LongSparseIntArray j = new LongSparseIntArray();
-    public final ArrayList k = new ArrayList();
-    public final ArrayList l = new ArrayList();
+public final class id7 implements Runnable {
+    public final byte a;
+    public final ef7 b;
+    public final TLRPC.Dialog c;
 
-    public id7() {
-        int i = q;
-        q = i + 1;
-        this.o = i;
+    public id7(ef7 ef7Var, TLRPC.Dialog dialog, byte b) {
+        this.a = b;
+        this.b = ef7Var;
+        this.c = dialog;
     }
 
-    public final boolean a(k5 k5Var, long j) {
-        TLRPC.Dialog dialog = (TLRPC.Dialog) ce7.s1(k5Var.a).R.f(j);
-        if (dialog == null) {
-            return false;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        TLRPC.Dialog dialog = this.c;
+        ef7 ef7Var = this.b;
+        switch (b) {
+            case 0:
+                if (g11.a) {
+                    ed4.b("checkLastDialogMessage for " + dialog.id + " has not message");
+                }
+                if (ef7Var.getMediaDataController().T(dialog.id, 0L) == null) {
+                    TLRPC.Dialog dialog2 = (TLRPC.Dialog) ef7Var.R.f(dialog.id);
+                    if (dialog2 == null) {
+                        if (g11.a) {
+                            ed4.b("checkLastDialogMessage for " + dialog.id + " current dialog not found");
+                        }
+                        uh7 messagesStorage = ef7Var.getMessagesStorage();
+                        messagesStorage.a.c(new is6(messagesStorage, dialog.id, new id7(ef7Var, dialog, (byte) 2), (byte) 19));
+                        return;
+                    }
+                    if (g11.a) {
+                        StringBuilder sb = new StringBuilder("checkLastDialogMessage for ");
+                        sb.append(dialog.id);
+                        sb.append(" current dialog top message ");
+                        b00.q(dialog2.top_message, sb);
+                    }
+                    if (dialog2.top_message == 0) {
+                        ef7Var.V(3, dialog.id, false);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                ef7Var.U0.e(dialog.id);
+                return;
+            default:
+                ef7Var.V(3, dialog.id, false);
+                return;
         }
-        return b(k5Var, j, dialog, false);
-    }
-
-    public final boolean b(defpackage.k5 r10, long r11, org.telegram.tgnet.TLRPC.Dialog r13, boolean r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.id7.b(k5, long, org.telegram.tgnet.TLRPC$Dialog, boolean):boolean");
-    }
-
-    public final boolean c() {
-        int i = this.g;
-        int i2 = ce7.s5;
-        if ((i & 512) > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean d() {
-        if (this.a == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean e() {
-        if (c()) {
-            int i = this.g;
-            int i2 = ce7.s5;
-            if ((i & 1024) > 0) {
-                return true;
-            }
-            return false;
-        }
-        return false;
     }
 }

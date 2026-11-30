@@ -1,106 +1,63 @@
 package defpackage;
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.media.MediaMetadataRetriever;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class yub {
-    public long a;
-    public volatile long b;
-    public int c;
-    public volatile int f;
-    public volatile int g;
-    public final boolean h;
-    public boolean i;
-    public long j;
-    private Path m;
-    public final avb n;
-    public final ArrayList d = new ArrayList();
-    public boolean k = false;
-    public final Paint l = new Paint(3);
-    public MediaMetadataRetriever e = new MediaMetadataRetriever();
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class yub extends FrameLayout {
+    public TextView a;
+    public ImageView b;
+    public boolean c;
 
-    public yub(avb avbVar, boolean z, final String str, final int i, final int i2, final Long l, final long j, final long j2, final long j3, final Runnable runnable) {
-        this.n = avbVar;
-        this.h = z;
-        Utilities.i.c(new Runnable() {
-            @Override
-            public final void run() {
-                throw new UnsupportedOperationException("Method not decompiled: defpackage.wub.run():void");
-            }
-        });
+    public final void a(String str, boolean z, boolean z2) {
+        int i;
+        this.a.setText(str);
+        ImageView imageView = this.b;
+        if (z) {
+            i = 0;
+        } else {
+            i = 4;
+        }
+        imageView.setVisibility(i);
+        this.c = z2;
     }
 
-    public final void a() {
-        this.i = true;
-        Utilities.i.a(new ibb(this, (byte) 27));
-        ArrayList arrayList = this.d;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            Bitmap bitmap = ((xub) obj).a;
-            if (bitmap != null) {
-                bitmap.recycle();
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.c) {
+            if (xd6.a0) {
+                M = 0.0f;
+            } else {
+                M = hl.M(20.0f);
             }
-        }
-        this.d.clear();
-        MediaMetadataRetriever mediaMetadataRetriever = this.e;
-        if (mediaMetadataRetriever != null) {
-            try {
-                mediaMetadataRetriever.release();
-            } catch (Exception e) {
-                this.e = null;
-                yc4.g(e, true);
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (xd6.a0) {
+                i = hl.M(20.0f);
+            } else {
+                i = 0;
             }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, xrb.j0);
         }
     }
 
-    public final void b() {
-        if (!this.k && this.e != null && this.d.size() < this.c) {
-            this.k = true;
-            this.j += this.b;
-            Utilities.i.a(new ibb(this, (byte) 27));
-            Utilities.i.c(new ibb(this, (byte) 27));
-        }
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(50.0f) + (this.c ? 1 : 0), 1073741824));
     }
 
-    public final void c() {
-        MediaMetadataRetriever mediaMetadataRetriever = this.e;
-        if (mediaMetadataRetriever == null) {
-            return;
+    public void setTypeChecked(boolean z) {
+        int i;
+        ImageView imageView = this.b;
+        if (z) {
+            i = 0;
+        } else {
+            i = 4;
         }
-        Bitmap bitmap = null;
-        try {
-            bitmap = mediaMetadataRetriever.getFrameAtTime(this.j * 1000, 2);
-            if (bitmap != null) {
-                Bitmap createBitmap = Bitmap.createBitmap(this.f, this.g, Bitmap.Config.ARGB_8888);
-                Canvas canvas = new Canvas(createBitmap);
-                float max = Math.max(this.f / bitmap.getWidth(), this.g / bitmap.getHeight());
-                Rect rect = new Rect(0, 0, bitmap.getWidth(), bitmap.getHeight());
-                Rect rect2 = new Rect((int) ((createBitmap.getWidth() - (bitmap.getWidth() * max)) / 2.0f), (int) ((createBitmap.getHeight() - (bitmap.getHeight() * max)) / 2.0f), (int) (((bitmap.getWidth() * max) + createBitmap.getWidth()) / 2.0f), (int) (((bitmap.getHeight() * max) + createBitmap.getHeight()) / 2.0f));
-                if (this.h) {
-                    Path path = this.m;
-                    if (path == null) {
-                        path = new Path();
-                        this.m = path;
-                    }
-                    path.rewind();
-                    this.m.addCircle(this.f / 2.0f, this.g / 2.0f, Math.min(this.f, this.g) / 2.0f, Path.Direction.CW);
-                    canvas.clipPath(this.m);
-                }
-                canvas.drawBitmap(bitmap, rect, rect2, this.l);
-                bitmap.recycle();
-                bitmap = createBitmap;
-            }
-        } catch (Exception e) {
-            yc4.g(e, true);
-        }
-        gl.d3(new pbb(this, bitmap, (byte) 15));
+        imageView.setVisibility(i);
     }
 }

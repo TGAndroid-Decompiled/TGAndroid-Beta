@@ -1,17 +1,31 @@
 package defpackage;
-public final class g0f implements us7 {
-    public static final g0f a = new Object();
 
-    static {
-        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
+import j$.util.DesugarCollections;
+import java.util.List;
+public abstract class g0f {
+    public static final q0f a = new Object();
+    public static final e1f b = new Object();
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
+    public abstract void a(uwe uweVar, uwe uweVar2, long j);
+
+    public void b(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) p9f.l(obj, j);
+        if (list instanceof l0f) {
+            unmodifiableList = ((l0f) list).zze();
+        } else if (!q0f.c.isAssignableFrom(list.getClass())) {
+            if ((list instanceof e5f) && (list instanceof rye)) {
+                rye ryeVar = (rye) list;
+                if (ryeVar.zza()) {
+                    ryeVar.zzb();
+                    return;
+                }
+                return;
+            }
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
+        } else {
+            return;
         }
-        throw new ClassCastException();
+        p9f.d(j, obj, unmodifiableList);
     }
 }

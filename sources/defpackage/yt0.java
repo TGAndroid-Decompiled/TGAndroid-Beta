@@ -2,7 +2,7 @@ package defpackage;
 
 import org.json.JSONObject;
 import org.telegram.tgnet.TLRPC;
-public final class yt0 implements zec {
+public final class yt0 implements ggc {
     public final byte a;
     public final rv0 b;
     public final pv0 c;
@@ -64,7 +64,7 @@ public final class yt0 implements zec {
                     rv0Var.u(pv0Var, "biometry_auth_requested", jSONObject);
                     return;
                 } catch (Exception e) {
-                    yc4.g(e, true);
+                    ed4.g(e, true);
                     return;
                 }
             default:

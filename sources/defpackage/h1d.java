@@ -1,15 +1,15 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestTimeDelegate;
-public final class h1d {
-    public final qt2 a;
-    public final pz8 b;
-    public final RequestTimeDelegate c;
-    public int d;
+import java.util.TimeZone;
+public abstract class h1d {
+    public static String a;
+    public static g1d b;
 
-    public h1d(qt2 qt2Var, pz8 pz8Var, RequestTimeDelegate requestTimeDelegate) {
-        this.a = qt2Var;
-        this.b = pz8Var;
-        this.c = requestTimeDelegate;
+    public static boolean a() {
+        String id = TimeZone.getDefault().getID();
+        if (!id.startsWith("US/") && !"America/Nassau".equals(id) && !"America/Belize".equals(id) && !"America/Cayman".equals(id) && !"Pacific/Palau".equals(id)) {
+            return true;
+        }
+        return false;
     }
 }

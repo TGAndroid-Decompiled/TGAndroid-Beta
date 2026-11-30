@@ -1,52 +1,23 @@
 package defpackage;
-
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class ox4 implements gfc {
+public final class ox4 implements et3 {
     public final byte a;
-    public final yx4 b;
+    public final rx4 b;
 
-    public ox4(yx4 yx4Var, byte b) {
+    public ox4(rx4 rx4Var, byte b) {
         this.a = b;
-        this.b = yx4Var;
+        this.b = rx4Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        TL_account.TL_birthday tL_birthday;
+    public final void a(pta ptaVar, float f, float f2) {
         byte b = this.a;
-        yx4 yx4Var = this.b;
+        rx4 rx4Var = this.b;
         switch (b) {
             case 0:
-                ((Boolean) obj).getClass();
-                yx4Var.dismiss();
-                return;
-            case 1:
-                ArrayList arrayList = yx4Var.h2;
-                arrayList.clear();
-                arrayList.addAll((List) obj);
+                rx4Var.b(f / 1000.0f);
                 return;
             default:
-                TL_account.TL_birthday tL_birthday2 = (TL_account.TL_birthday) obj;
-                TL_account.updateBirthday updatebirthday = new TL_account.updateBirthday();
-                updatebirthday.flags |= 1;
-                updatebirthday.birthday = tL_birthday2;
-                TLRPC.UserFull Y1 = ce7.s1(yx4Var.a).Y1(pdc.h(yx4Var.a).e());
-                if (Y1 != null) {
-                    tL_birthday = Y1.birthday;
-                    Y1.flags2 |= 32;
-                    Y1.birthday = tL_birthday2;
-                } else {
-                    tL_birthday = null;
-                }
-                ConnectionsManager.getInstance(yx4Var.a).sendRequest(updatebirthday, new fn0(yx4Var, Y1, tL_birthday, (byte) 27), 1024);
-                ce7.s1(yx4Var.a).j2();
-                ce7.s1(yx4Var.a).v4(0L, "BIRTHDAY_SETUP");
-                ep7.f(yx4Var.a).k(108, new Object[0]);
-                yx4Var.i2.O(true);
+                rx4Var.b(Math.max(0.0f, f / 1000.0f));
                 return;
         }
     }

@@ -11,7 +11,7 @@ import android.view.KeyEvent;
 import android.view.MenuItem;
 import android.view.SubMenu;
 import android.view.View;
-public final class v8 implements kib {
+public final class v8 implements rjb {
     public CharSequence a;
     public CharSequence b;
     public Intent c;
@@ -30,12 +30,12 @@ public final class v8 implements kib {
     public int p;
 
     @Override
-    public final kib a(o37 o37Var) {
+    public final rjb a(q47 q47Var) {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public final o37 b() {
+    public final q47 b() {
         return null;
     }
 
@@ -244,7 +244,7 @@ public final class v8 implements kib {
     }
 
     @Override
-    public final kib setContentDescription(CharSequence charSequence) {
+    public final rjb setContentDescription(CharSequence charSequence) {
         this.j = charSequence;
         return this;
     }
@@ -325,7 +325,7 @@ public final class v8 implements kib {
     }
 
     @Override
-    public final kib setTooltipText(CharSequence charSequence) {
+    public final rjb setTooltipText(CharSequence charSequence) {
         this.k = charSequence;
         return this;
     }

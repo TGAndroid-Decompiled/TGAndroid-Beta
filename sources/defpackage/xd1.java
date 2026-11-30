@@ -1,195 +1,208 @@
 package defpackage;
 
-import android.text.Layout;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.style.ForegroundColorSpan;
-import android.text.style.StyleSpan;
-import android.text.style.UnderlineSpan;
 import java.util.ArrayList;
-public final class xd1 {
-    public final ArrayList a;
-    public final ArrayList b;
-    public final StringBuilder c;
-    public int d;
-    public int e;
-    public int f;
-    public byte g;
-    public byte h;
+import java.util.Collections;
+import java.util.List;
+public final class xd1 extends fe1 {
+    public final byte i;
+    public final boolean j;
+    public final boolean k;
+    public List o;
+    public List p;
+    public byte q;
+    public byte r;
+    public boolean s;
+    public boolean t;
+    public byte u;
+    public byte v;
+    public boolean x;
+    public long y;
+    public static final int[] z = {11, 1, 3, 12, 14, 5, 7, 9};
+    public static final int[] A = {0, 4, 8, 12, 16, 20, 24, 28};
+    public static final int[] B = {-1, -16711936, -16776961, -16711681, -65536, -256, -65281};
+    public static final int[] C = {32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 225, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 233, 93, 237, 243, 250, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 231, 247, 209, 241, 9632};
+    public static final int[] D = {174, 176, 189, 191, 8482, 162, 163, 9834, 224, 32, 232, 226, 234, 238, 244, 251};
+    public static final int[] E = {193, 201, 211, 218, 220, 252, 8216, 161, 42, 39, 8212, 169, 8480, 8226, 8220, 8221, 192, 194, 199, 200, 202, 203, 235, 206, 207, 239, 212, 217, 249, 219, 171, 187};
+    public static final int[] F = {195, 227, 205, 204, 236, 210, 242, 213, 245, 123, 125, 92, 94, 95, 124, 126, 196, 228, 214, 246, 223, 165, 164, 9474, 197, 229, 216, 248, 9484, 9488, 9492, 9496};
+    public static final boolean[] G = {false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false};
+    public final i18 h = new i18();
+    public final ArrayList m = new ArrayList();
+    public wd1 n = new wd1(0, 4);
+    public int w = 0;
+    public final long l = 16000000;
 
-    public xd1(int i, int i2) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        ArrayList arrayList2 = new ArrayList();
-        this.b = arrayList2;
-        StringBuilder sb = new StringBuilder();
-        this.c = sb;
-        this.g = i;
-        arrayList.clear();
-        arrayList2.clear();
-        sb.setLength(0);
-        this.d = 15;
-        this.e = 0;
-        this.f = 0;
-        this.h = i2;
-    }
-
-    public final void a(char c) {
-        StringBuilder sb = this.c;
-        if (sb.length() < 32) {
-            sb.append(c);
+    public xd1(String str, int i) {
+        byte b;
+        if ("application/x-mp4-cea-608".equals(str)) {
+            b = 2;
+        } else {
+            b = 3;
         }
-    }
-
-    public final void b() {
-        StringBuilder sb = this.c;
-        int length = sb.length();
-        if (length > 0) {
-            sb.delete(length - 1, length);
-            ArrayList arrayList = this.a;
-            for (int size = arrayList.size() - 1; size >= 0; size--) {
-                wd1 wd1Var = (wd1) arrayList.get(size);
-                int i = wd1Var.c;
-                if (i == length) {
-                    wd1Var.c = i - 1;
+        this.i = b;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        xjd.f("Cea608Decoder", "Invalid channel. Defaulting to CC1.");
+                        this.k = false;
+                        this.j = false;
+                    } else {
+                        this.k = true;
+                        this.j = true;
+                    }
                 } else {
-                    return;
+                    this.k = false;
+                    this.j = true;
                 }
-            }
-        }
-    }
-
-    public final v43 c(int i) {
-        float f;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i2 >= arrayList.size()) {
-                break;
-            }
-            spannableStringBuilder.append((CharSequence) arrayList.get(i2));
-            spannableStringBuilder.append('\n');
-            i2++;
-        }
-        spannableStringBuilder.append((CharSequence) d());
-        if (spannableStringBuilder.length() == 0) {
-            return null;
-        }
-        int i3 = this.e + this.f;
-        int length = (32 - i3) - spannableStringBuilder.length();
-        int i4 = i3 - length;
-        int i5 = i;
-        if (i5 == Integer.MIN_VALUE) {
-            if (this.g == 2 && (Math.abs(i4) < 3 || length < 0)) {
-                i5 = 1;
-            } else if (this.g == 2 && i4 > 0) {
-                i5 = 2;
             } else {
-                i5 = 0;
-            }
-        }
-        if (i5 != 1) {
-            if (i5 != 2) {
-                f = b00.B(i3, 32.0f, 0.8f, 0.1f);
-            } else {
-                f = b00.B(32 - length, 32.0f, 0.8f, 0.1f);
+                this.k = true;
+                this.j = false;
             }
         } else {
-            f = 0.5f;
+            this.k = false;
+            this.j = false;
         }
-        int i6 = this.d;
-        if (i6 > 7) {
-            i6 -= 17;
-        } else if (this.g == 1) {
-            i6 -= this.h - 1;
-        }
-        return new v43(spannableStringBuilder, Layout.Alignment.ALIGN_NORMAL, null, null, i6, 1, Integer.MIN_VALUE, f, i5, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, Integer.MIN_VALUE, 0.0f, 0);
+        l(0);
+        k();
+        this.x = true;
+        this.y = -9223372036854775807L;
     }
 
-    public final SpannableString d() {
-        int i;
-        int i2;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.c);
-        int length = spannableStringBuilder.length();
-        int i3 = -1;
-        int i4 = -1;
-        int i5 = -1;
-        int i6 = -1;
-        int i7 = 0;
-        int i8 = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i7 >= arrayList.size()) {
-                break;
-            }
-            wd1 wd1Var = (wd1) arrayList.get(i7);
-            boolean z2 = wd1Var.b;
-            int i9 = wd1Var.a;
-            if (i9 != 8) {
-                if (i9 == 7) {
-                    z = true;
-                } else {
-                    i6 = yd1.B[i9];
-                    z = false;
-                }
-            }
-            int i10 = wd1Var.c;
-            i7++;
-            if (i7 < arrayList.size()) {
-                i = ((wd1) arrayList.get(i7)).c;
-            } else {
-                i = length;
-            }
-            if (i10 != i) {
-                if (i3 != -1) {
-                    if (!z2) {
-                        i2 = 33;
-                        spannableStringBuilder.setSpan(new UnderlineSpan(), i3, i10, 33);
-                        i3 = -1;
-                    } else {
-                        i2 = 33;
-                    }
-                } else {
-                    i2 = 33;
-                    if (z2) {
-                        i3 = i10;
-                    }
-                }
-                if (i4 != -1) {
-                    if (!z) {
-                        spannableStringBuilder.setSpan(new StyleSpan(2), i4, i10, i2);
-                        i4 = -1;
-                    }
-                } else if (z) {
-                    i4 = i10;
-                }
-                if (i6 != i5) {
-                    if (i5 != -1) {
-                        spannableStringBuilder.setSpan(new ForegroundColorSpan(i5), i8, i10, 33);
-                    }
-                    i5 = i6;
-                    i8 = i10;
-                }
-            }
-        }
-        if (i3 != -1 && i3 != length) {
-            spannableStringBuilder.setSpan(new UnderlineSpan(), i3, length, 33);
-        }
-        if (i4 != -1 && i4 != length) {
-            spannableStringBuilder.setSpan(new StyleSpan(2), i4, length, 33);
-        }
-        if (i8 != length && i5 != -1) {
-            spannableStringBuilder.setSpan(new ForegroundColorSpan(i5), i8, length, 33);
-        }
-        return new SpannableString(spannableStringBuilder);
+    @Override
+    public final o15 f() {
+        List list = this.o;
+        this.p = list;
+        list.getClass();
+        return new o15(list);
     }
 
-    public final boolean e() {
-        if (this.a.isEmpty() && this.b.isEmpty() && this.c.length() == 0) {
+    @Override
+    public final void flush() {
+        super.flush();
+        this.o = null;
+        this.p = null;
+        l(0);
+        this.r = (byte) 4;
+        this.n.h = (byte) 4;
+        k();
+        this.s = false;
+        this.t = false;
+        this.u = (byte) 0;
+        this.v = (byte) 0;
+        this.w = 0;
+        this.x = true;
+        this.y = -9223372036854775807L;
+    }
+
+    @Override
+    public final void g(defpackage.de1 r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xd1.g(de1):void");
+    }
+
+    @Override
+    public final String getName() {
+        return "Cea608Decoder";
+    }
+
+    @Override
+    public final mib c() {
+        mib mibVar;
+        mib c = super.c();
+        if (c != null) {
+            return c;
+        }
+        long j = this.l;
+        if (j != -9223372036854775807L) {
+            long j2 = this.y;
+            if (j2 != -9223372036854775807L && this.e - j2 >= j && (mibVar = (mib) this.b.pollFirst()) != null) {
+                this.o = Collections.EMPTY_LIST;
+                this.y = -9223372036854775807L;
+                o15 f = f();
+                long j3 = this.e;
+                mibVar.timeUs = j3;
+                mibVar.a = f;
+                mibVar.b = j3;
+                return mibVar;
+            }
+            return null;
+        }
+        return null;
+    }
+
+    @Override
+    public final boolean i() {
+        if (this.o != this.p) {
             return true;
         }
         return false;
+    }
+
+    public final ArrayList j() {
+        ArrayList arrayList = this.m;
+        int size = arrayList.size();
+        ArrayList arrayList2 = new ArrayList(size);
+        int i = 2;
+        for (int i2 = 0; i2 < size; i2++) {
+            x43 c = ((wd1) arrayList.get(i2)).c(Integer.MIN_VALUE);
+            arrayList2.add(c);
+            if (c != null) {
+                i = Math.min(i, c.i);
+            }
+        }
+        ArrayList arrayList3 = new ArrayList(size);
+        for (int i3 = 0; i3 < size; i3++) {
+            x43 x43Var = (x43) arrayList2.get(i3);
+            if (x43Var != null) {
+                if (x43Var.i != i) {
+                    x43Var = ((wd1) arrayList.get(i3)).c(i);
+                    x43Var.getClass();
+                }
+                arrayList3.add(x43Var);
+            }
+        }
+        return arrayList3;
+    }
+
+    public final void k() {
+        wd1 wd1Var = this.n;
+        wd1Var.g = this.q;
+        wd1Var.a.clear();
+        wd1Var.b.clear();
+        wd1Var.c.setLength(0);
+        wd1Var.d = 15;
+        wd1Var.e = 0;
+        wd1Var.f = 0;
+        ArrayList arrayList = this.m;
+        arrayList.clear();
+        arrayList.add(this.n);
+    }
+
+    public final void l(int i) {
+        byte b = this.q;
+        if (b != i) {
+            this.q = i;
+            if (i == 3) {
+                int i2 = 0;
+                while (true) {
+                    ArrayList arrayList = this.m;
+                    if (i2 < arrayList.size()) {
+                        ((wd1) arrayList.get(i2)).g = i;
+                        i2++;
+                    } else {
+                        return;
+                    }
+                }
+            } else {
+                k();
+                if (b != 3 && i != 1 && i != 0) {
+                    return;
+                }
+                this.o = Collections.EMPTY_LIST;
+            }
+        }
+    }
+
+    @Override
+    public final void release() {
     }
 }

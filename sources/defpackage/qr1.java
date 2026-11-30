@@ -25,13 +25,13 @@ public final class qr1 extends ov1 {
             pr1Var.invalidate();
         }
         if (getVisibility() != 8) {
-            cv1Var.G7(true);
+            cv1Var.F7(true);
             FrameLayout frameLayout = cv1Var.R;
             if (frameLayout != null) {
                 frameLayout.setTranslationY(f);
             }
-            cv1Var.N7();
-            cv1Var.P7();
+            cv1Var.M7();
+            cv1Var.O7();
             View view = cv1Var.fragmentView;
             if (view != null) {
                 view.invalidate();

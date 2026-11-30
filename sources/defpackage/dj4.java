@@ -1,4 +1,6 @@
 package defpackage;
-public final class dj4 {
-    public final gj4 a;
+public abstract class dj4 {
+    public static int a() {
+        return 2130968730;
+    }
 }

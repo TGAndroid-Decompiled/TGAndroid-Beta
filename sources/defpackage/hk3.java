@@ -1,26 +1,72 @@
 package defpackage;
-public final class hk3 implements Runnable {
-    public final byte a;
-    public final pk3 b;
 
-    public hk3(pk3 pk3Var, byte b) {
-        this.a = b;
-        this.b = pk3Var;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.a;
+public final class hk3 extends View implements qrb {
+    public final fm0 a;
+    public final Paint b;
+    public final RectF c;
+    public final RectF d;
+    public final RectF e;
+    public final lh3 f;
+
+    public hk3(Context context) {
+        super(context);
+        this.a = new fm0(380L, this, v43.h);
+        this.b = new Paint(1);
+        this.c = new RectF();
+        this.d = new RectF();
+        this.e = new RectF();
+        this.f = new lh3(this, (byte) 9);
+        updateColors();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        pk3 pk3Var = this.b;
-        switch (b) {
-            case 0:
-                for (ck3 ck3Var : pk3Var.S.f0) {
-                    ((a66) ck3Var.a.getLayoutManager()).u = false;
-                }
-                return;
-            default:
-                pk3Var.K();
-                return;
-        }
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        hl.e3(this.f, 3000L);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        hl.r(this.f);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f = this.a.e;
+        RectF rectF = this.d;
+        RectF rectF2 = this.c;
+        RectF rectF3 = this.e;
+        hl.W1(f, rectF, rectF2, rectF3);
+        float V1 = hl.V1(f, hl.M(15.0f), 0);
+        canvas.drawRoundRect(rectF3, V1, V1, this.b);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int currentActionBarHeight = a.getCurrentActionBarHeight();
+        int paddingTop = getPaddingTop();
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(paddingTop + currentActionBarHeight, 1073741824));
+        this.c.set(0.0f, 0.0f, getMeasuredWidth(), paddingTop);
+        int M = ((currentActionBarHeight / 2) + paddingTop) - hl.M(15.0f);
+        int M2 = hl.M(12.0f);
+        this.d.set(hl.M(12.0f), M, hl.M(30.0f) + M2, hl.M(30.0f) + M);
+    }
+
+    @Override
+    public final void updateColors() {
+        this.b.setColor(xrb.w0(null, xrb.Yl, false));
+        invalidate();
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

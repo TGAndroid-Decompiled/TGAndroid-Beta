@@ -1,141 +1,30 @@
 package defpackage;
-
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class k59 extends FrameLayout {
-    public final pl4 a;
-    public final TextView b;
-    public final jc0 c;
-    public final ImageView d;
-    public final de0 e;
-    public final int f;
-    public boolean h;
-    public final ArrayList n;
-    public final ArrayList r;
-    public final y57 s;
-    public int w;
-    public yt2 x;
-
-    public k59(Context context, int i, y57 y57Var) {
-        super(context);
-        this.n = new ArrayList();
-        this.r = new ArrayList();
-        this.f = i;
-        this.s = y57Var;
-        pl4 pl4Var = new pl4(context, null);
-        this.a = pl4Var;
-        pl4Var.e(pqb.G8, pqb.i6, -1);
-        pl4Var.setViewType(13);
-        pl4Var.setIsSingleCell(false);
-        addView(pl4Var, que.c(-1.0f, -2));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        nrb.X(textView, pqb.E8, null);
-        textView.setTextSize(1, 16.0f);
-        textView.setLines(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, que.i(-2.0f, -2.0f, 8388627, 40.0f, 0.0f, 62.0f, 0.0f));
-        jc0 jc0Var = new jc0(context, false);
-        this.c = jc0Var;
-        jc0Var.setStyle(11);
-        jc0Var.setAvatarsTextSize(gl.M(22.0f));
-        addView(jc0Var, que.i(56.0f, -1.0f, 8388629, 0.0f, 0.0f, 0.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        addView(imageView, que.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
-        Drawable mutate = context.getDrawable(2131232331).mutate();
-        nrb.x(this, mutate, pqb.F8, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setImageDrawable(mutate);
-        imageView.setVisibility(8);
-        de0 de0Var = new de0(context);
-        this.e = de0Var;
-        addView(de0Var, que.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
-        textView.setAlpha(0.0f);
-        jc0Var.setAlpha(0.0f);
-        setBackground(pqb.L0(false));
-    }
-
-    public final void a() {
-        int i = this.f;
-        ce7 s1 = ce7.s1(i);
-        TLRPC.TL_messages_getMessageReactionsList tL_messages_getMessageReactionsList = new TLRPC.TL_messages_getMessageReactionsList();
-        y57 y57Var = this.s;
-        tL_messages_getMessageReactionsList.peer = s1.j1(y57.B0(y57Var.k));
-        tL_messages_getMessageReactionsList.id = y57Var.e1();
-        tL_messages_getMessageReactionsList.limit = 3;
-        tL_messages_getMessageReactionsList.reaction = null;
-        tL_messages_getMessageReactionsList.offset = null;
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getMessageReactionsList, new t25(this, (byte) 24), 64);
-    }
-
-    public List<j59> getSeenUsers() {
-        return this.n;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        long j;
-        super.onAttachedToWindow();
-        int i = this.f;
-        ce7 s1 = ce7.s1(i);
-        y57 y57Var = this.s;
-        TLRPC.Chat M0 = s1.M0(Long.valueOf(y57Var.x0()));
-        TLRPC.ChatFull N0 = s1.N0(y57Var.x0());
-        if (M0 != null && y57Var.O3() && y57Var.p4() && !y57Var.Y2() && !y57Var.n4() && !y57Var.m4() && !y57Var.k.media_unread && !y57Var.E4() && ConnectionsManager.getInstance(i).getCurrentTime() - y57Var.k.date < 604800 && ((fd2.n0(M0) || !fd2.T(M0)) && N0 != null && N0.participants_count <= ce7.s1(i).l4.V0.f() && !(y57Var.k.action instanceof TLRPC.TL_messageActionChatJoinedByRequest))) {
-            TLRPC.TL_messages_getMessageReadParticipants tL_messages_getMessageReadParticipants = new TLRPC.TL_messages_getMessageReadParticipants();
-            tL_messages_getMessageReadParticipants.msg_id = y57Var.e1();
-            tL_messages_getMessageReadParticipants.peer = ce7.s1(i).j1(y57.B0(y57Var.k));
-            TLRPC.Peer peer = y57Var.k.from_id;
-            if (peer != null) {
-                j = peer.user_id;
-            } else {
-                j = 0;
-            }
-            ConnectionsManager.getInstance(i).sendRequest(tL_messages_getMessageReadParticipants, new w97(this, j, M0, (byte) 14), 64);
-            return;
-        }
-        a();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3 = this.w;
-        if (i3 > 0) {
-            i = View.MeasureSpec.makeMeasureSpec(i3, 1073741824);
-        }
-        pl4 pl4Var = this.a;
-        if (pl4Var.getVisibility() == 0) {
-            this.h = true;
-            pl4Var.setVisibility(8);
-            super.onMeasure(i, i2);
-            pl4Var.getLayoutParams().width = getMeasuredWidth();
-            pl4Var.setVisibility(0);
-            this.h = false;
-            super.onMeasure(i, i2);
-            return;
-        }
-        super.onMeasure(i, i2);
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.h) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    public void setSeenCallback(yt2 yt2Var) {
-        this.x = yt2Var;
-    }
+public abstract class k59 {
+    public static final int[] a = {2130968630, 2130968632, 2130968633, 2130968737, 2130968738, 2130968739, 2130968740, 2130968741, 2130968742, 2130968747, 2130968756, 2130968757, 2130968777, 2130968802, 2130968803, 2130968804, 2130968805, 2130968806, 2130968813, 2130968818, 2130968849, 2130968883, 2130968899, 2130968902, 2130968903, 2130968945, 2130968948, 2130968976, 2130968985};
+    public static final int[] b = {16842931};
+    public static final int[] c = {16843071};
+    public static final int[] d = {2130968630, 2130968632, 2130968720, 2130968802, 2130968948, 2130968985};
+    public static final int[] e = {16842994, 2130968645, 2130968646, 2130968837, 2130968838, 2130968880, 2130968933, 2130968934};
+    public static final int[] f = {16843033, 2130968940, 2130968974, 2130968975};
+    public static final int[] g = {16843074, 2130968971, 2130968972, 2130968973};
+    public static final int[] h = {16842804, 16843117, 16843118, 16843119, 16843120, 16843666, 16843667};
+    public static final int[] i = {16842804, 2130968625, 2130968626, 2130968627, 2130968628, 2130968629, 2130968762, 2130968763, 2130968764, 2130968765, 2130968767, 2130968768, 2130968769, 2130968770, 2130968778, 2130968784, 2130968786, 2130968796, 2130968826, 2130968832, 2130968954, 2130968965};
+    public static final int[] j = {16842839, 16842926, 2130968576, 2130968577, 2130968578, 2130968579, 2130968580, 2130968581, 2130968582, 2130968583, 2130968584, 2130968585, 2130968586, 2130968587, 2130968588, 2130968590, 2130968591, 2130968592, 2130968593, 2130968594, 2130968595, 2130968596, 2130968597, 2130968598, 2130968599, 2130968600, 2130968601, 2130968602, 2130968603, 2130968604, 2130968605, 2130968606, 2130968607, 2130968608, 2130968611, 2130968612, 2130968613, 2130968614, 2130968615, 2130968624, 2130968637, 2130968638, 2130968639, 2130968640, 2130968641, 2130968642, 2130968648, 2130968649, 2130968716, 2130968717, 2130968724, 2130968725, 2130968726, 2130968727, 2130968728, 2130968729, 2130968730, 2130968731, 2130968732, 2130968734, 2130968744, 2130968753, 2130968754, 2130968755, 2130968758, 2130968760, 2130968772, 2130968773, 2130968774, 2130968775, 2130968776, 2130968804, 2130968812, 2130968833, 2130968834, 2130968835, 2130968836, 2130968839, 2130968840, 2130968841, 2130968842, 2130968843, 2130968844, 2130968845, 2130968846, 2130968847, 2130968892, 2130968893, 2130968894, 2130968898, 2130968900, 2130968907, 2130968908, 2130968909, 2130968910, 2130968918, 2130968924, 2130968925, 2130968926, 2130968937, 2130968938, 2130968952, 2130968955, 2130968956, 2130968957, 2130968958, 2130968959, 2130968960, 2130968961, 2130968962, 2130968963, 2130968964, 2130968987, 2130968988, 2130968990, 2130968991, 2130969010, 2130969018, 2130969019, 2130969020, 2130969021, 2130969022, 2130969023, 2130969024, 2130969025, 2130969026, 2130969027};
+    public static final int[] k = {2130968617};
+    public static final int[] l = {16843016, 2130968713, 2130968714, 2130968715};
+    public static final int[] m = {16843015, 2130968643, 2130968650, 2130968651};
+    public static final int[] n = {16842927, 16842948, 16843046, 16843047, 16843048, 2130968757, 2130968759, 2130968861, 2130968931};
+    public static final int[] o = {16843436, 16843437};
+    public static final int[] p = {16842766, 16842960, 16843156, 16843230, 16843231, 16843232};
+    public static final int[] q = {16842754, 16842766, 16842960, 16843014, 16843156, 16843230, 16843231, 16843233, 16843234, 16843235, 16843236, 16843237, 16843375, 2130968589, 2130968609, 2130968610, 2130968619, 2130968736, 2130968807, 2130968808, 2130968886, 2130968930, 2130968992};
+    public static final int[] r = {16842926, 16843052, 16843053, 16843054, 16843055, 16843056, 16843057, 2130968901, 2130968942};
+    public static final int[] s = {16843126, 16843465, 2130968887};
+    public static final int[] t = {2130968888, 2130968891};
+    public static final int[] u = {16842970, 16843039, 16843296, 16843364, 2130968719, 2130968735, 2130968752, 2130968801, 2130968809, 2130968831, 2130968904, 2130968905, 2130968915, 2130968916, 2130968943, 2130968949, 2130969011};
+    public static final int[] v = {16842930, 16843126, 16843131, 16843362, 2130968899};
+    public static final int[] w = {16842901, 16842902, 16842903, 16842904, 16842906, 16842907, 16843105, 16843106, 16843107, 16843108, 16843692, 16844165, 2130968786, 2130968796, 2130968954, 2130968965};
+    public static final int[] x = {16842927, 16843072, 2130968644, 2130968721, 2130968722, 2130968737, 2130968738, 2130968739, 2130968740, 2130968741, 2130968742, 2130968849, 2130968850, 2130968860, 2130968879, 2130968881, 2130968882, 2130968899, 2130968945, 2130968946, 2130968947, 2130968976, 2130968977, 2130968978, 2130968979, 2130968980, 2130968981, 2130968982, 2130968983, 2130968984};
+    public static final int[] y = {16842752, 16842970, 2130968889, 2130968890, 2130968966};
+    public static final int[] z = {16842964, 2130968634, 2130968635};
+    public static final int[] A = {16842960, 16842994, 16842995};
 }

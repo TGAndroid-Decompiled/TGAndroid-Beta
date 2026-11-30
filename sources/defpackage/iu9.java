@@ -1,29 +1,29 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class iu9 extends tf0 {
-    public int d;
+import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
+public final class iu9 implements fd, qu7 {
+    public final vu9 a;
+
+    public iu9(vu9 vu9Var) {
+        this.a = vu9Var;
+    }
 
     @Override
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = wse.a(byteBuffer.get());
+    public final a7d O(View view, a7d a7dVar) {
+        os5 g = a7dVar.a.g(647);
+        vu9 vu9Var = this.a;
+        vu9Var.R = g;
+        vu9Var.f.requestLayout();
+        return a7d.b;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void u(id idVar, int i) {
+        if (VoIPService.getSharedInstance() != null) {
+            VoIPService.getSharedInstance().hangUp(1);
         }
-        if (obj != null && iu9.class == obj.getClass() && this.d == ((iu9) obj).d) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.d;
-    }
-
-    public final String toString() {
-        return "SLConfigDescriptor{predefined=" + this.d + '}';
+        this.a.dismiss();
+        lq7.e().k(lq7.u2, new Object[0]);
     }
 }

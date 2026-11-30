@@ -1,17 +1,12 @@
 package defpackage;
-public final class j3e implements us7 {
-    public static final j3e a = new Object();
 
-    static {
-        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
+import android.content.res.Configuration;
+import android.os.Build;
+public abstract class j3e {
+    public static zd6 a(Configuration configuration) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            return new zd6(new ce6(lh0.i(configuration)));
         }
-        throw new ClassCastException();
+        return zd6.a(configuration.locale);
     }
 }

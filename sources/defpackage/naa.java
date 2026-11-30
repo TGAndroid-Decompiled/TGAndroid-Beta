@@ -1,43 +1,46 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class naa extends LinearLayout {
-    public final ioa a;
-    public final TextView b;
-    public final TextView c;
+import java.util.HashMap;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class naa implements Runnable {
+    public final byte a = 0;
+    public final kba b;
+    public final boolean c;
+    public final TLRPC.TL_error d;
+    public final TLRPC.Message e;
+    public final TLObject f;
+    public final a77 h;
+    public final HashMap n;
+    public final String r;
+    public final TLObject s;
 
-    public naa(Context context, kqb kqbVar) {
-        super(context);
-        setLayoutParams(new z99(-1, -2));
-        setOrientation(0);
-        setGravity(16);
-        int M = gl.M(14.0f);
-        int i = M / 2;
-        setPadding(M, i, M, i);
-        ioa ioaVar = new ioa(context);
-        this.a = ioaVar;
-        addView(ioaVar, que.c(40.0f, 40));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, que.m(1.0f, 0, -1, 12, 0, 0));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        int i2 = pqb.E8;
-        nrb.X(textView, i2, kqbVar);
-        textView.setTextSize(1, 16.0f);
-        textView.setTag(textView);
-        textView.setMaxLines(1);
-        linearLayout.addView(textView);
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        nrb.Y(textView2, nrb.g(i2, 102), kqbVar);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTag(textView2);
-        textView2.setMaxLines(1);
-        textView2.setEllipsize(TextUtils.TruncateAt.END);
-        linearLayout.addView(textView2);
+    public naa(kba kbaVar, TLRPC.TL_error tL_error, TLRPC.Message message, TLObject tLObject, a77 a77Var, String str, HashMap hashMap, boolean z, TLObject tLObject2) {
+        this.b = kbaVar;
+        this.d = tL_error;
+        this.e = message;
+        this.f = tLObject;
+        this.h = a77Var;
+        this.r = str;
+        this.n = hashMap;
+        this.c = z;
+        this.s = tLObject2;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.naa.run():void");
+    }
+
+    public naa(kba kbaVar, boolean z, TLRPC.TL_error tL_error, TLRPC.Message message, TLObject tLObject, a77 a77Var, HashMap hashMap, String str, TLObject tLObject2) {
+        this.b = kbaVar;
+        this.c = z;
+        this.d = tL_error;
+        this.e = message;
+        this.f = tLObject;
+        this.h = a77Var;
+        this.n = hashMap;
+        this.r = str;
+        this.s = tLObject2;
     }
 }

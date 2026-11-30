@@ -15,9 +15,9 @@ public final class dt implements Runnable {
     public final Object h;
     public final Object n;
 
-    public dt(m01 m01Var, hd[] hdVarArr, TLObject tLObject, int i, Uri uri, Context context, boolean z) {
+    public dt(m01 m01Var, id[] idVarArr, TLObject tLObject, int i, Uri uri, Context context, boolean z) {
         this.e = m01Var;
-        this.f = hdVarArr;
+        this.f = idVarArr;
         this.b = tLObject;
         this.c = i;
         this.h = uri;
@@ -30,8 +30,8 @@ public final class dt implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.dt.run():void");
     }
 
-    public dt(an3 an3Var, int[] iArr, String str, String str2, boolean z, int i, Runnable runnable) {
-        this.e = an3Var;
+    public dt(dn3 dn3Var, int[] iArr, String str, String str2, boolean z, int i, Runnable runnable) {
+        this.e = dn3Var;
         this.b = iArr;
         this.n = str;
         this.f = str2;
@@ -40,12 +40,12 @@ public final class dt implements Runnable {
         this.h = runnable;
     }
 
-    public dt(o oVar, TLObject tLObject, int i, TLRPC.WebPage webPage, y57 y57Var, boolean z, String str) {
+    public dt(o oVar, TLObject tLObject, int i, TLRPC.WebPage webPage, a77 a77Var, boolean z, String str) {
         this.e = oVar;
         this.b = tLObject;
         this.c = i;
         this.f = webPage;
-        this.h = y57Var;
+        this.h = a77Var;
         this.d = z;
         this.n = str;
     }

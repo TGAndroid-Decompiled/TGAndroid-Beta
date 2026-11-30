@@ -1,50 +1,46 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class kka implements Runnable {
-    public final byte a;
-    public final lka b;
-    public final String c;
+import androidx.recyclerview.widget.RecyclerView;
+public final class kka extends kb9 {
+    public final aka a;
+    public final bka b;
+    public final yma c;
 
-    public kka(lka lkaVar, String str, byte b) {
-        this.a = b;
-        this.b = lkaVar;
-        this.c = str;
+    public kka(yma ymaVar, aka akaVar, bka bkaVar) {
+        this.c = ymaVar;
+        this.a = akaVar;
+        this.b = bkaVar;
     }
 
     @Override
-    public final void run() {
-        long j;
-        switch (this.a) {
-            case 0:
-                lka lkaVar = this.b;
-                String str = this.c;
-                lkaVar.getClass();
-                gl.d3(new kka(lkaVar, str, (byte) 1));
-                return;
-            default:
-                lka lkaVar2 = this.b;
-                String str2 = this.c;
-                ArrayList arrayList = null;
-                lkaVar2.f = null;
-                if (!fd2.T(lkaVar2.n) && lkaVar2.s.g1 != null) {
-                    arrayList = new ArrayList(lkaVar2.s.g1.participants.participants);
-                }
-                lkaVar2.r = 2;
-                if (arrayList != null) {
-                    Utilities.g.c(new hp9(lkaVar2, str2, arrayList, (byte) 22));
-                } else {
-                    lkaVar2.r = 1;
-                }
-                cy9 cy9Var = lkaVar2.e;
-                if (fd2.T(lkaVar2.n)) {
-                    j = lkaVar2.n.id;
-                } else {
-                    j = 0;
-                }
-                cy9Var.g(str2, false, false, true, false, j, false, 2, 1);
-                return;
+    public final void a(RecyclerView recyclerView, int i) {
+        boolean z;
+        if (i != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.c.e1 = z;
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        int i3;
+        int i4;
+        yma ymaVar = this.c;
+        nma[] nmaVarArr = ymaVar.w1;
+        bka bkaVar = this.b;
+        aka akaVar = this.a;
+        ymaVar.z(akaVar, (ra9) recyclerView, bkaVar);
+        if (i2 != 0 && ((i4 = ymaVar.n0[0].F) == 0 || i4 == 5)) {
+            nmaVarArr[0].a.isEmpty();
+        }
+        if (i2 != 0 && ((i3 = akaVar.F) == 0 || yma.j0(i3))) {
+            yma.m1(akaVar, nmaVarArr, true);
+        }
+        akaVar.h.O0(true);
+        if (akaVar.G != null) {
+            akaVar.invalidate();
         }
     }
 }

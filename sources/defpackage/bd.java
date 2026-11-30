@@ -1,74 +1,83 @@
 package defpackage;
 
-import android.view.ViewTreeObserver;
-import android.widget.PopupWindow;
-public final class bd implements ViewTreeObserver.OnScrollChangedListener {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class bd extends FrameLayout {
+    public final TextView a;
+    public final ImageView b;
 
-    public bd(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public bd(Context context, trb trbVar) {
+        super(context);
+        int i;
+        int i2 = xrb.I5;
+        Drawable f0 = xrb.f0(xrb.v0(i2, trbVar), 2, -1);
+        rsb M = vsb.M(i2);
+        setBackground(f0);
+        vsb.j(this, f0, null, M, trbVar);
+        setPadding(hl.M(23.0f), 0, hl.M(23.0f), 0);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        vsb.s(imageView, xrb.J5, trbVar, PorterDuff.Mode.MULTIPLY);
+        if (xd6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        addView(imageView, rwe.e(-2, 40, i | 16));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setLines(1);
+        textView.setSingleLine(true);
+        textView.setGravity(1);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        vsb.X(textView, xrb.j5, trbVar);
+        textView.setTextSize(1, 16.0f);
+        addView(textView, rwe.e(-2, -2, (xd6.a0 ? 5 : 3) | 16));
+    }
+
+    public final void a(int i, CharSequence charSequence) {
+        int M;
+        int i2;
+        TextView textView = this.a;
+        textView.setText(charSequence);
+        ImageView imageView = this.b;
+        if (i != 0) {
+            imageView.setImageResource(i);
+            imageView.setVisibility(0);
+            if (xd6.a0) {
+                M = 0;
+            } else {
+                M = hl.M(56.0f);
+            }
+            if (xd6.a0) {
+                i2 = hl.M(56.0f);
+            } else {
+                i2 = 0;
+            }
+            textView.setPadding(M, 0, i2, 0);
+            return;
+        }
+        imageView.setVisibility(4);
+        textView.setPadding(0, 0, 0, 0);
     }
 
     @Override
-    public final void onScrollChanged() {
-        boolean z;
-        av5 av5Var;
-        byte b = this.a;
-        boolean z2 = false;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                hd hdVar = ((cd) obj).d;
-                if (hdVar.f != null && hdVar.w.getScrollY() > hdVar.x.getTop()) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                hdVar.i(0, z);
-                if (hdVar.u0 != null) {
-                    if (hdVar.w.getHeight() + hdVar.w.getScrollY() < hdVar.x.getBottom()) {
-                        z2 = true;
-                    }
-                }
-                hdVar.i(1, z2);
-                hdVar.w.invalidate();
-                return;
-            case 1:
-                ((of4) obj).run();
-                return;
-            case 2:
-                gv5 gv5Var = (gv5) obj;
-                if (gv5Var.p0 != null && (av5Var = gv5Var.m) != null && av5Var.isShowing()) {
-                    int[] iArr = new int[2];
-                    gv5Var.p0.getLocationOnScreen(iArr);
-                    int i = iArr[0];
-                    int[] iArr2 = gv5Var.s0;
-                    if (i != iArr2[0] || iArr[1] != iArr2[1]) {
-                        iArr2[0] = i;
-                        iArr2[1] = iArr[1];
-                        gv5Var.R();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 3:
-                tvc tvcVar = (tvc) obj;
-                if (tvcVar.i1) {
-                    tvcVar.h0();
-                    return;
-                }
-                return;
-            default:
-                uxc uxcVar = (uxc) obj;
-                PopupWindow popupWindow = uxcVar.s;
-                if (popupWindow != null && popupWindow.isShowing()) {
-                    uxcVar.c();
-                    return;
-                }
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(48.0f), 1073741824));
+    }
+
+    public void setGravity(int i) {
+        this.a.setGravity(i);
+    }
+
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
     }
 }

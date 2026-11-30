@@ -1,53 +1,73 @@
 package defpackage;
 
+import android.graphics.Canvas;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ActionBar.a;
-public final class r95 extends da9 {
-    public final ha5 a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class r95 extends vu3 {
+    public final lb5 W;
 
-    public r95(ha5 ha5Var) {
-        this.a = ha5Var;
+    public r95(lb5 lb5Var, LaunchActivity launchActivity, sa5 sa5Var, e eVar, trb trbVar) {
+        super(launchActivity, sa5Var, eVar, 5, true, trbVar);
+        this.W = lb5Var;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        v89 v89Var;
-        ha5 ha5Var = this.a;
-        q95 q95Var = ha5Var.J1;
-        if (i == 0) {
-            int M = gl.M(74.0f);
-            q95Var.getChildAt(0);
-            if ((ha5Var.s2 - M) + ha5Var.t0 < a.getCurrentActionBarHeight() && q95Var.canScrollVertically(1) && (v89Var = (v89) q95Var.L(0)) != null) {
-                View view = v89Var.a;
-                if (view.getTop() > 0) {
-                    q95Var.z0(0, view.getTop(), null);
-                    return;
-                }
-                return;
-            }
-            return;
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == getEditText()) {
+            canvas.save();
+            lb5 lb5Var = this.W;
+            lb5Var.A1.getEditText().setTranslationY(view.getMeasuredHeight() - lb5Var.q5.f);
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
         }
-        kh5 kh5Var = ha5Var.f2;
-        if (kh5Var != null) {
-            kh5Var.a();
-        }
-        kh5 kh5Var2 = ha5Var.g2;
-        if (kh5Var2 != null) {
-            kh5Var2.a();
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void f() {
+        super.f();
+        a34 emojiView = getEmojiView();
+        if (emojiView != null) {
+            emojiView.x0 = false;
+            emojiView.x2 = false;
+            emojiView.setShouldDrawBackground(false);
+            emojiView.setBottomInset(this.W.b.getPaddingBottom());
         }
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        dd2 dd2Var;
-        ha5 ha5Var = this.a;
-        if (ha5Var.J1.getChildCount() > 0 && (dd2Var = ha5Var.T2) != null) {
-            if (!dd2Var.u && !dd2Var.t && ha5Var.R1.M0() > ha5Var.I1.G - 5) {
-                ha5Var.T2.l(false);
-            }
-            ha5Var.G1();
-            ha5Var.b.invalidate();
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        e94 e94Var = this.W.q5;
+        if (e94Var.f == 0.0f) {
+            e94Var.c(getMeasuredHeight());
+        } else {
+            e94Var.a(getMeasuredHeight());
         }
+    }
+
+    @Override
+    public final void p() {
+        int i;
+        if (this.e) {
+            i = Math.max(0, getEmojiPadding());
+        } else if (this.O) {
+            i = Math.max(0, getKeyboardHeight());
+        } else {
+            i = 0;
+        }
+        k7d k7dVar = this.W.w3;
+        if (i > 0) {
+            k7dVar.g(i);
+        } else {
+            k7dVar.i(false);
+        }
+    }
+
+    @Override
+    public final void y() {
+        this.W.b.requestApplyInsets();
     }
 }

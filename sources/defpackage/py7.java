@@ -1,80 +1,70 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import android.os.Build;
-public final class py7 extends ix3 {
-    public final int D1;
-    public final az7 E1;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.widget.TextView;
+public final class py7 extends TextView {
+    public boolean a;
+    public Drawable b;
 
-    public py7(az7 az7Var, Context context, tl5 tl5Var, int i) {
-        super(tl5Var, context, false, false);
-        this.E1 = az7Var;
-        this.D1 = i;
+    public py7(Context context) {
+        super(context);
+        setTextColor(-1);
+        setTextSize(1, 14.0f);
+        setCurrent(false);
+        setEllipsize(TextUtils.TruncateAt.END);
+        setSingleLine();
     }
 
     @Override
-    public final boolean E0(Integer num) {
-        vy7 vy7Var = this.E1.B0;
-        if (num.intValue() == 3) {
-            int i = 0;
-            for (int i2 = 0; i2 < vy7Var.getChildCount(); i2++) {
-                if (vy7Var.getChildAt(i2) instanceof a69) {
-                    i++;
-                }
-            }
-            int f = ce7.s1(this.a).l4.F1.f();
-            ex0 ex0Var = this.c;
-            if (i >= f && !pdc.h(this.a).p()) {
-                String G = sc6.G(ce7.s1(this.a).l4.G1.f(), "StoryPremiumWidgets2", new Object[0]);
-                try {
-                    ex0Var.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
-                new e31(ex0Var, this.J0).I(2131624213, sc6.M0(2131748945, null), gl.O2(G, pqb.Xc, 0, new ih3(this, (byte) 28), this.J0)).k(true);
-                return false;
-            } else if (i >= ce7.s1(this.a).l4.G1.f()) {
-                try {
-                    ex0Var.performHapticFeedback(3);
-                } catch (Exception unused2) {
-                }
-                new e31(ex0Var, this.J0).I(2131623982, sc6.M0(2131748724, "LimitReached"), sc6.G(ce7.s1(this.a).l4.G1.f(), "StoryReactionsWidgetLimit2", new Object[0])).k(true);
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean F0(java.lang.Integer r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.py7.F0(java.lang.Integer):boolean");
-    }
-
-    @Override
-    public final boolean G0(Runnable runnable) {
-        jeb jebVar = ((ndb) this.E1).o2;
-        Activity activity = jebVar.b;
-        if (activity != null) {
-            if (Build.VERSION.SDK_INT >= 33) {
-                if (activity.checkSelfPermission("android.permission.READ_MEDIA_AUDIO") != 0) {
-                    activity.requestPermissions(new String[]{"android.permission.READ_MEDIA_AUDIO"}, 115);
-                    jebVar.z2 = (rl3) runnable;
-                    return false;
-                }
-                return true;
-            } else if (activity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") != 0) {
-                activity.requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, 115);
-                jebVar.z2 = (rl3) runnable;
-                return false;
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(0.0f, hl.M(-1.0f));
+        super.onDraw(canvas);
+        canvas.restore();
+        if (this.a) {
+            int D = tn8.D(16.0f, getHeight(), 2);
+            boolean z = xd6.a0;
+            Drawable drawable = this.b;
+            if (z) {
+                drawable.setBounds(hl.M(7.0f), D, hl.M(23.0f), hl.M(16.0f) + D);
             } else {
-                return true;
+                drawable.setBounds(getWidth() - hl.M(23.0f), D, getWidth() - hl.M(7.0f), hl.M(16.0f) + D);
             }
+            this.b.draw(canvas);
         }
-        return true;
     }
 
-    @Override
-    public final void k0() {
-        this.E1.Q0(this.D1);
+    public void setCurrent(boolean z) {
+        float f;
+        this.a = z;
+        if (z) {
+            float f2 = 12.0f;
+            if (xd6.a0) {
+                f = 27.0f;
+            } else {
+                f = 12.0f;
+            }
+            int M = hl.M(f);
+            int M2 = hl.M(6.0f);
+            if (!xd6.a0) {
+                f2 = 27.0f;
+            }
+            setPadding(M, M2, hl.M(f2), hl.M(6.0f));
+            setBackground(prb.d(0, prb.b(1090519039), hl.M(32.0f)));
+        } else {
+            setPadding(hl.M(24.0f), hl.M(14.0f), hl.M(24.0f), hl.M(14.0f));
+            setBackground(prb.d(0, prb.b(-14145495), 0.0f));
+        }
+        if (this.a && this.b == null) {
+            Drawable drawable = getContext().getDrawable(2131232541);
+            this.b = drawable;
+            drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        }
+        invalidate();
     }
 }

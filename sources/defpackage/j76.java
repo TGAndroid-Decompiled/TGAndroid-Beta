@@ -1,93 +1,92 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class j76 extends TLObject {
-    public static final int j = 0;
-    public int a;
-    public String b;
-    public String c;
-    public TLRPC.WebPage d;
-    public boolean e;
-    public boolean f = true;
-    public int i;
+import android.content.Context;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+public final class j76 implements View.OnClickListener {
+    public final byte a;
+    public final p76 b;
 
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        boolean z2;
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.a = readInt32;
-        boolean z3 = false;
-        if ((readInt32 & 8) != 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.e = z2;
-        if ((readInt32 & 16) != 0) {
-            z3 = true;
-        }
-        this.f = z3;
-        this.c = inputSerializedData.readString(z);
-        if ((this.a & 1) != 0) {
-            this.d = TLRPC.WebPage.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if ((this.a & 2) != 0) {
-            this.b = inputSerializedData.readString(z);
-        }
-        if ((this.a & 4) != 0) {
-            this.i = inputSerializedData.readInt32(z);
-        }
+    public j76(p76 p76Var, byte b) {
+        this.a = b;
+        this.b = p76Var;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+    public final void onClick(View view) {
+        boolean z;
         int i;
-        int i2;
-        int i3;
-        int i4;
-        outputSerializedData.writeInt32(-625858389);
-        TLRPC.WebPage webPage = this.d;
-        int i5 = this.a;
-        if (webPage != null) {
-            i = i5 | 1;
-        } else {
-            i = i5 & (-2);
-        }
-        this.a = i;
-        boolean isEmpty = TextUtils.isEmpty(this.b);
-        int i6 = this.a;
-        if (!isEmpty) {
-            i2 = i6 | 2;
-        } else {
-            i2 = i6 & (-3);
-        }
-        this.a = i2;
-        if (this.e) {
-            i3 = i2 | 8;
-        } else {
-            i3 = i2 & (-9);
-        }
-        this.a = i3;
-        if (this.f) {
-            i4 = i3 | 16;
-        } else {
-            i4 = i3 & (-17);
-        }
-        this.a = i4;
-        outputSerializedData.writeInt32(i4);
-        outputSerializedData.writeString(this.c);
-        if ((this.a & 1) != 0) {
-            this.d.serializeToStream(outputSerializedData);
-        }
-        if ((this.a & 2) != 0) {
-            outputSerializedData.writeString(this.b);
-        }
-        if ((this.a & 4) != 0) {
-            outputSerializedData.writeInt32(this.i);
+        byte b = this.a;
+        p76 p76Var = this.b;
+        switch (b) {
+            case 0:
+                p76Var.r.h();
+                return;
+            case 1:
+                m8 m8Var = p76Var.s;
+                if (m8Var != null) {
+                    m8Var.d(true);
+                }
+                p76Var.r.b();
+                return;
+            case 2:
+                p76 p76Var2 = this.b;
+                String str = p76Var2.b;
+                if (str != null && str.endsWith("?direct")) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                Context context = p76Var2.getContext();
+                String M0 = xd6.M0(2131748916, null);
+                String str2 = p76Var2.b;
+                String str3 = p76Var2.K;
+                if (str3 == null) {
+                    if (p76Var2.I) {
+                        if (z) {
+                            i = 2131746226;
+                        } else {
+                            i = 2131746227;
+                        }
+                    } else {
+                        i = 2131746224;
+                    }
+                    str3 = xd6.M0(i, null);
+                }
+                m76 m76Var = new m76(p76Var2, context, M0, str2, str3);
+                p76Var2.F = m76Var;
+                m76Var.E0();
+                p76Var2.F.show();
+                m8 m8Var2 = p76Var2.s;
+                if (m8Var2 != null) {
+                    m8Var2.d(true);
+                    return;
+                }
+                return;
+            default:
+                m8 m8Var3 = p76Var.s;
+                if (m8Var3 != null) {
+                    m8Var3.d(true);
+                }
+                e eVar = p76Var.c;
+                if (eVar.getParentActivity() != null) {
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eVar.getParentActivity());
+                    String M02 = xd6.M0(2131745742, null);
+                    id idVar = alertDialog$Builder.a;
+                    idVar.S = M02;
+                    idVar.U = xd6.M0(2131745745, null);
+                    alertDialog$Builder.j(xd6.M0(2131745743, null), new i76(p76Var, (byte) 1));
+                    alertDialog$Builder.g(xd6.M0(2131752562, null), null);
+                    TextView textView = (TextView) idVar.c(-1);
+                    if (textView != null) {
+                        vsb.X(textView, xrb.q7, null);
+                    }
+                    alertDialog$Builder.o();
+                    return;
+                }
+                return;
         }
     }
 }

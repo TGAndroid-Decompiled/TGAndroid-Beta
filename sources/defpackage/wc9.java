@@ -1,14 +1,13 @@
 package defpackage;
-public interface wc9 {
-    boolean E();
 
-    void O();
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class wc9 extends c4 {
+    public static final Parcelable.Creator<wc9> CREATOR = new rz6((byte) 16);
 
-    void R();
-
-    void q();
-
-    void u();
-
-    void v();
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        u2f.s(parcel, u2f.r(parcel, 20293));
+    }
 }

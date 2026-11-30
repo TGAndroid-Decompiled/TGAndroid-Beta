@@ -1,5 +1,3 @@
 package defpackage;
-public final class oa4 {
-    public na4 a;
-    public int b;
+public interface oa4 {
 }

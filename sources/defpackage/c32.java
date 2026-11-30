@@ -5,7 +5,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class c32 extends k99 {
+public final class c32 extends qa9 {
     public final Context c;
     public ArrayList d = new ArrayList();
     public ArrayList e = new ArrayList();
@@ -19,8 +19,8 @@ public final class c32 extends k99 {
     }
 
     @Override
-    public final boolean D(na9 na9Var) {
-        if (na9Var.f == 0) {
+    public final boolean D(ub9 ub9Var) {
+        if (ub9Var.f == 0) {
             return true;
         }
         return false;
@@ -57,23 +57,23 @@ public final class c32 extends k99 {
     }
 
     @Override
-    public final void t(na9 na9Var, int i) {
+    public final void t(ub9 ub9Var, int i) {
         boolean z;
         TLRPC.User user;
-        if (na9Var.f == 0) {
-            f32 f32Var = (f32) na9Var.a;
+        if (ub9Var.f == 0) {
+            f32 f32Var = (f32) ub9Var.a;
             if (i != b() - 2) {
                 z = true;
             } else {
                 z = false;
             }
             Object E = E(i);
-            if (E instanceof rv2) {
-                rv2 rv2Var = (rv2) E;
-                user = rv2Var.m;
+            if (E instanceof tv2) {
+                tv2 tv2Var = (tv2) E;
+                user = tv2Var.m;
                 if (user == null) {
-                    f32Var.setCurrentId(rv2Var.a);
-                    f32Var.a(null, (CharSequence) this.e.get(i - 1), new y22(rv2Var, (byte) 1), z);
+                    f32Var.setCurrentId(tv2Var.a);
+                    f32Var.a(null, (CharSequence) this.e.get(i - 1), new y22(tv2Var, (byte) 1), z);
                     user = null;
                 }
             } else {
@@ -83,16 +83,16 @@ public final class c32 extends k99 {
                 f32Var.a(user, (CharSequence) this.e.get(i - 1), new z22(user, (byte) 1), z);
             }
             boolean containsKey = this.n.x.containsKey(w22.a(E));
-            xg2 xg2Var = f32Var.d;
-            if (xg2Var.getVisibility() != 0) {
-                xg2Var.setVisibility(0);
+            yg2 yg2Var = f32Var.d;
+            if (yg2Var.getVisibility() != 0) {
+                yg2Var.setVisibility(0);
             }
-            xg2Var.a(containsKey, false);
+            yg2Var.a(containsKey, false);
         }
     }
 
     @Override
-    public final na9 x(ViewGroup viewGroup, int i) {
+    public final ub9 x(ViewGroup viewGroup, int i) {
         View f32Var;
         Context context = this.c;
         if (i != 0) {
@@ -101,12 +101,12 @@ public final class c32 extends k99 {
                 f32Var.setTag(-33024);
             } else {
                 f32Var = new View(context);
-                f32Var.setLayoutParams(new z99(-1, gl.M(56.0f)));
+                f32Var.setLayoutParams(new gb9(-1, hl.M(56.0f)));
                 f32Var.setTag(-33024);
             }
         } else {
             f32Var = new f32(context, this.n.a);
         }
-        return new na9(f32Var);
+        return new ub9(f32Var);
     }
 }

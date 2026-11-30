@@ -1,46 +1,57 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import org.telegram.ui.p;
-public final class u48 implements TextWatcher {
-    public int a = -1;
-    public boolean b;
-    public int c;
-    public final p d;
+import android.graphics.Path;
+import java.util.ArrayList;
+public final class u48 {
+    private Path a = new Path();
+    public float b = -1.0f;
+    public final ArrayList c = new ArrayList();
 
-    public u48(p pVar) {
-        this.d = pVar;
-    }
-
-    @Override
-    public final void afterTextChanged(android.text.Editable r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u48.afterTextChanged(android.text.Editable):void");
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        boolean z = false;
-        if (i2 == 0 && i3 == 1) {
-            if (TextUtils.indexOf((CharSequence) this.d.f[1].getText(), '/') != -1) {
-                z = true;
+    public final void a(String str, float f) {
+        try {
+            ?? obj = new Object();
+            obj.a = new ArrayList();
+            obj.b = f * 1.0f;
+            String[] split = str.split(" ");
+            int i = 0;
+            while (i < split.length) {
+                char charAt = split[i].charAt(0);
+                if (charAt != 'C') {
+                    if (charAt != 'L') {
+                        if (charAt == 'M') {
+                            ?? obj2 = new Object();
+                            obj2.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
+                            i += 2;
+                            obj2.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
+                            obj.a.add(obj2);
+                        }
+                    } else {
+                        ?? obj3 = new Object();
+                        obj3.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
+                        i += 2;
+                        obj3.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
+                        obj.a.add(obj3);
+                    }
+                } else {
+                    ?? obj4 = new Object();
+                    obj4.c = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
+                    obj4.d = (Float.parseFloat(split[i + 2]) - 28.0f) * 0.293f;
+                    obj4.e = (Float.parseFloat(split[i + 3]) - 26.0f) * 0.293f;
+                    obj4.f = (Float.parseFloat(split[i + 4]) - 28.0f) * 0.293f;
+                    obj4.a = (Float.parseFloat(split[i + 5]) - 26.0f) * 0.293f;
+                    i += 6;
+                    obj4.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
+                    obj.a.add(obj4);
+                }
+                i++;
             }
-            this.b = z;
-            this.a = 1;
-        } else if (i2 == 1 && i3 == 0) {
-            if (charSequence.charAt(i) == '/' && i > 0) {
-                this.b = false;
-                this.a = 3;
-                this.c = i - 1;
-                return;
-            }
-            this.a = 2;
-        } else {
-            this.a = -1;
+            this.c.add(obj);
+        } catch (Exception e) {
+            ed4.g(e, true);
         }
     }
 
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void b(android.graphics.Canvas r20, android.graphics.Paint r21, float r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u48.b(android.graphics.Canvas, android.graphics.Paint, float):void");
     }
 }

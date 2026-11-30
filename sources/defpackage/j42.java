@@ -11,7 +11,7 @@ public final class j42 implements TextWatcher {
 
     @Override
     public final void afterTextChanged(Editable editable) {
-        this.a.h0();
+        this.a.i0();
     }
 
     @Override

@@ -3,7 +3,7 @@ package defpackage;
 import android.text.TextUtils;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
-public final class e42 implements zec {
+public final class e42 implements ggc {
     public final byte a;
     public final m42 b;
 
@@ -31,8 +31,8 @@ public final class e42 implements zec {
                         m42Var.I = walletuseraddress.public_key;
                     }
                     m42Var.w.a(m42Var.H, user);
-                    m42Var.h0();
-                    m42Var.X();
+                    m42Var.i0();
+                    m42Var.Y();
                     return;
                 }
                 return;
@@ -41,7 +41,7 @@ public final class e42 implements zec {
                 String str2 = (String) obj2;
                 if (!m42Var.L && wallettransaction != null) {
                     m42Var.h0 = wallettransaction.fee;
-                    m42Var.i0();
+                    m42Var.j0();
                     return;
                 }
                 return;

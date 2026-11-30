@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class a00 implements cib {
+public final class a00 implements jjb {
     public final byte a;
     public final Context b;
 
@@ -18,15 +18,15 @@ public final class a00 implements cib {
             case 0:
                 return i00.e(context);
             case 1:
-                return new sc3(context, new mb3());
+                return new vc3(context, new pb3());
             case 2:
-                return new xc3(context);
+                return new ad3(context);
             case 3:
-                return new sc3(context, new mb3());
+                return new vc3(context, new pb3());
             case 4:
-                return new ud3(context, new cdf((byte) 13));
+                return new xd3(context, new uef((byte) 13));
             default:
-                return ua3.d(context);
+                return xa3.d(context);
         }
     }
 }

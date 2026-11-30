@@ -17,10 +17,10 @@ public final class wl1 implements Runnable {
         cv1 cv1Var = this.b;
         switch (b) {
             case 0:
-                cv1Var.a9(i);
+                cv1Var.Z8(i);
                 return;
             case 1:
-                cv1Var.b9(i);
+                cv1Var.a9(i);
                 return;
             case 2:
                 cv1Var.getConnectionsManager().cancelRequest(i, true);
@@ -29,7 +29,7 @@ public final class wl1 implements Runnable {
                 this.b.I(this.c, 0, 0, 0, false, true);
                 return;
             case 4:
-                cv1Var.C8(i);
+                cv1Var.B8(i);
                 return;
             case 5:
                 cv1Var.getConnectionsManager().cancelRequest(i, true);
@@ -38,10 +38,10 @@ public final class wl1 implements Runnable {
                 cv1Var.getConnectionsManager().cancelRequest(i, true);
                 return;
             case 7:
-                cv1Var.B8(i);
+                cv1Var.A8(i);
                 return;
             case 8:
-                cv1Var.G9(i);
+                cv1Var.F9(i);
                 return;
             default:
                 cv1Var.getConnectionsManager().cancelRequest(i, true);

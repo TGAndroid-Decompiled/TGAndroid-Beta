@@ -1,8 +1,7 @@
 package defpackage;
-public interface ukc {
-    void a(int i);
-
-    void b(float f, int i, int i2);
-
-    void c(int i);
+public final class ukc implements iv7 {
+    @Override
+    public final mw2 a(mw2 mw2Var) {
+        return mw2Var;
+    }
 }

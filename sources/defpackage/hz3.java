@@ -1,87 +1,18 @@
 package defpackage;
 
-import android.text.InputFilter;
-import android.text.method.PasswordTransformationMethod;
-import android.text.method.TransformationMethod;
-import android.util.SparseArray;
-import android.widget.TextView;
-public final class hz3 extends sme {
-    public final TextView a;
-    public final wx3 b;
-    public boolean c = true;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class hz3 extends gz3 {
+    public final iz3 P;
 
-    public hz3(TextView textView) {
-        this.a = textView;
-        this.b = new wx3(textView);
+    public hz3(iz3 iz3Var, Context context, int i) {
+        super(iz3Var.s, context, i);
+        this.P = iz3Var;
     }
 
     @Override
-    public final InputFilter[] a(InputFilter[] inputFilterArr) {
-        if (!this.c) {
-            SparseArray sparseArray = new SparseArray(1);
-            for (int i = 0; i < inputFilterArr.length; i++) {
-                InputFilter inputFilter = inputFilterArr[i];
-                if (inputFilter instanceof wx3) {
-                    sparseArray.put(i, inputFilter);
-                }
-            }
-            if (sparseArray.size() == 0) {
-                return inputFilterArr;
-            }
-            int length = inputFilterArr.length;
-            InputFilter[] inputFilterArr2 = new InputFilter[inputFilterArr.length - sparseArray.size()];
-            int i2 = 0;
-            for (int i3 = 0; i3 < length; i3++) {
-                if (sparseArray.indexOfKey(i3) < 0) {
-                    inputFilterArr2[i2] = inputFilterArr[i3];
-                    i2++;
-                }
-            }
-            return inputFilterArr2;
-        }
-        int length2 = inputFilterArr.length;
-        int i4 = 0;
-        while (true) {
-            wx3 wx3Var = this.b;
-            if (i4 < length2) {
-                if (inputFilterArr[i4] == wx3Var) {
-                    return inputFilterArr;
-                }
-                i4++;
-            } else {
-                InputFilter[] inputFilterArr3 = new InputFilter[inputFilterArr.length + 1];
-                System.arraycopy(inputFilterArr, 0, inputFilterArr3, 0, length2);
-                inputFilterArr3[length2] = wx3Var;
-                return inputFilterArr3;
-            }
-        }
-    }
-
-    @Override
-    public final void b(boolean z) {
-        if (z) {
-            d();
-        }
-    }
-
-    @Override
-    public final void c(boolean z) {
-        this.c = z;
-        d();
-        TextView textView = this.a;
-        textView.setFilters(a(textView.getFilters()));
-    }
-
-    public final void d() {
-        TextView textView = this.a;
-        TransformationMethod transformationMethod = textView.getTransformationMethod();
-        if (this.c) {
-            if (!(transformationMethod instanceof oz3) && !(transformationMethod instanceof PasswordTransformationMethod)) {
-                transformationMethod = new oz3(transformationMethod);
-            }
-        } else if (transformationMethod instanceof oz3) {
-            transformationMethod = ((oz3) transformationMethod).a;
-        }
-        textView.setTransformationMethod(transformationMethod);
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        this.P.d(motionEvent);
+        return super.onTouchEvent(motionEvent);
     }
 }

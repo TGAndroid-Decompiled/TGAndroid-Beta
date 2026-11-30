@@ -1,23 +1,26 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class wo5 {
-    public final TLObject a;
-    public TLRPC.User b;
-    public final byte c;
-    public final boolean d;
-    public boolean e;
+import android.graphics.Bitmap;
+public abstract class wo5 {
+    public static final int[] a;
 
-    public wo5(int i, TLObject tLObject) {
-        boolean z;
-        this.a = tLObject;
-        this.c = i;
-        if ((tLObject instanceof TLRPC.User) && ((TLRPC.User) tLObject).self) {
-            z = true;
-        } else {
-            z = false;
+    static {
+        Bitmap.CompressFormat compressFormat;
+        int[] iArr = new int[Bitmap.CompressFormat.values().length];
+        a = iArr;
+        try {
+            iArr[Bitmap.CompressFormat.WEBP.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        this.d = z;
+        try {
+            int[] iArr2 = a;
+            compressFormat = Bitmap.CompressFormat.WEBP_LOSSY;
+            iArr2[compressFormat.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[Bitmap.CompressFormat.WEBP_LOSSLESS.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
     }
 }

@@ -11,69 +11,81 @@ import android.os.Build;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import java.util.HashSet;
-public final class ev1 extends FrameLayout implements b94, hqb {
+public final class ev1 extends FrameLayout implements d94, qrb {
     public final fm0 a;
     public final fm0 b;
     public ImageView c;
     public ImageView d;
-    public li2 e;
-    public kqb f;
+    public mi2 e;
+    public trb f;
     public float h;
     public int n;
     public jl0 r;
 
     public ev1(Context context) {
         super(context);
-        t43 t43Var = t43.h;
-        this.a = new fm0(0, this, t43Var, 320L, false);
-        this.b = new fm0(1, this, t43Var, 320L, true);
+        v43 v43Var = v43.h;
+        this.a = new fm0(0, this, v43Var, 320L, false);
+        this.b = new fm0(1, this, v43Var, 320L, true);
         this.h = 1.0f;
     }
 
-    public static ev1 c(ll0 ll0Var, mq1 mq1Var, kqb kqbVar, Context context) {
-        int i = pqb.Nl;
-        int v0 = pqb.v0(i, kqbVar);
+    public static ev1 c(ll0 ll0Var, mq1 mq1Var, trb trbVar, Context context) {
+        int i = xrb.Nl;
+        int v0 = xrb.v0(i, trbVar);
         ev1 ev1Var = new ev1(context);
-        ev1Var.f = kqbVar;
+        ev1Var.f = trbVar;
         ev1Var.setBlurredBackgroundDrawable(ll0Var.c(ev1Var, mq1Var, false));
         ev1Var.setIconColor(v0);
-        int M = gl.M(22.0f);
-        int p1 = pqb.p1(0.15f, v0);
-        int M2 = gl.M(6.0f);
-        hf0 W = pqb.W(M, p1, M2, M2, M2, M2);
-        jrb K = nrb.K(0.15f, i);
+        int M = hl.M(22.0f);
+        int p1 = xrb.p1(0.15f, v0);
+        int M2 = hl.M(6.0f);
+        hf0 W = xrb.W(M, p1, M2, M2, M2, M2);
+        rsb K = vsb.K(0.15f, i);
         ev1Var.setBackground(W);
-        nrb.j(ev1Var, W, null, K, kqbVar);
+        vsb.j(ev1Var, W, null, K, trbVar);
         return ev1Var;
     }
 
-    public static ev1 d(Context context, ll0 ll0Var, bl0 bl0Var, kqb kqbVar, int i, int i2) {
-        int i3 = pqb.Nl;
-        int v0 = pqb.v0(i3, kqbVar);
+    public static ev1 d(Context context, ll0 ll0Var, bl0 bl0Var, trb trbVar, int i, int i2) {
+        int i3 = xrb.Nl;
+        int v0 = xrb.v0(i3, trbVar);
         ev1 ev1Var = new ev1(context);
-        ev1Var.f = kqbVar;
+        ev1Var.f = trbVar;
         ev1Var.setBlurredBackgroundDrawable(ll0Var.c(ev1Var, bl0Var, false));
         ev1Var.f(i, i2);
         ev1Var.setIconColor(v0);
-        int M = gl.M(22.0f);
-        int p1 = pqb.p1(0.15f, v0);
-        int M2 = gl.M(6.0f);
-        hf0 W = pqb.W(M, p1, M2, M2, M2, M2);
-        jrb K = nrb.K(0.15f, i3);
+        int M = hl.M(22.0f);
+        int p1 = xrb.p1(0.15f, v0);
+        int M2 = hl.M(6.0f);
+        hf0 W = xrb.W(M, p1, M2, M2, M2, M2);
+        rsb K = vsb.K(0.15f, i3);
         ev1Var.setBackground(W);
-        nrb.j(ev1Var, W, null, K, kqbVar);
+        vsb.j(ev1Var, W, null, K, trbVar);
         return ev1Var;
+    }
+
+    @Override
+    public final void B(int i, float f, float f2, e94 e94Var) {
+        if (i == 0) {
+            a();
+            b();
+        }
+        if (i == 1) {
+            a();
+            b();
+        }
     }
 
     public final void a() {
         int i;
         float f = 1.0f - this.a.e;
-        float S1 = gl.S1(f / 2.0f, f, this.b.e);
+        float S1 = hl.S1(f / 2.0f, f, this.b.e);
         ImageView imageView = this.c;
         if (imageView != null) {
             imageView.setAlpha(S1);
-            this.c.setScaleX(gl.S1(0.4f, 1.0f, f));
-            this.c.setScaleY(gl.S1(0.4f, 1.0f, f) * this.h);
+            this.c.setScaleX(hl.S1(0.4f, 1.0f, f));
+            this.c.setScaleY(hl.S1(0.4f, 1.0f, f) * this.h);
             ImageView imageView2 = this.c;
             if (f > 0.0f) {
                 i = 0;
@@ -87,12 +99,12 @@ public final class ev1 extends FrameLayout implements b94, hqb {
     public final void b() {
         int i;
         float f = this.a.e;
-        float S1 = gl.S1(f / 2.0f, f, this.b.e);
+        float S1 = hl.S1(f / 2.0f, f, this.b.e);
         ImageView imageView = this.d;
         if (imageView != null) {
             imageView.setAlpha(S1);
-            this.d.setScaleX(gl.S1(0.4f, 1.0f, f));
-            this.d.setScaleY(gl.S1(0.4f, 1.0f, f));
+            this.d.setScaleX(hl.S1(0.4f, 1.0f, f));
+            this.d.setScaleY(hl.S1(0.4f, 1.0f, f));
             if (f > 0.0f) {
                 i = 0;
             } else {
@@ -129,7 +141,7 @@ public final class ev1 extends FrameLayout implements b94, hqb {
             ImageView imageView = new ImageView(getContext());
             this.c = imageView;
             imageView.setScaleType(ImageView.ScaleType.CENTER);
-            addView(this.c, que.e(i2, i2, 17));
+            addView(this.c, rwe.e(i2, i2, 17));
             a();
         }
         this.c.setImageResource(i);
@@ -143,8 +155,8 @@ public final class ev1 extends FrameLayout implements b94, hqb {
 
     public void setBlurredBackgroundDrawable(jl0 jl0Var) {
         this.r = jl0Var;
-        jl0Var.r(gl.M(6.0f));
-        this.r.s(gl.M(22.0f));
+        jl0Var.r(hl.M(6.0f));
+        this.r.s(hl.M(22.0f));
     }
 
     @Override
@@ -180,36 +192,24 @@ public final class ev1 extends FrameLayout implements b94, hqb {
     }
 
     @Override
-    public final void t(int i, float f, float f2, c94 c94Var) {
-        if (i == 0) {
-            a();
-            b();
-        }
-        if (i == 1) {
-            a();
-            b();
-        }
-    }
-
-    @Override
     public final void updateColors() {
         jl0 jl0Var = this.r;
         if (jl0Var != null) {
             jl0Var.updateColors();
             invalidate();
         }
-        int v0 = pqb.v0(pqb.Nl, this.f);
+        int v0 = xrb.v0(xrb.Nl, this.f);
         if (this.c != null && v0 != this.n) {
             setIconColor(v0);
         }
-        int M = gl.M(22.0f);
-        int p1 = pqb.p1(0.15f, v0);
+        int M = hl.M(22.0f);
+        int p1 = xrb.p1(0.15f, v0);
         if (getBackground() instanceof RippleDrawable) {
-            pqb.F1(getBackground(), p1, true);
+            xrb.F1(getBackground(), p1, true);
             return;
         }
-        int M2 = gl.M(6.0f);
-        setBackground(pqb.W(M, p1, M2, M2, M2, M2));
+        int M2 = hl.M(6.0f);
+        setBackground(xrb.W(M, p1, M2, M2, M2, M2));
     }
 
     @Override
@@ -217,6 +217,6 @@ public final class ev1 extends FrameLayout implements b94, hqb {
     }
 
     @Override
-    public final void v0(float f, int i) {
+    public final void X(float f, int i) {
     }
 }

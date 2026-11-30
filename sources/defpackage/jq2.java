@@ -1,26 +1,10 @@
 package defpackage;
-
-import android.util.SparseArray;
-public final class jq2 {
-    public static final jq2 a;
-    public static final jq2[] b;
-    jq2 EF0;
-
-    static {
-        Enum r0 = new Enum("NOT_SET", 0);
-        ?? r1 = new Enum("EVENT_OVERRIDE", 1);
-        a = r1;
-        b = new jq2[]{r0, r1};
-        SparseArray sparseArray = new SparseArray();
-        sparseArray.put(0, r0);
-        sparseArray.put(5, r1);
+public class jq2 extends RuntimeException {
+    public jq2(java.lang.String r5, android.os.Parcel r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jq2.<init>(java.lang.String, android.os.Parcel):void");
     }
 
-    public static jq2 valueOf(String str) {
-        return (jq2) Enum.valueOf(jq2.class, str);
-    }
-
-    public static jq2[] values() {
-        return (jq2[]) b.clone();
+    public jq2() {
+        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }
 }

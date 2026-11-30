@@ -14,8 +14,8 @@ public class mr extends ImageView {
     public mr(Context context) {
         super(context);
         this.b = new Path();
-        this.c = gl.M(5.0f);
-        this.d = gl.M(42.0f);
+        this.c = hl.M(5.0f);
+        this.d = hl.M(42.0f);
     }
 
     @Override

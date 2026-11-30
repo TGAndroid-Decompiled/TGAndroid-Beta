@@ -1,15 +1,25 @@
 package defpackage;
 
-import java.util.HashMap;
-public final class vib {
-    public final HashMap a = new HashMap();
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public interface vib {
+    boolean a();
 
-    public vib(String str) {
-        for (String str2 : str.split(";")) {
-            String[] split = str2.split(":");
-            if (split.length == 2) {
-                this.a.put(split[0].trim(), split[1].trim());
-            }
-        }
-    }
+    void d(TextWatcher textWatcher);
+
+    EditTextBoldCursor getEditField();
+
+    float getEditFieldBottomOffset();
+
+    Editable getEditText();
+
+    CharSequence getFieldText();
+
+    e getParentFragment();
+
+    int getVisibility();
+
+    void setFieldText(CharSequence charSequence);
 }

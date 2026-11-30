@@ -1,83 +1,110 @@
 package defpackage;
 
-import android.view.ViewPropertyAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.TextView;
-public final class zf4 extends kg5 {
-    public final kg4 E;
-    public final TextView r;
-    public final yf4 s;
-    public int w;
-    public final kl x;
-    public boolean y;
+public final class zf4 extends FrameLayout {
+    public final TextView a;
+    public final ImageView b;
+    public boolean c;
 
-    public zf4(defpackage.kg4 r12, android.content.Context r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zf4.<init>(kg4, android.content.Context):void");
-    }
-
-    public final void d(int i, boolean z) {
+    public zf4(Context context) {
+        super(context);
+        int i;
         int i2;
-        boolean z2;
+        int i3;
         float f;
-        kg4 kg4Var = this.E;
-        if (kg4Var.getUserConfig().p()) {
-            i2 = 2131750572;
+        float f2;
+        float f3;
+        float f4;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        vsb.X(textView, xrb.q6, null);
+        ls2.q(16.0f, 1, 2131751670, textView, null);
+        if (xd6.a0) {
+            i = 5;
         } else {
-            i2 = 2131750571;
+            i = 3;
         }
-        String M0 = sc6.M0(i2, null);
-        TextView textView = this.r;
-        textView.setText(M0);
-        int i3 = 0;
-        if (i < 0) {
-            z2 = true;
+        textView.setGravity(i);
+        if (xd6.a0) {
+            i3 = 16;
+            i2 = 0;
         } else {
-            z2 = false;
+            i2 = 16;
+            i3 = 0;
         }
-        if (!z2) {
-            int[] iArr = pqb.r8;
-            i3 = kg4Var.getThemedColor(iArr[i % iArr.length]);
+        textView.setPadding(i3, 0, i2, 0);
+        boolean z = xd6.a0;
+        if (z) {
+            f = 0.0f;
+        } else {
+            f = 64.0f;
         }
-        this.w = i3;
-        yf4 yf4Var = this.s;
-        if (!z2) {
-            yf4Var.setEmojiColor(i3);
+        if (z) {
+            f2 = 64.0f;
+        } else {
+            f2 = 0.0f;
         }
-        if (!z) {
-            this.x.a(this.w, true);
+        addView(textView, rwe.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        Drawable drawable = context.getResources().getDrawable(2131232578);
+        Drawable drawable2 = context.getResources().getDrawable(2131232579);
+        int i4 = xrb.Fi;
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        vsb.x(this, drawable, i4, null, mode);
+        vsb.x(this, drawable2, xrb.k7, null, mode);
+        imageView.setImageDrawable(new jn2(drawable, drawable2));
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        boolean z2 = xd6.a0;
+        int i5 = (z2 ? 5 : 3) | 16;
+        if (z2) {
+            f3 = 0.0f;
+        } else {
+            f3 = 16.0f;
         }
-        if (z2 != this.y) {
-            this.y = z2;
-            ViewPropertyAnimator animate = textView.animate();
-            float f2 = 0.0f;
-            if (z2) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            ViewPropertyAnimator duration = animate.alpha(f).setDuration(320L);
-            t43 t43Var = t43.h;
-            duration.setInterpolator(t43Var).start();
-            ViewPropertyAnimator animate2 = yf4Var.animate();
-            if (!z2) {
-                f2 = 1.0f;
-            }
-            animate2.alpha(f2).setDuration(320L).setInterpolator(t43Var).start();
+        if (z2) {
+            f4 = 16.0f;
+        } else {
+            f4 = 0.0f;
+        }
+        addView(imageView, rwe.d(32, 32.0f, i5, f3, 0.0f, f4, 0.0f));
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.c) {
+            TextView textView = this.a;
+            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), xrb.j0);
         }
     }
 
-    public final void e(CharSequence charSequence, boolean z) {
-        if (charSequence == null) {
-            charSequence = "";
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(45.0f), 1073741824));
+    }
+
+    @Override
+    public final void setEnabled(boolean z) {
+        float f;
+        super.setEnabled(z);
+        float f2 = 0.5f;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.5f;
         }
-        boolean z2 = false;
-        if (charSequence.length() > 12) {
-            charSequence = charSequence.subSequence(0, 12);
+        this.a.setAlpha(f);
+        if (z) {
+            f2 = 1.0f;
         }
-        yf4 yf4Var = this.s;
-        CharSequence m = yv3.m(charSequence, yf4Var.getPaint().getFontMetricsInt(), false, null, 0);
-        if (z && !sc6.a0) {
-            z2 = true;
-        }
-        yf4Var.c(m, z2, true);
+        this.b.setAlpha(f2);
     }
 }

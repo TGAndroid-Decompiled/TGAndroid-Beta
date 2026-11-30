@@ -1,3 +1,33 @@
 package defpackage;
-public abstract class ljf {
+public final class ljf extends aof {
+    private static final ljf zzb;
+    private int zzd;
+    private hcf zze;
+
+    static {
+        ?? aofVar = new aof();
+        zzb = aofVar;
+        aof.e(ljf.class, aofVar);
+    }
+
+    @Override
+    public final Object h(int i, aof aofVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new znf(zzb);
+                }
+                return new aof();
+            }
+            return new xpf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဉ\u0000", new Object[]{"zzd", "zze"});
+        }
+        return (byte) 1;
+    }
 }

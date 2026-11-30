@@ -216,10 +216,10 @@ abstract class CameraCapturer implements CameraVideoCapturer {
             if (asList.contains(this.cameraName)) {
                 return;
             }
-            kr5.i(b00.k(new StringBuilder("Camera name "), this.cameraName, " does not match any known camera device."));
+            wd6.i(b00.k(new StringBuilder("Camera name "), this.cameraName, " does not match any known camera device."));
             throw null;
         }
-        uj4.l("No cameras attached.");
+        oj4.i("No cameras attached.");
         throw null;
     }
 
@@ -228,7 +228,7 @@ abstract class CameraCapturer implements CameraVideoCapturer {
             return;
         }
         Logging.e("CameraCapturer", "Check is on camera thread failed.");
-        uj4.l("Not on camera thread.");
+        oj4.i("Not on camera thread.");
     }
 
     public void createSessionInternal(int i) {
@@ -298,9 +298,9 @@ abstract class CameraCapturer implements CameraVideoCapturer {
 
     @Override
     public void changeCaptureFormat(int i, int i2, int i3) {
-        StringBuilder p = ks2.p("changeCaptureFormat: ", i, "x", i2, "@");
-        p.append(i3);
-        Logging.d("CameraCapturer", p.toString());
+        StringBuilder o = ls2.o("changeCaptureFormat: ", i, "x", i2, "@");
+        o.append(i3);
+        Logging.d("CameraCapturer", o.toString());
         synchronized (this.stateLock) {
             stopCapture();
             startCapture(i, i2, i3);
@@ -375,9 +375,9 @@ abstract class CameraCapturer implements CameraVideoCapturer {
 
     @Override
     public void startCapture(int i, int i2, int i3) {
-        StringBuilder p = ks2.p("startCapture: ", i, "x", i2, "@");
-        p.append(i3);
-        Logging.d("CameraCapturer", p.toString());
+        StringBuilder o = ls2.o("startCapture: ", i, "x", i2, "@");
+        o.append(i3);
+        Logging.d("CameraCapturer", o.toString());
         if (this.applicationContext != null) {
             synchronized (this.stateLock) {
                 if (!this.sessionOpening && this.currentSession == null) {
@@ -393,7 +393,7 @@ abstract class CameraCapturer implements CameraVideoCapturer {
                 return;
             }
         }
-        uj4.l("CameraCapturer must be initialized before calling startCapture.");
+        oj4.i("CameraCapturer must be initialized before calling startCapture.");
     }
 
     @Override

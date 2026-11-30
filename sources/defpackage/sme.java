@@ -1,10 +1,6 @@
 package defpackage;
-
-import android.text.InputFilter;
 public abstract class sme {
-    public abstract InputFilter[] a(InputFilter[] inputFilterArr);
-
-    public abstract void b(boolean z);
-
-    public abstract void c(boolean z);
+    public static defpackage.zo4 a(android.content.Context r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sme.a(android.content.Context):zo4");
+    }
 }

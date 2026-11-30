@@ -8,8 +8,8 @@ public final class ns1 extends UndoView {
     public final byte k0 = 0;
     public final Object l0;
 
-    public ns1(cv1 cv1Var, Activity activity, cv1 cv1Var2, kqb kqbVar) {
-        super(activity, cv1Var2, true, kqbVar);
+    public ns1(cv1 cv1Var, Activity activity, cv1 cv1Var2, trb trbVar) {
+        super(activity, cv1Var2, true, trbVar);
         this.l0 = cv1Var;
     }
 
@@ -29,7 +29,7 @@ public final class ns1 extends UndoView {
         switch (this.k0) {
             case 1:
                 super.invalidate();
-                ((d85) this.l0).invalidate();
+                ((h95) this.l0).invalidate();
                 return;
             default:
                 super.invalidate();
@@ -45,7 +45,7 @@ public final class ns1 extends UndoView {
             case 0:
                 jr1 jr1Var = ((cv1) this.l0).m2;
                 if (jr1Var != null && (((i2 = jr1Var.U) == 1 || i2 == 3) && jr1Var.T)) {
-                    f = gl.M(jr1Var.getStyleHeight());
+                    f = hl.M(jr1Var.getStyleHeight());
                 } else {
                     f = 0.0f;
                 }
@@ -58,8 +58,8 @@ public final class ns1 extends UndoView {
         }
     }
 
-    public ns1(d85 d85Var, LaunchActivity launchActivity) {
+    public ns1(h95 h95Var, LaunchActivity launchActivity) {
         super(launchActivity);
-        this.l0 = d85Var;
+        this.l0 = h95Var;
     }
 }

@@ -18,16 +18,16 @@ public final class ky1 implements ViewTreeObserver.OnPreDrawListener {
 
     @Override
     public final boolean onPreDraw() {
-        paa paaVar;
+        vba vbaVar;
         wx1 wx1Var = this.a;
         wx1Var.getViewTreeObserver().removeOnPreDrawListener(this);
         ChatActivityEnterView chatActivityEnterView = this.d;
         ww1 ww1Var = chatActivityEnterView.R0;
-        if (chatActivityEnterView.F0 == wx1Var && (paaVar = chatActivityEnterView.q0) != null && paaVar.getVisibility() != 0) {
+        if (chatActivityEnterView.F0 == wx1Var && (vbaVar = chatActivityEnterView.q0) != null && vbaVar.getVisibility() != 0) {
             float left = (this.b - wx1Var.getLeft()) - chatActivityEnterView.I;
             float left2 = this.c - ww1Var.getLeft();
             ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(150L);
-            duration.setInterpolator(t43.f);
+            duration.setInterpolator(v43.f);
             duration.addUpdateListener(new jy1(this, left, left2, (byte) 0));
             duration.addListener(new v5(this, duration, (byte) 11));
             chatActivityEnterView.q0.setTag(duration);

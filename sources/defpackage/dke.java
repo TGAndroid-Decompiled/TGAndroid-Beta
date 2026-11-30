@@ -1,20 +1,38 @@
 package defpackage;
-public final class dke implements us7 {
-    public static final dke a = new Object();
-    public static final ob4 b = new ob4("inferenceCommonLogEvent", b00.n(mqb.q(yrd.class, new qqd(1))));
-    public static final ob4 c = new ob4("options", b00.n(mqb.q(yrd.class, new qqd(2))));
-    public static final ob4 d = new ob4("imageInfo", b00.n(mqb.q(yrd.class, new qqd(3))));
-    public static final ob4 e = new ob4("labelCount", b00.n(mqb.q(yrd.class, new qqd(4))));
-    public static final ob4 f = new ob4("highestConfidence", b00.n(mqb.q(yrd.class, new qqd(5))));
+public final class dke extends aof {
+    private static final dke zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
+    private dje zzi;
+    private int zzj;
+
+    static {
+        ?? aofVar = new aof();
+        zzb = aofVar;
+        aof.e(dke.class, aofVar);
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        e4f e4fVar = (e4f) obj;
-        vs7 vs7Var = (vs7) obj2;
-        vs7Var.a(b, e4fVar.a);
-        vs7Var.a(c, e4fVar.b);
-        vs7Var.a(d, e4fVar.c);
-        vs7Var.a(e, null);
-        vs7Var.a(f, null);
+    public final Object h(int i, aof aofVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new znf(zzb);
+                }
+                return new aof();
+            }
+            return new xpf(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003င\u0002\u0004င\u0003\u0005ဉ\u0004\u0006᠌\u0005", new Object[]{"zzd", "zze", "zzf", sh5.h, "zzg", "zzh", "zzi", "zzj", ak2.h});
+        }
+        return (byte) 1;
     }
 }

@@ -1,73 +1,51 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class vtb extends jw5 {
-    public static final long h = ex.a.objectFieldOffset(vtb.class.getDeclaredField("_state$volatile"));
-    private volatile int _state$volatile;
-    public final Thread e = Thread.currentThread();
-    public op3 f;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.FrameLayout;
+public final class vtb extends AnimatorListenerAdapter {
+    public final boolean a;
+    public final boolean b;
+    public final int c;
+    public final boolean d;
+    public final nub e;
 
-    public static void n(int i) {
-        throw new IllegalStateException(("Illegal state " + i).toString());
+    public vtb(nub nubVar, boolean z, int i, int i2, boolean z2) {
+        this.e = nubVar;
+        this.a = z;
+        this.b = i;
+        this.c = i2;
+        this.d = z2;
     }
 
     @Override
-    public final boolean k() {
-        return true;
-    }
-
-    @Override
-    public final void l(Throwable th) {
-        while (true) {
-            Unsafe unsafe = ex.a;
-            long j = h;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile != 0) {
-                if (intVolatile != 1 && intVolatile != 2 && intVolatile != 3) {
-                    n(intVolatile);
-                    throw null;
-                }
+    public final void onAnimationEnd(Animator animator) {
+        nub nubVar = this.e;
+        nubVar.t1 = null;
+        FrameLayout[] frameLayoutArr = nubVar.N0;
+        int i = this.c;
+        boolean z = this.b;
+        if (this.a) {
+            if (frameLayoutArr[z ? 1 : 0].getVisibility() == 0) {
+                frameLayoutArr[z ? 1 : 0].setAlpha(1.0f);
+                frameLayoutArr[z ? 1 : 0].setVisibility(4);
+            }
+        } else {
+            frameLayoutArr[i].setVisibility(4);
+        }
+        byte b = nubVar.b;
+        char c = 2;
+        if (b != 1 && b != 2) {
+            if (i == 1) {
+                frameLayoutArr[z ? 1 : 0].setAlpha(0.0f);
                 return;
             }
-            vtb vtbVar = this;
-            if (unsafe.compareAndSwapInt(vtbVar, h, intVolatile, 2)) {
-                vtbVar.e.interrupt();
-                unsafe.putIntVolatile(vtbVar, j, 3);
-                return;
-            }
-            this = vtbVar;
+            return;
         }
-    }
-
-    public final void m() {
-        vtb vtbVar;
-        while (true) {
-            Unsafe unsafe = ex.a;
-            long j = h;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile != 0) {
-                if (intVolatile != 2) {
-                    if (intVolatile == 3) {
-                        Thread.interrupted();
-                        return;
-                    } else {
-                        n(intVolatile);
-                        throw null;
-                    }
-                }
-                vtbVar = this;
-            } else {
-                vtbVar = this;
-                if (unsafe.compareAndSwapInt(vtbVar, j, intVolatile, 1)) {
-                    op3 op3Var = vtbVar.f;
-                    if (op3Var != null) {
-                        op3Var.dispose();
-                        return;
-                    }
-                    return;
-                }
-            }
-            this = vtbVar;
+        szc[] szcVarArr = nubVar.L0;
+        if (this.d) {
+            c = 0;
         }
+        szcVarArr[c].setVisibility(4);
     }
 }

@@ -8,8 +8,8 @@ public final class y12 extends FragmentContextView {
     public final FrameLayout X0;
     public final c22 Y0;
 
-    public y12(c22 c22Var, Context context, e eVar, FrameLayout frameLayout, kqb kqbVar, FrameLayout frameLayout2) {
-        super(context, eVar, frameLayout, false, kqbVar);
+    public y12(c22 c22Var, Context context, e eVar, FrameLayout frameLayout, trb trbVar, FrameLayout frameLayout2) {
+        super(context, eVar, frameLayout, false, trbVar);
         this.Y0 = c22Var;
         this.X0 = frameLayout2;
     }
@@ -17,12 +17,12 @@ public final class y12 extends FragmentContextView {
     @Override
     public final void setVisibility(int i) {
         boolean z;
-        gk3 gk3Var = this.Y0.y;
+        jk3 jk3Var = this.Y0.y;
         if (i == 0) {
             z = true;
         } else {
             z = false;
         }
-        gk3Var.j(this.X0, z, true);
+        jk3Var.j(this.X0, z, true);
     }
 }

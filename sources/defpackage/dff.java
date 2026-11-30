@@ -1,50 +1,35 @@
 package defpackage;
+public final class dff extends aof {
+    private static final dff zzb;
+    private int zzd;
+    private int zze = 0;
+    private Object zzf;
+    private long zzg;
 
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-public final class dff extends a15 {
+    static {
+        dff dffVar = new dff();
+        zzb = dffVar;
+        aof.e(dff.class, dffVar);
+    }
+
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final Object h(int i, aof aofVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new znf(zzb);
+                }
+                return new dff();
+            }
+            return new xpf(zzb, "\u0001\u0004\u0001\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001စ\u0000\u0002:\u0000\u00035\u0000\u00048\u0000", new Object[]{"zzf", "zze", "zzd", "zzg"});
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.fido.fido2.internal.regular.IFido2AppService");
-        if (queryLocalInterface instanceof dkf) {
-            return (dkf) queryLocalInterface;
-        }
-        return new dkf(iBinder, "com.google.android.gms.fido.fido2.internal.regular.IFido2AppService");
-    }
-
-    @Override
-    public final j94[] f() {
-        return new j94[]{pld.b, pld.a};
-    }
-
-    @Override
-    public final Bundle h() {
-        Bundle bundle = new Bundle();
-        bundle.putString("FIDO2_ACTION_START_SERVICE", "com.google.android.gms.fido.fido2.regular.START");
-        return bundle;
-    }
-
-    @Override
-    public final int i() {
-        return 13000000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.fido.fido2.internal.regular.IFido2AppService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.fido.fido2.regular.START";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+        return (byte) 1;
     }
 }

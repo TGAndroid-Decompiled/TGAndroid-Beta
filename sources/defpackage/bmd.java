@@ -1,140 +1,102 @@
 package defpackage;
 
-import j$.lang.Iterable$CC;
-import j$.util.Collection;
-import j$.util.Spliterator;
-import j$.util.Spliterators;
-import j$.util.stream.Stream;
-import java.io.Serializable;
-import java.util.AbstractCollection;
-import java.util.Arrays;
-import java.util.Spliterator;
-import java.util.function.Consumer;
-import java.util.function.IntFunction;
-import java.util.function.Predicate;
-import java.util.stream.Stream;
-public abstract class bmd extends AbstractCollection implements Serializable, Collection {
-    public static final Object[] a = new Object[0];
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Log;
+public final class bmd extends c4 {
+    public static final Parcelable.Creator<bmd> CREATOR = new rid((byte) 24);
+    public final und a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    @Override
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
+    public bmd(und undVar, int i, int i2, int i3) {
+        this.a = undVar;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 
-    @Override
-    public final boolean addAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void clear() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void forEach(Consumer consumer) {
-        Iterable$CC.$default$forEach(this, consumer);
-    }
-
-    public abstract int h(Object[] objArr);
-
-    public int i() {
-        throw new UnsupportedOperationException();
-    }
-
-    public int j() {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract smd k();
-
-    public abstract boolean l();
-
-    public Object[] m() {
-        return null;
-    }
-
-    @Override
-    public final Stream parallelStream() {
-        return Stream.Wrapper.convert(parallelStream());
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean removeAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean removeIf(Predicate predicate) {
-        return Collection.CC.$default$removeIf(this, predicate);
-    }
-
-    @Override
-    public final boolean retainAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final Spliterator spliterator() {
-        return Spliterator.Wrapper.convert(spliterator());
-    }
-
-    @Override
-    public final java.util.stream.Stream stream() {
-        return Stream.Wrapper.convert(stream());
-    }
-
-    @Override
-    public final Object[] toArray(Object[] objArr) {
-        objArr.getClass();
-        int size = size();
-        int length = objArr.length;
-        if (length < size) {
-            Object[] m = m();
-            if (m == null) {
-                if (length != 0) {
-                    objArr = Arrays.copyOf(objArr, 0);
+    public final void b(qg1 qg1Var) {
+        und undVar = this.a;
+        int i = this.b;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        Log.w("ChannelEventParcelable", "Unknown type: " + i);
+                        return;
+                    }
+                    qg1Var.d(undVar);
+                    return;
                 }
-                objArr = Arrays.copyOf(objArr, size);
-            } else {
-                return Arrays.copyOfRange(m, j(), i(), objArr.getClass());
+                qg1Var.c(undVar);
+                return;
             }
-        } else if (length > size) {
-            objArr[size] = null;
+            qg1Var.b(undVar);
+            return;
         }
-        h(objArr);
-        return objArr;
+        qg1Var.a(undVar);
+    }
+
+    public final String toString() {
+        String str;
+        String str2;
+        String valueOf = String.valueOf(this.a);
+        int i = this.b;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        str = Integer.toString(i);
+                    } else {
+                        str = "OUTPUT_CLOSED";
+                    }
+                } else {
+                    str = "INPUT_CLOSED";
+                }
+            } else {
+                str = "CHANNEL_CLOSED";
+            }
+        } else {
+            str = "CHANNEL_OPENED";
+        }
+        int i2 = this.c;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 != 2) {
+                    if (i2 != 3) {
+                        str2 = Integer.toString(i2);
+                    } else {
+                        str2 = "CLOSE_REASON_LOCAL_CLOSE";
+                    }
+                } else {
+                    str2 = "CLOSE_REASON_REMOTE_CLOSE";
+                }
+            } else {
+                str2 = "CLOSE_REASON_DISCONNECTED";
+            }
+        } else {
+            str2 = "CLOSE_REASON_NORMAL";
+        }
+        StringBuilder m = irb.m("ChannelEventParcelable[, channel=", valueOf, ", type=", str, ", closeReason=");
+        m.append(str2);
+        m.append(", appErrorCode=");
+        m.append(this.d);
+        m.append("]");
+        return m.toString();
     }
 
     @Override
-    public final j$.util.stream.Stream parallelStream() {
-        return Collection.CC.$default$parallelStream(this);
-    }
-
-    @Override
-    public final j$.util.Spliterator spliterator() {
-        return Spliterators.spliterator(this, 1296);
-    }
-
-    @Override
-    public final j$.util.stream.Stream stream() {
-        return Collection.CC.$default$stream(this);
-    }
-
-    @Override
-    public final Object[] toArray() {
-        return toArray(a);
-    }
-
-    @Override
-    public final Object[] toArray(IntFunction intFunction) {
-        Object[] array;
-        array = toArray((Object[]) intFunction.apply(0));
-        return array;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.k(parcel, 2, this.a, i);
+        u2f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        u2f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        u2f.q(parcel, 5, 4);
+        parcel.writeInt(this.d);
+        u2f.s(parcel, r);
     }
 }

@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.ArrayList;
-public abstract class j71 extends ka {
+public abstract class j71 extends la {
     public final byte d;
     public final ArrayList e = new ArrayList();
 

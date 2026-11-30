@@ -1,47 +1,19 @@
 package defpackage;
 
-import android.content.Context;
-import com.google.android.gms.tasks.Task;
-import java.util.HashMap;
-public final class g5f {
-    public static fpf j;
-    public static final sdd k;
-    public final String a;
-    public final String b;
-    public final n4f c;
-    public final xla d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
-
-    static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        k = new sdd(objArr);
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+public abstract class g5f {
+    public static int a(hof hofVar) {
+        hofVar.getClass();
+        return Math.max(1, (int) Math.ceil(0.5f * hl.p)) + (((int) Math.ceil(1.9f * hl.p)) << 1);
     }
 
-    public g5f(Context context, xla xlaVar, n4f n4fVar, String str) {
-        int i;
-        this.a = context.getPackageName();
-        this.b = rn2.a(context);
-        this.d = xlaVar;
-        this.c = n4fVar;
-        w6f.p();
-        this.g = str;
-        wj6.v();
-        this.e = wj6.G(new bi7(this, (byte) 5));
-        wj6.v();
-        xlaVar.getClass();
-        this.f = wj6.G(new w4f(xlaVar, (byte) 0));
-        sdd sddVar = k;
-        if (sddVar.containsKey(str)) {
-            i = ft3.d(context, (String) sddVar.get(str), false);
-        } else {
-            i = -1;
-        }
-        this.h = i;
+    public static void b(Canvas canvas, Bitmap bitmap, int i, float f, float f2, int i2, int i3, Paint paint) {
+        int min = Math.min(i, bitmap.getWidth());
+        int i4 = (int) f;
+        int i5 = (int) f2;
+        canvas.drawBitmap(bitmap, new Rect(0, i2, min, i2 + i3), new Rect(i4, i5, min + i4, i3 + i5), paint);
     }
 }

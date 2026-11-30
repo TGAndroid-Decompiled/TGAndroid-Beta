@@ -1,6 +1,18 @@
 package defpackage;
-public abstract class tnb {
-    public static final o31 a = new o31((zj2) null, false);
-    public static final o31 b = new o31((zj2) null, true);
-    public static final o31 c = new o31(zj2.d, false);
+public final class tnb {
+    public hd9 a;
+    public boolean b;
+    public l94[] c;
+    public char d;
+
+    public final pbd a() {
+        boolean z;
+        if (this.a != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        r0f.a("execute parameter required", z);
+        return new pbd(this, this.c, this.b, this.d);
+    }
 }

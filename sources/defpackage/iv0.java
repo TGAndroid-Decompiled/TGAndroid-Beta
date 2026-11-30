@@ -34,28 +34,28 @@ public final class iv0 implements TextView.OnEditorActionListener {
                 boolean[] zArr = (boolean[]) obj4;
                 if (!zArr[0]) {
                     zArr[0] = true;
-                    ((JsPromptResult) obj3).confirm(((hu3) obj2).getText().toString());
-                    ((hd) obj).dismiss();
+                    ((JsPromptResult) obj3).confirm(((lu3) obj2).getText().toString());
+                    ((id) obj).dismiss();
                 }
                 return true;
             default:
-                vv8 vv8Var = (vv8) obj4;
+                ex8 ex8Var = (ex8) obj4;
                 if (i != 6) {
                     return false;
                 }
-                String obj5 = vv8Var.getText().toString();
+                String obj5 = ex8Var.getText().toString();
                 if (obj5.length() > 0 && obj5.length() <= 12) {
-                    ((gfc) obj3).a(obj5);
-                    hd hdVar = ((hd[]) obj2)[0];
-                    if (hdVar != null) {
-                        hdVar.dismiss();
+                    ((ngc) obj3).a(obj5);
+                    id idVar = ((id[]) obj2)[0];
+                    if (idVar != null) {
+                        idVar.dismiss();
                     }
                     View view = (View) obj;
                     if (view != null) {
                         view.requestFocus();
                     }
                 } else {
-                    gl.A3(vv8Var);
+                    hl.A3(ex8Var);
                 }
                 return true;
         }

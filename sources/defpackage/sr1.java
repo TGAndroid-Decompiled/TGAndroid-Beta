@@ -32,7 +32,7 @@ public final class sr1 extends FrameLayout {
                     if (imageView2 != null && imageView2.getVisibility() != 8) {
                         i5 += 48;
                     }
-                    ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).leftMargin = gl.M(i5);
+                    ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).leftMargin = hl.M(i5);
                 }
                 super.measureChildWithMargins(view, i, i2, i3, i4);
                 return;
@@ -61,7 +61,7 @@ public final class sr1 extends FrameLayout {
         switch (this.a) {
             case 0:
                 super.setVisibility(i);
-                vnf vnfVar = this.b.yd;
+                npf npfVar = this.b.Bd;
                 boolean z2 = false;
                 if (i == 0) {
                     z = true;
@@ -71,7 +71,7 @@ public final class sr1 extends FrameLayout {
                 if (getMeasuredWidth() > 0) {
                     z2 = true;
                 }
-                vnfVar.s(2, z, z2);
+                npfVar.s(2, z, z2);
                 return;
             default:
                 super.setVisibility(i);

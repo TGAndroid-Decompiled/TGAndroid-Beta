@@ -1,20 +1,21 @@
 package defpackage;
-public final class o83 extends jx2 {
-    public x83 a;
-    public int b;
-    public Object c;
-    public final x83 d;
-    public int e;
+public final class o83 extends lx2 {
+    public Object a;
+    public a93 b;
+    public fq2 c;
+    public Object d;
+    public final a93 e;
+    public int f;
 
-    public o83(x83 x83Var, jx2 jx2Var) {
-        super(jx2Var);
-        this.d = x83Var;
+    public o83(a93 a93Var, lx2 lx2Var) {
+        super(lx2Var);
+        this.e = a93Var;
     }
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.f(this);
+        this.d = obj;
+        this.f |= Integer.MIN_VALUE;
+        return this.e.d(null, this);
     }
 }

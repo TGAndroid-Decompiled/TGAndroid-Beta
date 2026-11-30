@@ -1,5 +1,5 @@
 package defpackage;
-public final class x11 implements at3 {
+public final class x11 implements et3 {
     public final byte a;
     public final a21 b;
     public final yt2 c;
@@ -11,7 +11,7 @@ public final class x11 implements at3 {
     }
 
     @Override
-    public final void a(hsa hsaVar, float f, float f2) {
+    public final void a(pta ptaVar, float f, float f2) {
         byte b = this.a;
         a21 a21Var = this.b;
         yt2 yt2Var = this.c;

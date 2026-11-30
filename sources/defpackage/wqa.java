@@ -1,291 +1,257 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.SpannableStringBuilder;
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-public final class wqa extends SpannableStringBuilder {
-    public final Class a;
-    public final ArrayList b;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Rect;
+import android.os.Build;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+public final class wqa extends FrameLayout implements qrb {
+    public final trb a;
+    public final in b;
+    public final in c;
+    public final in d;
+    public final cz0 e;
+    public int f;
+    public int h;
+    public ngc n;
+    public vqa r;
+    public CharSequence s;
+    public float w;
+    public float x;
+    public ValueAnimator y;
 
-    public wqa(Class cls, CharSequence charSequence) {
-        super(charSequence);
-        this.b = new ArrayList();
-        cze.a(cls, "watcherClass cannot be null");
-        this.a = cls;
+    public wqa(Context context, trb trbVar) {
+        super(context);
+        this.h = Integer.MIN_VALUE;
+        this.x = -1.0f;
+        this.a = trbVar;
+        in inVar = new in(context, true, true, true);
+        this.b = inVar;
+        v43 v43Var = v43.h;
+        inVar.b(0.3f, 220L, v43Var);
+        inVar.setTextSize(hl.M(13.0f));
+        int i = xrb.y6;
+        vsb.U(inVar, i, trbVar);
+        inVar.setGravity(3);
+        inVar.setEmojiCacheType(19);
+        inVar.setEmojiColor(-1);
+        inVar.setImportantForAccessibility(2);
+        addView(inVar, rwe.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
+        in inVar2 = new in(context, false, true, true);
+        this.c = inVar2;
+        inVar2.b(0.3f, 220L, v43Var);
+        inVar2.setTextSize(hl.M(13.0f));
+        inVar2.setGravity(17);
+        vsb.U(inVar2, xrb.I6, trbVar);
+        inVar2.setEmojiColor(-1);
+        inVar2.setEmojiCacheType(19);
+        inVar2.setImportantForAccessibility(2);
+        addView(inVar2, rwe.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
+        in inVar3 = new in(context, true, true, true);
+        this.d = inVar3;
+        inVar3.b(0.3f, 220L, v43Var);
+        inVar3.setTextSize(hl.M(13.0f));
+        inVar3.setGravity(5);
+        inVar3.setTextColor(xrb.v0(i, trbVar));
+        inVar3.setEmojiColor(-1);
+        inVar3.setEmojiCacheType(19);
+        inVar3.setImportantForAccessibility(2);
+        addView(inVar3, rwe.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
+        cz0 cz0Var = new cz0(context, false, trbVar, (byte) 2);
+        this.e = cz0Var;
+        cz0Var.setReportChanges(true);
+        cz0Var.setDelegate(new eb9(this, (byte) 12));
+        addView(cz0Var, rwe.d(-1, 38.0f, 55, 6.0f, 30.0f, 6.0f, 0.0f));
     }
 
-    public final void a() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                ((vqa) arrayList.get(i)).b.incrementAndGet();
-                i++;
-            } else {
-                return;
-            }
-        }
-    }
-
-    @Override
-    public final Editable append(CharSequence charSequence) {
-        super.append(charSequence);
-        return this;
-    }
-
-    public final void b() {
-        e();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                ((vqa) arrayList.get(i)).onTextChanged(this, 0, length(), length());
-                i++;
-            } else {
-                return;
-            }
-        }
-    }
-
-    public final vqa c(Object obj) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                vqa vqaVar = (vqa) arrayList.get(i);
-                if (vqaVar.a == obj) {
-                    return vqaVar;
+    public static int[] a(int[] iArr, int i) {
+        boolean z = false;
+        int i2 = 0;
+        for (int i3 : iArr) {
+            if (i3 <= i) {
+                i2++;
+                if (i3 == i) {
+                    z = true;
                 }
-                i++;
+            }
+        }
+        if (!z) {
+            i2++;
+        }
+        if (i2 == iArr.length) {
+            return iArr;
+        }
+        int[] iArr2 = new int[i2];
+        int i4 = 0;
+        for (int i5 : iArr) {
+            if (i5 <= i) {
+                iArr2[i4] = i5;
+                i4++;
+            }
+        }
+        if (!z) {
+            iArr2[i4] = i;
+        }
+        return iArr2;
+    }
+
+    public final float b(int i) {
+        int i2;
+        vqa vqaVar = this.r;
+        if (vqaVar.c != null) {
+            int i3 = 1;
+            while (true) {
+                vqa vqaVar2 = this.r;
+                int[] iArr = vqaVar2.c;
+                if (i3 < iArr.length) {
+                    int i4 = iArr[i3 - 1];
+                    int i5 = iArr[i3];
+                    if (i >= i4 && i <= i5) {
+                        return (1.0f / (iArr.length - 1)) * ((Math.round(((i - i4) / (i5 - i4)) * vqaVar2.d) / this.r.d) + i2);
+                    }
+                    i3++;
+                } else {
+                    vqaVar = vqaVar2;
+                    break;
+                }
+            }
+        }
+        return Utilities.l((i - vqaVar.b()) / (this.r.a() - this.r.b()));
+    }
+
+    public final int c(int i) {
+        if (this.r.c != null) {
+            int i2 = 1;
+            while (true) {
+                int[] iArr = this.r.c;
+                if (i2 >= iArr.length) {
+                    break;
+                }
+                int i3 = i2 - 1;
+                int i4 = iArr[i3];
+                int i5 = iArr[i2];
+                if (i >= i4 && i <= i5) {
+                    return i3;
+                }
+                i2++;
+            }
+        }
+        return i;
+    }
+
+    public final void d(int i, vqa vqaVar, ngc ngcVar) {
+        this.f = i;
+        this.r = vqaVar;
+        this.n = ngcVar;
+        this.e.e(false, b(i));
+        e(i, false);
+    }
+
+    public final void e(int i, boolean z) {
+        int i2;
+        float f;
+        vqa vqaVar = this.r;
+        if (vqaVar != null && vqaVar.e != null) {
+            in inVar = this.b;
+            inVar.a();
+            in inVar2 = this.d;
+            inVar2.a();
+            in inVar3 = this.c;
+            inVar3.a();
+            inVar3.c((CharSequence) this.r.e.g(0, Integer.valueOf(i)), z, true);
+            inVar.c((CharSequence) this.r.e.g(-1, Integer.valueOf(this.r.b())), z, true);
+            inVar2.c((CharSequence) this.r.e.g(1, Integer.valueOf(this.r.a())), z, true);
+            if (i >= this.r.a()) {
+                i2 = xrb.I6;
             } else {
-                return null;
+                i2 = xrb.y6;
             }
-        }
-    }
-
-    public final boolean d(Object obj) {
-        if (obj != null) {
-            if (this.a == obj.getClass()) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final Editable delete(int i, int i2) {
-        super.delete(i, i2);
-        return this;
-    }
-
-    public final void e() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                ((vqa) arrayList.get(i)).b.decrementAndGet();
-                i++;
+            inVar2.c.v(xrb.v0(i2, this.a), z);
+            inVar2.invalidate();
+            if (i >= this.r.a()) {
+                f = 1.0f;
             } else {
-                return;
+                f = 0.0f;
+            }
+            if (Math.abs(this.x - f) >= 0.01f) {
+                ValueAnimator valueAnimator = this.y;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    this.y = null;
+                }
+                this.x = f;
+                if (z) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(this.w, f);
+                    this.y = ofFloat;
+                    ofFloat.addUpdateListener(new opa(this, (byte) 1));
+                    this.y.addListener(new t7(this, f, (byte) 7));
+                    this.y.setDuration(240L);
+                    this.y.start();
+                    return;
+                }
+                ColorMatrix colorMatrix = new ColorMatrix();
+                this.w = f;
+                colorMatrix.setSaturation(f);
+                if (xrb.I.o()) {
+                    hl.h(colorMatrix, (1.0f - this.w) * (-0.3f));
+                }
+                inVar2.setEmojiColorFilter(new ColorMatrixColorFilter(colorMatrix));
             }
         }
     }
 
     @Override
-    public final int getSpanEnd(Object obj) {
-        vqa c;
-        if (d(obj) && (c = c(obj)) != null) {
-            obj = c;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(75.0f), 1073741824));
+        if (Build.VERSION.SDK_INT >= 29) {
+            setSystemGestureExclusionRects(Arrays.asList(new Rect(0, 0, hl.M(80.0f), getMeasuredHeight()), new Rect(getMeasuredWidth() - hl.M(80.0f), 0, getMeasuredWidth(), getMeasuredHeight())));
         }
-        return super.getSpanEnd(obj);
+    }
+
+    public void setLabel(CharSequence charSequence) {
+        this.s = charSequence;
+    }
+
+    public void setMinValueAllowed(int i) {
+        this.h = i;
+        if (this.f < i) {
+            this.f = i;
+        }
+        if (this.r == null) {
+            return;
+        }
+        this.e.setMinProgress(b(i));
+        e(this.f, false);
+        invalidate();
     }
 
     @Override
-    public final int getSpanFlags(Object obj) {
-        vqa c;
-        if (d(obj) && (c = c(obj)) != null) {
-            obj = c;
-        }
-        return super.getSpanFlags(obj);
-    }
-
-    @Override
-    public final int getSpanStart(Object obj) {
-        vqa c;
-        if (d(obj) && (c = c(obj)) != null) {
-            obj = c;
-        }
-        return super.getSpanStart(obj);
-    }
-
-    @Override
-    public final Object[] getSpans(int i, int i2, Class cls) {
-        if (this.a == cls) {
-            vqa[] vqaVarArr = (vqa[]) super.getSpans(i, i2, vqa.class);
-            Object[] objArr = (Object[]) Array.newInstance(cls, vqaVarArr.length);
-            for (int i3 = 0; i3 < vqaVarArr.length; i3++) {
-                objArr[i3] = vqaVarArr[i3].a;
+    public final void updateColors() {
+        in inVar;
+        int i;
+        try {
+            vqa vqaVar = this.r;
+            if (vqaVar != null && (inVar = this.d) != null) {
+                if (this.f >= vqaVar.a()) {
+                    i = xrb.I6;
+                } else {
+                    i = xrb.y6;
+                }
+                inVar.c.v(xrb.v0(i, this.a), false);
+                inVar.invalidate();
             }
-            return objArr;
-        }
-        return super.getSpans(i, i2, cls);
-    }
-
-    @Override
-    public final Editable insert(int i, CharSequence charSequence) {
-        super.insert(i, charSequence);
-        return this;
-    }
-
-    @Override
-    public final int nextSpanTransition(int i, int i2, Class cls) {
-        return super.nextSpanTransition(i, i2, (cls == null || this.a == cls) ? vqa.class : vqa.class);
-    }
-
-    @Override
-    public final void removeSpan(Object obj) {
-        vqa vqaVar;
-        if (d(obj)) {
-            vqaVar = c(obj);
-            if (vqaVar != null) {
-                obj = vqaVar;
-            }
-        } else {
-            vqaVar = null;
-        }
-        super.removeSpan(obj);
-        if (vqaVar != null) {
-            this.b.remove(vqaVar);
+        } catch (Exception e) {
+            ed4.g(e, true);
         }
     }
 
     @Override
-    public final SpannableStringBuilder replace(int i, int i2, CharSequence charSequence) {
-        a();
-        super.replace(i, i2, charSequence);
-        e();
-        return this;
-    }
-
-    @Override
-    public final void setSpan(Object obj, int i, int i2, int i3) {
-        if (d(obj)) {
-            vqa vqaVar = new vqa(obj);
-            this.b.add(vqaVar);
-            obj = vqaVar;
-        }
-        super.setSpan(obj, i, i2, i3);
-    }
-
-    @Override
-    public final CharSequence subSequence(int i, int i2) {
-        return new wqa(this.a, this, i, i2);
-    }
-
-    @Override
-    public final SpannableStringBuilder append(CharSequence charSequence) {
-        super.append(charSequence);
-        return this;
-    }
-
-    @Override
-    public final SpannableStringBuilder delete(int i, int i2) {
-        super.delete(i, i2);
-        return this;
-    }
-
-    @Override
-    public final SpannableStringBuilder insert(int i, CharSequence charSequence) {
-        super.insert(i, charSequence);
-        return this;
-    }
-
-    @Override
-    public final Appendable append(CharSequence charSequence) {
-        super.append(charSequence);
-        return this;
-    }
-
-    @Override
-    public final Editable insert(int i, CharSequence charSequence, int i2, int i3) {
-        super.insert(i, charSequence, i2, i3);
-        return this;
-    }
-
-    @Override
-    public final Editable append(char c) {
-        super.append(c);
-        return this;
-    }
-
-    @Override
-    public final SpannableStringBuilder insert(int i, CharSequence charSequence, int i2, int i3) {
-        super.insert(i, charSequence, i2, i3);
-        return this;
-    }
-
-    @Override
-    public final SpannableStringBuilder append(char c) {
-        super.append(c);
-        return this;
-    }
-
-    @Override
-    public final Appendable append(char c) {
-        super.append(c);
-        return this;
-    }
-
-    @Override
-    public final Editable append(CharSequence charSequence, int i, int i2) {
-        super.append(charSequence, i, i2);
-        return this;
-    }
-
-    @Override
-    public final SpannableStringBuilder append(CharSequence charSequence, int i, int i2) {
-        super.append(charSequence, i, i2);
-        return this;
-    }
-
-    @Override
-    public final Editable replace(int i, int i2, CharSequence charSequence, int i3, int i4) {
-        replace(i, i2, charSequence, i3, i4);
-        return this;
-    }
-
-    @Override
-    public final Appendable append(CharSequence charSequence, int i, int i2) {
-        super.append(charSequence, i, i2);
-        return this;
-    }
-
-    @Override
-    public final Editable replace(int i, int i2, CharSequence charSequence) {
-        replace(i, i2, charSequence);
-        return this;
-    }
-
-    @Override
-    public final SpannableStringBuilder append(CharSequence charSequence, Object obj, int i) {
-        super.append(charSequence, obj, i);
-        return this;
-    }
-
-    @Override
-    public final SpannableStringBuilder replace(int i, int i2, CharSequence charSequence, int i3, int i4) {
-        a();
-        super.replace(i, i2, charSequence, i3, i4);
-        e();
-        return this;
-    }
-
-    public wqa(Class cls, wqa wqaVar, int i, int i2) {
-        super(wqaVar, i, i2);
-        this.b = new ArrayList();
-        cze.a(cls, "watcherClass cannot be null");
-        this.a = cls;
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

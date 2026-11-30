@@ -1,57 +1,87 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PasskeysActivity;
-public final class a76 implements zec {
-    public final byte a;
-    public final h76 b;
-    public final String c;
+import android.view.View;
+public final class a76 {
+    public fs2 a;
+    public int b;
+    public int c;
+    public boolean d;
+    public boolean e;
 
-    public a76(h76 h76Var, String str, byte b) {
-        this.a = b;
-        this.b = h76Var;
-        this.c = str;
+    public final void a() {
+        int j;
+        boolean z = this.d;
+        fs2 fs2Var = this.a;
+        if (z) {
+            j = fs2Var.f();
+        } else {
+            j = fs2Var.j();
+        }
+        this.c = j;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        String str = this.c;
-        h76 h76Var = this.b;
-        switch (b) {
-            case 0:
-                TL_account.Passkeys passkeys = (TL_account.Passkeys) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                h76Var.c();
-                if (passkeys != null) {
-                    h76Var.u(new PasskeysActivity(passkeys.passkeys), false);
-                    if ("create".equalsIgnoreCase(str)) {
-                        h76Var.x("addPasskeyRow");
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                s55 s55Var = (s55) obj;
-                String str2 = (String) obj2;
-                h76Var.c();
-                if (s55Var == null) {
-                    if (str2 == null) {
-                        str2 = sc6.M0(2131742614, null);
-                    }
-                    e31.c0(str2);
-                    return;
-                }
-                e S = LaunchActivity.S();
-                if (S != null && S.getContext() != null) {
-                    x55.D(S.getContext(), h76Var.b, s55Var, null, S.getResourceProvider(), null, new z66(h76Var, str, (byte) 1));
-                    return;
-                }
-                return;
+    public final void b(int i, View view) {
+        int k;
+        fs2 fs2Var = this.a;
+        int i2 = 0;
+        if (Integer.MIN_VALUE == fs2Var.a) {
+            k = 0;
+        } else {
+            k = fs2Var.k() - fs2Var.a;
         }
+        if (k >= 0) {
+            boolean z = this.d;
+            fs2 fs2Var2 = this.a;
+            if (z) {
+                int a = fs2Var2.a(view);
+                fs2 fs2Var3 = this.a;
+                if (Integer.MIN_VALUE != fs2Var3.a) {
+                    i2 = fs2Var3.k() - fs2Var3.a;
+                }
+                this.c = i2 + a;
+            } else {
+                this.c = fs2Var2.d(view);
+            }
+            this.b = i;
+            return;
+        }
+        this.b = i;
+        boolean z2 = this.d;
+        fs2 fs2Var4 = this.a;
+        if (z2) {
+            int f = (fs2Var4.f() - k) - this.a.a(view);
+            this.c = this.a.f() - f;
+            if (f > 0) {
+                int b = this.c - this.a.b(view);
+                int j = this.a.j();
+                int min = b - (Math.min(this.a.d(view) - j, 0) + j);
+                if (min < 0) {
+                    this.c = Math.min(f, -min) + this.c;
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        int d = fs2Var4.d(view);
+        int j2 = d - this.a.j();
+        this.c = d;
+        if (j2 > 0) {
+            int f2 = (this.a.f() - Math.min(0, (this.a.f() - k) - this.a.a(view))) - (this.a.b(view) + d);
+            if (f2 < 0) {
+                this.c -= Math.min(j2, -f2);
+            }
+        }
+    }
+
+    public final void c() {
+        this.b = -1;
+        this.c = Integer.MIN_VALUE;
+        this.d = false;
+        this.e = false;
+    }
+
+    public final String toString() {
+        return "AnchorInfo{mPosition=" + this.b + ", mCoordinate=" + this.c + ", mLayoutFromEnd=" + this.d + ", mValid=" + this.e + '}';
     }
 }

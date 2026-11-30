@@ -1,23 +1,32 @@
 package defpackage;
-public final class egf extends imf {
+public final class egf extends aof {
     private static final egf zzb;
     private int zzd;
-    private boolean zze;
-    private boolean zzf;
-    private boolean zzg;
-    private boolean zzh;
-    private int zzi;
-    private int zzj;
-    private boolean zzk;
+    private int zze;
+    private int zzf;
+    private dof zzg;
+    private dof zzh;
+    private iof zzi;
+    private iof zzj;
+    private int zzk;
 
     static {
-        ?? imfVar = new imf();
-        zzb = imfVar;
-        imf.e(egf.class, imfVar);
+        egf egfVar = new egf();
+        zzb = egfVar;
+        aof.e(egf.class, egfVar);
+    }
+
+    public egf() {
+        bof bofVar = bof.d;
+        this.zzg = bofVar;
+        this.zzh = bofVar;
+        wpf wpfVar = wpf.d;
+        this.zzi = wpfVar;
+        this.zzj = wpfVar;
     }
 
     @Override
-    public final Object h(int i, imf imfVar) {
+    public final Object h(int i, aof aofVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -28,12 +37,11 @@ public final class egf extends imf {
                         }
                         return zzb;
                     }
-                    return new hmf(zzb);
+                    return new znf(zzb);
                 }
-                return new imf();
+                return new egf();
             }
-            w6f w6fVar = w6f.w;
-            return new fof(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001\u0003ဇ\u0002\u0004ဇ\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007ဇ\u0006", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi", w6fVar, "zzj", w6fVar, "zzk"});
+            return new xpf(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0004\u0000\u0001င\u0000\u0002᠌\u0001\u0003\u0016\u0004\u0016\u0005\u001a\u0006\u001a\u0007᠌\u0002", new Object[]{"zzd", "zze", "zzf", obf.s, "zzg", "zzh", "zzi", "zzj", "zzk", ak2.r});
         }
         return (byte) 1;
     }

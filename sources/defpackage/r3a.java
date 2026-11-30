@@ -1,50 +1,51 @@
 package defpackage;
 
-import android.view.View;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
-public final class r3a implements Runnable {
-    public final byte a;
-    public final u3a b;
-    public final Integer c;
+import java.util.ArrayList;
+public final class r3a extends yo {
+    public final byte c;
+    public final f5a d;
 
-    public r3a(u3a u3aVar, Integer num, byte b) {
-        this.a = b;
-        this.b = u3aVar;
-        this.c = num;
+    public r3a(f5a f5aVar, byte b) {
+        this.c = b;
+        this.d = f5aVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        u3a u3aVar = this.b;
+    public final int i(int i) {
+        int i2;
+        byte b = this.c;
+        f5a f5aVar = this.d;
         switch (b) {
             case 0:
-                u3aVar.d(this.c);
-                return;
-            default:
-                Integer num = this.c;
-                if (num != null) {
-                    try {
-                        u3aVar.Q.performHapticFeedback(0, 1);
-                    } catch (Exception unused) {
+                if (f5aVar.x0.indexOfKey(i) < 0 && f5aVar.A0.indexOfKey(i) < 0 && i != f5aVar.f && i != f5aVar.E && i != f5aVar.n && i != f5aVar.h && i != f5aVar.w && i != f5aVar.a && i != f5aVar.y) {
+                    if ((i >= f5aVar.F && i < f5aVar.G) || f5aVar.R) {
+                        return 8;
                     }
-                    n2a n2aVar = (n2a) u3aVar;
-                    y3a y3aVar = n2aVar.T.e;
-                    List list = y3a.b2;
-                    y3aVar.k();
-                    TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-                    View view = n2aVar.R;
-                    long j = ((h3a) view).e.documentId;
-                    tL_emojiStatus.document_id = j;
-                    y3aVar.o(view, Long.valueOf(j), ((h3a) n2aVar.R).e.document, n2aVar.S, num);
-                    if (n2aVar.S == null) {
-                        ot6.d0(y3aVar.W).F1(tL_emojiStatus);
-                        return;
-                    }
-                    return;
+                    return 5;
                 }
-                return;
+                return f5aVar.s0.J;
+            default:
+                p4a p4aVar = f5aVar.r0;
+                int d = p4aVar.d(i);
+                if (d == 6) {
+                    return f5aVar.s0.J;
+                }
+                if (d == 5) {
+                    return 8;
+                }
+                f5a f5aVar2 = p4aVar.s;
+                if (f5aVar2.a0 == 14) {
+                    ArrayList arrayList = f5aVar2.D1;
+                    if (arrayList != null && i >= (i2 = p4aVar.c) && i - i2 < arrayList.size()) {
+                        return 8;
+                    }
+                } else {
+                    int i3 = p4aVar.c;
+                    if (i > i3 && (i - i3) - 1 < f5aVar2.E1.size()) {
+                        return 8;
+                    }
+                }
+                return 5;
         }
     }
 }

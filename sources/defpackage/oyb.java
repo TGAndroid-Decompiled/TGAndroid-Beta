@@ -1,42 +1,34 @@
 package defpackage;
-public enum oyb extends izb {
+public enum oyb extends p0c {
     public oyb() {
-        super("DoctypeName", 52);
+        super("ScriptDataEscapedDash", 22);
     }
 
     @Override
-    public final void c(swb swbVar, kk1 kk1Var) {
-        jwb jwbVar = swbVar.m;
-        if (kk1Var.o()) {
-            jwbVar.e.append(kk1Var.e());
+    public final void c(zxb zxbVar, kk1 kk1Var) {
+        if (kk1Var.j()) {
+            zxbVar.l(this);
+            zxbVar.c = p0c.a;
             return;
         }
         char d = kk1Var.d();
+        nyb nybVar = p0c.L;
         if (d != 0) {
-            if (d != ' ') {
-                dxb dxbVar = izb.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                            jwbVar.e.append(d);
-                            return;
-                        }
-                    } else {
-                        swbVar.l(this);
-                        swbVar.j();
-                        swbVar.c = dxbVar;
-                        return;
-                    }
-                } else {
-                    swbVar.j();
-                    swbVar.c = dxbVar;
+            if (d != '-') {
+                if (d != '<') {
+                    zxbVar.f(d);
+                    zxbVar.c = nybVar;
                     return;
                 }
+                zxbVar.c = p0c.O;
+                return;
             }
-            swbVar.c = izb.r0;
+            zxbVar.f(d);
+            zxbVar.c = p0c.N;
             return;
         }
-        swbVar.m(this);
-        jwbVar.e.append((char) 65533);
+        zxbVar.m(this);
+        zxbVar.f((char) 65533);
+        zxbVar.c = nybVar;
     }
 }

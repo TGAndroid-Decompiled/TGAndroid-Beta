@@ -1,18 +1,21 @@
 package defpackage;
-public final class kl7 {
-    public final int a;
-    public final boolean b;
-    public final int c;
-    public final int d;
-    public final int[] e;
-    public final int f;
+public final class kl7 extends lx2 {
+    public Object a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public final ml7 e;
+    public int f;
 
-    public kl7(int i, int i2, int i3, int i4, boolean z, int[] iArr) {
-        this.a = i;
-        this.b = z;
-        this.c = i2;
-        this.d = i3;
-        this.e = iArr;
-        this.f = i4;
+    public kl7(ml7 ml7Var, kx2 kx2Var) {
+        super(kx2Var);
+        this.e = ml7Var;
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.f |= Integer.MIN_VALUE;
+        return this.e.c(null, this);
     }
 }

@@ -1,16 +1,17 @@
 package defpackage;
+public final class uje implements cu7 {
+    public static final uje a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class uje implements IInterface {
-    public final IBinder a;
-
-    public uje(IBinder iBinder) {
-        this.a = iBinder;
+    static {
+        irb.z(irb.q(mrd.class, new hpd(1)));
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

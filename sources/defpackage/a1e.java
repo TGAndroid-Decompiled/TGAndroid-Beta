@@ -1,51 +1,17 @@
 package defpackage;
+public final class a1e implements cu7 {
+    public static final a1e a = new Object();
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.os.IInterface;
-public final class a1e implements ServiceConnection {
-    public final int a;
-    public final hg0 b;
-
-    public a1e(hg0 hg0Var, int i) {
-        this.b = hg0Var;
-        this.a = i;
+    static {
+        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
     @Override
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        vcd vcdVar;
-        hg0 hg0Var = this.b;
-        if (iBinder == null) {
-            hg0Var.z();
-            return;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
-        synchronized (hg0Var.m) {
-            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IGmsServiceBroker");
-            if (queryLocalInterface != null && (queryLocalInterface instanceof vcd)) {
-                vcdVar = (vcd) queryLocalInterface;
-            } else {
-                vcdVar = new vcd(iBinder);
-            }
-            hg0Var.n = vcdVar;
-        }
-        hg0 hg0Var2 = this.b;
-        int i = this.a;
-        sde sdeVar = new sde(hg0Var2, 0, null);
-        fjd fjdVar = hg0Var2.k;
-        fjdVar.sendMessage(fjdVar.obtainMessage(7, i, -1, sdeVar));
-    }
-
-    @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-        hg0 hg0Var = this.b;
-        synchronized (hg0Var.m) {
-            hg0Var.n = null;
-        }
-        hg0 hg0Var2 = this.b;
-        int i = this.a;
-        fjd fjdVar = hg0Var2.k;
-        fjdVar.sendMessage(fjdVar.obtainMessage(6, i, 1));
+        throw new ClassCastException();
     }
 }

@@ -1,6 +1,4 @@
 package defpackage;
-public interface r1f {
-    boolean zza(Class cls);
-
-    g4f zzb(Class cls);
+public abstract class r1f {
+    public static final int a = 56;
 }

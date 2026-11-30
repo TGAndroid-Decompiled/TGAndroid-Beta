@@ -1,168 +1,224 @@
 package defpackage;
 
-import android.util.LongSparseArray;
-import java.nio.ByteBuffer;
-import java.util.List;
-public final class n47 implements jv9 {
-    public final gy8 a;
-    public final gy8 b;
-    public final vn4 c = new vn4((byte) 1, false);
-    public final ba3 d = new ba3(1, 0);
-    public final LongSparseArray e = new LongSparseArray();
-    public final int f;
-    public byte[] h;
-    public long n;
-    public boolean r;
-    public boolean s;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.view.animation.DecelerateInterpolator;
+public class n47 extends Drawable {
+    public final Paint a;
+    public final Paint b;
+    public boolean c;
+    public long d;
+    public float e;
+    public float f;
+    public int g;
+    public boolean h;
+    public final DecelerateInterpolator i;
+    public int j;
+    public int k;
+    public boolean l;
+    public float m;
+    public boolean n;
+    public int o;
 
-    public n47(gy8 gy8Var, gy8 gy8Var2, ip4 ip4Var) {
-        int i;
-        this.a = gy8Var;
-        this.b = gy8Var2;
-        int i2 = ip4Var.v;
-        if (i2 != -1) {
-            i = i2 + 2;
+    public n47() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        this.h = true;
+        this.i = new DecelerateInterpolator();
+        this.o = 255;
+        paint.setStrokeWidth(hl.M(2.0f));
+        paint2.setStrokeWidth(hl.p * 1.66f);
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        paint2.setStyle(Paint.Style.STROKE);
+        this.m = 1.0f;
+    }
+
+    public final void a(boolean z, float f) {
+        this.d = 0L;
+        float f2 = this.f;
+        if (f2 == 1.0f) {
+            this.c = true;
+        } else if (f2 == 0.0f) {
+            this.c = false;
+        }
+        this.d = 0L;
+        if (z) {
+            if (f2 < f) {
+                this.g = (int) (f2 * 200.0f);
+            } else {
+                this.g = (int) ((1.0f - f2) * 200.0f);
+            }
+            this.d = SystemClock.elapsedRealtime();
+            this.e = f;
         } else {
-            i = 18;
+            this.f = f;
+            this.e = f;
         }
-        this.f = i;
-        this.n = -9223372036854775807L;
+        invalidateSelf();
     }
 
     @Override
-    public final int a() {
-        return this.a.a();
-    }
-
-    @Override
-    public final void g() {
-        this.a.g();
-        if (!this.r) {
-            this.b.g();
-        }
-    }
-
-    @Override
-    public final int i(vn4 vn4Var, ba3 ba3Var, int i) {
-        byte[] bArr;
-        boolean z;
+    public final void draw(Canvas canvas) {
+        int i;
+        float abs;
+        float M;
+        float abs2;
+        float abs3;
         int i2;
-        int i3;
-        int i4 = this.a.i(vn4Var, ba3Var, i);
-        if (i4 == -4 && !ba3Var.isEndOfStream() && (i & 4) == 0) {
-            boolean z2 = true;
-            if ((i & 1) == 0 && !this.r) {
-                long j = ba3Var.e;
-                boolean z3 = this.s;
-                byte[] bArr2 = null;
-                LongSparseArray longSparseArray = this.e;
-                if (!z3) {
-                    while (true) {
-                        ba3 ba3Var2 = this.d;
-                        ba3Var2.clear();
-                        gy8 gy8Var = this.b;
-                        vn4 vn4Var2 = this.c;
-                        int i5 = gy8Var.i(vn4Var2, ba3Var2, 0);
-                        if (i5 == -3) {
-                            break;
-                        } else if (i5 != -5) {
-                            if (ba3Var2.isEndOfStream()) {
-                                this.s = z2;
-                                break;
-                            }
-                            long j2 = ba3Var2.e;
-                            long j3 = this.n;
-                            if (j3 != -9223372036854775807L && j2 < j3) {
-                                this.r = z2;
-                                longSparseArray.clear();
-                                this.h = bArr2;
-                            }
-                            this.n = j2;
-                            ByteBuffer byteBuffer = ba3Var2.c;
-                            if (!this.r && byteBuffer != null) {
-                                ba3Var2.d();
-                                ip4 ip4Var = (ip4) vn4Var2.c;
-                                if (ip4Var != null) {
-                                    List list = ip4Var.w;
-                                    z = z2;
-                                    i2 = 0;
-                                    for (int i6 = 0; i6 < list.size(); i6++) {
-                                        i2 += ((byte[]) list.get(i6)).length;
-                                    }
-                                } else {
-                                    z = z2;
-                                    i2 = 0;
-                                }
-                                byte[] bArr3 = new byte[byteBuffer.remaining() + i2];
-                                if (ip4Var != null) {
-                                    List list2 = ip4Var.w;
-                                    i3 = 0;
-                                    for (int i7 = 0; i7 < list2.size(); i7++) {
-                                        byte[] bArr4 = (byte[]) list2.get(i7);
-                                        System.arraycopy(bArr4, 0, bArr3, i3, bArr4.length);
-                                        i3 += bArr4.length;
-                                    }
-                                } else {
-                                    i3 = 0;
-                                }
-                                byteBuffer.get(bArr3, i3, byteBuffer.remaining());
-                                longSparseArray.put(j2, bArr3);
-                                while (longSparseArray.size() > this.f) {
-                                    longSparseArray.removeAt(0);
-                                }
-                            } else {
-                                z = z2;
-                            }
-                            if (j2 > j) {
-                                break;
-                            }
-                            z2 = z;
-                            bArr2 = null;
-                        }
-                    }
-                }
-                long j4 = ba3Var.e;
-                int size = longSparseArray.size() - 1;
-                while (true) {
-                    if (size >= 0) {
-                        if (longSparseArray.keyAt(size) <= j4) {
-                            bArr = (byte[]) longSparseArray.valueAt(size);
-                            break;
-                        }
-                        size--;
+        float f;
+        float f2;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = this.d;
+        long j2 = elapsedRealtime - j;
+        float f3 = this.f;
+        float f4 = this.e;
+        if (f3 != f4) {
+            if (j != 0) {
+                int i3 = (int) (this.g + j2);
+                this.g = i3;
+                if (i3 >= 200) {
+                    this.f = f4;
+                } else {
+                    int i4 = (f3 > f4 ? 1 : (f3 == f4 ? 0 : -1));
+                    DecelerateInterpolator decelerateInterpolator = this.i;
+                    float f5 = i3 / 200.0f;
+                    if (i4 < 0) {
+                        this.f = decelerateInterpolator.getInterpolation(f5) * this.e;
                     } else {
-                        bArr = null;
-                        break;
+                        this.f = 1.0f - decelerateInterpolator.getInterpolation(f5);
                     }
-                }
-                if (bArr != null) {
-                    this.h = bArr;
-                }
-                byte[] bArr5 = this.h;
-                if (bArr5 != null) {
-                    int length = bArr5.length;
-                    ByteBuffer byteBuffer2 = ba3Var.f;
-                    if (byteBuffer2 != null && byteBuffer2.capacity() >= length) {
-                        ba3Var.f.clear();
-                    } else {
-                        ba3Var.f = ByteBuffer.allocate(length);
-                    }
-                    ba3Var.f.put(bArr5);
-                    ba3Var.addFlag(268435456);
-                    return i4;
                 }
             }
+            invalidateSelf();
         }
-        return i4;
+        float f6 = this.m;
+        if (f6 < 1.0f) {
+            float f7 = (((float) j2) / 200.0f) + f6;
+            this.m = f7;
+            if (f7 > 1.0f) {
+                this.m = 1.0f;
+            }
+            invalidateSelf();
+        }
+        this.d = elapsedRealtime;
+        canvas.save();
+        canvas.translate(((hl.M(24.0f) / 2) - hl.M(9.0f)) - (hl.M(1.0f) * this.f), hl.M(24.0f) / 2);
+        int i5 = this.j;
+        if (i5 == 0) {
+            i5 = xrb.w0(null, xrb.v8, false);
+        }
+        int i6 = this.k;
+        if (i6 == 0) {
+            i6 = xrb.w0(null, xrb.s8, false);
+        }
+        boolean z = this.h;
+        float f8 = this.f;
+        boolean z2 = this.c;
+        Paint paint = this.a;
+        if (z) {
+            if (z2) {
+                i2 = -180;
+            } else {
+                i2 = 180;
+            }
+            canvas.rotate(f8 * i2, hl.M(9.0f), 0.0f);
+            paint.setColor(i5);
+            paint.setAlpha(this.o);
+            if (this.l) {
+                f = se4.A(1.0f, this.f, paint.getStrokeWidth() / 2.0f, hl.M(0.5f) * this.f);
+            } else {
+                f = 0.0f;
+            }
+            float M2 = (hl.M(18.0f) - (hl.M(3.0f) * this.f)) - 0.0f;
+            if (this.l) {
+                f2 = (1.0f - this.f) * (paint.getStrokeWidth() / 2.0f);
+            } else {
+                f2 = 0.0f;
+            }
+            canvas.drawLine(f, 0.0f, M2 - f2, 0.0f, paint);
+            abs = ((1.0f - Math.abs(this.f)) * hl.M(5.0f)) - (Math.abs(this.f) * hl.M(0.5f));
+            M = hl.M(18.0f) - (Math.abs(this.f) * hl.M(2.5f));
+            abs2 = (Math.abs(this.f) * hl.M(2.0f)) + hl.M(5.0f);
+            abs3 = Math.abs(this.f) * hl.M(7.5f);
+            if (this.l) {
+                abs3 = se4.A(1.0f, this.f, paint.getStrokeWidth() / 2.0f, abs3);
+                float M3 = (hl.M(0.5f) * this.f) + abs;
+                M -= ((1.0f - this.f) * (paint.getStrokeWidth() / 2.0f)) + (hl.M(0.5f) * this.f);
+                abs2 -= hl.M(0.25f) * this.f;
+                abs = (hl.M(0.25f) * this.f) + M3;
+            }
+        } else {
+            if (z2) {
+                i = -225;
+            } else {
+                i = 135;
+            }
+            canvas.rotate(f8 * i, hl.M(9.0f), 0.0f);
+            if (this.n) {
+                paint.setColor(i5);
+                paint.setAlpha(this.o);
+                canvas.drawLine((hl.M(1.0f) * this.f) + ((1.0f - Math.abs(this.f)) * hl.O(2.0f)), 0.0f, ((hl.M(17.0f) * this.f) + ((1.0f - this.f) * hl.O(16.0f))) - 0.0f, 0.0f, paint);
+                abs = ((1.0f - Math.abs(this.f)) * hl.O(5.0f)) - (Math.abs(this.f) * hl.O(0.5f));
+                M = (Math.abs(this.f) * hl.O(9.0f)) + ((1.0f - Math.abs(this.f)) * hl.O(16.0f));
+                abs2 = (Math.abs(this.f) * hl.O(3.0f)) + hl.O(5.0f);
+                abs3 = (Math.abs(this.f) * hl.O(7.0f)) + hl.O(2.0f);
+            } else {
+                int w0 = xrb.w0(null, xrb.y8, false);
+                hl.S0(this.f, 1.0f, i6, xrb.w0(null, xrb.w8, false));
+                paint.setColor(hl.S0(this.f, 1.0f, i5, w0));
+                paint.setAlpha(this.o);
+                canvas.drawLine(this.f * hl.M(1.0f), 0.0f, (hl.M(18.0f) - (hl.M(1.0f) * this.f)) - 0.0f, 0.0f, paint);
+                abs = ((1.0f - Math.abs(this.f)) * hl.M(5.0f)) - (Math.abs(this.f) * hl.M(0.5f));
+                M = hl.M(18.0f) - (Math.abs(this.f) * hl.M(9.0f));
+                abs2 = (Math.abs(this.f) * hl.M(3.0f)) + hl.M(5.0f);
+                abs3 = Math.abs(this.f) * hl.M(9.0f);
+            }
+        }
+        float f9 = abs3;
+        float f10 = abs2;
+        float f11 = abs;
+        float f12 = M;
+        if (this.n) {
+            canvas.drawLine(f9, -f10, f12, -f11, paint);
+            canvas.drawLine(f9, f10, f12, f11, paint);
+        } else {
+            canvas.drawLine(f9, -f10, f12 - 0.0f, -f11, paint);
+            canvas.drawLine(f9, f10, f12, f11, paint);
+        }
+        canvas.restore();
     }
 
     @Override
-    public final boolean k() {
-        return this.a.k();
+    public final int getIntrinsicHeight() {
+        return hl.M(24.0f);
     }
 
     @Override
-    public final int o(long j) {
-        return this.a.o(j);
+    public final int getIntrinsicWidth() {
+        return hl.M(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        if (this.o != i) {
+            this.o = i;
+            this.a.setAlpha(i);
+            this.b.setAlpha(i);
+            invalidateSelf();
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

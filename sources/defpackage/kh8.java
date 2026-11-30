@@ -1,13 +1,10 @@
 package defpackage;
 
-import android.media.MediaRouter;
-public final class kh8 {
-    public final MediaRouter.RouteInfo a;
-    public final String b;
-    public iw6 c;
+import android.view.TextureView;
+public interface kh8 {
+    TextureView R();
 
-    public kh8(MediaRouter.RouteInfo routeInfo, String str) {
-        this.a = routeInfo;
-        this.b = str;
-    }
+    void b0(a77 a77Var);
+
+    void n(a77 a77Var);
 }

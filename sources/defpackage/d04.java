@@ -1,60 +1,57 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class d04 extends FrameLayout {
-    public final boolean a;
-    public final x24 b;
+import android.view.MotionEvent;
+public final class d04 extends ra9 {
+    public boolean f3;
+    public boolean g3;
+    public final a34 h3;
 
-    public d04(x24 x24Var, Context context, boolean z) {
-        super(context);
-        this.b = x24Var;
-        this.a = z;
+    public d04(a34 a34Var, Context context) {
+        super(context, null);
+        this.h3 = a34Var;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        x24 x24Var = this.b;
-        k04 k04Var = x24Var.C0;
-        f04 f04Var = x24Var.E0;
-        j04 j04Var = x24Var.H0;
-        if (!this.a && (view == f04Var || view == j04Var)) {
-            canvas.save();
-            float y = k04Var.getY() + k04Var.getMeasuredHeight() + 1.0f;
-            if (view == f04Var) {
-                y = Math.max(y, j04Var.getY() + j04Var.getMeasuredHeight() + 1.0f);
-            }
-            canvas.clipRect(0.0f, y - (gl.M(16.0f) * x24Var.a.e), getMeasuredWidth(), getMeasuredHeight());
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.restore();
-            return drawChild;
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        cx2 e = cx2.e();
+        a34 a34Var = this.h3;
+        boolean h = e.h(motionEvent, a34Var.i0, a34Var.h2, this.o2);
+        if (!super.onInterceptTouchEvent(motionEvent) && !h) {
+            return false;
         }
-        return super.drawChild(canvas, view, j);
+        return true;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        x24 x24Var = this.b;
-        x24Var.L0 = true;
-        x24Var.Y();
-        q04 q04Var = x24Var.U0;
-        if (q04Var != null) {
-            q04Var.a();
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        a34 a34Var = this.h3;
+        if (a34Var.r0 && a34Var.o0.H > 1) {
+            this.f3 = true;
+            a34Var.j0.g1(0, 0);
+            a34Var.p0.setVisibility(0);
+            a34Var.q0.k(0, 0);
+            a34Var.r0 = false;
+            this.f3 = false;
+        }
+        super.onLayout(z, i, i2, i3, i4);
+        a34Var.k(true);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        if (!this.g3) {
+            this.h3.o0.f();
+            this.g3 = true;
         }
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        x24 x24Var = this.b;
-        x24Var.L0 = false;
-        x24Var.Y();
-        q04 q04Var = x24Var.U0;
-        if (q04Var != null) {
-            q04Var.a();
+    public final void requestLayout() {
+        if (this.f3) {
+            return;
         }
+        super.requestLayout();
     }
 }

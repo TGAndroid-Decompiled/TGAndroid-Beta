@@ -1,23 +1,32 @@
 package defpackage;
+public final class k3e extends f4e {
+    public final int d;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class k3e extends c4 {
-    public static final Parcelable.Creator<k3e> CREATOR = new exd((byte) 25);
-    public final int a;
-    public final String b;
-
-    public k3e(int i, String str) {
-        this.a = i;
-        this.b = str;
+    public k3e(int i, byte[] bArr) {
+        super(bArr);
+        f4e.k(0, i, bArr.length);
+        this.d = i;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        a1f.l(parcel, 3, this.b);
-        a1f.s(parcel, r);
+    public final byte h(int i) {
+        int i2 = this.d;
+        if (((i2 - (i + 1)) | i) < 0) {
+            if (i < 0) {
+                throw new ArrayIndexOutOfBoundsException(jl9.j(i, "Index < 0: "));
+            }
+            throw new ArrayIndexOutOfBoundsException(b00.h(i, i2, "Index > length: ", ", "));
+        }
+        return this.b[i];
+    }
+
+    @Override
+    public final byte i(int i) {
+        return this.b[i];
+    }
+
+    @Override
+    public final int j() {
+        return this.d;
     }
 }

@@ -1,12 +1,8 @@
 package defpackage;
+public interface jsd {
+    public static final int D = 0;
 
-import java.io.IOException;
-public final class jsd extends IOException {
-    public static jsd a() {
-        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
-    }
-
-    public static jsd b() {
-        return new IOException("Failed to parse the message.");
+    static {
+        wrd.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", kte.PURCHASES_UPDATED_ACTION, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", kte.LOCAL_PURCHASES_UPDATED_ACTION, "com.android.vending.billing.ALTERNATIVE_BILLING", kte.ALTERNATIVE_BILLING_ACTION}, null);
     }
 }

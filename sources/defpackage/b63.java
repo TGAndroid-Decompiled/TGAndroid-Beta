@@ -1,24 +1,29 @@
 package defpackage;
-public final class b63 {
-    public final q29 a;
-    public final boolean b;
 
-    public b63(q29 q29Var, boolean z) {
-        this.a = q29Var;
-        this.b = z;
+import android.os.StrictMode;
+import java.util.Locale;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.atomic.AtomicLong;
+public final class b63 implements ThreadFactory {
+    public static final ThreadFactory e = Executors.defaultThreadFactory();
+    public final AtomicLong a = new AtomicLong();
+    public final String b;
+    public final byte c;
+    public final StrictMode.ThreadPolicy d;
+
+    public b63(String str, int i, StrictMode.ThreadPolicy threadPolicy) {
+        this.b = str;
+        this.c = i;
+        this.d = threadPolicy;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof b63) {
-            b63 b63Var = (b63) obj;
-            if (b63Var.a.equals(this.a) && b63Var.b == this.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Boolean.valueOf(this.b).hashCode();
+    @Override
+    public final Thread newThread(Runnable runnable) {
+        Thread newThread = e.newThread(new mv2(this, runnable, (byte) 24));
+        Locale locale = Locale.ROOT;
+        long andIncrement = this.a.getAndIncrement();
+        newThread.setName(this.b + " Thread #" + andIncrement);
+        return newThread;
     }
 }

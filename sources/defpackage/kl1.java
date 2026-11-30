@@ -20,18 +20,18 @@ public final class kl1 implements Runnable {
         String str;
         int i2;
         int i3;
-        ec2 ec2Var;
-        y57 messageObject;
+        fc2 fc2Var;
+        a77 messageObject;
         byte b = this.a;
         boolean z = this.c;
         cv1 cv1Var = this.b;
         switch (b) {
             case 0:
                 cv1Var.e = cv1Var.getMessagesController().M0(Long.valueOf(cv1Var.e.id));
-                if (cv1Var.Y7()) {
+                if (cv1Var.X7()) {
                     TLRPC.Chat chat = cv1Var.e;
-                    if (chat.in_news || !fd2.r0(chat)) {
-                        cv1Var.tb = false;
+                    if (chat.in_news || !gd2.r0(chat)) {
+                        cv1Var.ub = false;
                         if (z && !cv1Var.e.in_news) {
                             cv1Var.O4(true, false, true);
                             return;
@@ -79,8 +79,8 @@ public final class kl1 implements Runnable {
                     int childCount = yq1Var.getChildCount();
                     for (int i4 = 0; i4 < childCount; i4++) {
                         View childAt = cv1Var.A0.getChildAt(i4);
-                        if ((childAt instanceof ec2) && (messageObject = (ec2Var = (ec2) childAt).getMessageObject()) != null && messageObject.T(cv1Var.V3)) {
-                            ec2Var.J3(z ? 1 : 0, true, true);
+                        if ((childAt instanceof fc2) && (messageObject = (fc2Var = (fc2) childAt).getMessageObject()) != null && messageObject.T(cv1Var.V3)) {
+                            fc2Var.J3(z ? 1 : 0, true, true);
                         }
                     }
                 }

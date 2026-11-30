@@ -1,22 +1,22 @@
 package defpackage;
 public final class gg0 implements fg0 {
-    public final jna a;
+    public final qoa a;
 
-    public gg0(jna jnaVar) {
-        this.a = jnaVar;
+    public gg0(qoa qoaVar) {
+        this.a = qoaVar;
     }
 
     @Override
-    public final void a(ft2 ft2Var) {
-        boolean c = ft2Var.c();
-        jna jnaVar = this.a;
+    public final void a(gt2 gt2Var) {
+        boolean c = gt2Var.c();
+        qoa qoaVar = this.a;
         if (c) {
-            jnaVar.j(null, jnaVar.E);
+            qoaVar.j(null, qoaVar.E);
             return;
         }
-        t29 t29Var = jnaVar.u;
-        if (t29Var != null) {
-            ((i15) t29Var.b).onConnectionFailed(ft2Var);
+        d39 d39Var = qoaVar.u;
+        if (d39Var != null) {
+            ((c25) d39Var.b).onConnectionFailed(gt2Var);
         }
     }
 }

@@ -1,11 +1,15 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Application;
-public abstract class uq8 {
-    public static final void a(Activity activity, Application.ActivityLifecycleCallbacks activityLifecycleCallbacks) {
-        activity.getClass();
-        activityLifecycleCallbacks.getClass();
-        activity.registerActivityLifecycleCallbacks(activityLifecycleCallbacks);
+import org.telegram.ui.PrivacyControlActivity;
+public final class uq8 extends lc3 {
+    public final PrivacyControlActivity F;
+
+    public uq8(PrivacyControlActivity privacyControlActivity) {
+        this.F = privacyControlActivity;
+    }
+
+    @Override
+    public final void P(ub9 ub9Var) {
+        this.F.c.invalidate();
     }
 }

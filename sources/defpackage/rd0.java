@@ -22,8 +22,8 @@ public abstract class rd0 {
         synchronized (rd0.class) {
             executorService = a;
             if (executorService == null) {
-                String str = xec.a;
-                executorService = Executors.newSingleThreadExecutor(new ur2("ExoPlayer:BackgroundExecutor", (byte) 1));
+                String str = egc.a;
+                executorService = Executors.newSingleThreadExecutor(new vr2("ExoPlayer:BackgroundExecutor", (byte) 1));
                 a = executorService;
             }
         }

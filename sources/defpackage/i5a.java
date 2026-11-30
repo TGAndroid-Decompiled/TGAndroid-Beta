@@ -1,41 +1,27 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class i5a extends FrameLayout {
-    public final kqb a;
-    public final TextView b;
+import android.os.Build;
+public final class i5a implements k05, j05 {
+    public final j5a a;
 
-    public i5a(Context context, kqb kqbVar) {
-        super(context);
-        int i;
-        this.a = kqbVar;
-        nrb.h(pqb.e7, kqbVar, this);
-        TextView textView = new TextView(getContext());
-        this.b = textView;
-        ks2.t(textView, 1, 14.0f);
-        nrb.X(textView, pqb.f7, kqbVar);
-        if (sc6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        textView.setGravity(i | 16);
-        addView(textView, que.d(-1, -1.0f, (sc6.a0 ? 5 : 3) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
+    public i5a(j5a j5aVar) {
+        this.a = j5aVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(32.0f), 1073741824));
+    public final int g() {
+        return xrb.v0(xrb.d6, this.a.J0);
     }
 
-    public void setLetter(CharSequence charSequence) {
-        this.b.setText(charSequence);
-    }
-
-    public void setTextColor(int i) {
-        nrb.X(this.b, i, this.a);
+    @Override
+    public final void j(int i) {
+        j5a j5aVar = this.a;
+        gr3 gr3Var = j5aVar.g2;
+        if (Build.VERSION.SDK_INT >= 31 && gr3Var != null) {
+            if (uxd.a(i, 4)) {
+                gr3Var.h(j5aVar.X0.e());
+            }
+            gr3Var.e(j5aVar.i2, j5aVar.b.getWidth(), j5aVar.b.getHeight());
+        }
     }
 }

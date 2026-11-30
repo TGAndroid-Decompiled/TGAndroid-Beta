@@ -1,61 +1,34 @@
 package defpackage;
 
-import java.util.Calendar;
-import java.util.Locale;
-public final class qv7 {
-    public int a;
-    public int b;
+import android.content.Context;
+public final class qv7 implements ngc {
+    public final byte a;
+    public final Context b;
+    public final int c;
+    public final trb d;
+    public final pv7 e;
 
-    public qv7(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public qv7(Context context, int i, trb trbVar, pv7 pv7Var, byte b) {
+        this.a = b;
+        this.b = context;
+        this.c = i;
+        this.d = trbVar;
+        this.e = pv7Var;
     }
 
-    public static String a(int i) {
-        String str;
-        String str2;
-        int i2 = i % 60;
-        Calendar calendar = Calendar.getInstance();
-        calendar.set(0, 0, 0, ((i - i2) / 60) % 24, i2);
-        sc6 D0 = sc6.D0();
-        if (D0.c == null) {
-            synchronized (D0) {
-                if (D0.c == null) {
-                    Locale locale = D0.y;
-                    if (locale == null) {
-                        locale = Locale.getDefault();
-                    }
-                    String language = locale.getLanguage();
-                    if (language == null) {
-                        language = "en";
-                    }
-                    String lowerCase = language.toLowerCase();
-                    if (!lowerCase.toLowerCase().equals("ar") && !lowerCase.toLowerCase().equals("ko")) {
-                        locale = Locale.US;
-                    }
-                    boolean z = sc6.c0;
-                    if (z) {
-                        str = "HH:mm";
-                    } else {
-                        str = "h:mm a";
-                    }
-                    if (z) {
-                        str2 = "HH:mm";
-                    } else {
-                        str2 = "h:mm a";
-                    }
-                    D0.c = sc6.k(str, str2, locale);
-                }
-            }
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        pv7 pv7Var = this.e;
+        switch (b) {
+            case 0:
+                e31 j = pv7Var.j();
+                lw7.t(this.b, this.c, this.d, j, (String) obj, null);
+                return;
+            default:
+                e31 j2 = pv7Var.j();
+                lw7.t(this.b, this.c, this.d, j2, (String) obj, null);
+                return;
         }
-        String format = D0.c.format(calendar.getTime());
-        if (i > 1440) {
-            return sc6.a0(null, null, 2131752721, format);
-        }
-        return format;
-    }
-
-    public final String toString() {
-        return a(this.a) + " - " + a(this.b);
     }
 }

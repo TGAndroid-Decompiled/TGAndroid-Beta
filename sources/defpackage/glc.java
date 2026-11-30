@@ -1,16 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-public final class glc extends b66 {
-    public final xf2 r;
+import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewGroup;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.WeakHashMap;
+public final class glc {
+    public static final ArrayList d = new ArrayList();
+    public WeakHashMap a;
+    public SparseArray b;
+    public WeakReference c;
 
-    public glc(xf2 xf2Var, Context context) {
-        super(context);
-        this.r = xf2Var;
-    }
-
-    @Override
-    public final void g(android.view.View r6, defpackage.ia9 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.glc.g(android.view.View, ia9):void");
+    public final View a(View view) {
+        int size;
+        WeakHashMap weakHashMap = this.a;
+        if (weakHashMap != null && weakHashMap.containsKey(view)) {
+            if (view instanceof ViewGroup) {
+                ViewGroup viewGroup = (ViewGroup) view;
+                for (int childCount = viewGroup.getChildCount() - 1; childCount >= 0; childCount--) {
+                    View a = a(viewGroup.getChildAt(childCount));
+                    if (a != null) {
+                        return a;
+                    }
+                }
+            }
+            ArrayList arrayList = (ArrayList) view.getTag(2131296697);
+            if (arrayList != null && arrayList.size() - 1 >= 0) {
+                arrayList.get(size).getClass();
+                fhc.d();
+            }
+        }
+        return null;
     }
 }

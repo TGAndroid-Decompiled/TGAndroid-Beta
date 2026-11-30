@@ -1,17 +1,10 @@
 package defpackage;
-public final class l3e implements us7 {
-    public static final l3e a = new Object();
+public final class l3e {
+    public final bsd a;
+    public final m3e b;
 
-    static {
-        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public l3e(bsd bsdVar, String str, Object[] objArr) {
+        this.a = bsdVar;
+        this.b = new m3e(bsdVar.getClass(), str, objArr);
     }
 }

@@ -1,92 +1,109 @@
 package defpackage;
 
-import android.graphics.Point;
+import android.graphics.Canvas;
+import android.graphics.PointF;
 import android.graphics.RectF;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class wh3 implements Runnable {
-    public final byte a = 0;
-    public final boolean b;
-    public final long c;
-    public final boolean d;
-    public final ap7 e;
-    public final TLObject f;
-    public final TLObject h;
+public final class wh3 implements bl5 {
+    public final byte a;
+    public final e b;
+    public final FrameLayout c;
+    public final Object d;
 
-    public wh3(dk3 dk3Var, TLRPC.Chat chat, long j, boolean z, TLRPC.User user, boolean z2) {
-        this.e = dk3Var;
-        this.f = chat;
-        this.c = j;
-        this.b = z;
-        this.h = user;
-        this.d = z2;
+    public wh3(e eVar, FrameLayout frameLayout, Object obj, byte b) {
+        this.a = b;
+        this.b = eVar;
+        this.c = frameLayout;
+        this.d = obj;
     }
 
     @Override
-    public final void run() {
+    public final void a(oib oibVar, RectF rectF) {
         byte b = this.a;
-        TLObject tLObject = this.h;
-        TLObject tLObject2 = this.f;
-        ap7 ap7Var = this.e;
-        switch (b) {
-            case 0:
-                dk3 dk3Var = (dk3) ap7Var;
-                TLRPC.Chat chat = (TLRPC.Chat) tLObject2;
-                TLRPC.User user = (TLRPC.User) tLObject;
-                long j = this.c;
-                boolean z = this.b;
-                if (chat != null) {
-                    if (fd2.r0(chat)) {
-                        dk3Var.getMessagesController().V(0, j, z);
-                    } else {
-                        dk3Var.getMessagesController().e0(-j, dk3Var.getMessagesController().X1(Long.valueOf(dk3Var.getUserConfig().e())), null, z, z);
-                    }
-                } else {
-                    dk3Var.getMessagesController().V(0, j, z);
-                    if (user != null && user.bot && this.d) {
-                        dk3Var.getMessagesController().u(user.id);
-                    }
-                }
-                dk3Var.getMessagesController().H(dk3Var.Y2);
-                return;
-            default:
-                jeb jebVar = (jeb) ap7Var;
-                TL_stories.StoryItem storyItem = (TL_stories.StoryItem) tLObject2;
-                TLRPC.InputGroupCall inputGroupCall = (TLRPC.InputGroupCall) tLObject;
-                boolean z2 = this.b;
-                long j2 = this.c;
-                if (!z2) {
-                    ab6.N = ab6.g(jebVar.b, jebVar.c, storyItem, j2, storyItem.id, z2, inputGroupCall, true, this.d);
-                }
-                eeb eebVar = jebVar.G;
-                if (eebVar != null) {
-                    eebVar.f(false);
-                }
-                jebVar.G = null;
-                jebVar.K = false;
-                RectF rectF = jebVar.I;
-                Point point = gl.q;
-                rectF.set(0.0f, 0.0f, point.x, point.y);
-                jebVar.H = gl.M(8.0f);
-                jebVar.p(true);
-                e S = LaunchActivity.S();
-                storyItem.dialogId = j2;
-                storyItem.justUploaded = true;
-                S.getOrCreateStoryViewer().J(jebVar.b, storyItem, null);
-                ep7.f(jebVar.c).k(177, Long.valueOf(inputGroupCall.id));
-                return;
-        }
+        oibVar.b = true;
     }
 
-    public wh3(jeb jebVar, boolean z, TL_stories.StoryItem storyItem, long j, TLRPC.InputGroupCall inputGroupCall, boolean z2) {
-        this.e = jebVar;
-        this.b = z;
-        this.f = storyItem;
-        this.c = j;
-        this.h = inputGroupCall;
-        this.d = z2;
+    @Override
+    public final void f(Canvas canvas, RectF rectF) {
+        int i;
+        Canvas canvas2;
+        RectF rectF2;
+        byte b = this.a;
+        Object obj = this.d;
+        FrameLayout frameLayout = this.c;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                gk3 gk3Var = (gk3) eVar;
+                zj3 zj3Var = (zj3) frameLayout;
+                PointF pointF = (PointF) obj;
+                mj3 mj3Var = gk3Var.D0;
+                int i2 = 0;
+                if (mj3Var != null) {
+                    i = (int) (mj3Var.getAlpha() * 255.0f);
+                } else {
+                    i = 0;
+                }
+                fk3[] fk3VarArr = gk3Var.f0;
+                int length = fk3VarArr.length;
+                while (i2 < length) {
+                    fk3 fk3Var = fk3VarArr[i2];
+                    if (fk3Var != null && fk3Var.getVisibility() == 0 && fk3Var.getAlpha() > 0.0f) {
+                        float s3 = gk3Var.s3();
+                        if (fk3Var.G != null && s3 > 0.0f) {
+                            if (xmc.b(fk3Var.a, zj3Var, pointF)) {
+                                canvas.save();
+                                canvas.clipRect(rectF);
+                                canvas.translate(pointF.x, pointF.y);
+                                fk3Var.a.dispatchDraw(canvas);
+                                canvas.restore();
+                            } else {
+                                return;
+                            }
+                        } else {
+                            ck3 ck3Var = fk3Var.a;
+                            canvas2 = canvas;
+                            rectF2 = rectF;
+                            uk0.b(ck3Var, canvas2, rectF2, ck3Var, zj3Var, 255 - i);
+                            i2++;
+                            canvas = canvas2;
+                            rectF = rectF2;
+                        }
+                    }
+                    canvas2 = canvas;
+                    rectF2 = rectF;
+                    i2++;
+                    canvas = canvas2;
+                    rectF = rectF2;
+                }
+                Canvas canvas3 = canvas;
+                RectF rectF3 = rectF;
+                mj3 mj3Var2 = gk3Var.D0;
+                if (mj3Var2 != null && mj3Var2.getVisibility() == 0 && gk3Var.D0.getAlpha() > 0.0f) {
+                    mj3 mj3Var3 = gk3Var.D0;
+                    uk0.b(mj3Var3, canvas3, rectF3, mj3Var3, zj3Var, i);
+                    return;
+                }
+                return;
+            default:
+                q5b q5bVar = (q5b) eVar;
+                kd kdVar = (kd) obj;
+                q4b q4bVar = q5bVar.T;
+                if (q4bVar != null) {
+                    uk0.a(q4bVar, canvas, rectF, q4bVar, frameLayout);
+                }
+                vg1 vg1Var = q5bVar.j0;
+                if (vg1Var != null) {
+                    ra9 ra9Var = vg1Var.G;
+                    uk0.a(ra9Var, canvas, rectF, ra9Var, frameLayout);
+                }
+                kj1 kj1Var = q5bVar.k0;
+                if (kj1Var != null && kj1Var.getParent() == q5bVar.i0 && q5bVar.k0.getVisibility() == 0) {
+                    q5bVar.k0.d(canvas, rectF, kdVar);
+                    return;
+                }
+                return;
+        }
     }
 }

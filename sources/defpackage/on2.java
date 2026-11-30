@@ -1,22 +1,46 @@
 package defpackage;
 
-import java.lang.reflect.Field;
-import java.util.Collections;
-import java.util.Map;
-public abstract class on2 {
-    public static final Map a;
+import j$.util.Objects;
+public final class on2 extends zn5 {
+    public final String b;
+    public final String c;
+    public final String d;
 
-    static {
-        Map map;
-        try {
-            Field declaredField = cj5.class.getDeclaredField("a");
-            declaredField.setAccessible(true);
-            map = (Map) declaredField.get(null);
-        } catch (Throwable th) {
-            Map map2 = Collections.EMPTY_MAP;
-            th.printStackTrace();
-            map = map2;
+    public on2(String str, String str2, String str3) {
+        super("COMM");
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && on2.class == obj.getClass()) {
+                on2 on2Var = (on2) obj;
+                if (this.c.equals(on2Var.c) && this.b.equals(on2Var.b) && Objects.equals(this.d, on2Var.d)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        a = map;
+        return true;
+    }
+
+    public final int hashCode() {
+        int i;
+        int j = ls2.j(ls2.j(527, 31, this.b), 31, this.c);
+        String str = this.d;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        return j + i;
+    }
+
+    @Override
+    public final String toString() {
+        return this.a + ": language=" + this.b + ", description=" + this.c + ", text=" + this.d;
     }
 }

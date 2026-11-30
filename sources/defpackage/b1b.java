@@ -1,34 +1,26 @@
 package defpackage;
+public final class b1b implements Runnable {
+    public final byte a;
+    public final c1b b;
+    public final long c;
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class b1b extends ClickableSpan {
-    public final nx0[] a;
-    public final Context b;
-    public final boolean c;
-
-    public b1b(nx0[] nx0VarArr, Context context, boolean z) {
-        this.a = nx0VarArr;
-        this.b = context;
-        this.c = z;
+    public b1b(c1b c1bVar, long j, byte b) {
+        this.a = b;
+        this.b = c1bVar;
+        this.c = j;
     }
 
     @Override
-    public final void onClick(View view) {
-        int i;
-        this.a[0].dismiss();
-        if (this.c) {
-            i = 2131744576;
-        } else {
-            i = 2131744573;
+    public final void run() {
+        byte b = this.a;
+        c1b c1bVar = this.b;
+        switch (b) {
+            case 0:
+                c1bVar.q.c0(c1bVar.b, c1bVar.c, this.c, true, true, c1bVar.n);
+                return;
+            default:
+                c1bVar.q.c0(c1bVar.b, c1bVar.c, this.c, true, true, c1bVar.n);
+                return;
         }
-        n01.u(this.b, sc6.M0(i, null));
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
     }
 }

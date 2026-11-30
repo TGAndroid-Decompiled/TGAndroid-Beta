@@ -1,49 +1,70 @@
 package defpackage;
-
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.PackageManager;
-import android.os.Build;
-import android.os.Bundle;
 public abstract class fxe {
-    public static Intent a(Context context, ComponentName componentName) {
-        String b = b(context, componentName);
-        if (b == null) {
-            return null;
-        }
-        ComponentName componentName2 = new ComponentName(componentName.getPackageName(), b);
-        if (b(context, componentName2) == null) {
-            return Intent.makeMainActivity(componentName2);
-        }
-        return new Intent().setComponent(componentName2);
+    public static int a(int r7, java.lang.CharSequence r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fxe.a(int, java.lang.CharSequence):int");
     }
 
-    public static String b(Context context, ComponentName componentName) {
-        int i;
-        String string;
-        PackageManager packageManager = context.getPackageManager();
-        int i2 = Build.VERSION.SDK_INT;
-        if (i2 >= 29) {
-            i = 269222528;
-        } else if (i2 >= 24) {
-            i = 787072;
-        } else {
-            i = 640;
+    public static int b(int i, CharSequence charSequence) {
+        while (i < charSequence.length()) {
+            switch (charSequence.charAt(i)) {
+                case '[':
+                    return -1;
+                case '\\':
+                    int i2 = i + 1;
+                    if (!yze.a(i2, charSequence)) {
+                        break;
+                    } else {
+                        i = i2;
+                        break;
+                    }
+                case ']':
+                    return i;
+            }
+            i++;
         }
-        ActivityInfo activityInfo = packageManager.getActivityInfo(componentName, i);
-        String str = activityInfo.parentActivityName;
-        if (str != null) {
-            return str;
+        return charSequence.length();
+    }
+
+    public static int c(int i, CharSequence charSequence) {
+        if (i >= charSequence.length()) {
+            return -1;
         }
-        Bundle bundle = activityInfo.metaData;
-        if (bundle == null || (string = bundle.getString("android.support.PARENT_ACTIVITY")) == null) {
-            return null;
+        char charAt = charSequence.charAt(i);
+        char c = '\"';
+        if (charAt != '\"') {
+            c = '\'';
+            if (charAt != '\'') {
+                if (charAt != '(') {
+                    return -1;
+                }
+                c = ')';
+            }
         }
-        if (string.charAt(0) == '.') {
-            return context.getPackageName() + string;
+        int d = d(charSequence, i + 1, c);
+        if (d == -1 || d >= charSequence.length() || charSequence.charAt(d) != c) {
+            return -1;
         }
-        return string;
+        return d + 1;
+    }
+
+    public static int d(CharSequence charSequence, int i, char c) {
+        while (i < charSequence.length()) {
+            char charAt = charSequence.charAt(i);
+            if (charAt == '\\') {
+                int i2 = i + 1;
+                if (yze.a(i2, charSequence)) {
+                    i = i2;
+                    i++;
+                }
+            }
+            if (charAt == c) {
+                return i;
+            }
+            if (c == ')' && charAt == '(') {
+                return -1;
+            }
+            i++;
+        }
+        return charSequence.length();
     }
 }

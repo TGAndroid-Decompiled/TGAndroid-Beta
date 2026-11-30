@@ -1,19 +1,19 @@
 package defpackage;
-public final class y73 extends jx2 {
-    public hba a;
-    public Object b;
-    public final hba c;
-    public int d;
 
-    public y73(hba hbaVar, jx2 jx2Var) {
-        super(jx2Var);
-        this.c = hbaVar;
-    }
+import android.net.Uri;
+import java.util.Map;
+public final class y73 {
+    public Uri a;
+    public byte b;
+    public byte[] c;
+    public Map d;
+    public long e;
+    public long f;
+    public String g;
+    public byte h;
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= Integer.MIN_VALUE;
-        return this.c.m(this);
+    public final z73 a() {
+        u0f.l(this.a, "The uri must be set.");
+        return new z73(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h);
     }
 }

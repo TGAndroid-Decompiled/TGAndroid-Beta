@@ -1,44 +1,57 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class j7b extends k99 {
-    public final Activity c;
-    public final k7b d;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class j7b extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final l7b c;
 
-    public j7b(k7b k7bVar, Activity activity) {
-        this.d = k7bVar;
-        this.c = activity;
+    public j7b(l7b l7bVar, boolean z, byte b) {
+        this.a = b;
+        this.c = l7bVar;
+        this.b = z;
     }
 
     @Override
-    public final boolean D(na9 na9Var) {
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        return this.d.c.size();
-    }
-
-    @Override
-    public final void t(na9 na9Var, int i) {
-        es esVar = (es) na9Var.a;
-        ArrayList arrayList = this.d.c;
-        TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList.get(i);
-        boolean z = true;
-        if (i == arrayList.size() - 1) {
-            z = false;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        l7b l7bVar = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    l7bVar.h.setVisibility(4);
+                    return;
+                }
+                return;
+            default:
+                if (!z) {
+                    l7bVar.y.setVisibility(4);
+                    return;
+                }
+                return;
         }
-        esVar.b(stickerSetCovered, z);
     }
 
     @Override
-    public final na9 x(ViewGroup viewGroup, int i) {
-        es esVar = new es(this.c, false);
-        esVar.setLayoutParams(new z99(-1, gl.M(82.0f)));
-        return new na9(esVar);
+    public final void onAnimationStart(Animator animator) {
+        byte b = this.a;
+        l7b l7bVar = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                if (z) {
+                    l7bVar.h.setVisibility(0);
+                    return;
+                }
+                return;
+            default:
+                if (z) {
+                    l7bVar.y.setVisibility(0);
+                    return;
+                }
+                return;
+        }
     }
 }

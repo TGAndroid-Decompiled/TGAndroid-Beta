@@ -1,13 +1,13 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.SharedPreferences;
+import java.io.DataInputStream;
 public abstract class ize {
-    public static SharedPreferences a(Context context) {
-        Context applicationContext = context.getApplicationContext();
-        if (applicationContext != null) {
-            context = applicationContext;
+    public static float[] a(DataInputStream dataInputStream) {
+        int readInt = dataInputStream.readInt();
+        float[] fArr = new float[readInt];
+        for (int i = 0; i < readInt; i++) {
+            fArr[i] = dataInputStream.readFloat();
         }
-        return context.getSharedPreferences("com.google.firebase.messaging", 0);
+        return fArr;
     }
 }

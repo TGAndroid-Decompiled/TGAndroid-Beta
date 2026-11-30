@@ -13,19 +13,19 @@ import android.widget.TextView;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ContactsActivity;
 import org.telegram.ui.PopupNotificationActivity;
-public final class y81 extends jpa {
-    public final byte g0;
-    public Object h0;
+public final class y81 extends rqa {
+    public final byte m0;
+    public Object n0;
 
     public y81(byte b, Context context, Object obj) {
         super(context, null);
-        this.g0 = b;
-        this.h0 = obj;
+        this.m0 = b;
+        this.n0 = obj;
     }
 
     @Override
     public final boolean O() {
-        switch (this.g0) {
+        switch (this.m0) {
             case 3:
             case 9:
                 return false;
@@ -36,7 +36,7 @@ public final class y81 extends jpa {
 
     @Override
     public final boolean P() {
-        switch (this.g0) {
+        switch (this.m0) {
             case 9:
                 return false;
             default:
@@ -46,10 +46,10 @@ public final class y81 extends jpa {
 
     @Override
     public final void addView(View view) {
-        switch (this.g0) {
+        switch (this.m0) {
             case 2:
-                if (view instanceof x24) {
-                    ViewGroup.LayoutParams layoutParams = ((x24) view).getLayoutParams();
+                if (view instanceof a34) {
+                    ViewGroup.LayoutParams layoutParams = ((a34) view).getLayoutParams();
                     if (layoutParams == null) {
                         layoutParams = new FrameLayout.LayoutParams(-1, -2);
                     }
@@ -68,16 +68,16 @@ public final class y81 extends jpa {
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        sz4 sz4Var;
-        switch (this.g0) {
+        n05 n05Var;
+        switch (this.m0) {
             case 8:
-                gea geaVar = (gea) this.h0;
-                geaVar.n0();
+                mfa mfaVar = (mfa) this.n0;
+                mfaVar.o0();
                 super.dispatchDraw(canvas);
-                sz4Var = ((e) geaVar).glassEngine;
-                sz4Var.g();
-                if (!geaVar.O) {
-                    gl.P(canvas, this, geaVar.getThemedColor(pqb.d6), geaVar.d0, 1.0f);
+                n05Var = ((e) mfaVar).glassEngine;
+                n05Var.g();
+                if (!mfaVar.O) {
+                    hl.P(canvas, this, mfaVar.getThemedColor(xrb.d6), mfaVar.d0, 1.0f);
                     return;
                 }
                 return;
@@ -89,9 +89,9 @@ public final class y81 extends jpa {
 
     @Override
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.g0) {
+        switch (this.m0) {
             case 6:
-                if (motionEvent.getY() < ((t67) this.h0).U) {
+                if (motionEvent.getY() < ((v77) this.n0).U) {
                     return false;
                 }
                 return super.dispatchTouchEvent(motionEvent);
@@ -102,19 +102,19 @@ public final class y81 extends jpa {
 
     @Override
     public final Drawable getNewDrawable() {
-        switch (this.g0) {
+        switch (this.m0) {
             case 3:
-                if (kha.D0) {
-                    int w0 = pqb.w0(null, pqb.ua, false);
-                    ColorDrawable colorDrawable = (ColorDrawable) this.h0;
+                if (qia.D0) {
+                    int w0 = xrb.w0(null, xrb.ua, false);
+                    ColorDrawable colorDrawable = (ColorDrawable) this.n0;
                     if (colorDrawable == null || colorDrawable.getColor() != w0) {
-                        this.h0 = new ColorDrawable(w0);
+                        this.n0 = new ColorDrawable(w0);
                     }
-                    return (ColorDrawable) this.h0;
+                    return (ColorDrawable) this.n0;
                 }
                 return super.getNewDrawable();
             case 6:
-                Drawable l = ((av1) ((t67) this.h0).d0.G).l();
+                Drawable l = ((av1) ((v77) this.n0).d0.G).l();
                 if (l == null) {
                     return super.getNewDrawable();
                 }
@@ -126,9 +126,9 @@ public final class y81 extends jpa {
 
     @Override
     public final boolean getNewDrawableMotion() {
-        switch (this.g0) {
+        switch (this.m0) {
             case 3:
-                if (!kha.D0 && super.getNewDrawableMotion()) {
+                if (!qia.D0 && super.getNewDrawableMotion()) {
                     return true;
                 }
                 return false;
@@ -138,10 +138,10 @@ public final class y81 extends jpa {
     }
 
     @Override
-    public final kqb getResourceProvider() {
-        switch (this.g0) {
+    public final trb getResourceProvider() {
+        switch (this.m0) {
             case 9:
-                return ((hmb) this.h0).c;
+                return ((pnb) this.n0).c;
             default:
                 return super.getResourceProvider();
         }
@@ -157,15 +157,15 @@ public final class y81 extends jpa {
         int i3;
         int i4 = 8;
         int i5 = 0;
-        switch (this.g0) {
+        switch (this.m0) {
             case 0:
-                ((k91) this.h0).a0();
+                ((k91) this.n0).b0();
                 super.onMeasure(i, i2);
                 return;
             case 1:
-                ContactsActivity contactsActivity = (ContactsActivity) this.h0;
-                measureChildWithMargins(ContactsActivity.Y(contactsActivity), i, 0, i2, 0);
-                ((ViewGroup.MarginLayoutParams) contactsActivity.c.getLayoutParams()).topMargin = ContactsActivity.Z(contactsActivity).getMeasuredHeight();
+                ContactsActivity contactsActivity = (ContactsActivity) this.n0;
+                measureChildWithMargins(ContactsActivity.Z(contactsActivity), i, 0, i2, 0);
+                ((ViewGroup.MarginLayoutParams) contactsActivity.c.getLayoutParams()).topMargin = ContactsActivity.a0(contactsActivity).getMeasuredHeight();
                 super.onMeasure(i, i2);
                 return;
             case 2:
@@ -176,68 +176,68 @@ public final class y81 extends jpa {
                 super.onMeasure(i, i2);
                 return;
             case 4:
-                y66 y66Var = (y66) this.h0;
+                c86 c86Var = (c86) this.n0;
                 super.onMeasure(i, i2);
                 Q();
                 int i6 = this.f;
-                if (i6 != 0 && i6 < gl.M(20.0f)) {
-                    y66Var.G.clearFocus();
-                    y66Var.L.clearFocus();
+                if (i6 != 0 && i6 < hl.M(20.0f)) {
+                    c86Var.G.clearFocus();
+                    c86Var.L.clearFocus();
                 }
-                FrameLayout frameLayout = y66Var.I;
-                if (this.f <= gl.M(20.0f)) {
+                FrameLayout frameLayout = c86Var.I;
+                if (this.f <= hl.M(20.0f)) {
                     i4 = 0;
                 }
                 frameLayout.setVisibility(i4);
                 return;
             case 5:
-                vi6 vi6Var = (vi6) this.h0;
-                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) vi6Var.O.getLayoutParams();
-                if (vi6Var.r1()) {
-                    i3 = gl.M(226.0f);
+                ak6 ak6Var = (ak6) this.n0;
+                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) ak6Var.O.getLayoutParams();
+                if (ak6Var.r1()) {
+                    i3 = hl.M(226.0f);
                 } else {
                     i3 = 0;
                 }
-                if (vi6Var.r1() && Q() > gl.M(20.0f)) {
+                if (ak6Var.r1() && Q() > hl.M(20.0f)) {
                     i3 -= Q();
                 }
                 w21 w21Var = w21.x;
                 if (w21Var != null && w21Var.m) {
                     super.onMeasure(i, i2);
-                    marginLayoutParams.bottomMargin = b00.A(10.0f, w21.x.e.getMeasuredHeight() + gl.M(14.0f), i3);
+                    marginLayoutParams.bottomMargin = b00.A(10.0f, w21.x.e.getMeasuredHeight() + hl.M(14.0f), i3);
                 } else {
-                    marginLayoutParams.bottomMargin = gl.M(14.0f) + i3;
+                    marginLayoutParams.bottomMargin = hl.M(14.0f) + i3;
                 }
-                if (!gl.P1()) {
-                    i5 = gl.m;
+                if (!hl.P1()) {
+                    i5 = hl.m;
                 }
-                ((ViewGroup.MarginLayoutParams) vi6Var.V.getLayoutParams()).topMargin = gl.M(16.0f) + i5;
-                ((ViewGroup.MarginLayoutParams) vi6Var.X.getLayoutParams()).topMargin = gl.M(16.0f) + i5;
-                ((ViewGroup.MarginLayoutParams) vi6Var.W.getLayoutParams()).topMargin = gl.M(16.0f) + i5;
-                TextView textView = vi6Var.g0;
+                ((ViewGroup.MarginLayoutParams) ak6Var.V.getLayoutParams()).topMargin = hl.M(16.0f) + i5;
+                ((ViewGroup.MarginLayoutParams) ak6Var.X.getLayoutParams()).topMargin = hl.M(16.0f) + i5;
+                ((ViewGroup.MarginLayoutParams) ak6Var.W.getLayoutParams()).topMargin = hl.M(16.0f) + i5;
+                TextView textView = ak6Var.g0;
                 if (textView != null) {
-                    ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).topMargin = gl.M(16.0f) + i5;
+                    ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).topMargin = hl.M(16.0f) + i5;
                 }
-                if (vi6Var.n0.getMinimumHeight() != i5) {
-                    vi6Var.n0.setMinimumHeight(i5);
+                if (ak6Var.n0.getMinimumHeight() != i5) {
+                    ak6Var.n0.setMinimumHeight(i5);
                 }
-                if (Q() > gl.M(20.0f) && vi6Var.c.getVisibility() != 8 && !gl.B1() && !vi6Var.b0) {
-                    ValueAnimator valueAnimator = vi6Var.d;
+                if (Q() > hl.M(20.0f) && ak6Var.c.getVisibility() != 8 && !hl.B1() && !ak6Var.b0) {
+                    ValueAnimator valueAnimator = ak6Var.d;
                     if (valueAnimator != null) {
                         valueAnimator.cancel();
                     }
-                    vi6Var.c.setVisibility(8);
+                    ak6Var.c.setVisibility(8);
                 }
                 super.onMeasure(i, i2);
                 return;
             case 7:
-                PopupNotificationActivity popupNotificationActivity = (PopupNotificationActivity) this.h0;
+                PopupNotificationActivity popupNotificationActivity = (PopupNotificationActivity) this.n0;
                 View.MeasureSpec.getMode(i);
                 View.MeasureSpec.getMode(i2);
                 int size = View.MeasureSpec.getSize(i);
                 int size2 = View.MeasureSpec.getSize(i2);
                 setMeasuredDimension(size, size2);
-                if (Q() <= gl.M(20.0f)) {
+                if (Q() <= hl.M(20.0f)) {
                     size2 -= popupNotificationActivity.b.getEmojiPadding();
                 }
                 int i7 = size2;
@@ -250,27 +250,27 @@ public final class y81 extends jpa {
                         } else if (childAt == popupNotificationActivity.b.C2) {
                             measureChildWithMargins(childAt, i, 0, i2, 0);
                         } else {
-                            childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(Math.max(gl.M(10.0f), gl.M(2.0f) + i7), 1073741824));
+                            childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(Math.max(hl.M(10.0f), hl.M(2.0f) + i7), 1073741824));
                         }
                     }
                 }
                 return;
             case 9:
                 super.onMeasure(i, i2);
-                setMeasuredDimension(View.MeasureSpec.getSize(i), ((hmb) this.h0).d.getMeasuredHeight() + gl.M(24.0f));
+                setMeasuredDimension(View.MeasureSpec.getSize(i), ((pnb) this.n0).d.getMeasuredHeight() + hl.M(24.0f));
                 return;
         }
     }
 
     @Override
     public final void updateColors() {
-        switch (this.g0) {
+        switch (this.m0) {
             case 8:
                 try {
-                    ((gea) this.h0).o0();
+                    ((mfa) this.n0).p0();
                     return;
                 } catch (Exception e) {
-                    yc4.g(e, true);
+                    ed4.g(e, true);
                     return;
                 }
             default:
@@ -278,8 +278,8 @@ public final class y81 extends jpa {
         }
     }
 
-    public y81(Context context, vl5 vl5Var) {
-        super(context, vl5Var);
-        this.g0 = (byte) 3;
+    public y81(Context context, zm5 zm5Var) {
+        super(context, zm5Var);
+        this.m0 = (byte) 3;
     }
 }

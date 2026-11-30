@@ -1,12 +1,6 @@
 package defpackage;
-
-import android.text.SpannableStringBuilder;
-public final class ddc extends d51 {
-    public SpannableStringBuilder m0;
-
-    public void setLvlRequiredState(int i) {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) this.m0).append((CharSequence) sc6.G(i, "ReactionLevelRequiredBtn", new Object[0]));
-        g(spannableStringBuilder, true);
+public final class ddc extends RuntimeException {
+    public ddc() {
+        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }
 }

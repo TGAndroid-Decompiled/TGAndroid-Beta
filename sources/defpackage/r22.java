@@ -21,7 +21,7 @@ public final class r22 extends k12 {
             s12Var.U2.getTitleTextView().setBuildFullLayout(true);
         } catch (Exception unused) {
         }
-        s12Var.U2.setTitle(sc6.M0(2131745383, null));
+        s12Var.U2.setTitle(xd6.M0(2131745383, null));
         this.s.g1(0, 0);
     }
 
@@ -38,10 +38,10 @@ public final class r22 extends k12 {
             return Integer.MAX_VALUE;
         }
         View childAt = fuVar.getChildAt(0);
-        v89 v89Var = (v89) fuVar.H(childAt);
+        ba9 ba9Var = (ba9) fuVar.H(childAt);
         int top = childAt.getTop();
-        int M = gl.M(7.0f);
-        if (top < gl.M(7.0f) || v89Var == null || v89Var.b() != 0) {
+        int M = hl.M(7.0f);
+        if (top < hl.M(7.0f) || ba9Var == null || ba9Var.b() != 0) {
             top = M;
         }
         fuVar.setTopGlowOffset(top);
@@ -50,7 +50,7 @@ public final class r22 extends k12 {
 
     @Override
     public int getFirstOffset() {
-        return gl.M(56.0f) + getListTopPadding();
+        return hl.M(56.0f) + getListTopPadding();
     }
 
     @Override

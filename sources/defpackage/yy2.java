@@ -1,27 +1,35 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import androidx.recyclerview.widget.RecyclerView;
-public final class yy2 extends x99 {
-    public final k25 a = new k25(2);
-    public final kqb b;
-    public final az2 c;
+import j$.util.function.BiConsumer$CC;
+import java.util.List;
+import java.util.function.BiConsumer;
+public final class yy2 implements BiConsumer {
+    public final byte a;
+    public final oy0 b;
 
-    public yy2(az2 az2Var, kqb kqbVar) {
-        this.c = az2Var;
-        this.b = kqbVar;
+    public yy2(oy0 oy0Var, byte b) {
+        this.a = b;
+        this.b = oy0Var;
     }
 
     @Override
-    public final void f(Canvas canvas, RecyclerView recyclerView) {
-        az2 az2Var = this.c;
-        int max = Math.max(0, gl.M(80.0f) + ((int) az2Var.b2.getTranslationY()) + ((int) az2Var.S1.f));
-        int v0 = pqb.v0(pqb.h5, this.b);
-        k25 k25Var = this.a;
-        k25Var.b(v0);
-        k25Var.setBounds(0, max, recyclerView.getWidth(), gl.M(8.0f) + max);
-        k25Var.draw(canvas);
-        az2Var.Z0();
-        az2Var.a1();
+    public final void accept(Object obj, Object obj2) {
+        byte b = this.a;
+        oy0 oy0Var = this.b;
+        switch (b) {
+            case 0:
+                String str = (String) obj;
+                ((cz2) oy0Var).W1.addAll((List) obj2);
+                return;
+            default:
+                String str2 = (String) obj;
+                ((l6a) oy0Var).f2.addAll((List) obj2);
+                return;
+        }
+    }
+
+    public final BiConsumer andThen(BiConsumer biConsumer) {
+        byte b = this.a;
+        return BiConsumer$CC.$default$andThen(this, biConsumer);
     }
 }

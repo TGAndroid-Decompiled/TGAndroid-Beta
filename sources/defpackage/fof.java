@@ -1,44 +1,25 @@
 package defpackage;
-public final class fof {
-    public final wkf a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
+public abstract class fof {
+    public static d8f a;
 
-    public fof(wkf wkfVar, String str, Object[] objArr) {
-        this.a = wkfVar;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
-        }
-        int i = charAt & 8191;
-        int i2 = 1;
-        int i3 = 13;
-        while (true) {
-            int i4 = i2 + 1;
-            char charAt2 = str.charAt(i2);
-            if (charAt2 >= 55296) {
-                i |= (charAt2 & 8191) << i3;
-                i3 += 13;
-                i2 = i4;
-            } else {
-                this.d = i | (charAt2 << i3);
-                return;
+    public static synchronized xnf a(lnf lnfVar) {
+        xnf xnfVar;
+        synchronized (fof.class) {
+            d8f d8fVar = a;
+            if (d8fVar == null) {
+                d8fVar = new d8f((byte) 4);
+                a = d8fVar;
             }
+            xnfVar = (xnf) d8fVar.c(lnfVar);
         }
+        return xnfVar;
     }
 
-    public final int a() {
-        int i = this.d;
-        if ((i & 1) != 0) {
-            return 1;
+    public static synchronized xnf b() {
+        xnf a2;
+        synchronized (fof.class) {
+            a2 = a(new Object());
         }
-        if ((i & 4) == 4) {
-            return 3;
-        }
-        return 2;
+        return a2;
     }
 }

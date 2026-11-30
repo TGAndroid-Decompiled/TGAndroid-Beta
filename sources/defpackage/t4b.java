@@ -1,26 +1,12 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-public final class t4b extends FrameLayout {
-    public final float a;
-    public final u4b b;
-
-    public t4b(u4b u4bVar, Context context, float f) {
-        super(context);
-        this.b = u4bVar;
-        this.a = f;
-    }
-
+import android.graphics.Canvas;
+public final class t4b extends t5b {
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        w21.a(this.b.c, new s10(this, (byte) 19));
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        w21.h(this.b.c);
+    public final void onDraw(Canvas canvas) {
+        if (getTranslationY() != 0.0f) {
+            canvas.drawColor(xrb.w0(null, xrb.d6, false));
+        }
+        super.onDraw(canvas);
     }
 }

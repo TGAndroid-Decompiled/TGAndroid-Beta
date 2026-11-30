@@ -1,8 +1,7 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class oeb extends AnimatorListenerAdapter {
+import org.telegram.messenger.camera.CameraController;
+public final class oeb implements Runnable {
     public final byte a;
     public final qeb b;
 
@@ -12,20 +11,30 @@ public final class oeb extends AnimatorListenerAdapter {
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
         qeb qebVar = this.b;
         switch (b) {
             case 0:
-                cfb cfbVar = qebVar.s0;
-                cfbVar.Y = 0.0f;
-                cfbVar.V();
+                qfb qfbVar = qebVar.a;
+                jc1 jc1Var = qfbVar.D0;
+                if (jc1Var != null) {
+                    jc1Var.g(false);
+                }
+                if (qfbVar.R1 && qfbVar.S1 && qfbVar.C0 != null) {
+                    qfbVar.j0(false);
+                    CameraController.getInstance().stopVideoRecording(qfbVar.C0.getCameraSessionRecording(), false, false);
+                    return;
+                }
+                return;
+            case 1:
+                qebVar.a.J(1, true);
+                return;
+            case 2:
+                qebVar.a.J(1, true);
                 return;
             default:
-                cfb cfbVar2 = qebVar.s0;
-                cfbVar2.X = 0.0f;
-                cfbVar2.a0 = 0.0f;
-                cfbVar2.V();
+                qebVar.a.J(1, true);
                 return;
         }
     }

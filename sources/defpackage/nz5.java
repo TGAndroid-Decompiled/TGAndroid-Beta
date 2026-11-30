@@ -1,42 +1,13 @@
 package defpackage;
+public final class nz5 {
+    public static final nz5[] a = {new Enum("PUBLIC", 0), new Enum("PROTECTED", 1), new Enum("INTERNAL", 2), new Enum("PRIVATE", 3)};
+    nz5 EF5;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-public final class nz5 extends cv1 {
-    public final yz5 Kd;
-
-    public nz5(yz5 yz5Var) {
-        super(null);
-        this.Kd = yz5Var;
+    public static nz5 valueOf(String str) {
+        return (nz5) Enum.valueOf(nz5.class, str);
     }
 
-    @Override
-    public final boolean X7() {
-        return false;
-    }
-
-    @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final Activity getParentActivity() {
-        return gl.X(this.Kd.getContext());
-    }
-
-    @Override
-    public final kqb getResourceProvider() {
-        return this.Kd.A1;
-    }
-
-    @Override
-    public final TLRPC.User h() {
-        return pdc.h(this.currentAccount).f();
-    }
-
-    @Override
-    public final boolean isLightStatusBar() {
-        return false;
+    public static nz5[] values() {
+        return (nz5[]) a.clone();
     }
 }

@@ -1,59 +1,71 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.Bundle;
-import android.text.SpannableStringBuilder;
-import android.view.inputmethod.EditorInfo;
-public abstract class cv3 {
-    public static final String[] a = new String[0];
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+public final class cv3 extends mw5 {
+    public boolean e;
+    public final ev3 f;
 
-    public static String[] a(EditorInfo editorInfo) {
-        if (Build.VERSION.SDK_INT >= 25) {
-            String[] strArr = editorInfo.contentMimeTypes;
-            if (strArr != null) {
-                return strArr;
-            }
-        } else {
-            Bundle bundle = editorInfo.extras;
-            if (bundle != null) {
-                String[] stringArray = bundle.getStringArray("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES");
-                if (stringArray == null) {
-                    stringArray = editorInfo.extras.getStringArray("android.support.v13.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES");
-                }
-                if (stringArray != null) {
-                    return stringArray;
-                }
-            }
-        }
-        return a;
+    public cv3(ev3 ev3Var) {
+        this.f = ev3Var;
     }
 
-    public static void b(EditorInfo editorInfo, String[] strArr) {
-        if (Build.VERSION.SDK_INT >= 25) {
-            editorInfo.contentMimeTypes = strArr;
-            return;
-        }
-        Bundle bundle = editorInfo.extras;
-        if (bundle == null) {
-            bundle = new Bundle();
-            editorInfo.extras = bundle;
-        }
-        bundle.putStringArray("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES", strArr);
-        editorInfo.extras.putStringArray("android.support.v13.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES", strArr);
+    @Override
+    public final void a(RecyclerView recyclerView, ub9 ub9Var) {
+        super.a(recyclerView, ub9Var);
+        ub9Var.a.setPressed(false);
     }
 
-    public static void c(EditorInfo editorInfo, CharSequence charSequence, int i, int i2) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (editorInfo.extras == null) {
-            editorInfo.extras = new Bundle();
+    @Override
+    public final boolean o(RecyclerView recyclerView, ub9 ub9Var, ub9 ub9Var2) {
+        boolean z;
+        boolean z2 = false;
+        if (ub9Var.f != ub9Var2.f) {
+            return false;
         }
-        if (charSequence != null) {
-            spannableStringBuilder = new SpannableStringBuilder(charSequence);
-        } else {
-            spannableStringBuilder = null;
+        int b = ub9Var.b();
+        int b2 = ub9Var2.b();
+        ev3 ev3Var = this.f;
+        bv3 bv3Var = ev3Var.a;
+        ev3 ev3Var2 = bv3Var.f;
+        int i = ev3Var2.n;
+        ArrayList arrayList = ev3Var2.e;
+        int i2 = b - i;
+        int i3 = b2 - i;
+        int i4 = ev3Var2.r - i;
+        if (i2 >= 0 && i3 >= 0 && i2 < i4 && i3 < i4) {
+            arrayList.set(i2, (Long) arrayList.get(i3));
+            arrayList.set(i3, (Long) arrayList.get(i2));
+            bv3Var.j(b, b2);
+            df5 df5Var = (df5) ub9Var.a;
+            if (b2 != ev3Var.r - 1) {
+                z = true;
+            } else {
+                z = false;
+            }
+            df5Var.setDrawDivider(z);
+            df5 df5Var2 = (df5) ub9Var2.a;
+            if (b != ev3Var.r - 1) {
+                z2 = true;
+            }
+            df5Var2.setDrawDivider(z2);
+            this.e = true;
         }
-        editorInfo.extras.putCharSequence("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_SURROUNDING_TEXT", spannableStringBuilder);
-        editorInfo.extras.putInt("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_SELECTION_HEAD", i);
-        editorInfo.extras.putInt("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_SELECTION_END", i2);
+        return true;
+    }
+
+    @Override
+    public final void q(ub9 ub9Var, int i) {
+        ev3 ev3Var = this.f;
+        if (i != 0) {
+            ev3Var.b.L0(false);
+            ub9Var.a.setPressed(true);
+        } else if (this.e) {
+            dv3 dv3Var = ev3Var.f;
+            if (dv3Var != null) {
+                dv3Var.a();
+            }
+            this.e = false;
+        }
     }
 }

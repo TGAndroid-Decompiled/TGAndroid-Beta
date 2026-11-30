@@ -1,5 +1,5 @@
 package defpackage;
-public abstract class hk1 implements rl8 {
+public abstract class hk1 implements an8 {
     public static hk1 a(String str) {
         int length = str.length();
         if (length != 0) {

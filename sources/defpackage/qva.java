@@ -1,33 +1,35 @@
 package defpackage;
+public final class qva implements Runnable {
+    public final byte a;
+    public final sya b;
+    public final zx4 c;
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.TextView;
-public final class qva extends TextView {
-    public final float a;
-
-    public qva(Context context, float f) {
-        super(context);
-        this.a = f;
+    public qva(sya syaVar, zx4 zx4Var, byte b) {
+        this.a = b;
+        this.b = syaVar;
+        this.c = zx4Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        float measureText;
-        float f;
-        if (View.MeasureSpec.getMode(i) != 0) {
-            int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
-            TextPaint textPaint = new TextPaint(getPaint());
-            float f2 = this.a;
-            textPaint.setTextSize(f2);
-            if (textPaint.measureText("0000 0000 0000 0000") > size && size > 0) {
-                f2 = (float) Math.floor((f2 * f) / measureText);
-            }
-            if (getTextSize() != f2) {
-                setTextSize(0, f2);
-            }
+    public final void run() {
+        byte b = this.a;
+        zx4 zx4Var = this.c;
+        sya syaVar = this.b;
+        switch (b) {
+            case 0:
+                if (zx4Var != null) {
+                    zx4Var.dismiss();
+                    syaVar.O0 = true;
+                }
+                syaVar.dismiss();
+                return;
+            default:
+                if (zx4Var != null) {
+                    zx4Var.dismiss();
+                    syaVar.O0 = true;
+                }
+                syaVar.dismiss();
+                return;
         }
-        super.onMeasure(i, i2);
     }
 }

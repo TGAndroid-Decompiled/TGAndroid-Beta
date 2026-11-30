@@ -1,69 +1,36 @@
 package defpackage;
-
-import android.content.Context;
-import com.google.android.gms.tasks.Task;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class nbf {
-    public static vmd k;
-    public static final und l;
-    public final String a;
-    public final String b;
-    public final bbf c;
-    public final xla d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
-    public final HashMap j = new HashMap();
+public final class nbf extends aof {
+    private static final eof zzb = new Object();
+    private static final nbf zzd;
+    private int zze;
+    private String zzf = "";
+    private String zzg = "";
+    private dof zzh = bof.d;
 
     static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        l = new und(objArr);
+        nbf nbfVar = new nbf();
+        zzd = nbfVar;
+        aof.e(nbf.class, nbfVar);
     }
 
-    public nbf(Context context, xla xlaVar, bbf bbfVar) {
-        int i;
-        this.a = context.getPackageName();
-        this.b = rn2.a(context);
-        this.d = xlaVar;
-        this.c = bbfVar;
-        cdf.D0();
-        this.g = "play-services-mlkit-image-labeling";
-        wj6.v();
-        this.e = wj6.G(new bi7(this, (byte) 7));
-        wj6.v();
-        xlaVar.getClass();
-        this.f = wj6.G(new w4f(xlaVar, (byte) 2));
-        und undVar = l;
-        if (undVar.containsKey("play-services-mlkit-image-labeling")) {
-            i = ft3.d(context, (String) undVar.get("play-services-mlkit-image-labeling"), false);
-        } else {
-            i = -1;
+    @Override
+    public final Object h(int i, aof aofVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzd;
+                    }
+                    return new znf(zzd);
+                }
+                return new nbf();
+            }
+            return new xpf(zzd, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", o8f.E});
         }
-        this.h = i;
-    }
-
-    public static long a(ArrayList arrayList, double d) {
-        return ((Long) arrayList.get(Math.max(((int) Math.ceil((d / 100.0d) * arrayList.size())) - 1, 0))).longValue();
-    }
-
-    public final String b() {
-        Task task = this.e;
-        if (task.isSuccessful()) {
-            return (String) task.getResult();
-        }
-        return x36.c.a(this.g);
-    }
-
-    public final boolean c(s0f s0fVar, long j) {
-        HashMap hashMap = this.i;
-        if (hashMap.get(s0fVar) == null || j - ((Long) hashMap.get(s0fVar)).longValue() > 30000) {
-            return true;
-        }
-        return false;
+        return (byte) 1;
     }
 }

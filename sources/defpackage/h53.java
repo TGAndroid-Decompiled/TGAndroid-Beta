@@ -1,40 +1,27 @@
 package defpackage;
-public final class h53 implements Runnable {
-    public final byte a;
-    public final n53 b;
 
-    public h53(n53 n53Var, byte b) {
-        this.a = b;
-        this.b = n53Var;
+import android.database.Cursor;
+import android.widget.Filter;
+public final class h53 extends Filter {
+    public g53 a;
+
+    @Override
+    public final CharSequence convertResultToString(Object obj) {
+        return this.a.c((Cursor) obj);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        n53 n53Var = this.b;
-        switch (b) {
-            case 0:
-                n53Var.a.invalidate();
-                return;
-            default:
-                st stVar = n53Var.c;
-                if (stVar.getParent() != null) {
-                    if (n53Var.d) {
-                        gl.C2(stVar);
-                    } else {
-                        try {
-                            n53Var.b.removeView(stVar);
-                        } catch (Exception unused) {
-                        }
-                    }
-                    om8 om8Var = n53Var.q;
-                    if (om8Var != null) {
-                        om8Var.run();
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final android.widget.Filter.FilterResults performFiltering(java.lang.CharSequence r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h53.performFiltering(java.lang.CharSequence):android.widget.Filter$FilterResults");
+    }
+
+    @Override
+    public final void publishResults(CharSequence charSequence, Filter.FilterResults filterResults) {
+        g53 g53Var = this.a;
+        Cursor cursor = g53Var.c;
+        Object obj = filterResults.values;
+        if (obj != null && obj != cursor) {
+            g53Var.b((Cursor) obj);
         }
     }
 }

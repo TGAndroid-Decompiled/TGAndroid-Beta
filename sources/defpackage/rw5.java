@@ -1,14 +1,16 @@
 package defpackage;
-public final class rw5 extends rt4 implements ht4 {
-    public static final rw5 a = new rt4(3, tw5.class, "onAwaitInternalProcessResFunc", "onAwaitInternalProcessResFunc(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", 0);
+
+import java.util.Iterator;
+public final class rw5 extends v6c {
+    public final gt4 b;
+
+    public rw5(Iterator it, gt4 gt4Var) {
+        super(it);
+        this.b = gt4Var;
+    }
 
     @Override
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        int i = tw5.c;
-        ((tw5) obj).getClass();
-        if (!(obj3 instanceof hq2)) {
-            return obj3;
-        }
-        throw ((hq2) obj3).a;
+    public final Object a(Object obj) {
+        return this.b.apply(obj);
     }
 }

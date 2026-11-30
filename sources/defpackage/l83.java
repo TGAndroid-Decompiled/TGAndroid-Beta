@@ -1,21 +1,15 @@
 package defpackage;
-public final class l83 extends jx2 {
-    public Object a;
-    public x83 b;
-    public eq2 c;
-    public Object d;
-    public final x83 e;
-    public int f;
+public final class l83 implements pn4 {
+    public final byte a;
+    public final Object b;
 
-    public l83(x83 x83Var, jx2 jx2Var) {
-        super(jx2Var);
-        this.e = x83Var;
+    public l83(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= Integer.MIN_VALUE;
-        return this.e.d(null, this);
+    public final java.lang.Object c(java.lang.Object r9, defpackage.kx2 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.l83.c(java.lang.Object, kx2):java.lang.Object");
     }
 }

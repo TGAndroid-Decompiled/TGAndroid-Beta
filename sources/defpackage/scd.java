@@ -1,44 +1,21 @@
 package defpackage;
 
-import java.util.Iterator;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import j$.util.Objects;
 import java.util.Map;
-public final class scd extends wof {
-    public final transient ved h;
-    public final transient Object[] n;
-    public final transient boolean r;
+public final class scd implements w98 {
+    public final BasePendingResult a;
+    public final ylc b;
 
-    public scd(ved vedVar, Object[] objArr) {
-        super((byte) 3);
-        this.h = vedVar;
-        this.n = objArr;
-        this.r = true;
+    public scd(ylc ylcVar, BasePendingResult basePendingResult) {
+        this.a = basePendingResult;
+        Objects.requireNonNull(ylcVar);
+        this.b = ylcVar;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        return l().h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return l().listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final void a(Status status) {
+        ((Map) this.b.b).remove(this.a);
     }
 }

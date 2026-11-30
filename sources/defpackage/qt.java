@@ -42,45 +42,45 @@ public final class qt implements RequestDelegate {
         Object obj5 = this.c;
         switch (b) {
             case 0:
-                gl.d3(new rt((o) obj5, this.b, (vt) obj4, tLObject, (String) obj3, (pt) obj2, (TLRPC.TL_messages_getWebPage) obj, (byte) 0));
+                hl.d3(new rt((o) obj5, this.b, (vt) obj4, tLObject, (String) obj3, (pt) obj2, (TLRPC.TL_messages_getWebPage) obj, (byte) 0));
                 return;
             case 1:
-                gl.d3(new rt(tLObject, (hd) obj5, (Context) obj4, this.b, (TL_phone.exportGroupCallInvite) obj3, (kqb) obj2, (ed5) obj));
+                hl.d3(new rt(tLObject, (id) obj5, (Context) obj4, this.b, (TL_phone.exportGroupCallInvite) obj3, (trb) obj2, (ie5) obj));
                 return;
             case 2:
                 String str = LaunchActivity.C1;
-                gl.d3(new rt((LaunchActivity) obj5, tLObject, this.b, (dk3) obj4, (e) obj2, (TLRPC.User) obj, (String) obj3));
+                hl.d3(new rt((LaunchActivity) obj5, tLObject, this.b, (gk3) obj4, (e) obj2, (TLRPC.User) obj, (String) obj3));
                 return;
             case 3:
-                gl.d3(new j84(tLObject, (e) obj5, (TLRPC.TL_inputStorePaymentPremiumSubscription) obj4, (yn8) obj3, (bnd) obj2, this.b, tL_error, (TLRPC.TL_payments_canPurchaseStore) obj));
+                hl.d3(new l84(tLObject, (e) obj5, (TLRPC.TL_inputStorePaymentPremiumSubscription) obj4, (gp8) obj3, (tod) obj2, this.b, tL_error, (TLRPC.TL_payments_canPurchaseStore) obj));
                 return;
             case 4:
                 Context context = (Context) obj5;
-                kqb kqbVar = (kqb) obj4;
+                trb trbVar = (trb) obj4;
                 byte[] bArr = (byte[]) obj3;
                 e eVar = (e) obj2;
-                ep9 ep9Var = (ep9) obj;
+                fp9 fp9Var = (fp9) obj;
                 if (tLObject != null) {
                     if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) {
-                        gl.d3(new ga7((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) tLObject, context, kqbVar, bArr, eVar, ep9Var, (byte) 24));
+                        hl.d3(new ib7((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) tLObject, context, trbVar, bArr, eVar, fp9Var, (byte) 26));
                         return;
                     } else if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported) {
-                        gl.e3(new nd9(eVar, context, kqbVar, ep9Var, (byte) 0), 200L);
+                        hl.e3(new ve9(eVar, context, trbVar, fp9Var, (byte) 0), 200L);
                         return;
                     } else if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultAdsHidden) {
-                        gl.e3(new i59(eVar, i, ep9Var, (byte) 1), 200L);
+                        hl.e3(new o69(eVar, i, fp9Var, (byte) 1), 200L);
                         return;
                     } else {
                         return;
                     }
                 } else if (tL_error != null && "AD_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                    gl.e3(new nd9(eVar, context, kqbVar, ep9Var, (byte) 1), 200L);
+                    hl.e3(new ve9(eVar, context, trbVar, fp9Var, (byte) 1), 200L);
                     return;
                 } else {
                     return;
                 }
             case 5:
-                gl.d3(new rt((eaa) obj5, tLObject, (TLRPC.InputFile) obj4, (TLRPC.TL_inputMediaUploadedDocument) obj2, (p9a) obj, this.b, (String) obj3, (byte) 18));
+                hl.d3(new rt((kba) obj5, tLObject, (TLRPC.InputFile) obj4, (TLRPC.TL_inputMediaUploadedDocument) obj2, (vaa) obj, this.b, (String) obj3, (byte) 17));
                 return;
             default:
                 boolean[] zArr = (boolean[]) obj5;
@@ -89,49 +89,49 @@ public final class qt implements RequestDelegate {
                 ArrayList arrayList = (ArrayList) obj2;
                 Activity activity = (Activity) obj;
                 if (tLObject instanceof TLRPC.TL_updates) {
-                    ce7.s1(i).Y3((TLRPC.TL_updates) tLObject, false);
+                    ef7.s1(i).Y3((TLRPC.TL_updates) tLObject, false);
                 }
                 if (zArr[0] && file.exists() && setcallrating.rating < 4) {
-                    eaa.S(k5.a(pdc.t0), file.getAbsolutePath(), file.getAbsolutePath(), null, TextUtils.join(" ", arrayList), "text/plain", 4244000L, null, null, null, null, true, null, null);
-                    Toast.makeText(activity, sc6.M0(2131752575, null), 1).show();
+                    kba.S(k5.a(wec.t0), file.getAbsolutePath(), file.getAbsolutePath(), null, TextUtils.join(" ", arrayList), "text/plain", 4244000L, null, null, null, null, true, null, null);
+                    Toast.makeText(activity, xd6.M0(2131752575, null), 1).show();
                     return;
                 }
                 return;
         }
     }
 
-    public qt(hd hdVar, Context context, int i, TL_phone.exportGroupCallInvite exportgroupcallinvite, kqb kqbVar, ed5 ed5Var) {
-        this.c = hdVar;
+    public qt(id idVar, Context context, int i, TL_phone.exportGroupCallInvite exportgroupcallinvite, trb trbVar, ie5 ie5Var) {
+        this.c = idVar;
         this.d = context;
         this.b = i;
         this.e = exportgroupcallinvite;
-        this.f = kqbVar;
-        this.g = ed5Var;
+        this.f = trbVar;
+        this.g = ie5Var;
     }
 
-    public qt(eaa eaaVar, TLRPC.InputFile inputFile, TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument, p9a p9aVar, int i, String str) {
-        this.c = eaaVar;
+    public qt(kba kbaVar, TLRPC.InputFile inputFile, TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument, vaa vaaVar, int i, String str) {
+        this.c = kbaVar;
         this.d = inputFile;
         this.f = tL_inputMediaUploadedDocument;
-        this.g = p9aVar;
+        this.g = vaaVar;
         this.b = i;
         this.e = str;
     }
 
-    public qt(Context context, kqb kqbVar, byte[] bArr, e eVar, ep9 ep9Var, int i) {
+    public qt(Context context, trb trbVar, byte[] bArr, e eVar, fp9 fp9Var, int i) {
         this.c = context;
-        this.d = kqbVar;
+        this.d = trbVar;
         this.e = bArr;
         this.f = eVar;
-        this.g = ep9Var;
+        this.g = fp9Var;
         this.b = i;
     }
 
-    public qt(e eVar, TLRPC.TL_inputStorePaymentPremiumSubscription tL_inputStorePaymentPremiumSubscription, yn8 yn8Var, bnd bndVar, int i, TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore) {
+    public qt(e eVar, TLRPC.TL_inputStorePaymentPremiumSubscription tL_inputStorePaymentPremiumSubscription, gp8 gp8Var, tod todVar, int i, TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore) {
         this.c = eVar;
         this.d = tL_inputStorePaymentPremiumSubscription;
-        this.e = yn8Var;
-        this.f = bndVar;
+        this.e = gp8Var;
+        this.f = todVar;
         this.b = i;
         this.g = tL_payments_canPurchaseStore;
     }
@@ -145,10 +145,10 @@ public final class qt implements RequestDelegate {
         this.g = tL_messages_getWebPage;
     }
 
-    public qt(LaunchActivity launchActivity, int i, dk3 dk3Var, e eVar, TLRPC.User user, String str) {
+    public qt(LaunchActivity launchActivity, int i, gk3 gk3Var, e eVar, TLRPC.User user, String str) {
         this.c = launchActivity;
         this.b = i;
-        this.d = dk3Var;
+        this.d = gk3Var;
         this.f = eVar;
         this.g = user;
         this.e = str;

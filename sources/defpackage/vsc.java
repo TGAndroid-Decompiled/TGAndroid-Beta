@@ -1,50 +1,25 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
-public final class vsc implements ap7 {
-    public final int a;
-    public final TL_wallet.walletTransaction[] b;
-    public final ah5 c;
+import java.util.Arrays;
+public final class vsc implements wn {
+    public final byte a;
 
-    public vsc(int i, TL_wallet.walletTransaction[] wallettransactionArr, ah5 ah5Var) {
-        this.a = i;
-        this.b = wallettransactionArr;
-        this.c = ah5Var;
+    public vsc(d00 d00Var) {
+        this.a = d00Var.a;
     }
 
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        TL_wallet.walletTransaction[] wallettransactionArr;
-        TL_wallet.walletTransaction wallettransaction;
-        if (i == ep7.d4 || i == ep7.e4) {
-            ArrayList arrayList = c.C(this.a).G().c;
-            int size = arrayList.size();
-            int i3 = 0;
-            while (true) {
-                wallettransactionArr = this.b;
-                if (i3 < size) {
-                    Object obj = arrayList.get(i3);
-                    i3++;
-                    wallettransaction = (TL_wallet.walletTransaction) obj;
-                    TL_wallet.walletTransaction wallettransaction2 = wallettransactionArr[0];
-                    if (wallettransaction != wallettransaction2) {
-                        if (c.w0(wallettransaction2, wallettransaction)) {
-                            break;
-                        }
-                    } else {
-                        break;
-                    }
-                } else {
-                    wallettransaction = null;
-                    break;
-                }
+    public final boolean equals(Object obj) {
+        if ((obj instanceof vsc) && nze.a(Integer.valueOf(this.a), Integer.valueOf(((vsc) obj).a)) && nze.a(1, 1) && nze.a(null, null)) {
+            Boolean bool = Boolean.TRUE;
+            if (nze.a(bool, bool)) {
+                return true;
             }
-            if (wallettransaction != null) {
-                wallettransactionArr[0] = wallettransaction;
-                this.c.a(wallettransaction);
-            }
+            return false;
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), 1, null, Boolean.TRUE});
     }
 }

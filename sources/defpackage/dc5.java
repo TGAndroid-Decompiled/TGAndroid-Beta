@@ -1,50 +1,30 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.TextView;
-public final class dc5 extends TextView {
-    public final Paint[] a;
-    public final e95 b;
+import android.graphics.RenderNode;
+import android.view.View;
+import android.view.ViewGroup;
+public final class dc5 extends zb5 {
+    public final gc5 h;
 
-    public dc5(e95 e95Var, Context context) {
-        super(context);
-        this.b = e95Var;
-        this.a = new Paint[e95Var.o1.length];
-        int i = 0;
-        while (true) {
-            Paint[] paintArr = this.a;
-            if (i < paintArr.length) {
-                paintArr[i] = new Paint(1);
-                i++;
-            } else {
-                return;
-            }
-        }
+    public dc5(gc5 gc5Var) {
+        this.h = gc5Var;
+        this.e = -1;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        RectF rectF = gl.P;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        e95 e95Var = this.b;
-        int i2 = e95Var.q1;
-        Paint[] paintArr = this.a;
-        paintArr[i2].setAlpha(255);
-        canvas.drawRoundRect(rectF, gl.M(6.0f), gl.M(6.0f), paintArr[e95Var.q1]);
-        float f = e95Var.p1;
-        if (f > 0.0f && (i = e95Var.q1 + 1) < paintArr.length) {
-            paintArr[i].setAlpha((int) (f * 255.0f));
-            canvas.drawRoundRect(rectF, gl.M(6.0f), gl.M(6.0f), paintArr[e95Var.q1 + 1]);
-        }
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public final void onSizeChanged(int r12, int r13, int r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dc5.onSizeChanged(int, int, int, int):void");
+    public final ub9 x(ViewGroup viewGroup, int i) {
+        yb5 yb5Var = new yb5(viewGroup.getContext());
+        yb5Var.setPadding(hl.M(22.0f), 0, hl.M(22.0f), 0);
+        xb5 xb5Var = new xb5(yb5Var);
+        gc5 gc5Var = this.h;
+        View view = gc5Var.X0;
+        RenderNode renderNode = gc5Var.V0;
+        float f = gc5Var.W0;
+        yb5 yb5Var2 = xb5Var.v;
+        yb5Var2.H = view;
+        yb5Var2.F = renderNode;
+        yb5Var2.G = f;
+        yb5Var2.setDelegate(gc5Var.Z0);
+        return xb5Var;
     }
 }

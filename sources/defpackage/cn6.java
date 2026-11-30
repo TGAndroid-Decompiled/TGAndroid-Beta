@@ -1,170 +1,67 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class cn6 implements ah7 {
-    public final String a;
-    public final byte[] b;
-    public final int c;
-    public final int d;
+import android.content.Context;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
+public abstract class cn6 {
+    public static boolean a = false;
+    public static int b = 1;
+    public static final hof c = new hof((byte) 16);
 
-    public cn6(String str, byte[] bArr, int i, int i2) {
-        byte b;
-        str.getClass();
-        char c = 65535;
-        switch (str.hashCode()) {
-            case -1949883051:
-                if (str.equals("com.android.capture.fps")) {
-                    c = 0;
-                    break;
-                }
-                break;
-            case -269399509:
-                if (str.equals("auxiliary.tracks.interleaved")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case 1011693540:
-                if (str.equals("auxiliary.tracks.length")) {
-                    c = 2;
-                    break;
-                }
-                break;
-            case 1098277265:
-                if (str.equals("auxiliary.tracks.offset")) {
-                    c = 3;
-                    break;
-                }
-                break;
-            case 2002123038:
-                if (str.equals("auxiliary.tracks.map")) {
-                    c = 4;
-                    break;
-                }
-                break;
-        }
-        switch (c) {
-            case 0:
-                if (i2 == 23 && bArr.length == 4) {
-                    r2 = true;
-                }
-                yye.f(r2);
-                break;
-            case 1:
-                if (i2 == 75 && bArr.length == 1 && ((b = bArr[0]) == 0 || b == 1)) {
-                    r2 = true;
-                }
-                yye.f(r2);
-                break;
-            case 2:
-            case 3:
-                if (i2 == 78 && bArr.length == 8) {
-                    r2 = true;
-                }
-                yye.f(r2);
-                break;
-            case 4:
-                yye.f(i2 == 0);
-                break;
-        }
-        this.a = str;
-        this.b = bArr;
-        this.c = i;
-        this.d = i2;
-    }
-
-    @Override
-    public final ip4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final ArrayList d() {
-        yye.o("Metadata is not an auxiliary tracks map", this.a.equals("auxiliary.tracks.map"));
-        byte[] bArr = this.b;
-        byte b = bArr[1];
-        ArrayList arrayList = new ArrayList();
-        for (int i = 0; i < b; i = me4.g(bArr[i + 2] & 255, i, 1, arrayList)) {
-        }
-        return arrayList;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && cn6.class == obj.getClass()) {
-                cn6 cn6Var = (cn6) obj;
-                if (this.a.equals(cn6Var.a) && Arrays.equals(this.b, cn6Var.b) && this.c == cn6Var.c && this.d == cn6Var.d) {
-                    return true;
-                }
-                return false;
+    public static synchronized int a(Context context) {
+        String str;
+        synchronized (cn6.class) {
+            r0f.i(context, "Context is null");
+            Log.d("cn6", "preferredRenderer: null");
+            if (a) {
+                return 0;
             }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return ((((Arrays.hashCode(this.b) + ks2.j(527, 31, this.a)) * 31) + this.c) * 31) + this.d;
-    }
-
-    public final String toString() {
-        String sb;
-        boolean z;
-        boolean z2;
-        String str = this.a;
-        byte[] bArr = this.b;
-        int i = this.d;
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 23) {
-                    if (i != 67) {
-                        if (i != 75) {
-                            if (i == 78) {
-                                sb = String.valueOf(new b08(bArr).G());
-                            }
-                            sb = xec.g0(bArr);
+            try {
+                o2e a2 = eaf.a(context);
+                try {
+                    pkd Z = a2.Z();
+                    r0f.h(Z);
+                    rzd.a = Z;
+                    vqe b0 = a2.b0();
+                    if (txd.a == null) {
+                        r0f.i(b0, "delegate must not be null");
+                        txd.a = b0;
+                    }
+                    a = true;
+                    try {
+                        Parcel Q = a2.Q(a2.R(), 9);
+                        int readInt = Q.readInt();
+                        Q.recycle();
+                        if (readInt == 2) {
+                            b = 2;
+                        }
+                        eu7 eu7Var = new eu7(context);
+                        Parcel R = a2.R();
+                        ypd.c(R, eu7Var);
+                        R.writeInt(0);
+                        a2.V(R, 10);
+                    } catch (RemoteException e) {
+                        Log.e("cn6", "Failed to retrieve renderer type or log initialization.", e);
+                    }
+                    int i = b;
+                    if (i != 1) {
+                        if (i != 2) {
+                            str = "null";
                         } else {
-                            sb = String.valueOf(bArr[0] & 255);
+                            str = "LATEST";
                         }
                     } else {
-                        if (bArr.length >= 4) {
-                            z2 = true;
-                        } else {
-                            z2 = false;
-                        }
-                        yye.b(bArr.length, 4, "array too small: %s < %s", z2);
-                        sb = String.valueOf(vse.c(bArr[0], bArr[1], bArr[2], bArr[3]));
+                        str = "LEGACY";
                     }
-                } else {
-                    if (bArr.length >= 4) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    yye.b(bArr.length, 4, "array too small: %s < %s", z);
-                    sb = String.valueOf(Float.intBitsToFloat(vse.c(bArr[0], bArr[1], bArr[2], bArr[3])));
+                    Log.d("cn6", "loadedRenderer: ".concat(str));
+                    return 0;
+                } catch (RemoteException e2) {
+                    throw new RuntimeException(e2);
                 }
-            } else {
-                sb = xec.r(bArr);
+            } catch (t25 e3) {
+                return e3.a;
             }
-        } else {
-            if (str.equals("auxiliary.tracks.map")) {
-                ArrayList d = d();
-                StringBuilder r = me4.r("track types = ");
-                new px5(String.valueOf(','), (byte) 0).a(r, d.iterator());
-                sb = r.toString();
-            }
-            sb = xec.g0(bArr);
         }
-        return me4.q("mdta: key=", str, ", value=", sb);
-    }
-
-    @Override
-    public final void b(pu6 pu6Var) {
     }
 }

@@ -1,62 +1,19 @@
 package defpackage;
 
-import java.util.ArrayDeque;
-import java.util.concurrent.Executor;
-import java.util.concurrent.RejectedExecutionException;
-import java.util.logging.Logger;
-public final class aba implements Executor {
-    public static final Logger f = Logger.getLogger(aba.class.getName());
-    public final Executor a;
-    public final ArrayDeque b = new ArrayDeque();
-    public int c = 1;
-    public long d = 0;
-    public final ut4 e = new ut4(this);
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class aba implements RequestDelegate {
+    public final TLRPC.TL_messages_startHistoryImport a;
+    public final bba b;
 
-    public aba(Executor executor) {
-        vye.h(executor);
-        this.a = executor;
+    public aba(bba bbaVar, TLRPC.TL_messages_startHistoryImport tL_messages_startHistoryImport) {
+        this.b = bbaVar;
+        this.a = tL_messages_startHistoryImport;
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        vye.h(runnable);
-        synchronized (this.b) {
-            int i = this.c;
-            if (i != 4 && i != 3) {
-                long j = this.d;
-                boolean z = true;
-                yu9 yu9Var = new yu9(runnable, (byte) 1);
-                this.b.add(yu9Var);
-                this.c = 2;
-                try {
-                    this.a.execute(this.e);
-                    if (this.c == 2) {
-                        synchronized (this.b) {
-                            if (this.d == j && this.c == 2) {
-                                this.c = 3;
-                            }
-                        }
-                        return;
-                    }
-                    return;
-                } catch (Error | RuntimeException e) {
-                    synchronized (this.b) {
-                        int i2 = this.c;
-                        if ((i2 != 1 && i2 != 2) || !this.b.removeLastOccurrence(yu9Var)) {
-                            z = false;
-                        }
-                        if (!(e instanceof RejectedExecutionException) || z) {
-                            throw e;
-                        }
-                    }
-                    return;
-                }
-            }
-            this.b.add(runnable);
-        }
-    }
-
-    public final String toString() {
-        return "SequentialExecutor@" + System.identityHashCode(this) + "{" + this.a + "}";
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        hl.d3(new oq9((Object) this, tL_error, (TLObject) this.a, (byte) 14));
     }
 }

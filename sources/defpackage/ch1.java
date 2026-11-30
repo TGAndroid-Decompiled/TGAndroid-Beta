@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
-public final class ch1 implements gfc {
+public final class ch1 implements ngc {
     public final byte a;
     public final yh1 b;
 
@@ -23,7 +23,7 @@ public final class ch1 implements gfc {
                 yh1Var.H = wallPaper;
                 yh1Var.d1(false);
                 yh1Var.g1(false);
-                gl.e3(new dh1(yh1Var, (byte) 0), 350L);
+                hl.e3(new dh1(yh1Var, (byte) 0), 350L);
                 return;
             case 1:
                 yh1Var.W0((yg1) obj);

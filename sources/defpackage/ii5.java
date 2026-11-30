@@ -1,94 +1,85 @@
 package defpackage;
 
-import android.net.Uri;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
-public final class ii5 extends ji5 {
-    public static final ii5 o;
-    public final List d;
-    public final List e;
-    public final List f;
-    public final List g;
-    public final List h;
-    public final List i;
-    public final ip4 j;
-    public final List k;
-    public final Map l;
-    public final List m;
-    public final vn4 n;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.text.TextPaint;
+import android.util.TypedValue;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public class ii5 extends EditTextBoldCursor {
+    public final TextPaint N1;
+    public String O1;
+    public final Rect P1;
 
-    static {
-        List list = Collections.EMPTY_LIST;
-        o = new ii5("", list, list, list, list, list, list, null, list, false, Collections.EMPTY_MAP, list, null);
+    public ii5(Context context) {
+        super(context);
+        TextPaint textPaint = new TextPaint(1);
+        this.N1 = textPaint;
+        this.P1 = new Rect();
+        textPaint.setColor(xrb.w0(null, xrb.H6, false));
     }
 
-    public ii5(String str, List list, List list2, List list3, List list4, List list5, List list6, ip4 ip4Var, List list7, boolean z, Map map, List list8, vn4 vn4Var) {
-        super(str, list, z);
-        List list9;
-        ArrayList arrayList = new ArrayList();
-        for (int i = 0; i < list2.size(); i++) {
-            Uri uri = ((hi5) list2.get(i)).a;
-            if (!arrayList.contains(uri)) {
-                arrayList.add(uri);
-            }
-        }
-        b(arrayList, list3);
-        b(arrayList, list4);
-        b(arrayList, list5);
-        b(arrayList, list6);
-        this.d = DesugarCollections.unmodifiableList(arrayList);
-        this.e = DesugarCollections.unmodifiableList(list2);
-        this.f = DesugarCollections.unmodifiableList(list3);
-        this.g = DesugarCollections.unmodifiableList(list4);
-        this.h = DesugarCollections.unmodifiableList(list5);
-        this.i = DesugarCollections.unmodifiableList(list6);
-        this.j = ip4Var;
-        if (list7 != null) {
-            list9 = DesugarCollections.unmodifiableList(list7);
-        } else {
-            list9 = null;
-        }
-        this.k = list9;
-        this.l = DesugarCollections.unmodifiableMap(map);
-        this.m = DesugarCollections.unmodifiableList(list8);
-        this.n = vn4Var;
-    }
-
-    public static void b(ArrayList arrayList, List list) {
-        for (int i = 0; i < list.size(); i++) {
-            Uri uri = ((gi5) list.get(i)).a;
-            if (!arrayList.contains(uri)) {
-                arrayList.add(uri);
-            }
-        }
-    }
-
-    public static ArrayList c(List list, int i, List list2) {
-        ArrayList arrayList = new ArrayList(list2.size());
-        for (int i2 = 0; i2 < list.size(); i2++) {
-            Object obj = list.get(i2);
-            int i3 = 0;
-            while (true) {
-                if (i3 < list2.size()) {
-                    jfb jfbVar = (jfb) list2.get(i3);
-                    if (jfbVar.b == i && jfbVar.c == i2) {
-                        arrayList.add(obj);
-                        break;
-                    }
-                    i3++;
-                }
-            }
-        }
-        return arrayList;
+    public String getHintText() {
+        return this.O1;
     }
 
     @Override
-    public final Object a(List list) {
-        ArrayList c = c(this.e, 0, list);
-        List list2 = Collections.EMPTY_LIST;
-        return new ii5(this.a, this.b, c, list2, c(this.g, 1, list), c(this.h, 2, list), list2, this.j, this.k, this.c, this.l, this.m, this.n);
+    public void onDraw(Canvas canvas) {
+        float measureText;
+        Rect rect;
+        Canvas canvas2;
+        if (this.O1 != null && length() < this.O1.length()) {
+            int i = 0;
+            float f = 0.0f;
+            while (i < this.O1.length()) {
+                int length = length();
+                TextPaint textPaint = this.N1;
+                if (i < length) {
+                    measureText = getPaint().measureText(getText(), i, i + 1);
+                } else {
+                    measureText = textPaint.measureText(this.O1, i, i + 1);
+                }
+                if (i < length()) {
+                    f += measureText;
+                    canvas2 = canvas;
+                } else {
+                    int color = textPaint.getColor();
+                    canvas.save();
+                    String str = this.O1;
+                    textPaint.getTextBounds(str, 0, str.length(), this.P1);
+                    A(i);
+                    canvas2 = canvas;
+                    canvas2.drawText(this.O1, i, i + 1, f, (rect.height() + getHeight()) / 2.0f, (Paint) textPaint);
+                    f += measureText;
+                    canvas2.restore();
+                    textPaint.setColor(color);
+                }
+                i++;
+                canvas = canvas2;
+            }
+        }
+        super.onDraw(canvas);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        invalidate();
+    }
+
+    public void setHintText(String str) {
+        this.O1 = str;
+        invalidate();
+        setText(getText());
+    }
+
+    @Override
+    public void setTextSize(int i, float f) {
+        super.setTextSize(i, f);
+        this.N1.setTextSize(TypedValue.applyDimension(i, f, getResources().getDisplayMetrics()));
+    }
+
+    public void A(int i) {
     }
 }

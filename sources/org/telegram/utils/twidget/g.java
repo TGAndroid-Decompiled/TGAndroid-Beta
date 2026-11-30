@@ -1,5 +1,5 @@
 package org.telegram.utils.twidget;
-public final class g implements x2d, w2d {
+public final class g implements o4d, n4d {
     public final Object a;
 
     public g(Object obj) {
@@ -12,7 +12,7 @@ public final class g implements x2d, w2d {
     }
 
     @Override
-    public final void mo20run() {
-        WidgetEngineBackend.m((x2d) this.a);
+    public final void mo19run() {
+        WidgetEngineBackend.m((o4d) this.a);
     }
 }

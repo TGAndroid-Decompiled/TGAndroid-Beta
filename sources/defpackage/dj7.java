@@ -1,40 +1,106 @@
 package defpackage;
-public final class dj7 implements ah7 {
-    public final int a;
 
-    public dj7(int i) {
-        this.a = i;
-    }
+import com.google.android.gms.tasks.CancellationToken;
+import com.google.android.gms.tasks.CancellationTokenSource;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.android.gms.tasks.Tasks;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
+public abstract class dj7 {
+    public final AtomicInteger b = new AtomicInteger(0);
+    public final AtomicBoolean c = new AtomicBoolean(false);
+    public final zi4 a = new zi4((byte) 13);
 
-    @Override
-    public final ip4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final Task a(final Executor executor, final Callable callable, final CancellationToken cancellationToken) {
+        boolean z;
+        if (this.b.get() > 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        if ((obj instanceof dj7) && this.a == ((dj7) obj).a) {
-            return true;
+        r0f.k(z);
+        if (cancellationToken.isCancellationRequested()) {
+            return Tasks.forCanceled();
         }
-        return false;
+        final CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+        final TaskCompletionSource taskCompletionSource = new TaskCompletionSource(cancellationTokenSource.getToken());
+        Executor executor2 = new Executor() {
+            @Override
+            public final void execute(Runnable runnable) {
+                try {
+                    executor.execute(runnable);
+                } catch (RuntimeException e) {
+                    if (cancellationToken.isCancellationRequested()) {
+                        cancellationTokenSource.cancel();
+                    } else {
+                        taskCompletionSource.setException(e);
+                    }
+                    throw e;
+                }
+            }
+        };
+        this.a.L(new Runnable() {
+            @Override
+            public final void run() {
+                Callable callable2 = callable;
+                TaskCompletionSource taskCompletionSource2 = taskCompletionSource;
+                dj7 dj7Var = dj7.this;
+                AtomicBoolean atomicBoolean = dj7Var.c;
+                CancellationToken cancellationToken2 = cancellationToken;
+                boolean isCancellationRequested = cancellationToken2.isCancellationRequested();
+                CancellationTokenSource cancellationTokenSource2 = cancellationTokenSource;
+                try {
+                    if (isCancellationRequested) {
+                        cancellationTokenSource2.cancel();
+                        return;
+                    }
+                    try {
+                        if (!atomicBoolean.get()) {
+                            dj7Var.b();
+                            atomicBoolean.set(true);
+                        }
+                        if (cancellationToken2.isCancellationRequested()) {
+                            cancellationTokenSource2.cancel();
+                            return;
+                        }
+                        Object call = callable2.call();
+                        if (cancellationToken2.isCancellationRequested()) {
+                            cancellationTokenSource2.cancel();
+                        } else {
+                            taskCompletionSource2.setResult(call);
+                        }
+                    } catch (RuntimeException e) {
+                        throw new vi7("Internal error has occurred when executing ML Kit tasks", e);
+                    }
+                } catch (Exception e2) {
+                    if (cancellationToken2.isCancellationRequested()) {
+                        cancellationTokenSource2.cancel();
+                    } else {
+                        taskCompletionSource2.setException(e2);
+                    }
+                }
+            }
+        }, executor2);
+        return taskCompletionSource.getTask();
     }
 
-    public final int hashCode() {
-        return this.a;
-    }
+    public abstract void b();
 
-    public final String toString() {
-        return "Mp4AlternateGroup: " + this.a;
-    }
+    public abstract void c();
 
-    @Override
-    public final void b(pu6 pu6Var) {
+    public final void d(Executor executor) {
+        boolean z;
+        if (this.b.get() > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        r0f.k(z);
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        this.a.L(new avd(this, taskCompletionSource, (byte) 19), executor);
+        taskCompletionSource.getTask();
     }
 }

@@ -1,111 +1,59 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.os.Build;
-import android.text.TextUtils;
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class t0d extends TLObject {
-    public long a = System.currentTimeMillis();
-    public String b;
-    public String c;
-    public String d;
-    public int e;
+import java.util.List;
+public final class t0d implements p84 {
+    public r84 a;
+    public v5c b;
+    public byte c;
+    public long d;
+    public r0d e;
     public int f;
-    public Bitmap i;
-    public byte[] j;
+    public long g;
 
-    public static t0d a(nv0 nv0Var) {
-        t0d t0dVar = new t0d();
-        String K0 = gl.K0(nv0Var.getUrl(), true);
-        t0dVar.b = K0;
-        if (TextUtils.isEmpty(K0)) {
-            return null;
-        }
-        if (nv0Var.K) {
-            t0dVar.c = nv0Var.L;
-        }
-        t0dVar.d = nv0Var.r;
-        if (nv0Var.s) {
-            t0dVar.e = nv0Var.x;
-        }
-        if (nv0Var.w) {
-            t0dVar.f = nv0Var.y;
-        }
-        if (nv0Var.N) {
-            t0dVar.i = nv0Var.P;
-        }
-        return t0dVar;
+    @Override
+    public final int b(defpackage.q84 r26, defpackage.w11 r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t0d.b(q84, w11):int");
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.a = inputSerializedData.readInt64(z);
-        this.b = inputSerializedData.readString(z);
-        this.c = inputSerializedData.readString(z);
-        this.d = inputSerializedData.readString(z);
-        this.e = inputSerializedData.readInt32(z);
-        this.f = inputSerializedData.readInt32(z);
-        if (inputSerializedData.readInt32(z) == 1450380236) {
-            this.i = null;
-            return;
-        }
-        this.j = inputSerializedData.readByteArray(z);
-        this.i = BitmapFactory.decodeStream(new ByteArrayInputStream(this.j));
+    public final boolean c(q84 q84Var) {
+        return wmd.a((ob3) q84Var);
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        Bitmap.CompressFormat compressFormat;
-        outputSerializedData.writeInt64(this.a);
-        String str = this.b;
-        String str2 = "";
-        if (str == null) {
-            str = "";
-        }
-        outputSerializedData.writeString(str);
-        String str3 = this.c;
-        if (str3 == null) {
-            str3 = "";
-        }
-        outputSerializedData.writeString(str3);
-        String str4 = this.d;
-        if (str4 != null) {
-            str2 = str4;
-        }
-        outputSerializedData.writeString(str2);
-        outputSerializedData.writeInt32(this.e);
-        outputSerializedData.writeInt32(this.f);
-        if (this.i == null) {
-            outputSerializedData.writeInt32(1450380236);
-            return;
-        }
-        outputSerializedData.writeInt32(953850003);
-        byte[] bArr = this.j;
-        if (bArr != null) {
-            outputSerializedData.writeByteArray(bArr);
-            return;
-        }
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        int i = Build.VERSION.SDK_INT;
-        Bitmap bitmap = this.i;
-        if (i >= 30) {
-            compressFormat = Bitmap.CompressFormat.WEBP_LOSSY;
-            bitmap.compress(compressFormat, 80, byteArrayOutputStream);
+    public final void d(long j, long j2) {
+        byte b;
+        if (j == 0) {
+            b = 0;
         } else {
-            bitmap.compress(Bitmap.CompressFormat.WEBP, 80, byteArrayOutputStream);
+            b = 4;
         }
-        byte[] byteArray = byteArrayOutputStream.toByteArray();
-        this.j = byteArray;
-        outputSerializedData.writeByteArray(byteArray);
-        try {
-            byteArrayOutputStream.close();
-        } catch (Exception e) {
-            yc4.g(e, true);
+        this.c = b;
+        r0d r0dVar = this.e;
+        if (r0dVar != null) {
+            r0dVar.b(j2);
         }
+    }
+
+    @Override
+    public final List e() {
+        qq5 qq5Var = sq5.b;
+        return yc9.e;
+    }
+
+    @Override
+    public final void f(r84 r84Var) {
+        this.a = r84Var;
+        this.b = r84Var.e0(0, 1);
+        r84Var.C();
+    }
+
+    @Override
+    public final p84 a() {
+        return this;
+    }
+
+    @Override
+    public final void release() {
     }
 }

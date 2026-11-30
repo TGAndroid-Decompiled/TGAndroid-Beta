@@ -1,13 +1,19 @@
 package defpackage;
-public final class e63 extends hd {
-    @Override
-    public final int e(int i) {
-        if (i == pqb.h5) {
-            return -14277082;
-        }
-        if (i != pqb.j5 && i != pqb.H5 && i != pqb.A5) {
-            return pqb.v0(i, this.S0);
-        }
-        return -1;
-    }
+public final class e63 implements mk4 {
+    public h44 a;
+    public h44 b;
+    public i09 c;
+    public i09 d;
+    public h44 e;
+    public i09 f;
+    public h44 g;
+    public i09 h;
+    public h44 i;
+    public i09 j;
+    public i09 k;
+    public i09 l;
+    public i09 m;
+    public i09 n;
+    public i09 o;
+    public i09 p;
 }

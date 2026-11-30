@@ -1,56 +1,119 @@
 package defpackage;
-public final class z8e extends bve {
-    private static final z8e zzj;
-    private static volatile r3f zzk;
-    private int zzc;
-    private float zzd;
-    private float zze;
-    private float zzf;
-    private float zzg;
-    private float zzh;
-    private float zzi;
 
-    static {
-        ?? bveVar = new bve();
-        zzj = bveVar;
-        bve.g(z8e.class, bveVar);
+import sun.misc.Unsafe;
+public final class z8e extends aec {
+    public final byte b;
+
+    public z8e(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
     }
 
     @Override
-    public final Object d(int i) {
-        r3f r3fVar;
-        switch (y9e.a[i - 1]) {
-            case 1:
-                return new bve();
-            case 2:
-                return new xue(zzj);
-            case 3:
-                return new g4f(zzj, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001ခ\u0000\u0002ခ\u0001\u0003ခ\u0002\u0004ခ\u0003\u0005ခ\u0004\u0006ခ\u0005", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
-            case 4:
-                return zzj;
-            case 5:
-                r3f r3fVar2 = zzk;
-                if (r3fVar2 == null) {
-                    synchronized (z8e.class) {
-                        r3f r3fVar3 = zzk;
-                        r3fVar = r3fVar3;
-                        if (r3fVar3 == null) {
-                            ?? obj = new Object();
-                            zzk = obj;
-                            r3fVar = obj;
-                        }
-                    }
-                    return r3fVar;
-                }
-                return r3fVar2;
-            case 6:
-                return (byte) 1;
-            case 7:
-                break;
+    public final double A(Object obj, long j) {
+        switch (this.b) {
+            case 0:
+                return Double.longBitsToDouble(this.a.getLong(obj, j));
             default:
-                m6d.a();
-                break;
+                return Double.longBitsToDouble(this.a.getLong(obj, j));
         }
-        return null;
+    }
+
+    @Override
+    public final byte B(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                if (b9e.h) {
+                    return b9e.m(j, obj);
+                }
+                return b9e.n(j, obj);
+            default:
+                if (b9e.h) {
+                    return b9e.m(j, obj);
+                }
+                return b9e.n(j, obj);
+        }
+    }
+
+    @Override
+    public final void m(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+        }
+    }
+
+    @Override
+    public final void n(Object obj, long j, float f) {
+        byte b = this.b;
+        int floatToIntBits = Float.floatToIntBits(f);
+        switch (b) {
+            case 0:
+                this.a.putInt(obj, j, floatToIntBits);
+                return;
+            default:
+                this.a.putInt(obj, j, floatToIntBits);
+                return;
+        }
+    }
+
+    @Override
+    public final void o(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (b9e.h) {
+                    b9e.b(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    b9e.e(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+            default:
+                if (b9e.h) {
+                    b9e.b(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    b9e.e(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final boolean y(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                if (b9e.h) {
+                    if (b9e.m(j, obj) == 0) {
+                        return false;
+                    }
+                } else if (b9e.n(j, obj) == 0) {
+                    return false;
+                }
+                return true;
+            default:
+                if (b9e.h) {
+                    if (b9e.m(j, obj) == 0) {
+                        return false;
+                    }
+                } else if (b9e.n(j, obj) == 0) {
+                    return false;
+                }
+                return true;
+        }
+    }
+
+    @Override
+    public final float z(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                return Float.intBitsToFloat(this.a.getInt(obj, j));
+            default:
+                return Float.intBitsToFloat(this.a.getInt(obj, j));
+        }
     }
 }

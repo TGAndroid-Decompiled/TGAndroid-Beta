@@ -1,7 +1,11 @@
 package defpackage;
 
-import android.os.Handler;
-public final class vr3 {
-    public Handler a;
-    public xr3 b;
+import java.io.IOException;
+public final class vr3 extends IOException {
+    public final int a;
+
+    public vr3(int i, Throwable th) {
+        super(th);
+        this.a = i;
+    }
 }

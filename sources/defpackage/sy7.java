@@ -1,6 +1,10 @@
 package defpackage;
-public final class sy7 extends l6b {
-    @Override
-    public final void q(j49 j49Var) {
-    }
+public interface sy7 {
+    void a();
+
+    void s(w01 w01Var);
+
+    fa8 w();
+
+    void z();
 }

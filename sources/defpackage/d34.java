@@ -1,37 +1,42 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class d34 implements vx2, Serializable {
-    public static final d34 a = new Object();
-
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
+public abstract class d34 implements Application.ActivityLifecycleCallbacks {
     @Override
-    public final tx2 get(ux2 ux2Var) {
-        ux2Var.getClass();
-        return null;
-    }
-
-    public final int hashCode() {
-        return 0;
+    public void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
     }
 
     @Override
-    public final vx2 minusKey(ux2 ux2Var) {
-        ux2Var.getClass();
-        return this;
+    public void onActivityDestroyed(Activity activity) {
+        activity.getClass();
     }
 
     @Override
-    public final vx2 plus(vx2 vx2Var) {
-        vx2Var.getClass();
-        return vx2Var;
-    }
-
-    public final String toString() {
-        return "EmptyCoroutineContext";
+    public void onActivityPaused(Activity activity) {
+        activity.getClass();
     }
 
     @Override
-    public final Object fold(Object obj, ft4 ft4Var) {
-        return obj;
+    public void onActivityResumed(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+        activity.getClass();
+        bundle.getClass();
+    }
+
+    @Override
+    public void onActivityStarted(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public void onActivityStopped(Activity activity) {
+        activity.getClass();
     }
 }

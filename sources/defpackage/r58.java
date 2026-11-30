@@ -1,15 +1,11 @@
 package defpackage;
-public final class r58 implements gfc {
-    public final byte a;
-    public final s58 b;
 
-    public r58(s58 s58Var, byte b) {
-        this.a = b;
-        this.b = s58Var;
-    }
-
+import android.view.MotionEvent;
+import android.webkit.WebView;
+public final class r58 extends WebView {
     @Override
-    public final void a(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.r58.a(java.lang.Object):void");
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        getParent().requestDisallowInterceptTouchEvent(true);
+        return super.onTouchEvent(motionEvent);
     }
 }

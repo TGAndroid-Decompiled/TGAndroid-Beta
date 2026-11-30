@@ -1,16 +1,15 @@
 package defpackage;
-public final class nd3 implements Comparable {
-    public final boolean a;
-    public final boolean b;
+public final class nd3 implements an8 {
+    public final xd3 a;
+    public final sd3 b;
 
-    public nd3(ip4 ip4Var, int i) {
-        this.a = (ip4Var.e & 1) != 0;
-        this.b = uv6.c(i, false);
+    public nd3(xd3 xd3Var, sd3 sd3Var) {
+        this.a = xd3Var;
+        this.b = sd3Var;
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        nd3 nd3Var = (nd3) obj;
-        return yp2.a.c(this.b, nd3Var.b).c(this.a, nd3Var.a).e();
+    public final boolean apply(java.lang.Object r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nd3.apply(java.lang.Object):boolean");
     }
 }

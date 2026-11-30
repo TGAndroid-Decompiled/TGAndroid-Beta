@@ -74,10 +74,6 @@ public final class jw implements uu0 {
     }
 
     @Override
-    public final void s() {
-    }
-
-    @Override
     public final void d(TLRPC.Document document) {
     }
 
@@ -107,6 +103,10 @@ public final class jw implements uu0 {
 
     @Override
     public final void r(int i) {
+    }
+
+    @Override
+    public final void s() {
     }
 
     @Override

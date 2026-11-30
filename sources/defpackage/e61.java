@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
 public class e61 extends e {
     public c61 a;
-    public l99 b;
+    public ra9 b;
     public final ArrayList c;
     public ArrayList d;
     public int e;
@@ -19,7 +19,7 @@ public class e61 extends e {
         this.d = new ArrayList();
     }
 
-    public final void X() {
+    public final void Y() {
         ArrayList arrayList;
         boolean z = this.isPaused;
         ArrayList arrayList2 = this.c;
@@ -63,28 +63,28 @@ public class e61 extends e {
         this.fragmentView = frameLayout;
         this.simpleActionBar.setBackButtonDrawable(new gd0(false));
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 13));
-        this.simpleActionBar.setTitle(sc6.M0(2131747631, null));
-        l99 l99Var = new l99(context, null);
-        this.b = l99Var;
-        l99Var.u1();
+        this.simpleActionBar.setTitle(xd6.M0(2131747631, null));
+        ra9 ra9Var = new ra9(context, null);
+        this.b = ra9Var;
+        ra9Var.u1();
         this.b.setSectionsDrawBackground(true);
-        ic3 ic3Var = new ic3();
-        ic3Var.C = false;
-        ic3Var.m = false;
-        this.b.setItemAnimator(ic3Var);
-        this.b.setLayoutManager(new a66());
-        l99 l99Var2 = this.b;
+        lc3 lc3Var = new lc3();
+        lc3Var.C = false;
+        lc3Var.m = false;
+        this.b.setItemAnimator(lc3Var);
+        this.b.setLayoutManager(new e76());
+        ra9 ra9Var2 = this.b;
         c61 c61Var = new c61(this);
         this.a = c61Var;
-        l99Var2.setAdapter(c61Var);
+        ra9Var2.setAdapter(c61Var);
         this.b.setOnItemClickListener(new tg0(this, (byte) 19));
         frameLayout.addView(this.b);
-        X();
+        Y();
         return this.fragmentView;
     }
 
     @Override
-    public final l99 getListViewForSimpleGlass() {
+    public final ra9 getListViewForSimpleGlass() {
         return this.b;
     }
 
@@ -96,7 +96,7 @@ public class e61 extends e {
     @Override
     public final boolean onFragmentCreate() {
         this.e = getArguments().getInt("type");
-        X();
+        Y();
         return super.onFragmentCreate();
     }
 

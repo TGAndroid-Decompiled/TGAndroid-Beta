@@ -1,56 +1,53 @@
 package defpackage;
 
-import android.app.Activity;
-import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
-public final class jx5 extends cv1 {
-    public boolean Kd;
-    public final boolean Ld;
-    public final long Md;
-    public final kx5 Nd;
+import java.util.concurrent.CancellationException;
+public final class jx5 extends CancellationException {
+    public final transient ix5 a;
 
-    public jx5(kx5 kx5Var, Bundle bundle, boolean z, long j) {
-        super(bundle);
-        this.Nd = kx5Var;
-        this.Ld = z;
-        this.Md = j;
-        this.Kd = false;
+    public jx5(String str, Throwable th, ix5 ix5Var) {
+        super(str);
+        this.a = ix5Var;
+        if (th != null) {
+            initCause(th);
+        }
     }
 
-    public final void Gd(long j, TLRPC.Chat chat) {
-        boolean z;
-        if (!gl.D1(getParentActivity())) {
-            return;
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof jx5) {
+                jx5 jx5Var = (jx5) obj;
+                if (!xt5.a(jx5Var.getMessage(), getMessage()) || !xt5.a(jx5Var.a, this.a) || !xt5.a(jx5Var.getCause(), getCause())) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
         }
-        Activity parentActivity = getParentActivity();
-        int i = this.currentAccount;
-        long j2 = -j;
-        TLRPC.User f = getUserConfig().f();
-        if (chat.admin_rights != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        hmb.c(parentActivity, i, j2, f, null, z, chat.creator, this.Nd.J0);
+        return true;
     }
 
     @Override
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (!this.Kd && this.Ld) {
-            this.Kd = true;
-            ce7 messagesController = getMessagesController();
-            long j = this.Md;
-            TLRPC.Chat M0 = messagesController.M0(Long.valueOf(j));
-            if (fd2.h(M0)) {
-                w21 K = e31.b0(this).K(2131623990, sc6.M0(2131748817, null), sc6.M0(2131748816, null), new df2(this, j, M0, (byte) 25));
-                K.s = false;
-                K.k(true);
-                return;
-            }
-            w21 Q = e31.b0(this).Q(2131623990, 36, sc6.M0(2131748817, null));
-            Q.s = false;
-            Q.k(true);
+    public final Throwable fillInStackTrace() {
+        setStackTrace(new StackTraceElement[0]);
+        return this;
+    }
+
+    public final int hashCode() {
+        int i;
+        String message = getMessage();
+        message.getClass();
+        int hashCode = (this.a.hashCode() + (message.hashCode() * 31)) * 31;
+        Throwable cause = getCause();
+        if (cause != null) {
+            i = cause.hashCode();
+        } else {
+            i = 0;
         }
+        return hashCode + i;
+    }
+
+    @Override
+    public final String toString() {
+        return super.toString() + "; job=" + this.a;
     }
 }

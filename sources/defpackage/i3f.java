@@ -1,23 +1,68 @@
 package defpackage;
 
-import java.util.Date;
-import org.json.JSONObject;
+import java.util.Arrays;
+import java.util.Set;
+import java.util.SortedSet;
 public abstract class i3f {
-    public static uq9 a(String str) {
-        String str2;
-        JSONObject jSONObject = new JSONObject(str);
-        String a = g2f.a(jSONObject.getString("id"));
-        long j = jSONObject.getLong("created");
-        jSONObject.getBoolean("livemode");
-        if ("card".equals(g2f.a(jSONObject.getString("type")))) {
-            str2 = "card";
-        } else {
-            str2 = null;
+    public static boolean a(Set set, Object obj) {
+        if (set != obj) {
+            if (obj instanceof Set) {
+                Set set2 = (Set) obj;
+                try {
+                    if (set.size() == set2.size()) {
+                        if (set.containsAll(set2)) {
+                            return true;
+                        }
+                        return false;
+                    }
+                    return false;
+                } catch (ClassCastException | NullPointerException unused) {
+                    return false;
+                }
+            }
+            return false;
         }
-        Boolean valueOf = Boolean.valueOf(jSONObject.getBoolean("used"));
-        JSONObject jSONObject2 = jSONObject.getJSONObject("card");
-        bd1 bd1Var = new bd1(null, Integer.valueOf(jSONObject2.getInt("exp_month")), Integer.valueOf(jSONObject2.getInt("exp_year")), null, g2f.a(jSONObject2.optString("name")), g2f.a(jSONObject2.optString("address_line1")), g2f.a(jSONObject2.optString("address_line2")), g2f.a(jSONObject2.optString("address_city")), g2f.a(jSONObject2.optString("address_state")), g2f.a(jSONObject2.optString("address_zip")), g2f.a(jSONObject2.optString("address_country")), j2f.a(g2f.a(jSONObject2.optString("brand"))), g2f.a(jSONObject2.optString("last4")), g2f.a(jSONObject2.optString("fingerprint")), j2f.b(g2f.a(jSONObject2.optString("funding"))), g2f.a(jSONObject2.optString("country")), g2f.a(jSONObject2.optString("currency")));
-        new Date(j * 1000);
-        return new uq9(a, valueOf, bd1Var, str2);
+        return true;
+    }
+
+    public static wea b(Set set, an8 an8Var) {
+        if (set instanceof SortedSet) {
+            SortedSet sortedSet = (SortedSet) set;
+            if (sortedSet instanceof wea) {
+                wea weaVar = (wea) sortedSet;
+                an8 an8Var2 = weaVar.b;
+                an8Var2.getClass();
+                return new wea((SortedSet) weaVar.a, new bn8(Arrays.asList(an8Var2, an8Var)));
+            }
+            return new wea(sortedSet, an8Var);
+        } else if (set instanceof wea) {
+            wea weaVar2 = (wea) set;
+            an8 an8Var3 = weaVar2.b;
+            an8Var3.getClass();
+            return new wea(weaVar2.a, new bn8(Arrays.asList(an8Var3, an8Var)));
+        } else {
+            set.getClass();
+            return new wea(set, an8Var);
+        }
+    }
+
+    public static int c(Set set) {
+        int i;
+        int i2 = 0;
+        for (Object obj : set) {
+            if (obj != null) {
+                i = obj.hashCode();
+            } else {
+                i = 0;
+            }
+            i2 = ~(~(i2 + i));
+        }
+        return i2;
+    }
+
+    public static vea d(er5 er5Var, er5 er5Var2) {
+        u0f.l(er5Var, "set1");
+        u0f.l(er5Var2, "set2");
+        return new vea(er5Var, er5Var2);
     }
 }

@@ -15,7 +15,7 @@ public final class m51 extends o51 {
         int i2 = this.f;
         if (((i2 - (i + 1)) | i) < 0) {
             if (i < 0) {
-                throw new ArrayIndexOutOfBoundsException(ck9.k(i, "Index < 0: "));
+                throw new ArrayIndexOutOfBoundsException(jl9.j(i, "Index < 0: "));
             }
             throw new ArrayIndexOutOfBoundsException(b00.h(i, i2, "Index > length: ", ", "));
         }

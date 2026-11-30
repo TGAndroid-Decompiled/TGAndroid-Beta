@@ -1,81 +1,226 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import java.nio.charset.StandardCharsets;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class tsc extends EditTextBoldCursor {
-    public int N1;
-    public final kl O1;
-    public final gn P1;
-    public final kqb Q1;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.os.PowerManager;
+import android.os.SystemClock;
+import android.os.WorkSource;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class tsc {
+    public static volatile ScheduledExecutorService n;
+    public static final Object o = new Object();
+    public final Object a;
+    public final PowerManager.WakeLock b;
+    public int c;
+    public ScheduledFuture d;
+    public long e;
+    public final HashSet f;
+    public boolean g;
+    public okd h;
+    public final jfe i;
+    public final String j;
+    public final HashMap k;
+    public final AtomicInteger l;
+    public final ScheduledExecutorService m;
 
-    public tsc(Context context, kqb kqbVar) {
-        super(context);
-        this.Q1 = kqbVar;
-        this.N1 = 960;
-        this.O1 = new kl(this);
-        gn gnVar = new gn(false, true, true);
-        this.P1 = gnVar;
-        gnVar.n(0.2f, 160L, t43.h);
-        gnVar.w(gl.M(15.33f));
-        gnVar.b = 5;
-        gnVar.setCallback(this);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        super.dispatchDraw(canvas);
-        if (this.N1 <= 0) {
-            i = pqb.p7;
+    public tsc(Context context) {
+        String packageName = context.getPackageName();
+        this.a = new Object();
+        this.c = 0;
+        this.f = new HashSet();
+        this.g = true;
+        this.i = jfe.a;
+        this.k = new HashMap();
+        this.l = new AtomicInteger(0);
+        r0f.g("wake:com.google.firebase.iid.WakeLockHolder", "WakeLock: wakeLockName must not be empty");
+        context.getApplicationContext();
+        WorkSource workSource = null;
+        this.h = null;
+        if (!"com.google.android.gms".equals(context.getPackageName())) {
+            this.j = "*gcore*:wake:com.google.firebase.iid.WakeLockHolder";
         } else {
-            i = pqb.P5;
+            this.j = "wake:com.google.firebase.iid.WakeLockHolder";
         }
-        int a = this.O1.a(pqb.v0(i, this.Q1), false);
-        gn gnVar = this.P1;
-        gnVar.u(a);
-        int scrollX = getScrollX();
-        int M = gl.M(48.0f) + ((getWidth() + scrollX) - getPaddingRight());
-        int height = getHeight() + getScrollY();
-        gnVar.setBounds(M - gl.M(48.0f), height - Math.min(gl.M(44.0f), getHeight()), M, height);
-        gnVar.draw(canvas);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(getPaddingLeft() + getScrollX(), getScrollY(), (getWidth() + getScrollX()) - getPaddingRight(), getHeight() + getScrollY());
-        super.onDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        String str;
-        super.onTextChanged(charSequence, i, i2, i3);
-        gn gnVar = this.P1;
-        if (gnVar == null) {
+        PowerManager powerManager = (PowerManager) context.getSystemService("power");
+        if (powerManager != null) {
+            this.b = powerManager.newWakeLock(1, "wake:com.google.firebase.iid.WakeLockHolder");
+            if (w7d.b(context)) {
+                int i = ahb.a;
+                packageName = (packageName == null || packageName.trim().isEmpty()) ? context.getPackageName() : packageName;
+                if (context.getPackageManager() != null && packageName != null) {
+                    try {
+                        ApplicationInfo applicationInfo = x7d.a(context).a.getPackageManager().getApplicationInfo(packageName, 0);
+                        if (applicationInfo == null) {
+                            Log.e("WorkSourceUtil", "Could not get applicationInfo from package: ".concat(packageName));
+                        } else {
+                            int i2 = applicationInfo.uid;
+                            workSource = new WorkSource();
+                            w7d.a(workSource, i2, packageName);
+                        }
+                    } catch (PackageManager.NameNotFoundException unused) {
+                        Log.e("WorkSourceUtil", "Could not find package: ".concat(packageName));
+                    }
+                }
+                if (workSource != null) {
+                    try {
+                        this.b.setWorkSource(workSource);
+                    } catch (ArrayIndexOutOfBoundsException | IllegalArgumentException e) {
+                        Log.wtf("WakeLock", e.toString());
+                    }
+                }
+            }
+            ScheduledExecutorService scheduledExecutorService = n;
+            if (scheduledExecutorService == null) {
+                synchronized (o) {
+                    scheduledExecutorService = n;
+                    if (scheduledExecutorService == null) {
+                        scheduledExecutorService = Executors.unconfigurableScheduledExecutorService(Executors.newScheduledThreadPool(1));
+                        n = scheduledExecutorService;
+                    }
+                }
+            }
+            this.m = scheduledExecutorService;
             return;
         }
-        this.N1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
-        gnVar.a();
-        int i4 = this.N1;
-        if (i4 <= 100) {
-            str = Integer.toString(i4);
-        } else {
-            str = "";
-        }
-        gnVar.t(str, isAttachedToWindow(), true);
-        invalidate();
+        StringBuilder sb = new StringBuilder(29);
+        sb.append((CharSequence) "expected a non-null reference", 0, 29);
+        throw new RuntimeException(sb.toString());
     }
 
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.P1 && !super.verifyDrawable(drawable)) {
-            return false;
+    public final void a() {
+        this.l.incrementAndGet();
+        synchronized (this.a) {
+            if (!b()) {
+                this.h = okd.a;
+                this.b.acquire();
+                this.i.getClass();
+                SystemClock.elapsedRealtime();
+            }
+            this.c++;
+            jqd jqdVar = (jqd) this.k.get(null);
+            jqd jqdVar2 = jqdVar;
+            if (jqdVar == null) {
+                Object obj = new Object();
+                this.k.put(null, obj);
+                jqdVar2 = obj;
+            }
+            jqdVar2.a++;
+            this.i.getClass();
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long j = Long.MAX_VALUE;
+            if (Long.MAX_VALUE - elapsedRealtime > 60000) {
+                j = elapsedRealtime + 60000;
+            }
+            if (j > this.e) {
+                this.e = j;
+                ScheduledFuture scheduledFuture = this.d;
+                if (scheduledFuture != null) {
+                    scheduledFuture.cancel(false);
+                }
+                this.d = this.m.schedule(new mqa(this, (byte) 25), 60000L, TimeUnit.MILLISECONDS);
+            }
         }
-        return true;
+    }
+
+    public final boolean b() {
+        boolean z;
+        synchronized (this.a) {
+            if (this.c > 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+        }
+        return z;
+    }
+
+    public final void c() {
+        if (this.l.decrementAndGet() < 0) {
+            Log.e("WakeLock", String.valueOf(this.j).concat(" release without a matched acquire!"));
+        }
+        synchronized (this.a) {
+            if (this.k.containsKey(null)) {
+                jqd jqdVar = (jqd) this.k.get(null);
+                if (jqdVar != null) {
+                    int i = jqdVar.a - 1;
+                    jqdVar.a = i;
+                    if (i == 0) {
+                        this.k.remove(null);
+                    }
+                }
+            } else {
+                Log.w("WakeLock", String.valueOf(this.j).concat(" counter does not exist"));
+            }
+            e();
+        }
+    }
+
+    public final void d() {
+        HashSet hashSet = this.f;
+        if (!hashSet.isEmpty()) {
+            ArrayList arrayList = new ArrayList(hashSet);
+            hashSet.clear();
+            if (arrayList.size() <= 0) {
+                return;
+            }
+            arrayList.get(0).getClass();
+            fhc.d();
+        }
+    }
+
+    public final void e() {
+        synchronized (this.a) {
+            if (!b()) {
+                return;
+            }
+            if (this.g) {
+                int i = this.c - 1;
+                this.c = i;
+                if (i > 0) {
+                    return;
+                }
+            } else {
+                this.c = 0;
+            }
+            d();
+            for (jqd jqdVar : this.k.values()) {
+                jqdVar.a = 0;
+            }
+            this.k.clear();
+            ScheduledFuture scheduledFuture = this.d;
+            if (scheduledFuture != null) {
+                scheduledFuture.cancel(false);
+                this.d = null;
+                this.e = 0L;
+            }
+            if (this.b.isHeld()) {
+                try {
+                    this.b.release();
+                    if (this.h != null) {
+                        this.h = null;
+                    }
+                } catch (RuntimeException e) {
+                    if (e.getClass().equals(RuntimeException.class)) {
+                        Log.e("WakeLock", String.valueOf(this.j).concat(" failed to release!"), e);
+                        if (this.h != null) {
+                            this.h = null;
+                        }
+                    } else {
+                        throw e;
+                    }
+                }
+            } else {
+                Log.e("WakeLock", String.valueOf(this.j).concat(" should be held!"));
+            }
+        }
     }
 }

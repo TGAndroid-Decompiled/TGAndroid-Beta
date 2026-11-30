@@ -1,12 +1,17 @@
 package defpackage;
-
-import java.nio.charset.Charset;
-public abstract class wce {
-    public static final Object a;
+public final class wce implements cu7 {
+    public static final wce a = new Object();
 
     static {
-        Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        a = new Object();
+        irb.z(irb.p(qhd.class, new jgd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

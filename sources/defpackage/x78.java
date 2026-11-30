@@ -1,43 +1,31 @@
 package defpackage;
-public final class x78 implements Runnable {
-    public final byte a;
-    public final h88 b;
 
-    public x78(h88 h88Var, byte b) {
+import org.webrtc.AudioTrack;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnectionFactory;
+import org.webrtc.VideoTrack;
+public final class x78 implements NativeLifecycleLock.NativePointerCallable {
+    public final byte a;
+    public final long b;
+    public final String c;
+
+    public x78(long j, String str, byte b) {
         this.a = b;
-        this.b = h88Var;
+        this.b = j;
+        this.c = str;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        h88 h88Var = this.b;
-        switch (b) {
+    public final Object call(long j) {
+        AudioTrack lambda$createAudioTrack$6;
+        VideoTrack lambda$createVideoTrack$3;
+        switch (this.a) {
             case 0:
-                m88 m88Var = h88Var.x;
-                i88 i88Var = m88Var.A1;
-                if (i88Var != null) {
-                    cfb cfbVar = ((teb) i88Var).d;
-                    cfbVar.Z0 = false;
-                    cfbVar.U();
-                }
-                m88Var.c1(false);
-                m88Var.R2 = true;
-                m88Var.u0.E(true);
-                return;
-            case 1:
-                m88 m88Var2 = h88Var.x;
-                m88Var2.D3 = true;
-                m88Var2.setActive(false);
-                return;
-            case 2:
-                m88 m88Var3 = h88Var.x;
-                m88Var3.D3 = true;
-                m88Var3.setActive(false);
-                return;
+                lambda$createAudioTrack$6 = PeerConnectionFactory.lambda$createAudioTrack$6(this.b, this.c, j);
+                return lambda$createAudioTrack$6;
             default:
-                ((teb) h88Var.x.A1).g(false);
-                return;
+                lambda$createVideoTrack$3 = PeerConnectionFactory.lambda$createVideoTrack$3(this.b, this.c, j);
+                return lambda$createVideoTrack$3;
         }
     }
 }

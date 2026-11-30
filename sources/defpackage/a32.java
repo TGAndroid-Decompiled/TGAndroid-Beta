@@ -6,8 +6,8 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-public final class a32 extends g99 {
-    public final int r = pdc.t0;
+public final class a32 extends ma9 {
+    public final int r = wec.t0;
     public final Context s;
     public final g32 w;
 
@@ -23,8 +23,8 @@ public final class a32 extends g99 {
         }
         int i2 = i - 1;
         int i3 = this.r;
-        HashMap hashMap = uv2.r(i3).c0;
-        ArrayList arrayList = uv2.r(i3).d0;
+        HashMap hashMap = wv2.r(i3).c0;
+        ArrayList arrayList = wv2.r(i3).d0;
         if (i2 < arrayList.size()) {
             return ((ArrayList) hashMap.get(arrayList.get(i2))).size();
         }
@@ -38,8 +38,8 @@ public final class a32 extends g99 {
         }
         int i3 = i - 1;
         int i4 = this.r;
-        HashMap hashMap = uv2.r(i4).c0;
-        ArrayList arrayList = uv2.r(i4).d0;
+        HashMap hashMap = wv2.r(i4).c0;
+        ArrayList arrayList = wv2.r(i4).d0;
         if (i3 < arrayList.size()) {
             ArrayList arrayList2 = (ArrayList) hashMap.get(arrayList.get(i3));
             if (i2 < arrayList2.size()) {
@@ -62,14 +62,14 @@ public final class a32 extends g99 {
 
     @Override
     public final int R() {
-        return uv2.r(this.r).d0.size() + 2;
+        return wv2.r(this.r).d0.size() + 2;
     }
 
     @Override
-    public final boolean V(int i, int i2, na9 na9Var) {
+    public final boolean V(int i, int i2, ub9 ub9Var) {
         if (i != 0 && i != R() - 1) {
             int i3 = this.r;
-            if (i2 < ((ArrayList) uv2.r(i3).c0.get(uv2.r(i3).d0.get(i - 1))).size()) {
+            if (i2 < ((ArrayList) wv2.r(i3).c0.get(wv2.r(i3).d0.get(i - 1))).size()) {
                 return true;
             }
             return false;
@@ -78,21 +78,21 @@ public final class a32 extends g99 {
     }
 
     @Override
-    public final void W(int i, int i2, na9 na9Var) {
+    public final void W(int i, int i2, ub9 ub9Var) {
         TLRPC.User user;
-        if (na9Var.f == 0) {
-            f32 f32Var = (f32) na9Var.a;
+        if (ub9Var.f == 0) {
+            f32 f32Var = (f32) ub9Var.a;
             Object O = O(i, i2);
             boolean z = true;
             if (i == R() - 2 && i2 == M(i) - 1) {
                 z = false;
             }
-            if (O instanceof rv2) {
-                rv2 rv2Var = (rv2) O;
-                user = rv2Var.m;
+            if (O instanceof tv2) {
+                tv2 tv2Var = (tv2) O;
+                user = tv2Var.m;
                 if (user == null) {
-                    f32Var.setCurrentId(rv2Var.a);
-                    f32Var.a(null, uv2.m(0, rv2Var.i, rv2Var.j), new y22(rv2Var, (byte) 0), z);
+                    f32Var.setCurrentId(tv2Var.a);
+                    f32Var.a(null, wv2.m(0, tv2Var.i, tv2Var.j), new y22(tv2Var, (byte) 0), z);
                     user = null;
                 }
             } else {
@@ -102,11 +102,11 @@ public final class a32 extends g99 {
                 f32Var.a(user, null, new z22(user, (byte) 0), z);
             }
             boolean containsKey = this.w.x.containsKey(w22.a(O));
-            xg2 xg2Var = f32Var.d;
-            if (xg2Var.getVisibility() != 0) {
-                xg2Var.setVisibility(0);
+            yg2 yg2Var = f32Var.d;
+            if (yg2Var.getVisibility() != 0) {
+                yg2Var.setVisibility(0);
             }
-            xg2Var.a(containsKey, false);
+            yg2Var.a(containsKey, false);
         }
     }
 
@@ -117,7 +117,7 @@ public final class a32 extends g99 {
     }
 
     @Override
-    public final na9 x(ViewGroup viewGroup, int i) {
+    public final ub9 x(ViewGroup viewGroup, int i) {
         View f32Var;
         Context context = this.s;
         if (i != 0) {
@@ -126,12 +126,12 @@ public final class a32 extends g99 {
                 f32Var.setTag(-33024);
             } else {
                 f32Var = new View(context);
-                f32Var.setLayoutParams(new z99(-1, gl.M(56.0f)));
+                f32Var.setLayoutParams(new gb9(-1, hl.M(56.0f)));
                 f32Var.setTag(-33024);
             }
         } else {
             f32Var = new f32(context, this.w.a);
         }
-        return new na9(f32Var);
+        return new ub9(f32Var);
     }
 }

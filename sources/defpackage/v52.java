@@ -38,7 +38,7 @@ public final class v52 extends TextView {
             }
         }
         super.onDraw(canvas);
-        canvas.drawCircle(gl.M(14.0f), getMeasuredHeight() / 2, gl.M(4.0f), paint);
+        canvas.drawCircle(hl.M(14.0f), getMeasuredHeight() / 2, hl.M(4.0f), paint);
         invalidate();
     }
 }

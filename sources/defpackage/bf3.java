@@ -1,10 +1,12 @@
 package defpackage;
+public interface bf3 {
+    void a(nob nobVar, nob nobVar2, int i);
 
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-@Retention(RetentionPolicy.RUNTIME)
-public @interface bf3 {
-    int objectTypeIndication() default -1;
+    char b();
 
-    int[] tags();
+    int c();
+
+    int d(af3 af3Var, af3 af3Var2);
+
+    char e();
 }

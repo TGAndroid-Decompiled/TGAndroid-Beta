@@ -1,52 +1,29 @@
 package defpackage;
 
-import java.util.ListIterator;
-import java.util.NoSuchElementException;
-public final class f34 implements ListIterator {
-    public static final f34 a = new Object();
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class f34 extends FrameLayout {
+    public int a;
 
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public f34(Context context) {
+        this(context, 8);
     }
 
     @Override
-    public final boolean hasNext() {
-        return false;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
     }
 
-    @Override
-    public final boolean hasPrevious() {
-        return false;
+    public void setHeight(int i) {
+        if (this.a != i) {
+            this.a = i;
+            requestLayout();
+        }
     }
 
-    @Override
-    public final Object next() {
-        throw new NoSuchElementException();
-    }
-
-    @Override
-    public final int nextIndex() {
-        return 0;
-    }
-
-    @Override
-    public final Object previous() {
-        throw new NoSuchElementException();
-    }
-
-    @Override
-    public final int previousIndex() {
-        return -1;
-    }
-
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public f34(Context context, int i) {
+        super(context);
+        this.a = i;
     }
 }

@@ -1,49 +1,53 @@
 package defpackage;
 
-import android.app.AlertDialog;
-import android.hardware.fingerprint.FingerprintManager;
-public final class l45 extends FingerprintManager.AuthenticationCallback {
-    public final m45 a;
+import java.util.ArrayList;
+import org.telegram.ui.Wallet.c;
+public final class l45 implements Runnable, hq7 {
+    public boolean a;
+    public final lq7 b;
+    public final f66 c;
+    public final c d;
 
-    public l45(m45 m45Var) {
-        this.a = m45Var;
+    public l45(lq7 lq7Var, f66 f66Var, c cVar) {
+        this.b = lq7Var;
+        this.c = f66Var;
+        this.d = cVar;
     }
 
-    @Override
-    public final void onAuthenticationError(int i, CharSequence charSequence) {
-        if (this.a.f()) {
-            m45 m45Var = this.a;
-            if (!m45Var.f) {
-                if (i == 5) {
-                    m45Var.c("AUTH_CANCELED");
-                } else {
-                    m45Var.a();
+    public final void a() {
+        if (!this.a) {
+            c cVar = this.d;
+            if (cVar.e != null) {
+                ArrayList arrayList = cVar.J;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    if (((t45) obj).d) {
+                        return;
+                    }
                 }
+                run();
             }
         }
     }
 
     @Override
-    public final void onAuthenticationFailed() {
-        AlertDialog alertDialog;
-        if (this.a.f() && (alertDialog = this.a.i) != null) {
-            alertDialog.setMessage(sc6.M0(2131742759, null));
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == lq7.c4) {
+            a();
         }
     }
 
     @Override
-    public final void onAuthenticationHelp(int i, CharSequence charSequence) {
-        AlertDialog alertDialog;
-        if (this.a.f() && (alertDialog = this.a.i) != null) {
-            alertDialog.setMessage(charSequence);
+    public final void run() {
+        if (this.a) {
+            return;
         }
-    }
-
-    @Override
-    public final void onAuthenticationSucceeded(FingerprintManager.AuthenticationResult authenticationResult) {
-        m45 m45Var = this.a;
-        if (!m45Var.f) {
-            m45Var.c(null);
-        }
+        this.a = true;
+        hl.r(this);
+        this.b.n(this, lq7.c4);
+        this.c.run();
     }
 }

@@ -1,9 +1,19 @@
 package defpackage;
-public final class vwe {
-    public Long a;
-    public Long b;
-    public Long c;
-    public Long d;
-    public Long e;
-    public Long f;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class vwe {
+    public static Parcelable a(Parcelable parcelable, Parcelable.Creator creator) {
+        if (parcelable == null) {
+            return null;
+        }
+        Parcel obtain = Parcel.obtain();
+        try {
+            parcelable.writeToParcel(obtain, 0);
+            obtain.setDataPosition(0);
+            return (Parcelable) creator.createFromParcel(obtain);
+        } finally {
+            obtain.recycle();
+        }
+    }
 }

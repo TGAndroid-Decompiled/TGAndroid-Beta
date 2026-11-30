@@ -1,62 +1,63 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class nj6 extends c4 {
-    public static final Parcelable.Creator<nj6> CREATOR = new q7f((byte) 20);
-    public ArrayList E;
-    public String F;
-    public String G;
-    public ArrayList H;
-    public boolean I;
-    public ArrayList J;
-    public ArrayList K;
-    public ArrayList L;
-    public lj6 M;
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public String h;
-    public String n;
-    public String r;
-    public String s;
-    public int w;
-    public ArrayList x;
-    public fub y;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.ViewGroup;
+import org.telegram.messenger.Utilities;
+public final class nj6 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final oj6 b;
+
+    public nj6(oj6 oj6Var, byte b) {
+        this.a = b;
+        this.b = oj6Var;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.l(parcel, 2, this.a);
-        a1f.l(parcel, 3, this.b);
-        a1f.l(parcel, 4, this.c);
-        a1f.l(parcel, 5, this.d);
-        a1f.l(parcel, 6, this.e);
-        a1f.l(parcel, 7, this.f);
-        a1f.l(parcel, 8, this.h);
-        a1f.l(parcel, 9, this.n);
-        a1f.l(parcel, 10, this.r);
-        a1f.l(parcel, 11, this.s);
-        int i2 = this.w;
-        a1f.q(parcel, 12, 4);
-        parcel.writeInt(i2);
-        a1f.p(parcel, 13, this.x);
-        a1f.k(parcel, 14, this.y, i);
-        a1f.p(parcel, 15, this.E);
-        a1f.l(parcel, 16, this.F);
-        a1f.l(parcel, 17, this.G);
-        a1f.p(parcel, 18, this.H);
-        boolean z = this.I;
-        a1f.q(parcel, 19, 4);
-        parcel.writeInt(z ? 1 : 0);
-        a1f.p(parcel, 20, this.J);
-        a1f.p(parcel, 21, this.K);
-        a1f.p(parcel, 22, this.L);
-        a1f.k(parcel, 23, this.M, i);
-        a1f.s(parcel, r);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        oj6 oj6Var = this.b;
+        switch (b) {
+            case 0:
+                if (hl.B1()) {
+                    oj6Var.h.requestFocus();
+                    return;
+                }
+                return;
+            default:
+                if (oj6Var.getParent() instanceof ViewGroup) {
+                    ((ViewGroup) oj6Var.getParent()).removeView(oj6Var);
+                }
+                oj6Var.c.setVisibility(0);
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                oj6 oj6Var = this.b;
+                oj6Var.c.setVisibility(8);
+                int measuredWidth = (int) (oj6Var.b.getMeasuredWidth() / 10.0f);
+                int measuredHeight = (int) (oj6Var.b.getMeasuredHeight() / 10.0f);
+                Bitmap createBitmap = Bitmap.createBitmap(measuredWidth, measuredHeight, Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(createBitmap);
+                canvas.scale(0.1f, 0.1f);
+                canvas.drawColor(xrb.w0(null, xrb.d6, false));
+                oj6Var.b.draw(canvas);
+                Utilities.stackBlurBitmap(createBitmap, Math.max(8, Math.max(measuredWidth, measuredHeight) / 150));
+                oj6Var.d.setBackground(new BitmapDrawable(oj6Var.getContext().getResources(), createBitmap));
+                oj6Var.d.setAlpha(0.0f);
+                oj6Var.d.setVisibility(0);
+                oj6Var.b.addView(oj6Var);
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
+        }
     }
 }

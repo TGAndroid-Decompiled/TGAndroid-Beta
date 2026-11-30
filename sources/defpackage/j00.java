@@ -12,7 +12,7 @@ public final class j00 {
 
     public final k00 a() {
         if (!this.a && (this.b || this.c)) {
-            wtb.i("Secondary offload attribute fields are true but primary isFormatSupported is false");
+            llb.g("Secondary offload attribute fields are true but primary isFormatSupported is false");
             return null;
         }
         return new k00(this);

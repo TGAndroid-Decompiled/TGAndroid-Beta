@@ -1,45 +1,40 @@
 package defpackage;
-public final class bb4 {
-    public final Long a;
-    public final int b;
-    public final String c;
+public final class bb4 implements Runnable {
+    public final byte a;
+    public final int[] b;
+    public final int c;
 
-    public bb4(Long l, int i, String str) {
-        this.a = l;
-        this.b = i;
-        this.c = str;
+    public bb4(int[] iArr, int i) {
+        this.a = (byte) 0;
+        this.c = i;
+        this.b = iArr;
     }
 
-    public final boolean equals(Object obj) {
-        if ((obj instanceof bb4) && obj.toString().equals(toString())) {
-            return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        int[] iArr = this.b;
+        switch (b) {
+            case 0:
+                gb4.j.d(i, iArr[0], 0, false);
+                return;
+            case 1:
+                hl.d3(new bb4((byte) 2, i, iArr));
+                return;
+            default:
+                int i2 = iArr[0];
+                if (i2 != 0) {
+                    gb4.a(gb4.j.d(i, i2, 0, false));
+                    return;
+                }
+                return;
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return toString().hashCode();
-    }
-
-    public final String toString() {
-        String l;
-        StringBuilder sb = new StringBuilder();
-        String str = "-";
-        Long l2 = this.a;
-        if (l2 == null) {
-            l = "-";
-        } else {
-            l = l2.toString();
-        }
-        sb.append(l);
-        sb.append("#");
-        sb.append(this.b);
-        sb.append(" ");
-        String str2 = this.c;
-        if (str2 != null) {
-            str = str2;
-        }
-        sb.append(str);
-        return sb.toString();
+    public bb4(byte b, int i, int[] iArr) {
+        this.a = b;
+        this.b = iArr;
+        this.c = i;
     }
 }

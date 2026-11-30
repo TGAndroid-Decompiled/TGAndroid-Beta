@@ -1,33 +1,17 @@
 package defpackage;
-public final class ayd extends p9e {
-    private static final ayd zzb;
-    private int zzd;
-    private String zze = "";
+public final class ayd implements cu7 {
+    public static final ayd a = new Object();
 
     static {
-        ayd aydVar = new ayd();
-        zzb = aydVar;
-        p9e.k(ayd.class, aydVar);
+        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)));
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new r7e(zzb);
-                }
-                return new ayd();
-            }
-            return new iie(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

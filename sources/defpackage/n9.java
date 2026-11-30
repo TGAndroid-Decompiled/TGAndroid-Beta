@@ -15,7 +15,7 @@ public abstract class n9 extends rr {
                     hashSet.add(Integer.valueOf(i2));
                 }
             } else {
-                kr5.i(b00.k(new StringBuilder("Permission request for permissions "), Arrays.toString(strArr), " must not contain null or empty values"));
+                wd6.i(b00.k(new StringBuilder("Permission request for permissions "), Arrays.toString(strArr), " must not contain null or empty values"));
                 return;
             }
         }

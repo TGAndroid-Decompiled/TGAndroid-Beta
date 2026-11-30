@@ -1,58 +1,61 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseLongArray;
-import org.telegram.tgnet.TLRPC;
-public final class zdc {
-    public static final zdc[] f = new zdc[4];
-    public final int a;
-    public final LongSparseLongArray b = new LongSparseLongArray();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public final ydc e = new ydc(this);
-
-    public zdc(int i) {
-        this.a = i;
+import java.lang.reflect.Field;
+import sun.misc.Unsafe;
+public final class zdc extends aec {
+    @Override
+    public final boolean h() {
+        if (!super.h()) {
+            return false;
+        }
+        try {
+            Class<?> cls = this.a.getClass();
+            Class<?> cls2 = Long.TYPE;
+            cls.getMethod("getByte", Object.class, cls2);
+            cls.getMethod("putByte", Object.class, cls2, Byte.TYPE);
+            cls.getMethod("getBoolean", Object.class, cls2);
+            cls.getMethod("putBoolean", Object.class, cls2, Boolean.TYPE);
+            cls.getMethod("getFloat", Object.class, cls2);
+            cls.getMethod("putFloat", Object.class, cls2, Float.TYPE);
+            cls.getMethod("getDouble", Object.class, cls2);
+            cls.getMethod("putDouble", Object.class, cls2, Double.TYPE);
+            return true;
+        } catch (Throwable th) {
+            bec.i(th);
+            return false;
+        }
     }
 
-    public final void a(l99 l99Var) {
-        long j;
-        TLRPC.UserStatus userStatus;
-        long currentTimeMillis = System.currentTimeMillis();
-        ArrayList arrayList = this.c;
-        arrayList.clear();
-        for (int i = 0; i < l99Var.getChildCount(); i++) {
-            View childAt = l99Var.getChildAt(i);
-            if (childAt instanceof xf3) {
-                j = ((xf3) childAt).getDialogId();
-            } else if (childAt instanceof mdc) {
-                j = ((mdc) childAt).getDialogId();
-            } else {
-                j = 0;
-            }
-            int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-            LongSparseLongArray longSparseLongArray = this.b;
-            int i3 = this.a;
-            if (i2 > 0) {
-                TLRPC.User X1 = ce7.s1(i3).X1(Long.valueOf(j));
-                if (X1 != null && !X1.bot && !X1.self && !X1.contact && (userStatus = X1.status) != null && !(userStatus instanceof TLRPC.TL_userStatusEmpty) && currentTimeMillis - longSparseLongArray.get(j, 0L) > 3600000) {
-                    longSparseLongArray.put(j, currentTimeMillis);
-                    arrayList.add(Long.valueOf(j));
+    @Override
+    public final boolean i() {
+        Unsafe unsafe = this.a;
+        if (unsafe != null) {
+            try {
+                Class<?> cls = unsafe.getClass();
+                cls.getMethod("objectFieldOffset", Field.class);
+                Class<?> cls2 = Long.TYPE;
+                cls.getMethod("getLong", Object.class, cls2);
+                if (bec.c() != null) {
+                    try {
+                        Class<?> cls3 = unsafe.getClass();
+                        cls3.getMethod("getByte", cls2);
+                        cls3.getMethod("putByte", cls2, Byte.TYPE);
+                        cls3.getMethod("getInt", cls2);
+                        cls3.getMethod("putInt", cls2, Integer.TYPE);
+                        cls3.getMethod("getLong", cls2);
+                        cls3.getMethod("putLong", cls2, cls2);
+                        cls3.getMethod("copyMemory", cls2, cls2, cls2);
+                        cls3.getMethod("copyMemory", Object.class, cls2, Object.class, cls2, cls2);
+                        return true;
+                    } catch (Throwable th) {
+                        bec.i(th);
+                        return false;
+                    }
                 }
-            } else {
-                TLRPC.Chat M0 = ce7.s1(i3).M0(Long.valueOf(-j));
-                if (fd2.T(M0) && !fd2.p0(M0) && currentTimeMillis - longSparseLongArray.get(j, 0L) > 3600000) {
-                    longSparseLongArray.put(j, currentTimeMillis);
-                    arrayList.add(Long.valueOf(j));
-                }
+            } catch (Throwable th2) {
+                bec.i(th2);
             }
         }
-        if (!arrayList.isEmpty()) {
-            this.d.addAll(arrayList);
-            ydc ydcVar = this.e;
-            gl.r(ydcVar);
-            gl.e3(ydcVar, 300L);
-        }
+        return false;
     }
 }

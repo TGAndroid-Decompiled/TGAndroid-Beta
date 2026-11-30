@@ -1,17 +1,32 @@
 package defpackage;
-public final class o1e implements us7 {
-    public static final o1e a = new Object();
 
-    static {
-        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+import java.util.Arrays;
+public final class o1e {
+    public final sef a;
+    public final Boolean b;
+    public final tlf c;
+
+    public o1e(jwd jwdVar) {
+        this.a = (sef) jwdVar.b;
+        this.b = (Boolean) jwdVar.c;
+        this.c = (tlf) jwdVar.d;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw new ClassCastException();
+        if (!(obj instanceof o1e)) {
+            return false;
+        }
+        o1e o1eVar = (o1e) obj;
+        if (nze.a(this.a, o1eVar.a) && nze.a(this.b, o1eVar.b) && nze.a(null, null) && nze.a(this.c, o1eVar.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
     }
 }

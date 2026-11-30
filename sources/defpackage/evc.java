@@ -1,33 +1,35 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class evc implements Runnable {
-    public final byte a;
-    public final AtomicBoolean b;
-    public final zec c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.widget.FrameLayout;
+public final class evc extends FrameLayout {
+    private final Path a;
 
-    public evc(AtomicBoolean atomicBoolean, zec zecVar, byte b) {
-        this.a = b;
-        this.b = atomicBoolean;
-        this.c = zecVar;
+    public evc(Context context) {
+        super(context);
+        this.a = new Path();
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        zec zecVar = this.c;
-        AtomicBoolean atomicBoolean = this.b;
-        switch (b) {
-            case 0:
-                WalletEngine2.lambda$emulateSend$20(atomicBoolean, zecVar);
-                return;
-            case 1:
-                WalletEngine2.lambda$emulateSendNFT$24(atomicBoolean, zecVar);
-                return;
-            default:
-                WalletEngine2.lambda$emulateSendNFT$25(atomicBoolean, zecVar);
-                return;
-        }
+    public final void dispatchDraw(Canvas canvas) {
+        int save = canvas.save();
+        canvas.clipPath(this.a);
+        super.dispatchDraw(canvas);
+        canvas.restoreToCount(save);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        Path path = this.a;
+        float paddingLeft = (i - getPaddingLeft()) - getPaddingRight();
+        float paddingTop = (i2 - getPaddingTop()) - getPaddingBottom();
+        path.rewind();
+        path.addRoundRect(0.0f, 0.0f, paddingLeft, paddingTop, (paddingLeft * 0.15f) / 2.0f, (0.15f * paddingTop) / 1.212122f, Path.Direction.CW);
+        this.a.offset(getPaddingLeft(), getPaddingTop());
     }
 }

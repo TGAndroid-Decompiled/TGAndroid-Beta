@@ -52,7 +52,7 @@ public final class ms implements Iterator {
             this.c = true;
             return f;
         }
-        kr5.n();
+        d85.m();
         return null;
     }
 
@@ -78,7 +78,7 @@ public final class ms implements Iterator {
             this.c = false;
             return;
         }
-        wtb.i("Call next() before removing an element.");
+        llb.g("Call next() before removing an element.");
     }
 
     public ms(rs rsVar) {

@@ -3,10 +3,10 @@ package defpackage;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 public final class zu1 extends AnimatorListenerAdapter {
-    public final pi7 a;
+    public final sj7 a;
 
-    public zu1(pi7 pi7Var) {
-        this.a = pi7Var;
+    public zu1(sj7 sj7Var) {
+        this.a = sj7Var;
     }
 
     @Override

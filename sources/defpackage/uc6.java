@@ -1,52 +1,18 @@
 package defpackage;
-
-import android.os.Build;
-import java.util.Locale;
 public final class uc6 {
-    public static final uc6 b = a(new Locale[0]);
-    public final wc6 a;
+    public final byte a;
+    public final long b;
 
-    public uc6(wc6 wc6Var) {
-        this.a = wc6Var;
+    public uc6(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    public static uc6 a(Locale... localeArr) {
-        if (Build.VERSION.SDK_INT >= 24) {
-            return new uc6(new xc6(lh0.e(localeArr)));
-        }
-        return new uc6(new vc6(localeArr));
-    }
-
-    public static uc6 b(String str) {
-        if (str != null && !str.isEmpty()) {
-            String[] split = str.split(",", -1);
-            int length = split.length;
-            Locale[] localeArr = new Locale[length];
-            for (int i = 0; i < length; i++) {
-                String str2 = split[i];
-                int i2 = tc6.a;
-                localeArr[i] = Locale.forLanguageTag(str2);
-            }
-            return a(localeArr);
-        }
-        return b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof uc6) {
-            if (this.a.equals(((uc6) obj).a)) {
-                return true;
-            }
-            return false;
+    public final boolean a() {
+        byte b = this.a;
+        if (b == 0 || b == 1) {
+            return true;
         }
         return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
     }
 }

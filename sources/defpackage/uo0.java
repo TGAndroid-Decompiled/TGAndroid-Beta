@@ -32,8 +32,8 @@ public final class uo0 {
     public boolean f;
     public String g;
     public String h;
-    public wbd i;
-    public ze2 j;
+    public pdd i;
+    public af2 j;
 
     public uo0(Context context, int i, long j) {
         this.a = context;
@@ -65,7 +65,7 @@ public final class uo0 {
         return uo0Var;
     }
 
-    public static void c(Activity activity, int i, gfc gfcVar) {
+    public static void c(Activity activity, int i, ngc ngcVar) {
         int i2 = 0;
         SharedPreferences sharedPreferences = activity.getSharedPreferences("2botbiometry_" + i, 0);
         ArrayList arrayList = new ArrayList();
@@ -75,7 +75,7 @@ public final class uo0 {
                 try {
                     arrayList.add(Long.valueOf(Long.parseLong(key.substring(0, key.length() - 10))));
                 } catch (Exception e) {
-                    yc4.g(e, true);
+                    ed4.g(e, true);
                 }
             }
         }
@@ -91,9 +91,9 @@ public final class uo0 {
             }
         }
         if (arrayList.isEmpty()) {
-            gfcVar.a(new ArrayList());
+            ngcVar.a(new ArrayList());
         } else {
-            rg7.a0(i).a.c(new kq6(i, arrayList, hashMap, gfcVar));
+            uh7.a0(i).a.c(new nr6(i, arrayList, hashMap, ngcVar));
         }
     }
 
@@ -164,24 +164,24 @@ public final class uo0 {
             }
             return new hj0(cipher);
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
             return null;
         }
     }
 
-    public final void h(String str, boolean z, String str2, bfc bfcVar) {
+    public final void h(String str, boolean z, String str2, igc igcVar) {
         hj0 hj0Var;
         int i;
         this.j = null;
         try {
             if (this.i == null) {
-                this.i = new wbd(LaunchActivity.H1, rr.g(this.a), new so0(this, (byte) 0));
+                this.i = new pdd(LaunchActivity.H1, rr.g(this.a), new so0(this, (byte) 0));
             }
             hj0 g = g(z);
-            TLRPC.User X1 = ce7.s1(this.b).X1(Long.valueOf(this.c));
+            TLRPC.User X1 = ef7.s1(this.b).X1(Long.valueOf(this.c));
             ij0 ij0Var = new ij0();
-            ij0Var.a = cec.r(X1);
-            ij0Var.c = sc6.M0(2131753741, null);
+            ij0Var.a = jfc.r(X1);
+            ij0Var.c = xd6.M0(2131753741, null);
             ij0Var.d = (byte) 15;
             if (!TextUtils.isEmpty(str)) {
                 ij0Var.b = str;
@@ -198,10 +198,10 @@ public final class uo0 {
                             this.h = Utilities.f(cipher.getIV());
                         }
                         i();
-                        bfcVar.a(Boolean.TRUE, null, null);
+                        igcVar.a(Boolean.TRUE, null, null);
                         return;
                     } catch (Exception e) {
-                        yc4.g(e, true);
+                        ed4.g(e, true);
                         g = g(z);
                     }
                 }
@@ -211,27 +211,27 @@ public final class uo0 {
             } else {
                 hj0Var = null;
             }
-            this.j = new ze2(bfcVar, hj0Var, (byte) 3);
+            this.j = new af2(igcVar, hj0Var, (byte) 3);
             if (g != null && (i = Build.VERSION.SDK_INT) < 30) {
-                wbd wbdVar = this.i;
-                wbdVar.getClass();
-                int a2 = kud.a(a, g);
+                pdd pddVar = this.i;
+                pddVar.getClass();
+                int a2 = axd.a(a, g);
                 if ((a2 & 255) != 255) {
-                    if (i < 30 && kud.b(a2)) {
-                        kr5.i("Crypto-based authentication is not supported for device credential prior to API 30.");
+                    if (i < 30 && axd.b(a2)) {
+                        wd6.i("Crypto-based authentication is not supported for device credential prior to API 30.");
                         return;
                     } else {
-                        wbdVar.R0(a, g);
+                        pddVar.o(a, g);
                         return;
                     }
                 }
-                kr5.i("Crypto-based authentication is not supported for Class 2 (Weak) biometrics.");
+                wd6.i("Crypto-based authentication is not supported for Class 2 (Weak) biometrics.");
                 return;
             }
-            this.i.R0(a, null);
+            this.i.o(a, null);
         } catch (Exception e2) {
-            yc4.g(e2, true);
-            bfcVar.a(Boolean.FALSE, null, null);
+            ed4.g(e2, true);
+            igcVar.a(Boolean.FALSE, null, null);
         }
     }
 
@@ -271,7 +271,7 @@ public final class uo0 {
     }
 
     public final void j(String str, final String str2, final ft ftVar) {
-        h(str, false, str2, new bfc() {
+        h(str, false, str2, new igc() {
             @Override
             public final void a(Object obj, Object obj2, Object obj3) {
                 String str3 = str2;
@@ -299,7 +299,7 @@ public final class uo0 {
                         }
                         uo0Var.i();
                     } catch (Exception e) {
-                        yc4.g(e, true);
+                        ed4.g(e, true);
                         bool = Boolean.FALSE;
                     }
                 }

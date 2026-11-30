@@ -1,13 +1,11 @@
 package defpackage;
 
-import android.app.Notification;
-import android.net.Uri;
-public abstract class wp7 {
-    public static Notification.MessagingStyle.Message a(CharSequence charSequence, long j, CharSequence charSequence2) {
-        return new Notification.MessagingStyle.Message(charSequence, j, charSequence2);
-    }
-
-    public static Notification.MessagingStyle.Message b(Notification.MessagingStyle.Message message, String str, Uri uri) {
-        return message.setData(str, uri);
-    }
+import android.graphics.Path;
+import android.graphics.RectF;
+public final class wp7 {
+    public byte a;
+    public boolean b;
+    public boolean c;
+    public Path d;
+    public RectF e;
 }

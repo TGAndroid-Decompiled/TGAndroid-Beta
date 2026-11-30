@@ -3,18 +3,15 @@ package org.telegram.messenger.voip;
 import android.content.SharedPreferences;
 import android.media.AudioAttributes;
 import android.text.TextUtils;
+import org.webrtc.ContextUtils;
 import org.webrtc.JniCommon;
 import org.webrtc.audio.JavaAudioDeviceModule;
-import org.webrtc.voiceengine.WebRtcAudioRecord;
-import org.webrtc.voiceengine.WebRtcAudioTrack;
 public final class CallAudioDevice {
     public static final String DEBUG_OVERRIDE_KEY = "dbg_call_audio_device";
     public static final int MODE_JAVA = 1;
-    public static final int MODE_LEGACY = 0;
     public static final int MODE_OPENSLES = 2;
     public static final String NAME_AUTO = "auto";
     public static final String NAME_JAVA = "java";
-    public static final String NAME_LEGACY = "legacy";
     public static final String NAME_OPENSLES = "opensles";
     private static volatile JavaAudioDeviceModule javaModule = null;
     private static volatile int playoutUsage = 2;
@@ -34,7 +31,7 @@ public final class CallAudioDevice {
             return 0L;
         }
         try {
-            boolean z2 = kha.U;
+            boolean z2 = qia.U;
             JavaAudioDeviceModule.Builder builder = JavaAudioDeviceModule.builder(org.telegram.messenger.a.b);
             boolean z3 = false;
             if (!z2 && JavaAudioDeviceModule.isBuiltInAcousticEchoCancelerSupported()) {
@@ -49,32 +46,32 @@ public final class CallAudioDevice {
             JavaAudioDeviceModule createAudioDeviceModule = useHardwareAcousticEchoCanceler.setUseHardwareNoiseSuppressor(z3).setAudioAttributes(new AudioAttributes.Builder().setUsage(playoutUsage).setContentType(1).build()).setSamplesReadyCallback(new rm0((byte) 16)).setAudioRecordErrorCallback(new JavaAudioDeviceModule.AudioRecordErrorCallback() {
                 @Override
                 public void onWebRtcAudioRecordError(String str) {
-                    yc4.d("CallAudioDevice record: " + str);
+                    ed4.d("CallAudioDevice record: " + str);
                 }
 
                 @Override
                 public void onWebRtcAudioRecordInitError(String str) {
-                    yc4.d("CallAudioDevice record init: " + str);
+                    ed4.d("CallAudioDevice record init: " + str);
                 }
 
                 @Override
                 public void onWebRtcAudioRecordStartError(JavaAudioDeviceModule.AudioRecordStartErrorCode audioRecordStartErrorCode, String str) {
-                    yc4.d("CallAudioDevice record start: " + audioRecordStartErrorCode + " " + str);
+                    ed4.d("CallAudioDevice record start: " + audioRecordStartErrorCode + " " + str);
                 }
             }).setAudioTrackErrorCallback(new JavaAudioDeviceModule.AudioTrackErrorCallback() {
                 @Override
                 public void onWebRtcAudioTrackError(String str) {
-                    yc4.d("CallAudioDevice track: " + str);
+                    ed4.d("CallAudioDevice track: " + str);
                 }
 
                 @Override
                 public void onWebRtcAudioTrackInitError(String str) {
-                    yc4.d("CallAudioDevice track init: " + str);
+                    ed4.d("CallAudioDevice track init: " + str);
                 }
 
                 @Override
                 public void onWebRtcAudioTrackStartError(JavaAudioDeviceModule.AudioTrackStartErrorCode audioTrackStartErrorCode, String str) {
-                    yc4.d("CallAudioDevice track start: " + audioTrackStartErrorCode + " " + str);
+                    ed4.d("CallAudioDevice track start: " + audioTrackStartErrorCode + " " + str);
                 }
             }).createAudioDeviceModule();
             createAudioDeviceModule.setSpeakerMute(speakerMuted);
@@ -88,17 +85,31 @@ public final class CallAudioDevice {
             javaModule = createAudioDeviceModule;
             return j2;
         } catch (Throwable th) {
-            yc4.g(th, true);
+            ed4.g(th, true);
             return 0L;
         }
     }
 
     public static String getDebugOverride() {
-        return ce7.e1().getString("dbg_call_audio_device", "");
+        return ef7.e1().getString("dbg_call_audio_device", "");
     }
 
-    public static int getMode(int r3) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.voip.CallAudioDevice.getMode(int):int");
+    public static int getMediaMode() {
+        return prepare(1);
+    }
+
+    public static int getMode(int i) {
+        String modeName = getModeName(i);
+        int i2 = 2;
+        if (!"opensles".equals(modeName) && (!"auto".equals(modeName) || !hasLowLatencyAudio())) {
+            i2 = 1;
+        }
+        if (g11.a) {
+            StringBuilder p = tn8.p("CallAudioDevice: ", modeName, " -> ");
+            p.append(modeToString(i2));
+            ed4.b(p.toString());
+        }
+        return prepare(i2);
     }
 
     public static String getModeName(int i) {
@@ -106,7 +117,7 @@ public final class CallAudioDevice {
         if (!TextUtils.isEmpty(debugOverride)) {
             return debugOverride;
         }
-        String str = ce7.s1(i).l4.H.f;
+        String str = ef7.s1(i).l4.H.f;
         if (TextUtils.isEmpty(str)) {
             return "java";
         }
@@ -121,29 +132,27 @@ public final class CallAudioDevice {
         return speakerMuted;
     }
 
-    public static void lambda$createJavaModule$1(JavaAudioDeviceModule.AudioSamples audioSamples) {
+    public static void lambda$createJavaModule$0(JavaAudioDeviceModule.AudioSamples audioSamples) {
         SamplesCallback samplesCallback2 = samplesCallback;
         if (samplesCallback2 != null) {
             samplesCallback2.onSamples(audioSamples.getData(), audioSamples.getSampleRate(), audioSamples.getChannelCount());
         }
     }
 
-    public static void lambda$setOnRecordedSamples$0(SamplesCallback samplesCallback2, WebRtcAudioRecord.AudioSamples audioSamples) {
-        samplesCallback2.onSamples(audioSamples.getData(), audioSamples.getSampleRate(), audioSamples.getChannelCount());
+    public static String modeToString(int i) {
+        if (i != 2) {
+            return "java";
+        }
+        return "opensles";
     }
 
-    public static String modeToString(int i) {
-        if (i != 1) {
-            if (i != 2) {
-                return "legacy";
-            }
-            return "opensles";
-        }
-        return "java";
+    private static int prepare(int i) {
+        ContextUtils.initialize(org.telegram.messenger.a.b);
+        return i;
     }
 
     public static void setDebugOverride(String str) {
-        SharedPreferences.Editor edit = ce7.e1().edit();
+        SharedPreferences.Editor edit = ef7.e1().edit();
         if (TextUtils.isEmpty(str)) {
             edit.remove("dbg_call_audio_device");
         } else {
@@ -153,28 +162,15 @@ public final class CallAudioDevice {
     }
 
     public static void setOnRecordedSamples(SamplesCallback samplesCallback2) {
-        tg0 tg0Var;
         samplesCallback = samplesCallback2;
-        if (samplesCallback2 == null) {
-            tg0Var = null;
-        } else {
-            tg0Var = new tg0(samplesCallback2, (byte) 25);
-        }
-        WebRtcAudioRecord.setOnAudioSamplesReady(tg0Var);
-    }
-
-    public static void setPlayoutStreamType(int i) {
-        WebRtcAudioTrack.setAudioStreamType(i);
     }
 
     public static void setPlayoutUsage(int i) {
         playoutUsage = i;
-        WebRtcAudioTrack.setAudioTrackUsageAttribute(i);
     }
 
     public static void setSpeakerMute(boolean z) {
         speakerMuted = z;
-        WebRtcAudioTrack.setSpeakerMute(z);
         JavaAudioDeviceModule javaAudioDeviceModule = javaModule;
         if (javaAudioDeviceModule != null) {
             javaAudioDeviceModule.setSpeakerMute(z);

@@ -1,3 +1,5 @@
 package defpackage;
-public interface nwe extends ywe {
+
+import java.util.RandomAccess;
+public abstract class nwe extends une implements e5f, RandomAccess {
 }

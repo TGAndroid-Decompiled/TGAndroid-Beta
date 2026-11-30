@@ -5,7 +5,7 @@ import java.util.HashMap;
 public final class r90 {
     public final String a;
     public final Integer b;
-    public final s34 c;
+    public final v34 c;
     public final long d;
     public final long e;
     public final HashMap f;
@@ -14,10 +14,10 @@ public final class r90 {
     public final byte[] i;
     public final byte[] j;
 
-    public r90(String str, Integer num, s34 s34Var, long j, long j2, HashMap hashMap, Integer num2, String str2, byte[] bArr, byte[] bArr2) {
+    public r90(String str, Integer num, v34 v34Var, long j, long j2, HashMap hashMap, Integer num2, String str2, byte[] bArr, byte[] bArr2) {
         this.a = str;
         this.b = num;
-        this.c = s34Var;
+        this.c = v34Var;
         this.d = j;
         this.e = j2;
         this.f = hashMap;
@@ -53,18 +53,18 @@ public final class r90 {
             obj.b = this.h;
             obj.i = this.i;
             obj.j = this.j;
-            s34 s34Var = this.c;
-            if (s34Var != null) {
-                obj.e = s34Var;
+            v34 v34Var = this.c;
+            if (v34Var != null) {
+                obj.e = v34Var;
                 obj.f = Long.valueOf(this.d);
                 obj.g = Long.valueOf(this.e);
                 obj.h = new HashMap(this.f);
                 return obj;
             }
-            m6d.h("Null encodedPayload");
+            p4d.j("Null encodedPayload");
             return null;
         }
-        m6d.h("Null transportName");
+        p4d.j("Null transportName");
         return null;
     }
 

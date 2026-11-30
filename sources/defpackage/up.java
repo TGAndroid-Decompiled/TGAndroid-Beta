@@ -37,7 +37,7 @@ public final class up implements ViewTreeObserver.OnGlobalLayoutListener {
             case 1:
                 cq cqVar = (cq) obj;
                 fq fqVar2 = cqVar.X;
-                WeakHashMap weakHashMap = zjc.a;
+                WeakHashMap weakHashMap = hlc.a;
                 if (fqVar2.isAttachedToWindow() && fqVar2.getGlobalVisibleRect(cqVar.V)) {
                     cqVar.q();
                     cqVar.g();
@@ -73,22 +73,22 @@ public final class up implements ViewTreeObserver.OnGlobalLayoutListener {
                 }
                 return;
             case 4:
-                fw6 fw6Var = (fw6) obj;
-                fw6Var.V.getViewTreeObserver().removeGlobalOnLayoutListener(this);
-                HashSet hashSet = fw6Var.Y;
+                hx6 hx6Var = (hx6) obj;
+                hx6Var.V.getViewTreeObserver().removeGlobalOnLayoutListener(this);
+                HashSet hashSet = hx6Var.Y;
                 if (hashSet != null && hashSet.size() != 0) {
-                    vv6 vv6Var = new vv6(fw6Var, (byte) 0);
-                    int firstVisiblePosition = fw6Var.V.getFirstVisiblePosition();
+                    xw6 xw6Var = new xw6(hx6Var, (byte) 0);
+                    int firstVisiblePosition = hx6Var.V.getFirstVisiblePosition();
                     boolean z = false;
-                    while (i < fw6Var.V.getChildCount()) {
-                        View childAt = fw6Var.V.getChildAt(i);
-                        if (fw6Var.Y.contains((nx6) fw6Var.W.getItem(firstVisiblePosition + i))) {
+                    while (i < hx6Var.V.getChildCount()) {
+                        View childAt = hx6Var.V.getChildAt(i);
+                        if (hx6Var.Y.contains((oy6) hx6Var.W.getItem(firstVisiblePosition + i))) {
                             AlphaAnimation alphaAnimation = new AlphaAnimation(0.0f, 1.0f);
-                            alphaAnimation.setDuration(fw6Var.z0);
+                            alphaAnimation.setDuration(hx6Var.z0);
                             alphaAnimation.setFillEnabled(true);
                             alphaAnimation.setFillAfter(true);
                             if (!z) {
-                                alphaAnimation.setAnimationListener(vv6Var);
+                                alphaAnimation.setAnimationListener(xw6Var);
                                 z = true;
                             }
                             childAt.clearAnimation();
@@ -98,25 +98,25 @@ public final class up implements ViewTreeObserver.OnGlobalLayoutListener {
                     }
                     return;
                 }
-                fw6Var.j(true);
+                hx6Var.j(true);
                 return;
             case 5:
-                uw7 uw7Var = (uw7) obj;
-                uw7Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);
-                int currentItem = uw7Var.e.getCurrentItem();
-                uw7Var.h = currentItem;
-                uw7Var.d(currentItem, 0);
+                by7 by7Var = (by7) obj;
+                by7Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+                int currentItem = by7Var.e.getCurrentItem();
+                by7Var.h = currentItem;
+                by7Var.d(currentItem, 0);
                 return;
             default:
-                hta htaVar = (hta) obj;
-                b47 b47Var = htaVar.n;
-                if (htaVar.a() && !b47Var.O) {
-                    View view2 = htaVar.y;
+                pua puaVar = (pua) obj;
+                d57 d57Var = puaVar.n;
+                if (puaVar.a() && !d57Var.O) {
+                    View view2 = puaVar.y;
                     if (view2 != null && view2.isShown()) {
-                        b47Var.g();
+                        d57Var.g();
                         return;
                     } else {
-                        htaVar.dismiss();
+                        puaVar.dismiss();
                         return;
                     }
                 }

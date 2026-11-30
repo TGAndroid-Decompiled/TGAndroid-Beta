@@ -1,17 +1,6 @@
 package defpackage;
-public final class z0f implements us7 {
-    public static final z0f a = new Object();
-
-    static {
-        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class z0f {
+    public static final java.lang.Object a(defpackage.hs8 r4, defpackage.ce4 r5, defpackage.lx2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.z0f.a(hs8, ce4, lx2):java.lang.Object");
     }
 }

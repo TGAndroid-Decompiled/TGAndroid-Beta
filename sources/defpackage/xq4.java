@@ -1,137 +1,201 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import android.content.res.TypedArray;
-import android.util.AttributeSet;
-import android.util.Log;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-public final class xq4 implements LayoutInflater.Factory2 {
-    public final hr4 a;
+import android.view.MotionEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.Components.FragmentContextView;
+public final class xq4 extends s59 {
+    public boolean r;
+    public boolean s;
+    public final wq4 w;
+    public final wq4 x;
+    public final FragmentContextView y;
 
-    public xq4(hr4 hr4Var) {
-        this.a = hr4Var;
+    public xq4(FragmentContextView fragmentContextView, Context context) {
+        super(context);
+        this.y = fragmentContextView;
+        this.w = new Runnable(this) {
+            public final xq4 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                int i;
+                byte b = r2;
+                xq4 xq4Var = this.b;
+                switch (b) {
+                    case 0:
+                        FragmentContextView fragmentContextView2 = xq4Var.y;
+                        if (VoIPService.getSharedInstance() != null) {
+                            VoIPService.getSharedInstance().setMicMute(false, true, false);
+                            p59 p59Var = fragmentContextView2.E;
+                            if (fragmentContextView2.P) {
+                                i = 15;
+                            } else {
+                                i = 29;
+                            }
+                            if (p59Var.K(i)) {
+                                boolean z = fragmentContextView2.P;
+                                p59 p59Var2 = fragmentContextView2.E;
+                                if (z) {
+                                    p59Var2.H(0);
+                                } else {
+                                    p59Var2.H(14);
+                                }
+                            }
+                            fragmentContextView2.y.d();
+                            xrb.E0().c(true);
+                            fragmentContextView2.a.h(true);
+                            return;
+                        }
+                        return;
+                    default:
+                        FragmentContextView fragmentContextView3 = xq4Var.y;
+                        if (xq4Var.r && VoIPService.getSharedInstance() != null) {
+                            xq4Var.r = false;
+                            xq4Var.s = true;
+                            fragmentContextView3.P = false;
+                            hl.e3(xq4Var.w, 90L);
+                            try {
+                                fragmentContextView3.y.performHapticFeedback(3, 2);
+                                return;
+                            } catch (Exception unused) {
+                                return;
+                            }
+                        }
+                        return;
+                }
+            }
+        };
+        this.x = new Runnable(this) {
+            public final xq4 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                int i;
+                byte b = r2;
+                xq4 xq4Var = this.b;
+                switch (b) {
+                    case 0:
+                        FragmentContextView fragmentContextView2 = xq4Var.y;
+                        if (VoIPService.getSharedInstance() != null) {
+                            VoIPService.getSharedInstance().setMicMute(false, true, false);
+                            p59 p59Var = fragmentContextView2.E;
+                            if (fragmentContextView2.P) {
+                                i = 15;
+                            } else {
+                                i = 29;
+                            }
+                            if (p59Var.K(i)) {
+                                boolean z = fragmentContextView2.P;
+                                p59 p59Var2 = fragmentContextView2.E;
+                                if (z) {
+                                    p59Var2.H(0);
+                                } else {
+                                    p59Var2.H(14);
+                                }
+                            }
+                            fragmentContextView2.y.d();
+                            xrb.E0().c(true);
+                            fragmentContextView2.a.h(true);
+                            return;
+                        }
+                        return;
+                    default:
+                        FragmentContextView fragmentContextView3 = xq4Var.y;
+                        if (xq4Var.r && VoIPService.getSharedInstance() != null) {
+                            xq4Var.r = false;
+                            xq4Var.s = true;
+                            fragmentContextView3.P = false;
+                            hl.e3(xq4Var.w, 90L);
+                            try {
+                                fragmentContextView3.y.performHapticFeedback(3, 2);
+                                return;
+                            } catch (Exception unused) {
+                                return;
+                            }
+                        }
+                        return;
+                }
+            }
+        };
     }
 
     @Override
-    public final View onCreateView(View view, String str, Context context, AttributeSet attributeSet) {
-        boolean z;
-        eq4 eq4Var;
-        Activity activity;
-        ur4 g;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         int i;
-        Activity activity2;
-        boolean equals = iq4.class.getName().equals(str);
-        hr4 hr4Var = this.a;
-        if (equals) {
-            return new iq4(context, attributeSet, hr4Var);
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName(Button.class.getName());
+        if (this.y.P) {
+            i = 2131742874;
+        } else {
+            i = 2131742937;
         }
-        if ("fragment".equals(str)) {
-            String attributeValue = attributeSet.getAttributeValue(null, "class");
-            TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, c49.a);
-            int i2 = 0;
-            if (attributeValue == null) {
-                attributeValue = obtainStyledAttributes.getString(0);
-            }
-            int resourceId = obtainStyledAttributes.getResourceId(1, -1);
-            String string = obtainStyledAttributes.getString(2);
-            obtainStyledAttributes.recycle();
-            if (attributeValue != null) {
-                try {
-                    z = eq4.class.isAssignableFrom(br4.b(context.getClassLoader(), attributeValue));
-                } catch (ClassNotFoundException unused) {
-                    z = false;
-                }
-                if (z) {
-                    if (view != null) {
-                        i2 = view.getId();
-                    }
-                    if (i2 == -1 && resourceId == -1 && string == null) {
-                        throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Must specify unique android:id, android:tag, or have a parent with an id for " + attributeValue);
-                    }
-                    if (resourceId != -1) {
-                        eq4Var = hr4Var.C(resourceId);
-                    } else {
-                        eq4Var = null;
-                    }
-                    if (eq4Var == null && string != null) {
-                        eq4Var = hr4Var.D(string);
-                    }
-                    if (eq4Var == null && i2 != -1) {
-                        eq4Var = hr4Var.C(i2);
-                    }
-                    if (eq4Var == null) {
-                        br4 H = hr4Var.H();
-                        context.getClassLoader();
-                        eq4Var = H.a(attributeValue);
-                        eq4Var.E = true;
-                        if (resourceId != 0) {
-                            i = resourceId;
-                        } else {
-                            i = i2;
-                        }
-                        eq4Var.O = i;
-                        eq4Var.P = i2;
-                        eq4Var.Q = string;
-                        eq4Var.F = true;
-                        eq4Var.K = hr4Var;
-                        gq4 gq4Var = hr4Var.w;
-                        eq4Var.L = gq4Var;
-                        Context context2 = gq4Var.b;
-                        eq4Var.V = true;
-                        if (gq4Var == null) {
-                            activity2 = null;
-                        } else {
-                            activity2 = gq4Var.a;
-                        }
-                        if (activity2 != null) {
-                            eq4Var.V = true;
-                        }
-                        g = hr4Var.a(eq4Var);
-                        if (hr4.K(2)) {
-                            Log.v("FragmentManager", "Fragment " + eq4Var + " has been inflated via the <fragment> tag: id=0x" + Integer.toHexString(resourceId));
-                        }
-                    } else if (!eq4Var.F) {
-                        eq4Var.F = true;
-                        eq4Var.K = hr4Var;
-                        gq4 gq4Var2 = hr4Var.w;
-                        eq4Var.L = gq4Var2;
-                        Context context3 = gq4Var2.b;
-                        eq4Var.V = true;
-                        if (gq4Var2 == null) {
-                            activity = null;
-                        } else {
-                            activity = gq4Var2.a;
-                        }
-                        if (activity != null) {
-                            eq4Var.V = true;
-                        }
-                        g = hr4Var.g(eq4Var);
-                        if (hr4.K(2)) {
-                            Log.v("FragmentManager", "Retained Fragment " + eq4Var + " has been re-attached via the <fragment> tag: id=0x" + Integer.toHexString(resourceId));
-                        }
-                    } else {
-                        throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Duplicate id 0x" + Integer.toHexString(resourceId) + ", tag " + string + ", or parent id 0x" + Integer.toHexString(i2) + " with another fragment for " + attributeValue);
-                    }
-                    ViewGroup viewGroup = (ViewGroup) view;
-                    vr4 vr4Var = wr4.a;
-                    wr4.b(new mr4(eq4Var, "Attempting to use <fragment> tag to add fragment " + eq4Var + " to container " + viewGroup));
-                    wr4.a(eq4Var).getClass();
-                    eq4Var.W = viewGroup;
-                    g.j();
-                    g.i();
-                    wtb.i(me4.y("Fragment ", attributeValue, " did not create a view."));
-                    return null;
-                }
-            }
-        }
-        return null;
+        accessibilityNodeInfo.setText(xd6.M0(i, null));
     }
 
     @Override
-    public final View onCreateView(String str, Context context, AttributeSet attributeSet) {
-        return onCreateView(null, str, context, attributeSet);
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        FragmentContextView fragmentContextView = this.y;
+        int i = fragmentContextView.U;
+        if (i != 3 && i != 1) {
+            return super.onTouchEvent(motionEvent);
+        }
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        wq4 wq4Var = this.w;
+        wq4 wq4Var2 = this.x;
+        if (sharedInstance == null) {
+            hl.r(wq4Var2);
+            hl.r(wq4Var);
+            this.r = false;
+            this.s = false;
+            return true;
+        }
+        if (motionEvent.getAction() == 0 && sharedInstance.isMicMute()) {
+            hl.e3(wq4Var2, 300L);
+            this.r = true;
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            hl.r(wq4Var);
+            if (this.r) {
+                hl.r(wq4Var2);
+                this.r = false;
+            } else if (this.s) {
+                fragmentContextView.P = true;
+                if (fragmentContextView.E.K(15)) {
+                    boolean z = fragmentContextView.P;
+                    p59 p59Var = fragmentContextView.E;
+                    if (z) {
+                        p59Var.H(0);
+                    } else {
+                        p59Var.H(14);
+                    }
+                }
+                fragmentContextView.y.d();
+                if (VoIPService.getSharedInstance() != null) {
+                    VoIPService.getSharedInstance().setMicMute(true, true, false);
+                    try {
+                        fragmentContextView.y.performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                }
+                this.s = false;
+                xrb.E0().c(true);
+                fragmentContextView.a.h(true);
+                MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
+                super.onTouchEvent(obtain);
+                obtain.recycle();
+                return true;
+            }
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

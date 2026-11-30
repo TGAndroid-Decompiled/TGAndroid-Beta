@@ -1,100 +1,49 @@
 package defpackage;
 
-import android.media.session.PlaybackState;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.List;
-public final class uh8 implements Parcelable {
-    public static final Parcelable.Creator<uh8> CREATOR = new qy6((byte) 9);
-    public final int a;
-    public final long b;
-    public final long c;
-    public final float d;
-    public final long e;
-    public final int f;
-    public final CharSequence h;
-    public final long n;
-    public final List r;
-    public final long s;
-    public final Bundle w;
-    public PlaybackState x;
+import android.graphics.SurfaceTexture;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.webrtc.EglBase;
+import org.webrtc.EglRenderer;
+import org.webrtc.GlRectDrawer;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+public final class uh8 implements VideoSink {
+    public final EglRenderer a;
+    public SurfaceTexture b;
+    public boolean c;
 
-    public uh8(Parcel parcel) {
-        this.a = parcel.readInt();
-        this.b = parcel.readLong();
-        this.d = parcel.readFloat();
-        this.n = parcel.readLong();
-        this.c = parcel.readLong();
-        this.e = parcel.readLong();
-        this.h = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel);
-        List createTypedArrayList = parcel.createTypedArrayList(th8.CREATOR);
-        if (createTypedArrayList == null) {
-            mp5 mp5Var = op5.b;
-            createTypedArrayList = rb9.e;
+    public uh8(xh8 xh8Var) {
+        EglRenderer eglRenderer = new EglRenderer("pip-egl");
+        this.a = eglRenderer;
+        eglRenderer.init(VideoCapturerDevice.getEglBase().getEglBaseContext(), EglBase.CONFIG_PLAIN, new GlRectDrawer());
+        xh8Var.setSurfaceTextureListener(new zt5(this, (byte) 1));
+        SurfaceTexture surfaceTexture = xh8Var.getSurfaceTexture();
+        if (surfaceTexture != null && xh8Var.a != null) {
+            int width = xh8Var.getWidth();
+            int height = xh8Var.getHeight();
+            if (!this.c && this.b != surfaceTexture) {
+                this.b = surfaceTexture;
+                if (width > 0 && height > 0) {
+                    eglRenderer.setLayoutAspectRatio(width / height);
+                }
+                eglRenderer.createEglSurface(surfaceTexture);
+            }
         }
-        this.r = createTypedArrayList;
-        this.s = parcel.readLong();
-        this.w = parcel.readBundle(uy6.class.getClassLoader());
-        this.f = parcel.readInt();
+    }
+
+    public final void a() {
+        if (this.c) {
+            return;
+        }
+        this.c = true;
+        this.a.release();
+        this.b = null;
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("PlaybackState {state=");
-        sb.append(this.a);
-        sb.append(", position=");
-        sb.append(this.b);
-        sb.append(", buffered position=");
-        sb.append(this.c);
-        sb.append(", speed=");
-        sb.append(this.d);
-        sb.append(", updated=");
-        sb.append(this.n);
-        sb.append(", actions=");
-        sb.append(this.e);
-        sb.append(", error code=");
-        sb.append(this.f);
-        sb.append(", error message=");
-        sb.append(this.h);
-        sb.append(", custom actions=");
-        sb.append(this.r);
-        sb.append(", active item id=");
-        return uv6.p(sb, this.s, "}");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
-        parcel.writeLong(this.b);
-        parcel.writeFloat(this.d);
-        parcel.writeLong(this.n);
-        parcel.writeLong(this.c);
-        parcel.writeLong(this.e);
-        TextUtils.writeToParcel(this.h, parcel, i);
-        parcel.writeTypedList(this.r);
-        parcel.writeLong(this.s);
-        parcel.writeBundle(this.w);
-        parcel.writeInt(this.f);
-    }
-
-    public uh8(int i, long j, long j2, float f, long j3, int i2, CharSequence charSequence, long j4, ArrayList arrayList, long j5, Bundle bundle) {
-        this.a = i;
-        this.b = j;
-        this.c = j2;
-        this.d = f;
-        this.e = j3;
-        this.f = i2;
-        this.h = charSequence;
-        this.n = j4;
-        this.r = new ArrayList(arrayList);
-        this.s = j5;
-        this.w = bundle;
+    public final void onFrame(VideoFrame videoFrame) {
+        if (!this.c) {
+            this.a.onFrame(videoFrame);
+        }
     }
 }

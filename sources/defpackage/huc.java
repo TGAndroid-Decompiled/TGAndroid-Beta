@@ -1,32 +1,42 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class huc extends AnimatorListenerAdapter {
-    public final s12 a;
-    public final uuc b;
-    public final iuc c;
+import android.content.Context;
+import android.widget.TextView;
+public final class huc extends TextView {
+    public final zoc a;
+    public final h55 b;
 
-    public huc(iuc iucVar, s12 s12Var, uuc uucVar) {
-        this.c = iucVar;
-        this.a = s12Var;
-        this.b = uucVar;
+    public huc(Context context, h55 h55Var) {
+        super(context);
+        this.b = h55Var;
+        this.a = new zoc(this, (byte) 10);
     }
 
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-        this.c.a(false);
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        this.c.a(true);
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        if (this.a != null) {
-            gl.u1(this.b);
+    public final void a() {
+        String M0;
+        zoc zocVar = this.a;
+        removeCallbacks(zocVar);
+        int k = this.b.k();
+        if (k > 0) {
+            M0 = xd6.a0(null, null, 2131742583, h55.a(k));
+        } else {
+            M0 = xd6.M0(2131742582, null);
         }
+        setText(M0);
+        if (k > 0 && isAttachedToWindow()) {
+            postDelayed(zocVar, 1000L);
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        removeCallbacks(this.a);
+        super.onDetachedFromWindow();
     }
 }

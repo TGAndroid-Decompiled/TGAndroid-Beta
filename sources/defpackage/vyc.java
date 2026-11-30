@@ -1,16 +1,26 @@
 package defpackage;
 
-import java.io.File;
-public final class vyc {
-    public String a;
-    public int b;
-    public int c;
-    public File d;
-    public final File e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+public final class vyc extends FrameLayout {
+    public final xyc a;
 
-    public vyc(File file, File file2, String str) {
-        this.a = str;
-        this.d = file;
-        this.e = file2;
+    public vyc(xyc xycVar, Context context) {
+        super(context);
+        this.a = xycVar;
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(-getLeft(), -getTop());
+        myc mycVar = this.a.j;
+        mycVar.c(canvas);
+        canvas.restore();
+        super.dispatchDraw(canvas);
+        if (mycVar.d()) {
+            postInvalidateOnAnimation();
+        }
     }
 }

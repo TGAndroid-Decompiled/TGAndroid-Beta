@@ -1,187 +1,96 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-public final class q0d implements Runnable {
-    public final byte a;
-    public final s84 b;
+import java.math.RoundingMode;
+public final class q0d implements r0d {
+    public static final int[] m = {-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8};
+    public static final int[] n = {7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45, 50, 55, 60, 66, 73, 80, 88, 97, 107, 118, 130, 143, 157, 173, 190, 209, 230, 253, 279, 307, 337, 371, 408, 449, 494, 544, 598, 658, 724, 796, 876, 963, 1060, 1166, 1282, 1411, 1552, 1707, 1878, 2066, 2272, 2499, 2749, 3024, 3327, 3660, 4026, 4428, 4871, 5358, 5894, 6484, 7132, 7845, 8630, 9493, 10442, 11487, 12635, 13899, 15289, 16818, 18500, 20350, 22385, 24623, 27086, 29794, 32767};
+    public final r84 a;
+    public final v5c b;
+    public final yr9 c;
+    public final int d;
+    public final byte[] e;
+    public final i18 f;
+    public final int g;
+    public final np4 h;
+    public int i;
+    public long j;
+    public int k;
+    public long l;
 
-    public q0d(s84 s84Var, byte b) {
-        this.a = b;
-        this.b = s84Var;
+    public q0d(r84 r84Var, v5c v5cVar, yr9 yr9Var) {
+        int i;
+        this.a = r84Var;
+        this.b = v5cVar;
+        this.c = yr9Var;
+        int i2 = yr9Var.b;
+        int max = Math.max(1, i2 / 10);
+        this.g = max;
+        i18 i18Var = new i18((byte[]) yr9Var.f);
+        i18Var.t();
+        int t = i18Var.t();
+        this.d = t;
+        int i3 = yr9Var.a;
+        int i4 = yr9Var.c;
+        int i5 = (((i4 - (i3 << 2)) << 3) / (yr9Var.d * i3)) + 1;
+        if (t == i5) {
+            int g = egc.g(max, t);
+            this.e = new byte[g * i4];
+            this.f = new i18((t << 1) * i3 * g);
+            int i6 = ((i4 * i2) << 3) / t;
+            mp4 mp4Var = new mp4();
+            mp4Var.s = oi7.n("audio/raw");
+            mp4Var.i = i6;
+            mp4Var.j = i6;
+            mp4Var.t = (max << 1) * i3;
+            mp4Var.M = i3;
+            int i7 = yr9Var.e;
+            if (i7 == 0) {
+                i = -1;
+            } else {
+                i = i7 << 2;
+            }
+            mp4Var.N = i;
+            mp4Var.O = i2;
+            mp4Var.P = 2;
+            this.h = new np4(mp4Var);
+            return;
+        }
+        throw l18.a("Expected frames per block: " + i5 + "; got: " + t, null);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        final s84 s84Var = this.b;
-        switch (b) {
-            case 0:
-                if (!s84Var.c) {
-                    s84Var.c = true;
-                    long currentTimeMillis = System.currentTimeMillis();
-                    final ArrayList arrayList = new ArrayList();
-                    for (t0d t0dVar : ((HashMap) s84Var.d).values()) {
-                        if (!TextUtils.isEmpty(t0dVar.b) && currentTimeMillis - t0dVar.a <= 604800000) {
-                            arrayList.add(0, t0dVar);
-                            if (arrayList.size() >= 100) {
-                                Utilities.e.c(new Runnable() {
-                                    @Override
-                                    public final void run() {
-                                        byte b2 = r3;
-                                        ArrayList arrayList2 = arrayList;
-                                        s84 s84Var2 = s84Var;
-                                        switch (b2) {
-                                            case 0:
-                                                for (int i = 0; i < arrayList2.size(); i++) {
-                                                    t0d t0dVar2 = (t0d) arrayList2.get(i);
-                                                    ((HashMap) s84Var2.d).put(t0dVar2.b, t0dVar2);
-                                                }
-                                                s84Var2.a = true;
-                                                s84Var2.b = false;
-                                                return;
-                                            default:
-                                                File file = new File(tc4.A(4), "webmetacache.dat");
-                                                if (!file.exists()) {
-                                                    try {
-                                                        file.createNewFile();
-                                                    } catch (Exception e) {
-                                                        yc4.g(e, true);
-                                                        s84Var2.c = false;
-                                                        return;
-                                                    }
-                                                }
-                                                s0d s0dVar = new s0d();
-                                                s0dVar.a.addAll(arrayList2);
-                                                SerializedData serializedData = new SerializedData(s0dVar.getObjectSize());
-                                                s0dVar.serializeToStream(serializedData);
-                                                try {
-                                                    FileOutputStream fileOutputStream = new FileOutputStream(file);
-                                                    fileOutputStream.write(serializedData.toByteArray());
-                                                    fileOutputStream.close();
-                                                } catch (Exception e2) {
-                                                    yc4.g(e2, true);
-                                                }
-                                                gl.d3(new q0d(s84Var2, (byte) 2));
-                                                return;
-                                        }
-                                    }
-                                });
-                                return;
-                            }
-                        }
-                    }
-                    Utilities.e.c(new Runnable() {
-                        @Override
-                        public final void run() {
-                            byte b2 = r3;
-                            ArrayList arrayList2 = arrayList;
-                            s84 s84Var2 = s84Var;
-                            switch (b2) {
-                                case 0:
-                                    for (int i = 0; i < arrayList2.size(); i++) {
-                                        t0d t0dVar2 = (t0d) arrayList2.get(i);
-                                        ((HashMap) s84Var2.d).put(t0dVar2.b, t0dVar2);
-                                    }
-                                    s84Var2.a = true;
-                                    s84Var2.b = false;
-                                    return;
-                                default:
-                                    File file = new File(tc4.A(4), "webmetacache.dat");
-                                    if (!file.exists()) {
-                                        try {
-                                            file.createNewFile();
-                                        } catch (Exception e) {
-                                            yc4.g(e, true);
-                                            s84Var2.c = false;
-                                            return;
-                                        }
-                                    }
-                                    s0d s0dVar = new s0d();
-                                    s0dVar.a.addAll(arrayList2);
-                                    SerializedData serializedData = new SerializedData(s0dVar.getObjectSize());
-                                    s0dVar.serializeToStream(serializedData);
-                                    try {
-                                        FileOutputStream fileOutputStream = new FileOutputStream(file);
-                                        fileOutputStream.write(serializedData.toByteArray());
-                                        fileOutputStream.close();
-                                    } catch (Exception e2) {
-                                        yc4.g(e2, true);
-                                    }
-                                    gl.d3(new q0d(s84Var2, (byte) 2));
-                                    return;
-                            }
-                        }
-                    });
-                    return;
-                }
-                return;
-            case 1:
-                File file = new File(tc4.A(4), "webmetacache.dat");
-                if (!file.exists()) {
-                    s84Var.a = true;
-                    return;
-                }
-                final ArrayList arrayList2 = new ArrayList();
-                try {
-                    SerializedData serializedData = new SerializedData(file);
-                    s0d s0dVar = new s0d();
-                    s0dVar.readParams(serializedData, true);
-                    arrayList2.addAll(s0dVar.a);
-                } catch (Exception e) {
-                    yc4.g(e, true);
-                }
-                gl.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        ArrayList arrayList22 = arrayList2;
-                        s84 s84Var2 = s84Var;
-                        switch (b2) {
-                            case 0:
-                                for (int i = 0; i < arrayList22.size(); i++) {
-                                    t0d t0dVar2 = (t0d) arrayList22.get(i);
-                                    ((HashMap) s84Var2.d).put(t0dVar2.b, t0dVar2);
-                                }
-                                s84Var2.a = true;
-                                s84Var2.b = false;
-                                return;
-                            default:
-                                File file2 = new File(tc4.A(4), "webmetacache.dat");
-                                if (!file2.exists()) {
-                                    try {
-                                        file2.createNewFile();
-                                    } catch (Exception e2) {
-                                        yc4.g(e2, true);
-                                        s84Var2.c = false;
-                                        return;
-                                    }
-                                }
-                                s0d s0dVar2 = new s0d();
-                                s0dVar2.a.addAll(arrayList22);
-                                SerializedData serializedData2 = new SerializedData(s0dVar2.getObjectSize());
-                                s0dVar2.serializeToStream(serializedData2);
-                                try {
-                                    FileOutputStream fileOutputStream = new FileOutputStream(file2);
-                                    fileOutputStream.write(serializedData2.toByteArray());
-                                    fileOutputStream.close();
-                                } catch (Exception e22) {
-                                    yc4.g(e22, true);
-                                }
-                                gl.d3(new q0d(s84Var2, (byte) 2));
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                s84Var.c = false;
-                return;
-        }
+    public final boolean a(defpackage.ob3 r26, long r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q0d.a(ob3, long):boolean");
+    }
+
+    @Override
+    public final void b(long j) {
+        this.i = 0;
+        this.j = j;
+        this.k = 0;
+        this.l = 0L;
+    }
+
+    @Override
+    public final void c(int i, long j) {
+        v0d v0dVar = new v0d(this.c, this.d, i, j);
+        this.a.m0(v0dVar);
+        np4 np4Var = this.h;
+        v5c v5cVar = this.b;
+        v5cVar.g(np4Var);
+        v5cVar.d(v0dVar.e);
+    }
+
+    public final void d(int i) {
+        long j = this.j;
+        long j2 = this.l;
+        yr9 yr9Var = this.c;
+        long j3 = yr9Var.b;
+        String str = egc.a;
+        long b0 = j + egc.b0(j2, 1000000L, j3, RoundingMode.DOWN);
+        int i2 = (i << 1) * yr9Var.a;
+        this.b.a(b0, 1, i2, this.k - i2, null);
+        this.l += i;
+        this.k -= i2;
     }
 }

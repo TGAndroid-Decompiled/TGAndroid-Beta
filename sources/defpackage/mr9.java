@@ -1,22 +1,27 @@
 package defpackage;
-public final class mr9 {
-    public static final mr9 a;
-    public static final mr9 b;
-    public static final mr9[] c;
+public final class mr9 implements Runnable {
+    public final byte a;
+    public final pr9 b;
 
-    static {
-        ?? r0 = new Enum("FRONT", 0);
-        a = r0;
-        ?? r1 = new Enum("BACK", 1);
-        b = r1;
-        c = new mr9[]{r0, r1};
+    public mr9(pr9 pr9Var, byte b) {
+        this.a = b;
+        this.b = pr9Var;
     }
 
-    public static mr9 valueOf(String str) {
-        return (mr9) Enum.valueOf(mr9.class, str);
-    }
-
-    public static mr9[] values() {
-        return (mr9[]) c.clone();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        pr9 pr9Var = this.b;
+        switch (b) {
+            case 0:
+                if (pr9Var.W != 0) {
+                    pr9Var.V = true;
+                    return;
+                }
+                return;
+            default:
+                pr9Var.c();
+                return;
+        }
     }
 }

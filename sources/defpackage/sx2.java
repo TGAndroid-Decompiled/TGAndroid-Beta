@@ -1,185 +1,127 @@
 package defpackage;
 
-import android.graphics.Path;
-import android.graphics.RectF;
 import android.os.Build;
+import android.text.Html;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.TextUtils;
+import android.text.style.StrikethroughSpan;
+import android.text.style.StyleSpan;
+import android.text.style.URLSpan;
+import android.text.style.UnderlineSpan;
 import java.util.ArrayList;
-import java.util.List;
-public class sx2 extends Path {
-    public static ArrayList g;
-    public final ArrayList a;
-    public boolean b;
-    public boolean c;
-    public float d;
-    public int e;
-    public int f;
-
-    public sx2() {
-        this.b = false;
-        this.c = true;
-        this.d = 0.0f;
-        this.a = new ArrayList(1);
-    }
-
-    public final void a() {
-        if (Build.VERSION.SDK_INT >= 34 && this.c && !this.b) {
-            b(this.a);
-            this.b = true;
-        }
-    }
-
-    @Override
-    public final void addRect(RectF rectF, Path.Direction direction) {
-        RectF rectF2;
-        if (Build.VERSION.SDK_INT >= 34 && this.c) {
-            ArrayList arrayList = this.a;
-            if (arrayList.size() > 0 && ((RectF) b00.g(1, arrayList)).contains(rectF)) {
-                return;
-            }
-            if (arrayList.size() > 0 && Math.abs(rectF.top - ((RectF) b00.g(1, arrayList)).top) <= this.d && Math.abs(rectF.bottom - ((RectF) b00.g(1, arrayList)).bottom) <= this.d) {
-                ((RectF) b00.g(1, arrayList)).union(rectF);
+import org.telegram.tgnet.TLRPC;
+public abstract class sx2 {
+    public static SpannableStringBuilder a(String str) {
+        Spanned fromHtml;
+        boolean z;
+        try {
+            if (Build.VERSION.SDK_INT >= 24) {
+                fromHtml = Html.fromHtml("<inject>" + str + "</inject>", 63, null, new qx2(new ak2((byte) 16)));
             } else {
-                ArrayList arrayList2 = g;
-                if (arrayList2 != null && arrayList2.size() > 0) {
-                    rectF2 = (RectF) g.remove(0);
-                } else {
-                    rectF2 = new RectF();
-                }
-                rectF2.set(rectF);
-                arrayList.add(rectF2);
+                fromHtml = Html.fromHtml("<inject>" + str + "</inject>", null, new qx2(new ak2((byte) 16)));
             }
-            this.b = false;
-            return;
-        }
-        float f = rectF.left;
-        int i = this.e;
-        float f2 = f - i;
-        float f3 = rectF.top;
-        int i2 = this.f;
-        super.addRect(f2, f3 - i2, rectF.right + i, rectF.bottom + i2, direction);
-    }
-
-    public final void b(List list) {
-        if (!list.isEmpty()) {
-            boolean z = false;
-            if (list.size() == 1) {
-                super.addRect(((RectF) list.get(0)).left - this.e, ((RectF) list.get(0)).top - this.f, ((RectF) list.get(0)).right + this.e, ((RectF) list.get(0)).bottom + this.f, Path.Direction.CW);
-                return;
+            if (fromHtml == null) {
+                return null;
             }
-            RectF rectF = (RectF) list.get(0);
-            int size = list.size() - 1;
-            super.moveTo(rectF.left - this.e, rectF.top - this.f);
-            for (int i = 1; i < list.size(); i++) {
-                RectF rectF2 = (RectF) list.get(i);
-                if (rectF2.width() != 0.0f) {
-                    float f = rectF.bottom;
-                    int i2 = this.f;
-                    float f2 = f + i2;
-                    float f3 = rectF2.top;
-                    if (f2 >= f3 - i2) {
-                        float f4 = rectF.left;
-                        if (f4 <= rectF2.right) {
-                            float f5 = rectF.right;
-                            float f6 = rectF2.left;
-                            if (f5 >= f6) {
-                                if (f4 != f6) {
-                                    super.lineTo(f4 - this.e, f3);
-                                    super.lineTo(rectF2.left - this.e, rectF2.top);
-                                }
-                                rectF = rectF2;
-                            }
+            Object[] spans = fromHtml.getSpans(0, fromHtml.length(), Object.class);
+            ArrayList arrayList = new ArrayList(spans.length);
+            ArrayList arrayList2 = new ArrayList();
+            ArrayList arrayList3 = new ArrayList();
+            for (Object obj : spans) {
+                int spanStart = fromHtml.getSpanStart(obj);
+                int spanEnd = fromHtml.getSpanEnd(obj);
+                if (obj instanceof StyleSpan) {
+                    int style = ((StyleSpan) obj).getStyle();
+                    if ((style & 1) > 0) {
+                        TLRPC.TL_messageEntityBold tL_messageEntityBold = new TLRPC.TL_messageEntityBold();
+                        tL_messageEntityBold.offset = spanStart;
+                        tL_messageEntityBold.length = spanEnd - spanStart;
+                        arrayList.add(tL_messageEntityBold);
+                    }
+                    if ((style & 2) > 0) {
+                        TLRPC.TL_messageEntityItalic tL_messageEntityItalic = new TLRPC.TL_messageEntityItalic();
+                        tL_messageEntityItalic.offset = spanStart;
+                        tL_messageEntityItalic.length = spanEnd - spanStart;
+                        arrayList.add(tL_messageEntityItalic);
+                    }
+                } else if (obj instanceof UnderlineSpan) {
+                    TLRPC.TL_messageEntityUnderline tL_messageEntityUnderline = new TLRPC.TL_messageEntityUnderline();
+                    tL_messageEntityUnderline.offset = spanStart;
+                    tL_messageEntityUnderline.length = spanEnd - spanStart;
+                    arrayList.add(tL_messageEntityUnderline);
+                } else if (obj instanceof StrikethroughSpan) {
+                    TLRPC.TL_messageEntityStrike tL_messageEntityStrike = new TLRPC.TL_messageEntityStrike();
+                    tL_messageEntityStrike.offset = spanStart;
+                    tL_messageEntityStrike.length = spanEnd - spanStart;
+                    arrayList.add(tL_messageEntityStrike);
+                } else if (obj instanceof rx2) {
+                    rx2 rx2Var = (rx2) obj;
+                    byte b = rx2Var.a;
+                    if (b == 0) {
+                        TLRPC.TL_messageEntitySpoiler tL_messageEntitySpoiler = new TLRPC.TL_messageEntitySpoiler();
+                        tL_messageEntitySpoiler.offset = spanStart;
+                        tL_messageEntitySpoiler.length = spanEnd - spanStart;
+                        arrayList.add(tL_messageEntitySpoiler);
+                    } else if (b == 1) {
+                        if (!TextUtils.isEmpty(rx2Var.b)) {
+                            arrayList2.add(rx2Var);
+                        } else {
+                            TLRPC.TL_messageEntityPre tL_messageEntityPre = new TLRPC.TL_messageEntityPre();
+                            tL_messageEntityPre.offset = spanStart;
+                            tL_messageEntityPre.length = spanEnd - spanStart;
+                            arrayList.add(tL_messageEntityPre);
                         }
+                    } else if (b == 2 || b == 3) {
+                        arrayList3.add(rx2Var);
                     }
-                    z = true;
-                    size = i;
-                    break;
+                } else if (obj instanceof hm) {
+                    TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
+                    hm hmVar = (hm) obj;
+                    tL_messageEntityCustomEmoji.document_id = hmVar.documentId;
+                    tL_messageEntityCustomEmoji.document = hmVar.document;
+                    tL_messageEntityCustomEmoji.offset = spanStart;
+                    tL_messageEntityCustomEmoji.length = spanEnd - spanStart;
+                    arrayList.add(tL_messageEntityCustomEmoji);
                 }
             }
-            super.lineTo(rectF.left - this.e, rectF.bottom + this.f);
-            super.lineTo(rectF.right + this.e, rectF.bottom + this.f);
-            for (int i3 = size - 1; i3 >= 0; i3--) {
-                RectF rectF3 = (RectF) list.get(i3);
-                if (rectF3.width() != 0.0f) {
-                    float f7 = rectF.right;
-                    if (f7 != rectF3.right) {
-                        super.lineTo(f7 + this.e, rectF.top);
-                        super.lineTo(rectF3.right + this.e, rectF.top);
-                    }
-                    rectF = rectF3;
-                }
-            }
-            super.lineTo(rectF.right + this.e, rectF.top - this.f);
-            super.close();
-            if (z) {
-                b(list.subList(size, list.size()));
-            }
-        }
-    }
-
-    @Override
-    public void reset() {
-        super.reset();
-        if (Build.VERSION.SDK_INT >= 34 && this.c) {
-            ArrayList arrayList = g;
-            ArrayList arrayList2 = this.a;
-            if (arrayList == null) {
-                arrayList = new ArrayList(arrayList2.size());
-                g = arrayList;
-            }
-            arrayList.addAll(arrayList2);
-            arrayList2.clear();
-            this.b = false;
-        }
-    }
-
-    @Override
-    public final void rewind() {
-        super.rewind();
-        if (Build.VERSION.SDK_INT >= 34 && this.c) {
-            ArrayList arrayList = g;
-            ArrayList arrayList2 = this.a;
-            if (arrayList == null) {
-                arrayList = new ArrayList(arrayList2.size());
-                g = arrayList;
-            }
-            arrayList.addAll(arrayList2);
-            arrayList2.clear();
-            this.b = false;
-        }
-    }
-
-    public sx2(int i) {
-        this.b = false;
-        this.c = true;
-        this.d = 0.0f;
-        this.a = new ArrayList(i);
-    }
-
-    @Override
-    public void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        RectF rectF;
-        if (Build.VERSION.SDK_INT >= 34 && this.c) {
-            ArrayList arrayList = this.a;
-            if (arrayList.size() <= 0 || !((RectF) b00.g(1, arrayList)).contains(f, f2, f3, f4)) {
-                if (arrayList.size() > 0 && Math.abs(f2 - ((RectF) b00.g(1, arrayList)).top) <= this.d && Math.abs(f4 - ((RectF) b00.g(1, arrayList)).bottom) <= this.d) {
-                    ((RectF) b00.g(1, arrayList)).union(f, f2, f3, f4);
-                } else {
-                    ArrayList arrayList2 = g;
-                    if (arrayList2 != null && arrayList2.size() > 0) {
-                        rectF = (RectF) g.remove(0);
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(fromHtml.toString());
+            qu6.h(arrayList, spannableStringBuilder, spannableStringBuilder, -1);
+            for (Object obj2 : spans) {
+                if (obj2 instanceof URLSpan) {
+                    int spanStart2 = fromHtml.getSpanStart(obj2);
+                    int spanEnd2 = fromHtml.getSpanEnd(obj2);
+                    String charSequence = fromHtml.subSequence(spanStart2, spanEnd2).toString();
+                    String url = ((URLSpan) obj2).getURL();
+                    if (charSequence.equals(url)) {
+                        spannableStringBuilder.setSpan(new URLSpan(url), spanStart2, spanEnd2, 33);
                     } else {
-                        rectF = new RectF();
+                        spannableStringBuilder.setSpan(new gcc(url, null), spanStart2, spanEnd2, 33);
                     }
-                    rectF.set(f, f2, f3, f4);
-                    arrayList.add(rectF);
                 }
-                this.b = false;
-                return;
             }
-            return;
+            qu6.a(null, spannableStringBuilder, arrayList);
+            for (int i = 0; i < arrayList2.size(); i++) {
+                rx2 rx2Var2 = (rx2) arrayList2.get(i);
+                int spanStart3 = fromHtml.getSpanStart(rx2Var2);
+                int spanEnd3 = fromHtml.getSpanEnd(rx2Var2);
+                spannableStringBuilder.setSpan(new tk2(rx2Var2.b, spannableStringBuilder.subSequence(spanStart3, spanEnd3).toString(), true), spanStart3, spanEnd3, 33);
+            }
+            for (int i2 = 0; i2 < arrayList3.size(); i2++) {
+                rx2 rx2Var3 = (rx2) arrayList3.get(i2);
+                int spanStart4 = fromHtml.getSpanStart(rx2Var3);
+                int spanEnd4 = fromHtml.getSpanEnd(rx2Var3);
+                if (rx2Var3.a == 3) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                f59.e(spannableStringBuilder, spanStart4, spanEnd4, z);
+            }
+            return spannableStringBuilder;
+        } catch (Exception e) {
+            ed4.e("Html.fromHtml", e);
+            return null;
         }
-        int i = this.e;
-        int i2 = this.f;
-        super.addRect(f - i, f2 - i2, f3 + i, f4 + i2, direction);
     }
 }

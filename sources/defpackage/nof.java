@@ -1,42 +1,37 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class nof extends a15 {
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class nof extends c4 {
+    public static final Parcelable.Creator<nof> CREATOR = new cpf((byte) 5);
+    public final boolean a;
+
+    public nof(boolean z) {
+        this.a = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
-        if (queryLocalInterface instanceof zje) {
-            return (zje) queryLocalInterface;
+        if ((obj instanceof nof) && this.a == ((nof) obj).a) {
+            return true;
         }
-        return new zje(iBinder);
+        return false;
+    }
+
+    public final int hashCode() {
+        if (this.a) {
+            return 1;
+        }
+        return 0;
     }
 
     @Override
-    public final j94[] f() {
-        return sld.b;
-    }
-
-    @Override
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.auth.api.phone.service.SmsRetrieverApiService.START";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        u2f.s(parcel, r);
     }
 }

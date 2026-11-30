@@ -1,19 +1,14 @@
 package defpackage;
+public final class oga {
+    public double a;
+    public double b;
 
-import android.content.Context;
-public final class oga extends aha {
-    public final qga O;
-
-    public oga(qga qgaVar, Context context, kqb kqbVar) {
-        super(0, kqbVar, context);
-        this.O = qgaVar;
+    public oga(double d, double d2) {
+        this.a = d;
+        this.b = d2;
     }
 
-    @Override
-    public final String a() {
-        if (this.O.f.V1) {
-            return sc6.M0(2131745903, null);
-        }
-        return sc6.M0(2131750441, null);
+    public final double a(double d, double d2) {
+        return Math.sqrt(Math.pow(d2 - this.b, 2.0d) + Math.pow(d - this.a, 2.0d));
     }
 }

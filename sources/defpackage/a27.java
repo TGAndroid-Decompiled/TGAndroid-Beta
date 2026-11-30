@@ -1,50 +1,73 @@
 package defpackage;
+public final class a27 {
+    public final Object a;
+    public final int b;
+    public final int c;
+    public final long d;
+    public final int e;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class a27 implements RequestDelegate {
-    public final byte a = 0;
-    public final boolean b;
-    public final boolean c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-
-    public a27(i27 i27Var, boolean z, z17 z17Var, String str, boolean z2) {
-        this.d = i27Var;
-        this.b = z;
-        this.e = z17Var;
-        this.f = str;
-        this.c = z2;
+    public a27(Object obj, int i, int i2, long j, int i3) {
+        this.a = obj;
+        this.b = i;
+        this.c = i2;
+        this.d = j;
+        this.e = i3;
     }
 
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        switch (b) {
-            case 0:
-                i27 i27Var = (i27) obj3;
-                i27Var.getClass();
-                gl.d3(new is6(i27Var, this.b, (z17) obj2, (String) obj, tL_error, tLObject, this.c));
-                return;
-            default:
-                kxa kxaVar = (kxa) obj3;
-                kxaVar.getClass();
-                gl.d3(new is6(kxaVar, tLObject, this.b, (TLRPC.Document) obj2, this.c, tL_error, (TL_stars.saveStarGift) obj));
-                return;
+    public final a27 a(Object obj) {
+        if (this.a.equals(obj)) {
+            return this;
         }
+        return new a27(obj, this.b, this.c, this.d, this.e);
     }
 
-    public a27(kxa kxaVar, boolean z, TLRPC.Document document, boolean z2, TL_stars.saveStarGift savestargift) {
-        this.d = kxaVar;
-        this.b = z;
-        this.e = document;
-        this.c = z2;
-        this.f = savestargift;
+    public final boolean b(a27 a27Var) {
+        if (a27Var == null) {
+            return false;
+        }
+        if (this == a27Var) {
+            return true;
+        }
+        if (!this.a.equals(a27Var.a) || this.b != a27Var.b || this.c != a27Var.c || this.d != a27Var.d) {
+            return false;
+        }
+        return true;
+    }
+
+    public final boolean c() {
+        if (this.b != -1) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof a27)) {
+            return false;
+        }
+        a27 a27Var = (a27) obj;
+        if (b(a27Var) && this.e == a27Var.e) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((((((((this.a.hashCode() + 527) * 31) + this.b) * 31) + this.c) * 31) + ((int) this.d)) * 31) + this.e;
+    }
+
+    public a27(long j, Object obj) {
+        this(obj, -1, -1, j, -1);
+    }
+
+    public a27(Object obj, long j, int i) {
+        this(obj, -1, -1, j, i);
+    }
+
+    public a27(Object obj) {
+        this(-1L, obj);
     }
 }

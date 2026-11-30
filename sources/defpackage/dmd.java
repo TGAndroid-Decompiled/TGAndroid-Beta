@@ -1,14 +1,18 @@
 package defpackage;
-public abstract class dmd {
-    public static final j94 a;
-    public static final j94 b;
-    public static final j94[] c;
 
-    static {
-        j94 j94Var = new j94("EXECUTE", 1L);
-        a = j94Var;
-        j94 j94Var2 = new j94("INIT", 1L);
-        b = j94Var2;
-        c = new j94[]{j94Var, j94Var2};
+import com.google.android.gms.common.api.Status;
+public final class dmd implements zh9 {
+    public final byte a;
+    public final Status b;
+
+    public dmd(Status status, byte b) {
+        this.a = b;
+        this.b = status;
+    }
+
+    @Override
+    public final Status a() {
+        byte b = this.a;
+        return this.b;
     }
 }

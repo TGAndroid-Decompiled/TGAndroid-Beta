@@ -1,25 +1,17 @@
 package defpackage;
-
-import java.util.Collections;
-import java.util.Map;
-public final class fse {
-    public static volatile fse a;
-    public static volatile fse b;
-    public static final fse c;
+public final class fse implements cu7 {
+    public static final fse a = new Object();
 
     static {
-        ?? obj = new Object();
-        Map map = Collections.EMPTY_MAP;
-        c = obj;
+        irb.z(irb.q(mrd.class, new hpd(1)));
     }
 
-    public static void a() {
-        if (a == null) {
-            synchronized (fse.class) {
-                if (a == null) {
-                    a = c;
-                }
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

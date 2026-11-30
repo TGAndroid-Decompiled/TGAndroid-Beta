@@ -20,7 +20,7 @@ public final class mw0 extends AnimatorListenerAdapter {
     @Override
     public final void onAnimationEnd(Animator animator) {
         int i;
-        r99 adapter;
+        xa9 adapter;
         byte b = this.a;
         Object obj = this.d;
         int i2 = this.c;
@@ -28,58 +28,58 @@ public final class mw0 extends AnimatorListenerAdapter {
         switch (b) {
             case 0:
                 xw0 xw0Var = (xw0) obj;
-                xw0Var.T = en2.f(1.0f, i3, i2);
-                xw0Var.h();
+                xw0Var.T = fn2.f(1.0f, i3, i2);
+                xw0Var.i();
                 return;
             case 1:
-                ma5 ma5Var = (ma5) obj;
-                ma5Var.M = i3;
-                ma5Var.N = i2;
-                ma5Var.G.setColorFilter(new PorterDuffColorFilter(ma5Var.M, PorterDuff.Mode.MULTIPLY));
-                ma5Var.F.setColor(ma5Var.M);
-                ma5Var.r.setColor(ma5Var.N);
-                ma5Var.K.d(en2.o(ma5Var.N, 38));
+                qb5 qb5Var = (qb5) obj;
+                qb5Var.M = i3;
+                qb5Var.N = i2;
+                qb5Var.G.setColorFilter(new PorterDuffColorFilter(qb5Var.M, PorterDuff.Mode.MULTIPLY));
+                qb5Var.F.setColor(qb5Var.M);
+                qb5Var.r.setColor(qb5Var.N);
+                qb5Var.K.d(fn2.o(qb5Var.N, 38));
                 return;
             case 2:
-                hb5 hb5Var = (hb5) obj;
-                hb5Var.B0 = i3;
-                hb5Var.C0 = i3;
-                hb5Var.D0 = i2;
-                hb5Var.T.setColor(i2);
-                if (hb5Var.S > 0.0f) {
-                    hb5Var.invalidate();
+                mc5 mc5Var = (mc5) obj;
+                mc5Var.B0 = i3;
+                mc5Var.C0 = i3;
+                mc5Var.D0 = i2;
+                mc5Var.T.setColor(i2);
+                if (mc5Var.S > 0.0f) {
+                    mc5Var.invalidate();
                     return;
                 }
                 return;
             case 3:
-                sla slaVar = (sla) obj;
-                nka[] nkaVarArr = slaVar.n0;
-                slaVar.M1.e();
-                slaVar.r1 = false;
-                int[] iArr = slaVar.p1;
+                yma ymaVar = (yma) obj;
+                tla[] tlaVarArr = ymaVar.n0;
+                ymaVar.M1.e();
+                ymaVar.r1 = false;
+                int[] iArr = ymaVar.p1;
                 iArr[i3] = i2;
-                for (int i4 = 0; i4 < nkaVarArr.length; i4++) {
-                    nka nkaVar = nkaVarArr[i4];
-                    if (nkaVar != null && nkaVar.h != null && (((i = nkaVar.F) == 0 || sla.j0(i)) && (adapter = nkaVarArr[i4].h.getAdapter()) != null)) {
+                for (int i4 = 0; i4 < tlaVarArr.length; i4++) {
+                    tla tlaVar = tlaVarArr[i4];
+                    if (tlaVar != null && tlaVar.h != null && (((i = tlaVar.F) == 0 || yma.j0(i)) && (adapter = tlaVarArr[i4].h.getAdapter()) != null)) {
                         int b2 = adapter.b();
                         if (i4 == 0) {
-                            slaVar.w1[0].g(false);
+                            ymaVar.w1[0].g(false);
                         }
-                        nkaVarArr[i4].x.x1(iArr[i3]);
-                        nkaVarArr[i4].h.c0();
+                        tlaVarArr[i4].x.x1(iArr[i3]);
+                        tlaVarArr[i4].h.c0();
                         if (adapter.b() == b2) {
-                            gl.W3(nkaVarArr[i4].h);
+                            hl.W3(tlaVarArr[i4].h);
                         } else {
                             adapter.f();
                         }
-                        nkaVarArr[i4].n.setVisibility(8);
+                        tlaVarArr[i4].n.setVisibility(8);
                     }
                 }
-                slaVar.e1();
+                ymaVar.e1();
                 return;
             default:
                 if (i3 != i2) {
-                    ((jeb) obj).Q(i3, i2);
+                    ((qfb) obj).Q(i3, i2);
                     return;
                 }
                 return;

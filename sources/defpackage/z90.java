@@ -35,6 +35,6 @@ public final class z90 {
         sb.append(", tokenExpirationTimestamp=");
         sb.append(this.b);
         sb.append(", tokenCreationTimestamp=");
-        return uv6.p(sb, this.c, "}");
+        return uv6.q(sb, this.c, "}");
     }
 }

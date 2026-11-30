@@ -1,8 +1,12 @@
 package defpackage;
+public interface as3 {
+    void I(int i, a27 a27Var);
 
-import android.view.View;
-public abstract class as3 {
-    public static void a(View view, float f, float f2) {
-        view.drawableHotspotChanged(f, f2);
-    }
+    void N(int i, a27 a27Var, ak2 ak2Var);
+
+    void i(int i, a27 a27Var, Exception exc);
+
+    void n(int i, a27 a27Var, int i2);
+
+    void y(int i, a27 a27Var);
 }

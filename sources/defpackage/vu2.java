@@ -1,19 +1,44 @@
 package defpackage;
 
-import java.util.Comparator;
-public final class vu2 implements Comparator {
-    public final byte a;
-    public final ce7 b;
-    public final int c;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class vu2 implements TextWatcher {
+    public final EditTextBoldCursor a;
 
-    public vu2(ce7 ce7Var, int i, byte b) {
-        this.a = b;
-        this.b = ce7Var;
-        this.c = i;
+    public vu2(EditTextBoldCursor editTextBoldCursor) {
+        this.a = editTextBoldCursor;
     }
 
     @Override
-    public final int compare(java.lang.Object r10, java.lang.Object r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vu2.compare(java.lang.Object, java.lang.Object):int");
+    public final void afterTextChanged(Editable editable) {
+        try {
+            String obj = editable.toString();
+            if (!obj.isEmpty()) {
+                int intValue = Utilities.z(obj).intValue();
+                EditTextBoldCursor editTextBoldCursor = this.a;
+                if (intValue < 0) {
+                    editTextBoldCursor.setText("0");
+                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                } else if (intValue > 300) {
+                    editTextBoldCursor.setText("300");
+                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                } else if (!obj.equals(String.valueOf(intValue))) {
+                    editTextBoldCursor.setText(String.valueOf(intValue));
+                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                }
+            }
+        } catch (Exception e) {
+            ed4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

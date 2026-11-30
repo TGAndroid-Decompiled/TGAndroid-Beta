@@ -2,8 +2,8 @@ package defpackage;
 public final class kb1 extends cl0 {
     public final byte s;
 
-    public kb1(int i, kqb kqbVar) {
-        super(i, kqbVar);
+    public kb1(int i, trb trbVar) {
+        super(i, trbVar);
         this.s = (byte) 2;
     }
 
@@ -57,8 +57,8 @@ public final class kb1 extends cl0 {
         }
     }
 
-    public kb1(kqb kqbVar, int i, float f, byte b) {
-        super(kqbVar, i, f);
+    public kb1(trb trbVar, int i, float f, byte b) {
+        super(trbVar, i, f);
         this.s = b;
     }
 }

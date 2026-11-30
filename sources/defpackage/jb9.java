@@ -1,27 +1,11 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-public class jb9 extends Handler {
-    public jb9(Looper looper, byte b) {
-        super(looper);
-        switch (b) {
-            case 3:
-                super(looper);
-                Looper.getMainLooper();
-                return;
-            case 4:
-                super(looper);
-                Looper.getMainLooper();
-                return;
-            default:
-                Looper.getMainLooper();
-                return;
-        }
-    }
+import android.view.MotionEvent;
+import androidx.recyclerview.widget.RecyclerView;
+public interface jb9 {
+    void a(RecyclerView recyclerView, MotionEvent motionEvent);
 
-    public jb9(Looper looper, Handler.Callback callback) {
-        super(looper, callback);
-        Looper.getMainLooper();
-    }
+    boolean b(RecyclerView recyclerView, MotionEvent motionEvent);
+
+    void c(boolean z);
 }

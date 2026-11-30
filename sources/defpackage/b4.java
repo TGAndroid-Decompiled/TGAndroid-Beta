@@ -9,10 +9,10 @@ import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 import java.util.concurrent.locks.LockSupport;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-public abstract class b4 implements a96 {
+public abstract class b4 implements da6 {
     public static final boolean d = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
     public static final Logger e = Logger.getLogger(b4.class.getName());
-    public static final tsd f;
+    public static final tud f;
     public static final Object h;
     public volatile Object a;
     public volatile w3 b;
@@ -110,10 +110,10 @@ public abstract class b4 implements a96 {
         throw cancellationException2;
     }
 
-    public static Object h(a96 a96Var) {
+    public static Object h(da6 da6Var) {
         Object obj;
-        if (a96Var instanceof b4) {
-            Object obj2 = ((b4) a96Var).a;
+        if (da6Var instanceof b4) {
+            Object obj2 = ((b4) da6Var).a;
             if (obj2 instanceof u3) {
                 u3 u3Var = (u3) obj2;
                 if (u3Var.a) {
@@ -126,7 +126,7 @@ public abstract class b4 implements a96 {
             }
             return obj2;
         }
-        boolean isCancelled = a96Var.isCancelled();
+        boolean isCancelled = da6Var.isCancelled();
         boolean z = true;
         if ((!d) & isCancelled) {
             return u3.d;
@@ -135,7 +135,7 @@ public abstract class b4 implements a96 {
         while (true) {
             try {
                 try {
-                    obj = a96Var.get();
+                    obj = da6Var.get();
                     break;
                 } catch (InterruptedException unused) {
                     z2 = z;
@@ -147,7 +147,7 @@ public abstract class b4 implements a96 {
                 }
             } catch (CancellationException e2) {
                 if (!isCancelled) {
-                    return new v3(new IllegalArgumentException("get() threw CancellationException, despite reporting isCancelled() == false: " + a96Var, e2));
+                    return new v3(new IllegalArgumentException("get() threw CancellationException, despite reporting isCancelled() == false: " + da6Var, e2));
                 }
                 return new u3(false, e2);
             } catch (ExecutionException e3) {
@@ -257,9 +257,9 @@ public abstract class b4 implements a96 {
                 if (!(obj instanceof y3)) {
                     break;
                 }
-                a96 a96Var = ((y3) obj).b;
-                if (a96Var instanceof b4) {
-                    this = (b4) a96Var;
+                da6 da6Var = ((y3) obj).b;
+                if (da6Var instanceof b4) {
+                    this = (b4) da6Var;
                     obj = this.a;
                     if (obj == null) {
                         z3 = true;
@@ -271,7 +271,7 @@ public abstract class b4 implements a96 {
                     }
                     z4 = true;
                 } else {
-                    a96Var.cancel(z);
+                    da6Var.cancel(z);
                     break;
                 }
             } else {
@@ -294,11 +294,11 @@ public abstract class b4 implements a96 {
         Object obj = this.a;
         if (obj instanceof y3) {
             StringBuilder sb = new StringBuilder("setFuture=[");
-            a96 a96Var = ((y3) obj).b;
-            if (a96Var == this) {
+            da6 da6Var = ((y3) obj).b;
+            if (da6Var == this) {
                 valueOf = "this future";
             } else {
-                valueOf = String.valueOf(a96Var);
+                valueOf = String.valueOf(da6Var);
             }
             return b00.k(sb, valueOf, "]");
         } else if (this instanceof ScheduledFuture) {
@@ -385,7 +385,7 @@ public abstract class b4 implements a96 {
                 str = "Exception thrown from implementation: " + e2.getClass();
             }
             if (str != null && !str.isEmpty()) {
-                km8.z("PENDING, info=[", str, "]", sb);
+                tn8.z("PENDING, info=[", str, "]", sb);
             } else if (isDone()) {
                 a(sb);
             } else {
@@ -412,9 +412,9 @@ public abstract class b4 implements a96 {
             if (a4Var2 != a4Var) {
                 a4 a4Var3 = new a4();
                 do {
-                    tsd tsdVar = f;
-                    tsdVar.d(a4Var3, a4Var2);
-                    if (tsdVar.c(this, a4Var2, a4Var3)) {
+                    tud tudVar = f;
+                    tudVar.d(a4Var3, a4Var2);
+                    if (tudVar.c(this, a4Var2, a4Var3)) {
                         do {
                             LockSupport.park(this);
                             if (!Thread.interrupted()) {

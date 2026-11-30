@@ -5,20 +5,20 @@ public final class ty0 {
     public int c;
     public long d;
     public final boolean e;
-    public final b08 f;
-    public final b08 g;
+    public final i18 f;
+    public final i18 g;
     public int h;
     public int i;
 
-    public ty0(b08 b08Var, b08 b08Var2, boolean z) {
-        this.g = b08Var;
-        this.f = b08Var2;
+    public ty0(i18 i18Var, i18 i18Var2, boolean z) {
+        this.g = i18Var;
+        this.f = i18Var2;
         this.e = z;
-        b08Var2.N(12);
-        this.a = b08Var2.E();
-        b08Var.N(12);
-        this.i = b08Var.E();
-        mne.a("first_chunk must be 1", b08Var.m() == 1);
+        i18Var2.N(12);
+        this.a = i18Var2.E();
+        i18Var.N(12);
+        this.i = i18Var.E();
+        kpe.a("first_chunk must be 1", i18Var.m() == 1);
         this.b = -1;
     }
 
@@ -31,21 +31,21 @@ public final class ty0 {
             return false;
         }
         boolean z = this.e;
-        b08 b08Var = this.f;
+        i18 i18Var = this.f;
         if (z) {
-            C = b08Var.G();
+            C = i18Var.G();
         } else {
-            C = b08Var.C();
+            C = i18Var.C();
         }
         this.d = C;
         if (this.b == this.h) {
-            b08 b08Var2 = this.g;
-            this.c = b08Var2.E();
-            b08Var2.O(4);
+            i18 i18Var2 = this.g;
+            this.c = i18Var2.E();
+            i18Var2.O(4);
             int i3 = this.i - 1;
             this.i = i3;
             if (i3 > 0) {
-                i = b08Var2.E() - 1;
+                i = i18Var2.E() - 1;
             } else {
                 i = -1;
             }

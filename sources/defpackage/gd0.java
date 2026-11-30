@@ -27,9 +27,9 @@ public final class gd0 extends Drawable {
         this.i = -1;
         this.j = -9079435;
         this.k = 300.0f;
-        paint.setStrokeWidth(gl.M(2.0f));
+        paint.setStrokeWidth(hl.M(2.0f));
         paint.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setStrokeWidth(gl.M(2.0f));
+        paint2.setStrokeWidth(hl.M(2.0f));
         paint2.setColor(-65536);
         this.g = z;
     }
@@ -96,17 +96,17 @@ public final class gd0 extends Drawable {
             this.c = System.currentTimeMillis();
             invalidateSelf();
         }
-        int f4 = en2.f(this.e, this.i, this.j);
+        int f4 = fn2.f(this.e, this.i, this.j);
         Paint paint = this.a;
         paint.setColor(f4);
         canvas.save();
-        canvas.translate(gl.M(24.0f) / 2.0f, gl.M(24.0f) / 2.0f);
+        canvas.translate(hl.M(24.0f) / 2.0f, hl.M(24.0f) / 2.0f);
         short s = this.l;
         if (s != 0) {
             canvas.rotate(s);
         }
         float f5 = this.e;
-        canvas.translate(-gl.M(0.66f), 0.0f);
+        canvas.translate(-hl.M(0.66f), 0.0f);
         float f6 = this.e;
         boolean z = this.b;
         if (!this.g) {
@@ -126,10 +126,10 @@ public final class gd0 extends Drawable {
             f5 = 1.0f;
         }
         float f7 = 1.0f - f5;
-        canvas.drawLine(gl.M(gl.S1(-6.75f, -8.0f, f5)), 0.0f, gl.M(8.0f) - ((paint.getStrokeWidth() / 2.0f) * f7), 0.0f, paint);
-        float M = gl.M(-0.25f);
-        float M2 = gl.M(gl.S1(7.0f, 8.0f, f5)) - ((paint.getStrokeWidth() / 4.0f) * f7);
-        float M3 = gl.M(gl.S1(-7.25f, 0.0f, f5));
+        canvas.drawLine(hl.M(hl.S1(-6.75f, -8.0f, f5)), 0.0f, hl.M(8.0f) - ((paint.getStrokeWidth() / 2.0f) * f7), 0.0f, paint);
+        float M = hl.M(-0.25f);
+        float M2 = hl.M(hl.S1(7.0f, 8.0f, f5)) - ((paint.getStrokeWidth() / 4.0f) * f7);
+        float M3 = hl.M(hl.S1(-7.25f, 0.0f, f5));
         canvas.drawLine(M3, -M, 0.0f, -M2, paint);
         canvas.drawLine(M3, M, 0.0f, M2, paint);
         canvas.restore();
@@ -137,12 +137,12 @@ public final class gd0 extends Drawable {
 
     @Override
     public final int getIntrinsicHeight() {
-        return gl.M(24.0f);
+        return hl.M(24.0f);
     }
 
     @Override
     public final int getIntrinsicWidth() {
-        return gl.M(24.0f);
+        return hl.M(24.0f);
     }
 
     @Override

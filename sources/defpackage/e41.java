@@ -12,7 +12,7 @@ import org.telegram.ui.ActionBar.a;
 public final class e41 extends ImageView {
     public final byte a;
 
-    public e41(su3 su3Var, Context context) {
+    public e41(vu3 vu3Var, Context context) {
         super(context);
         this.a = (byte) 1;
     }

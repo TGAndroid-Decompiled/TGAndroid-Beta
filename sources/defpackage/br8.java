@@ -1,57 +1,39 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONObject;
-public final class br8 {
-    public final String a;
-    public final gx6 b;
+import org.telegram.ui.PrivacySettingsActivity;
+public final class br8 implements Runnable {
+    public final byte a;
+    public final PrivacySettingsActivity b;
 
-    public br8(JSONObject jSONObject) {
-        jSONObject.optString("basePlanId");
-        jSONObject.optString("offerId").getClass();
-        this.a = jSONObject.getString("offerIdToken");
-        JSONArray jSONArray = jSONObject.getJSONArray("pricingPhases");
-        ?? obj = new Object();
-        ArrayList arrayList = new ArrayList();
-        if (jSONArray != null) {
-            for (int i = 0; i < jSONArray.length(); i++) {
-                JSONObject optJSONObject = jSONArray.optJSONObject(i);
-                if (optJSONObject != null) {
-                    arrayList.add(new ar8(optJSONObject));
+    public br8(PrivacySettingsActivity privacySettingsActivity, byte b) {
+        this.a = b;
+        this.b = privacySettingsActivity;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        PrivacySettingsActivity privacySettingsActivity = this.b;
+        switch (b) {
+            case 0:
+                privacySettingsActivity.a.f();
+                privacySettingsActivity.S = true;
+                return;
+            case 1:
+                privacySettingsActivity.c.dismiss();
+                return;
+            default:
+                privacySettingsActivity.getClass();
+                d21 d21Var = new d21(privacySettingsActivity.getParentActivity(), null);
+                d21Var.h(2131624009, new String[0]);
+                d21Var.b.setText(xd6.M0(2131742361, null));
+                w21.g(privacySettingsActivity, d21Var, 1500).j();
+                try {
+                    privacySettingsActivity.fragmentView.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
                 }
-            }
-        }
-        obj.a = arrayList;
-        this.b = obj;
-        JSONObject optJSONObject2 = jSONObject.optJSONObject("installmentPlanDetails");
-        if (optJSONObject2 != null) {
-            optJSONObject2.getInt("commitmentPaymentsCount");
-            optJSONObject2.optInt("subsequentCommitmentPaymentsCount");
-        }
-        JSONObject optJSONObject3 = jSONObject.optJSONObject("transitionPlanDetails");
-        if (optJSONObject3 != null) {
-            optJSONObject3.getString("productId");
-            optJSONObject3.optString("title");
-            optJSONObject3.optString("name");
-            optJSONObject3.optString("description");
-            optJSONObject3.optString("basePlanId");
-            JSONObject optJSONObject4 = optJSONObject3.optJSONObject("pricingPhase");
-            if (optJSONObject4 != null) {
-                optJSONObject4.optString("billingPeriod");
-                optJSONObject4.optString("priceCurrencyCode");
-                optJSONObject4.optString("formattedPrice");
-                optJSONObject4.optLong("priceAmountMicros");
-                optJSONObject4.optInt("recurrenceMode");
-                optJSONObject4.optInt("billingCycleCount");
-            }
-        }
-        ArrayList arrayList2 = new ArrayList();
-        JSONArray optJSONArray = jSONObject.optJSONArray("offerTags");
-        if (optJSONArray != null) {
-            for (int i2 = 0; i2 < optJSONArray.length(); i2++) {
-                arrayList2.add(optJSONArray.getString(i2));
-            }
+                privacySettingsActivity.D0();
+                return;
         }
     }
 }

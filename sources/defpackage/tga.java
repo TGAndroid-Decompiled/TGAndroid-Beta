@@ -1,72 +1,61 @@
 package defpackage;
+public final class tga extends uga {
+    public final mga f;
+    public final float g;
+    public final float h;
+    public final vga i;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-public final class tga extends yl3 {
-    public final uga n;
-
-    public tga(uga ugaVar, Context context, int i, kqb kqbVar) {
-        super(i, kqbVar, context, true, true);
-        this.n = ugaVar;
+    public tga(vga vgaVar, mga mgaVar, boolean z, boolean z2) {
+        float f;
+        this.i = vgaVar;
+        this.b = false;
+        this.f = mgaVar;
+        if (z) {
+            f = -1.0f;
+        } else {
+            f = 1.0f;
+        }
+        this.g = f;
+        this.h = z2 ? -1.0f : 1.0f;
+        a();
     }
 
     @Override
-    public final void t(na9 na9Var, int i) {
-        TLRPC.Chat chat;
-        boolean z;
-        String str;
-        dh5 dh5Var = (dh5) na9Var.a;
-        xga xgaVar = this.n.L;
-        TLRPC.User user = null;
-        if (xgaVar.c2 || xgaVar.d2) {
-            int i2 = pqb.eh;
-            int i3 = pqb.Wg;
-            nrb.X(dh5Var.b, i2, null);
-            dh5Var.I = i3;
-            dh5Var.w.b(pqb.B5, i3, pqb.C5);
+    public final void a() {
+        mga mgaVar = this.f;
+        if (mgaVar != null) {
+            float f = (this.g * mgaVar.d) + mgaVar.b;
+            float f2 = mgaVar.c;
+            vga vgaVar = this.i;
+            vgaVar.c(f, (this.h * mgaVar.e) + f2, true);
+            float[] fArr = vgaVar.p;
+            float f3 = fArr[0];
+            float f4 = fArr[1];
+            this.d = f3;
+            this.e = f4;
         }
-        TLRPC.TL_topPeer tL_topPeer = (TLRPC.TL_topPeer) ot6.d0(xgaVar.a).j1.get(i);
-        TLRPC.Peer peer = tL_topPeer.peer;
-        long j = peer.user_id;
-        if (j != 0) {
-            user = ce7.s1(xgaVar.a).X1(Long.valueOf(tL_topPeer.peer.user_id));
-            chat = null;
-        } else {
-            long j2 = peer.channel_id;
-            if (j2 != 0) {
-                j = -j2;
-                chat = ce7.s1(xgaVar.a).M0(Long.valueOf(tL_topPeer.peer.channel_id));
-            } else {
-                long j3 = peer.chat_id;
-                if (j3 != 0) {
-                    j = -j3;
-                    chat = ce7.s1(xgaVar.a).M0(Long.valueOf(tL_topPeer.peer.chat_id));
-                } else {
-                    chat = null;
-                    j = 0;
-                }
-            }
-        }
-        boolean z2 = false;
-        if (j == dh5Var.getDialogId()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        dh5Var.setTag(Long.valueOf(j));
-        if (user != null) {
-            str = cec.k(user, true);
-        } else if (chat != null) {
-            str = chat.title;
-        } else {
-            str = "";
-        }
-        dh5Var.a(j, true, str);
-        if (xgaVar.P1.h(j) >= 0) {
-            z2 = true;
-        }
-        if (dh5Var.x) {
-            dh5Var.w.a(z2, z);
+    }
+
+    @Override
+    public final void b(float f, float f2) {
+        this.d = f;
+        this.e = f2;
+        mga mgaVar = this.f;
+        float f3 = ((-this.g) * mgaVar.d) + mgaVar.b;
+        float f4 = ((-this.h) * mgaVar.e) + mgaVar.c;
+        vga vgaVar = this.i;
+        vgaVar.c(f, f2, false);
+        vgaVar.c(f3, f4, true);
+        float[] fArr = vgaVar.p;
+        float f5 = fArr[0];
+        float f6 = fArr[1];
+        double atan2 = (3.141592653589793d - Math.atan2(f2 - f6, f - f5)) - mgaVar.h;
+        mgaVar.d = ((float) Math.abs(Math.cos(atan2) * vxe.a(f, f2, f5, f6))) / 2.0f;
+        mgaVar.e = ((float) Math.abs(Math.sin(atan2) * vxe.a(f, f2, f5, f6))) / 2.0f;
+        mgaVar.b = (f + f5) / 2.0f;
+        mgaVar.c = (f2 + f6) / 2.0f;
+        for (int i = 0; i < vgaVar.m.size(); i++) {
+            ((uga) vgaVar.m.get(i)).a();
         }
     }
 }

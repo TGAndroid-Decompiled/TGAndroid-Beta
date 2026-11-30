@@ -1,13 +1,17 @@
 package defpackage;
+public final class qt6 implements Runnable {
+    public final byte a;
+    public final qu6 b;
+    public final boolean c;
 
-import android.media.MediaDescription;
-import android.net.Uri;
-public abstract class qt6 {
-    public static Uri a(MediaDescription mediaDescription) {
-        return mediaDescription.getMediaUri();
+    public qt6(qu6 qu6Var, boolean z, byte b) {
+        this.a = b;
+        this.b = qu6Var;
+        this.c = z;
     }
 
-    public static void b(MediaDescription.Builder builder, Uri uri) {
-        builder.setMediaUri(uri);
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qt6.run():void");
     }
 }

@@ -1,9 +1,9 @@
 package defpackage;
 
 import android.content.Context;
-public final class q22 extends zxc {
+public final class q22 extends rzc {
     public final byte x;
-    public final k99 y;
+    public final qa9 y;
 
     public q22(my0 my0Var, Context context) {
         super(context, 1);
@@ -14,20 +14,20 @@ public final class q22 extends zxc {
     @Override
     public final void a(int i, Object obj) {
         byte b = this.x;
-        k99 k99Var = this.y;
+        qa9 qa9Var = this.y;
         switch (b) {
             case 0:
-                yt2 yt2Var = ((r22) ((my0) k99Var).f).y;
+                yt2 yt2Var = ((r22) ((my0) qa9Var).f).y;
                 if (yt2Var != null) {
                     yt2Var.accept(obj);
                     return;
                 }
                 return;
             case 1:
-                ((wyc) k99Var).d.E0(this, obj, i);
+                ((n0d) qa9Var).d.E0(this, obj, i);
                 return;
             default:
-                ((yyc) k99Var).F.presentFragment(new ftb(obj, null, true));
+                ((p0d) qa9Var).F.presentFragment(new nub(obj, null, true));
                 return;
         }
     }
@@ -36,15 +36,15 @@ public final class q22 extends zxc {
     public final boolean b(Object obj, int i) {
         switch (this.x) {
             case 1:
-                return ((wyc) this.y).d.F0(this, obj, i);
+                return ((n0d) this.y).d.F0(this, obj, i);
             default:
                 return super.b(obj, i);
         }
     }
 
-    public q22(k99 k99Var, Context context, byte b) {
+    public q22(qa9 qa9Var, Context context, byte b) {
         super(context, 5);
         this.x = b;
-        this.y = k99Var;
+        this.y = qa9Var;
     }
 }

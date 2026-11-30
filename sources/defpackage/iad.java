@@ -1,32 +1,29 @@
 package defpackage;
+public final class iad extends wad {
+    public final byte b = 0;
+    public final Object c;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-import java.util.ArrayList;
-public final class iad extends c4 implements sg9 {
-    public static final Parcelable.Creator<iad> CREATOR = new p8d((byte) 10);
-    public final ArrayList a;
-    public final String b;
-
-    public iad(String str, ArrayList arrayList) {
-        this.a = arrayList;
-        this.b = str;
+    public iad(jad jadVar, jad jadVar2) {
+        super(jadVar2);
+        this.c = jadVar;
     }
 
     @Override
-    public final Status a() {
-        if (this.b != null) {
-            return Status.e;
+    public final void a() {
+        byte b = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ((jad) obj).F0(1);
+                return;
+            default:
+                ((fg0) obj).a(new gt2(16, null, null));
+                return;
         }
-        return Status.r;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.n(parcel, 1, this.a);
-        a1f.l(parcel, 2, this.b);
-        a1f.s(parcel, r);
+    public iad(mad madVar, vad vadVar, fg0 fg0Var) {
+        super(vadVar);
+        this.c = fg0Var;
     }
 }

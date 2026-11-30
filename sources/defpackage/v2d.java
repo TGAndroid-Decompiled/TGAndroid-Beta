@@ -1,77 +1,51 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-public final class v2d {
-    public final ByteBuffer a;
-    public final int b;
-    public final boolean c;
-    public final int d;
-    public final int[] e;
-    public final int[] f;
-    public final String[] g;
+import android.os.AsyncTask;
+import java.util.concurrent.CountDownLatch;
+public final class v2d extends AsyncTask {
+    public static final int f = 0;
+    public final String a;
+    public final CountDownLatch b = new CountDownLatch(1);
+    public final String[] c = new String[2];
+    public String d;
+    public final w2d e;
 
-    public v2d(ByteBuffer byteBuffer, int i, boolean z, int i2, int[] iArr, int[] iArr2) {
-        this.a = byteBuffer;
-        this.b = i;
-        this.c = z;
-        this.d = i2;
-        this.e = iArr;
-        this.f = iArr2;
-        this.g = new String[iArr.length];
+    public v2d(w2d w2dVar, String str) {
+        this.e = w2dVar;
+        this.a = str;
     }
 
-    public static IllegalArgumentException a() {
-        return new IllegalArgumentException("Display list");
+    @Override
+    public final java.lang.Object doInBackground(java.lang.Object[] r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v2d.doInBackground(java.lang.Object[]):java.lang.Object");
     }
 
-    public static v2d b(byte[] bArr) {
-        boolean z;
-        if (bArr.length >= 24 && (bArr.length & 3) == 0) {
-            ByteBuffer order = ByteBuffer.wrap(bArr).order(ByteOrder.LITTLE_ENDIAN);
-            if (order.getInt(0) == 1279547220 && order.getInt(4) == 1) {
-                int i = order.getInt(8);
-                int i2 = order.getInt(12);
-                long j = order.getInt(16) << 2;
-                if (i >= 0 && i <= 200000 && j >= 20 && 4 + j <= bArr.length) {
-                    int i3 = (int) j;
-                    int i4 = order.getInt(i3);
-                    int i5 = i3 + 4;
-                    if (i4 >= 0 && i4 <= i && i4 <= (bArr.length - i5) / 4) {
-                        int[] iArr = new int[i4];
-                        int i6 = i5;
-                        int[] iArr2 = new int[i4];
-                        for (int i7 = 0; i7 < i4; i7++) {
-                            int i8 = i6 + 4;
-                            if (i8 <= bArr.length) {
-                                int i9 = order.getInt(i6);
-                                if (i9 >= 0 && i9 <= (bArr.length - i6) - 4) {
-                                    iArr[i7] = i8;
-                                    iArr2[i7] = i9;
-                                    i6 += ((i9 + 3) & (-4)) + 4;
-                                } else {
-                                    throw a();
-                                }
-                            } else {
-                                throw a();
-                            }
-                        }
-                        if (i6 <= bArr.length) {
-                            if ((i2 & 1) != 0) {
-                                z = true;
-                            } else {
-                                z = false;
-                            }
-                            return new v2d(order, i, z, i3, iArr, iArr2);
-                        }
-                        throw a();
-                    }
-                    throw a();
-                }
-                throw a();
+    @Override
+    public final void onPostExecute(Object obj) {
+        String[] strArr = (String[]) obj;
+        String str = strArr[0];
+        w2d w2dVar = this.e;
+        if (str != null) {
+            if (g11.a) {
+                StringBuilder sb = new StringBuilder("start play youtube video ");
+                sb.append(strArr[1]);
+                sb.append(" ");
+                jl9.r(strArr[0], sb);
             }
-            throw a();
+            w2dVar.x = true;
+            w2dVar.y = strArr[0];
+            String str2 = strArr[1];
+            w2dVar.E = str2;
+            if (str2.equals("hls")) {
+                w2dVar.I = true;
+            }
+            if (w2dVar.s) {
+                w2dVar.i();
+            }
+            w2dVar.j(false, true);
+            w2dVar.g0.d(true, true);
+        } else if (!isCancelled()) {
+            w2dVar.h();
         }
-        throw a();
     }
 }

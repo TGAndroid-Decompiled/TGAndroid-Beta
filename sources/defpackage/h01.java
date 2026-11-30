@@ -56,7 +56,7 @@ public final class h01 implements nz0 {
     @Override
     public final void c(String str) {
         if (g11.a) {
-            yc4.b("[BroadcastListener] ".concat(str));
+            ed4.b("[BroadcastListener] ".concat(str));
         }
     }
 
@@ -94,7 +94,7 @@ public final class h01 implements nz0 {
     }
 
     @Override
-    public final vg i(rz0 rz0Var, qz0 qz0Var) {
+    public final wg i(rz0 rz0Var, qz0 qz0Var) {
         return this.c.a(rz0Var, new o(rz0Var, qz0Var, (byte) 28));
     }
 

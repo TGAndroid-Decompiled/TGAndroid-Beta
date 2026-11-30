@@ -17,7 +17,7 @@ import org.telegram.ui.TwoStepVerificationActivity;
 import org.webrtc.AudioTrack;
 import org.webrtc.MediaStream;
 import org.webrtc.NativeLifecycleLock;
-public final class ps0 implements s9c, zd3, ed, NativeLifecycleLock.NativePointerCallable, a99, qd7, ku9, ijb {
+public final class ps0 implements zac, ce3, fd, NativeLifecycleLock.NativePointerCallable, ga9, se7, sv9, pkb {
     public final byte a;
     public final long b;
     public final Object c;
@@ -31,13 +31,8 @@ public final class ps0 implements s9c, zd3, ed, NativeLifecycleLock.NativePointe
     }
 
     @Override
-    public final boolean C(View view) {
-        return false;
-    }
-
-    @Override
     public final void a(boolean z, TLRPC.TL_chatAdminRights tL_chatAdminRights, String str) {
-        gl.d3(new us0((it8) this.c, this.b, tL_chatAdminRights, str, z, (dk3) this.d));
+        hl.d3(new us0((ru8) this.c, this.b, tL_chatAdminRights, str, z, (gk3) this.d));
     }
 
     @Override
@@ -45,7 +40,7 @@ public final class ps0 implements s9c, zd3, ed, NativeLifecycleLock.NativePointe
         boolean z;
         String str = (String) this.c;
         SQLiteDatabase sQLiteDatabase = (SQLiteDatabase) obj;
-        byte b = ((gf6) this.d).a;
+        byte b = ((lg6) this.d).a;
         Cursor rawQuery = sQLiteDatabase.rawQuery("SELECT 1 FROM log_event_dropped WHERE log_source = ? AND reason = ?", new String[]{str, Integer.toString(b)});
         try {
             if (rawQuery.getCount() > 0) {
@@ -63,7 +58,7 @@ public final class ps0 implements s9c, zd3, ed, NativeLifecycleLock.NativePointe
                 sQLiteDatabase.insert("log_event_dropped", null, contentValues);
                 return null;
             }
-            sQLiteDatabase.execSQL(km8.n(j, "UPDATE log_event_dropped SET events_dropped_count = events_dropped_count + ", " WHERE log_source = ? AND reason = ?"), new String[]{str, Integer.toString(b)});
+            sQLiteDatabase.execSQL(tn8.n(j, "UPDATE log_event_dropped SET events_dropped_count = events_dropped_count + ", " WHERE log_source = ? AND reason = ?"), new String[]{str, Integer.toString(b)});
             return null;
         } catch (Throwable th) {
             rawQuery.close();
@@ -79,7 +74,12 @@ public final class ps0 implements s9c, zd3, ed, NativeLifecycleLock.NativePointe
     }
 
     @Override
-    public final void d(float f, float f2, int i, View view) {
+    public final void g(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
+        ((at0) this.c).o0(true, this.b, tL_inputCheckPasswordSRP, (TwoStepVerificationActivity) this.d);
+    }
+
+    @Override
+    public final void h(float f, float f2, int i, View view) {
         ProfileActivity profileActivity = (ProfileActivity) this.c;
         Context context = (Context) this.d;
         RectF rectF = ProfileActivity.Z6;
@@ -87,27 +87,27 @@ public final class ps0 implements s9c, zd3, ed, NativeLifecycleLock.NativePointe
     }
 
     @Override
-    public final void g(bz8 bz8Var) {
-        ((jz2) bz8Var.get()).d((String) this.c, this.b, (oa0) this.d);
+    public final void i(k09 k09Var) {
+        ((kz2) k09Var.get()).d((String) this.c, this.b, (oa0) this.d);
     }
 
     @Override
-    public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-        ((at0) this.c).n0(true, this.b, tL_inputCheckPasswordSRP, (TwoStepVerificationActivity) this.d);
-    }
-
-    @Override
-    public final Object j() {
+    public final Object n() {
         ba0 ba0Var = (ba0) this.c;
-        mu9 mu9Var = (mu9) ba0Var.c;
-        long e = ((xj2) ba0Var.g).e() + this.b;
-        mu9Var.getClass();
-        mu9Var.c(new l02(e, (ta0) this.d));
+        uv9 uv9Var = (uv9) ba0Var.c;
+        long e = ((yj2) ba0Var.g).e() + this.b;
+        uv9Var.getClass();
+        uv9Var.c(new l02(e, (ta0) this.d));
         return null;
     }
 
     @Override
-    public final void w(hd hdVar, int i) {
+    public final boolean r(View view) {
+        return false;
+    }
+
+    @Override
+    public final void u(id idVar, int i) {
         byte b = this.a;
         int i2 = 0;
         long j = this.b;
@@ -115,14 +115,14 @@ public final class ps0 implements s9c, zd3, ed, NativeLifecycleLock.NativePointe
         Object obj2 = this.c;
         switch (b) {
             case 2:
-                h23 h23Var = (h23) obj2;
+                i23 i23Var = (i23) obj2;
                 d51 d51Var = (d51) obj;
                 if (!d51Var.R) {
                     d51Var.setLoading(true);
                     TL_phone.getGroupCallStreamRtmpUrl getgroupcallstreamrtmpurl = new TL_phone.getGroupCallStreamRtmpUrl();
-                    getgroupcallstreamrtmpurl.peer = ce7.s1(h23Var.a).j1(j);
+                    getgroupcallstreamrtmpurl.peer = ef7.s1(i23Var.a).j1(j);
                     getgroupcallstreamrtmpurl.revoke = true;
-                    ConnectionsManager.getInstance(h23Var.a).sendRequest(getgroupcallstreamrtmpurl, new f23(h23Var, d51Var, (byte) 0));
+                    ConnectionsManager.getInstance(i23Var.a).sendRequest(getgroupcallstreamrtmpurl, new g23(i23Var, d51Var, (byte) 0));
                     return;
                 }
                 return;
@@ -132,36 +132,36 @@ public final class ps0 implements s9c, zd3, ed, NativeLifecycleLock.NativePointe
                 ln1 ln1Var = new ln1(eVar, this.b, twoStepVerificationActivity, (qs0) obj, (byte) 3);
                 twoStepVerificationActivity.a0 = (byte) 1;
                 twoStepVerificationActivity.c0 = ln1Var;
-                twoStepVerificationActivity.w0(new m25(eVar, twoStepVerificationActivity, (byte) 0));
+                twoStepVerificationActivity.w0(new h35(eVar, twoStepVerificationActivity, (byte) 0));
                 return;
             case 4:
-                ha5 ha5Var = (ha5) obj2;
-                e eVar2 = (e) ha5Var.b2.N().getFragmentStack().get(ha5Var.b2.N().getFragmentStack().size() - 1);
-                ce7.s1(ha5Var.n1.a).k(ha5Var.a1(), (TLRPC.User) obj, null, eVar2, false, new jt(ha5Var, j, (byte) 16), null);
+                lb5 lb5Var = (lb5) obj2;
+                e eVar2 = (e) lb5Var.b2.N().getFragmentStack().get(lb5Var.b2.N().getFragmentStack().size() - 1);
+                ef7.s1(lb5Var.n1.a).k(lb5Var.a1(), (TLRPC.User) obj, null, eVar2, false, new jt(lb5Var, j, (byte) 16), null);
                 return;
             case 9:
-                kxa kxaVar = (kxa) obj2;
-                m01 g = hdVar.g(-1, true, true);
+                sya syaVar = (sya) obj2;
+                m01 g = idVar.g(-1, true, true);
                 g.d();
                 TL_stars.deleteStarGift deletestargift = new TL_stars.deleteStarGift();
                 deletestargift.stargift = (TL_stars.InputSavedStarGift) obj;
-                ConnectionsManager.getInstance(kxaVar.a).sendRequest(deletestargift, new w97(kxaVar, g, this.b, (byte) 16));
+                ConnectionsManager.getInstance(syaVar.a).sendRequest(deletestargift, new za7(syaVar, g, this.b, (byte) 16));
                 return;
             default:
-                jcb jcbVar = (jcb) obj2;
+                pdb pdbVar = (pdb) obj2;
                 ArrayList arrayList = (ArrayList) obj;
-                jcbVar.d.put(Long.valueOf(j), arrayList);
+                pdbVar.d.put(Long.valueOf(j), arrayList);
                 int size = arrayList.size();
                 while (i2 < size) {
                     Object obj3 = arrayList.get(i2);
                     i2++;
-                    jcbVar.b.k(((Long) obj3).longValue(), Boolean.TRUE);
+                    pdbVar.b.k(((Long) obj3).longValue(), Boolean.TRUE);
                 }
-                jcbVar.j(true);
-                jcbVar.f(true);
-                jcbVar.g(true);
-                hdVar.dismiss();
-                jcbVar.y.M = true;
+                pdbVar.j(true);
+                pdbVar.f(true);
+                pdbVar.g(true);
+                idVar.dismiss();
+                pdbVar.y.M = true;
                 return;
         }
     }
@@ -174,6 +174,6 @@ public final class ps0 implements s9c, zd3, ed, NativeLifecycleLock.NativePointe
     }
 
     @Override
-    public final void u(View view, float f, float f2) {
+    public final void m(View view, float f, float f2) {
     }
 }

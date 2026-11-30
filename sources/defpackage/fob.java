@@ -1,33 +1,24 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class fob extends tu3 {
-    public final hob i2;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.List;
+public final class fob extends c4 {
+    public static final Parcelable.Creator<fob> CREATOR = new had((byte) 0);
+    public final int a;
+    public List b;
 
-    public fob(hob hobVar, Context context) {
-        super(context);
-        this.i2 = hobVar;
+    public fob(int i, List list) {
+        this.a = i;
+        this.b = list;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        p44 p44Var = this.i2.J;
-        if (p44Var != null && p44Var.getVisibility() == 0) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return false;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.i2.m();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.i2.m();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        u2f.p(parcel, 2, this.b);
+        u2f.s(parcel, r);
     }
 }

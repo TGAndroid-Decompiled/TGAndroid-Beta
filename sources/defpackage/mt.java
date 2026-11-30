@@ -9,10 +9,10 @@ public final class mt implements RequestDelegate {
     public final byte a = 1;
     public final long b;
     public final int c;
-    public final ap7 d;
+    public final hq7 d;
 
-    public mt(ce7 ce7Var, long j, int i) {
-        this.d = ce7Var;
+    public mt(ef7 ef7Var, long j, int i) {
+        this.d = ef7Var;
         this.b = j;
         this.c = i;
     }
@@ -20,17 +20,17 @@ public final class mt implements RequestDelegate {
     @Override
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        ap7 ap7Var = this.d;
+        hq7 hq7Var = this.d;
         switch (b) {
             case 0:
-                gl.d3(new y87((o) ap7Var, tLObject, this.c, this.b, (byte) 2));
+                hl.d3(new aa7((o) hq7Var, tLObject, this.c, this.b, (byte) 2));
                 return;
             default:
-                ce7 ce7Var = (ce7) ap7Var;
-                HashMap hashMap = ce7Var.i5;
+                ef7 ef7Var = (ef7) hq7Var;
+                HashMap hashMap = ef7Var.i5;
                 hashMap.remove(this.b + "_" + this.c);
                 if (tL_error == null && tLObject != null) {
-                    ce7Var.Y3((TLRPC.Updates) tLObject, false);
+                    ef7Var.Y3((TLRPC.Updates) tLObject, false);
                     return;
                 }
                 return;

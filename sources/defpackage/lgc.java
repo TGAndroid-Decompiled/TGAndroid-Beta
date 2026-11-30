@@ -1,8 +1,6 @@
 package defpackage;
-public final class lgc {
-    public final float[] a = new float[20];
-    public final long[] b = new long[20];
-    public float c = 0.0f;
-    public int d = 0;
-    public int e = 0;
+
+import java.io.Serializable;
+public interface lgc {
+    void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2);
 }

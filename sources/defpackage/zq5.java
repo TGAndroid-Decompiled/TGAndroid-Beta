@@ -1,51 +1,36 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class zq5 extends AnimatorListenerAdapter {
-    public final xi8 a;
-    public final float b;
-    public final w01 c;
-    public final boolean d;
-    public final rc9 e;
-    public final ar5 f;
+import j$.util.Objects;
+public final class zq5 extends tdc {
+    public int b;
+    public Object c;
+    public final tdc d;
 
-    public zq5(ar5 ar5Var, xi8 xi8Var, float f, w01 w01Var, boolean z, rc9 rc9Var) {
-        this.f = ar5Var;
-        this.a = xi8Var;
-        this.b = f;
-        this.c = w01Var;
-        this.d = z;
-        this.e = rc9Var;
+    public zq5(tdc tdcVar) {
+        super((byte) 0);
+        this.d = tdcVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        int currentColor;
-        wc9 wc9Var;
-        ar5 ar5Var = this.f;
-        ar5Var.x = null;
-        h38 h38Var = new h38(new xi8[]{this.a});
-        xc9 xc9Var = ar5Var.a;
-        h38Var.c = xc9Var.getCurrentColor();
-        h38Var.d = this.b * 1.0f;
-        w01 w01Var = this.c;
-        h38Var.e = w01Var;
-        w01Var.getClass();
-        if (w01Var instanceof s01) {
-            currentColor = -1;
-        } else {
-            currentColor = xc9Var.getCurrentColor();
+    public final boolean hasNext() {
+        if (this.b <= 0 && !this.d.hasNext()) {
+            return false;
         }
-        kz7 painting = xc9Var.getPainting();
-        boolean z = this.d;
-        painting.c(h38Var, currentColor, z, null);
-        if (z && (wc9Var = xc9Var.a) != null) {
-            wc9Var.O();
+        return true;
+    }
+
+    @Override
+    public final Object next() {
+        int i = this.b;
+        if (i <= 0) {
+            yt7 yt7Var = (yt7) this.d.next();
+            this.c = yt7Var.a;
+            i = yt7Var.a();
+            this.b = i;
         }
-        rc9 rc9Var = this.e;
-        if (rc9Var != null) {
-            rc9Var.run();
-        }
+        this.b = i - 1;
+        Object obj = this.c;
+        Objects.requireNonNull(obj);
+        return obj;
     }
 }

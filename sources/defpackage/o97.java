@@ -1,81 +1,31 @@
 package defpackage;
 
-import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLRPC;
 public final class o97 implements Runnable {
     public final byte a;
-    public final ce7 b;
-    public final long c;
-    public final int d;
-    public final int e;
-    public final boolean f;
+    public final ef7 b;
+    public final TLRPC.User c;
 
-    public o97(ce7 ce7Var, long j, int i, int i2, boolean z, byte b) {
+    public o97(ef7 ef7Var, TLRPC.User user, byte b) {
         this.a = b;
-        this.b = ce7Var;
-        this.c = j;
-        this.d = i;
-        this.e = i2;
-        this.f = z;
+        this.b = ef7Var;
+        this.c = user;
     }
 
     @Override
     public final void run() {
-        long j;
-        int i;
-        switch (this.a) {
+        byte b = this.a;
+        TLRPC.User user = this.c;
+        ef7 ef7Var = this.b;
+        switch (b) {
             case 0:
-                gl.d3(new o97(this.b, this.c, this.d, this.e, this.f, (byte) 1));
+                ef7Var.f3(user, ef7Var.k1, true, null);
+                return;
+            case 1:
+                ef7Var.h1.remove(Long.valueOf(user.id));
                 return;
             default:
-                ce7 ce7Var = this.b;
-                ej6 ej6Var = ce7Var.R;
-                long j2 = this.c;
-                TLRPC.Dialog dialog = (TLRPC.Dialog) ej6Var.f(j2);
-                int i2 = this.e;
-                if (dialog != null) {
-                    int i3 = dialog.unread_count;
-                    int i4 = this.d;
-                    if (i4 != 0 && i2 < dialog.top_message) {
-                        int max = Math.max(i3 - i4, 0);
-                        dialog.unread_count = max;
-                        if (i2 != Integer.MIN_VALUE && max > (i = dialog.top_message - i2)) {
-                            dialog.unread_count = i;
-                        }
-                    } else {
-                        dialog.unread_count = 0;
-                    }
-                    boolean z = dialog.unread_mark;
-                    if (z) {
-                        dialog.unread_mark = false;
-                        ce7Var.getMessagesStorage().H1(dialog.id, false);
-                    }
-                    if ((i3 != 0 || z) && dialog.unread_count == 0) {
-                        j = j2;
-                        ce7Var.p2(j, 0L, null);
-                        if (ce7Var.l0()) {
-                            ce7Var.h5(null);
-                            ce7Var.getNotificationCenter().k(3, new Object[0]);
-                        }
-                    } else {
-                        j = j2;
-                    }
-                    ce7Var.getNotificationCenter().k(2, 256);
-                } else {
-                    j = j2;
-                }
-                long j3 = j;
-                if (!this.f) {
-                    ce7Var.getNotificationsController().L(null, j3, 0, i2, false);
-                    LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
-                    longSparseIntArray.put(j3, 0);
-                    ce7Var.getNotificationsController().J(longSparseIntArray);
-                    return;
-                }
-                ce7Var.getNotificationsController().L(null, j3, 0, i2, true);
-                LongSparseIntArray longSparseIntArray2 = new LongSparseIntArray(1);
-                longSparseIntArray2.put(j3, -1);
-                ce7Var.getNotificationsController().J(longSparseIntArray2);
+                ef7Var.getContactsController().a(user);
                 return;
         }
     }

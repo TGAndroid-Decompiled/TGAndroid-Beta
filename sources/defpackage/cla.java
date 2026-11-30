@@ -1,34 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-public final class cla extends xf3 {
-    public final dla b5;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class cla implements uia {
+    public final yma a;
 
-    public cla(dla dlaVar, Context context) {
-        super(context, true);
-        this.b5 = dlaVar;
+    public cla(yma ymaVar) {
+        this.a = ymaVar;
     }
 
     @Override
-    public final boolean Y() {
-        return false;
+    public final void a(TLRPC.WebPage webPage, a77 a77Var) {
+        yma ymaVar = this.a;
+        uv3.J0(ymaVar.y1, a77Var, ymaVar.u1, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, -1, false);
     }
 
     @Override
-    public final boolean getIsPinned() {
-        dla dlaVar = this.b5;
-        ArrayList arrayList = dlaVar.f;
-        xia xiaVar = dlaVar.s;
-        if (xiaVar != null && xiaVar.getAdapter() == dlaVar) {
-            dlaVar.s.getClass();
-            int S = RecyclerView.S(this);
-            if (S >= 0 && S < arrayList.size()) {
-                return ((vv9) arrayList.get(S)).b;
-            }
-            return false;
+    public final boolean b() {
+        return !this.a.F1;
+    }
+
+    @Override
+    public final void c(String str, boolean z) {
+        yma ymaVar = this.a;
+        e eVar = ymaVar.y1;
+        if (z) {
+            nx0 i = tn8.i(eVar.getParentActivity(), false, 1, null);
+            i.P = str;
+            i.Q = false;
+            CharSequence[] charSequenceArr = {xd6.M0(2131747536, "Open"), xd6.M0(2131751724, "Copy")};
+            oh ohVar = new oh(this, str, (byte) 13);
+            i.M = charSequenceArr;
+            i.L = ohVar;
+            eVar.showDialog(i);
+            return;
         }
-        return false;
+        ymaVar.Y0(str);
     }
 }

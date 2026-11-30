@@ -1,118 +1,244 @@
 package defpackage;
 
-import android.graphics.Matrix;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
-import java.security.SecureRandom;
+import android.os.Looper;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import javax.microedition.khronos.egl.EGLDisplay;
+import javax.microedition.khronos.egl.EGLSurface;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Intro;
 import org.telegram.messenger.Utilities;
-public final class ub5 {
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public RadialGradient g;
-    public final int i;
-    public int j;
-    public int k;
-    public int l;
-    public float a = -1.0f;
-    public float b = -1.0f;
-    public final Matrix h = new Matrix();
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.web.HttpGetFileTask;
+import org.webrtc.VideoFrame;
+public final class ub5 implements Runnable {
+    public final byte a;
+    public final Object b;
 
-    public ub5(int i) {
-        this.i = i;
+    public ub5(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a(float f) {
-        float f2;
-        int i = this.i;
-        if (i == 0) {
-            int i2 = this.j;
-            int i3 = pqb.Kh;
-            if (i2 != pqb.w0(null, i3, false) || this.k != pqb.w0(null, pqb.Lh, false)) {
-                int w0 = pqb.w0(null, i3, false);
-                this.j = w0;
-                int w02 = pqb.w0(null, pqb.Lh, false);
-                this.k = w02;
-                this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{w0, w02}, (float[]) null, Shader.TileMode.CLAMP);
-            }
-        } else if (i == 1) {
-            int i4 = this.j;
-            int i5 = pqb.Mh;
-            if (i4 != pqb.w0(null, i5, false) || this.k != pqb.w0(null, pqb.Nh, false)) {
-                int w03 = pqb.w0(null, i5, false);
-                this.j = w03;
-                int w04 = pqb.w0(null, pqb.Nh, false);
-                this.k = w04;
-                this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{w03, w04}, (float[]) null, Shader.TileMode.CLAMP);
-            }
-        } else if (i == 3) {
-            int i6 = this.j;
-            int i7 = pqb.Zh;
-            if (i6 != pqb.w0(null, i7, false) || this.k != pqb.w0(null, pqb.ai, false) || this.l != pqb.w0(null, pqb.bi, false)) {
-                int w05 = pqb.w0(null, pqb.ai, false);
-                this.k = w05;
-                int w06 = pqb.w0(null, pqb.bi, false);
-                this.l = w06;
-                int w07 = pqb.w0(null, i7, false);
-                this.j = w07;
-                this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{w05, w06, w07}, (float[]) null, Shader.TileMode.CLAMP);
-            }
-        } else {
-            return;
-        }
-        int M = gl.M(130.0f);
-        float f3 = this.e;
-        if (f3 == 0.0f || this.f >= f3) {
-            this.e = Utilities.b.nextInt(700) + 500;
-            this.f = 0.0f;
-            if (this.a == -1.0f) {
-                b();
-            }
-            this.c = this.a;
-            this.d = this.b;
-            b();
-        }
-        float i8 = ks2.i(0.32f, f, 16.0f, this.f);
-        this.f = i8;
-        float f4 = this.e;
-        if (i8 > f4) {
-            this.f = f4;
-            i8 = f4;
-        }
-        float interpolation = t43.g.getInterpolation(i8 / f4);
-        float f5 = M;
-        float f6 = this.c;
-        float f7 = ((((this.a - f6) * interpolation) + f6) * f5) - 200.0f;
-        float f8 = this.d;
-        float f9 = ((((this.b - f8) * interpolation) + f8) * f5) - 200.0f;
-        if (i == 3) {
-            f2 = 2.0f;
-        } else {
-            f2 = 1.5f;
-        }
-        float f10 = (f5 / 400.0f) * f2;
-        Matrix matrix = this.h;
-        matrix.reset();
-        matrix.postTranslate(f7, f9);
-        matrix.postScale(f10, f10, f7 + 200.0f, f9 + 200.0f);
-        this.g.setLocalMatrix(matrix);
-    }
-
-    public final void b() {
-        int i = this.i;
-        if (i == 0) {
-            SecureRandom secureRandom = Utilities.b;
-            this.a = uv6.d(secureRandom.nextInt(100), 0.1f, 100.0f, 0.2f);
-            this.b = uv6.d(secureRandom.nextInt(100), 0.1f, 100.0f, 0.7f);
-        } else if (i == 3) {
-            SecureRandom secureRandom2 = Utilities.b;
-            this.a = uv6.d(secureRandom2.nextInt(100), 0.1f, 100.0f, 0.6f);
-            this.b = (secureRandom2.nextInt(100) * 0.1f) / 100.0f;
-        } else {
-            SecureRandom secureRandom3 = Utilities.b;
-            this.a = b00.B(secureRandom3.nextInt(100), 100.0f, 0.2f, 0.8f);
-            this.b = secureRandom3.nextInt(100) / 100.0f;
+    @Override
+    public final void run() {
+        au5 au5Var;
+        EGLDisplay eGLDisplay;
+        EGLSurface eGLSurface;
+        byte b = this.a;
+        int i = 0;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                yb5 yb5Var = (yb5) obj;
+                GroupCallMessage groupCallMessage = yb5Var.I;
+                if (groupCallMessage != null) {
+                    yb5Var.a.a(groupCallMessage.isSendDelayed(), true);
+                    yb5Var.b.a(yb5Var.I.isSendError(), true);
+                    return;
+                }
+                return;
+            case 1:
+                ((mc5) obj).requestLayout();
+                return;
+            case 2:
+                ((tc5) obj).h(true);
+                return;
+            case 3:
+                dd5 dd5Var = (dd5) obj;
+                int i2 = dd5.W;
+                ed5 ed5Var = dd5Var.V;
+                bd5 bd5Var = ed5Var.b;
+                if (bd5Var != null) {
+                    if (bd5Var.a.contains(dd5Var) || ed5Var.b.c.contains(dd5Var)) {
+                        ed5Var.b.i(false);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 4:
+                od5 od5Var = (od5) obj;
+                od5Var.Q0 = null;
+                od5Var.setVisibleParticipant(true);
+                return;
+            case 5:
+                ze5 ze5Var = (ze5) obj;
+                ze5Var.E = null;
+                ze5Var.F = null;
+                ze5Var.G = null;
+                ze5Var.H = null;
+                ze5Var.J = null;
+                ze5Var.I = null;
+                ze5Var.K = 0.0d;
+                ze5Var.d0(false, true);
+                ze5Var.d.n(null, null, ze5Var.r, null);
+                ze5Var.f.setAnimation(ze5Var.S);
+                ze5Var.S.H(0);
+                return;
+            case 6:
+                ls2.u(null, 2131749124, e31.b0(((kf5) obj).c), 2131624000, 36);
+                return;
+            case 7:
+                mj3 mj3Var = ((x0a) ((gh5) obj)).f0;
+                if (!mj3Var.x0.canScrollVertically(-1)) {
+                    mj3Var.w0.g1(0, 0);
+                    return;
+                }
+                return;
+            case 8:
+                ((ki5) obj).b.a();
+                return;
+            case 9:
+                cm0 cm0Var = (cm0) obj;
+                Utilities.g.c(new uf4(cm0Var, new ArrayList(((ri5) cm0Var.c).f), ((ri5) cm0Var.c).r, (byte) 25));
+                return;
+            case 10:
+                ((bj4) obj).W();
+                return;
+            case 11:
+                HttpGetFileTask.b((HttpGetFileTask) obj);
+                return;
+            case 12:
+                ((lp5) ((ak) obj).b).e(null);
+                return;
+            case 13:
+                ((ImageReceiver) obj).invalidate();
+                return;
+            case 14:
+                hr5 hr5Var = (hr5) obj;
+                s59 s59Var = hr5Var.p1;
+                if (hr5Var.r1) {
+                    s59Var.getAnimatedDrawable().F(0);
+                    s59Var.setAnimation(hr5Var.s1);
+                    s59Var.d();
+                    return;
+                }
+                return;
+            case 15:
+                bu5 bu5Var = (bu5) obj;
+                au5 au5Var2 = bu5Var.J;
+                int i3 = xrb.d6;
+                int w0 = xrb.w0(null, i3, false);
+                int i4 = au5.E;
+                au5Var2.a(2131231542, 17, w0, true);
+                bu5Var.J.c();
+                au5 au5Var3 = bu5Var.J;
+                au5Var3.b(au5Var3.w, 23, true);
+                bu5Var.J.d();
+                Intro.a(xrb.w0(null, i3, false));
+                return;
+            case 16:
+                long currentTimeMillis = System.currentTimeMillis();
+                bu5 bu5Var2 = (bu5) ((zt5) obj).b;
+                Intro.setPage(bu5Var2.I);
+                Intro.setDate(((float) (currentTimeMillis - bu5Var2.K)) / 1000.0f);
+                Intro.onDrawFrame(0);
+                au5 au5Var4 = bu5Var2.J;
+                if (au5Var4 != null && au5Var4.isAlive() && (eGLDisplay = (au5Var = bu5Var2.J).c) != null && (eGLSurface = au5Var.f) != null) {
+                    try {
+                        au5Var.b.eglSwapBuffers(eGLDisplay, eGLSurface);
+                        return;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                return;
+            case 17:
+                bu5 bu5Var3 = (bu5) ((ou0) obj).c;
+                bu5Var3.presentFragment(new ak6(), true);
+                bu5Var3.N = true;
+                return;
+            case 18:
+                ((au5) obj).finish();
+                Looper myLooper = Looper.myLooper();
+                if (myLooper != null) {
+                    myLooper.quit();
+                    return;
+                }
+                return;
+            case 19:
+                ju5 ju5Var = (ju5) obj;
+                ju5Var.f.e.smoothScrollTo(0, ju5Var.getHeight());
+                return;
+            case 20:
+                ((VideoFrame.I420Buffer) obj).release();
+                return;
+            case 21:
+                sk4 sk4Var = (sk4) obj;
+                wz5 wz5Var = (wz5) sk4Var.c;
+                if (wz5Var == wz5.b) {
+                    sk4Var.a(wz5.a, true);
+                    return;
+                } else if (wz5Var == wz5.c) {
+                    sk4Var.a(wz5.d, true);
+                    return;
+                } else {
+                    return;
+                }
+            case 22:
+                p06 p06Var = ((pf8) obj).Q1;
+                if (p06Var != null) {
+                    p06Var.J0();
+                    return;
+                }
+                return;
+            case 23:
+                ((m01) obj).b();
+                return;
+            case 24:
+                ((w36) obj).a.B0.setVisibility(8);
+                return;
+            case 25:
+                h46 h46Var = (h46) obj;
+                LaunchActivity launchActivity = h46Var.c;
+                launchActivity.O0 = false;
+                boolean z = launchActivity.N0;
+                launchActivity.G();
+                if (z != launchActivity.N0) {
+                    h46Var.requestLayout();
+                    return;
+                }
+                return;
+            case 26:
+                s66 s66Var = ((k66) obj).c;
+                s66Var.r1.presentFragment(q5b.d0(s66Var.f1(), true));
+                return;
+            case 27:
+                i86 i86Var = (i86) obj;
+                v39 v39Var = i86Var.d;
+                if (v39Var != null) {
+                    i86Var.h0(v39Var.getCurrentLink());
+                    return;
+                }
+                return;
+            case 28:
+                DictationAsr.l0((an3) ((cn3) obj).b, false, new Object());
+                return;
+            default:
+                db6 db6Var = (db6) obj;
+                long uptimeMillis = SystemClock.uptimeMillis();
+                ArrayList arrayList = db6Var.a;
+                ArrayList arrayList2 = new ArrayList(arrayList);
+                int size = arrayList2.size();
+                while (i < size) {
+                    Object obj2 = arrayList2.get(i);
+                    i++;
+                    cb6 cb6Var = (cb6) obj2;
+                    if (cb6Var.b && uptimeMillis - cb6Var.c > 5000) {
+                        arrayList.remove(cb6Var);
+                        db6Var.removeView(cb6Var);
+                    }
+                }
+                ub5 ub5Var = db6Var.h;
+                db6Var.removeCallbacks(ub5Var);
+                if (!arrayList.isEmpty()) {
+                    db6Var.postDelayed(ub5Var, 500L);
+                    return;
+                }
+                return;
         }
     }
 }

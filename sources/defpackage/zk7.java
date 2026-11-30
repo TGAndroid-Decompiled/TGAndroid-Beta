@@ -1,67 +1,44 @@
 package defpackage;
-public final class zk7 {
-    public int[] a;
-    public int b;
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof zk7) {
-            zk7 zk7Var = (zk7) obj;
-            int i = zk7Var.b;
-            int i2 = this.b;
-            if (i == i2) {
-                int[] iArr = this.a;
-                int[] iArr2 = zk7Var.a;
-                is5 a = zze.a(0, i2);
-                int i3 = a.a;
-                int i4 = a.b;
-                if (i3 <= i4) {
-                    while (iArr[i3] == iArr2[i3]) {
-                        if (i3 != i4) {
-                            i3++;
-                        } else {
-                            return true;
-                        }
-                    }
-                    return false;
-                }
-                return true;
-            }
-        }
-        return false;
+import android.content.Context;
+public final class zk7 extends d51 {
+    public final byte m0;
+    public final oy0 n0;
+
+    public zk7(oy0 oy0Var, Context context, trb trbVar, byte b) {
+        super(trbVar, context, true);
+        this.m0 = b;
+        this.n0 = oy0Var;
     }
 
-    public final int hashCode() {
-        int[] iArr = this.a;
-        int i = this.b;
-        int i2 = 0;
-        for (int i3 = 0; i3 < i; i3++) {
-            i2 += iArr[i3] * 31;
-        }
-        return i2;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[");
-        int[] iArr = this.a;
-        int i = this.b;
-        int i2 = 0;
-        while (true) {
-            if (i2 < i) {
-                int i3 = iArr[i2];
-                if (i2 == -1) {
-                    sb.append((CharSequence) "...");
-                    break;
+    @Override
+    public final float b(float f, float f2) {
+        byte b = this.m0;
+        boolean z = true;
+        oy0 oy0Var = this.n0;
+        switch (b) {
+            case 0:
+                bl7 bl7Var = (bl7) oy0Var;
+                if (bl7Var.i2 != 0.0f) {
+                    z = false;
                 }
-                if (i2 != 0) {
-                    sb.append((CharSequence) ", ");
+                bl7Var.i2 = f;
+                if (z) {
+                    bl7Var.j2 = new dh2(bl7Var, (byte) 2);
+                    bl7Var.a1(false);
                 }
-                sb.append(i3);
-                i2++;
-            } else {
-                sb.append((CharSequence) "]");
-                break;
-            }
+                return f;
+            default:
+                qfc qfcVar = (qfc) oy0Var;
+                if (qfcVar.n2 != 0.0f) {
+                    z = false;
+                }
+                qfcVar.n2 = f;
+                if (z) {
+                    qfcVar.o2 = new dh2(qfcVar, (byte) 4);
+                    qfcVar.f1(false);
+                }
+                return f;
         }
-        return sb.toString();
     }
 }

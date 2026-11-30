@@ -1,77 +1,38 @@
 package defpackage;
 
-import java.util.List;
-import java.util.Map;
-public final class ei5 extends ji5 {
-    public final byte d;
-    public final long e;
-    public final boolean f;
-    public final boolean g;
-    public final long h;
-    public final boolean i;
-    public final int j;
-    public final long k;
-    public final int l;
-    public final long m;
-    public final long n;
-    public final boolean o;
-    public final boolean p;
-    public final rr3 q;
-    public final op5 r;
-    public final op5 s;
-    public final sp5 t;
-    public final long u;
-    public final di5 v;
-    public final op5 w;
-    public final bi5 x;
+import android.view.View;
+import android.view.ViewGroup;
+public final class ei5 implements ngc {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final View d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
+    public final ViewGroup h;
+    public final Object i;
+    public final Object j;
+    public final Object k;
+    public final Object l;
 
-    public ei5(int i, String str, List list, long j, boolean z, long j2, boolean z2, int i2, long j3, int i3, long j4, long j5, boolean z3, boolean z4, boolean z5, rr3 rr3Var, List list2, List list3, di5 di5Var, Map map, List list4, bi5 bi5Var) {
-        super(str, list, z3);
-        long j6;
-        this.d = i;
-        this.h = j2;
-        this.g = z;
-        this.i = z2;
-        this.j = i2;
-        this.k = j3;
-        this.l = i3;
-        this.m = j4;
-        this.n = j5;
-        this.o = z4;
-        this.p = z5;
-        this.q = rr3Var;
-        this.r = op5.q(list2);
-        this.s = op5.q(list3);
-        this.t = sp5.b(map);
-        this.w = op5.q(list4);
-        this.x = bi5Var;
-        if (!list3.isEmpty()) {
-            zh5 zh5Var = (zh5) ate.b(list3);
-            j6 = zh5Var.e + zh5Var.c;
-            this.u = j6;
-        } else if (!list2.isEmpty()) {
-            bi5 bi5Var2 = (bi5) ate.b(list2);
-            j6 = bi5Var2.e + bi5Var2.c;
-            this.u = j6;
-        } else {
-            this.u = 0L;
-            j6 = 0;
-        }
-        long j7 = -9223372036854775807L;
-        if (j != -9223372036854775807L) {
-            if (j >= 0) {
-                j7 = Math.min(j6, j);
-            } else {
-                j7 = Math.max(0L, j6 + j);
-            }
-        }
-        this.e = j7;
-        this.f = j >= 0;
-        this.v = di5Var;
+    public ei5(Object obj, View view, Object obj2, Object obj3, Object obj4, int i, ViewGroup viewGroup, Object obj5, Object obj6, Object obj7, Object obj8, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = view;
+        this.e = obj2;
+        this.f = obj3;
+        this.g = obj4;
+        this.b = i;
+        this.h = viewGroup;
+        this.i = obj5;
+        this.j = obj6;
+        this.k = obj7;
+        this.l = obj8;
     }
 
     @Override
-    public final Object a(List list) {
-        return this;
+    public final void a(java.lang.Object r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ei5.a(java.lang.Object):void");
     }
 }

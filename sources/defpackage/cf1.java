@@ -22,7 +22,7 @@ public final class cf1 implements RequestDelegate {
             case 0:
                 if (tLObject != null) {
                     final TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults = (TLRPC.TL_channels_adminLogResults) tLObject;
-                    gl.d3(new Runnable() {
+                    hl.d3(new Runnable() {
                         @Override
                         public final void run() {
                             byte b2 = r3;
@@ -57,12 +57,12 @@ public final class cf1 implements RequestDelegate {
                 return;
             case 2:
                 yf1Var.getClass();
-                gl.d3(new a31(yf1Var, tLObject, (byte) 19));
+                hl.d3(new a31(yf1Var, tLObject, (byte) 19));
                 return;
             case 3:
                 if (tLObject != null) {
                     final TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults2 = (TLRPC.TL_channels_adminLogResults) tLObject;
-                    gl.d3(new Runnable() {
+                    hl.d3(new Runnable() {
                         @Override
                         public final void run() {
                             byte b2 = r3;
@@ -82,7 +82,7 @@ public final class cf1 implements RequestDelegate {
                 }
                 return;
             default:
-                gl.d3(new tu0(yf1Var, tL_error, tLObject, (byte) 16));
+                hl.d3(new tu0(yf1Var, tL_error, tLObject, (byte) 16));
                 return;
         }
     }

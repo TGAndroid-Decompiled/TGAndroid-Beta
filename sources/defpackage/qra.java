@@ -1,23 +1,18 @@
 package defpackage;
+public final class qra {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public int j;
+    public final rra k;
 
-import j$.util.DesugarCollections;
-import java.util.List;
-public final class qra extends ora {
-    public final long a;
-    public final long b;
-    public final List c;
-
-    public qra(long j, long j2, List list) {
-        this.a = j;
-        this.b = j2;
-        this.c = DesugarCollections.unmodifiableList(list);
-    }
-
-    @Override
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("SCTE-35 SpliceInsertCommand { programSplicePts=");
-        sb.append(this.a);
-        sb.append(", programSplicePlaybackPositionUs= ");
-        return uv6.p(sb, this.b, " }");
+    public qra(rra rraVar) {
+        this.k = rraVar;
     }
 }

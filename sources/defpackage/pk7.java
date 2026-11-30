@@ -1,87 +1,80 @@
 package defpackage;
+public final class pk7 implements mv3 {
+    public String e;
+    public v5c f;
+    public boolean i;
+    public int k;
+    public int l;
+    public int n;
+    public int o;
+    public int s;
+    public boolean u;
+    public byte d = 0;
+    public final i18 a = new i18(2, new byte[15]);
+    public final ae1 b = new ae1();
+    public final i18 c = new i18();
+    public final rz0 p = new rz0();
+    public int q = -2147483647;
+    public int r = -1;
+    public long t = -1;
+    public boolean j = true;
+    public boolean m = true;
+    public double g = -9.223372036854776E18d;
+    public double h = -9.223372036854776E18d;
 
-import java.io.Serializable;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.NavigableMap;
-import java.util.RandomAccess;
-import java.util.Set;
-import java.util.SortedMap;
-public final class pk7 extends r3 implements Serializable {
-    public final transient Map e;
-    public transient int f;
-    public transient ok7 h;
-
-    public pk7(Map map) {
-        yye.f(map.isEmpty());
-        this.e = map;
+    @Override
+    public final void b(defpackage.i18 r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pk7.b(i18):void");
     }
 
     @Override
-    public final void b() {
-        Map map = this.e;
-        for (Collection collection : map.values()) {
-            collection.clear();
-        }
-        map.clear();
-        this.f = 0;
+    public final void d() {
+        this.d = (byte) 0;
+        this.l = 0;
+        this.a.K(2);
+        this.n = 0;
+        this.o = 0;
+        this.q = -2147483647;
+        this.r = -1;
+        this.s = 0;
+        this.t = -1L;
+        this.u = false;
+        this.i = false;
+        this.m = true;
+        this.j = true;
+        this.g = -9.223372036854776E18d;
+        this.h = -9.223372036854776E18d;
     }
 
     @Override
-    public final Map d() {
-        Map map = this.e;
-        if (map instanceof NavigableMap) {
-            return new g3(this, (NavigableMap) map);
+    public final void g(int i, long j) {
+        this.k = i;
+        if (!this.j && (this.o != 0 || !this.m)) {
+            this.i = true;
         }
-        if (map instanceof SortedMap) {
-            return new j3(this, (SortedMap) map);
+        if (j != -9223372036854775807L) {
+            if (this.i) {
+                this.h = j;
+            } else {
+                this.g = j;
+            }
         }
-        return new e3(this, map, (byte) 0);
     }
 
     @Override
-    public final Set f() {
-        Map map = this.e;
-        if (map instanceof NavigableMap) {
-            return new h3(this, (NavigableMap) map);
-        }
-        if (map instanceof SortedMap) {
-            return new k3(this, (SortedMap) map);
-        }
-        return new f3(this, map);
+    public final void h(r84 r84Var, iac iacVar) {
+        iacVar.a();
+        iacVar.b();
+        this.e = iacVar.e;
+        iacVar.b();
+        this.f = r84Var.e0(iacVar.d, 1);
     }
 
     @Override
-    public final Collection g() {
-        return super.g();
+    public final void e() {
     }
 
     @Override
-    public final Iterator h() {
-        return new b3(this, (byte) 1);
-    }
-
-    @Override
-    public final Collection i(Object obj) {
-        Collection collection = (Collection) this.e.get(obj);
-        if (collection == null) {
-            collection = m();
-        }
-        List list = (List) collection;
-        if (list instanceof RandomAccess) {
-            return new m3(this, obj, list, (m3) null);
-        }
-        return new m3(this, obj, list, (m3) null);
-    }
-
-    @Override
-    public final int l() {
-        return this.f;
-    }
-
-    public final Collection m() {
-        return (List) this.h.get();
+    public final void f() {
     }
 }

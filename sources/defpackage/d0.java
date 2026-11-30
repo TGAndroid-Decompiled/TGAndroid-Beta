@@ -7,7 +7,7 @@ import org.telegram.tgnet.tl.TL_aicompose;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.b;
 import org.telegram.ui.Wallet.c;
-public final class d0 implements zec {
+public final class d0 implements ggc {
     public final byte a;
     public final int b;
     public final Object c;
@@ -38,83 +38,83 @@ public final class d0 implements zec {
                 return;
             default:
                 ArrayList arrayList = (ArrayList) obj;
-                ccc cccVar = (ccc) obj2;
-                otc otcVar = (otc) ((bn0) obj3).c;
+                jdc jdcVar = (jdc) obj2;
+                zuc zucVar = (zuc) ((bn0) obj3).c;
                 if (i == 0) {
-                    cccVar.V();
-                    b bVar = otcVar.G0;
+                    jdcVar.V();
+                    b bVar = zucVar.L0;
                     if (bVar != null && !bVar.c.isEmpty()) {
                         z = true;
                     } else {
                         z = false;
                     }
                     if (z) {
-                        for (int i2 = 0; i2 < otcVar.G0.c.size(); i2++) {
-                            arrayList.add(a5c.i((TL_wallet.walletTransaction) otcVar.G0.c.get(i2), otcVar.G0.a));
+                        for (int i2 = 0; i2 < zucVar.L0.c.size(); i2++) {
+                            arrayList.add(h6c.i((TL_wallet.walletTransaction) zucVar.L0.c.get(i2), zucVar.L0.a));
                         }
                     }
-                    b bVar2 = otcVar.G0;
-                    if (bVar2 != null && (bVar2.k || !bVar2.h)) {
-                        arrayList.add(tac.q(-1, 37));
-                        arrayList.add(tac.q(-2, 37));
-                        arrayList.add(tac.q(-3, 37));
+                    b bVar2 = zucVar.L0;
+                    if (bVar2 != null && (bVar2.l || !bVar2.i)) {
+                        arrayList.add(acc.q(-1, 37));
+                        arrayList.add(acc.q(-2, 37));
+                        arrayList.add(acc.q(-3, 37));
                     }
-                    cccVar.U();
+                    jdcVar.U();
                     if (z) {
-                        long f = otcVar.getMessagesController().l4.x0.f();
+                        long f = zucVar.getMessagesController().l4.x0.f();
                         if (f > 0) {
-                            arrayList.add(tac.C(sc6.V(null, null, 2131742740, c.w(f, false))));
+                            arrayList.add(acc.C(xd6.V(null, null, 2131742740, c.w(f, false))));
                             return;
                         }
                         return;
                     }
                     return;
                 }
-                u35 u35Var = otcVar.H0;
-                if (u35Var != null) {
-                    ArrayList arrayList2 = u35Var.a;
+                p45 p45Var = zucVar.M0;
+                if (p45Var != null) {
+                    ArrayList arrayList2 = p45Var.a;
                     int size = arrayList2.size();
                     int i3 = 0;
                     while (i3 < size) {
                         Object obj4 = arrayList2.get(i3);
                         i3++;
                         TL_wallet.nftItem nftitem = (TL_wallet.nftItem) obj4;
-                        if (otcVar.l0.isEmpty() || ((str = nftitem.name) != null && str.toLowerCase(Locale.ROOT).contains(otcVar.l0))) {
+                        if (zucVar.q0.isEmpty() || ((str = nftitem.name) != null && str.toLowerCase(Locale.ROOT).contains(zucVar.q0))) {
                             if (nftitem.gift != null) {
-                                tvc tvcVar = otcVar.k0;
-                                int i4 = gvc.b;
-                                tac K = tac.K(gvc.class);
+                                dxc dxcVar = zucVar.p0;
+                                int i4 = qwc.b;
+                                acc K = acc.K(qwc.class);
                                 K.v = 1;
                                 K.H = nftitem;
-                                K.I = tvcVar;
+                                K.I = dxcVar;
                                 arrayList.add(K);
                             } else {
-                                int i5 = xl2.b;
-                                tac K2 = tac.K(xl2.class);
+                                int i5 = yl2.b;
+                                acc K2 = acc.K(yl2.class);
                                 K2.H = nftitem;
                                 K2.v = 1;
                                 arrayList.add(K2);
                             }
                         }
                     }
-                    if (arrayList.isEmpty() && !otcVar.l0.isEmpty()) {
-                        u35 u35Var2 = otcVar.H0;
-                        if (!u35Var2.i && u35Var2.g) {
-                            arrayList.add(tac.r(sc6.M0(2131747890, null)));
+                    if (arrayList.isEmpty() && !zucVar.q0.isEmpty()) {
+                        p45 p45Var2 = zucVar.M0;
+                        if (!p45Var2.i && p45Var2.g) {
+                            arrayList.add(acc.r(xd6.M0(2131747890, null)));
                         }
                     }
-                    u35 u35Var3 = otcVar.H0;
-                    if (u35Var3.i) {
+                    p45 p45Var3 = zucVar.M0;
+                    if (p45Var3.i) {
                         for (int i6 = 0; i6 < 3; i6++) {
-                            int i7 = zl2.b;
-                            tac K3 = tac.K(zl2.class);
+                            int i7 = am2.b;
+                            acc K3 = acc.K(am2.class);
                             K3.v = 1;
                             K3.d = (-1) - i6;
                             arrayList.add(K3);
                         }
                         return;
-                    } else if (u35Var3.m != null) {
-                        arrayList.add(tac.e(-10001, sc6.M0(2131745771, null)));
+                    } else if (p45Var3.m != null) {
+                        arrayList.add(acc.e(-10001, xd6.M0(2131745771, null)));
                         return;
                     } else {
                         return;

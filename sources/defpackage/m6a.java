@@ -1,83 +1,21 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class m6a extends wkc {
-    public boolean x0;
-    public final r6a y0;
-    public final r6a z0;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class m6a extends ReplacementSpan {
+    public final byte a;
 
-    public m6a(r6a r6aVar, Context context) {
-        super(context);
-        this.z0 = r6aVar;
-        this.y0 = r6aVar;
-    }
-
-    public final boolean A(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            this.x0 = true;
-        }
-        if (this.x0 && this.y0.y <= 0) {
-            try {
-                return super.onInterceptTouchEvent(motionEvent);
-            } catch (Exception unused) {
-            }
-        }
-        return false;
-    }
-
-    public final boolean B(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            this.x0 = true;
-        }
-        if (this.x0 && this.y0.y <= 0) {
-            return super.onTouchEvent(motionEvent);
-        }
-        return false;
+    public m6a(int i) {
+        this.a = i;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        float currentTopOffset;
-        float y = motionEvent.getY();
-        currentTopOffset = this.z0.getCurrentTopOffset();
-        if (y < currentTopOffset && motionEvent.getAction() == 0) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return hl.M(this.a);
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        float currentTopOffset;
-        float currentTopOffset2;
-        float y = motionEvent.getY();
-        r6a r6aVar = this.z0;
-        currentTopOffset = r6aVar.getCurrentTopOffset();
-        if (y >= currentTopOffset) {
-            currentTopOffset2 = r6aVar.getCurrentTopOffset();
-            if (Math.abs(currentTopOffset2 - r6aVar.d) > gl.M(1.0f)) {
-                return false;
-            }
-            return A(motionEvent);
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        float currentTopOffset;
-        float currentTopOffset2;
-        float y = motionEvent.getY();
-        r6a r6aVar = this.z0;
-        currentTopOffset = r6aVar.getCurrentTopOffset();
-        if (y >= currentTopOffset) {
-            currentTopOffset2 = r6aVar.getCurrentTopOffset();
-            if (Math.abs(currentTopOffset2 - r6aVar.d) > gl.M(1.0f)) {
-                return false;
-            }
-            return B(motionEvent);
-        }
-        return false;
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

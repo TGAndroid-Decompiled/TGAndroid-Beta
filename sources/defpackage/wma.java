@@ -1,22 +1,35 @@
 package defpackage;
 
-import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
-import java.util.ArrayList;
-public final class wma implements Runnable {
-    public final byte a;
-    public final ArrayList b;
-    public final cg9 c;
-    public final ShortcutInfoCompatSaverImpl d;
+import android.content.Context;
+public final class wma extends vma {
+    public final xma H;
 
-    public wma(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, ArrayList arrayList, cg9 cg9Var, byte b) {
-        this.a = b;
-        this.d = shortcutInfoCompatSaverImpl;
-        this.b = arrayList;
-        this.c = cg9Var;
+    public wma(xma xmaVar, Context context, int i) {
+        super(xmaVar.e, context, i, false);
+        this.H = xmaVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wma.run():void");
+    public final void f() {
+        boolean z;
+        super.f();
+        xma xmaVar = this.H;
+        yma ymaVar = xmaVar.e;
+        int i = xmaVar.a;
+        int[] iArr = yma.t2;
+        tla P = ymaVar.P(i);
+        if (P != null && P.n.getVisibility() == 0) {
+            xmaVar.d.f();
+        }
+        if (P != null) {
+            pka pkaVar = P.w;
+            s9b s9bVar = this.s;
+            if (s9bVar != null && (s9bVar.k() || (ymaVar.d0() && this.s.g() > 0))) {
+                z = true;
+            } else {
+                z = false;
+            }
+            pkaVar.e(z, true);
+        }
     }
 }

@@ -83,11 +83,11 @@ public class qk1 {
                 Matcher matcher = compile.matcher(optJSONObject.getString(pk1Var2.c));
                 if (matcher.matches()) {
                     if (!TextUtils.isEmpty(matcher.group(1))) {
-                        pk1Var2.g = b3f.d("statisticChartLine_" + matcher.group(1).toLowerCase());
+                        pk1Var2.g = w4f.d("statisticChartLine_" + matcher.group(1).toLowerCase());
                     }
                     int parseColor = Color.parseColor(matcher.group(2));
                     pk1Var2.h = parseColor;
-                    pk1Var2.i = en2.f(0.85f, -1, parseColor);
+                    pk1Var2.i = fn2.f(0.85f, -1, parseColor);
                 }
             }
             if (optJSONObject2 != null) {
@@ -205,7 +205,7 @@ public class qk1 {
             if (((pk1) this.d.get(i2)).f < this.f) {
                 this.f = ((pk1) this.d.get(i2)).f;
             }
-            ((pk1) this.d.get(i2)).b = new vn4(((pk1) this.d.get(i2)).a);
+            ((pk1) this.d.get(i2)).b = new ao4(((pk1) this.d.get(i2)).a);
         }
         long j3 = this.k;
         this.c = new String[((int) ((j2 - j) / j3)) + 10];

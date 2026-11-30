@@ -1,41 +1,18 @@
 package defpackage;
-public final class k75 extends yo {
-    public final ha5 c;
 
-    public k75(ha5 ha5Var) {
-        this.c = ha5Var;
+import android.content.Context;
+import android.view.View;
+import android.widget.ScrollView;
+public final class k75 extends ScrollView {
+    public final short a;
+
+    public k75(Context context, int i) {
+        super(context);
+        this.a = i;
     }
 
     @Override
-    public final int i(int i) {
-        int i2;
-        ca5 ca5Var;
-        int i3;
-        int i4;
-        int i5;
-        if (ha5.u5) {
-            i2 = 6;
-        } else {
-            i2 = 2;
-        }
-        if (!ha5.v5 && i >= (i3 = (ca5Var = this.c.I1).H) && i < (i4 = ca5Var.I)) {
-            int i6 = i4 - i3;
-            if (i == i4 - 1 && (ha5.u5 || i6 % 2 != 0)) {
-                i5 = 2;
-            } else {
-                i5 = 1;
-            }
-            if (ha5.u5) {
-                if (i6 == 1) {
-                    return 6;
-                }
-                if (i6 != 2) {
-                    return 2;
-                }
-                return 3;
-            }
-            return i5;
-        }
-        return i2;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), hl.M(this.a)), Integer.MIN_VALUE));
     }
 }

@@ -1,35 +1,50 @@
 package defpackage;
-public final class xwe extends p9e {
-    private static final xwe zzb;
-    private int zzd;
-    private int zzf;
-    private nae zze = cie.e;
-    private String zzg = "";
+public final class xwe implements k3f {
+    public static final xwe b = new xwe((byte) 0);
+    public final byte a;
 
-    static {
-        xwe xweVar = new xwe();
-        zzb = xweVar;
-        p9e.k(xwe.class, xweVar);
+    public xwe(byte b2) {
+        this.a = b2;
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new r7e(zzb);
-                }
-                return new xwe();
-            }
-            return new iie(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001a\u0002င\u0000\u0003ဈ\u0001", new Object[]{"zzd", "zze", "zzf", "zzg"});
+    public final boolean zza(Class cls) {
+        switch (this.a) {
+            case 0:
+                return uwe.class.isAssignableFrom(cls);
+            default:
+                return false;
         }
-        return (byte) 1;
+    }
+
+    @Override
+    public final y5f zzb(Class cls) {
+        String str;
+        String str2;
+        switch (this.a) {
+            case 0:
+                if (!uwe.class.isAssignableFrom(cls)) {
+                    String name = cls.getName();
+                    if (name.length() != 0) {
+                        str2 = "Unsupported message type: ".concat(name);
+                    } else {
+                        str2 = new String("Unsupported message type: ");
+                    }
+                    throw new IllegalArgumentException(str2);
+                }
+                try {
+                    return (y5f) uwe.f(cls.asSubclass(uwe.class)).d(3);
+                } catch (Exception e) {
+                    String name2 = cls.getName();
+                    if (name2.length() != 0) {
+                        str = "Unable to get message info for ".concat(name2);
+                    } else {
+                        str = new String("Unable to get message info for ");
+                    }
+                    throw new RuntimeException(str, e);
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
+        }
     }
 }

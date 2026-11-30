@@ -1,24 +1,6 @@
 package defpackage;
-
-import android.media.AudioAttributes;
-public abstract class qp7 {
-    public static AudioAttributes a(AudioAttributes.Builder builder) {
-        return builder.build();
-    }
-
-    public static AudioAttributes.Builder b() {
-        return new AudioAttributes.Builder();
-    }
-
-    public static AudioAttributes.Builder c(AudioAttributes.Builder builder, int i) {
-        return builder.setContentType(i);
-    }
-
-    public static AudioAttributes.Builder d(AudioAttributes.Builder builder, int i) {
-        return builder.setLegacyStreamType(i);
-    }
-
-    public static AudioAttributes.Builder e(AudioAttributes.Builder builder, int i) {
-        return builder.setUsage(i);
+public final class qp7 extends qw4 {
+    public qp7(CharSequence charSequence) {
+        super(charSequence, "android.credentials.GetCredentialException.TYPE_NO_CREDENTIAL");
     }
 }

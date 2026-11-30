@@ -1,304 +1,220 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.util.SparseArray;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-public final class qeb extends jpa {
-    public float g0;
-    public float h0;
-    public float i0;
-    public final float[] j0;
-    final Path k0;
-    public final RectF l0;
-    public final RectF m0;
-    public final RectF n0;
-    public final RectF o0;
-    public final RectF p0;
-    public final SparseArray q0;
-    public final e r0;
-    public final cfb s0;
+import android.app.Activity;
+import android.os.Build;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.messenger.camera.CameraController;
+public final class qeb implements h99 {
+    public final qfb a;
 
-    public qeb(cfb cfbVar, Context context, e eVar) {
-        super(context, null);
-        this.s0 = cfbVar;
-        this.r0 = eVar;
-        this.j0 = new float[8];
-        this.k0 = new Path();
-        this.l0 = new RectF();
-        this.m0 = new RectF();
-        this.n0 = new RectF();
-        this.o0 = new RectF();
-        this.p0 = new RectF();
-        this.q0 = new SparseArray();
+    public qeb(qfb qfbVar) {
+        this.a = qfbVar;
     }
 
-    @Override
-    public final void dispatchDraw(android.graphics.Canvas r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qeb.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final boolean dispatchKeyEventPreIme(KeyEvent keyEvent) {
-        int keyCode = keyEvent.getKeyCode();
-        cfb cfbVar = this.s0;
-        if (keyCode != 24 && keyEvent.getKeyCode() != 25) {
-            if (keyEvent.getKeyCode() == 4 && keyEvent.getAction() == 1) {
-                cfbVar.p();
-                return true;
-            }
-            return super.dispatchKeyEventPreIme(keyEvent);
+    public final void a() {
+        zbb a;
+        qfb qfbVar = this.a;
+        ArrayList<zbb> content = qfbVar.B0.getContent();
+        int i = 0;
+        if (content.size() == 1) {
+            a = content.get(0);
+            qfbVar.L1 = a;
+        } else {
+            a = zbb.a(qfbVar.B0.getLayout(), qfbVar.B0.getContent());
+            qfbVar.L1 = a;
         }
-        cfbVar.r(keyEvent);
-        return true;
+        if (a != null && a.K) {
+            i = 1;
+        }
+        qfbVar.P1 = i;
+        neb nebVar = qfbVar.R0;
+        if (nebVar != null) {
+            nebVar.a(i);
+        }
+        wdb.a(qfbVar.c, qfbVar.L1);
+        qfbVar.J(1, true);
     }
 
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+    public final void b() {
+        ArrayList arrayList;
+        qfb qfbVar = this.a;
+        veb vebVar = qfbVar.C0;
+        if (vebVar != null && !qfbVar.T1 && !qfbVar.Q1 && vebVar.isInited()) {
+            qfb qfbVar2 = this.a;
+            if (qfbVar2.g0 == 0) {
+                ni5 ni5Var = qfbVar2.n1;
+                if (ni5Var != null) {
+                    ni5Var.f(true);
+                }
+                if (this.a.q0() && (arrayList = this.a.v2) != null && !arrayList.isEmpty()) {
+                    qfb qfbVar3 = this.a;
+                    a.b.getSharedPreferences("camera", 0).edit().putString("flashMode", (String) qfbVar3.v2.get(qfbVar3.u2)).commit();
+                }
+                this.a.C0.switchCamera();
+                ef7.e1().edit().putBoolean("stories_camera", this.a.C0.isFrontface()).apply();
+                boolean q0 = this.a.q0();
+                sl4 sl4Var = this.a.s;
+                if (q0) {
+                    sl4Var.c(null);
+                } else {
+                    sl4Var.d();
+                }
+            }
+        }
+    }
+
+    public final void c() {
         boolean z;
+        qfb qfbVar = this.a;
+        if (qfbVar.g0 == 0 && !qfbVar.Q1 && !qfbVar.R1) {
+            Activity activity = qfbVar.b;
+            if (activity != null) {
+                boolean z2 = false;
+                if (Build.VERSION.SDK_INT >= 33) {
+                    if (activity.checkSelfPermission("android.permission.READ_MEDIA_IMAGES") != 0 || activity.checkSelfPermission("android.permission.READ_MEDIA_VIDEO") != 0) {
+                        z2 = true;
+                    }
+                    if (z2) {
+                        activity.requestPermissions(new String[]{"android.permission.READ_MEDIA_IMAGES", "android.permission.READ_MEDIA_VIDEO"}, 114);
+                    }
+                } else {
+                    if (activity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") != 0) {
+                        z2 = true;
+                    }
+                    if (z2) {
+                        activity.requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, 114);
+                    }
+                }
+                z = !z2;
+            } else {
+                z = true;
+            }
+            if (z) {
+                qfbVar.d(true);
+            }
+        }
+    }
+
+    public final void d() {
+        veb vebVar;
+        qfb qfbVar = this.a;
+        if (!qfbVar.Q1 && !qfbVar.T1 && qfbVar.g0 == 0 && (vebVar = qfbVar.C0) != null && vebVar.isInited()) {
+            qfbVar.X0.f(true);
+            File file = qfbVar.H1;
+            if (file != null) {
+                try {
+                    file.delete();
+                } catch (Exception unused) {
+                }
+                qfbVar.H1 = null;
+            }
+            jc1 jc1Var = qfbVar.D0;
+            if (jc1Var != null) {
+                jc1Var.g(true);
+            }
+            qfbVar.H1 = zbb.w(qfbVar.c, "jpg");
+            qfbVar.Q1 = true;
+            qfbVar.n();
+            qfbVar.d2 = false;
+            if (qfbVar.C0.isFrontface() && qfbVar.u2 == 1) {
+                qfbVar.o();
+            }
+            if (qfbVar.q0()) {
+                sl4 sl4Var = qfbVar.s;
+                hl9 hl9Var = new hl9(this, (byte) 18);
+                sl4Var.h(sl4Var.p);
+                sl4Var.e(1.0f, 320L, new nl4(sl4Var, hl9Var, (byte) 0));
+                return;
+            }
+            h(null);
+        }
+    }
+
+    public final void e(boolean z) {
+        long j;
+        qfb qfbVar = this.a;
+        if (!qfbVar.S1 && qfbVar.R1) {
+            qfbVar.S1 = true;
+            oeb oebVar = new oeb(this, (byte) 0);
+            if (z) {
+                j = 0;
+            } else {
+                j = 400;
+            }
+            hl.e3(oebVar, j);
+        }
+    }
+
+    public final void f(Runnable runnable, boolean z) {
+        veb vebVar;
+        qfb qfbVar = this.a;
+        if (!qfbVar.R1 && !qfbVar.S1 && !qfbVar.T1 && qfbVar.g0 == 0 && (vebVar = qfbVar.C0) != null && vebVar.getCameraSession() != null) {
+            ni5 ni5Var = qfbVar.m1;
+            if (ni5Var != null) {
+                ni5Var.f(true);
+            }
+            ni5 ni5Var2 = qfbVar.n1;
+            if (ni5Var2 != null) {
+                ni5Var2.f(true);
+            }
+            qfbVar.X0.f(true);
+            qfbVar.R1 = true;
+            jc1 jc1Var = qfbVar.D0;
+            if (jc1Var != null) {
+                jc1Var.g(true);
+            }
+            File file = qfbVar.H1;
+            if (file != null) {
+                try {
+                    file.delete();
+                } catch (Exception unused) {
+                }
+                qfbVar.H1 = null;
+            }
+            qfbVar.H1 = zbb.w(qfbVar.c, "mp4");
+            qfbVar.n();
+            qfbVar.d2 = false;
+            if (qfbVar.C0.isFrontface() && qfbVar.u2 == 1) {
+                qfbVar.o();
+            }
+            if (qfbVar.q0()) {
+                qfbVar.s.c(new peb(this, z, runnable));
+            } else {
+                g(runnable, z);
+            }
+        }
+    }
+
+    public final void g(Runnable runnable, boolean z) {
         boolean z2;
-        boolean z3;
-        boolean z4;
-        float floatValue;
-        int i;
-        seb sebVar;
-        int i2;
-        q69 q69Var;
-        cfb cfbVar = this.s0;
-        float[] fArr = cfbVar.p0;
-        m88 currentPeerView = cfbVar.o0.getCurrentPeerView();
-        if (currentPeerView != null) {
-            w78 w78Var = currentPeerView.u0;
-            if (w78Var.W.w()) {
-                float x = currentPeerView.getX();
-                float y = ((View) currentPeerView.getParent()).getY() + currentPeerView.getY();
-                motionEvent.offsetLocation(-x, -y);
-                if (!w78Var.W.m(currentPeerView.getContext()).onTouchEvent(motionEvent)) {
-                    motionEvent.offsetLocation(x, y);
+        qfb qfbVar = this.a;
+        if (qfbVar.C0 != null) {
+            CameraController.getInstance().recordVideo(qfbVar.C0.getCameraSessionObject(), qfbVar.H1, false, new bna(this, (byte) 20), new peb(this, runnable, z), qfbVar.C0, true);
+            boolean z3 = true;
+            if (qfbVar.P1 != 1) {
+                qfbVar.P1 = 1;
+                qfbVar.J0.a(false, true);
+                if (qfbVar.P1 == 1) {
+                    z2 = true;
+                } else {
+                    z2 = false;
                 }
-                return true;
-            }
-        }
-        float f = 0.0f;
-        if (cfbVar.p1 && currentPeerView != null && (q69Var = currentPeerView.b3) != null) {
-            float f2 = 0.0f;
-            for (View view = currentPeerView; view != null && (view.getParent() instanceof View); view = (View) view.getParent()) {
-                f += view.getX();
-                f2 += view.getY();
-            }
-            if (currentPeerView.b3.getReactionsWindow() != null && currentPeerView.b3.getReactionsWindow().c != null) {
-                motionEvent.offsetLocation(-f, (-f2) - currentPeerView.b3.getReactionsWindow().c.getTranslationY());
-                currentPeerView.b3.getReactionsWindow().c.dispatchTouchEvent(motionEvent);
-                return true;
-            }
-            Rect rect = gl.Q;
-            q69Var.getHitRect(rect);
-            rect.offset((int) f, (int) f2);
-            if (motionEvent.getAction() == 0 && !rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                currentPeerView.W0(false);
-                return true;
-            }
-            motionEvent.offsetLocation(-rect.left, -rect.top);
-            q69Var.dispatchTouchEvent(motionEvent);
-            return true;
-        }
-        if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
-            z = false;
-        } else {
-            cfbVar.k0 = false;
-            gl.r(cfbVar.b1);
-            float f3 = cfbVar.Y;
-            if (f3 != 0.0f) {
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(f3, 0.0f);
-                cfbVar.H = ofFloat;
-                ofFloat.addUpdateListener(new neb(this, (byte) 0));
-                cfbVar.H.addListener(new oeb(this, (byte) 0));
-                cfbVar.H.setDuration(250L);
-                cfbVar.H.setInterpolator(t43.f);
-                cfbVar.H.start();
-            }
-            if (cfbVar.W >= 0.3f) {
-                cfbVar.o(true);
-            }
-            cfbVar.O(false);
-            cfbVar.P(false);
-            z = true;
-        }
-        if (motionEvent.getAction() == 0) {
-            cfbVar.b0 = false;
-            if (currentPeerView != null) {
-                b6 b6Var = currentPeerView.i0;
-                pcb pcbVar = currentPeerView.m0;
-                s78 s78Var = currentPeerView.M0;
-                jh5 jh5Var = currentPeerView.p0;
-                if (jh5Var != null && jh5Var.W && pcbVar != null) {
-                    if (!jh5Var.D0.contains(motionEvent.getX() - (currentPeerView.p0.getX() + (s78Var.getX() + currentPeerView.getX())), motionEvent.getY() - (currentPeerView.p0.getY() + (s78Var.getY() + currentPeerView.getY()))) && !currentPeerView.z0(pcbVar, motionEvent)) {
-                        currentPeerView.p0.f(true);
-                    }
+                qfbVar.i0(z2, true);
+                qfbVar.R0.a(qfbVar.P1);
+                i99 i99Var = qfbVar.P0;
+                if (qfbVar.P1 != 1) {
+                    z3 = false;
                 }
-                jh5 jh5Var2 = currentPeerView.q0;
-                if (jh5Var2 != null && jh5Var2.W && b6Var != null && !jh5Var2.D0.contains(motionEvent.getX() - (currentPeerView.q0.getX() + (s78Var.getX() + currentPeerView.getX())), motionEvent.getY() - (currentPeerView.q0.getY() + (s78Var.getY() + currentPeerView.getY()))) && !currentPeerView.z0(b6Var, motionEvent)) {
-                    currentPeerView.q0.f(true);
-                }
-            }
-            cfbVar.o0.onTouchEvent(MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0));
-        }
-        if (!cfbVar.y && !cfbVar.H0 && !cfbVar.I0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        int i3 = (cfbVar.f0 > 0.0f ? 1 : (cfbVar.f0 == 0.0f ? 0 : -1));
-        SparseArray sparseArray = this.q0;
-        if (i3 == 0 && !cfbVar.k0 && cfbVar.o0.G0 == 1 && motionEvent.getAction() == 2 && z2 && (((((Float) sparseArray.get(motionEvent.getPointerId(0), Float.valueOf(0.0f))).floatValue() - motionEvent.getX(0)) != 0.0f && (((i2 = (sebVar = cfbVar.o0).J0) == 0 && sebVar.L0 == 0.0f && floatValue < 0.0f) || (i2 == sebVar.getAdapter().b() - 1 && sebVar.L0 == 0.0f && i > 0))) || cfbVar.Y != 0.0f)) {
-            float f4 = cfbVar.Y;
-            if (f4 == 0.0f) {
-                cfbVar.Z = -floatValue;
-            }
-            if ((floatValue < 0.0f && cfbVar.Z > 0.0f) || (i > 0 && cfbVar.Z < 0.0f)) {
-                floatValue *= 0.2f;
-            }
-            cfbVar.Y = f4 - floatValue;
-            cfbVar.V();
-            float f5 = cfbVar.Y;
-            if ((f5 > 0.0f && cfbVar.Z < 0.0f) || (f5 < 0.0f && cfbVar.Z > 0.0f)) {
-                cfbVar.Y = 0.0f;
-            }
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        if (currentPeerView != null && cfbVar.f0 == 0.0f && !cfbVar.k0 && !cfbVar.L0 && !cfbVar.I0 && cfbVar.o0.G0 != 1) {
-            gl.q1(currentPeerView.M0, this, fArr);
-            motionEvent.offsetLocation(-fArr[0], -fArr[1]);
-            m88 currentPeerView2 = cfbVar.o0.getCurrentPeerView();
-            currentPeerView2.H2.b(motionEvent, currentPeerView2.M0, null, null, 0);
-            motionEvent.offsetLocation(fArr[0], fArr[1]);
-        }
-        if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
-            for (int i4 = 0; i4 < motionEvent.getPointerCount(); i4++) {
-                sparseArray.put(motionEvent.getPointerId(i4), Float.valueOf(motionEvent.getX(i4)));
-            }
-        } else {
-            sparseArray.clear();
-        }
-        if (!z3) {
-            boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
-            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                if (cfbVar.f0 != 0.0f && !cfbVar.g1 && cfbVar.q0 < gl.M(20.0f)) {
-                    if (cfbVar.x.f > 0.5f) {
-                        z4 = true;
-                    } else {
-                        z4 = false;
-                    }
-                    cfbVar.k(z4);
-                }
-                m88 w = cfbVar.w();
-                if (w != null) {
-                    w.u0.w0 = false;
-                }
-            }
-            if (z && !cfbVar.b0) {
-                cfbVar.i();
-            }
-            if (!dispatchTouchEvent && (!cfb.x1 || !cfbVar.r0)) {
-                return false;
+                i99Var.o0 = -1.0f;
+                i99Var.p0 = z3;
+                i99Var.invalidate();
             }
         }
-        return true;
     }
 
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.s0.z0) {
-            return false;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        cfb cfbVar = this.s0;
-        if (cfbVar.b && !cfbVar.c) {
-            e eVar = this.r0;
-            gl.W2(eVar.getParentActivity(), eVar.getClassGuid());
-        }
-        setTag(2131296353, new peb(this));
-        ep7.f(cfbVar.h).b(cfbVar, ep7.A5);
-        ep7.f(cfbVar.h).b(cfbVar, ep7.y5);
-        ep7.f(cfbVar.h).b(cfbVar, ep7.d1);
-        ep7.f(cfbVar.h).b(cfbVar, ep7.c1);
-        ep7.f(cfbVar.h).b(cfbVar, ep7.z5);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        setTag(2131296353, null);
-        cfb cfbVar = this.s0;
-        ep7.f(cfbVar.h).n(cfbVar, ep7.A5);
-        ep7.f(cfbVar.h).n(cfbVar, ep7.y5);
-        ep7.f(cfbVar.h).n(cfbVar, ep7.d1);
-        ep7.f(cfbVar.h).n(cfbVar, ep7.c1);
-        ep7.f(cfbVar.h).n(cfbVar, ep7.z5);
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(android.view.MotionEvent r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qeb.onInterceptTouchEvent(android.view.MotionEvent):boolean");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        cfb cfbVar = this.s0;
-        ((FrameLayout.LayoutParams) cfbVar.d1.getLayoutParams()).topMargin = gl.m - gl.M(2.0f);
-        cfbVar.d1.getLayoutParams().height = gl.M(2.0f);
-        super.onMeasure(i, i2);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        a78 a78Var;
-        int action = motionEvent.getAction();
-        cfb cfbVar = this.s0;
-        if (action == 1 || motionEvent.getAction() == 3) {
-            cfbVar.k0 = false;
-            cfbVar.O(false);
-            if (cfbVar.W >= 1.0f) {
-                cfbVar.o(true);
-            } else if (!cfbVar.H0) {
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(cfbVar.X, 0.0f);
-                cfbVar.H = ofFloat;
-                ofFloat.addUpdateListener(new neb(this, (byte) 1));
-                cfbVar.H.addListener(new oeb(this, (byte) 1));
-                cfbVar.H.setDuration(150L);
-                cfbVar.H.setInterpolator(t43.f);
-                cfbVar.H.start();
-            }
-            m88 w = cfbVar.w();
-            if (w != null && (a78Var = w.v0) != null) {
-                a78Var.setAllowTouches(true);
-            }
-        }
-        if (!cfbVar.k0 && !cfbVar.y && cfbVar.a0 == 0.0f && ((cfbVar.f0 == 0.0f || (!cfbVar.g0 && !cfbVar.h0)) && !cfbVar.j1)) {
-            return false;
-        }
-        cfbVar.j0.onTouchEvent(motionEvent);
-        return true;
-    }
-
-    @Override
-    public final void requestDisallowInterceptTouchEvent(boolean z) {
-        super.requestDisallowInterceptTouchEvent(z);
-        this.s0.g0 = false;
+    public final void h(defpackage.ngc r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qeb.h(ngc):void");
     }
 }

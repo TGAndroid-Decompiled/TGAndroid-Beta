@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class zv0 implements gfc {
+public final class zv0 implements ngc {
     public final byte a;
     public final xw0 b;
 
@@ -30,7 +30,7 @@ public final class zv0 implements gfc {
                 }
                 return;
             default:
-                gl.d3(new z20(xw0Var, (TLRPC.UserFull) obj, (byte) 20));
+                hl.d3(new z20(xw0Var, (TLRPC.UserFull) obj, (byte) 20));
                 return;
         }
     }

@@ -1,18 +1,60 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-public final class lkd implements sg9 {
-    public final byte a;
-    public final Status b;
-
-    public lkd(Status status, byte b) {
-        this.a = b;
-        this.b = status;
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public abstract class lkd extends Binder implements IInterface {
+    @Override
+    public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i > 16777215) {
+            if (super.onTransact(i, parcel, parcel2, i2)) {
+                return true;
+            }
+        } else {
+            parcel.enforceInterface(getInterfaceDescriptor());
+        }
+        wwd wwdVar = (wwd) this;
+        if (i != 1) {
+            boolean z = false;
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        if (i != 5) {
+                            return false;
+                        }
+                        String stringFlagValue = wwdVar.getStringFlagValue(parcel.readString(), parcel.readString(), parcel.readInt());
+                        parcel2.writeNoException();
+                        parcel2.writeString(stringFlagValue);
+                        return true;
+                    }
+                    long longFlagValue = wwdVar.getLongFlagValue(parcel.readString(), parcel.readLong(), parcel.readInt());
+                    parcel2.writeNoException();
+                    parcel2.writeLong(longFlagValue);
+                    return true;
+                }
+                int intFlagValue = wwdVar.getIntFlagValue(parcel.readString(), parcel.readInt(), parcel.readInt());
+                parcel2.writeNoException();
+                parcel2.writeInt(intFlagValue);
+                return true;
+            }
+            String readString = parcel.readString();
+            int i3 = upd.a;
+            if (parcel.readInt() != 0) {
+                z = true;
+            }
+            boolean booleanFlagValue = wwdVar.getBooleanFlagValue(readString, z, parcel.readInt());
+            parcel2.writeNoException();
+            parcel2.writeInt(booleanFlagValue ? 1 : 0);
+            return true;
+        }
+        wwdVar.init(eu7.T(parcel.readStrongBinder()));
+        parcel2.writeNoException();
+        return true;
     }
 
     @Override
-    public final Status a() {
-        byte b = this.a;
-        return this.b;
+    public IBinder asBinder() {
+        return this;
     }
 }

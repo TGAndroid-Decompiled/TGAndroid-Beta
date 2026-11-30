@@ -8,10 +8,10 @@ public class ShortcutResultReceiver extends BroadcastReceiver {
 
     @Override
     public final void onReceive(Context context, Intent intent) {
-        int intExtra = intent.getIntExtra("account", pdc.t0);
-        gfc gfcVar = (gfc) ot6.d0(intExtra).p1.remove(intent.getStringExtra("req_id"));
-        if (gfcVar != null) {
-            gl.d3(new jn0(gfcVar, (byte) 13));
+        int intExtra = intent.getIntExtra("account", wec.t0);
+        ngc ngcVar = (ngc) qu6.d0(intExtra).p1.remove(intent.getStringExtra("req_id"));
+        if (ngcVar != null) {
+            hl.d3(new jn0(ngcVar, (byte) 13));
         }
     }
 }

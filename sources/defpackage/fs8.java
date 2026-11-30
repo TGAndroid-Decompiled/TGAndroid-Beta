@@ -1,45 +1,34 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-public final class fs8 extends ic3 {
-    public int F = -1;
-    public final ProfileActivity G;
+import android.os.Handler;
+public final class fs8 implements n56 {
+    public static final fs8 r = new fs8();
+    public int a;
+    public int b;
+    public Handler e;
+    public boolean c = true;
+    public boolean d = true;
+    public final p56 f = new p56(this);
+    public final hk8 h = new hk8(this, (byte) 5);
+    public final es8 n = new es8(this, (byte) 0);
 
-    public fs8(ProfileActivity profileActivity) {
-        this.G = profileActivity;
-    }
-
-    @Override
-    public final long K(long j, long j2, long j3) {
-        return 0L;
-    }
-
-    @Override
-    public final void N() {
-        gl.d3(new om8(this, (byte) 7));
-    }
-
-    @Override
-    public final void P(na9 na9Var) {
-        RectF rectF = ProfileActivity.Z6;
-        this.G.I3();
-    }
-
-    @Override
-    public final void m() {
-        boolean isEmpty = this.p.isEmpty();
-        boolean isEmpty2 = this.r.isEmpty();
-        boolean isEmpty3 = this.s.isEmpty();
-        boolean isEmpty4 = this.q.isEmpty();
-        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            ofFloat.addUpdateListener(new i08(this, (byte) 15));
-            ofFloat.setDuration(this.e);
-            ofFloat.start();
-            this.F = this.G.getNotificationCenter().p(null, this.F, true);
+    public final void a() {
+        int i = this.b + 1;
+        this.b = i;
+        if (i == 1) {
+            if (this.c) {
+                this.f.e(d56.ON_RESUME);
+                this.c = false;
+                return;
+            }
+            Handler handler = this.e;
+            handler.getClass();
+            handler.removeCallbacks(this.h);
         }
-        super.m();
+    }
+
+    @Override
+    public final p56 m() {
+        return this.f;
     }
 }

@@ -1,5 +1,13 @@
 package defpackage;
 
-import android.os.IInterface;
-public interface dhd extends IInterface {
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Pattern;
+public abstract class dhd {
+    public static final xn a = new Object();
+
+    static {
+        Charset charset = StandardCharsets.UTF_8;
+        Pattern pattern = sd1.a;
+    }
 }

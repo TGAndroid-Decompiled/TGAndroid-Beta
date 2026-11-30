@@ -1,15 +1,42 @@
 package defpackage;
-public class hq2 {
-    public static final long b = ex.a.objectFieldOffset(hq2.class.getDeclaredField("_handled$volatile"));
-    private volatile int _handled$volatile;
-    public final Throwable a;
+public final class hq2 implements kx2 {
+    public static final hq2 b = new hq2((byte) 0);
+    public static final hq2 c = new hq2((byte) 1);
+    public final byte a;
 
-    public hq2(Throwable th, boolean z) {
-        this.a = th;
-        this._handled$volatile = z ? 1 : 0;
+    public hq2(byte b2) {
+        this.a = b2;
+    }
+
+    @Override
+    public final xx2 getContext() {
+        switch (this.a) {
+            case 0:
+                throw new IllegalStateException("This continuation is already complete");
+            default:
+                return g34.a;
+        }
+    }
+
+    @Override
+    public final void resumeWith(Object obj) {
+        switch (this.a) {
+            case 0:
+                throw new IllegalStateException("This continuation is already complete");
+            default:
+                return;
+        }
     }
 
     public final String toString() {
-        return getClass().getSimpleName() + '[' + this.a + ']';
+        switch (this.a) {
+            case 0:
+                return "This continuation is already complete";
+            default:
+                return super.toString();
+        }
+    }
+
+    private final void a(Object obj) {
     }
 }

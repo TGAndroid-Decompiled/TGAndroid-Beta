@@ -1,28 +1,20 @@
 package defpackage;
-public abstract class qve {
-    public static long[] a(long[]... jArr) {
-        boolean z;
-        long j = 0;
-        for (long[] jArr2 : jArr) {
-            j += jArr2.length;
-        }
-        int i = (int) j;
-        if (j == i) {
-            z = true;
-        } else {
-            z = false;
-        }
-        yye.d(j, "the total number of elements (%s) in the arrays must fit in an int", z);
-        long[] jArr3 = new long[i];
-        int i2 = 0;
-        for (long[] jArr4 : jArr) {
-            System.arraycopy(jArr4, 0, jArr3, i2, jArr4.length);
-            i2 += jArr4.length;
-        }
-        return jArr3;
-    }
 
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
+import android.util.Log;
+public abstract class qve {
+    public static void a(Exception exc, String str, Object... objArr) {
+        if (Log.isLoggable("Vision", 6)) {
+            if (Log.isLoggable("Vision", 3)) {
+                Log.e("Vision", String.format(str, objArr), exc);
+                return;
+            }
+            String format = String.format(str, objArr);
+            String valueOf = String.valueOf(exc);
+            StringBuilder sb = new StringBuilder(valueOf.length() + format.length() + 2);
+            sb.append(format);
+            sb.append(": ");
+            sb.append(valueOf);
+            Log.e("Vision", sb.toString());
+        }
     }
 }

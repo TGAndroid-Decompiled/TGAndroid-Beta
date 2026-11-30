@@ -1,37 +1,44 @@
 package defpackage;
 
-import java.io.File;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class ae4 implements bk2 {
-    public final File a;
-    public final fba b;
-    public final ns5 c;
-    public final wd4 d;
-    public final AtomicBoolean e;
-    public final hl7 f;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+public final class ae4 {
+    public final int a;
+    public final TLRPC.Document b;
+    public final String c;
+    public final a77 d;
+    public final String e;
+    public boolean f;
+    public boolean g;
 
-    public ae4(File file, fba fbaVar, ns5 ns5Var, wd4 wd4Var) {
-        fbaVar.getClass();
-        ns5Var.getClass();
-        this.a = file;
-        this.b = fbaVar;
-        this.c = ns5Var;
-        this.d = wd4Var;
-        this.e = new AtomicBoolean(false);
-        this.f = new hl7();
+    public ae4(int i, a77 a77Var, TLRPC.Document document, String str) {
+        this.a = i;
+        this.d = a77Var;
+        this.b = document;
+        this.c = str;
+        this.e = TextUtils.isEmpty(str) ? zc4.s(null, document) : str;
+        a();
     }
 
-    public final java.lang.Object a(defpackage.g83 r8, defpackage.jx2 r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ae4.a(g83, jx2):java.lang.Object");
-    }
-
-    public final java.lang.Object b(defpackage.w83 r10, defpackage.jx2 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ae4.b(w83, jx2):java.lang.Object");
-    }
-
-    @Override
-    public final void close() {
-        this.e.set(true);
-        this.d.invoke();
+    public final void a() {
+        boolean z;
+        boolean z2 = false;
+        String str = this.c;
+        if (str != null) {
+            z = dp1.t(str);
+        } else {
+            z = false;
+        }
+        int i = this.a;
+        if (!z) {
+            zc4.H(i);
+            z = zc4.J(this.b).exists();
+        }
+        this.f = z;
+        String str2 = this.e;
+        if (!TextUtils.isEmpty(str2) && zc4.H(i).T(str2)) {
+            z2 = true;
+        }
+        this.g = z2;
     }
 }

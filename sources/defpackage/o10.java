@@ -4,12 +4,12 @@ import android.view.ContextThemeWrapper;
 import org.telegram.ui.PhotoViewer;
 public final class o10 extends md1 {
     public final byte b;
-    public final ap7 c;
+    public final hq7 c;
 
-    public o10(ap7 ap7Var, ContextThemeWrapper contextThemeWrapper, byte b) {
+    public o10(hq7 hq7Var, ContextThemeWrapper contextThemeWrapper, byte b) {
         super(contextThemeWrapper);
         this.b = b;
-        this.c = ap7Var;
+        this.c = hq7Var;
     }
 
     @Override
@@ -17,19 +17,19 @@ public final class o10 extends md1 {
         boolean z2;
         int i;
         byte b = this.b;
-        ap7 ap7Var = this.c;
+        hq7 hq7Var = this.c;
         switch (b) {
             case 0:
-                i20 i20Var = (i20) ap7Var;
+                i20 i20Var = (i20) hq7Var;
                 i20Var.updateColors();
-                mh2 mh2Var = i20Var.H1;
-                if (mh2Var != null) {
-                    mh2Var.a(fo.w());
+                nh2 nh2Var = i20Var.H1;
+                if (nh2Var != null) {
+                    nh2Var.a(go.w());
                     return;
                 }
                 return;
             default:
-                PhotoViewer photoViewer = (PhotoViewer) ap7Var;
+                PhotoViewer photoViewer = (PhotoViewer) hq7Var;
                 a8 a8Var = photoViewer.G0;
                 if (a8Var != null) {
                     a8Var.f(z);
@@ -41,18 +41,18 @@ public final class o10 extends md1 {
                     }
                     a8Var2.setSelectorColor(i);
                 }
-                bic bicVar = photoViewer.G2;
-                if (bicVar != null) {
-                    if (!fo.w() && !photoViewer.r) {
+                jjc jjcVar = photoViewer.G2;
+                if (jjcVar != null) {
+                    if (!go.w() && !photoViewer.r) {
                         z2 = false;
                     } else {
                         z2 = true;
                     }
-                    bicVar.s0(z2);
+                    jjcVar.s0(z2);
                 }
-                mh2 mh2Var2 = photoViewer.x0;
-                if (mh2Var2 != null) {
-                    mh2Var2.a(fo.w());
+                nh2 nh2Var2 = photoViewer.x0;
+                if (nh2Var2 != null) {
+                    nh2Var2.a(go.w());
                     return;
                 }
                 return;

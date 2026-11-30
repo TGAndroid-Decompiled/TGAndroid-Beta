@@ -9,7 +9,7 @@ import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.TextUtils;
 import android.view.MotionEvent;
-public class z41 extends s76 {
+public class z41 extends v86 {
     private final Path M;
     public final RectF N;
     public a51 O;
@@ -27,7 +27,7 @@ public class z41 extends s76 {
         if (this.P != null && getMeasuredWidth() > 0) {
             SpannableString spannableString = new SpannableString(" btn");
             spannableString.setSpan(this.P, 1, spannableString.length(), 33);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(TextUtils.ellipsize(getText(), getPaint(), (((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - this.P.a()) - gl.M(4.0f), TextUtils.TruncateAt.END));
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(TextUtils.ellipsize(getText(), getPaint(), (((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - this.P.a()) - hl.M(4.0f), TextUtils.TruncateAt.END));
             spannableStringBuilder.append((CharSequence) spannableString);
             setText(spannableStringBuilder);
             this.P = null;
@@ -101,8 +101,8 @@ public class z41 extends s76 {
         return true;
     }
 
-    public z41(Context context, kqb kqbVar) {
-        super(context, kqbVar);
+    public z41(Context context, trb trbVar) {
+        super(context, trbVar);
         this.M = new Path();
         this.N = new RectF();
     }

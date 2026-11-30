@@ -1,26 +1,14 @@
 package defpackage;
 
 import android.view.View;
-public final class nn7 implements View.OnClickListener {
-    public final byte a;
-    public final zn7 b;
+public interface nn7 {
+    void k(int i, View view);
 
-    public nn7(zn7 zn7Var, byte b) {
-        this.a = b;
-        this.b = zn7Var;
-    }
+    void m(View view, int i, int i2, int i3, int i4, int i5);
 
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        zn7 zn7Var = this.b;
-        switch (b) {
-            case 0:
-                zn7Var.finishPreviewFragment();
-                return;
-            default:
-                zn7Var.J0();
-                return;
-        }
-    }
+    boolean n(View view, View view2, int i, int i2);
+
+    void q(View view, View view2, int i, int i2);
+
+    void r(View view, int i, int i2, int[] iArr, int i3);
 }

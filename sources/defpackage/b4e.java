@@ -1,17 +1,16 @@
 package defpackage;
-public final class b4e implements us7 {
-    public static final b4e a = new Object();
+public interface b4e {
+    Object a();
 
-    static {
-        mqb.y(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, new qqd(1)), 2)), 3)), 4)));
-    }
+    void b(Object obj);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, akd akdVar);
+
+    void d(bsd bsdVar, bsd bsdVar2);
+
+    int e(bsd bsdVar);
+
+    boolean f(bsd bsdVar, bsd bsdVar2);
+
+    boolean g(Object obj);
 }

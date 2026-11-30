@@ -1,290 +1,284 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.util.LongSparseArray;
-import android.view.ViewGroup;
-import android.webkit.WebView;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.json.JSONObject;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class hza implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+import android.graphics.BlendMode;
+import android.graphics.Paint;
+import android.os.Build;
+import java.util.Arrays;
+public final class hza {
+    public static final int[] V = {-10504961, -13056257, -9445121, -5841665, -11544336, -7362817, -8468225, -3870977};
+    public static final int[] W = {-15233051, -14054705, -14776080, -14575888, -15233051, -14975018, -13984526, -11554059};
+    public static final int[] X = {-12739585, -13662465, -11554561, -13730817, -10831617, -12939275, -13994776, -10305281};
+    public static int[] Y;
+    public final float[] A;
+    public final boolean[] B;
+    public int C;
+    public int D;
+    public int E;
+    public final float[] F;
+    public final float[] G;
+    public final int[] H = new int[72];
+    public final int[] I = new int[72];
+    public final short[] J;
+    public int K;
+    public final Paint L;
+    public final Paint M;
+    public boolean N;
+    public long O;
+    public float P;
+    public int Q;
+    public float R;
+    public float S;
+    public float T;
+    public long U;
+    public boolean a;
+    public int[] b;
+    public final short c;
+    public final float[] d;
+    public final float[] e;
+    public final float[] f;
+    public final float[] g;
+    public final float[] h;
+    public final float[] i;
+    public final float[] j;
+    public final float[] k;
+    public final float[] l;
+    public final float[] m;
+    public final float[] n;
+    public final float[] o;
+    public final byte[] p;
+    public final byte[] q;
+    public final byte[] r;
+    public final boolean[] s;
+    public boolean t;
+    public int[] u;
+    public float v;
+    public final float[] w;
+    public final float[] x;
+    public final float[] y;
+    public final float[] z;
 
-    public hza(WalletEngine2 walletEngine2, AtomicBoolean atomicBoolean, zec zecVar, TL_wallet.walletTransaction wallettransaction, String str) {
-        this.a = (byte) 9;
-        this.b = walletEngine2;
-        this.d = atomicBoolean;
-        this.c = zecVar;
-        this.e = wallettransaction;
-        this.f = str;
+    public hza(int i) {
+        Paint paint = new Paint(1);
+        this.L = paint;
+        Paint paint2 = new Paint(1);
+        this.M = paint2;
+        this.Q = 49734321;
+        this.R = hl.M(16.0f);
+        this.c = i;
+        this.d = new float[i];
+        this.e = new float[i];
+        this.f = new float[i];
+        this.g = new float[i];
+        this.h = new float[i];
+        this.i = new float[i];
+        this.j = new float[i];
+        this.k = new float[i];
+        this.l = new float[i];
+        this.m = new float[i];
+        this.n = new float[i];
+        this.o = new float[i];
+        this.p = new byte[i];
+        this.q = new byte[i];
+        this.r = new byte[i];
+        this.s = new boolean[i];
+        this.J = new short[i];
+        int i2 = i << 1;
+        this.F = new float[i2];
+        this.G = new float[i2];
+        this.w = new float[i2];
+        this.x = new float[i];
+        this.y = new float[i];
+        this.z = new float[i];
+        this.A = new float[i];
+        this.B = new boolean[i];
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint.setStrokeCap(cap);
+        paint2.setStrokeCap(cap);
     }
 
-    @Override
-    public final void run() {
-        String str;
-        byte b = this.a;
-        tw9 tw9Var = null;
-        int i = 0;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        Object obj4 = this.c;
-        Object obj5 = this.b;
-        switch (b) {
-            case 0:
-                List list = (List) obj5;
-                zec zecVar = (zec) obj4;
-                TLRPC.TL_inputStorePaymentStarsTopup tL_inputStorePaymentStarsTopup = (TLRPC.TL_inputStorePaymentStarsTopup) obj3;
-                TL_stars.TL_starsTopupOption tL_starsTopupOption = (TL_stars.TL_starsTopupOption) obj2;
-                Activity activity = (Activity) obj;
-                if (list.isEmpty()) {
-                    yc4.b("StarsController.buy queryProductDetails done: no products");
-                    gl.d3(new d35(zecVar, (byte) 4));
-                    return;
-                }
-                cr8 cr8Var = (cr8) list.get(0);
-                zq8 a = cr8Var.a();
-                if (a == null) {
-                    yc4.b("StarsController.buy queryProductDetails done: no details");
-                    gl.d3(new d35(zecVar, (byte) 5));
-                    return;
-                }
-                tL_inputStorePaymentStarsTopup.currency = a.c;
-                tL_inputStorePaymentStarsTopup.amount = (long) (Math.pow(10.0d, di0.h().g(tL_starsTopupOption.currency)) * (a.b / 1000000.0d));
-                di0.h().c(cr8Var.c, new gw(zecVar, (byte) 17));
-                di0.h().h = new d35(zecVar, (byte) 6);
-                yc4.b("StarsController.buy launchBillingFlow");
-                di0 h = di0.h();
-                k5 a2 = k5.a(pdc.t0);
-                uy6 uy6Var = new uy6((byte) 7, false);
-                uy6Var.O((cr8) list.get(0));
-                h.k(activity, a2, tL_inputStorePaymentStarsTopup, Collections.singletonList(uy6Var.g()));
-                return;
-            case 1:
-                TLObject tLObject = (TLObject) obj3;
-                TL_stars.InputSavedStarGift inputSavedStarGift = (TL_stars.InputSavedStarGift) obj2;
-                gfc gfcVar = (gfc) obj;
-                int i2 = ((wza) obj5).a;
-                ((hd) obj4).dismiss();
-                if (tLObject instanceof TL_stars.TL_payments_savedStarGifts) {
-                    TL_stars.TL_payments_savedStarGifts tL_payments_savedStarGifts = (TL_stars.TL_payments_savedStarGifts) tLObject;
-                    ce7.s1(i2).j4(tL_payments_savedStarGifts.users, false);
-                    ce7.s1(i2).c4(tL_payments_savedStarGifts.chats, false);
-                    while (i < tL_payments_savedStarGifts.gifts.size()) {
-                        TL_stars.SavedStarGift savedStarGift = tL_payments_savedStarGifts.gifts.get(i);
-                        if (((inputSavedStarGift instanceof TL_stars.TL_inputSavedStarGiftUser) && ((TL_stars.TL_inputSavedStarGiftUser) inputSavedStarGift).msg_id == savedStarGift.msg_id) || ((inputSavedStarGift instanceof TL_stars.TL_inputSavedStarGiftChat) && ((TL_stars.TL_inputSavedStarGiftChat) inputSavedStarGift).saved_id == savedStarGift.saved_id)) {
-                            tw9Var = savedStarGift;
-                        } else {
-                            i++;
-                        }
-                    }
-                }
-                gfcVar.a(tw9Var);
-                return;
-            case 2:
-                i7b i7bVar = (i7b) obj5;
-                String str2 = (String) obj4;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj3;
-                TLObject tLObject2 = (TLObject) obj2;
-                TextView textView = (TextView) obj;
-                i7bVar.j2 = 0;
-                String str3 = i7bVar.i2;
-                if (str3 != null && str3.equals(str2)) {
-                    if (tL_error == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
-                        textView.setText(sc6.M0(2131748981, null));
-                        nrb.X(textView, pqb.w6, i7bVar.J0);
-                        i7bVar.k2 = true;
-                        return;
-                    }
-                    textView.setText(sc6.M0(2131748976, null));
-                    nrb.X(textView, pqb.p7, i7bVar.J0);
-                    i7bVar.k2 = false;
-                    return;
-                }
-                return;
-            case 3:
-                TLObject tLObject3 = (TLObject) obj3;
-                ArrayList arrayList = (ArrayList) obj2;
-                LongSparseArray longSparseArray = (LongSparseArray) obj;
-                String str4 = ((TLRPC.TL_messages_getStickers) obj4).emoticon;
-                p7b p7bVar = ((o7b) obj5).a;
-                if (str4.equals(p7bVar.S)) {
-                    p7bVar.P = 0;
-                    if (tLObject3 instanceof TLRPC.TL_messages_stickers) {
-                        TLRPC.TL_messages_stickers tL_messages_stickers = (TLRPC.TL_messages_stickers) tLObject3;
-                        int size = arrayList.size();
-                        int size2 = tL_messages_stickers.stickers.size();
-                        while (i < size2) {
-                            TLRPC.Document document = tL_messages_stickers.stickers.get(i);
-                            if (longSparseArray.indexOfKey(document.id) < 0) {
-                                arrayList.add(document);
-                            }
-                            i++;
-                        }
-                        if (size != arrayList.size()) {
-                            p7bVar.J.put(arrayList, p7bVar.S);
-                            if (size == 0) {
-                                p7bVar.K.add(arrayList);
-                            }
-                            p7bVar.f();
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 4:
-                jcb jcbVar = (jcb) obj5;
-                TLObject tLObject4 = (TLObject) obj3;
-                TL_phone.getGroupCallStreamRtmpUrl getgroupcallstreamrtmpurl = (TL_phone.getGroupCallStreamRtmpUrl) obj2;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj;
-                ocb ocbVar = jcbVar.a0;
-                ((hd) obj4).dismiss();
-                if (tLObject4 instanceof TL_phone.groupCallStreamRtmpUrl) {
-                    h23[] h23VarArr = new h23[1];
-                    Context context = jcbVar.getContext();
-                    int i3 = ocb.X1;
-                    int i4 = ocbVar.a;
-                    TL_phone.groupCallStreamRtmpUrl groupcallstreamrtmpurl = (TL_phone.groupCallStreamRtmpUrl) tLObject4;
-                    if (!ocbVar.F1) {
-                        tw9Var = new tw9(jcbVar, h23VarArr, (byte) 14);
-                    }
-                    h23 h23Var = new h23(context, i4, getgroupcallstreamrtmpurl, groupcallstreamrtmpurl, tw9Var, new g63());
-                    h23VarArr[0] = h23Var;
-                    h23Var.show();
-                    return;
-                } else if (tL_error2 != null) {
-                    ex0 ex0Var = ocbVar.c;
-                    int i5 = ocb.X1;
-                    new e31(ex0Var, ocbVar.J0).g0(tL_error2, true);
-                    return;
-                } else {
-                    return;
-                }
-            case 5:
-                lhb lhbVar = (lhb) obj5;
-                TLObject tLObject5 = (TLObject) obj4;
-                TLRPC.UserFull userFull = (TLRPC.UserFull) obj3;
-                TL_account.TL_birthday tL_birthday = (TL_account.TL_birthday) obj2;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj;
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    if (tLObject5 instanceof TLRPC.TL_boolTrue) {
-                        w21 I = e31.b0(S).I(2131624034, sc6.M0(2131746577, null), sc6.M0(2131746576, null));
-                        I.j = 5000;
-                        I.j();
-                        return;
-                    }
-                    if (userFull != null) {
-                        int i6 = userFull.flags2;
-                        if (tL_birthday == null) {
-                            userFull.flags2 = i6 & (-33);
-                        } else {
-                            userFull.flags2 = i6 | 32;
-                        }
-                        userFull.birthday = tL_birthday;
-                        rg7.a0(lhbVar.a).l2(userFull, false);
-                    }
-                    if (tL_error3 != null && (str = tL_error3.text) != null && str.startsWith("FLOOD_WAIT_")) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(lhbVar.b.getContext());
-                        String M0 = sc6.M0(2131746573, null);
-                        hd hdVar = alertDialog$Builder.a;
-                        hdVar.S = M0;
-                        hdVar.U = sc6.M0(2131746574, null);
-                        b00.u(null, 2131747550, alertDialog$Builder, null);
-                        return;
-                    }
-                    ks2.v(null, 2131743526, e31.b0(S), 2131624012, 36);
-                    return;
-                }
-                return;
-            case 6:
-                ((avb) obj5).e((ViewGroup) obj4, (kqb) obj3, (tl0) obj2, (wdb) obj);
-                return;
-            case 7:
-                c4c c4cVar = (c4c) obj5;
-                TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) obj3;
-                gv5 gv5Var = (gv5) obj2;
-                gv5 gv5Var2 = (gv5) obj;
-                cv1 cv1Var = c4cVar.s;
-                if (((ce7) obj4).p2(c4cVar.f, tL_forumTopic.id, null)) {
-                    gv5Var.v();
-                    dr7.n(c4cVar.e).G(c4cVar.f, tL_forumTopic.id, false);
-                    if (e31.a(cv1Var)) {
-                        e31.z(cv1Var, 4, 0, c4cVar.h).j();
-                        return;
-                    }
-                    return;
-                }
-                gv5Var.N(gv5Var2);
-                return;
-            case 8:
-                r7c r7cVar = (r7c) obj5;
-                y57 y57Var = (y57) obj4;
-                String str5 = (String) obj3;
-                w11 w11Var = (w11) obj2;
-                y57Var.k.originalLanguage = str5;
-                r7cVar.getMessagesStorage().Z1(w11Var.a, y57Var.k);
-                r7cVar.L.remove(w11Var);
-                ((ip2) obj).a(str5);
-                return;
-            case 9:
-                ((WalletEngine2) obj5).lambda$emulateSendNFT$22((AtomicBoolean) obj3, (zec) obj4, (TL_wallet.walletTransaction) obj2, (String) obj);
-                return;
-            case 10:
-                ((WalletEngine2) obj5).lambda$prepareSend$52((bfc) obj4, (TL_wallet.sendTransfer) obj3, (String) obj2, (String) obj);
-                return;
-            default:
-                boolean[] zArr = (boolean[]) obj5;
-                WebView webView = (WebView) obj4;
-                ot8 ot8Var = (ot8) obj3;
-                String str6 = (String) obj2;
-                hu0 hu0Var = (hu0) obj;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    boolean z = g11.a;
-                    webView.onPause();
-                    webView.destroy();
-                    gl.C2(webView);
-                    gl.C2(ot8Var);
-                    try {
-                        tw9Var = new JSONObject(str6);
-                    } catch (Exception e) {
-                        yc4.g(e, true);
-                    }
-                    hu0Var.a(tw9Var);
-                    return;
-                }
-                return;
+    public static int[] l(int i, boolean z) {
+        int f;
+        boolean z2;
+        int i2 = i | (-16777216);
+        int[] iArr = Y;
+        if (iArr != null && iArr[8] == i2) {
+            if (iArr[9] != 0) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            if (z2 == z) {
+                return Arrays.copyOf(iArr, 8);
+            }
+        }
+        float[] fArr = new float[8];
+        if (z) {
+            fArr[0] = 0.0f;
+            fArr[1] = 0.1f;
+            fArr[2] = 0.22f;
+            fArr[3] = -0.06f;
+            fArr[4] = 0.3f;
+            fArr[5] = 0.14f;
+            fArr[6] = -0.03f;
+            fArr[7] = 0.4f;
+        } else {
+            fArr[0] = 0.0f;
+            fArr[1] = -0.08f;
+            fArr[2] = 0.1f;
+            fArr[3] = -0.04f;
+            fArr[4] = 0.18f;
+            fArr[5] = -0.12f;
+            fArr[6] = 0.05f;
+            fArr[7] = 0.28f;
+        }
+        int[] iArr2 = new int[10];
+        for (int i3 = 0; i3 < 8; i3++) {
+            float f2 = fArr[i3];
+            if (f2 >= 0.0f) {
+                f = fn2.f(f2, i2, -1);
+            } else {
+                f = fn2.f(-f2, i2, -16777216);
+            }
+            iArr2[i3] = f;
+        }
+        iArr2[8] = i2;
+        iArr2[9] = z ? 1 : 0;
+        Y = iArr2;
+        return Arrays.copyOf(iArr2, 8);
+    }
+
+    public final void a() {
+        for (int i = 0; i < this.c; i++) {
+            this.i[i] = 0.0f;
+        }
+        this.E = 0;
+        this.O = 0L;
+    }
+
+    public final boolean b(android.graphics.Canvas r53, float r54) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hza.b(android.graphics.Canvas, float):boolean");
+    }
+
+    public final void c(float f, float f2, int i) {
+        int i2;
+        this.i[i] = Math.max(0.05f, f);
+        this.h[i] = -f2;
+        this.j[i] = d() * 6.2832f;
+        this.k[i] = d() * 8.0f;
+        int i3 = 0;
+        this.s[i] = false;
+        float d = d();
+        if (d < 0.5f) {
+            i2 = 0;
+        } else if (d < 0.86f) {
+            i2 = 1;
+        } else {
+            i2 = 2;
+        }
+        this.p[i] = (byte) i2;
+        if (d() < 0.07f) {
+            i3 = 1;
+        }
+        this.q[i] = (byte) i3;
+    }
+
+    public final float d() {
+        int i = this.Q;
+        int i2 = i ^ (i << 13);
+        int i3 = i2 ^ (i2 >>> 17);
+        int i4 = i3 ^ (i3 << 5);
+        this.Q = i4;
+        return (i4 >>> 8) / 1.6777216E7f;
+    }
+
+    public final void e(boolean z) {
+        this.a = z;
+        this.N = z;
+        if (Build.VERSION.SDK_INT >= 29) {
+            this.M.setBlendMode(z ? BlendMode.PLUS : BlendMode.SRC_OVER);
         }
     }
 
-    public hza(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-        this.f = obj5;
+    public final void f(float f) {
+        int i = this.D;
+        short s = this.c;
+        int i2 = ((i + s) - 1) % s;
+        this.B[i2] = true;
+        float f2 = this.n[i2];
+        float[] fArr = this.i;
+        this.z[i2] = uv6.d(f, fArr[i2], 3.0f, f2);
+        this.A[i2] = uv6.d(0.0f, fArr[i2], 3.0f, this.o[i2]);
+    }
+
+    public final int g() {
+        int i = this.D;
+        this.D = (i + 1) % this.c;
+        if (this.i[i] <= 0.0f) {
+            this.E++;
+        }
+        return i;
+    }
+
+    public final void h(float f, float f2, float f3, float f4, float f5, float f6) {
+        int g = g();
+        this.d[g] = f;
+        this.e[g] = f2;
+        this.f[g] = f3;
+        this.g[g] = f4;
+        this.r[g] = 0;
+        c(f5, f6, g);
+    }
+
+    public final void i(float f, float f2, float f3, float f4, float f5) {
+        int g = g();
+        this.d[g] = f;
+        this.n[g] = f;
+        this.o[g] = f2;
+        this.e[g] = f2;
+        this.l[g] = f3;
+        this.m[g] = f4;
+        this.g[g] = 0.0f;
+        this.f[g] = 0.0f;
+        this.r[g] = 1;
+        c(f5, 0.0f, g);
+    }
+
+    public final void j(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
+        int i;
+        int g = g();
+        this.d[g] = f;
+        this.n[g] = f;
+        this.e[g] = f2;
+        this.o[g] = f2;
+        this.l[g] = f5;
+        this.m[g] = f6;
+        this.f[g] = f3;
+        this.g[g] = f4;
+        this.r[g] = 2;
+        c(f7, f8, g);
+        this.y[g] = 0.0f;
+        this.x[g] = 0.0f;
+        this.B[g] = false;
+        if (this.t) {
+            if (d() < this.v) {
+                i = 1;
+            } else {
+                i = 0;
+            }
+            byte b = (byte) i;
+            this.q[g] = b;
+            if (b != 0) {
+                this.p[g] = 0;
+            }
+        }
+    }
+
+    public final void k(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, int i) {
+        j(f, f2, f3, f4, f5, f6, f7, f8);
+        int i2 = this.D;
+        short s = this.c;
+        int i3 = ((i2 + s) - 1) % s;
+        this.k[i3] = Math.max(0, Math.min(7, i));
+        this.s[i3] = true;
     }
 }

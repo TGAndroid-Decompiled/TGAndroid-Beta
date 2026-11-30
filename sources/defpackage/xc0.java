@@ -13,11 +13,11 @@ public final class xc0 implements ta1 {
 
     public final void b() {
         for (wc0 wc0Var : this.a) {
-            op3 op3Var = wc0Var.f;
-            if (op3Var != null) {
-                op3Var.dispose();
+            rp3 rp3Var = wc0Var.f;
+            if (rp3Var != null) {
+                rp3Var.dispose();
             } else {
-                us5.e("handle");
+                xt5.e("handle");
                 throw null;
             }
         }

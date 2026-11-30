@@ -23,29 +23,29 @@ public final class x52 extends CameraView {
         RectF rectF;
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
         s12 s12Var = chatAttachAlertPhotoLayout.b;
-        if (gl.m0) {
+        if (hl.m0) {
             return;
         }
         if (!this.b && (chatAttachAlertPhotoLayout.e0 || !chatAttachAlertPhotoLayout.c0)) {
-            float translationY = (s12Var.b.getTranslationY() + (s12Var.D2[1] + chatAttachAlertPhotoLayout.X0)) - chatAttachAlertPhotoLayout.Q.getTranslationY();
+            float translationY = (s12Var.b.getTranslationY() + (s12Var.D2[1] + chatAttachAlertPhotoLayout.b1)) - chatAttachAlertPhotoLayout.Q.getTranslationY();
             ob1 ob1Var = s12Var.B4;
             if (ob1Var != null) {
-                f = ob1Var.d() + gl.M(8.0f);
+                f = ob1Var.d() + hl.M(8.0f);
             } else {
                 f = 0.0f;
             }
             int min = (int) Math.min(translationY - f, getMeasuredHeight());
             boolean z = chatAttachAlertPhotoLayout.e0;
             if (z) {
-                rectF = gl.P;
-                float f2 = chatAttachAlertPhotoLayout.q1;
+                rectF = hl.P;
+                float f2 = chatAttachAlertPhotoLayout.u1;
                 float f3 = 1.0f - chatAttachAlertPhotoLayout.f0;
-                rectF.set((0.0f * f3) + f2, (f3 * chatAttachAlertPhotoLayout.a0) + chatAttachAlertPhotoLayout.n1, chatAttachAlertPhotoLayout.p1, gl.S1(Math.min(min, chatAttachAlertPhotoLayout.o1), getMeasuredHeight(), chatAttachAlertPhotoLayout.f0));
+                rectF.set((0.0f * f3) + f2, (f3 * chatAttachAlertPhotoLayout.a0) + chatAttachAlertPhotoLayout.r1, chatAttachAlertPhotoLayout.t1, hl.S1(Math.min(min, chatAttachAlertPhotoLayout.s1), getMeasuredHeight(), chatAttachAlertPhotoLayout.f0));
             } else if (!z && !chatAttachAlertPhotoLayout.c0) {
-                gl.P.set(0.0f, chatAttachAlertPhotoLayout.a0, getMeasuredWidth(), Math.min(min, getMeasuredHeight()));
+                hl.P.set(0.0f, chatAttachAlertPhotoLayout.a0, getMeasuredWidth(), Math.min(min, getMeasuredHeight()));
                 return;
             } else {
-                rectF = gl.P;
+                rectF = hl.P;
                 rectF.set(0.0f, 0.0f, getMeasuredWidth(), Math.min(min, getMeasuredHeight()));
             }
             canvas.save();

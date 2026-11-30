@@ -12,7 +12,7 @@ import android.widget.ListAdapter;
 import android.widget.PopupWindow;
 import java.util.ArrayList;
 import java.util.WeakHashMap;
-public final class hd1 extends t37 implements View.OnKeyListener, PopupWindow.OnDismissListener {
+public final class hd1 extends v47 implements View.OnKeyListener, PopupWindow.OnDismissListener {
     public View E;
     public View F;
     public int G;
@@ -21,9 +21,9 @@ public final class hd1 extends t37 implements View.OnKeyListener, PopupWindow.On
     public int J;
     public int K;
     public boolean M;
-    public c47 N;
+    public e57 N;
     public ViewTreeObserver O;
-    public u37 P;
+    public w47 P;
     public boolean Q;
     public final Context b;
     public final int c;
@@ -33,8 +33,8 @@ public final class hd1 extends t37 implements View.OnKeyListener, PopupWindow.On
     public final ArrayList h = new ArrayList();
     public final ArrayList n = new ArrayList();
     public final up r = new up(this, (byte) 2);
-    public final wc s = new wc(this, (byte) 5);
-    public final kp9 w = new kp9(this, (byte) 14);
+    public final xc s = new xc(this, (byte) 5);
+    public final rq9 w = new rq9(this, (byte) 15);
     public int x = 0;
     public int y = 0;
     public boolean L = false;
@@ -44,7 +44,7 @@ public final class hd1 extends t37 implements View.OnKeyListener, PopupWindow.On
         this.E = view;
         this.d = i;
         this.e = z;
-        WeakHashMap weakHashMap = zjc.a;
+        WeakHashMap weakHashMap = hlc.a;
         this.G = view.getLayoutDirection() != 1 ? 1 : 0;
         Resources resources = context.getResources();
         this.c = Math.max(resources.getDisplayMetrics().widthPixels / 2, resources.getDimensionPixelSize(2131165207));
@@ -61,7 +61,7 @@ public final class hd1 extends t37 implements View.OnKeyListener, PopupWindow.On
     }
 
     @Override
-    public final boolean b(qgb qgbVar) {
+    public final boolean b(xhb xhbVar) {
         ArrayList arrayList = this.n;
         int size = arrayList.size();
         int i = 0;
@@ -69,18 +69,18 @@ public final class hd1 extends t37 implements View.OnKeyListener, PopupWindow.On
             Object obj = arrayList.get(i);
             i++;
             gd1 gd1Var = (gd1) obj;
-            if (qgbVar == gd1Var.b) {
+            if (xhbVar == gd1Var.b) {
                 gd1Var.a.c.requestFocus();
                 return true;
             }
         }
-        if (!qgbVar.hasVisibleItems()) {
+        if (!xhbVar.hasVisibleItems()) {
             return false;
         }
-        l(qgbVar);
-        c47 c47Var = this.N;
-        if (c47Var != null) {
-            c47Var.z0(qgbVar);
+        l(xhbVar);
+        e57 e57Var = this.N;
+        if (e57Var != null) {
+            e57Var.x0(xhbVar);
         }
         return true;
     }
@@ -91,7 +91,7 @@ public final class hd1 extends t37 implements View.OnKeyListener, PopupWindow.On
     }
 
     @Override
-    public final fs3 d() {
+    public final is3 d() {
         ArrayList arrayList = this.n;
         if (arrayList.isEmpty()) {
             return null;
@@ -115,14 +115,14 @@ public final class hd1 extends t37 implements View.OnKeyListener, PopupWindow.On
     }
 
     @Override
-    public final void f(j37 j37Var, boolean z) {
+    public final void f(l47 l47Var, boolean z) {
         int i;
         ArrayList arrayList = this.n;
         int size = arrayList.size();
         int i2 = 0;
         while (true) {
             if (i2 < size) {
-                if (j37Var == ((gd1) arrayList.get(i2)).b) {
+                if (l47Var == ((gd1) arrayList.get(i2)).b) {
                     break;
                 }
                 i2++;
@@ -137,21 +137,21 @@ public final class hd1 extends t37 implements View.OnKeyListener, PopupWindow.On
                 ((gd1) arrayList.get(i3)).b.c(false);
             }
             gd1 gd1Var = (gd1) arrayList.remove(i2);
-            j37 j37Var2 = gd1Var.b;
-            b47 b47Var = gd1Var.a;
-            np npVar = b47Var.P;
-            j37Var2.r(this);
+            l47 l47Var2 = gd1Var.b;
+            d57 d57Var = gd1Var.a;
+            np npVar = d57Var.P;
+            l47Var2.r(this);
             if (this.Q) {
-                x37.b(npVar, null);
+                z47.b(npVar, null);
                 npVar.setAnimationStyle(0);
             }
-            b47Var.dismiss();
+            d57Var.dismiss();
             int size2 = arrayList.size();
             if (size2 > 0) {
                 this.G = ((gd1) arrayList.get(size2 - 1)).c;
             } else {
                 View view = this.E;
-                WeakHashMap weakHashMap = zjc.a;
+                WeakHashMap weakHashMap = hlc.a;
                 if (view.getLayoutDirection() == 1) {
                     i = 0;
                 } else {
@@ -161,9 +161,9 @@ public final class hd1 extends t37 implements View.OnKeyListener, PopupWindow.On
             }
             if (size2 == 0) {
                 dismiss();
-                c47 c47Var = this.N;
-                if (c47Var != null) {
-                    c47Var.f(j37Var, true);
+                e57 e57Var = this.N;
+                if (e57Var != null) {
+                    e57Var.f(l47Var, true);
                 }
                 ViewTreeObserver viewTreeObserver = this.O;
                 if (viewTreeObserver != null) {
@@ -190,7 +190,7 @@ public final class hd1 extends t37 implements View.OnKeyListener, PopupWindow.On
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                u((j37) obj);
+                u((l47) obj);
             }
             arrayList.clear();
             View view = this.E;
@@ -210,8 +210,8 @@ public final class hd1 extends t37 implements View.OnKeyListener, PopupWindow.On
     }
 
     @Override
-    public final void h(c47 c47Var) {
-        this.N = c47Var;
+    public final void h(e57 e57Var) {
+        this.N = e57Var;
     }
 
     @Override
@@ -226,17 +226,17 @@ public final class hd1 extends t37 implements View.OnKeyListener, PopupWindow.On
             if (adapter instanceof HeaderViewListAdapter) {
                 adapter = ((HeaderViewListAdapter) adapter).getWrappedAdapter();
             }
-            ((g37) adapter).notifyDataSetChanged();
+            ((i47) adapter).notifyDataSetChanged();
         }
     }
 
     @Override
-    public final void l(j37 j37Var) {
-        j37Var.b(this, this.b);
+    public final void l(l47 l47Var) {
+        l47Var.b(this, this.b);
         if (a()) {
-            u(j37Var);
+            u(l47Var);
         } else {
-            this.h.add(j37Var);
+            this.h.add(l47Var);
         }
     }
 
@@ -245,7 +245,7 @@ public final class hd1 extends t37 implements View.OnKeyListener, PopupWindow.On
         if (this.E != view) {
             this.E = view;
             int i = this.x;
-            WeakHashMap weakHashMap = zjc.a;
+            WeakHashMap weakHashMap = hlc.a;
             this.y = Gravity.getAbsoluteGravity(i, view.getLayoutDirection());
         }
     }
@@ -292,7 +292,7 @@ public final class hd1 extends t37 implements View.OnKeyListener, PopupWindow.On
         if (this.x != i) {
             this.x = i;
             View view = this.E;
-            WeakHashMap weakHashMap = zjc.a;
+            WeakHashMap weakHashMap = hlc.a;
             this.y = Gravity.getAbsoluteGravity(i, view.getLayoutDirection());
         }
     }
@@ -305,7 +305,7 @@ public final class hd1 extends t37 implements View.OnKeyListener, PopupWindow.On
 
     @Override
     public final void r(PopupWindow.OnDismissListener onDismissListener) {
-        this.P = (u37) onDismissListener;
+        this.P = (w47) onDismissListener;
     }
 
     @Override
@@ -319,7 +319,7 @@ public final class hd1 extends t37 implements View.OnKeyListener, PopupWindow.On
         this.K = i;
     }
 
-    public final void u(defpackage.j37 r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hd1.u(j37):void");
+    public final void u(defpackage.l47 r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hd1.u(l47):void");
     }
 }

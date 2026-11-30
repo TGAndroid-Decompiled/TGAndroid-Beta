@@ -1,5 +1,5 @@
 package defpackage;
-public class st2 implements k1a {
+public class st2 implements r2a {
     public final long a;
     public final long b;
     public final int c;
@@ -40,13 +40,13 @@ public class st2 implements k1a {
     }
 
     @Override
-    public j1a e(long j) {
+    public q2a e(long j) {
         long j2 = this.d;
         int i = (j2 > (-1L) ? 1 : (j2 == (-1L) ? 0 : -1));
         long j3 = this.b;
         if (i == 0 && !this.g) {
-            m1a m1aVar = new m1a(0L, j3);
-            return new j1a(m1aVar, m1aVar);
+            t2a t2aVar = new t2a(0L, j3);
+            return new q2a(t2aVar, t2aVar);
         }
         int i2 = this.e;
         long j4 = this.c;
@@ -56,14 +56,14 @@ public class st2 implements k1a {
         }
         long max = Math.max(j5, 0L) + j3;
         long max2 = ((Math.max(0L, max - j3) << 3) * 1000000) / i2;
-        m1a m1aVar2 = new m1a(max2, max);
+        t2a t2aVar2 = new t2a(max2, max);
         if (i != 0 && max2 < j) {
             long j6 = max + j4;
             if (j6 < this.a) {
-                return new j1a(m1aVar2, new m1a(((Math.max(0L, j6 - j3) << 3) * 1000000) / i2, j6));
+                return new q2a(t2aVar2, new t2a(((Math.max(0L, j6 - j3) << 3) * 1000000) / i2, j6));
             }
         }
-        return new j1a(m1aVar2, m1aVar2);
+        return new q2a(t2aVar2, t2aVar2);
     }
 
     @Override

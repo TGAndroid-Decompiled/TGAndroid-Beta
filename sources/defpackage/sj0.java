@@ -8,20 +8,20 @@ public final class sj0 implements vy0 {
     public int c;
     public final Object d;
 
-    public sj0(fj7 fj7Var, ip4 ip4Var) {
-        b08 b08Var = fj7Var.e;
-        this.d = b08Var;
-        b08Var.N(12);
-        int E = b08Var.E();
-        if ("audio/raw".equals(ip4Var.t)) {
-            int u = xec.u(ip4Var.Q) * ip4Var.N;
+    public sj0(hk7 hk7Var, np4 np4Var) {
+        i18 i18Var = hk7Var.e;
+        this.d = i18Var;
+        i18Var.N(12);
+        int E = i18Var.E();
+        if ("audio/raw".equals(np4Var.t)) {
+            int u = egc.u(np4Var.Q) * np4Var.N;
             if (E % u != 0) {
-                bid.f("BoxParsers", "Audio sample size mismatch. stsd sample size: " + u + ", stsz sample size: " + E);
+                xjd.f("BoxParsers", "Audio sample size mismatch. stsd sample size: " + u + ", stsz sample size: " + E);
                 E = u;
             }
         }
         this.b = E == 0 ? -1 : E;
-        this.c = b08Var.E();
+        this.c = i18Var.E();
     }
 
     @Override
@@ -38,7 +38,7 @@ public final class sj0 implements vy0 {
     public final int c() {
         int i = this.b;
         if (i == -1) {
-            return ((b08) this.d).E();
+            return ((i18) this.d).E();
         }
         return i;
     }
@@ -88,7 +88,7 @@ public final class sj0 implements vy0 {
             }
             return i2;
         }
-        kr5.i(String.valueOf(i));
+        wd6.i(String.valueOf(i));
         return 0;
     }
 

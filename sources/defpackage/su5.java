@@ -1,20 +1,23 @@
 package defpackage;
 
-import androidx.car.app.model.CarText;
-import androidx.car.app.model.ItemList;
-import java.util.ArrayList;
-public final class su5 {
-    public final ArrayList a;
-    public final int b;
-    public final cu7 c;
-    public final yt7 d;
-    public final CarText e;
+import androidx.recyclerview.widget.RecyclerView;
+public final class su5 extends kb9 {
+    public final e76 a;
+    public final ev5 b;
 
-    public su5(ItemList itemList) {
-        this.b = itemList.getSelectedIndex();
-        this.c = itemList.getOnSelectedDelegate();
-        this.d = itemList.getOnItemVisibilityChangedDelegate();
-        this.e = itemList.getNoItemsMessage();
-        this.a = new ArrayList(itemList.getItems());
+    public su5(ev5 ev5Var, e76 e76Var) {
+        this.b = ev5Var;
+        this.a = e76Var;
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        ev5 ev5Var = this.b;
+        ev5Var.J0();
+        if (ev5Var.L1 && !ev5Var.K1) {
+            if (ev5Var.M1 - this.a.M0() < 10) {
+                ev5Var.F0();
+            }
+        }
     }
 }

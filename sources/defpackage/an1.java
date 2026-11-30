@@ -22,28 +22,28 @@ public final class an1 implements RequestDelegate {
         final cv1 cv1Var = this.b;
         switch (b) {
             case 0:
-                gl.d3(new Runnable() {
+                hl.d3(new Runnable() {
                     @Override
                     public final void run() {
                         boolean z = false;
                         switch (r3) {
                             case 0:
-                                cv1Var.n9(tLObject);
+                                cv1Var.m9(tLObject);
                                 return;
                             case 1:
                                 cv1 cv1Var2 = cv1Var;
                                 TLObject tLObject2 = tLObject;
                                 cv1Var2.G5 = 0;
                                 if (tLObject2 == null && cv1Var2.getParentActivity() != null) {
-                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, cv1Var2.Ca, cv1Var2.getParentActivity());
-                                    alertDialog$Builder.a.S = sc6.M0(2131689472, null);
-                                    alertDialog$Builder.a.U = sc6.M0(2131751228, null);
-                                    alertDialog$Builder.j(sc6.M0(2131747550, null), null);
+                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, cv1Var2.Da, cv1Var2.getParentActivity());
+                                    alertDialog$Builder.a.S = xd6.M0(2131689472, null);
+                                    alertDialog$Builder.a.U = xd6.M0(2131751228, null);
+                                    alertDialog$Builder.j(xd6.M0(2131747550, null), null);
                                     cv1Var2.showDialog(alertDialog$Builder.a);
                                     pr1 pr1Var = cv1Var2.a0;
                                     if (pr1Var != null) {
                                         pr1Var.N1(null, null, false);
-                                        cv1Var2.D7(true);
+                                        cv1Var2.C7(true);
                                         return;
                                     }
                                     return;
@@ -58,7 +58,7 @@ public final class an1 implements RequestDelegate {
                                         ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", tL_exportedMessageLink.link));
                                         if (e31.a(cv1Var3)) {
                                             e31 b0 = e31.b0(cv1Var3);
-                                            if (!cv1Var3.j8() && tL_exportedMessageLink.link.contains("/c/")) {
+                                            if (!cv1Var3.i8() && tL_exportedMessageLink.link.contains("/c/")) {
                                                 z = true;
                                             }
                                             b0.k(z).j();
@@ -66,41 +66,41 @@ public final class an1 implements RequestDelegate {
                                         }
                                         return;
                                     } catch (Exception e) {
-                                        yc4.g(e, true);
+                                        ed4.g(e, true);
                                         return;
                                     }
                                 }
                                 return;
                             default:
-                                cv1Var.t8(tLObject);
+                                cv1Var.s8(tLObject);
                                 return;
                         }
                     }
                 });
                 return;
             case 1:
-                gl.d3(new Runnable() {
+                hl.d3(new Runnable() {
                     @Override
                     public final void run() {
                         boolean z = false;
                         switch (r3) {
                             case 0:
-                                cv1Var.n9(tLObject);
+                                cv1Var.m9(tLObject);
                                 return;
                             case 1:
                                 cv1 cv1Var2 = cv1Var;
                                 TLObject tLObject2 = tLObject;
                                 cv1Var2.G5 = 0;
                                 if (tLObject2 == null && cv1Var2.getParentActivity() != null) {
-                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, cv1Var2.Ca, cv1Var2.getParentActivity());
-                                    alertDialog$Builder.a.S = sc6.M0(2131689472, null);
-                                    alertDialog$Builder.a.U = sc6.M0(2131751228, null);
-                                    alertDialog$Builder.j(sc6.M0(2131747550, null), null);
+                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, cv1Var2.Da, cv1Var2.getParentActivity());
+                                    alertDialog$Builder.a.S = xd6.M0(2131689472, null);
+                                    alertDialog$Builder.a.U = xd6.M0(2131751228, null);
+                                    alertDialog$Builder.j(xd6.M0(2131747550, null), null);
                                     cv1Var2.showDialog(alertDialog$Builder.a);
                                     pr1 pr1Var = cv1Var2.a0;
                                     if (pr1Var != null) {
                                         pr1Var.N1(null, null, false);
-                                        cv1Var2.D7(true);
+                                        cv1Var2.C7(true);
                                         return;
                                     }
                                     return;
@@ -115,7 +115,7 @@ public final class an1 implements RequestDelegate {
                                         ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", tL_exportedMessageLink.link));
                                         if (e31.a(cv1Var3)) {
                                             e31 b0 = e31.b0(cv1Var3);
-                                            if (!cv1Var3.j8() && tL_exportedMessageLink.link.contains("/c/")) {
+                                            if (!cv1Var3.i8() && tL_exportedMessageLink.link.contains("/c/")) {
                                                 z = true;
                                             }
                                             b0.k(z).j();
@@ -123,13 +123,13 @@ public final class an1 implements RequestDelegate {
                                         }
                                         return;
                                     } catch (Exception e) {
-                                        yc4.g(e, true);
+                                        ed4.g(e, true);
                                         return;
                                     }
                                 }
                                 return;
                             default:
-                                cv1Var.t8(tLObject);
+                                cv1Var.s8(tLObject);
                                 return;
                         }
                     }
@@ -144,28 +144,28 @@ public final class an1 implements RequestDelegate {
                     return;
                 }
             case 3:
-                gl.d3(new Runnable() {
+                hl.d3(new Runnable() {
                     @Override
                     public final void run() {
                         boolean z = false;
                         switch (r3) {
                             case 0:
-                                cv1Var.n9(tLObject);
+                                cv1Var.m9(tLObject);
                                 return;
                             case 1:
                                 cv1 cv1Var2 = cv1Var;
                                 TLObject tLObject2 = tLObject;
                                 cv1Var2.G5 = 0;
                                 if (tLObject2 == null && cv1Var2.getParentActivity() != null) {
-                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, cv1Var2.Ca, cv1Var2.getParentActivity());
-                                    alertDialog$Builder.a.S = sc6.M0(2131689472, null);
-                                    alertDialog$Builder.a.U = sc6.M0(2131751228, null);
-                                    alertDialog$Builder.j(sc6.M0(2131747550, null), null);
+                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, cv1Var2.Da, cv1Var2.getParentActivity());
+                                    alertDialog$Builder.a.S = xd6.M0(2131689472, null);
+                                    alertDialog$Builder.a.U = xd6.M0(2131751228, null);
+                                    alertDialog$Builder.j(xd6.M0(2131747550, null), null);
                                     cv1Var2.showDialog(alertDialog$Builder.a);
                                     pr1 pr1Var = cv1Var2.a0;
                                     if (pr1Var != null) {
                                         pr1Var.N1(null, null, false);
-                                        cv1Var2.D7(true);
+                                        cv1Var2.C7(true);
                                         return;
                                     }
                                     return;
@@ -180,7 +180,7 @@ public final class an1 implements RequestDelegate {
                                         ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", tL_exportedMessageLink.link));
                                         if (e31.a(cv1Var3)) {
                                             e31 b0 = e31.b0(cv1Var3);
-                                            if (!cv1Var3.j8() && tL_exportedMessageLink.link.contains("/c/")) {
+                                            if (!cv1Var3.i8() && tL_exportedMessageLink.link.contains("/c/")) {
                                                 z = true;
                                             }
                                             b0.k(z).j();
@@ -188,44 +188,44 @@ public final class an1 implements RequestDelegate {
                                         }
                                         return;
                                     } catch (Exception e) {
-                                        yc4.g(e, true);
+                                        ed4.g(e, true);
                                         return;
                                     }
                                 }
                                 return;
                             default:
-                                cv1Var.t8(tLObject);
+                                cv1Var.s8(tLObject);
                                 return;
                         }
                     }
                 });
                 return;
             case 4:
-                cv1Var.D8(tLObject);
+                cv1Var.C8(tLObject);
                 return;
             default:
-                gl.d3(new Runnable() {
+                hl.d3(new Runnable() {
                     @Override
                     public final void run() {
                         boolean z = false;
                         switch (r3) {
                             case 0:
-                                cv1Var.n9(tLObject);
+                                cv1Var.m9(tLObject);
                                 return;
                             case 1:
                                 cv1 cv1Var2 = cv1Var;
                                 TLObject tLObject2 = tLObject;
                                 cv1Var2.G5 = 0;
                                 if (tLObject2 == null && cv1Var2.getParentActivity() != null) {
-                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, cv1Var2.Ca, cv1Var2.getParentActivity());
-                                    alertDialog$Builder.a.S = sc6.M0(2131689472, null);
-                                    alertDialog$Builder.a.U = sc6.M0(2131751228, null);
-                                    alertDialog$Builder.j(sc6.M0(2131747550, null), null);
+                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, cv1Var2.Da, cv1Var2.getParentActivity());
+                                    alertDialog$Builder.a.S = xd6.M0(2131689472, null);
+                                    alertDialog$Builder.a.U = xd6.M0(2131751228, null);
+                                    alertDialog$Builder.j(xd6.M0(2131747550, null), null);
                                     cv1Var2.showDialog(alertDialog$Builder.a);
                                     pr1 pr1Var = cv1Var2.a0;
                                     if (pr1Var != null) {
                                         pr1Var.N1(null, null, false);
-                                        cv1Var2.D7(true);
+                                        cv1Var2.C7(true);
                                         return;
                                     }
                                     return;
@@ -240,7 +240,7 @@ public final class an1 implements RequestDelegate {
                                         ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", tL_exportedMessageLink.link));
                                         if (e31.a(cv1Var3)) {
                                             e31 b0 = e31.b0(cv1Var3);
-                                            if (!cv1Var3.j8() && tL_exportedMessageLink.link.contains("/c/")) {
+                                            if (!cv1Var3.i8() && tL_exportedMessageLink.link.contains("/c/")) {
                                                 z = true;
                                             }
                                             b0.k(z).j();
@@ -248,13 +248,13 @@ public final class an1 implements RequestDelegate {
                                         }
                                         return;
                                     } catch (Exception e) {
-                                        yc4.g(e, true);
+                                        ed4.g(e, true);
                                         return;
                                     }
                                 }
                                 return;
                             default:
-                                cv1Var.t8(tLObject);
+                                cv1Var.s8(tLObject);
                                 return;
                         }
                     }

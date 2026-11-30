@@ -1,30 +1,36 @@
 package defpackage;
+public final class w54 {
+    public final double a;
+    public final v54 b = new v54(9.0d);
+    public final v54 c = new v54(3.0d);
+    public final v54 d = new v54(9.0d);
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class w54 extends c4 {
-    public static final Parcelable.Creator<w54> CREATOR = new wnd((byte) 19);
-    public String a;
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof w54) {
-            return txe.a(this.a, ((w54) obj).a);
-        }
-        return false;
+    public w54(double d) {
+        this.a = d;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    public final double a() {
+        v54 v54Var = this.c;
+        if (v54Var.c >= 0.001d) {
+            return Math.min(v54Var.a(), this.b.a());
+        }
+        return this.a;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.l(parcel, 1, this.a);
-        a1f.s(parcel, r);
+    public final double b() {
+        v54 v54Var = this.d;
+        if (v54Var.c >= 0.001d) {
+            return v54Var.a();
+        }
+        return 100.0d;
+    }
+
+    public final void c(double d, long j) {
+        if (j <= 0) {
+            return;
+        }
+        double max = (j * 8.0d) / (Math.max(d, 50.0d) / 1000.0d);
+        this.c.b(1.0d, max);
+        this.b.b(1.0d, max);
     }
 }

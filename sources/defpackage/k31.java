@@ -26,7 +26,7 @@ public final class k31 {
             return new k31(sharedMemory);
         } catch (Exception e2) {
             e = e2;
-            bid.g("BundleableByteArray", "Failed to allocate shared memory for byte array, size=" + bArr.length, e);
+            xjd.g("BundleableByteArray", "Failed to allocate shared memory for byte array, size=" + bArr.length, e);
             if (sharedMemory != null) {
                 sharedMemory.close();
             }

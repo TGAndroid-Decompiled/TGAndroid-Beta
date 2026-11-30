@@ -23,10 +23,10 @@ public final class cp1 implements Runnable {
                 return;
             default:
                 if (b2 != 2) {
-                    cv1Var.ja();
+                    cv1Var.ia();
                     cv1Var.Cc();
                 }
-                pp2.f(e31.b0(cv1Var), b2, z);
+                qp2.f(e31.b0(cv1Var), b2, z);
                 return;
         }
     }

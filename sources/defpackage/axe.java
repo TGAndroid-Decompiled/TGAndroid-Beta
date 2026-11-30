@@ -1,91 +1,20 @@
 package defpackage;
+
+import android.content.Context;
 public abstract class axe {
-    public static int a(be1 be1Var, int i, int i2, int i3) {
-        boolean z;
-        if (Math.max(Math.max(i, i2), i3) <= 31) {
-            z = true;
-        } else {
-            z = false;
-        }
-        yye.f(z);
-        int i4 = (1 << i) - 1;
-        int i5 = (1 << i2) - 1;
-        rse.a(rse.a(i4, i5), 1 << i3);
-        if (be1Var.b() >= i) {
-            int f = be1Var.f(i);
-            if (f == i4) {
-                if (be1Var.b() >= i2) {
-                    int f2 = be1Var.f(i2);
-                    f += f2;
-                    if (f2 == i5) {
-                        if (be1Var.b() < i3) {
-                            return -1;
-                        }
-                        return be1Var.f(i3) + f;
-                    }
-                } else {
-                    return -1;
-                }
-            }
-            return f;
-        }
-        return -1;
+    public static pq2 a(String str, String str2) {
+        aa0 aa0Var = new aa0(str, str2);
+        oq2 b = pq2.b(aa0.class);
+        b.e = true;
+        b.f = new nq2(aa0Var, (byte) 1);
+        return b.b();
     }
 
-    public static void b(be1 be1Var) {
-        be1Var.n(3);
-        be1Var.n(8);
-        boolean e = be1Var.e();
-        boolean e2 = be1Var.e();
-        if (e) {
-            be1Var.n(5);
-        }
-        if (e2) {
-            be1Var.n(6);
-        }
-    }
-
-    public static void c(be1 be1Var) {
-        int i;
-        int f;
-        int f2 = be1Var.f(2);
-        int i2 = 6;
-        if (f2 == 0) {
-            be1Var.n(6);
-            return;
-        }
-        int i3 = 5;
-        int a = a(be1Var, 5, 8, 16) + 1;
-        if (f2 == 1) {
-            be1Var.n(a * 7);
-        } else if (f2 == 2) {
-            if (be1Var.e()) {
-                i2 = 8;
-                i = 1;
-                i3 = 7;
-            } else {
-                i = 5;
-            }
-            int i4 = 0;
-            while (i4 < a) {
-                if (be1Var.e()) {
-                    be1Var.n(7);
-                    f = 0;
-                } else {
-                    if (be1Var.f(2) == 3 && be1Var.f(i3) * i != 0) {
-                        be1Var.m();
-                    }
-                    f = be1Var.f(i2) * i;
-                    if (f != 0 && f != 180) {
-                        be1Var.m();
-                    }
-                    be1Var.m();
-                }
-                if (f != 0 && f != 180 && be1Var.e()) {
-                    i4++;
-                }
-                i4++;
-            }
-        }
+    public static pq2 b(String str, js3 js3Var) {
+        oq2 b = pq2.b(aa0.class);
+        b.e = true;
+        b.a(cf3.b(Context.class));
+        b.f = new g44(str, js3Var, (byte) 16);
+        return b.b();
     }
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class pr implements ah7 {
+public final class pr implements di7 {
     public final int a;
     public final String b;
 
@@ -9,7 +9,7 @@ public final class pr implements ah7 {
     }
 
     @Override
-    public final ip4 a() {
+    public final np4 a() {
         return null;
     }
 
@@ -26,6 +26,6 @@ public final class pr implements ah7 {
     }
 
     @Override
-    public final void b(pu6 pu6Var) {
+    public final void b(rv6 rv6Var) {
     }
 }

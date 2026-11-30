@@ -1,48 +1,41 @@
 package defpackage;
 
-import android.animation.Animator;
-public final class ji2 implements Animator.AnimatorListener {
-    public final ki2 a;
-    public final mi2 b;
+import android.animation.ValueAnimator;
+import android.view.View;
+public final class ji2 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public ji2(mi2 mi2Var, ki2 ki2Var) {
-        this.b = mi2Var;
-        this.a = ki2Var;
+    public ji2(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 
     @Override
-    public final void onAnimationRepeat(Animator animator) {
-        mi2 mi2Var = this.b;
-        ki2 ki2Var = this.a;
-        mi2Var.a(1.0f, ki2Var, true);
-        ki2Var.k = ki2Var.e;
-        ki2Var.l = ki2Var.f;
-        ki2Var.m = ki2Var.g;
-        ki2Var.a((ki2Var.j + 1) % ki2Var.i.length);
-        if (mi2Var.f) {
-            mi2Var.f = false;
-            animator.cancel();
-            animator.setDuration(1332L);
-            animator.start();
-            if (ki2Var.n) {
-                ki2Var.n = false;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ni2 ni2Var = (ni2) obj2;
+                li2 li2Var = (li2) obj;
+                ni2.b(floatValue, li2Var);
+                ni2Var.a(floatValue, li2Var, false);
+                ni2Var.invalidateSelf();
                 return;
-            }
-            return;
+            case 1:
+                q7b q7bVar = (q7b) obj2;
+                q7bVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                q7bVar.invalidate();
+                ((oy9) obj).invalidate();
+                return;
+            default:
+                ((umc) obj2).G((View) obj, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
         }
-        mi2Var.e += 1.0f;
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        this.b.e = 0.0f;
-    }
-
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
     }
 }

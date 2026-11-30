@@ -5,7 +5,7 @@ import android.graphics.drawable.Drawable;
 import org.telegram.ui.NotificationsCustomSettingsActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
-public final class bf1 implements lg7 {
+public final class bf1 implements oh7 {
     public final byte a;
     public final Object b;
 
@@ -16,10 +16,10 @@ public final class bf1 implements lg7 {
 
     @Override
     public final void a(int i) {
-        af8 af8Var;
+        ig8 ig8Var;
         byte b = this.a;
-        oj ojVar = oj.b;
-        oj ojVar2 = oj.a;
+        pj pjVar = pj.b;
+        pj pjVar2 = pj.a;
         Object obj = this.b;
         switch (b) {
             case 0:
@@ -28,24 +28,24 @@ public final class bf1 implements lg7 {
             case 1:
                 x42 x42Var = (x42) obj;
                 s12 s12Var = x42Var.b;
-                ij.X(s12Var.G3, s12Var.W0(), s12Var.S0() + 1, new jq0(x42Var, i, (byte) 1));
+                jj.X(s12Var.G3, s12Var.W0(), s12Var.S0() + 1, new jq0(x42Var, i, (byte) 1));
                 return;
             case 2:
-                lx4 lx4Var = (lx4) obj;
+                gy4 gy4Var = (gy4) obj;
                 if (i == 0) {
-                    ojVar = ojVar2;
+                    pjVar = pjVar2;
                 }
-                lx4Var.F0(nj.j(0L, ojVar), true, false, true);
-                lx4Var.r1.setText("");
+                gy4Var.F0(oj.j(0L, pjVar), true, false, true);
+                gy4Var.r1.setText("");
                 return;
             case 3:
-                ((NotificationsCustomSettingsActivity) obj).o0(true);
+                ((NotificationsCustomSettingsActivity) obj).p0(true);
                 return;
             case 4:
                 PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.d9;
-                if (photoViewer.E != null && (af8Var = photoViewer.f0) != null && i > 0) {
-                    e31.F(af8Var, true).j();
+                Drawable[] drawableArr = PhotoViewer.e9;
+                if (photoViewer.E != null && (ig8Var = photoViewer.f0) != null && i > 0) {
+                    e31.F(ig8Var, true).j();
                     return;
                 }
                 return;
@@ -62,20 +62,20 @@ public final class bf1 implements lg7 {
                 profileActivity.getNotificationCenter().k(80, Long.valueOf(profileActivity.e1));
                 return;
             case 6:
-                pwa pwaVar = (pwa) obj;
+                xxa xxaVar = (xxa) obj;
                 if (i == 0) {
-                    ojVar = ojVar2;
+                    pjVar = pjVar2;
                 }
-                pwaVar.t = ojVar;
-                pwaVar.a(true);
+                xxaVar.t = pjVar;
+                xxaVar.a(true);
                 return;
             default:
-                k2c k2cVar = ((p1c) obj).a;
+                r3c r3cVar = ((w2c) obj).a;
                 if (i == 0) {
-                    k2cVar.R0(false);
+                    r3cVar.R0(false);
                     return;
                 } else {
-                    k2cVar.finishFragment();
+                    r3cVar.finishFragment();
                     return;
                 }
         }

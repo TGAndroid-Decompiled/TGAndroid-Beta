@@ -7,7 +7,7 @@ import java.util.HashMap;
 import org.telegram.messenger.a;
 import org.telegram.ui.j;
 import org.telegram.ui.o;
-public final class qu implements b1d {
+public final class qu implements t2d {
     public final j a;
 
     public qu(j jVar) {
@@ -19,11 +19,11 @@ public final class qu implements b1d {
         j jVar = this.a;
         o oVar = jVar.y;
         if (z) {
-            oVar.S.addView(oVar.R, que.c(-1.0f, -1));
+            oVar.S.addView(oVar.R, rwe.c(-1.0f, -1));
             oVar.S.setVisibility(0);
             oVar.S.a(f, i);
             oVar.G0 = jVar.b;
-            oVar.Q.addView(view, que.c(-1.0f, -1));
+            oVar.Q.addView(view, rwe.c(-1.0f, -1));
             oVar.Q.setVisibility(0);
         } else {
             oVar.S.removeView(oVar.R);
@@ -56,31 +56,31 @@ public final class qu implements b1d {
     }
 
     @Override
-    public final void g(e1d e1dVar, boolean z) {
+    public final void g(w2d w2dVar, boolean z) {
         o oVar = this.a.y;
         if (z) {
-            e1d e1dVar2 = oVar.F0;
-            if (e1dVar2 != null && e1dVar2 != e1dVar) {
-                e1dVar2.a.f0();
-                e1dVar2.n();
-                e1dVar2.g0.d(true, true);
+            w2d w2dVar2 = oVar.F0;
+            if (w2dVar2 != null && w2dVar2 != w2dVar) {
+                w2dVar2.a.f0();
+                w2dVar2.n();
+                w2dVar2.g0.d(true, true);
             }
-            oVar.F0 = e1dVar;
+            oVar.F0 = w2dVar;
             try {
                 oVar.M.getWindow().addFlags(128);
                 return;
             } catch (Exception e) {
-                yc4.g(e, true);
+                ed4.g(e, true);
                 return;
             }
         }
-        if (oVar.F0 == e1dVar) {
+        if (oVar.F0 == w2dVar) {
             oVar.F0 = null;
         }
         try {
             oVar.M.getWindow().clearFlags(128);
         } catch (Exception e2) {
-            yc4.g(e2, true);
+            ed4.g(e2, true);
         }
     }
 
@@ -99,6 +99,6 @@ public final class qu implements b1d {
     }
 
     @Override
-    public final void a(boolean z, x0d x0dVar, float f, boolean z2) {
+    public final void a(boolean z, p2d p2dVar, float f, boolean z2) {
     }
 }

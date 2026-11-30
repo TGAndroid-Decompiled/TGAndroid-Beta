@@ -1,27 +1,52 @@
 package defpackage;
-public final class i34 implements jv9 {
+
+import java.util.ListIterator;
+import java.util.NoSuchElementException;
+public final class i34 implements ListIterator {
+    public static final i34 a = new Object();
+
     @Override
-    public final int a() {
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final boolean hasNext() {
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        throw new NoSuchElementException();
+    }
+
+    @Override
+    public final int nextIndex() {
         return 0;
     }
 
     @Override
-    public final int i(vn4 vn4Var, ba3 ba3Var, int i) {
-        ba3Var.setFlags(4);
-        return -4;
+    public final Object previous() {
+        throw new NoSuchElementException();
     }
 
     @Override
-    public final boolean k() {
-        return true;
+    public final int previousIndex() {
+        return -1;
     }
 
     @Override
-    public final int o(long j) {
-        return 0;
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
     @Override
-    public final void g() {
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

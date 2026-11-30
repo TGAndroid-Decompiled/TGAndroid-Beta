@@ -5,7 +5,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.view.View;
 import java.util.HashSet;
-public final class rx0 extends View implements hqb {
+public final class rx0 extends View implements qrb {
     public final tx0 a;
 
     public rx0(tx0 tx0Var, Context context) {
@@ -20,8 +20,8 @@ public final class rx0 extends View implements hqb {
 
     @Override
     public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), gl.n);
-        setTranslationY(gl.n);
+        setMeasuredDimension(View.MeasureSpec.getSize(i), hl.n);
+        setTranslationY(hl.n);
     }
 
     @Override
@@ -32,19 +32,19 @@ public final class rx0 extends View implements hqb {
             ey0 ey0Var = tx0Var.a;
             if (ey0Var != null) {
                 boolean z = false;
-                int e = ey0Var.e(pqb.w0(null, pqb.a7, false));
+                int e = ey0Var.e(xrb.w0(null, xrb.a7, false));
                 if (paint.getColor() != e) {
                     paint.setColor(e);
                     invalidate();
-                    gl.p3(tx0Var, e, true, null);
-                    if (gl.B(e) >= 0.721f) {
+                    hl.p3(tx0Var, e, true, null);
+                    if (hl.B(e) >= 0.721f) {
                         z = true;
                     }
-                    gl.j3(tx0Var, z);
+                    hl.j3(tx0Var, z);
                 }
             }
         } catch (Exception e2) {
-            yc4.g(e2, true);
+            ed4.g(e2, true);
         }
     }
 

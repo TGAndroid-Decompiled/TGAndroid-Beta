@@ -36,10 +36,10 @@ public final class am1 implements Predicate {
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                return ((cv1) obj2).n8((TLRPC.MessageEntity) obj);
+                return ((cv1) obj2).m8((TLRPC.MessageEntity) obj);
             case 1:
                 TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj2;
-                TLRPC.Peer peer = ((y57) obj).k.from_id;
+                TLRPC.Peer peer = ((a77) obj).k.from_id;
                 if (inputPeer == null) {
                     if (peer != null) {
                         return false;
@@ -62,23 +62,23 @@ public final class am1 implements Predicate {
                 return true;
             case 2:
                 TLObject tLObject = (TLObject) obj2;
-                y57 y57Var = (y57) obj;
+                a77 a77Var = (a77) obj;
                 if (tLObject instanceof TLRPC.User) {
-                    if (y57Var.k.from_id.user_id != ((TLRPC.User) tLObject).id) {
+                    if (a77Var.k.from_id.user_id != ((TLRPC.User) tLObject).id) {
                         return false;
                     }
-                } else if (!(tLObject instanceof TLRPC.Chat) || y57Var.k.from_id.user_id != ((TLRPC.Chat) tLObject).id) {
+                } else if (!(tLObject instanceof TLRPC.Chat) || a77Var.k.from_id.user_id != ((TLRPC.Chat) tLObject).id) {
                     return false;
                 }
                 return true;
             default:
-                vy4 vy4Var = (vy4) obj2;
+                qz4 qz4Var = (qz4) obj2;
                 TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
                 if (starGift instanceof TL_stars.TL_starGiftUnique) {
-                    z = vy4Var.V1.disallow_unique_stargifts;
+                    z = qz4Var.V1.disallow_unique_stargifts;
                 } else {
                     boolean z2 = starGift.limited;
-                    TLRPC.DisallowedGiftsSettings disallowedGiftsSettings = vy4Var.V1;
+                    TLRPC.DisallowedGiftsSettings disallowedGiftsSettings = qz4Var.V1;
                     if (z2) {
                         if (disallowedGiftsSettings.disallow_limited_stargifts && (!starGift.can_upgrade || disallowedGiftsSettings.disallow_unique_stargifts)) {
                             return false;

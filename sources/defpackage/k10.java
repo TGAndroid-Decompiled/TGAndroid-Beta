@@ -23,10 +23,10 @@ public final class k10 extends FrameLayout {
         switch (b) {
             case 0:
                 View[] viewArr = i20Var.g2;
-                int D = km8.D(248.0f, i3 - i, 4);
+                int D = tn8.D(248.0f, i3 - i, 4);
                 for (int i5 = 0; i5 < 5; i5++) {
-                    int M = (D * i5) + gl.M((i5 * 48) + 4);
-                    int M2 = gl.M(9.0f);
+                    int M = (D * i5) + hl.M((i5 * 48) + 4);
+                    int M2 = hl.M(9.0f);
                     View view = viewArr[i5];
                     view.layout(M, M2, view.getMeasuredWidth() + M, viewArr[i5].getMeasuredHeight() + M2);
                 }
@@ -39,7 +39,7 @@ public final class k10 extends FrameLayout {
                 super.onLayout(z, i, i2, i3, i4);
                 r7 r7Var = i20Var.O1;
                 if (r7Var != null && (textView = i20Var.T1) != null) {
-                    int left = (textView.getLeft() - gl.M(4.0f)) - r7Var.getMeasuredWidth();
+                    int left = (textView.getLeft() - hl.M(4.0f)) - r7Var.getMeasuredWidth();
                     r7Var.layout(left, r7Var.getTop(), r7Var.getMeasuredWidth() + left, r7Var.getBottom());
                     return;
                 }

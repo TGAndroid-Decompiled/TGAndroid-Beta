@@ -1,32 +1,32 @@
 package defpackage;
 
 import java.util.concurrent.atomic.AtomicInteger;
-public final class ji1 extends oib implements ft4 {
+public final class ji1 extends vjb implements kt4 {
     public final byte a;
     public boolean b;
     public Object c;
     public final Object d;
     public final Object e;
 
-    public ji1(Object obj, Object obj2, ix2 ix2Var, byte b) {
-        super(2, ix2Var);
+    public ji1(Object obj, Object obj2, kx2 kx2Var, byte b) {
+        super(2, kx2Var);
         this.a = b;
         this.d = obj;
         this.e = obj2;
     }
 
     @Override
-    public final ix2 create(Object obj, ix2 ix2Var) {
+    public final kx2 create(Object obj, kx2 kx2Var) {
         byte b = this.a;
         Object obj2 = this.e;
         Object obj3 = this.d;
         switch (b) {
             case 0:
-                ji1 ji1Var = new ji1((kn4) obj3, (li1) obj2, ix2Var, (byte) 0);
+                ji1 ji1Var = new ji1((pn4) obj3, (li1) obj2, kx2Var, (byte) 0);
                 ji1Var.c = obj;
                 return ji1Var;
             default:
-                ji1 ji1Var2 = new ji1((x83) obj3, (ft4) obj2, ix2Var, (byte) 1);
+                ji1 ji1Var2 = new ji1((a93) obj3, (kt4) obj2, kx2Var, (byte) 1);
                 ji1Var2.c = obj;
                 return ji1Var2;
         }
@@ -35,14 +35,14 @@ public final class ji1 extends oib implements ft4 {
     @Override
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        xbc xbcVar = xbc.a;
-        dy2 dy2Var = (dy2) obj;
-        ix2 ix2Var = (ix2) obj2;
+        edc edcVar = edc.a;
+        fy2 fy2Var = (fy2) obj;
+        kx2 kx2Var = (kx2) obj2;
         switch (b) {
             case 0:
-                return ((ji1) create(dy2Var, ix2Var)).invokeSuspend(xbcVar);
+                return ((ji1) create(fy2Var, kx2Var)).invokeSuspend(edcVar);
             default:
-                return ((ji1) create(dy2Var, ix2Var)).invokeSuspend(xbcVar);
+                return ((ji1) create(fy2Var, kx2Var)).invokeSuspend(edcVar);
         }
     }
 
@@ -50,58 +50,58 @@ public final class ji1 extends oib implements ft4 {
     public final Object invokeSuspend(Object obj) {
         byte b = this.a;
         Object obj2 = this.e;
-        ey2 ey2Var = ey2.a;
+        gy2 gy2Var = gy2.a;
         Object obj3 = this.d;
         switch (b) {
             case 0:
                 boolean z = this.b;
-                xbc xbcVar = xbc.a;
+                edc edcVar = edc.a;
                 if (z) {
                     if (z) {
-                        k0f.b(obj);
+                        e2f.b(obj);
                     } else {
-                        wtb.i("call to 'resume' before 'invoke' with coroutine");
+                        llb.g("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
                 } else {
-                    k0f.b(obj);
-                    dy2 dy2Var = (dy2) this.c;
-                    kn4 kn4Var = (kn4) obj3;
+                    e2f.b(obj);
+                    fy2 fy2Var = (fy2) this.c;
+                    pn4 pn4Var = (pn4) obj3;
                     li1 li1Var = (li1) obj2;
-                    vx2 vx2Var = li1Var.a;
+                    xx2 xx2Var = li1Var.a;
                     int i = li1Var.b;
                     if (i == -3) {
                         i = -2;
                     }
                     y01 y01Var = li1Var.c;
-                    ft4 ki1Var = new ki1(li1Var, null, (byte) 0);
-                    yq8 yq8Var = new yq8(d7e.b(dy2Var, vx2Var), jyd.a(i, y01Var, 4));
-                    yq8Var.R(gy2.b, yq8Var, ki1Var);
+                    kt4 ki1Var = new ki1(li1Var, null, (byte) 0);
+                    hs8 hs8Var = new hs8(iie.b(fy2Var, xx2Var), j0e.a(i, y01Var, 4));
+                    hs8Var.R(iy2.b, hs8Var, ki1Var);
                     this.b = true;
-                    Object a = qoe.a(kn4Var, yq8Var, true, this);
-                    if (a != ey2Var) {
-                        a = xbcVar;
+                    Object a = qqe.a(pn4Var, hs8Var, true, this);
+                    if (a != gy2Var) {
+                        a = edcVar;
                     }
-                    if (a == ey2Var) {
-                        return ey2Var;
+                    if (a == gy2Var) {
+                        return gy2Var;
                     }
                 }
-                return xbcVar;
+                return edcVar;
             default:
-                x83 x83Var = (x83) obj3;
+                a93 a93Var = (a93) obj3;
                 boolean z2 = this.b;
                 if (z2) {
                     if (z2) {
-                        k0f.b(obj);
+                        e2f.b(obj);
                         return obj;
                     }
-                    wtb.i("call to 'resume' before 'invoke' with coroutine");
+                    llb.g("call to 'resume' before 'invoke' with coroutine");
                 } else {
-                    k0f.b(obj);
-                    eq2 a2 = uzd.a();
-                    o47 o47Var = new o47((ft4) obj2, a2, x83Var.h.r(), ((dy2) this.c).c());
-                    i1d i1dVar = x83Var.l;
-                    Object d = ((a11) i1dVar.d).d(o47Var);
+                    e2f.b(obj);
+                    fq2 a2 = x2e.a();
+                    q57 q57Var = new q57((kt4) obj2, a2, a93Var.h.p(), ((fy2) this.c).c());
+                    a3d a3dVar = a93Var.l;
+                    Object d = ((a11) a3dVar.d).d(q57Var);
                     if (d instanceof pj1) {
                         Throwable th = ((pj1) d).a;
                         if (th == null) {
@@ -109,17 +109,17 @@ public final class ji1 extends oib implements ft4 {
                         }
                         throw th;
                     } else if (!(d instanceof qj1)) {
-                        if (((AtomicInteger) ((wbd) i1dVar.e).b).getAndIncrement() == 0) {
-                            cxd.b((dy2) i1dVar.b, new ck4(i1dVar, null));
+                        if (((AtomicInteger) ((pdd) a3dVar.e).b).getAndIncrement() == 0) {
+                            czd.b((fy2) a3dVar.b, new ik4(a3dVar, null));
                         }
                         this.b = true;
                         Object h = a2.h(this);
-                        if (h == ey2Var) {
-                            return ey2Var;
+                        if (h == gy2Var) {
+                            return gy2Var;
                         }
                         return h;
                     } else {
-                        wtb.i("Check failed.");
+                        llb.g("Check failed.");
                     }
                 }
                 return null;

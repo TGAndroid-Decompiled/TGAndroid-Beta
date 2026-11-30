@@ -1,19 +1,14 @@
 package defpackage;
-
-import android.util.SparseArray;
 public final class ws3 {
     public final int a;
-    public final int b;
-    public final SparseArray c = new SparseArray();
-    public final SparseArray d = new SparseArray();
-    public final SparseArray e = new SparseArray();
-    public final SparseArray f = new SparseArray();
-    public final SparseArray g = new SparseArray();
-    public rs3 h;
-    public sj0 i;
+    public final boolean b;
+    public final byte[] c;
+    public final byte[] d;
 
-    public ws3(int i, int i2) {
+    public ws3(int i, boolean z, byte[] bArr, byte[] bArr2) {
         this.a = i;
-        this.b = i2;
+        this.b = z;
+        this.c = bArr;
+        this.d = bArr2;
     }
 }

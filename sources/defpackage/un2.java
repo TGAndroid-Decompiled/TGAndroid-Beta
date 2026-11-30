@@ -1,49 +1,78 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
 import android.view.View;
-public final class un2 extends View {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final RectF d;
-    public final kqb e;
+import android.widget.FrameLayout;
+public final class un2 extends oy0 {
+    public jdc S1;
+    public boolean T1;
+    public final FrameLayout U1;
+    public final boolean V1;
+    public final boolean W1;
+    public int X1;
 
-    public un2(Context context, kqb kqbVar) {
-        super(context);
-        this.e = kqbVar;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        Paint paint3 = new Paint(1);
-        this.c = paint3;
-        this.d = new RectF();
-        paint2.setColor(-1);
-        paint.setColor(pqb.v0(pqb.d6, kqbVar));
-        paint3.setColor(pqb.v0(pqb.nk, kqbVar));
+    public un2(android.content.Context r17, org.telegram.tgnet.TLRPC.Chat r18, long r19, defpackage.ngc r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.un2.<init>(android.content.Context, org.telegram.tgnet.TLRPC$Chat, long, ngc):void");
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int i = pqb.d6;
-        kqb kqbVar = this.e;
-        int v0 = pqb.v0(i, kqbVar);
-        Paint paint = this.a;
-        paint.setColor(v0);
-        int v02 = pqb.v0(pqb.nk, kqbVar);
-        Paint paint2 = this.c;
-        paint2.setColor(v02);
-        RectF rectF = this.d;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        canvas.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint);
-        rectF.inset(gl.M(1.33f), gl.M(1.33f));
-        canvas.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint2);
-        rectF.inset(gl.O(4.67f), gl.O(9.066f));
-        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.b);
+    public final qa9 H0(ra9 ra9Var) {
+        jdc jdcVar = new jdc(this.n1, getContext(), this.a, 0, false, new u82(this, (byte) 7), this.J0);
+        this.S1 = jdcVar;
+        jdcVar.r = false;
+        return jdcVar;
+    }
+
+    @Override
+    public final CharSequence K0() {
+        int i;
+        if (this.W1) {
+            i = 2131751939;
+        } else {
+            i = 2131751934;
+        }
+        return xd6.M0(i, null);
+    }
+
+    public final void Z0(ngc ngcVar, boolean z, boolean z2) {
+        int i;
+        if (z2 && !z && !this.W1) {
+            Context context = getContext();
+            trb trbVar = this.J0;
+            String M0 = xd6.M0(2131751927, null);
+            if (this.V1) {
+                i = 2131751930;
+            } else {
+                i = 2131751929;
+            }
+            jj.M(context, trbVar, M0, xd6.M0(i, null), xd6.M0(2131754479, null), new jc7(this, ngcVar, z, (byte) 15)).show();
+            return;
+        }
+        ngcVar.a(Boolean.valueOf(z));
+        dismiss();
+    }
+
+    public final void a1(boolean z) {
+        boolean z2;
+        if (this.T1 != z) {
+            this.T1 = z;
+            ra9 ra9Var = this.n1;
+            View X0 = ra9Var.X0(this.X1 + 1);
+            if (X0 instanceof v59) {
+                ((v59) X0).a(!z);
+                z2 = false;
+            } else {
+                z2 = true;
+            }
+            View X02 = ra9Var.X0(this.X1 + 2);
+            if (X02 instanceof v59) {
+                ((v59) X02).a(z);
+            } else {
+                z2 = true;
+            }
+            if (z2) {
+                this.S1.O(true);
+            }
+        }
     }
 }

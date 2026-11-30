@@ -1,53 +1,41 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-public final class ud implements Runnable {
+import android.content.DialogInterface;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
+public final class ud implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final hd b;
-    public final Context c;
+    public final Runnable b;
 
-    public ud(hd hdVar, Context context) {
-        this.a = (byte) 2;
-        this.c = context;
-        this.b = hdVar;
+    public ud(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
     }
 
     @Override
-    public final void run() {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        hd hdVar = this.b;
-        Context context = this.c;
+        Runnable runnable = this.b;
         switch (b) {
             case 0:
-                if (hdVar != null) {
-                    hdVar.dismiss();
+                if (runnable != null) {
+                    runnable.run();
+                    return;
                 }
-                n01.u(context, sc6.M0(2131752868, null));
                 return;
             case 1:
-                if (hdVar != null) {
-                    hdVar.dismiss();
-                }
-                n01.u(context, sc6.M0(2131752868, null));
+                runnable.run();
+                return;
+            case 2:
+                Drawable[] drawableArr = PhotoViewer.e9;
+                runnable.run();
                 return;
             default:
-                if (!((Activity) context).isFinishing()) {
-                    try {
-                        hdVar.dismiss();
-                        return;
-                    } catch (Exception e) {
-                        yc4.g(e, true);
-                        return;
-                    }
+                if (runnable != null) {
+                    runnable.run();
+                    return;
                 }
                 return;
         }
-    }
-
-    public ud(hd hdVar, Context context, byte b) {
-        this.a = b;
-        this.b = hdVar;
-        this.c = context;
     }
 }

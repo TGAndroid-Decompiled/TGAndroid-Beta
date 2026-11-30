@@ -5,7 +5,7 @@ public abstract class y1 {
     }
 
     public boolean c() {
-        return this instanceof qkb;
+        return this instanceof ylb;
     }
 
     public abstract hk0 e();
@@ -14,19 +14,19 @@ public abstract class y1 {
         return this instanceof lk0;
     }
 
-    public zk2 h(wp3 wp3Var) {
+    public al2 h(zp3 zp3Var) {
         char charAt;
-        int i = wp3Var.e;
-        String str = wp3Var.a;
-        if (wp3Var.g < 4 && i < str.length() && str.charAt(i) == '>') {
-            int i2 = wp3Var.c + wp3Var.g;
+        int i = zp3Var.e;
+        String str = zp3Var.a;
+        if (zp3Var.g < 4 && i < str.length() && str.charAt(i) == '>') {
+            int i2 = zp3Var.c + zp3Var.g;
             int i3 = i2 + 1;
-            String str2 = wp3Var.a;
+            String str2 = zp3Var.a;
             int i4 = i + 1;
             if (i4 < str2.length() && ((charAt = str2.charAt(i4)) == '\t' || charAt == ' ')) {
                 i3 = i2 + 2;
             }
-            return new zk2(-1, i3, false);
+            return new al2(-1, i3, false);
         }
         return null;
     }
@@ -37,6 +37,6 @@ public abstract class y1 {
     public void a(CharSequence charSequence) {
     }
 
-    public void g(sq5 sq5Var) {
+    public void g(wr5 wr5Var) {
     }
 }

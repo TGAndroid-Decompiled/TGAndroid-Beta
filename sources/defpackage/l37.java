@@ -1,224 +1,262 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.view.animation.DecelerateInterpolator;
-public class l37 extends Drawable {
-    public final Paint a;
-    public final Paint b;
-    public boolean c;
-    public long d;
-    public float e;
-    public float f;
-    public int g;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+public final class l37 extends LinearLayout {
+    public final de0 a;
+    public final xb b;
+    public final TextView c;
+    public final rb0 d;
+    public final trb e;
+    public Drawable f;
     public boolean h;
-    public final DecelerateInterpolator i;
-    public int j;
-    public int k;
-    public boolean l;
-    public float m;
     public boolean n;
-    public int o;
 
-    public l37() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        this.h = true;
-        this.i = new DecelerateInterpolator();
-        this.o = 255;
-        paint.setStrokeWidth(gl.M(2.0f));
-        paint2.setStrokeWidth(gl.p * 1.66f);
-        paint2.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setStyle(Paint.Style.STROKE);
-        this.m = 1.0f;
+    public l37(Context context, trb trbVar) {
+        super(context);
+        this.h = false;
+        this.e = trbVar;
+        setOrientation(0);
+        rb0 rb0Var = new rb0((trb) null);
+        this.d = rb0Var;
+        rb0Var.s(hl.M(18.0f));
+        de0 de0Var = new de0(context);
+        this.a = de0Var;
+        de0Var.setRoundRadius(hl.M(14.0f));
+        addView(de0Var, rwe.k(8.0f, 4.0f, 0.0f, 0.0f, 28, 28));
+        xb xbVar = new xb(context, (byte) 26);
+        this.b = xbVar;
+        vsb.X(xbVar, xrb.G6, trbVar);
+        xbVar.setTextSize(1, 15.0f);
+        xbVar.setSingleLine(true);
+        xbVar.setGravity(3);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        xbVar.setEllipsize(truncateAt);
+        addView(xbVar, rwe.t(-2, -2, 16, 12, 0, 0, 0));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        vsb.X(textView, xrb.A6, trbVar);
+        textView.setTextSize(1, 15.0f);
+        textView.setSingleLine(true);
+        textView.setGravity(3);
+        textView.setEllipsize(truncateAt);
+        addView(textView, rwe.t(-2, -2, 16, 12, 0, 8, 0));
     }
 
-    public final void a(boolean z, float f) {
-        this.d = 0L;
-        float f2 = this.f;
-        if (f2 == 1.0f) {
-            this.c = true;
-        } else if (f2 == 0.0f) {
-            this.c = false;
-        }
-        this.d = 0L;
-        if (z) {
-            if (f2 < f) {
-                this.g = (int) (f2 * 200.0f);
-            } else {
-                this.g = (int) ((1.0f - f2) * 200.0f);
+    public final void a() {
+        this.b.setPadding(0, 0, 0, 0);
+        Drawable drawable = this.f;
+        if (drawable != null) {
+            if (drawable instanceof wl) {
+                ((wl) drawable).o(this);
             }
-            this.d = SystemClock.elapsedRealtime();
-            this.e = f;
-        } else {
-            this.f = f;
-            this.e = f;
+            this.f = null;
+            invalidate();
         }
-        invalidateSelf();
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        int i;
-        float abs;
-        float M;
-        float abs2;
-        float abs3;
-        int i2;
+    public final void dispatchDraw(Canvas canvas) {
         float f;
         float f2;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = this.d;
-        long j2 = elapsedRealtime - j;
-        float f3 = this.f;
-        float f4 = this.e;
-        if (f3 != f4) {
-            if (j != 0) {
-                int i3 = (int) (this.g + j2);
-                this.g = i3;
-                if (i3 >= 200) {
-                    this.f = f4;
-                } else {
-                    int i4 = (f3 > f4 ? 1 : (f3 == f4 ? 0 : -1));
-                    DecelerateInterpolator decelerateInterpolator = this.i;
-                    float f5 = i3 / 200.0f;
-                    if (i4 < 0) {
-                        this.f = decelerateInterpolator.getInterpolation(f5) * this.e;
-                    } else {
-                        this.f = 1.0f - decelerateInterpolator.getInterpolation(f5);
-                    }
-                }
-            }
-            invalidateSelf();
-        }
-        float f6 = this.m;
-        if (f6 < 1.0f) {
-            float f7 = (((float) j2) / 200.0f) + f6;
-            this.m = f7;
-            if (f7 > 1.0f) {
-                this.m = 1.0f;
-            }
-            invalidateSelf();
-        }
-        this.d = elapsedRealtime;
-        canvas.save();
-        canvas.translate(((gl.M(24.0f) / 2) - gl.M(9.0f)) - (gl.M(1.0f) * this.f), gl.M(24.0f) / 2);
-        int i5 = this.j;
-        if (i5 == 0) {
-            i5 = pqb.w0(null, pqb.v8, false);
-        }
-        int i6 = this.k;
-        if (i6 == 0) {
-            i6 = pqb.w0(null, pqb.s8, false);
-        }
-        boolean z = this.h;
-        float f8 = this.f;
-        boolean z2 = this.c;
-        Paint paint = this.a;
-        if (z) {
-            if (z2) {
-                i2 = -180;
+        super.dispatchDraw(canvas);
+        Drawable drawable = this.f;
+        if (drawable != null) {
+            if (drawable instanceof wl) {
+                f = 24.0f;
             } else {
-                i2 = 180;
+                f = 20.0f;
             }
-            canvas.rotate(f8 * i2, gl.M(9.0f), 0.0f);
-            paint.setColor(i5);
-            paint.setAlpha(this.o);
-            if (this.l) {
-                f = me4.A(1.0f, this.f, paint.getStrokeWidth() / 2.0f, gl.M(0.5f) * this.f);
-            } else {
-                f = 0.0f;
-            }
-            float M2 = (gl.M(18.0f) - (gl.M(3.0f) * this.f)) - 0.0f;
-            if (this.l) {
-                f2 = (1.0f - this.f) * (paint.getStrokeWidth() / 2.0f);
+            int M = hl.M(f);
+            if (this.f instanceof wl) {
+                f2 = -2.0f;
             } else {
                 f2 = 0.0f;
             }
-            canvas.drawLine(f, 0.0f, M2 - f2, 0.0f, paint);
-            abs = ((1.0f - Math.abs(this.f)) * gl.M(5.0f)) - (Math.abs(this.f) * gl.M(0.5f));
-            M = gl.M(18.0f) - (Math.abs(this.f) * gl.M(2.5f));
-            abs2 = (Math.abs(this.f) * gl.M(2.0f)) + gl.M(5.0f);
-            abs3 = Math.abs(this.f) * gl.M(7.5f);
-            if (this.l) {
-                abs3 = me4.A(1.0f, this.f, paint.getStrokeWidth() / 2.0f, abs3);
-                float M3 = (gl.M(0.5f) * this.f) + abs;
-                M -= ((1.0f - this.f) * (paint.getStrokeWidth() / 2.0f)) + (gl.M(0.5f) * this.f);
-                abs2 -= gl.M(0.25f) * this.f;
-                abs = (gl.M(0.25f) * this.f) + M3;
+            int M2 = hl.M(f2);
+            Drawable drawable2 = this.f;
+            xb xbVar = this.b;
+            drawable2.setBounds(xbVar.getLeft() + M2, ((xbVar.getBottom() + xbVar.getTop()) - M) / 2, xbVar.getLeft() + M2 + M, ((xbVar.getBottom() + xbVar.getTop()) + M) / 2);
+            Drawable drawable3 = this.f;
+            if (drawable3 instanceof wl) {
+                ((wl) drawable3).p(System.currentTimeMillis());
+            }
+            this.f.draw(canvas);
+        }
+    }
+
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        this.b.invalidate();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.n = true;
+        Drawable drawable = this.f;
+        if (drawable instanceof wl) {
+            ((wl) drawable).b(this);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.n = false;
+        Drawable drawable = this.f;
+        if (drawable instanceof wl) {
+            ((wl) drawable).o(this);
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.h) {
+            canvas.drawLine(hl.M(52.0f), getHeight() - 1, getWidth() - hl.M(8.0f), getHeight() - 1, xrb.j0);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(36.0f), 1073741824));
+    }
+
+    public void setChat(TLRPC.Chat chat) {
+        a();
+        xb xbVar = this.b;
+        TextView textView = this.c;
+        de0 de0Var = this.a;
+        if (chat == null) {
+            xbVar.setText("");
+            textView.setText("");
+            de0Var.setImageDrawable(null);
+            return;
+        }
+        rb0 rb0Var = this.d;
+        rb0Var.p(chat);
+        TLRPC.ChatPhoto chatPhoto = chat.photo;
+        if (chatPhoto != null && chatPhoto.photo_small != null) {
+            de0Var.g(chat, rb0Var);
+        } else {
+            de0Var.setImageDrawable(rb0Var);
+        }
+        xbVar.setText(chat.title);
+        String K = gd2.K(chat, false);
+        if (K != null) {
+            textView.setText("@".concat(K));
+        } else {
+            textView.setText("");
+        }
+        de0Var.setVisibility(0);
+        textView.setVisibility(0);
+    }
+
+    public void setDivider(boolean z) {
+        if (z != this.h) {
+            this.h = z;
+            setWillNotDraw(!z);
+            invalidate();
+        }
+    }
+
+    public void setEmojiSuggestion(mu6 mu6Var) {
+        this.a.setVisibility(4);
+        this.c.setVisibility(4);
+        String str = mu6Var.a;
+        if (str != null && str.startsWith("animated_")) {
+            try {
+                Drawable drawable = this.f;
+                if (drawable instanceof wl) {
+                    ((wl) drawable).o(this);
+                    this.f = null;
+                }
+                wl m = wl.m(wec.t0, Long.parseLong(mu6Var.a.substring(9)), null, 0);
+                this.f = m;
+                if (this.n) {
+                    m.b(this);
+                }
+            } catch (Exception unused) {
+                this.f = bw3.g(mu6Var.a);
             }
         } else {
-            if (z2) {
-                i = -225;
-            } else {
-                i = 135;
-            }
-            canvas.rotate(f8 * i, gl.M(9.0f), 0.0f);
-            if (this.n) {
-                paint.setColor(i5);
-                paint.setAlpha(this.o);
-                canvas.drawLine((gl.M(1.0f) * this.f) + ((1.0f - Math.abs(this.f)) * gl.O(2.0f)), 0.0f, ((gl.M(17.0f) * this.f) + ((1.0f - this.f) * gl.O(16.0f))) - 0.0f, 0.0f, paint);
-                abs = ((1.0f - Math.abs(this.f)) * gl.O(5.0f)) - (Math.abs(this.f) * gl.O(0.5f));
-                M = (Math.abs(this.f) * gl.O(9.0f)) + ((1.0f - Math.abs(this.f)) * gl.O(16.0f));
-                abs2 = (Math.abs(this.f) * gl.O(3.0f)) + gl.O(5.0f);
-                abs3 = (Math.abs(this.f) * gl.O(7.0f)) + gl.O(2.0f);
-            } else {
-                int w0 = pqb.w0(null, pqb.y8, false);
-                gl.S0(this.f, 1.0f, i6, pqb.w0(null, pqb.w8, false));
-                paint.setColor(gl.S0(this.f, 1.0f, i5, w0));
-                paint.setAlpha(this.o);
-                canvas.drawLine(this.f * gl.M(1.0f), 0.0f, (gl.M(18.0f) - (gl.M(1.0f) * this.f)) - 0.0f, 0.0f, paint);
-                abs = ((1.0f - Math.abs(this.f)) * gl.M(5.0f)) - (Math.abs(this.f) * gl.M(0.5f));
-                M = gl.M(18.0f) - (Math.abs(this.f) * gl.M(9.0f));
-                abs2 = (Math.abs(this.f) * gl.M(3.0f)) + gl.M(5.0f);
-                abs3 = Math.abs(this.f) * gl.M(9.0f);
-            }
+            this.f = bw3.g(mu6Var.a);
         }
-        float f9 = abs3;
-        float f10 = abs2;
-        float f11 = abs;
-        float f12 = M;
-        if (this.n) {
-            canvas.drawLine(f9, -f10, f12, -f11, paint);
-            canvas.drawLine(f9, f10, f12, f11, paint);
+        Drawable drawable2 = this.f;
+        xb xbVar = this.b;
+        if (drawable2 == null) {
+            xbVar.setPadding(0, 0, 0, 0);
+            StringBuilder sb = new StringBuilder();
+            sb.append(mu6Var.a);
+            sb.append(":  ");
+            sb.append(mu6Var.b);
+            xbVar.setText(sb);
+            return;
+        }
+        xbVar.setPadding(hl.M(22.0f), 0, 0, 0);
+        StringBuilder sb2 = new StringBuilder();
+        sb2.append(":  ");
+        sb2.append(mu6Var.b);
+        xbVar.setText(sb2);
+    }
+
+    public void setIsDarkTheme(boolean z) {
+        TextView textView = this.c;
+        xb xbVar = this.b;
+        if (z) {
+            vsb.q(xbVar);
+            vsb.q(textView);
+            xbVar.setTextColor(-1);
+            textView.setTextColor(-4473925);
+            return;
+        }
+        int i = xrb.G6;
+        trb trbVar = this.e;
+        vsb.X(xbVar, i, trbVar);
+        vsb.X(textView, xrb.A6, trbVar);
+    }
+
+    public void setText(String str) {
+        a();
+        this.a.setVisibility(4);
+        this.c.setVisibility(4);
+        this.b.setText(str);
+    }
+
+    public void setUser(TLRPC.User user) {
+        a();
+        xb xbVar = this.b;
+        TextView textView = this.c;
+        de0 de0Var = this.a;
+        if (user == null) {
+            xbVar.setText("");
+            textView.setText("");
+            de0Var.setImageDrawable(null);
+            return;
+        }
+        rb0 rb0Var = this.d;
+        rb0Var.q(user);
+        TLRPC.UserProfilePhoto userProfilePhoto = user.photo;
+        if (userProfilePhoto != null && userProfilePhoto.photo_small != null) {
+            de0Var.g(user, rb0Var);
         } else {
-            canvas.drawLine(f9, -f10, f12 - 0.0f, -f11, paint);
-            canvas.drawLine(f9, f10, f12, f11, paint);
+            de0Var.setImageDrawable(rb0Var);
         }
-        canvas.restore();
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return gl.M(24.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return gl.M(24.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        if (this.o != i) {
-            this.o = i;
-            this.a.setAlpha(i);
-            this.b.setAlpha(i);
-            invalidateSelf();
+        xbVar.setText(jfc.r(user));
+        if (jfc.p(user) != null) {
+            textView.setText("@" + jfc.p(user));
+        } else {
+            textView.setText("");
         }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+        de0Var.setVisibility(0);
+        textView.setVisibility(0);
     }
 }

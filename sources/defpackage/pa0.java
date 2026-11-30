@@ -5,9 +5,9 @@ public final class pa0 {
     public final String c;
     public final String d;
     public final byte e;
-    public final uy6 f;
+    public final vz6 f;
 
-    public pa0(String str, String str2, String str3, String str4, int i, uy6 uy6Var) {
+    public pa0(String str, String str2, String str3, String str4, int i, vz6 vz6Var) {
         if (str != null) {
             this.a = str;
             if (str2 != null) {
@@ -17,19 +17,19 @@ public final class pa0 {
                     if (str4 != null) {
                         this.d = str4;
                         this.e = i;
-                        this.f = uy6Var;
+                        this.f = vz6Var;
                         return;
                     }
-                    m6d.h("Null installUuid");
+                    p4d.j("Null installUuid");
                     throw null;
                 }
-                m6d.h("Null versionName");
+                p4d.j("Null versionName");
                 throw null;
             }
-            m6d.h("Null versionCode");
+            p4d.j("Null versionCode");
             throw null;
         }
-        m6d.h("Null appIdentifier");
+        p4d.j("Null appIdentifier");
         throw null;
     }
 

@@ -1,33 +1,33 @@
 package defpackage;
-public abstract class d2 implements tx2 {
-    public final ux2 a;
+public abstract class d2 implements vx2 {
+    public final wx2 a;
 
-    public d2(ux2 ux2Var) {
-        this.a = ux2Var;
+    public d2(wx2 wx2Var) {
+        this.a = wx2Var;
     }
 
     @Override
-    public final Object fold(Object obj, ft4 ft4Var) {
-        return ft4Var.invoke(obj, this);
+    public final Object fold(Object obj, kt4 kt4Var) {
+        return kt4Var.invoke(obj, this);
     }
 
     @Override
-    public tx2 get(ux2 ux2Var) {
-        return x1e.a(this, ux2Var);
+    public vx2 get(wx2 wx2Var) {
+        return cie.a(this, wx2Var);
     }
 
     @Override
-    public final ux2 getKey() {
+    public final wx2 getKey() {
         return this.a;
     }
 
     @Override
-    public vx2 minusKey(ux2 ux2Var) {
-        return x1e.b(this, ux2Var);
+    public xx2 minusKey(wx2 wx2Var) {
+        return cie.b(this, wx2Var);
     }
 
     @Override
-    public final vx2 plus(vx2 vx2Var) {
-        return x1e.c(this, vx2Var);
+    public final xx2 plus(xx2 xx2Var) {
+        return cie.c(this, xx2Var);
     }
 }

@@ -1,36 +1,26 @@
 package defpackage;
-public final class cg9 extends b4 {
-    public final boolean m(a96 a96Var) {
-        v3 v3Var;
-        Object obj = this.a;
-        if (obj == null) {
-            if (a96Var.isDone()) {
-                if (b4.f.b(this, null, b4.h(a96Var))) {
-                    b4.e(this);
-                    return true;
-                }
-                return false;
-            }
-            y3 y3Var = new y3(this, a96Var);
-            if (b4.f.b(this, null, y3Var)) {
-                try {
-                    a96Var.b(y3Var, yo3.a);
-                    return true;
-                } catch (Throwable th) {
-                    try {
-                        v3Var = new v3(th);
-                    } catch (Throwable unused) {
-                        v3Var = v3.b;
-                    }
-                    b4.f.b(this, y3Var, v3Var);
-                    return true;
-                }
-            }
-            obj = this.a;
-        }
-        if (obj instanceof u3) {
-            a96Var.cancel(((u3) obj).a);
-        }
-        return false;
+
+import android.view.View;
+import java.io.Serializable;
+import org.telegram.tgnet.tl.TL_stars;
+public final class cg9 implements exa, lgc {
+    public final eh9 a;
+
+    public cg9(eh9 eh9Var) {
+        this.a = eh9Var;
+    }
+
+    @Override
+    public final void b(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z) {
+        this.a.j0(tL_starGiftUnique, j, z);
+    }
+
+    @Override
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.l0((acc) obj);
     }
 }

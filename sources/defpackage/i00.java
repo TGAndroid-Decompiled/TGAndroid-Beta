@@ -280,9 +280,9 @@ public abstract class i00 {
             }
             Looper myLooper = Looper.myLooper();
             if (myLooper != null && myLooper != Looper.getMainLooper()) {
-                xr2 xr2Var = new xr2();
-                rd0.a().execute(new ef2(applicationContext, xr2Var, (byte) 28));
-                xr2Var.b();
+                yr2 yr2Var = new yr2();
+                rd0.a().execute(new ff2(applicationContext, yr2Var, (byte) 28));
+                yr2Var.b();
                 AudioManager audioManager2 = a;
                 audioManager2.getClass();
                 return audioManager2;

@@ -1,13 +1,10 @@
 package defpackage;
-
-import android.content.ComponentName;
-import android.os.IBinder;
 public final class gq7 {
-    public final ComponentName a;
-    public final IBinder b;
+    public final int a;
+    public final Object[] b;
 
-    public gq7(ComponentName componentName, IBinder iBinder) {
-        this.a = componentName;
-        this.b = iBinder;
+    public gq7(int i, Object[] objArr) {
+        this.a = i;
+        this.b = objArr;
     }
 }

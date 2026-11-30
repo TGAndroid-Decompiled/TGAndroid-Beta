@@ -1,32 +1,50 @@
 package defpackage;
+public final class fod extends kod {
+    public final transient int c;
+    public final transient int d;
+    public final kod e;
 
-import android.os.BadParcelableException;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class fod {
-    public static final int a = 0;
-
-    static {
-        fod.class.getClassLoader();
+    public fod(kod kodVar, int i, int i2) {
+        this.e = kodVar;
+        this.c = i;
+        this.d = i2;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
+    @Override
+    public final Object get(int i) {
+        n9f.a(i, this.d);
+        return this.e.get(i + this.c);
     }
 
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
-        }
-        throw new BadParcelableException(ck9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
+    @Override
+    public final int i() {
+        return this.e.j() + this.c + this.d;
     }
 
-    public static void c(Parcel parcel, IInterface iInterface) {
-        parcel.writeStrongBinder(iInterface.asBinder());
+    @Override
+    public final int j() {
+        return this.e.j() + this.c;
+    }
+
+    @Override
+    public final boolean l() {
+        return true;
+    }
+
+    @Override
+    public final Object[] m() {
+        return this.e.m();
+    }
+
+    @Override
+    public final kod subList(int i, int i2) {
+        n9f.c(i, i2, this.d);
+        int i3 = this.c;
+        return this.e.subList(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final int size() {
+        return this.d;
     }
 }

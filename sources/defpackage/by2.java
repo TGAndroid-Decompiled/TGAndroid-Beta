@@ -1,31 +1,19 @@
 package defpackage;
-public final class by2 {
-    public static final by2 a;
-    public static final by2 b;
-    public static final by2 c;
-    public static final by2 d;
-    public static final by2 e;
-    public static final by2[] f;
+
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.ServiceConfigurationError;
+public abstract class by2 {
+    public static final Collection a;
 
     static {
-        ?? r0 = new Enum("CPU_ACQUIRED", 0);
-        a = r0;
-        ?? r1 = new Enum("BLOCKING", 1);
-        b = r1;
-        ?? r3 = new Enum("PARKING", 2);
-        c = r3;
-        ?? r5 = new Enum("DORMANT", 3);
-        d = r5;
-        ?? r7 = new Enum("TERMINATED", 4);
-        e = r7;
-        f = new by2[]{r0, r1, r3, r5, r7};
-    }
-
-    public static by2 valueOf(String str) {
-        return (by2) Enum.valueOf(by2.class, str);
-    }
-
-    public static by2[] values() {
-        return (by2[]) f.clone();
+        try {
+            Iterator it = Arrays.asList(new ek()).iterator();
+            it.getClass();
+            a = dca.a(new ut2(new eca(it, (byte) 1)));
+        } catch (Throwable th) {
+            throw new ServiceConfigurationError(th.getMessage(), th);
+        }
     }
 }

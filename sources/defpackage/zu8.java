@@ -1,146 +1,40 @@
 package defpackage;
 
-import j$.util.Comparator$CC;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class zu8 {
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public int e;
-    public long f;
-    public int g;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList h = new ArrayList();
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
+public final class zu8 implements View.OnClickListener {
+    public final byte a;
+    public final lv8 b;
 
-    public zu8(int i) {
-        this.a = i;
+    public zu8(lv8 lv8Var, byte b) {
+        this.a = b;
+        this.b = lv8Var;
     }
 
-    public final void a() {
-        int i = 0;
-        this.b = false;
-        this.c = true;
-        ArrayList arrayList = this.h;
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
-        }
-        arrayList.clear();
-    }
-
-    public final void b(TLRPC.UserFull userFull) {
-        ArrayList arrayList = this.d;
-        if (userFull != null && (userFull.flags2 & 64) != 0) {
-            long j = userFull.personal_channel_id;
-            int i = userFull.personal_channel_message;
-            if (this.c || this.b) {
-                if (this.f == j && this.g == i) {
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        lv8 lv8Var = this.b;
+        switch (b) {
+            case 0:
+                ProfileActivity profileActivity = lv8Var.e;
+                profileActivity.getMessagesController().G3(profileActivity, profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1)), null, profileActivity.getClassGuid(), null, false, false);
+                return;
+            default:
+                ProfileActivity profileActivity2 = lv8Var.e;
+                profileActivity2.S4 = !profileActivity2.S4;
+                if (!profileActivity2.R4) {
+                    profileActivity2.R4 = true;
+                }
+                profileActivity2.i3();
+                view.requestLayout();
+                profileActivity2.d.g(profileActivity2.P3);
+                int i = profileActivity2.r6;
+                if (i >= 0) {
+                    profileActivity2.c.g1(i, profileActivity2.s6 - profileActivity2.a.getPaddingTop());
                     return;
                 }
-                this.c = false;
-                arrayList.clear();
-            }
-            int i2 = this.e + 1;
-            this.e = i2;
-            this.b = true;
-            this.f = j;
-            this.g = i;
-            int i3 = this.a;
-            long e = pdc.h(i3).e();
-            rg7 a0 = rg7.a0(i3);
-            a0.a.c(new xe7(this, i, a0, j, e, i2));
-            return;
-        }
-        this.e++;
-        this.c = true;
-        arrayList.clear();
-        a();
-    }
-
-    public final void c(TLObject tLObject, rg7 rg7Var, long j, int i, ArrayList arrayList) {
-        if (tLObject instanceof TLRPC.messages_Messages) {
-            TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-            int i2 = this.a;
-            ce7.s1(i2).j4(messages_messages.users, false);
-            ce7.s1(i2).c4(messages_messages.chats, false);
-            rg7Var.n1(messages_messages.users, messages_messages.chats, true, true);
-            rg7Var.i1(3, 0, 0, -j, 0L, messages_messages, false);
-            if (i == this.e && !messages_messages.messages.isEmpty()) {
-                ArrayList arrayList2 = this.d;
-                arrayList2.clear();
-                Collections.sort(arrayList, Comparator$CC.comparingInt(new mm((byte) 10)));
-                TLRPC.Message message = (TLRPC.Message) b00.g(1, messages_messages.messages);
-                long j2 = message.grouped_id;
-                if (j2 != 0) {
-                    ArrayList<TLRPC.Message> arrayList3 = messages_messages.messages;
-                    int size = arrayList3.size();
-                    int i3 = 0;
-                    while (i3 < size) {
-                        TLRPC.Message message2 = arrayList3.get(i3);
-                        i3++;
-                        TLRPC.Message message3 = message2;
-                        if (message3.grouped_id == j2) {
-                            arrayList2.add(new y57(i2, message3, false, true));
-                        }
-                    }
-                } else {
-                    arrayList2.add(new y57(i2, message, false, true));
-                }
-                if (!arrayList2.isEmpty()) {
-                    a();
-                }
-            }
-        } else if (i != this.e) {
-        } else {
-            a();
-        }
-    }
-
-    public final void d(int i, int i2, long j, rg7 rg7Var, ArrayList arrayList) {
-        if (i != this.e) {
-            return;
-        }
-        boolean isEmpty = arrayList.isEmpty();
-        int i3 = this.a;
-        if (!isEmpty) {
-            ArrayList arrayList2 = this.d;
-            arrayList2.clear();
-            Collections.sort(arrayList, Comparator$CC.comparingInt(new mm((byte) 9)));
-            TLRPC.Message message = (TLRPC.Message) arrayList.get(arrayList.size() - 1);
-            long j2 = message.grouped_id;
-            if (j2 != 0) {
-                int size = arrayList.size();
-                int i4 = 0;
-                while (i4 < size) {
-                    Object obj = arrayList.get(i4);
-                    i4++;
-                    TLRPC.Message message2 = (TLRPC.Message) obj;
-                    if (message2.grouped_id == j2) {
-                        arrayList2.add(new y57(i3, message2, false, true));
-                    }
-                }
-            } else {
-                arrayList2.add(new y57(i3, message, false, true));
-            }
-            if (!arrayList2.isEmpty()) {
-                a();
                 return;
-            }
         }
-        TLRPC.TL_channels_getMessages tL_channels_getMessages = new TLRPC.TL_channels_getMessages();
-        tL_channels_getMessages.channel = ce7.s1(i3).h1(j);
-        for (int i5 = 10; i5 >= 0; i5--) {
-            int i6 = i2 - i5;
-            if (i6 >= 0) {
-                tL_channels_getMessages.id.add(Integer.valueOf(i6));
-            }
-        }
-        ConnectionsManager.getInstance(i3).sendRequest(tL_channels_getMessages, new sc7(this, rg7Var, j, i, arrayList));
     }
 }

@@ -1,21 +1,17 @@
 package defpackage;
+public final class hne implements cu7 {
+    public static final hne a = new Object();
 
-import java.lang.reflect.Method;
-public abstract class hne {
-    public static void a(Throwable th, Throwable th2) {
-        th.getClass();
-        th2.getClass();
-        if (th != th2) {
-            Integer num = sv5.a;
-            if (num != null && num.intValue() < 19) {
-                Method method = hh8.a;
-                if (method != null) {
-                    method.invoke(th, th2);
-                    return;
-                }
-                return;
-            }
-            th.addSuppressed(th2);
+    static {
+        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

@@ -17,9 +17,9 @@ public final class er implements IntSupplier {
         Object obj = this.b;
         switch (b) {
             case 0:
-                return ((gr) obj).t3.f() << 1;
+                return ((gr) obj).u3.f() << 1;
             case 1:
-                return ((gr) obj).v3.f() << 1;
+                return ((gr) obj).w3.f() << 1;
             case 2:
                 if (!ConnectionsManager.getInstance(((gr) obj).b).isTestBackend()) {
                     return 20;
@@ -41,7 +41,7 @@ public final class er implements IntSupplier {
                 }
                 return 30;
             default:
-                return en2.f(((ot9) obj).U, -1290001879, 1375731712);
+                return fn2.f(((vu9) obj).U, -1290001879, 1375731712);
         }
     }
 }

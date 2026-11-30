@@ -23,12 +23,12 @@ public final class r40 extends BiometricPrompt$AuthenticationCallback {
         WeakReference weakReference = ((kj0) this.a).a;
         if (weakReference.get() != null && ((mj0) weakReference.get()).l) {
             mj0 mj0Var = (mj0) weakReference.get();
-            al7 al7Var = mj0Var.s;
-            if (al7Var == null) {
-                al7Var = new al7();
-                mj0Var.s = al7Var;
+            cm7 cm7Var = mj0Var.s;
+            if (cm7Var == null) {
+                cm7Var = new cm7();
+                mj0Var.s = cm7Var;
             }
-            mj0.f(al7Var, Boolean.TRUE);
+            mj0.f(cm7Var, Boolean.TRUE);
         }
     }
 
@@ -37,18 +37,18 @@ public final class r40 extends BiometricPrompt$AuthenticationCallback {
         IdentityCredential b;
         hj0 hj0Var = null;
         if (authenticationResult != null && (cryptoObject = authenticationResult.getCryptoObject()) != null) {
-            Cipher d = r43.d(cryptoObject);
+            Cipher d = t43.d(cryptoObject);
             if (d != null) {
                 hj0Var = new hj0(d);
             } else {
-                Signature f = r43.f(cryptoObject);
+                Signature f = t43.f(cryptoObject);
                 if (f != null) {
                     hj0Var = new hj0(f);
                 } else {
-                    Mac e = r43.e(cryptoObject);
+                    Mac e = t43.e(cryptoObject);
                     if (e != null) {
                         hj0Var = new hj0(e);
-                    } else if (Build.VERSION.SDK_INT >= 30 && (b = s43.b(cryptoObject)) != null) {
+                    } else if (Build.VERSION.SDK_INT >= 30 && (b = u43.b(cryptoObject)) != null) {
                         hj0Var = new hj0(b);
                     }
                 }

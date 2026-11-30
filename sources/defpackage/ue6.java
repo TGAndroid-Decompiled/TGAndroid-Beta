@@ -1,40 +1,40 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ue6 extends c4 {
-    public static final Parcelable.Creator<ue6> CREATOR = new jcd((byte) 8);
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final boolean f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+public final class ue6 extends View {
+    public final Drawable a;
+    public final ImageReceiver b;
 
-    public ue6(boolean z, boolean z2, boolean z3, boolean z4, boolean z5, boolean z6) {
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = z4;
-        this.e = z5;
-        this.f = z6;
+    public ue6(cf6 cf6Var, Context context) {
+        super(context);
+        this.a = getContext().getResources().getDrawable(2131231658).mutate();
+        rb0 rb0Var = new rb0((trb) null);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        rb0Var.q(cf6Var.getUserConfig().f());
+        imageReceiver.U(cf6Var.getUserConfig().f(), rb0Var, null);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        a1f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        a1f.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        a1f.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        a1f.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        a1f.q(parcel, 6, 4);
-        parcel.writeInt(this.f ? 1 : 0);
-        a1f.s(parcel, r);
+    public final void dispatchDraw(Canvas canvas) {
+        int M = hl.M(62.0f);
+        int M2 = hl.M(85.0f);
+        Drawable drawable = this.a;
+        drawable.setBounds(0, 0, M, M2);
+        drawable.draw(canvas);
+        int M3 = hl.M(62.0f);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.q0(M3);
+        imageReceiver.i0(hl.M(6.0f), hl.M(6.0f), hl.M(50.0f), hl.M(50.0f));
+        imageReceiver.h(canvas, null);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(hl.M(62.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(85.0f), 1073741824));
     }
 }

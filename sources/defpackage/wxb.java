@@ -1,67 +1,41 @@
 package defpackage;
-public enum wxb extends izb {
-    public wxb() {
-        super("BeforeAttributeValue", 36);
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public enum wxb implements Parcelable {
+    PRESENT("present"),
+    SUPPORTED("supported"),
+    NOT_SUPPORTED("not-supported");
+    
+    public static final Parcelable.Creator<wxb> CREATOR = new rid((byte) 8);
+    public final String a;
+
+    wxb(String str) {
+        this.a = str;
+    }
+
+    public static wxb a(String str) {
+        wxb[] values;
+        for (wxb wxbVar : values()) {
+            if (str.equals(wxbVar.a)) {
+                return wxbVar;
+            }
+        }
+        throw new Exception(uv6.o("TokenBindingStatus ", str, " not supported"));
     }
 
     @Override
-    public final void c(swb swbVar, kk1 kk1Var) {
-        char d = kk1Var.d();
-        ayb aybVar = izb.d0;
-        if (d != 0) {
-            if (d != ' ') {
-                if (d != '\"') {
-                    if (d != '`') {
-                        dxb dxbVar = izb.a;
-                        if (d != 65535) {
-                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                                if (d != '&') {
-                                    if (d != '\'') {
-                                        switch (d) {
-                                            case '<':
-                                            case '=':
-                                                break;
-                                            case '>':
-                                                swbVar.m(this);
-                                                swbVar.k();
-                                                swbVar.c = dxbVar;
-                                                return;
-                                            default:
-                                                kk1Var.q();
-                                                swbVar.c = aybVar;
-                                                return;
-                                        }
-                                    } else {
-                                        swbVar.c = izb.c0;
-                                        return;
-                                    }
-                                } else {
-                                    kk1Var.q();
-                                    swbVar.c = aybVar;
-                                    return;
-                                }
-                            } else {
-                                return;
-                            }
-                        } else {
-                            swbVar.l(this);
-                            swbVar.k();
-                            swbVar.c = dxbVar;
-                            return;
-                        }
-                    }
-                    swbVar.m(this);
-                    swbVar.i.v(d);
-                    swbVar.c = aybVar;
-                    return;
-                }
-                swbVar.c = izb.b0;
-                return;
-            }
-            return;
-        }
-        swbVar.m(this);
-        swbVar.i.v((char) 65533);
-        swbVar.c = aybVar;
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final String toString() {
+        return this.a;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

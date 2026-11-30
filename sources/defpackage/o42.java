@@ -3,7 +3,7 @@ package defpackage;
 import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.messenger.a;
-public final class o42 implements m7, yk5, al5, ed, ng0 {
+public final class o42 implements m7, cm5, em5, fd, ng0 {
     public final x42 a;
 
     public o42(x42 x42Var) {
@@ -11,7 +11,7 @@ public final class o42 implements m7, yk5, al5, ed, ng0 {
     }
 
     @Override
-    public final boolean a(MotionEvent motionEvent, x15 x15Var) {
+    public final boolean a(MotionEvent motionEvent, s25 s25Var) {
         MotionEvent motionEvent2;
         x42 x42Var = this.a;
         if (x42Var.H != 0.0f) {
@@ -21,7 +21,7 @@ public final class o42 implements m7, yk5, al5, ed, ng0 {
         } else {
             motionEvent2 = null;
         }
-        boolean booleanValue = x15Var.a(motionEvent).booleanValue();
+        boolean booleanValue = s25Var.a(motionEvent).booleanValue();
         if (motionEvent2 != null) {
             motionEvent2.recycle();
         }
@@ -32,13 +32,13 @@ public final class o42 implements m7, yk5, al5, ed, ng0 {
     public final void b() {
         x42 x42Var = this.a;
         x42Var.f0 = false;
-        x42Var.h0();
+        x42Var.i0();
     }
 
     @Override
     public final void c(int i) {
         View childAt;
-        na9 U;
+        ub9 U;
         int M;
         x42 x42Var = this.a;
         fu fuVar = x42Var.M;
@@ -53,12 +53,12 @@ public final class o42 implements m7, yk5, al5, ed, ng0 {
                 if (x42Var.p0 == 0) {
                     M = 0;
                 } else {
-                    M = gl.M(66.0f);
+                    M = hl.M(66.0f);
                 }
                 int top = childAt.getTop();
                 if (top < (-M)) {
-                    lz5 d = x42Var.E.d();
-                    x42Var.G = ((w6f) a.j()).newCameraUpdateLatLngZoom((zk5) d.b, d.c);
+                    o06 d = x42Var.E.d();
+                    x42Var.G = ((o8f) a.j()).newCameraUpdateLatLngZoom((dm5) d.b, d.c);
                     fuVar.z0(0, top + M, null);
                 }
             }
@@ -66,21 +66,21 @@ public final class o42 implements m7, yk5, al5, ed, ng0 {
     }
 
     @Override
-    public final void g(int i) {
-        u15 u15Var = this.a.E;
-        if (u15Var != null) {
+    public final void m(int i) {
+        p25 p25Var = this.a.E;
+        if (p25Var != null) {
             if (i == 2) {
-                u15Var.j(0);
+                p25Var.j(0);
             } else if (i == 3) {
-                u15Var.j(1);
+                p25Var.j(1);
             } else if (i == 4) {
-                u15Var.j(2);
+                p25Var.j(2);
             }
         }
     }
 
     @Override
-    public final void w(hd hdVar, int i) {
-        this.a.a0();
+    public final void u(id idVar, int i) {
+        this.a.b0();
     }
 }

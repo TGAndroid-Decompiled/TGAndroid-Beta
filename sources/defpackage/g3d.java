@@ -1,16 +1,14 @@
 package defpackage;
-public final class g3d {
+public class g3d extends Exception {
     public final int a;
-    public final long b;
-    public final long c;
-    public long d;
-    public int f;
-    public int e = 30;
-    public final snc g = new snc(this, (byte) 25);
 
-    public g3d(long j, int i, long j2) {
+    public g3d(int i, String str) {
+        super(str);
         this.a = i;
-        this.b = j;
-        this.c = j2;
+    }
+
+    public g3d(int i, String str, Throwable th) {
+        super(str, th);
+        this.a = i;
     }
 }

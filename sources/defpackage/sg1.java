@@ -23,7 +23,7 @@ public final class sg1 implements Runnable {
                     countDownLatch.await();
                 } catch (InterruptedException unused) {
                 }
-                gl.d3(new sg1(vg1Var, (byte) 3));
+                hl.d3(new sg1(vg1Var, (byte) 3));
                 return;
             case 1:
                 vg1Var.H = false;

@@ -6,8 +6,8 @@ public final class lr1 extends kv1 {
     public final byte f;
     public boolean h;
 
-    public lr1(Context context, vl5 vl5Var, Bundle bundle, byte b) {
-        super(context, vl5Var, bundle);
+    public lr1(Context context, zm5 zm5Var, Bundle bundle, byte b) {
+        super(context, zm5Var, bundle);
         this.f = b;
     }
 

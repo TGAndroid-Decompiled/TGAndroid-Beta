@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class ur1 extends pcc {
+public final class ur1 extends wdc {
     public final cv1 O;
 
     public ur1(cv1 cv1Var, Context context) {
@@ -10,7 +10,7 @@ public final class ur1 extends pcc {
     }
 
     @Override
-    public final kqb getResourceProvider() {
-        return this.O.Ca;
+    public final trb getResourceProvider() {
+        return this.O.Da;
     }
 }

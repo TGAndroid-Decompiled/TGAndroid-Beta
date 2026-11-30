@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class r42 implements gj {
+public final class r42 implements hj {
     public final byte a;
     public final x42 b;
     public final TLRPC.TL_messageMediaVenue c;

@@ -1,81 +1,52 @@
 package defpackage;
 
+import android.util.SparseIntArray;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import org.telegram.messenger.a;
-import org.telegram.messenger.voip.VoIPGroupNotification;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.ui.NotificationsSettingsActivity;
 public final class x97 implements Runnable {
     public final byte a;
-    public final ce7 b;
-    public final ej6 c;
+    public final hq7 b;
+    public final Cloneable c;
+    public final Cloneable d;
+    public final Cloneable e;
+    public final Cloneable f;
+    public final Cloneable h;
+    public final Cloneable n;
+    public final Cloneable r;
+    public final Object s;
+    public final Cloneable w;
 
-    public x97(ce7 ce7Var, ej6 ej6Var, byte b) {
-        this.a = b;
-        this.b = ce7Var;
-        this.c = ej6Var;
+    public x97(NotificationsSettingsActivity notificationsSettingsActivity, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5, ArrayList arrayList6, ArrayList arrayList7, ArrayList arrayList8, lv2 lv2Var) {
+        this.a = (byte) 2;
+        this.b = notificationsSettingsActivity;
+        this.c = arrayList;
+        this.d = arrayList2;
+        this.w = arrayList3;
+        this.e = arrayList4;
+        this.f = arrayList5;
+        this.h = arrayList6;
+        this.n = arrayList7;
+        this.r = arrayList8;
+        this.s = lv2Var;
     }
 
     @Override
     public final void run() {
-        TLRPC.Message message;
-        switch (this.a) {
-            case 0:
-                ce7 ce7Var = this.b;
-                ej6 ej6Var = this.c;
-                dr7 notificationsController = ce7Var.getNotificationsController();
-                notificationsController.getClass();
-                if (ej6Var.m() != 0) {
-                    for (int i = 0; i < ej6Var.m(); i++) {
-                        ArrayList arrayList = (ArrayList) ej6Var.n(i);
-                        if (arrayList != null) {
-                            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                                y57 y57Var = (y57) arrayList.get(i2);
-                                if (y57Var != null && (message = y57Var.k) != null) {
-                                    TLRPC.MessageAction messageAction = message.action;
-                                    if (messageAction instanceof TLRPC.TL_messageActionConferenceCall) {
-                                        TLRPC.TL_messageActionConferenceCall tL_messageActionConferenceCall = (TLRPC.TL_messageActionConferenceCall) messageAction;
-                                        if (tL_messageActionConferenceCall.active || tL_messageActionConferenceCall.missed) {
-                                            VoIPGroupNotification.hide(a.b, notificationsController.currentAccount, y57Var.e1());
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    new ArrayList(0);
-                    dr7.l0.c(new an7(notificationsController, ej6Var, (byte) 12));
-                }
-                h1c h1cVar = ce7Var.h4;
-                h1cVar.getClass();
-                HashSet hashSet = new HashSet();
-                for (int i3 = 0; i3 < ej6Var.m(); i3++) {
-                    ArrayList arrayList2 = (ArrayList) ej6Var.n(i3);
-                    for (int i4 = 0; i4 < arrayList2.size(); i4++) {
-                        TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) h1cVar.e.f(h1c.p(((y57) arrayList2.get(i4)).e1(), -y57.B0(((y57) arrayList2.get(i4)).k)));
-                        if (tL_forumTopic != null) {
-                            tL_forumTopic.topMessage = ((y57) arrayList2.get(i4)).k;
-                            hashSet.add(Long.valueOf(-y57.B0(((y57) arrayList2.get(i4)).k)));
-                        }
-                    }
-                }
-                Iterator it = hashSet.iterator();
-                while (it.hasNext()) {
-                    h1cVar.y(((Long) it.next()).longValue(), true);
-                }
-                return;
-            case 1:
-                gl.d3(new x97(this.b, this.c, (byte) 0));
-                return;
-            default:
-                ce7 ce7Var2 = this.b;
-                ej6 ej6Var2 = this.c;
-                for (int i5 = 0; i5 < ej6Var2.m(); i5++) {
-                    ce7Var2.z5(0, ej6Var2.j(i5), (ArrayList) ej6Var2.n(i5));
-                }
-                ce7Var2.getNotificationCenter().k(3, new Object[0]);
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.x97.run():void");
+    }
+
+    public x97(ef7 ef7Var, LongSparseIntArray longSparseIntArray, LongSparseIntArray longSparseIntArray2, SparseIntArray sparseIntArray, ik6 ik6Var, ik6 ik6Var2, ik6 ik6Var3, ik6 ik6Var4, ik6 ik6Var5, LongSparseIntArray longSparseIntArray3, byte b) {
+        this.a = b;
+        this.b = ef7Var;
+        this.c = longSparseIntArray;
+        this.d = longSparseIntArray2;
+        this.e = sparseIntArray;
+        this.f = ik6Var;
+        this.h = ik6Var2;
+        this.n = ik6Var3;
+        this.r = ik6Var4;
+        this.s = ik6Var5;
+        this.w = longSparseIntArray3;
     }
 }

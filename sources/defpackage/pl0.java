@@ -1,63 +1,63 @@
 package defpackage;
 public final class pl0 implements nl0 {
     public final byte a;
-    public final kqb b;
+    public final trb b;
 
-    public pl0(kqb kqbVar, byte b) {
+    public pl0(trb trbVar, byte b) {
         this.a = b;
-        this.b = kqbVar;
+        this.b = trbVar;
     }
 
     @Override
-    public final int k(kqb kqbVar, boolean z) {
+    public final int k(trb trbVar, boolean z) {
         float f;
         float f2;
         int i;
         float f3;
         int i2;
         byte b = this.a;
-        kqb kqbVar2 = this.b;
+        trb trbVar2 = this.b;
         switch (b) {
             case 0:
-                if (!awd.d(pdc.t0, kqbVar2)) {
-                    return en2.o(pqb.v0(pqb.Je, kqbVar), 255);
+                if (!cyd.d(wec.t0, trbVar2)) {
+                    return fn2.o(xrb.v0(xrb.Je, trbVar), 255);
                 }
-                if (l96.e(262144)) {
+                if (oa6.e(262144)) {
                     f = 0.85f;
                 } else {
                     f = 0.76f;
                 }
-                return pqb.p1(f, pqb.v0(pqb.Je, kqbVar));
+                return xrb.p1(f, xrb.v0(xrb.Je, trbVar));
             case 1:
-                if (!awd.d(pdc.t0, kqbVar2)) {
+                if (!cyd.d(wec.t0, trbVar2)) {
                     if (z) {
-                        i = pqb.s8;
+                        i = xrb.s8;
                     } else {
-                        i = pqb.Te;
+                        i = xrb.Te;
                     }
-                    return en2.o(pqb.v0(i, kqbVar), 255);
+                    return fn2.o(xrb.v0(i, trbVar), 255);
                 }
-                if (l96.e(262144)) {
+                if (oa6.e(262144)) {
                     f2 = 0.85f;
                 } else {
                     f2 = 0.76f;
                 }
-                return pqb.p1(f2, pqb.v0(pqb.Te, kqbVar));
+                return xrb.p1(f2, xrb.v0(xrb.Te, trbVar));
             default:
-                if (!awd.d(pdc.t0, kqbVar2)) {
+                if (!cyd.d(wec.t0, trbVar2)) {
                     if (z) {
-                        i2 = pqb.s8;
+                        i2 = xrb.s8;
                     } else {
-                        i2 = pqb.Te;
+                        i2 = xrb.Te;
                     }
-                    return en2.o(pqb.v0(i2, kqbVar), 255);
+                    return fn2.o(xrb.v0(i2, trbVar), 255);
                 }
-                if (l96.e(262144)) {
+                if (oa6.e(262144)) {
                     f3 = 0.85f;
                 } else {
                     f3 = 0.76f;
                 }
-                return pqb.p1(f3, pqb.v0(pqb.Te, kqbVar));
+                return xrb.p1(f3, xrb.v0(xrb.Te, trbVar));
         }
     }
 }

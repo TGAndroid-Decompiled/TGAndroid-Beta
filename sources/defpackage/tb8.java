@@ -1,64 +1,52 @@
 package defpackage;
 
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public abstract class tb8 {
-    public static void a(TLRPC.Photo photo, TLRPC.User user, boolean z) {
-        ArrayList<TLRPC.PhotoSize> arrayList = photo.sizes;
-        boolean z2 = false;
-        TLRPC.PhotoSize x = tc4.x(arrayList, 100, false, null, false);
-        TLRPC.PhotoSize x2 = tc4.x(arrayList, 1000, false, null, false);
-        user.flags |= 32;
-        TLRPC.TL_userProfilePhoto tL_userProfilePhoto = new TLRPC.TL_userProfilePhoto();
-        user.photo = tL_userProfilePhoto;
-        tL_userProfilePhoto.personal = z;
-        tL_userProfilePhoto.photo_id = photo.id;
-        ArrayList<TLRPC.VideoSize> arrayList2 = photo.video_sizes;
-        if (arrayList2 != null && arrayList2.size() > 0) {
-            z2 = true;
+import android.animation.AnimatorSet;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class tb8 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public vb8 c;
+    public AnimatorSet d;
+    public wk7 e;
+
+    public final void a(String str, int i, float f) {
+        TextView textView = this.a;
+        TextView textView2 = this.b;
+        AnimatorSet animatorSet = this.d;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.d = null;
         }
-        tL_userProfilePhoto.has_video = z2;
-        if (x != null) {
-            user.photo.photo_small = x.location;
+        hl.r(this.e);
+        textView2.setTag(null);
+        textView.setText(str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase());
+        if (f > 0.0f) {
+            textView2.setText("+" + ((int) f));
+        } else {
+            textView2.setText(String.valueOf((int) f));
         }
-        if (x2 != null) {
-            user.photo.photo_big = x2.location;
-        }
+        textView2.setAlpha(0.0f);
+        textView.setAlpha(1.0f);
+        vb8 vb8Var = this.c;
+        vb8Var.h = i;
+        vb8Var.n = (byte) 100;
+        vb8Var.a((int) f, false);
     }
 
-    public static void b(int i, TLRPC.Photo photo, TLRPC.Photo photo2) {
-        TLRPC.PhotoSize x = tc4.x(photo.sizes, 100, false, null, false);
-        TLRPC.PhotoSize x2 = tc4.x(photo.sizes, 1000, false, null, false);
-        TLRPC.PhotoSize x3 = tc4.x(photo2.sizes, 100, false, null, false);
-        TLRPC.PhotoSize x4 = tc4.x(photo2.sizes, 1000, false, null, false);
-        if (x3 != null && x != null) {
-            tc4.H(i);
-            File K = tc4.K(x3, null, true, true);
-            tc4.H(i);
-            tc4.K(x, null, true, true).renameTo(K);
-            StringBuilder sb = new StringBuilder();
-            sb.append(x.location.volume_id);
-            sb.append("_");
-            String l = ck9.l(sb, x.location.local_id, "@50_50");
-            StringBuilder sb2 = new StringBuilder();
-            sb2.append(x3.location.volume_id);
-            sb2.append("_");
-            ho5.z().O(l, ck9.l(sb2, x3.location.local_id, "@50_50"), io5.i(x, photo));
-        }
-        if (x4 != null && x2 != null) {
-            tc4.H(i);
-            File K2 = tc4.K(x4, null, true, true);
-            tc4.H(i);
-            tc4.K(x2, null, true, true).renameTo(K2);
-            StringBuilder sb3 = new StringBuilder();
-            sb3.append(x2.location.volume_id);
-            sb3.append("_");
-            String l2 = ck9.l(sb3, x2.location.local_id, "@150_150");
-            StringBuilder sb4 = new StringBuilder();
-            sb4.append(x4.location.volume_id);
-            sb4.append("_");
-            ho5.z().O(l2, ck9.l(sb4, x4.location.local_id, "@150_150"), io5.i(x2, photo));
-        }
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(40.0f), 1073741824));
+    }
+
+    public void setSeekBarDelegate(ub8 ub8Var) {
+        this.c.setDelegate(new rb8(this, ub8Var, (byte) 0));
+    }
+
+    @Override
+    public void setTag(Object obj) {
+        super.setTag(obj);
+        this.c.setTag(obj);
     }
 }

@@ -1,17 +1,33 @@
 package defpackage;
-public enum sg7 implements ry8 {
-    UNKNOWN_EVENT(0),
-    MESSAGE_DELIVERED(1),
-    MESSAGE_OPEN(2);
-    
-    public final byte a;
 
-    sg7(int i) {
-        this.a = i;
+import org.telegram.tgnet.TLRPC;
+public final class sg7 implements Runnable {
+    public final byte a;
+    public final uh7 b;
+    public final TLRPC.TL_chatFull c;
+
+    public sg7(uh7 uh7Var, TLRPC.TL_chatFull tL_chatFull, byte b) {
+        this.a = b;
+        this.b = uh7Var;
+        this.c = tL_chatFull;
     }
 
     @Override
-    public final int a() {
-        return this.a;
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_chatFull tL_chatFull = this.c;
+        uh7 uh7Var = this.b;
+        switch (b) {
+            case 0:
+                lq7 notificationCenter = uh7Var.getNotificationCenter();
+                Boolean bool = Boolean.FALSE;
+                notificationCenter.k(31, tL_chatFull, 0, bool, bool);
+                return;
+            default:
+                lq7 notificationCenter2 = uh7Var.getNotificationCenter();
+                Boolean bool2 = Boolean.FALSE;
+                notificationCenter2.k(31, tL_chatFull, 0, bool2, bool2);
+                return;
+        }
     }
 }

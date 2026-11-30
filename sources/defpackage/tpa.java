@@ -1,6 +1,4 @@
 package defpackage;
-public final class tpa {
-    public int a;
-    public int b;
-    public float c;
+public interface tpa {
+    void d(Object obj, float f);
 }

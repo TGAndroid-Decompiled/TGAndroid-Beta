@@ -1,101 +1,43 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class job extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class job implements fd {
+    public final byte a;
+    public final lob b;
 
-    public job(Context context) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        km8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        if (sc6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        textView.setGravity(i | 16);
-        if (sc6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        addView(textView, que.d(-2, -1.0f, i2 | 48, 21.0f, 0.0f, 21.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextSize(1, 16.0f);
-        textView2.setTypeface(gl.o());
-        textView2.setLines(1);
-        textView2.setMaxLines(1);
-        textView2.setSingleLine(true);
-        textView2.setEllipsize(truncateAt);
-        if (sc6.a0) {
-            i3 = 3;
-        } else {
-            i3 = 5;
-        }
-        textView2.setGravity(i3 | 16);
-        addView(textView2, que.d(-2, -1.0f, (sc6.a0 ? 3 : 5) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
-    }
-
-    public final void a(String str, String str2, boolean z) {
-        TextView textView = this.a;
-        textView.setText(str);
-        TextView textView2 = this.b;
-        if (str2 != null) {
-            textView2.setText(str2);
-            textView2.setVisibility(0);
-        } else {
-            textView2.setVisibility(4);
-        }
-        if (z) {
-            int i = pqb.G6;
-            setTag(Integer.valueOf(i));
-            nrb.X(textView, i, null);
-            nrb.X(textView2, i, null);
-            textView.setTypeface(gl.o());
-            textView2.setTypeface(gl.o());
-        } else {
-            int i2 = pqb.z6;
-            setTag(Integer.valueOf(i2));
-            nrb.X(textView, i2, null);
-            nrb.X(textView2, i2, null);
-            Typeface typeface = Typeface.DEFAULT;
-            textView.setTypeface(typeface);
-            textView2.setTypeface(typeface);
-        }
-        requestLayout();
+    public job(lob lobVar, byte b) {
+        this.a = b;
+        this.b = lobVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(40.0f));
-        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - gl.M(34.0f);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(measuredWidth / 2, Integer.MIN_VALUE);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824);
-        TextView textView = this.b;
-        textView.measure(makeMeasureSpec, makeMeasureSpec2);
-        this.a.measure(View.MeasureSpec.makeMeasureSpec((measuredWidth - textView.getMeasuredWidth()) - gl.M(8.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
-    }
-
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
-    }
-
-    public void setTextValueColor(int i) {
-        this.b.setTextColor(i);
+    public final void u(id idVar, int i) {
+        byte b = this.a;
+        lob lobVar = this.b;
+        switch (b) {
+            case 0:
+                lobVar.a();
+                return;
+            case 1:
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(lobVar.getContext());
+                String M0 = xd6.M0(2131743623, null);
+                id idVar2 = alertDialog$Builder.a;
+                idVar2.U = M0;
+                idVar2.S = xd6.M0(2131689472, null);
+                alertDialog$Builder.j(xd6.M0(2131751609, null), new job(lobVar, (byte) 2));
+                alertDialog$Builder.g(xd6.M0(2131752562, null), null);
+                alertDialog$Builder.o();
+                return;
+            default:
+                id idVar3 = new id(3, null, lobVar.getContext());
+                idVar3.j0 = false;
+                TL_account.deleteAccount deleteaccount = new TL_account.deleteAccount();
+                deleteaccount.reason = "Decline ToS update";
+                ConnectionsManager.getInstance(lobVar.d).sendRequest(deleteaccount, new bwa(lobVar, idVar3, (byte) 12));
+                idVar3.show();
+                return;
+        }
     }
 }

@@ -1,29 +1,29 @@
 package defpackage;
-public final class x88 implements ap7 {
-    public final int a;
-    public final gfc b;
-    public final ap7[] c;
 
-    public x88(int i, gfc gfcVar, ap7[] ap7VarArr) {
-        this.a = i;
-        this.b = gfcVar;
-        this.c = ap7VarArr;
+import android.content.Context;
+import android.graphics.Bitmap;
+public final class x88 extends scb {
+    public final jgb I;
+    public final t98 J;
+
+    public x88(t98 t98Var, Context context, z88 z88Var, j63 j63Var, jgb jgbVar) {
+        super(context, z88Var, j63Var);
+        this.J = t98Var;
+        this.I = jgbVar;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = ep7.s5;
-        if (i == i3) {
-            int intValue = ((Integer) objArr[0]).intValue();
-            String[] strArr = (String[]) objArr[1];
-            int[] iArr = (int[]) objArr[2];
-            if (intValue == this.a) {
-                gfc gfcVar = this.b;
-                if (gfcVar != null) {
-                    gfcVar.a(iArr);
-                }
-                ep7.e().n(this.c[0], i3);
-            }
+    public final void b(boolean z) {
+        p98 p98Var = this.J.G1;
+        if (p98Var != null) {
+            jgb jgbVar = ((agb) p98Var).d;
+            jgbVar.i1 = z;
+            jgbVar.U();
         }
+    }
+
+    @Override
+    public final Bitmap getPlayingBitmap() {
+        return this.J.getPlayingBitmap();
     }
 }

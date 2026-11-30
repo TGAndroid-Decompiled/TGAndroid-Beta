@@ -1,47 +1,41 @@
 package defpackage;
+public final class o85 extends yo {
+    public final lb5 c;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-public final class o85 implements TextWatcher {
-    public final ha5 a;
-
-    public o85(ha5 ha5Var) {
-        this.a = ha5Var;
+    public o85(lb5 lb5Var) {
+        this.c = lb5Var;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        String str;
-        int i;
-        ha5 ha5Var = this.a;
-        hn hnVar = ha5Var.F1;
-        ha5Var.p5.a(TextUtils.isEmpty(editable), true);
-        int codePointCount = Character.codePointCount(editable, 0, editable.length());
-        int i2 = ha5Var.W1;
-        if (codePointCount + 25 > i2) {
-            str = String.valueOf(i2 - codePointCount);
+    public final int i(int i) {
+        int i2;
+        gb5 gb5Var;
+        int i3;
+        int i4;
+        int i5;
+        if (lb5.u5) {
+            i2 = 6;
         } else {
-            str = null;
+            i2 = 2;
         }
-        hnVar.a();
-        hnVar.setText(str);
-        if (codePointCount >= i2) {
-            i = -1280137;
-        } else {
-            i = -1;
+        if (!lb5.v5 && i >= (i3 = (gb5Var = this.c.I1).H) && i < (i4 = gb5Var.I)) {
+            int i6 = i4 - i3;
+            if (i == i4 - 1 && (lb5.u5 || i6 % 2 != 0)) {
+                i5 = 2;
+            } else {
+                i5 = 1;
+            }
+            if (lb5.u5) {
+                if (i6 == 1) {
+                    return 6;
+                }
+                if (i6 != 2) {
+                    return 2;
+                }
+                return 3;
+            }
+            return i5;
         }
-        hnVar.setTextColor(i);
-        if (codePointCount > i2) {
-            yw0.APP_ERROR.a();
-        }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        return i2;
     }
 }

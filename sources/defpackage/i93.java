@@ -1,13 +1,8 @@
 package defpackage;
-
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class i93 extends FrameLayout {
-    public TextView a;
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
+public final class i93 extends z51 {
+    public int d;
+    public long e;
+    public long f;
+    public int g;
+    public int h;
 }

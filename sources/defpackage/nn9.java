@@ -1,62 +1,42 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-import java.util.ArrayList;
-public final class nn9 implements Runnable {
-    public final byte a = 0;
-    public final on9 b;
-    public final pn9 c;
-    public final View d;
+import org.telegram.tgnet.tl.TL_iv;
+public final class nn9 extends zbc {
+    public static final int b = 0;
 
-    public nn9(on9 on9Var, pn9 pn9Var, View view) {
-        this.b = on9Var;
-        this.c = pn9Var;
-        this.d = view;
+    static {
+        zbc.h(new zbc());
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        View view = this.d;
-        pn9 pn9Var = this.c;
-        on9 on9Var = this.b;
-        switch (b) {
-            case 0:
-                on9Var.getClass();
-                if (view != null) {
-                    view.post(new nn9(on9Var, pn9Var, view));
-                    return;
-                }
-                return;
-            default:
-                if (pn9Var != null) {
-                    on9Var.getClass();
-                    y57 y57Var = pn9Var.b;
-                    if (y57Var != null) {
-                        y57Var.N0 = true;
-                    }
-                    ArrayList arrayList = pn9Var.n;
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        apb apbVar = (apb) obj;
-                        if (apbVar instanceof on9) {
-                            ((on9) apbVar).x.clear();
-                        }
-                    }
-                } else {
-                    on9Var.x.clear();
-                }
-                view.invalidate();
-                return;
-        }
+    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
+        on9 on9Var = (on9) view;
+        on9Var.set((TL_iv.RichMessage) accVar.H);
+        on9Var.setTranslationLoading(accVar.e);
     }
 
-    public nn9(on9 on9Var, View view, pn9 pn9Var) {
-        this.b = on9Var;
-        this.d = view;
-        this.c = pn9Var;
+    @Override
+    public final boolean c(acc accVar, acc accVar2) {
+        if (accVar.d == accVar2.d && accVar.H == accVar2.H && accVar.e == accVar2.e) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
+        on9 on9Var = new on9(i, trbVar, context);
+        on9Var.setPadding(hl.M(20.0f), 0, hl.M(20.0f), hl.M(16.0f));
+        return on9Var;
+    }
+
+    @Override
+    public final boolean e(acc accVar, acc accVar2) {
+        if (accVar.d == accVar2.d) {
+            return true;
+        }
+        return false;
     }
 }

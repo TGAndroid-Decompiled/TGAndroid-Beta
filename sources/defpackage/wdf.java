@@ -1,24 +1,31 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class wdf extends c4 {
-    public static final Parcelable.Creator<wdf> CREATOR = new q7f((byte) 11);
-    public final float a;
-    public final int b;
+import android.content.Context;
+public final class wdf implements ddf {
+    public final n46 a;
+    public final ncf b;
 
-    public wdf(float f, int i) {
-        this.a = f;
-        this.b = i;
+    public wdf(Context context, ncf ncfVar) {
+        this.b = ncfVar;
+        r51 r51Var = r51.e;
+        f9c.b(context);
+        d9c c = f9c.a().c(r51Var);
+        if (r51.d.contains(new z34("json"))) {
+            new n46(new p7f(c, (byte) 4));
+        }
+        this.a = new n46(new p7f(c, (byte) 5));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.q(parcel, 1, 4);
-        parcel.writeFloat(this.a);
-        a1f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        a1f.s(parcel, r);
+    public final void a(qx qxVar) {
+        p90 p90Var;
+        this.b.getClass();
+        e9c e9cVar = (e9c) this.a.get();
+        if (qxVar.b) {
+            p90Var = p90.a(qxVar.k());
+        } else {
+            p90Var = new p90(null, qxVar.k(), cq8.b, null);
+        }
+        e9cVar.a(p90Var, new llb((byte) 21));
     }
 }

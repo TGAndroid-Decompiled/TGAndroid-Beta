@@ -1,105 +1,87 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
-public final class phb extends View {
-    public static final int h = 0;
-    public String a;
-    public Drawable b;
-    public boolean c;
-    public int d;
-    public final lm e;
-    public final qhb f;
+import java.net.InetAddress;
+import java.net.Socket;
+import java.security.NoSuchAlgorithmException;
+import java.util.Arrays;
+import java.util.HashSet;
+import javax.net.ssl.HttpsURLConnection;
+import javax.net.ssl.SSLContext;
+import javax.net.ssl.SSLSocket;
+import javax.net.ssl.SSLSocketFactory;
+public final class phb extends SSLSocketFactory {
+    public final SSLSocketFactory a = HttpsURLConnection.getDefaultSSLSocketFactory();
+    public final boolean b;
+    public final boolean c;
 
-    public phb(qhb qhbVar, Context context) {
-        super(context);
-        this.f = qhbVar;
-        this.d = 0;
-        this.e = new lm(350L, this, new OvershootInterpolator(5.0f));
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        if (isPressed()) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
+    public phb() {
+        String[] strArr;
+        try {
+            strArr = SSLContext.getDefault().getSupportedSSLParameters().getProtocols();
+        } catch (NoSuchAlgorithmException unused) {
+            strArr = new String[0];
         }
-        float e = ((1.0f - this.e.e(false, f)) * 0.2f) + 0.8f;
-        if (this.b != null) {
-            int height = getHeight() - getPaddingBottom();
-            this.b.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-            canvas.scale(e, e, getWidth() / 2, (getPaddingTop() + height) / 2);
-            Drawable drawable = this.b;
-            if (drawable instanceof vl) {
-                ((vl) drawable).p(System.currentTimeMillis());
+        boolean z = false;
+        boolean z2 = false;
+        for (String str : strArr) {
+            if (str.equals("TLSv1.1")) {
+                z = true;
+            } else if (str.equals("TLSv1.2")) {
+                z2 = true;
             }
-            this.b.draw(canvas);
         }
+        this.b = z;
+        this.c = z2;
+    }
+
+    public final Socket a(Socket socket) {
+        if (!(socket instanceof SSLSocket)) {
+            return socket;
+        }
+        SSLSocket sSLSocket = (SSLSocket) socket;
+        HashSet hashSet = new HashSet(Arrays.asList(sSLSocket.getEnabledProtocols()));
+        if (this.b) {
+            hashSet.add("TLSv1.1");
+        }
+        if (this.c) {
+            hashSet.add("TLSv1.2");
+        }
+        sSLSocket.setEnabledProtocols((String[]) hashSet.toArray(new String[0]));
+        return sSLSocket;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        Drawable drawable = this.b;
-        if (drawable instanceof vl) {
-            ((vl) drawable).b(this);
-        }
-        this.c = true;
+    public final Socket createSocket(Socket socket, String str, int i, boolean z) {
+        return a(this.a.createSocket(socket, str, i, z));
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        Drawable drawable = this.b;
-        if (drawable instanceof vl) {
-            ((vl) drawable).o(this);
-        }
-        this.c = false;
+    public final String[] getDefaultCipherSuites() {
+        return this.a.getDefaultCipherSuites();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int M = gl.M(3.0f);
-        float f2 = 6.66f;
-        if (this.d == 0) {
-            f = 0.0f;
-        } else {
-            f = 6.66f;
-        }
-        int M2 = gl.M(f + 3.0f);
-        int M3 = gl.M(3.0f);
-        if (this.d != 0) {
-            f2 = 0.0f;
-        }
-        setPadding(M, M2, M3, gl.M(f2 + 3.0f));
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(gl.M(44.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(52.0f), 1073741824));
-    }
-
-    public void setDirection(int i) {
-        this.d = i;
-        invalidate();
-    }
-
-    public void setImageDrawable(Drawable drawable) {
-        Drawable drawable2 = this.b;
-        if (drawable2 instanceof vl) {
-            ((vl) drawable2).o(this);
-        }
-        this.b = drawable;
-        if ((drawable instanceof vl) && this.c) {
-            ((vl) drawable).b(this);
-        }
+    public final String[] getSupportedCipherSuites() {
+        return this.a.getSupportedCipherSuites();
     }
 
     @Override
-    public void setPressed(boolean z) {
-        super.setPressed(z);
-        invalidate();
+    public final Socket createSocket(String str, int i) {
+        return a(this.a.createSocket(str, i));
+    }
+
+    @Override
+    public final Socket createSocket(String str, int i, InetAddress inetAddress, int i2) {
+        return a(this.a.createSocket(str, i, inetAddress, i2));
+    }
+
+    @Override
+    public final Socket createSocket(InetAddress inetAddress, int i) {
+        return a(this.a.createSocket(inetAddress, i));
+    }
+
+    @Override
+    public final Socket createSocket(InetAddress inetAddress, int i, InetAddress inetAddress2, int i2) {
+        return a(this.a.createSocket(inetAddress, i, inetAddress2, i2));
     }
 }

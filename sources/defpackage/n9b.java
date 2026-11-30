@@ -1,107 +1,129 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.media.AudioManager;
-import android.os.Build;
-import android.view.KeyEvent;
-import android.view.View;
-public final class n9b extends View {
-    public Paint a;
-    public boolean b;
-    public pxa c;
-    public lm d;
-    public lm e;
-    public float f;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stories;
+public final class n9b extends s9b {
+    public final String C;
+    public final String D;
+    public final TL_stories.MediaArea E;
+    public final ArrayList F;
+    public boolean G;
+    public String H;
+    public int I;
+    public int J;
 
-    public final void a(boolean z) {
-        pxa pxaVar = this.c;
-        AudioManager audioManager = (AudioManager) getContext().getSystemService("audio");
-        int streamMaxVolume = audioManager.getStreamMaxVolume(3);
-        int streamVolume = audioManager.getStreamVolume(3);
-        float f = streamMaxVolume;
-        int max = (int) Math.max(1.0f, f / 15.0f);
-        if (z) {
-            int i = streamVolume + max;
-            if (i <= streamMaxVolume) {
-                streamMaxVolume = i;
-            }
-        } else {
-            streamMaxVolume = streamVolume - max;
-            if (streamMaxVolume < 0) {
-                streamMaxVolume = 0;
-            }
-        }
-        audioManager.setStreamVolume(3, streamMaxVolume, 0);
-        float f2 = streamMaxVolume / f;
-        this.f = f2;
-        if (!this.b) {
-            this.e.e(true, f2);
-        }
-        invalidate();
-        this.b = true;
-        gl.r(pxaVar);
-        gl.e3(pxaVar, 2000L);
-    }
-
-    public final void b() {
-        int i;
-        pxa pxaVar = this.c;
-        AudioManager audioManager = (AudioManager) getContext().getSystemService("audio");
-        int streamMaxVolume = audioManager.getStreamMaxVolume(3);
-        if (Build.VERSION.SDK_INT >= 28) {
-            i = audioManager.getStreamMinVolume(3);
-        } else {
-            i = 0;
-        }
-        int streamVolume = audioManager.getStreamVolume(3);
-        if (streamVolume <= i) {
-            a(true);
-        } else if (!this.b) {
-            float f = streamVolume / streamMaxVolume;
-            this.f = f;
-            this.e.e(true, f);
-            this.b = true;
-            invalidate();
-            gl.r(pxaVar);
-            gl.e3(pxaVar, 2000L);
-        }
+    public n9b(int i, String str, String str2) {
+        super(i, 0L, 3, -1, null);
+        this.F = new ArrayList();
+        this.H = "";
+        this.C = str2;
+        this.D = str;
+        this.E = null;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        Paint paint = this.a;
-        super.onDraw(canvas);
-        lm lmVar = this.e;
-        lmVar.e(false, this.f);
-        lm lmVar2 = this.d;
-        if (this.b) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
+    public final a77 f(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.i;
+            if (i < arrayList.size()) {
+                return (a77) arrayList.get(i);
+            }
+            return null;
         }
-        lmVar2.e(false, f);
-        if (lmVar2.c != 0.0f) {
-            float measuredHeight = getMeasuredHeight() / 2.0f;
-            paint.setAlpha((int) (lmVar2.c * 255.0f));
-            RectF rectF = gl.P;
-            rectF.set(0.0f, 0.0f, getMeasuredWidth() * lmVar.c, getMeasuredHeight());
-            canvas.drawRoundRect(rectF, measuredHeight, measuredHeight, paint);
-        }
+        return null;
     }
 
     @Override
-    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
-        if (keyEvent.getAction() == 0 && i == 24) {
-            a(true);
-            return true;
-        } else if (keyEvent.getAction() == 0 && i == 25) {
-            a(false);
-            return true;
-        } else {
-            return super.onKeyDown(i, keyEvent);
+    public final int g() {
+        return this.J;
+    }
+
+    @Override
+    public final ArrayList h() {
+        return this.F;
+    }
+
+    @Override
+    public final int i() {
+        return this.i.size();
+    }
+
+    @Override
+    public final boolean k() {
+        return this.G;
+    }
+
+    @Override
+    public final boolean l() {
+        return false;
+    }
+
+    @Override
+    public final boolean q(int i, List list, boolean z) {
+        if (this.G || this.H == null) {
+            return false;
         }
+        TL_stories.TL_stories_searchPosts tL_stories_searchPosts = new TL_stories.TL_stories_searchPosts();
+        tL_stories_searchPosts.offset = this.H;
+        tL_stories_searchPosts.limit = i;
+        String str = this.C;
+        if (str != null) {
+            tL_stories_searchPosts.flags |= 1;
+            tL_stories_searchPosts.hashtag = str;
+        }
+        TL_stories.MediaArea mediaArea = this.E;
+        if (mediaArea != null) {
+            tL_stories_searchPosts.flags |= 2;
+            tL_stories_searchPosts.area = mediaArea;
+        }
+        this.G = true;
+        String str2 = this.D;
+        boolean isEmpty = TextUtils.isEmpty(str2);
+        TLObject tLObject = null;
+        int i2 = this.c;
+        if (!isEmpty) {
+            TLObject c2 = ef7.s1(i2).c2(str2);
+            if (c2 == null) {
+                ef7.s1(i2).a2().a(str2, null, new l32(this, z, i, list));
+                return true;
+            }
+            tLObject = c2;
+        }
+        if (tLObject != null) {
+            tL_stories_searchPosts.flags |= 4;
+            tL_stories_searchPosts.peer = ef7.k1(tLObject);
+        }
+        this.I = ConnectionsManager.getInstance(i2).sendRequest(tL_stories_searchPosts, new pt9(this, (byte) 10));
+        return true;
+    }
+
+    @Override
+    public final boolean r(int i) {
+        return false;
+    }
+
+    public n9b(int i, TL_stories.MediaArea mediaArea) {
+        super(i, 0L, 3, -1, null);
+        this.F = new ArrayList();
+        this.H = "";
+        this.C = null;
+        this.D = null;
+        this.E = mediaArea;
+    }
+
+    @Override
+    public final void j() {
+    }
+
+    @Override
+    public final void s() {
+    }
+
+    @Override
+    public final void x() {
     }
 }

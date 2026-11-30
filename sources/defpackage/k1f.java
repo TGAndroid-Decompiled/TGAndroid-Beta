@@ -1,17 +1,16 @@
 package defpackage;
-public abstract class k1f {
-    public static final s1a a(Object obj) {
-        if (obj != ce3.a) {
-            return (s1a) obj;
-        }
-        wtb.i("Does not contain segment");
-        return null;
+
+import java.util.Arrays;
+public final class k1f extends dwe {
+    public final byte[] c;
+
+    public k1f(byte[] bArr) {
+        super(Arrays.copyOfRange(bArr, 0, 25));
+        this.c = bArr;
     }
 
-    public static final boolean b(Object obj) {
-        if (obj == ce3.a) {
-            return true;
-        }
-        return false;
+    @Override
+    public final byte[] T() {
+        return this.c;
     }
 }

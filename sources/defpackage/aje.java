@@ -1,15 +1,15 @@
 package defpackage;
-public final class aje implements us7 {
+public final class aje implements cu7 {
     public static final aje a = new Object();
 
     static {
-        mqb.y(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, new qqd(1)), 2)), 3)), 4)), 5)), 6)));
+        irb.z(irb.r(qtd.class, irb.v(irb.r(qtd.class, new isd(1)), 2)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
+            du7 du7Var = (du7) obj2;
             throw null;
         }
         throw new ClassCastException();

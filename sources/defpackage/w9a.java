@@ -1,23 +1,46 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class w9a {
-    public String a;
-    public String b;
-    public boolean c;
-    public String d;
-    public boolean e;
-    public TLRPC.TL_inputStickerSetItem f;
-    public fhc g;
+public final class w9a implements RequestDelegate {
+    public final byte a;
+    public final kba b;
+    public final TLRPC.InputMedia c;
+    public final vaa d;
 
-    public final void a(int i, TLRPC.InputFile inputFile, Runnable runnable) {
-        TLRPC.TL_messages_uploadMedia tL_messages_uploadMedia = new TLRPC.TL_messages_uploadMedia();
-        tL_messages_uploadMedia.peer = new TLRPC.TL_inputPeerSelf();
-        TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument = new TLRPC.TL_inputMediaUploadedDocument();
-        tL_messages_uploadMedia.media = tL_inputMediaUploadedDocument;
-        tL_inputMediaUploadedDocument.file = inputFile;
-        tL_inputMediaUploadedDocument.mime_type = this.d;
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_uploadMedia, new v9a(this, runnable), 2);
+    public w9a(kba kbaVar, TLRPC.InputMedia inputMedia, vaa vaaVar, byte b) {
+        this.a = b;
+        this.b = kbaVar;
+        this.c = inputMedia;
+        this.d = vaaVar;
+    }
+
+    @Override
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
+                final kba kbaVar = this.b;
+                final TLRPC.InputMedia inputMedia = this.c;
+                final vaa vaaVar = this.d;
+                hl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        throw new UnsupportedOperationException("Method not decompiled: defpackage.kaa.run():void");
+                    }
+                });
+                return;
+            default:
+                final kba kbaVar2 = this.b;
+                final TLRPC.InputMedia inputMedia2 = this.c;
+                final vaa vaaVar2 = this.d;
+                hl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        throw new UnsupportedOperationException("Method not decompiled: defpackage.kaa.run():void");
+                    }
+                });
+                return;
+        }
     }
 }

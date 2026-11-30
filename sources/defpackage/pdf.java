@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class pdf {
+public final class pdf extends znf {
 }

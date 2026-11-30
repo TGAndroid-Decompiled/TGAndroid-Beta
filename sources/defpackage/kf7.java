@@ -1,17 +1,21 @@
 package defpackage;
-
-import java.util.ArrayList;
 public final class kf7 implements Runnable {
     public final byte a;
-    public final rg7 b;
+    public final uh7 b;
     public final int c;
-    public final ArrayList d;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final long h;
 
-    public kf7(rg7 rg7Var, ArrayList arrayList, int i) {
-        this.a = (byte) 2;
-        this.b = rg7Var;
-        this.d = arrayList;
+    public kf7(uh7 uh7Var, int i, int i2, int i3, int i4, long j) {
+        this.a = (byte) 1;
+        this.b = uh7Var;
         this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
+        this.h = j;
     }
 
     @Override
@@ -19,10 +23,13 @@ public final class kf7 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.kf7.run():void");
     }
 
-    public kf7(rg7 rg7Var, int i, ArrayList arrayList, byte b) {
+    public kf7(uh7 uh7Var, long j, int i, int i2, int i3, int i4, byte b) {
         this.a = b;
-        this.b = rg7Var;
+        this.b = uh7Var;
+        this.h = j;
         this.c = i;
-        this.d = arrayList;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
     }
 }

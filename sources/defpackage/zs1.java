@@ -3,7 +3,7 @@ package defpackage;
 import android.app.Activity;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.UndoView;
-public final class zs1 extends yy4 {
+public final class zs1 extends tz4 {
     public final cv1 m1;
 
     public zs1(cv1 cv1Var, Activity activity, e eVar) {
@@ -26,6 +26,6 @@ public final class zs1 extends yy4 {
     @Override
     public final void F0() {
         cv1 cv1Var = this.m1;
-        cv1Var.getMessagesController().Q(cv1Var.getParentActivity(), cv1Var.e, cv1Var, new td1(this, (byte) 10));
+        cv1Var.getMessagesController().Q(cv1Var.getParentActivity(), cv1Var.e, cv1Var, new ce1(this, (byte) 9));
     }
 }

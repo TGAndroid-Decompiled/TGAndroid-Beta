@@ -1,28 +1,22 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public final class jk5 implements lk5, IInterface {
-    public final IBinder a;
+import java.util.regex.Pattern;
+public final class jk5 extends zr5 {
+    public static final Pattern e = Pattern.compile("^(?:<[A-Za-z][A-Za-z0-9-]*(?:\\s+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:\\s*=\\s*(?:[^\"'=<>`\\x00-\\x20]+|'[^']*'|\"[^\"]*\"))?)*\\s*/?>|</[A-Za-z][A-Za-z0-9-]*\\s*[>]|<!---->|<!--(?:-?[^>-])(?:-?[^-])*-->|[<][?].*?[?][>]|<![A-Z]+\\s+[^>]*>|<!\\[CDATA\\[[\\s\\S]*?\\]\\]>)", 2);
 
-    public jk5(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    public final void a(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.a.transact(i, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
+    @Override
+    public final hl6 b() {
+        String a = a(e);
+        if (a != null) {
+            hk2 hk2Var = new hk2((byte) 1);
+            hk2Var.h = a;
+            return hk2Var;
         }
+        return null;
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final char c() {
+        return '<';
     }
 }

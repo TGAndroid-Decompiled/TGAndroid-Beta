@@ -8,9 +8,9 @@ public final class qn1 implements Runnable {
     public final Object c;
     public final Object d;
 
-    public qn1(m92 m92Var, TLRPC.TL_error tL_error, TLObject tLObject) {
+    public qn1(n92 n92Var, TLRPC.TL_error tL_error, TLObject tLObject) {
         this.a = (byte) 17;
-        this.b = m92Var;
+        this.b = n92Var;
         this.c = tL_error;
         this.d = tLObject;
     }

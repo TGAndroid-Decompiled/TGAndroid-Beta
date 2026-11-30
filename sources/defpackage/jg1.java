@@ -24,7 +24,7 @@ public final class jg1 extends ClickableSpan {
         switch (b) {
             case 0:
                 final it0 it0Var = (it0) this.c;
-                gv5 K = gv5.K((pg1) obj, view);
+                jw5 K = jw5.K((pg1) obj, view);
                 boolean z3 = true;
                 int i = this.b;
                 if (i == 3) {
@@ -79,7 +79,7 @@ public final class jg1 extends ClickableSpan {
                                 return;
                         }
                     }
-                }, sc6.M0(2131752445, null), z);
+                }, xd6.M0(2131752445, null), z);
                 if (i == 2) {
                     z2 = true;
                 } else {
@@ -132,7 +132,7 @@ public final class jg1 extends ClickableSpan {
                                 return;
                         }
                     }
-                }, sc6.M0(2131752443, null), z2);
+                }, xd6.M0(2131752443, null), z2);
                 if (i != 1) {
                     z3 = false;
                 }
@@ -183,11 +183,11 @@ public final class jg1 extends ClickableSpan {
                                 return;
                         }
                     }
-                }, sc6.M0(2131752444, null), z3);
+                }, xd6.M0(2131752444, null), z3);
                 K.Y(5);
                 K.t = false;
                 K.s = (short) 0;
-                K.d0(gl.M(24.0f), -gl.M(24.0f));
+                K.d0(hl.M(24.0f), -hl.M(24.0f));
                 K.c0();
                 return;
             default:
@@ -210,14 +210,14 @@ public final class jg1 extends ClickableSpan {
             default:
                 super.updateDrawState(textPaint);
                 textPaint.setUnderlineText(false);
-                textPaint.setColor(pqb.v0(this.b, (kqb) this.c));
+                textPaint.setColor(xrb.v0(this.b, (trb) this.c));
                 return;
         }
     }
 
-    public jg1(int i, kqb kqbVar, Runnable runnable) {
+    public jg1(int i, trb trbVar, Runnable runnable) {
         this.b = i;
-        this.c = kqbVar;
+        this.c = trbVar;
         this.d = runnable;
     }
 }

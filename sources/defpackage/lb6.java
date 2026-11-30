@@ -1,17 +1,19 @@
 package defpackage;
-public final class lb6 {
-    public final byte a;
-    public final int b;
 
-    public lb6(int i, long j) {
-        boolean z;
-        if (j >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        yye.f(z);
-        this.a = i;
-        this.b = (int) j;
+import java.util.Comparator;
+public final class lb6 implements Comparator {
+    public final byte a;
+
+    public lb6(byte b) {
+        this.a = b;
+    }
+
+    @Override
+    public final int compare(java.lang.Object r8, java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lb6.compare(java.lang.Object, java.lang.Object):int");
+    }
+
+    public lb6(ef7 ef7Var, byte b) {
+        this.a = b;
     }
 }

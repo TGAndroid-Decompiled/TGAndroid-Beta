@@ -3,7 +3,7 @@ package defpackage;
 import android.animation.AnimatorSet;
 import android.animation.ValueAnimator;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class kx1 implements gj {
+public final class kx1 implements hj {
     public final ChatActivityEnterView a;
 
     public kx1(ChatActivityEnterView chatActivityEnterView) {
@@ -25,13 +25,13 @@ public final class kx1 implements gj {
         }
         chatActivityEnterView.H5 = 0.0f;
         chatActivityEnterView.G5 = 0.0f;
-        m49 m49Var = chatActivityEnterView.h1;
-        if (m49Var != null) {
-            m49Var.setRotation(0.0f);
-            m49 m49Var2 = chatActivityEnterView.h1;
-            m49Var2.setPivotX(m49Var2.getWidth() / 2.0f);
-            m49 m49Var3 = chatActivityEnterView.h1;
-            m49Var3.setPivotY(m49Var3.getHeight() / 2.0f);
+        s59 s59Var = chatActivityEnterView.h1;
+        if (s59Var != null) {
+            s59Var.setRotation(0.0f);
+            s59 s59Var2 = chatActivityEnterView.h1;
+            s59Var2.setPivotX(s59Var2.getWidth() / 2.0f);
+            s59 s59Var3 = chatActivityEnterView.h1;
+            s59Var3.setPivotY(s59Var3.getHeight() / 2.0f);
             if (chatActivityEnterView.h1.getAnimatedDrawable() == chatActivityEnterView.D5) {
                 chatActivityEnterView.h1.setProgress(0.0f);
             }

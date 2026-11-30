@@ -1,53 +1,72 @@
 package defpackage;
+
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.Iterator;
 public final class e05 {
-    public final float a;
-    public final int b;
-    public final float c;
-    public final int d;
-    public final float e;
-    public final int f;
-    public final float g;
-    public final float h;
-    public final float i;
-    public final float j;
-    public final float k;
-    public final int l;
+    public final n05 a;
 
-    public e05(float f, int i, float f2, int i2, float f3, int i3, float f4, float f5, float f6, float f7, float f8, int i4) {
-        this.a = f;
-        this.b = i;
-        this.c = f2;
-        this.d = i2;
-        this.e = f3;
-        this.f = i3;
-        this.g = f4;
-        this.h = f5;
-        this.i = f6;
-        this.j = f7;
-        this.k = f8;
-        this.l = i4;
+    public e05(n05 n05Var) {
+        this.a = n05Var;
     }
 
-    public final boolean a() {
-        if (this.e > 0.05f && (this.f >>> 24) != 0) {
-            if (this.g > 0.0f || this.h > 0.0f || this.i > 0.0f) {
-                return true;
+    public final void a() {
+        int i;
+        n05 n05Var = this.a;
+        ArrayList arrayList = n05Var.c;
+        ArrayList arrayList2 = n05Var.E;
+        long j = n05Var.t;
+        long j2 = n05.G;
+        if (j != j2) {
+            n05Var.t = j2;
+            n05Var.f = true;
+            i = 32;
+        } else {
+            i = 0;
+        }
+        long j3 = xrb.Em + vsb.b;
+        if (n05Var.s != j3) {
+            n05Var.s = j3;
+            i |= 16;
+        }
+        Iterator it = n05Var.n.iterator();
+        while (it.hasNext()) {
+            if (((ra9) it.next()).d0()) {
+                n05Var.i++;
             }
-            return false;
         }
-        return false;
+        if (i == 0) {
+            return;
+        }
+        if (uxd.a(i, 16)) {
+            int size = arrayList2.size();
+            for (int i2 = 0; i2 < size; i2++) {
+                l05 l05Var = (l05) arrayList2.get(i2);
+                l05Var.a.a(l05Var.b.g());
+            }
+        }
+        int size2 = arrayList.size();
+        for (int i3 = 0; i3 < size2; i3++) {
+            m05 m05Var = (m05) arrayList.get(i3);
+            if (uxd.a(i, 32)) {
+                c05 c05Var = m05Var.b;
+                d15 d15Var = n05.F;
+                if (!Objects.equals(c05Var.b, d15Var)) {
+                    c05Var.b = d15Var;
+                    c05Var.g(d15Var);
+                }
+            }
+            if (uxd.a(i, 16)) {
+                m05Var.b.updateColors();
+            }
+            m05Var.b.invalidateSelf();
+            m05Var.a.invalidate();
+            m05Var.h = true;
+        }
+        n05Var.u |= i;
     }
 
-    public final boolean b() {
-        float f = this.g;
-        float f2 = this.i;
-        if (f == f2 && this.h == f2) {
-            return true;
-        }
-        return false;
-    }
-
-    public e05(float f, int i, float f2, int i2, float f3, int i3, float f4, float f5, float f6, float f7) {
-        this(f, i, f2, i2, f3, i3, f4, f5, f6, f7, 0.0f, 0);
+    public final void b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e05.b():void");
     }
 }

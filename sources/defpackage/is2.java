@@ -1,18 +1,32 @@
 package defpackage;
-public final class is2 extends es2 {
-    public float d;
 
-    public final js2 u(ss2 ss2Var) {
-        boolean z;
-        float f = this.d;
-        if (f >= -3.4028235E38f && f <= Float.MAX_VALUE) {
-            z = true;
-        } else {
-            z = false;
+import android.content.SharedPreferences;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.tgnet.TLRPC;
+public abstract class is2 {
+    public final String a;
+    public String b;
+    public final CopyOnWriteArrayList c = new CopyOnWriteArrayList();
+
+    public is2(String str) {
+        this.a = str;
+    }
+
+    public final void a(Runnable runnable) {
+        this.c.addIfAbsent(runnable);
+    }
+
+    public abstract boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue);
+
+    public abstract boolean c(SharedPreferences.Editor editor);
+
+    public abstract void d(SharedPreferences sharedPreferences);
+
+    public final String e() {
+        String str = this.b;
+        if (str != null) {
+            return str;
         }
-        r(z, Float.valueOf(f));
-        js2 js2Var = new js2(s(), this.a, this.d);
-        q(ss2Var, js2Var);
-        return js2Var;
+        return this.a;
     }
 }

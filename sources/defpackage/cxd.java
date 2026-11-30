@@ -1,68 +1,47 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public abstract class cxd {
-    public static be3 a(dy2 dy2Var, ft4 ft4Var) {
-        ?? c2Var = new c2(d7e.b(dy2Var, d34.a), true);
-        c2Var.R(gy2.a, c2Var, ft4Var);
-        return c2Var;
-    }
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+public final class cxd extends zvd {
+    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
 
-    public static gta b(dy2 dy2Var, ft4 ft4Var) {
-        ?? c2Var = new c2(d7e.b(dy2Var, d34.a), true);
-        c2Var.R(gy2.a, c2Var, ft4Var);
-        return c2Var;
-    }
-
-    public static final Object c(vx2 vx2Var, ft4 ft4Var, ix2 ix2Var) {
-        vx2 a;
-        Unsafe unsafe;
-        long j;
-        vx2 context = ix2Var.getContext();
-        if (!((Boolean) vx2Var.fold(Boolean.FALSE, new gn2((byte) 2))).booleanValue()) {
-            a = context.plus(vx2Var);
-        } else {
-            a = d7e.a(context, vx2Var, false);
-        }
-        dte.a(a);
-        if (a == context) {
-            sw9 sw9Var = new sw9(ix2Var, a);
-            return x4f.a(sw9Var, sw9Var, ft4Var);
-        }
-        zj2 zj2Var = zj2.b;
-        if (us5.a(a.get(zj2Var), context.get(zj2Var))) {
-            pbc pbcVar = new pbc(ix2Var, a);
-            vx2 vx2Var2 = pbcVar.d;
-            Object c = ukd.c(vx2Var2, null);
-            try {
-                return x4f.a(pbcVar, pbcVar, ft4Var);
-            } finally {
-                ukd.a(vx2Var2, c);
+    @Override
+    public final void b(bsd bsdVar, bsd bsdVar2, long j) {
+        ArrayList arrayList;
+        List list = (List) b9e.l(j, bsdVar2);
+        int size = list.size();
+        List list2 = (List) b9e.l(j, bsdVar);
+        if (list2.isEmpty()) {
+            if (list2 instanceof uvd) {
+                list2 = new jvd(size);
+            } else {
+                list2 = new ArrayList(size);
             }
+            b9e.d(j, bsdVar, list2);
+        } else {
+            if (c.isAssignableFrom(list2.getClass())) {
+                ArrayList arrayList2 = new ArrayList(list2.size() + size);
+                arrayList2.addAll(list2);
+                arrayList = arrayList2;
+            } else if (list2 instanceof l8e) {
+                l8e l8eVar = (l8e) list2;
+                List jvdVar = new jvd(l8eVar.a.size() + size);
+                jvdVar.addAll(l8eVar);
+                arrayList = jvdVar;
+            }
+            b9e.d(j, bsdVar, arrayList);
+            list2 = arrayList;
         }
-        sw9 sw9Var2 = new sw9(ix2Var, a);
-        try {
-            iac.c(use.a(((qf0) ft4Var).create(sw9Var2, sw9Var2)), xbc.a);
-            do {
-                unsafe = ex.a;
-                j = jp3.f;
-                int intVolatile = unsafe.getIntVolatile(sw9Var2, j);
-                if (intVolatile != 0) {
-                    if (intVolatile == 2) {
-                        Object a2 = vhd.a(sw9Var2.v());
-                        if (a2 instanceof hq2) {
-                            throw ((hq2) a2).a;
-                        }
-                        return a2;
-                    }
-                    wtb.i("Already suspended");
-                    return null;
-                }
-            } while (!unsafe.compareAndSwapInt(sw9Var2, j, 0, 1));
-            return ey2.a;
-        } catch (Throwable th) {
-            sw9Var2.resumeWith(new qg9(th));
-            throw th;
+        int size2 = list2.size();
+        int size3 = list.size();
+        if (size2 > 0 && size3 > 0) {
+            list2.addAll(list);
         }
+        if (size2 > 0) {
+            list = list2;
+        }
+        b9e.d(j, bsdVar, list);
     }
 }

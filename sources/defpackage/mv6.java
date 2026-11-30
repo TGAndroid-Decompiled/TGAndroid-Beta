@@ -1,57 +1,23 @@
 package defpackage;
 
-import android.media.MediaRouter2$RouteCallback;
-import java.util.List;
-public final class mv6 extends MediaRouter2$RouteCallback {
-    public final byte a;
-    public final ov6 b;
+import java.util.HashSet;
+public abstract class mv6 {
+    public static final HashSet a = new HashSet();
+    public static String b = "media3.common";
 
-    public mv6(ov6 ov6Var, byte b) {
-        this.a = b;
-        this.b = ov6Var;
-    }
-
-    public final void onRoutesAdded(List list) {
-        switch (this.a) {
-            case 0:
-                this.b.q();
-                return;
-            default:
-                super.onRoutesAdded(list);
-                return;
+    public static synchronized void a(String str) {
+        synchronized (mv6.class) {
+            if (a.add(str)) {
+                b += ", " + str;
+            }
         }
     }
 
-    public final void onRoutesChanged(List list) {
-        switch (this.a) {
-            case 0:
-                this.b.q();
-                return;
-            default:
-                super.onRoutesChanged(list);
-                return;
+    public static synchronized String b() {
+        String str;
+        synchronized (mv6.class) {
+            str = b;
         }
-    }
-
-    public final void onRoutesRemoved(List list) {
-        switch (this.a) {
-            case 0:
-                this.b.q();
-                return;
-            default:
-                super.onRoutesRemoved(list);
-                return;
-        }
-    }
-
-    public final void onRoutesUpdated(List list) {
-        switch (this.a) {
-            case 1:
-                this.b.q();
-                return;
-            default:
-                super.onRoutesUpdated(list);
-                return;
-        }
+        return str;
     }
 }

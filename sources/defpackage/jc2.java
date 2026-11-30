@@ -1,189 +1,263 @@
 package defpackage;
 
-import android.content.res.Resources;
+import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.text.StaticLayout;
 import android.text.TextPaint;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 public final class jc2 {
-    public final ec2 a;
-    public ic0 b;
-    public enb c;
-    public int d;
-    public Drawable e;
+    public final fc2 a;
+    public int b;
+    public sj2 c;
+    public String d;
+    public y1d e;
+    public Drawable f;
+    public int g = -1;
 
-    public jc2(ec2 ec2Var) {
-        this.a = ec2Var;
+    public jc2(fc2 fc2Var) {
+        this.a = fc2Var;
     }
 
     public final void a(Canvas canvas) {
-        Drawable drawable;
-        Drawable drawable2;
-        String str;
-        int i;
-        int M;
-        int i2;
-        StaticLayout staticLayout;
-        float f;
-        int i3;
-        int i4;
-        int i5;
-        ec2 ec2Var = this.a;
-        boolean I4 = ec2Var.Q5.I4();
-        y57 y57Var = ec2Var.Q5;
-        if (y57Var.k.action instanceof TLRPC.TL_messageActionConferenceCall) {
-            if (y57Var.O3()) {
-                drawable = pqb.O4;
-            } else {
-                drawable = pqb.P4;
-            }
-            if (this.e == null) {
-                Resources resources = ec2Var.getContext().getResources();
-                if (ec2Var.Q5.I4()) {
-                    i5 = 2131231189;
-                } else {
-                    i5 = 2131231096;
-                }
-                this.e = resources.getDrawable(i5).mutate();
-            }
-            if (ec2Var.Q5.O3()) {
-                i4 = pqb.Mb;
-            } else {
-                i4 = pqb.ud;
-            }
-            int v0 = pqb.v0(i4, ec2Var.dc);
-            if (this.d != v0) {
-                Drawable drawable3 = this.e;
-                this.d = v0;
-                drawable3.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-            }
-            drawable2 = this.e;
-        } else if (y57Var.O3()) {
-            drawable = pqb.O4;
-            if (ec2Var.Q5.I4()) {
-                ec2Var.A2();
-                drawable2 = ec2Var.b2("drawableMsgOutCallVideo");
-            } else {
-                if (ec2Var.A2()) {
-                    str = "drawableMsgOutCallAudioSelected";
-                } else {
-                    str = "drawableMsgOutCallAudio";
-                }
-                drawable2 = ec2Var.b2(str);
-            }
-        } else {
-            TLRPC.PhoneCallDiscardReason phoneCallDiscardReason = ec2Var.Q5.k.action.reason;
-            if (!(phoneCallDiscardReason instanceof TLRPC.TL_phoneCallDiscardReasonMissed) && !(phoneCallDiscardReason instanceof TLRPC.TL_phoneCallDiscardReasonBusy)) {
-                drawable = pqb.Q4;
-            } else {
-                drawable = pqb.P4;
-            }
-            if (ec2Var.A2()) {
-                drawable2 = pqb.H4[I4 ? 1 : 0];
-            } else {
-                drawable2 = pqb.G4[I4 ? 1 : 0];
-            }
+        fc2 fc2Var = this.a;
+        nl nlVar = fc2Var.U0;
+        wz6 wz6Var = fc2Var.fc;
+        Drawable drawable = (Drawable) wz6Var.d;
+        if (drawable == null) {
+            drawable = b00.e((Context) wz6Var.b, 2131231653);
+            wz6Var.d = drawable;
         }
-        Drawable drawable4 = drawable;
-        Drawable drawable5 = drawable2;
-        if (ec2Var.Q5.O3()) {
-            pqb.O2.setColor(pqb.v0(pqb.Wc, ec2Var.dc));
-            TextPaint textPaint = pqb.S2;
-            if (ec2Var.A2()) {
-                i3 = pqb.ec;
-            } else {
-                i3 = pqb.jc;
-            }
-            textPaint.setColor(pqb.v0(i3, ec2Var.dc));
-        } else {
-            pqb.O2.setColor(pqb.v0(pqb.Vc, ec2Var.dc));
-            TextPaint textPaint2 = pqb.S2;
-            if (ec2Var.A2()) {
-                i = pqb.fe;
-            } else {
-                i = pqb.ee;
-            }
-            textPaint2.setColor(pqb.v0(i, ec2Var.dc));
+        int intrinsicWidth = (int) (drawable.getIntrinsicWidth() * 0.8f);
+        int intrinsicHeight = (int) (drawable.getIntrinsicHeight() * 0.8f);
+        int z = (int) dp1.z(nlVar.N0, intrinsicWidth, 2.0f, nlVar.L0);
+        int interpolation = (int) ((((nlVar.O0 / 2.0f) - intrinsicHeight) + nlVar.M0) - ((1.0f - v43.k.getInterpolation(nlVar.i1)) * hl.M(16.0f)));
+        drawable.setAlpha((int) (Math.min(1.0f, nlVar.i1 * 5.0f) * 255.0f));
+        drawable.setBounds(z, interpolation, intrinsicWidth + z, intrinsicHeight + interpolation);
+        drawable.draw(canvas);
+        if (nlVar.i1 < 1.0f) {
+            fc2Var.invalidate();
         }
-        ec2Var.T9 = true;
-        if (ec2Var.Q5.O3()) {
-            M = gl.M(16.0f) + (ec2Var.d7 - ec2Var.b7);
-        } else if (ec2Var.b3()) {
-            M = gl.M(74.0f);
-        } else {
-            M = gl.M(25.0f);
-        }
-        ec2Var.S3 = M;
-        if (sc6.a0) {
-            M = ck9.w(12.0f, drawable5.getIntrinsicWidth(), M);
-        }
-        int i6 = M;
-        if (ec2Var.o2 != null) {
-            canvas.save();
-            canvas.translate(i6, gl.M(12.0f) + ec2Var.hb);
-            ec2Var.o2.draw(canvas);
-            canvas.restore();
-        }
-        float f2 = -19.0f;
-        if (ec2Var.e3 != null) {
-            canvas.save();
-            if (sc6.a0) {
-                f = -19.0f;
-            } else {
-                f = 19.0f;
-            }
-            canvas.translate(gl.M(f) + i6, gl.M(37.0f) + ec2Var.hb);
-            ec2Var.e3.draw(canvas);
-            canvas.restore();
-        }
-        if (this.c != null && this.b != null) {
-            canvas.save();
-            if (!sc6.a0) {
-                f2 = 19.0f;
-            }
-            canvas.translate(gl.M(6.0f) + gl.M(f2) + i6 + ec2Var.f3, gl.M(36.0f) + ec2Var.hb);
-            this.b.g(canvas);
-            canvas.translate(this.b.A + gl.M(5.0f), gl.M(8.0f));
-            this.c.c(0.0f, 0.0f, 1.0f, pqb.S2.getColor(), canvas);
-            canvas.restore();
-        }
-        int i7 = 0;
-        if (sc6.a0 && (staticLayout = ec2Var.e3) != null) {
-            i2 = staticLayout.getWidth() - drawable4.getIntrinsicWidth();
-        } else {
-            i2 = 0;
-        }
-        jf0.u((i6 + i2) - gl.M(1.0f), gl.M(37.0f) + ec2Var.hb, drawable4);
-        drawable4.draw(canvas);
-        Drawable drawable6 = ec2Var.J2[0];
-        if (drawable6 != null && ec2Var.L2[0] == 4) {
-            drawable6.draw(canvas);
-        }
-        boolean z = ec2Var.G;
-        boolean z2 = ec2Var.F;
-        if (!z) {
-            if (!z2) {
-                ec2Var.T3 = gl.M(18.5f);
-            } else {
-                ec2Var.T3 = gl.M(17.0f);
-            }
-        } else if (z2) {
-            ec2Var.T3 = gl.M(18.0f);
-        } else {
-            ec2Var.T3 = gl.M(19.0f);
-        }
-        int i8 = ec2Var.S3;
-        if (!sc6.a0) {
-            i7 = ec2Var.b7 - gl.M(70.0f);
-        }
-        jf0.u(gl.M(!I4 ? 1 : 0) + i8 + i7, ec2Var.T3, drawable5);
-        drawable5.draw(canvas);
     }
 
-    public final void b(defpackage.y57 r31, boolean r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jc2.b(y57, boolean):void");
+    public final void b(Canvas canvas) {
+        int i;
+        float f;
+        float f2;
+        float f3;
+        String C;
+        float abs;
+        float f4;
+        RectF rectF;
+        float f5;
+        fc2 fc2Var;
+        ImageReceiver imageReceiver;
+        mc2 mc2Var;
+        float f6;
+        float f7;
+        float f8;
+        int i2;
+        fc2 fc2Var2 = this.a;
+        int i3 = fc2Var2.a6;
+        ImageReceiver imageReceiver2 = fc2Var2.F7;
+        mc2 mc2Var2 = fc2Var2.vb;
+        RectF rectF2 = fc2Var2.c4;
+        nl nlVar = fc2Var2.U0;
+        if (fc2Var2.e3 != null) {
+            if (fc2Var2.Q5.O3()) {
+                xrb.H2.setColor(xrb.v0(xrb.Wc, fc2Var2.dc));
+                TextPaint textPaint = xrb.I2;
+                if (fc2Var2.A2()) {
+                    i2 = xrb.Cc;
+                } else {
+                    i2 = xrb.Bc;
+                }
+                textPaint.setColor(xrb.v0(i2, fc2Var2.dc));
+            } else {
+                xrb.H2.setColor(xrb.v0(xrb.Vc, fc2Var2.dc));
+                TextPaint textPaint2 = xrb.I2;
+                if (fc2Var2.A2()) {
+                    i = xrb.Ae;
+                } else {
+                    i = xrb.ze;
+                }
+                textPaint2.setColor(xrb.v0(i, fc2Var2.dc));
+            }
+            if (a77.n1(fc2Var2.Q5.k) instanceof TLRPC.TL_messageMediaGeoLive) {
+                int x = (int) (nlVar.x() + hl.M(30.0f));
+                if (fc2Var2.h3 && !mc2Var2.j) {
+                    mc2Var2.l = null;
+                    mc2Var2.n = null;
+                    mc2Var2.o = null;
+                    fc2Var = fc2Var2;
+                    imageReceiver = imageReceiver2;
+                    f3 = 2.0f;
+                    f = 1.0f;
+                    f2 = 255.0f;
+                } else {
+                    fc2Var2.T9 = true;
+                    StaticLayout staticLayout = fc2Var2.e3;
+                    StaticLayout staticLayout2 = fc2Var2.x3;
+                    f = 1.0f;
+                    boolean z = false;
+                    if (mc2Var2.j) {
+                        float f9 = mc2Var2.m;
+                        String str = mc2Var2.l;
+                        staticLayout = mc2Var2.n;
+                        StaticLayout staticLayout3 = mc2Var2.o;
+                        f2 = 255.0f;
+                        abs = f9;
+                        f4 = 1.0f - mc2Var2.L1;
+                        C = str;
+                        staticLayout2 = staticLayout3;
+                        f3 = 2.0f;
+                    } else {
+                        f2 = 255.0f;
+                        if (a77.n1(fc2Var2.Q5.k).period == Integer.MAX_VALUE) {
+                            C = "";
+                            f4 = 1.0f;
+                            abs = 1.0f;
+                            f3 = 2.0f;
+                            z = true;
+                        } else {
+                            f3 = 2.0f;
+                            C = xd6.C(Math.abs(a77.n1(fc2Var2.Q5.k).period - (ConnectionsManager.getInstance(i3).getCurrentTime() - fc2Var2.Q5.k.date)));
+                            abs = 1.0f - (Math.abs(ConnectionsManager.getInstance(i3).getCurrentTime() - fc2Var2.Q5.k.date) / a77.n1(fc2Var2.Q5.k).period);
+                            f4 = 1.0f;
+                        }
+                    }
+                    float f10 = f4;
+                    rectF2.set(nlVar.w() - hl.M(43.0f), x - hl.M(15.0f), nlVar.w() - hl.M(13.0f), hl.M(15.0f) + x);
+                    if (fc2Var2.Q5.O3()) {
+                        Paint paint = xrb.l2;
+                        int i4 = xrb.Mb;
+                        paint.setColor(xrb.v0(i4, fc2Var2.dc));
+                        xrb.F2.setColor(xrb.v0(i4, fc2Var2.dc));
+                    } else {
+                        Paint paint2 = xrb.l2;
+                        int i5 = xrb.ud;
+                        paint2.setColor(xrb.v0(i5, fc2Var2.dc));
+                        xrb.F2.setColor(xrb.v0(i5, fc2Var2.dc));
+                    }
+                    int alpha = xrb.H2.getAlpha();
+                    int alpha2 = xrb.I2.getAlpha();
+                    int alpha3 = xrb.F2.getAlpha();
+                    int i6 = (f10 > 1.0f ? 1 : (f10 == 1.0f ? 0 : -1));
+                    if (i6 != 0) {
+                        f5 = 50.0f;
+                        rectF = rectF2;
+                        xrb.H2.setAlpha((int) (alpha * f10));
+                        xrb.I2.setAlpha((int) (alpha2 * f10));
+                        xrb.F2.setAlpha((int) (alpha3 * f10));
+                        canvas.save();
+                        canvas.translate(0.0f, (-hl.M(50.0f)) * mc2Var2.L1);
+                    } else {
+                        rectF = rectF2;
+                        f5 = 50.0f;
+                    }
+                    xrb.l2.setAlpha((int) (f10 * f5));
+                    StaticLayout staticLayout4 = staticLayout2;
+                    canvas.drawCircle(rectF.centerX(), rectF.centerY(), hl.M(15.0f), xrb.l2);
+                    xrb.l2.setAlpha((int) (f10 * f2));
+                    StaticLayout staticLayout5 = staticLayout;
+                    fc2Var = fc2Var2;
+                    imageReceiver = imageReceiver2;
+                    RectF rectF3 = rectF;
+                    canvas.drawArc(rectF3, -90.0f, abs * (-360.0f), false, xrb.l2);
+                    if (z) {
+                        if (this.f == null) {
+                            this.f = fc2Var.getContext().getResources().getDrawable(2131231135).mutate();
+                        }
+                        if (xrb.F2.getColor() != this.g) {
+                            Drawable drawable = this.f;
+                            int color = xrb.F2.getColor();
+                            this.g = color;
+                            drawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
+                        }
+                        mc2Var = mc2Var2;
+                        f6 = abs;
+                        this.f.setBounds(dp1.A(2, (int) rectF3.centerX(), this.f), dp1.y(2, (int) rectF3.centerY(), this.f), dp1.w(2, (int) rectF3.centerX(), this.f), dp1.i(2, (int) rectF3.centerY(), this.f));
+                        this.f.draw(canvas);
+                    } else {
+                        mc2Var = mc2Var2;
+                        f6 = abs;
+                        float measureText = xrb.F2.measureText(C);
+                        int length = C.length();
+                        if (length > 4) {
+                            f7 = 0.75f;
+                        } else if (length > 3) {
+                            f7 = 0.85f;
+                        } else {
+                            f7 = 1.0f;
+                        }
+                        canvas.save();
+                        canvas.scale(f7, f7, rectF3.centerX(), rectF3.centerY());
+                        canvas.drawText(C, rectF3.centerX() - (measureText / f3), hl.M(4.0f) + x, xrb.F2);
+                        canvas.restore();
+                    }
+                    if (staticLayout5 != null && staticLayout4 != null) {
+                        canvas.save();
+                        canvas.translate(nlVar.L0 + hl.M(10.0f), nlVar.x() + hl.M(10.0f));
+                        staticLayout5.draw(canvas);
+                        canvas.translate(0.0f, hl.M(23.0f));
+                        staticLayout4.draw(canvas);
+                        canvas.restore();
+                    }
+                    if (i6 != 0) {
+                        xrb.H2.setAlpha(alpha);
+                        xrb.I2.setAlpha(alpha2);
+                        xrb.F2.setAlpha(alpha3);
+                        canvas.restore();
+                    }
+                    mc2 mc2Var3 = mc2Var;
+                    mc2Var3.m = f6;
+                    mc2Var3.l = C;
+                    mc2Var3.n = staticLayout5;
+                    mc2Var3.o = staticLayout4;
+                }
+                if (nlVar.G()) {
+                    f8 = f;
+                } else {
+                    f8 = nlVar.i1;
+                }
+                if (f8 > 0.0f) {
+                    if (nlVar.E() || nlVar.G()) {
+                        int M = (int) (((nlVar.N0 / f3) + nlVar.L0) - hl.M(31.0f));
+                        int M2 = (int) ((((nlVar.O0 / f3) + nlVar.M0) - hl.M(38.0f)) - ((f - v43.k.getInterpolation(f8)) * hl.M(16.0f)));
+                        wz6 wz6Var = fc2Var.fc;
+                        Drawable drawable2 = (Drawable) wz6Var.c;
+                        if (drawable2 == null) {
+                            drawable2 = b00.e((Context) wz6Var.b, 2131231641);
+                            wz6Var.c = drawable2;
+                        }
+                        jf0.s(M, M2, drawable2);
+                        float f11 = f8 * 5.0f;
+                        drawable2.setAlpha((int) (Math.min(f, f11) * f2));
+                        drawable2.draw(canvas);
+                        ImageReceiver imageReceiver3 = imageReceiver;
+                        imageReceiver3.i0(hl.M(5.0f) + M, hl.M(5.0f) + M2, hl.M(52.0f), hl.M(52.0f));
+                        imageReceiver3.setAlpha(Math.min(1.0f, f11));
+                        imageReceiver3.h(canvas, null);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            }
+            canvas.save();
+            canvas.translate(nlVar.L0 + hl.M(6.0f), nlVar.x() + hl.M(8.0f));
+            fc2Var2.e3.draw(canvas);
+            if (fc2Var2.x3 != null) {
+                canvas.translate(0.0f, hl.M(21.0f));
+                fc2Var2.x3.draw(canvas);
+            }
+            canvas.restore();
+        }
     }
 }

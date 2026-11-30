@@ -29,13 +29,13 @@ public final class lw0 extends AnimatorListenerAdapter {
             xw0Var.I();
             xw0Var.L();
             float f2 = this.b;
-            ow0Var.setForceOffsetY(f2 - gl.M(24.0f));
-            ow0Var.setTopActionBarOffsetY(f2 - gl.M(24.0f));
+            ow0Var.setForceOffsetY(f2 - hl.M(24.0f));
+            ow0Var.setTopActionBarOffsetY(f2 - hl.M(24.0f));
             ow0Var.setSwipeOffsetY(0.0f);
             f = 1.0f - xw0Var.i0;
         } else {
-            ow0Var.setForceOffsetY(-gl.M(24.0f));
-            ow0Var.setTopActionBarOffsetY(-gl.M(24.0f));
+            ow0Var.setForceOffsetY(-hl.M(24.0f));
+            ow0Var.setTopActionBarOffsetY(-hl.M(24.0f));
             ow0Var.setSwipeOffsetY(0.0f);
             f = xw0Var.i0;
         }
@@ -47,7 +47,7 @@ public final class lw0 extends AnimatorListenerAdapter {
             uw0Var.setVisibility(8);
         }
         ow0Var.setSwipeOffsetAnimationDisallowed(false);
-        ow0Var.setTranslationX(gl.S1(this.c, 0.0f, xw0Var.i0));
+        ow0Var.setTranslationX(hl.S1(this.c, 0.0f, xw0Var.i0));
         xw0Var.n0.setTranslationX(0.0f);
         xw0Var.f.invalidate();
         pw0Var.setViewPortHeightOffset(0.0f);

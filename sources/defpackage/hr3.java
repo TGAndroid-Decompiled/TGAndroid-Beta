@@ -1,32 +1,30 @@
 package defpackage;
+public final class hr3 implements xx2 {
+    public final xx2 a;
+    public final Throwable b;
 
-import java.util.ArrayList;
-public final class hr3 implements Runnable {
-    public final byte a;
-    public final gfc b;
-    public final ArrayList c;
-
-    public hr3(gfc gfcVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = gfcVar;
-        this.c = arrayList;
+    public hr3(xx2 xx2Var, Throwable th) {
+        this.a = xx2Var;
+        this.b = th;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        gfc gfcVar = this.b;
-        switch (b) {
-            case 0:
-                gfcVar.a(arrayList);
-                return;
-            default:
-                if (gfcVar != null) {
-                    gfcVar.a(arrayList);
-                    return;
-                }
-                return;
-        }
+    public final Object fold(Object obj, kt4 kt4Var) {
+        return this.a.fold(obj, kt4Var);
+    }
+
+    @Override
+    public final vx2 get(wx2 wx2Var) {
+        return this.a.get(wx2Var);
+    }
+
+    @Override
+    public final xx2 minusKey(wx2 wx2Var) {
+        return this.a.minusKey(wx2Var);
+    }
+
+    @Override
+    public final xx2 plus(xx2 xx2Var) {
+        return this.a.plus(xx2Var);
     }
 }

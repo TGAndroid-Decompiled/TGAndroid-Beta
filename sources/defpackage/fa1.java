@@ -25,7 +25,7 @@ public final class fa1 implements Runnable {
                 if (cameraView != null && cameraView.getCameraSession() != null) {
                     CameraController.getInstance().stopPreview(na1Var.d.getCameraSession());
                 }
-                gl.d3(new fa1(na1Var, (byte) 5));
+                hl.d3(new fa1(na1Var, (byte) 5));
                 return;
             case 1:
                 float f2 = na1Var.a0;
@@ -42,21 +42,21 @@ public final class fa1 implements Runnable {
                     na1Var.Z = ofFloat;
                     ofFloat.addUpdateListener(new ga1(na1Var, (byte) 0));
                     na1Var.Z.setDuration(Math.abs(na1Var.a0 - na1Var.b0) * 300.0f);
-                    na1Var.Z.setInterpolator(t43.f);
+                    na1Var.Z.setInterpolator(v43.f);
                     na1Var.Z.start();
-                    hsa hsaVar = na1Var.c0;
-                    if (hsaVar != null) {
-                        hsaVar.d();
+                    pta ptaVar = na1Var.c0;
+                    if (ptaVar != null) {
+                        ptaVar.d();
                     }
                     boolean z = na1Var.P;
                     float f3 = na1Var.d0;
                     if (!z) {
                         f3 = 1.0f - f3;
                     }
-                    hsa hsaVar2 = new hsa(new tl4(f3 * 500.0f));
-                    na1Var.c0 = hsaVar2;
-                    hsaVar2.b(new ha1(na1Var, (byte) 0));
-                    na1Var.c0.m = new isa(500.0f);
+                    pta ptaVar2 = new pta(new yl4(f3 * 500.0f));
+                    na1Var.c0 = ptaVar2;
+                    ptaVar2.b(new ha1(na1Var, (byte) 0));
+                    na1Var.c0.m = new qta(500.0f);
                     na1Var.c0.m.a(1.0f);
                     na1Var.c0.m.b(500.0f);
                     na1Var.c0.h();
@@ -69,7 +69,7 @@ public final class fa1 implements Runnable {
                     na1Var.P = false;
                     na1Var.f0.run();
                     if (!na1Var.P) {
-                        gl.e3(new fa1(na1Var, (byte) 1), 500L);
+                        hl.e3(new fa1(na1Var, (byte) 1), 500L);
                         return;
                     }
                     return;
@@ -78,7 +78,7 @@ public final class fa1 implements Runnable {
             case 3:
                 CameraView cameraView2 = na1Var.d;
                 if (cameraView2 != null) {
-                    na1Var.f0(cameraView2.getTextureView().getBitmap());
+                    na1Var.g0(cameraView2.getTextureView().getBitmap());
                     return;
                 }
                 return;
@@ -88,24 +88,24 @@ public final class fa1 implements Runnable {
             case 5:
                 ma1 ma1Var = na1Var.O;
                 if (ma1Var != null) {
-                    ma1Var.q(na1Var.T);
+                    ma1Var.s(na1Var.T);
                 }
                 na1Var.finishFragment();
                 return;
             case 6:
-                na1Var.b0();
+                na1Var.c0();
                 return;
             case 7:
-                na1Var.W = new jj3((byte) 29);
+                na1Var.W = new h44((byte) 27);
                 Context context = a.b;
                 ?? obj = new Object();
                 obj.a = 256;
-                na1Var.X = new af0(new zid(context, (nze) obj));
+                na1Var.X = new af0(new rkd(context, (g1f) obj));
                 return;
             default:
                 if (na1Var.h.getTag() != null) {
                     na1Var.h.setTag(null);
-                    na1Var.h.animate().setDuration(200L).alpha(0.0f).setInterpolator(t43.f).start();
+                    na1Var.h.animate().setDuration(200L).alpha(0.0f).setInterpolator(v43.f).start();
                     return;
                 }
                 return;

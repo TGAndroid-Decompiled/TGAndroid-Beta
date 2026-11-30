@@ -1,72 +1,32 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 public final class fp7 {
-    public final IconCompat a;
-    public final CharSequence b;
-    public final PendingIntent c;
-    public boolean d;
-    public final Bundle e;
-    public ArrayList f;
-    public byte g;
-    public boolean h;
+    public final long a;
+    public final TLRPC.TL_sponsoredMessage b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final String h;
+    public String i;
+    public boolean j;
+    public boolean k;
 
-    public fp7(int i, PendingIntent pendingIntent, String str) {
-        IconCompat e;
-        if (i == 0) {
-            e = null;
-        } else {
-            e = IconCompat.e(null, "", i);
-        }
-        Bundle bundle = new Bundle();
-        this.d = true;
-        this.h = true;
-        this.a = e;
-        this.b = rp7.c(str);
-        this.c = pendingIntent;
-        this.e = bundle;
-        this.f = null;
-        this.d = true;
-        this.g = (byte) 0;
-        this.h = true;
-    }
-
-    public final void a(bc9 bc9Var) {
-        ArrayList arrayList = this.f;
-        if (arrayList == null) {
-            arrayList = new ArrayList();
-            this.f = arrayList;
-        }
-        arrayList.add(bc9Var);
-    }
-
-    public final gp7 b() {
-        bc9[] bc9VarArr;
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        ArrayList arrayList3 = this.f;
-        if (arrayList3 != null) {
-            int size = arrayList3.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList3.get(i);
-                i++;
-                bc9 bc9Var = (bc9) obj;
-                bc9Var.getClass();
-                arrayList2.add(bc9Var);
-            }
-        }
-        if (!arrayList.isEmpty()) {
-            bc9[] bc9VarArr2 = (bc9[]) arrayList.toArray(new bc9[arrayList.size()]);
-        }
-        if (arrayList2.isEmpty()) {
-            bc9VarArr = null;
-        } else {
-            bc9VarArr = (bc9[]) arrayList2.toArray(new bc9[arrayList2.size()]);
-        }
-        return new gp7(this.a, this.b, this.c, this.e, bc9VarArr, this.d, this.g, this.h);
+    public fp7(TLRPC.TL_sponsoredMessage tL_sponsoredMessage) {
+        long j = jkd.d;
+        jkd.d = 1 + j;
+        this.a = j;
+        this.b = tL_sponsoredMessage;
+        String str = tL_sponsoredMessage.title;
+        this.c = str == null ? "" : str;
+        String str2 = tL_sponsoredMessage.message;
+        this.d = str2 == null ? "" : str2;
+        String str3 = tL_sponsoredMessage.button_text;
+        this.e = str3 != null ? str3 : "";
+        this.f = tL_sponsoredMessage.url;
+        this.g = tL_sponsoredMessage.sponsor_info;
+        this.h = tL_sponsoredMessage.additional_info;
     }
 }

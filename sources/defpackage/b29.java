@@ -1,20 +1,22 @@
 package defpackage;
+
+import android.graphics.PointF;
 public final class b29 {
     public final String a;
-    public final String b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final long f;
-    public final boolean g;
+    public final PointF[] b;
+    public final float c;
+    public final float d;
 
-    public b29(String str, String str2, boolean z, boolean z2, boolean z3, long j, boolean z4) {
+    public b29(String str, PointF[] pointFArr) {
         this.a = str;
-        this.b = str2;
-        this.c = z;
-        this.d = z2;
-        this.e = z3;
-        this.f = j;
-        this.g = z4;
+        this.b = pointFArr;
+        float f = 0.0f;
+        float f2 = 0.0f;
+        for (PointF pointF : pointFArr) {
+            f += pointF.x;
+            f2 += pointF.y;
+        }
+        this.c = f / pointFArr.length;
+        this.d = f2 / pointFArr.length;
     }
 }

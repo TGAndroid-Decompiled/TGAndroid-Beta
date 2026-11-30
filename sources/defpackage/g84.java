@@ -1,15 +1,43 @@
 package defpackage;
-public abstract class g84 {
-    public static final f84 a = new Object();
-    public static final f84 b;
+
+import java.util.Collections;
+import java.util.Map;
+public final class g84 {
+    public static volatile g84 a;
+    public static final g84 b;
 
     static {
-        uy8 uy8Var = uy8.c;
-        f84 f84Var = null;
-        try {
-            f84Var = (f84) Class.forName("androidx.datastore.preferences.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        ?? obj = new Object();
+        Map map = Collections.EMPTY_MAP;
+        b = obj;
+    }
+
+    public static g84 a() {
+        g84 g84Var;
+        d09 d09Var = d09.c;
+        g84 g84Var2 = a;
+        if (g84Var2 == null) {
+            synchronized (g84.class) {
+                g84Var = a;
+                if (g84Var == null) {
+                    Class cls = f84.a;
+                    g84 g84Var3 = null;
+                    if (cls != null) {
+                        try {
+                            g84Var3 = (g84) cls.getDeclaredMethod("getEmptyRegistry", null).invoke(null, null);
+                        } catch (Exception unused) {
+                        }
+                    }
+                    if (g84Var3 != null) {
+                        g84Var = g84Var3;
+                    } else {
+                        g84Var = b;
+                    }
+                    a = g84Var;
+                }
+            }
+            return g84Var;
         }
-        b = f84Var;
+        return g84Var2;
     }
 }

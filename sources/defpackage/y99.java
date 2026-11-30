@@ -1,722 +1,636 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Matrix;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
 import android.graphics.RectF;
-import android.util.AttributeSet;
-import android.util.Log;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.WeakHashMap;
-public abstract class y99 {
-    public vy6 a;
-    public RecyclerView b;
-    public final vn4 c;
-    public final vn4 d;
-    public ja9 e;
-    public boolean f;
-    public final boolean g;
-    public final boolean h;
-    public int i;
-    public boolean j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
+import android.view.ViewConfiguration;
+import java.util.HashSet;
+public final class y99 extends View implements qrb {
+    public float E;
+    public boolean F;
+    public float G;
+    public float H;
+    public final TextPaint I;
+    public String J;
+    private Path K;
+    private Path L;
+    public final float[] M;
+    public float N;
+    public float O;
+    public float P;
+    public long Q;
+    public final int R;
+    public final int S;
+    public int T;
+    public int U;
+    public boolean V;
+    public float W;
+    public boolean a;
+    public final int[] a0;
+    public final RectF b;
+    public boolean b0;
+    public final Paint c;
+    public final float c0;
+    public final Paint d;
+    public final Drawable d0;
+    public float e;
+    public final Drawable e0;
+    public float f;
+    public jl0 f0;
+    public jl0 g0;
+    public float h;
+    public final boolean h0;
+    public int i0;
+    public final wk7 j0;
+    public int k0;
+    public float l0;
+    public boolean m0;
+    public boolean n;
+    public long n0;
+    public float o0;
+    public float p0;
+    public final ra9 q0;
+    public StaticLayout r;
+    public StaticLayout s;
+    public StaticLayout w;
+    public StaticLayout x;
+    public StaticLayout y;
 
-    public y99() {
-        ui4 ui4Var = new ui4(this, (byte) 28);
-        r29 r29Var = new r29(this, (byte) 2);
-        this.c = new vn4(ui4Var);
-        this.d = new vn4(r29Var);
-        this.f = false;
-        this.g = true;
-        this.h = true;
-    }
-
-    public static int G(View view) {
-        return ((z99) view.getLayoutParams()).b();
-    }
-
-    public static boolean M(int i, int i2, int i3) {
-        int mode = View.MeasureSpec.getMode(i2);
-        int size = View.MeasureSpec.getSize(i2);
-        if (i3 > 0 && i != i3) {
-            return false;
-        }
-        if (mode != Integer.MIN_VALUE) {
-            if (mode == 0) {
-                return true;
-            }
-            if (mode != 1073741824 || size != i) {
-                return false;
-            }
-            return true;
-        } else if (size < i) {
-            return false;
+    public y99(ra9 ra9Var, Context context, int i) {
+        super(context);
+        int i2;
+        float f;
+        float f2;
+        trb trbVar = ra9Var.o2;
+        this.q0 = ra9Var;
+        this.a = true;
+        this.b = new RectF();
+        this.c = new Paint(1);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.E = 1.0f;
+        TextPaint textPaint = new TextPaint(1);
+        this.I = textPaint;
+        this.K = new Path();
+        this.L = new Path();
+        this.M = new float[8];
+        this.a0 = new int[2];
+        this.j0 = new wk7(this, (byte) 13);
+        this.p0 = 1.0f;
+        this.S = i;
+        if (i == 0) {
+            textPaint.setTextSize(hl.M(45.0f));
+            this.h0 = xd6.a0;
         } else {
-            return true;
+            this.h0 = false;
+            jl9.o(textPaint, hl.M(13.0f));
+            int i3 = xrb.d6;
+            paint.setColor(xrb.v0(i3, trbVar));
+            Drawable mutate = context.getDrawable(2131230913).mutate();
+            this.e0 = mutate;
+            mutate.setColorFilter(new PorterDuffColorFilter(fn2.f(0.1f, xrb.v0(i3, trbVar), -1), PorterDuff.Mode.MULTIPLY));
         }
-    }
-
-    public static void N(View view, int i, int i2, int i3, int i4) {
-        z99 z99Var = (z99) view.getLayoutParams();
-        Rect rect = z99Var.b;
-        view.layout(i + rect.left + ((ViewGroup.MarginLayoutParams) z99Var).leftMargin, i2 + rect.top + ((ViewGroup.MarginLayoutParams) z99Var).topMargin, (i3 - rect.right) - ((ViewGroup.MarginLayoutParams) z99Var).rightMargin, (i4 - rect.bottom) - ((ViewGroup.MarginLayoutParams) z99Var).bottomMargin);
-    }
-
-    public static int g(int i, int i2, int i3) {
-        int mode = View.MeasureSpec.getMode(i);
-        int size = View.MeasureSpec.getSize(i);
-        if (mode != Integer.MIN_VALUE) {
-            if (mode != 1073741824) {
-                return Math.max(i2, i3);
-            }
-            return size;
+        for (int i4 = 0; i4 < 8; i4++) {
+            this.M[i4] = hl.M(44.0f);
         }
-        return Math.min(size, Math.max(i2, i3));
-    }
-
-    public static int s(boolean r4, int r5, int r6, int r7, int r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y99.s(boolean, int, int, int, int):int");
-    }
-
-    public static int v(View view) {
-        return view.getBottom() + ((z99) view.getLayoutParams()).b.bottom;
-    }
-
-    public static int w(View view) {
-        return view.getLeft() - ((z99) view.getLayoutParams()).b.left;
-    }
-
-    public static void w0(View view) {
-        na9 V = RecyclerView.V(view);
-        V.l &= -129;
-        V.o();
-        V.a(4);
-    }
-
-    public static int x(View view) {
-        return view.getRight() + ((z99) view.getLayoutParams()).b.right;
-    }
-
-    public static int y(View view) {
-        return view.getTop() - ((z99) view.getLayoutParams()).b.top;
-    }
-
-    public final int A() {
-        r99 r99Var;
-        RecyclerView recyclerView = this.b;
-        if (recyclerView != null) {
-            r99Var = recyclerView.getAdapter();
+        if (this.h0) {
+            f = 10.0f;
         } else {
-            r99Var = null;
+            if (i == 0) {
+                i2 = 132;
+            } else {
+                i2 = 240;
+            }
+            f = i2 - 15;
         }
-        if (r99Var != null) {
-            return r99Var.b();
+        int M = hl.M(f);
+        this.R = M;
+        if (ra9Var.f1()) {
+            if (this.h0) {
+                f2 = -4.0f;
+            } else {
+                f2 = 6.0f;
+            }
+            this.R = hl.M(f2) + M;
         }
-        return 0;
+        d();
+        setFocusableInTouchMode(true);
+        this.c0 = ViewConfiguration.get(context).getScaledTouchSlop();
+        this.d0 = context.getDrawable(2131231073);
     }
 
-    public final int B() {
-        RecyclerView recyclerView = this.b;
-        if (recyclerView != null) {
-            return recyclerView.getPaddingBottom();
+    public final void a(ll0 ll0Var, ol0 ol0Var) {
+        ra9 ra9Var = this.q0;
+        jl0 c = ll0Var.c(ra9Var.e1, ol0Var, false);
+        this.f0 = c;
+        c.r(hl.M(4.0f));
+        this.f0.s(hl.M(24.0f));
+        jl0 c2 = ll0Var.c(ra9Var.e1, ol0Var, false);
+        this.g0 = c2;
+        c2.r(hl.M(6.0f));
+        this.g0.v(hl.M(4.0f));
+        this.g0.s(hl.M(14.0f));
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(xrb.m7));
+        hashSet.add(Integer.valueOf(xrb.l7));
+        hashSet.add(Integer.valueOf(xrb.n7));
+        hashSet.add(Integer.valueOf(xrb.G6));
+        hashSet.add(Integer.valueOf(xrb.d6));
+    }
+
+    public final void b(boolean z) {
+        ra9 ra9Var = this.q0;
+        fb9 layoutManager = ra9Var.getLayoutManager();
+        if (layoutManager instanceof e76) {
+            e76 e76Var = (e76) layoutManager;
+            boolean z2 = true;
+            if (e76Var.o) {
+                xa9 adapter = ra9Var.getAdapter();
+                if (adapter instanceof z99) {
+                    z99 z99Var = (z99) adapter;
+                    float f = this.e;
+                    int[] iArr = this.a0;
+                    z99Var.G(ra9Var, f, iArr);
+                    if (z) {
+                        e76Var.g1(iArr[0], (-iArr[1]) + ra9Var.v1);
+                    }
+                    String F = z99Var.F(iArr[0]);
+                    if (F == null) {
+                        StaticLayout staticLayout = this.r;
+                        if (staticLayout != null) {
+                            this.s = staticLayout;
+                        }
+                        this.r = null;
+                    } else if (!F.equals(this.J)) {
+                        this.J = F;
+                        int i = this.S;
+                        TextPaint textPaint = this.I;
+                        if (i == 0) {
+                            this.r = new StaticLayout(F, textPaint, 1000, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                        } else {
+                            this.w = this.r;
+                            int measureText = ((int) textPaint.measureText(F)) + 1;
+                            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+                            this.r = new StaticLayout(F, textPaint, measureText, alignment, 1.0f, 0.0f, false);
+                            if (this.w != null) {
+                                String[] split = F.split(" ");
+                                String[] split2 = this.w.getText().toString().split(" ");
+                                if (split != null && split2 != null && split.length == 2 && split2.length == 2 && split[1].equals(split2[1])) {
+                                    String charSequence = this.w.getText().toString();
+                                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
+                                    spannableStringBuilder.setSpan(new qy2((byte) 1), split2[0].length(), charSequence.length(), 0);
+                                    this.w = new StaticLayout(spannableStringBuilder, textPaint, ((int) textPaint.measureText(charSequence)) + 1, alignment, 1.0f, 0.0f, false);
+                                    SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(F);
+                                    spannableStringBuilder2.setSpan(new qy2((byte) 1), split[0].length(), F.length(), 0);
+                                    this.x = new StaticLayout(spannableStringBuilder2, textPaint, measureText, alignment, 1.0f, 0.0f, false);
+                                    SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(F);
+                                    spannableStringBuilder3.setSpan(new qy2((byte) 1), 0, split[0].length(), 0);
+                                    this.y = new StaticLayout(spannableStringBuilder3, textPaint, measureText, alignment, 1.0f, 0.0f, false);
+                                } else {
+                                    this.x = this.r;
+                                    this.y = null;
+                                }
+                                this.H = this.w.getWidth();
+                                this.E = 0.0f;
+                                if (getProgress() <= this.G) {
+                                    z2 = false;
+                                }
+                                this.F = z2;
+                            }
+                            this.G = getProgress();
+                        }
+                        this.s = null;
+                        if (this.r.getLineCount() > 0) {
+                            this.r.getLineWidth(0);
+                            this.r.getLineLeft(0);
+                            if (this.h0) {
+                                this.N = (((hl.M(88.0f) - this.r.getLineWidth(0)) / 2.0f) + hl.M(10.0f)) - this.r.getLineLeft(0);
+                            } else {
+                                this.N = ((hl.M(88.0f) - this.r.getLineWidth(0)) / 2.0f) - this.r.getLineLeft(0);
+                            }
+                            this.O = (hl.M(88.0f) - this.r.getHeight()) / 2;
+                        }
+                    }
+                }
+            }
         }
-        return 0;
     }
 
-    public final int C() {
-        RecyclerView recyclerView = this.b;
-        if (recyclerView != null) {
-            return recyclerView.getPaddingLeft();
-        }
-        return 0;
-    }
-
-    public final int D() {
-        RecyclerView recyclerView = this.b;
-        if (recyclerView != null) {
-            return recyclerView.getPaddingRight();
-        }
-        return 0;
-    }
-
-    public final int E() {
-        RecyclerView recyclerView = this.b;
-        if (recyclerView != null) {
-            return recyclerView.getPaddingTop();
-        }
-        return 0;
-    }
-
-    public int F() {
-        return E();
-    }
-
-    public int H(wh2 wh2Var, ka9 ka9Var) {
-        RecyclerView recyclerView = this.b;
-        if (recyclerView != null && recyclerView.x != null && e()) {
-            return this.b.x.b();
-        }
-        return 1;
-    }
-
-    public int I() {
-        return E();
-    }
-
-    public int J() {
-        return (this.n - E()) - B();
-    }
-
-    public final void K(View view, Rect rect) {
-        Matrix matrix;
-        Rect rect2 = ((z99) view.getLayoutParams()).b;
-        rect.set(-rect2.left, -rect2.top, view.getWidth() + rect2.right, view.getHeight() + rect2.bottom);
-        if (this.b != null && (matrix = view.getMatrix()) != null && !matrix.isIdentity()) {
-            RectF rectF = this.b.w;
-            rectF.set(rect);
-            matrix.mapRect(rectF);
-            rect.set((int) Math.floor(rectF.left), (int) Math.floor(rectF.top), (int) Math.ceil(rectF.right), (int) Math.ceil(rectF.bottom));
-        }
-        rect.offset(view.getLeft(), view.getTop());
-    }
-
-    public final void L(View view) {
-        ViewParent parent = view.getParent();
-        RecyclerView recyclerView = this.b;
-        if (parent == recyclerView && recyclerView.indexOfChild(view) != -1) {
-            na9 V = RecyclerView.V(view);
-            V.a(128);
-            this.b.f.r(V);
+    public final void c() {
+        if (this.S != 1) {
             return;
         }
-        kr5.i("View should be fully attached to be ignored".concat(this.b.D()));
+        if (!this.V) {
+            this.V = true;
+            invalidate();
+        }
+        wk7 wk7Var = this.j0;
+        hl.r(wk7Var);
+        hl.e3(wk7Var, 2000L);
     }
 
-    public void O(View view) {
-        z99 z99Var = (z99) view.getLayoutParams();
-        Rect Y = this.b.Y(view);
-        int i = Y.left + Y.right;
-        int i2 = Y.top + Y.bottom;
-        int s = s(d(), this.m, this.k, D() + C() + ((ViewGroup.MarginLayoutParams) z99Var).leftMargin + ((ViewGroup.MarginLayoutParams) z99Var).rightMargin + i, ((ViewGroup.MarginLayoutParams) z99Var).width);
-        int s2 = s(e(), this.n, this.l, B() + E() + ((ViewGroup.MarginLayoutParams) z99Var).topMargin + ((ViewGroup.MarginLayoutParams) z99Var).bottomMargin + i2, ((ViewGroup.MarginLayoutParams) z99Var).height);
-        if (t0(view, s, s2, z99Var)) {
-            view.measure(s, s2);
+    public final void d() {
+        int o;
+        trb trbVar = this.q0.o2;
+        int i = this.S;
+        if (i == 0) {
+            o = xrb.v0(xrb.m7, trbVar);
+        } else {
+            o = fn2.o(-16777216, 102);
         }
+        this.T = o;
+        this.U = xrb.v0(xrb.l7, trbVar);
+        this.c.setColor(this.T);
+        TextPaint textPaint = this.I;
+        if (i == 0) {
+            textPaint.setColor(xrb.v0(xrb.n7, trbVar));
+        } else {
+            textPaint.setColor(xrb.v0(xrb.G6, trbVar));
+        }
+        invalidate();
     }
 
-    public abstract View Q(View view, int i, wh2 wh2Var, ka9 ka9Var);
-
-    public void R(wh2 wh2Var, ka9 ka9Var, v4 v4Var) {
-        AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
-        if (this.b.canScrollVertically(-1) || this.b.canScrollHorizontally(-1)) {
-            v4Var.a(8192);
-            accessibilityNodeInfo.setScrollable(true);
-        }
-        if (this.b.canScrollVertically(1) || this.b.canScrollHorizontally(1)) {
-            v4Var.a(4096);
-            accessibilityNodeInfo.setScrollable(true);
-        }
-        accessibilityNodeInfo.setCollectionInfo(AccessibilityNodeInfo.CollectionInfo.obtain(H(wh2Var, ka9Var), u(wh2Var, ka9Var), false, 0));
+    @Override
+    public float getAlpha() {
+        return this.p0;
     }
 
-    public void S(wh2 wh2Var, ka9 ka9Var, View view, v4 v4Var) {
+    public float getProgress() {
+        return this.e;
+    }
+
+    public int getScrollBarY() {
+        return hl.M(17.0f) + ((int) Math.ceil((getMeasuredHeight() - hl.M(54.0f)) * this.e));
+    }
+
+    @Override
+    public final boolean isPressed() {
+        return this.n;
+    }
+
+    @Override
+    public final void layout(int i, int i2, int i3, int i4) {
+        if (!this.q0.I1) {
+            return;
+        }
+        super.layout(i, i2, i3, i4);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
         int i;
-        int i2 = 0;
-        if (e()) {
-            i = G(view);
+        float f;
+        char c;
+        float f2;
+        float f3;
+        int i2;
+        float f4;
+        int i3;
+        int i4;
+        float f5;
+        float M;
+        float M2;
+        float f6;
+        float f7;
+        if (this.a) {
+            i = getPaddingTop();
         } else {
             i = 0;
         }
-        if (d()) {
-            i2 = G(view);
-        }
-        v4Var.a.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(i, 1, i2, 1, false, false));
-    }
-
-    public final void T(View view, v4 v4Var) {
-        na9 V = RecyclerView.V(view);
-        if (V != null && !V.j()) {
-            vy6 vy6Var = this.a;
-            if (!((ArrayList) vy6Var.d).contains(V.a)) {
-                RecyclerView recyclerView = this.b;
-                S(recyclerView.b, recyclerView.v0, view, v4Var);
-            }
-        }
-    }
-
-    public void Z(RecyclerView recyclerView, int i, int i2, Object obj) {
-        Y();
-    }
-
-    public final void a(int i, View view, boolean z) {
-        int i2;
-        na9 V = RecyclerView.V(view);
-        if (!z && !V.j()) {
-            this.b.f.q(V);
+        int ceil = i + ((int) Math.ceil(((getMeasuredHeight() - i) - hl.M(54.0f)) * this.e));
+        int i5 = this.R;
+        float f8 = i5;
+        RectF rectF = this.b;
+        rectF.set(f8, hl.M(12.0f) + ceil, hl.M(5.0f) + i5, hl.M(42.0f) + ceil);
+        int i6 = this.S;
+        Paint paint = this.c;
+        if (i6 == 0) {
+            f = 8.0f;
+            c = 2;
+            paint.setColor(fn2.f(this.P, this.T, this.U));
+            canvas.drawRoundRect(rectF, hl.M(2.0f), hl.M(2.0f), paint);
+            f4 = 2.0f;
+            f2 = 24.0f;
+            f3 = 4.0f;
+            i2 = 0;
         } else {
-            ps psVar = (ps) this.b.f.b;
-            dkc dkcVar = (dkc) psVar.get(V);
-            if (dkcVar == null) {
-                dkcVar = dkc.a();
-                psVar.put(V, dkcVar);
+            f = 8.0f;
+            c = 2;
+            int i7 = xrb.d6;
+            ra9 ra9Var = this.q0;
+            f2 = 24.0f;
+            paint.setColor(fn2.f(0.1f, xrb.v0(i7, ra9Var.o2), -1));
+            float M3 = hl.M(27.0f) + ceil;
+            jl0 jl0Var = this.f0;
+            if (jl0Var != null) {
+                f3 = 4.0f;
+                i2 = 0;
+                jl0Var.setBounds(hl.M(-20.0f) + i5, hl.M(-1.0f) + ceil, hl.M(36.0f) + i5, hl.M(55.0f) + ceil);
+                this.f0.draw(canvas);
+                f4 = 2.0f;
+            } else {
+                f3 = 4.0f;
+                i2 = 0;
+                int measuredWidth = getMeasuredWidth();
+                Drawable drawable = this.d0;
+                f4 = 2.0f;
+                drawable.setBounds(measuredWidth - drawable.getIntrinsicWidth(), (int) (M3 - (drawable.getIntrinsicHeight() / 2)), getMeasuredWidth(), (int) (M3 + (drawable.getIntrinsicHeight() / 2)));
+                drawable.draw(canvas);
+                canvas.drawCircle(hl.M(8.0f) + i5, hl.M(27.0f) + ceil, hl.M(24.0f), paint);
             }
-            dkcVar.a |= 1;
+            paint.setColor(xrb.v0(xrb.G6, ra9Var.o2));
+            canvas.save();
+            canvas.translate(hl.M(f3) + i5, (hl.M(f4) * this.P) + hl.M(34.0f) + ceil);
+            canvas.drawPath(this.L, paint);
+            canvas.restore();
+            canvas.save();
+            canvas.translate(hl.M(f3) + i5, (hl.M(24.0f) + ceil) - (hl.M(f4) * this.P));
+            canvas.rotate(180.0f, 0.0f, -hl.M(f4));
+            canvas.drawPath(this.L, paint);
+            canvas.restore();
         }
-        z99 z99Var = (z99) view.getLayoutParams();
-        if (!V.s() && !V.k()) {
-            ViewParent parent = view.getParent();
-            RecyclerView recyclerView = this.b;
-            vy6 vy6Var = this.a;
-            if (parent == recyclerView) {
-                hh2 hh2Var = (hh2) vy6Var.c;
-                int indexOfChild = ((RecyclerView) ((r29) vy6Var.b).b).indexOfChild(view);
-                if (indexOfChild == -1 || hh2Var.w(indexOfChild)) {
-                    i2 = -1;
+        if (i6 == 0) {
+            if (this.m0 || this.P != 0.0f) {
+                paint.setAlpha((int) (this.P * 255.0f));
+                int M4 = hl.M(30.0f) + ceil;
+                int M5 = ceil - hl.M(46.0f);
+                if (M5 <= hl.M(12.0f)) {
+                    f5 = hl.M(12.0f) - M5;
+                    M5 = hl.M(12.0f);
                 } else {
-                    i2 = indexOfChild - hh2Var.s(indexOfChild);
+                    f5 = 0.0f;
                 }
-                if (i == -1) {
-                    i = this.a.K();
+                canvas.translate(hl.M(10.0f), M5);
+                if (f5 <= hl.M(29.0f)) {
+                    M = hl.M(44.0f);
+                    M2 = ((f5 / hl.M(29.0f)) * hl.M(40.0f)) + hl.M(f3);
+                } else {
+                    M = ((1.0f - ((f5 - hl.M(29.0f)) / hl.M(29.0f))) * hl.M(40.0f)) + hl.M(f3);
+                    M2 = hl.M(44.0f);
                 }
-                if (i2 != -1) {
-                    if (i2 != i) {
-                        y99 y99Var = this.b.y;
-                        View q = y99Var.q(i2);
-                        if (q != null) {
-                            y99Var.q(i2);
-                            y99Var.a.z(i2);
-                            z99 z99Var2 = (z99) q.getLayoutParams();
-                            na9 V2 = RecyclerView.V(q);
-                            boolean j = V2.j();
-                            RecyclerView recyclerView2 = y99Var.b;
-                            if (j) {
-                                ps psVar2 = (ps) recyclerView2.f.b;
-                                dkc dkcVar2 = (dkc) psVar2.get(V2);
-                                if (dkcVar2 == null) {
-                                    dkcVar2 = dkc.a();
-                                    psVar2.put(V2, dkcVar2);
-                                }
-                                dkcVar2.a |= 1;
-                            } else {
-                                recyclerView2.f.q(V2);
-                            }
-                            y99Var.a.s(q, i, z99Var2, V2.j());
+                float[] fArr = this.M;
+                boolean z = this.h0;
+                if (!z ? fArr[c] != M || fArr[4] != M2 : fArr[i2] != M || fArr[6] != M2) {
+                    if (z) {
+                        fArr[1] = M;
+                        fArr[i2] = M;
+                        fArr[7] = M2;
+                        fArr[6] = M2;
+                    } else {
+                        fArr[3] = M;
+                        fArr[c] = M;
+                        fArr[5] = M2;
+                        fArr[4] = M2;
+                    }
+                    this.K.reset();
+                    if (z) {
+                        f7 = hl.M(10.0f);
+                        f6 = 98.0f;
+                    } else {
+                        f6 = 88.0f;
+                        f7 = 0.0f;
+                    }
+                    rectF.set(f7, 0.0f, hl.M(f6), hl.M(88.0f));
+                    this.K.addRoundRect(rectF, fArr, Path.Direction.CW);
+                    this.K.close();
+                }
+                StaticLayout staticLayout = this.r;
+                if (staticLayout == null) {
+                    staticLayout = this.s;
+                }
+                if (staticLayout != null) {
+                    canvas.save();
+                    float f9 = this.P;
+                    canvas.scale(f9, f9, f8, M4 - M5);
+                    canvas.drawPath(this.K, paint);
+                    canvas.translate(this.N, this.O);
+                    staticLayout.draw(canvas);
+                    canvas.restore();
+                }
+            }
+        } else if (i6 == 1) {
+            if (this.r != null && this.W != 0.0f) {
+                canvas.save();
+                float f10 = (this.W * 0.3f) + 0.7f;
+                canvas.scale(f10, f10, rectF.right - hl.M(12.0f), rectF.centerY());
+                float centerY = rectF.centerY();
+                float M6 = (rectF.left - (hl.M(30.0f) * this.P)) - hl.M(f);
+                this.r.getHeight();
+                rectF.set((M6 - (((1.0f - this.E) * this.H) + (this.E * this.r.getWidth()))) - hl.M(36.0f), (centerY - (this.r.getHeight() / f4)) - hl.M(f), M6 - hl.M(12.0f), (this.r.getHeight() / f4) + centerY + hl.M(f));
+                Paint paint2 = this.d;
+                int alpha = paint2.getAlpha();
+                TextPaint textPaint = this.I;
+                int alpha2 = textPaint.getAlpha();
+                paint2.setAlpha((int) (alpha * this.W));
+                if (this.g0 != null) {
+                    Rect rect = hl.Q;
+                    rectF.round(rect);
+                    rect.inset(-hl.M(f3), -hl.M(f3));
+                    this.g0.setBounds(rect);
+                    this.g0.setAlpha((int) (this.W * 255.0f));
+                    this.g0.draw(canvas);
+                } else {
+                    Drawable drawable2 = this.e0;
+                    drawable2.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+                    drawable2.setAlpha((int) (this.W * 255.0f));
+                    drawable2.draw(canvas);
+                }
+                float f11 = this.E;
+                if (f11 != 1.0f) {
+                    float f12 = f11 + 0.10666667f;
+                    this.E = f12;
+                    if (f12 > 1.0f) {
+                        this.E = 1.0f;
+                    } else {
+                        invalidate();
+                    }
+                }
+                if (this.E != 1.0f) {
+                    canvas.save();
+                    rectF.inset(hl.M(f3), hl.M(f4));
+                    canvas.clipRect(rectF);
+                    if (this.w != null) {
+                        textPaint.setAlpha((int) ((1.0f - this.E) * alpha2 * this.W));
+                        canvas.save();
+                        float width = (M6 - this.w.getWidth()) - hl.M(f2);
+                        float height = centerY - (this.w.getHeight() / f4);
+                        if (this.F) {
+                            i4 = -1;
                         } else {
-                            RecyclerView recyclerView3 = y99Var.b;
-                            throw new IllegalArgumentException("Cannot move a child from non-existing index:" + i2 + recyclerView3.toString());
+                            i4 = 1;
                         }
+                        canvas.translate(width, (hl.M(15.0f) * i4 * this.E) + height);
+                        this.w.draw(canvas);
+                        canvas.restore();
                     }
+                    if (this.x != null) {
+                        textPaint.setAlpha((int) (alpha2 * this.W * this.E));
+                        canvas.save();
+                        float width2 = (M6 - this.x.getWidth()) - hl.M(f2);
+                        float height2 = centerY - (this.x.getHeight() / f4);
+                        if (this.F) {
+                            i3 = 1;
+                        } else {
+                            i3 = -1;
+                        }
+                        canvas.translate(width2, se4.A(1.0f, this.E, hl.M(15.0f) * i3, height2));
+                        this.x.draw(canvas);
+                        canvas.restore();
+                    }
+                    if (this.y != null) {
+                        textPaint.setAlpha((int) (alpha2 * this.W));
+                        canvas.save();
+                        jl9.m(this.y.getHeight(), f4, centerY, (M6 - this.y.getWidth()) - hl.M(f2), canvas);
+                        this.y.draw(canvas);
+                        canvas.restore();
+                    }
+                    canvas.restore();
                 } else {
-                    throw new IllegalStateException("Added View has RecyclerView as parent but view is not a real child. Unfiltered index:" + this.b.indexOfChild(view) + this.b.D());
+                    textPaint.setAlpha((int) (alpha2 * this.W));
+                    canvas.save();
+                    canvas.translate((M6 - this.r.getWidth()) - hl.M(f2), se4.A(1.0f, this.E, hl.M(15.0f), centerY - (this.r.getHeight() / 2.0f)));
+                    this.r.draw(canvas);
+                    canvas.restore();
+                }
+                paint2.setAlpha(alpha);
+                textPaint.setAlpha(alpha2);
+                canvas.restore();
+            } else {
+                jl0 jl0Var2 = this.g0;
+                if (jl0Var2 != null) {
+                    jl0Var2.setAlpha(i2);
+                }
+            }
+        }
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.Q;
+        if (j < 0 || j > 17) {
+            j = 17;
+        }
+        boolean z2 = this.m0;
+        if ((z2 && this.r != null && this.P < 1.0f) || ((!z2 || this.r == null) && this.P > 0.0f)) {
+            this.Q = currentTimeMillis;
+            invalidate();
+            if (this.m0 && this.r != null) {
+                float f13 = (((float) j) / 120.0f) + this.P;
+                this.P = f13;
+                if (f13 > 1.0f) {
+                    this.P = 1.0f;
                 }
             } else {
-                vy6Var.r(i, view, false);
-                z99Var.c = true;
-                ja9 ja9Var = this.e;
-                if (ja9Var != null && ja9Var.e) {
-                    ja9Var.b.getClass();
-                    if (RecyclerView.T(view) == ja9Var.a) {
-                        ja9Var.f = view;
-                    }
+                float f14 = this.P - (((float) j) / 120.0f);
+                this.P = f14;
+                if (f14 < 0.0f) {
+                    this.P = 0.0f;
                 }
             }
+        }
+        boolean z3 = this.V;
+        float f15 = this.W;
+        if (z3) {
+            if (f15 != 1.0f) {
+                float f16 = (((float) j) / 120.0f) + f15;
+                this.W = f16;
+                if (f16 > 1.0f) {
+                    this.W = 1.0f;
+                }
+                invalidate();
+            }
+        } else if (f15 != 0.0f) {
+            float f17 = f15 - (((float) j) / 120.0f);
+            this.W = f17;
+            if (f17 < 0.0f) {
+                this.W = 0.0f;
+            }
+            invalidate();
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        if (this.S == 0) {
+            f = 132.0f;
         } else {
-            if (V.k()) {
-                V.p.l(V);
+            f = 240.0f;
+        }
+        setMeasuredDimension(hl.M(f), View.MeasureSpec.getSize(i2));
+        this.L.reset();
+        this.L.setLastPoint(0.0f, 0.0f);
+        this.L.lineTo(hl.M(4.0f), -hl.M(4.0f));
+        this.L.lineTo(-hl.M(4.0f), -hl.M(4.0f));
+        this.L.close();
+    }
+
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y99.onTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    @Override
+    public void setAlpha(float f) {
+        if (this.p0 != f) {
+            this.p0 = f;
+            super.setAlpha(f * this.o0);
+        }
+    }
+
+    public void setIsVisible(boolean z) {
+        float f;
+        if (this.b0 != z) {
+            this.b0 = z;
+            if (z) {
+                f = 1.0f;
             } else {
-                V.l &= -33;
+                f = 0.0f;
             }
-            this.a.s(view, i, view.getLayoutParams(), false);
-        }
-        if (z99Var.d) {
-            V.a.invalidate();
-            z99Var.d = false;
+            this.o0 = f;
+            super.setAlpha(this.p0 * f);
         }
     }
 
-    public abstract void a0(wh2 wh2Var, ka9 ka9Var);
+    public void setProgress(float f) {
+        this.e = f;
+        invalidate();
+    }
 
-    public abstract void b(String str);
-
-    public abstract void b0(ka9 ka9Var);
-
-    public final void c(View view, Rect rect) {
-        RecyclerView recyclerView = this.b;
-        if (recyclerView == null) {
-            rect.set(0, 0, 0, 0);
-        } else {
-            rect.set(recyclerView.Y(view));
+    public void setVisibilityAlpha(float f) {
+        if (this.o0 != f) {
+            this.o0 = f;
+            super.setAlpha(this.p0 * f);
         }
     }
 
-    public void c0(wh2 wh2Var, ka9 ka9Var, int i, int i2) {
-        this.b.r(i, i2);
-    }
-
-    public abstract boolean d();
-
-    public abstract z56 d0();
-
-    public abstract boolean e();
-
-    public boolean f(z99 z99Var) {
-        return true;
-    }
-
-    public final void f0(wh2 wh2Var) {
-        for (int r = r() - 1; r >= 0; r--) {
-            if (!RecyclerView.V(q(r)).r()) {
-                h0(r, wh2Var);
-            }
-        }
-    }
-
-    public final void g0(wh2 wh2Var) {
-        ArrayList arrayList;
-        int size = ((ArrayList) wh2Var.c).size();
-        int i = size - 1;
-        while (true) {
-            arrayList = (ArrayList) wh2Var.c;
-            if (i < 0) {
-                break;
-            }
-            View view = ((na9) arrayList.get(i)).a;
-            na9 V = RecyclerView.V(view);
-            if (!V.r()) {
-                V.q(false);
-                if (V.l()) {
-                    this.b.removeDetachedView(view, false);
-                }
-                w99 w99Var = this.b.d0;
-                if (w99Var != null) {
-                    w99Var.f(V);
-                }
-                V.q(true);
-                na9 V2 = RecyclerView.V(view);
-                V2.p = null;
-                V2.q = false;
-                V2.l &= -33;
-                wh2Var.i(V2);
-            }
-            i--;
-        }
-        arrayList.clear();
-        ArrayList arrayList2 = (ArrayList) wh2Var.d;
-        if (arrayList2 != null) {
-            arrayList2.clear();
-        }
-        if (size > 0) {
-            this.b.invalidate();
-        }
-    }
-
-    public abstract int h(ka9 ka9Var);
-
-    public final void h0(int i, wh2 wh2Var) {
-        View q = q(i);
-        if (RecyclerView.V(q).r()) {
-            return;
-        }
-        i0(i);
-        wh2Var.h(q);
-    }
-
-    public abstract int i(ka9 ka9Var);
-
-    public final void i0(int i) {
-        if (q(i) != null) {
-            vy6 vy6Var = this.a;
-            int P = vy6Var.P(i);
-            r29 r29Var = (r29) vy6Var.b;
-            View childAt = ((RecyclerView) r29Var.b).getChildAt(P);
-            if (childAt != null) {
-                if (((hh2) vy6Var.c).y(P)) {
-                    vy6Var.A0(childAt);
-                }
-                r29Var.N(P);
-            }
-        }
-    }
-
-    public abstract int j(ka9 ka9Var);
-
-    public final boolean j0(androidx.recyclerview.widget.RecyclerView r8, android.view.View r9, android.graphics.Rect r10, boolean r11, boolean r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y99.j0(androidx.recyclerview.widget.RecyclerView, android.view.View, android.graphics.Rect, boolean, boolean):boolean");
-    }
-
-    public abstract int k(ka9 ka9Var);
-
-    public final void k0() {
-        RecyclerView recyclerView = this.b;
-        if (recyclerView != null) {
-            recyclerView.requestLayout();
-        }
-    }
-
-    public abstract int l(ka9 ka9Var);
-
-    public abstract int l0(int i, wh2 wh2Var, ka9 ka9Var);
-
-    public final View m(int i) {
-        int r = r();
-        if (r != 0) {
-            int G = i - G(q(0));
-            if (G >= 0 && G < r) {
-                View q = q(G);
-                if (G(q) == i) {
-                    return q;
+    @Override
+    public final void updateColors() {
+        int f;
+        try {
+            d();
+            if (this.S != 0) {
+                int v0 = xrb.v0(xrb.d6, this.q0.o2);
+                this.d.setColor(v0);
+                Drawable drawable = this.e0;
+                if (drawable != null && (f = fn2.f(0.1f, v0, -1)) != this.k0) {
+                    this.k0 = f;
+                    drawable.setColorFilter(new PorterDuffColorFilter(f, PorterDuff.Mode.MULTIPLY));
                 }
             }
-            int r2 = r();
-            for (int i2 = 0; i2 < r2; i2++) {
-                View q2 = q(i2);
-                na9 V = RecyclerView.V(q2);
-                if (V != null && V.c() == i && !V.r() && (this.b.v0.g || !V.j())) {
-                    return q2;
-                }
-            }
-            return null;
+        } catch (Exception e) {
+            ed4.g(e, true);
         }
-        return null;
-    }
-
-    public abstract void m0(int i);
-
-    public z99 n() {
-        return new z99(-2, -2);
-    }
-
-    public abstract int n0(int i, wh2 wh2Var, ka9 ka9Var);
-
-    public z99 o(Context context, AttributeSet attributeSet) {
-        return new z99(context, attributeSet);
-    }
-
-    public final void o0(RecyclerView recyclerView) {
-        p0(View.MeasureSpec.makeMeasureSpec(recyclerView.getWidth(), 1073741824), View.MeasureSpec.makeMeasureSpec(recyclerView.getHeight(), 1073741824));
-    }
-
-    public z99 p(ViewGroup.LayoutParams layoutParams) {
-        if (layoutParams instanceof z99) {
-            return new z99((z99) layoutParams);
-        }
-        if (layoutParams instanceof ViewGroup.MarginLayoutParams) {
-            return new z99((ViewGroup.MarginLayoutParams) layoutParams);
-        }
-        return new z99(layoutParams);
-    }
-
-    public final void p0(int i, int i2) {
-        this.m = View.MeasureSpec.getSize(i);
-        int mode = View.MeasureSpec.getMode(i);
-        this.k = mode;
-        if (mode == 0) {
-            int[] iArr = RecyclerView.R0;
-        }
-        this.n = View.MeasureSpec.getSize(i2);
-        int mode2 = View.MeasureSpec.getMode(i2);
-        this.l = mode2;
-        if (mode2 == 0) {
-            int[] iArr2 = RecyclerView.R0;
-        }
-    }
-
-    public final View q(int i) {
-        vy6 vy6Var = this.a;
-        if (vy6Var != null) {
-            return vy6Var.J(i);
-        }
-        return null;
-    }
-
-    public void q0(Rect rect, int i, int i2) {
-        int D = D() + C() + rect.width();
-        int B = B() + E() + rect.height();
-        RecyclerView recyclerView = this.b;
-        WeakHashMap weakHashMap = zjc.a;
-        this.b.setMeasuredDimension(g(i, D, recyclerView.getMinimumWidth()), g(i2, B, this.b.getMinimumHeight()));
-    }
-
-    public final int r() {
-        vy6 vy6Var = this.a;
-        if (vy6Var != null) {
-            return vy6Var.K();
-        }
-        return 0;
-    }
-
-    public final void r0(int i, int i2) {
-        int r = r();
-        if (r == 0) {
-            this.b.r(i, i2);
-            return;
-        }
-        int i3 = Integer.MIN_VALUE;
-        int i4 = Integer.MAX_VALUE;
-        int i5 = Integer.MIN_VALUE;
-        int i6 = Integer.MAX_VALUE;
-        for (int i7 = 0; i7 < r; i7++) {
-            View q = q(i7);
-            Rect rect = this.b.r;
-            RecyclerView.W(q, rect);
-            int i8 = rect.left;
-            if (i8 < i6) {
-                i6 = i8;
-            }
-            int i9 = rect.right;
-            if (i9 > i3) {
-                i3 = i9;
-            }
-            int i10 = rect.top;
-            if (i10 < i4) {
-                i4 = i10;
-            }
-            int i11 = rect.bottom;
-            if (i11 > i5) {
-                i5 = i11;
-            }
-        }
-        this.b.r.set(i6, i4, i3, i5);
-        q0(this.b.r, i, i2);
-    }
-
-    public final void s0(RecyclerView recyclerView) {
-        if (recyclerView == null) {
-            this.b = null;
-            this.a = null;
-            this.m = 0;
-            this.n = 0;
-        } else {
-            this.b = recyclerView;
-            this.a = recyclerView.e;
-            this.m = recyclerView.getWidth();
-            this.n = recyclerView.getHeight();
-        }
-        this.k = 1073741824;
-        this.l = 1073741824;
-    }
-
-    public int[] t(View view, Rect rect) {
-        int C = C();
-        int E = E();
-        int D = this.m - D();
-        int B = this.n - B();
-        int left = (view.getLeft() + rect.left) - view.getScrollX();
-        int top = (view.getTop() + rect.top) - view.getScrollY();
-        int width = rect.width() + left;
-        int height = rect.height() + top;
-        int i = left - C;
-        int min = Math.min(0, i);
-        int i2 = top - E;
-        int min2 = Math.min(0, i2);
-        int i3 = width - D;
-        int max = Math.max(0, i3);
-        int max2 = Math.max(0, height - B);
-        RecyclerView recyclerView = this.b;
-        WeakHashMap weakHashMap = zjc.a;
-        if (recyclerView.getLayoutDirection() == 1) {
-            if (max == 0) {
-                max = Math.max(min, i3);
-            }
-        } else {
-            if (min == 0) {
-                min = Math.min(i, max);
-            }
-            max = min;
-        }
-        if (min2 == 0) {
-            min2 = Math.min(i2, max2);
-        }
-        return new int[]{max, min2};
-    }
-
-    public final boolean t0(View view, int i, int i2, z99 z99Var) {
-        if (!view.isLayoutRequested() && this.g && M(view.getWidth(), i, ((ViewGroup.MarginLayoutParams) z99Var).width) && M(view.getHeight(), i2, ((ViewGroup.MarginLayoutParams) z99Var).height)) {
-            return false;
-        }
-        return true;
-    }
-
-    public int u(wh2 wh2Var, ka9 ka9Var) {
-        RecyclerView recyclerView = this.b;
-        if (recyclerView != null && recyclerView.x != null && d()) {
-            return this.b.x.b();
-        }
-        return 1;
-    }
-
-    public void u0(RecyclerView recyclerView, ka9 ka9Var, int i) {
-        b66 b66Var = new b66(recyclerView.getContext());
-        b66Var.a = i;
-        v0(b66Var);
-    }
-
-    public final void v0(ja9 ja9Var) {
-        ja9 ja9Var2 = this.e;
-        if (ja9Var2 != null && ja9Var != ja9Var2 && ja9Var2.e) {
-            ja9Var2.h();
-        }
-        this.e = ja9Var;
-        RecyclerView recyclerView = this.b;
-        ja9Var.getClass();
-        recyclerView.P0 = true;
-        ma9 ma9Var = recyclerView.s0;
-        RecyclerView recyclerView2 = ma9Var.h;
-        if (recyclerView2.P0) {
-            recyclerView2.removeCallbacks(ma9Var);
-            ma9Var.c.abortAnimation();
-        }
-        if (ja9Var.h) {
-            Log.w("RecyclerView", "An instance of " + ja9Var.getClass().getSimpleName() + " was started more than once. Each instance of" + ja9Var.getClass().getSimpleName() + " is intended to only be used once. You should create a new instance for each use.");
-        }
-        ja9Var.b = recyclerView;
-        ja9Var.c = this;
-        int i = ja9Var.a;
-        if (i != -1) {
-            recyclerView.v0.a = i;
-            ja9Var.e = true;
-            ja9Var.d = true;
-            ja9Var.f = recyclerView.y.m(i);
-            ja9Var.e();
-            ja9Var.b.s0.a();
-            ja9Var.h = true;
-            return;
-        }
-        kr5.i("Invalid target position");
-    }
-
-    public abstract boolean x0();
-
-    public int z() {
-        return A();
-    }
-
-    public void P() {
-    }
-
-    public void Y() {
-    }
-
-    public void e0() {
-    }
-
-    public void V(RecyclerView recyclerView) {
-    }
-
-    public void U(RecyclerView recyclerView, int i, int i2) {
-    }
-
-    public void W(RecyclerView recyclerView, int i, int i2) {
-    }
-
-    public void X(RecyclerView recyclerView, int i, int i2) {
     }
 }

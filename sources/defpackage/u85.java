@@ -1,43 +1,20 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.TextView;
+import android.view.animation.OvershootInterpolator;
 import org.telegram.ui.LaunchActivity;
-public final class u85 extends TextView {
-    public final RectF a;
-    public final Paint b;
+public final class u85 extends nb5 {
+    public final OvershootInterpolator d;
+    public int e;
+    public final lb5 f;
 
-    public u85(LaunchActivity launchActivity) {
+    public u85(lb5 lb5Var, LaunchActivity launchActivity) {
         super(launchActivity);
-        this.a = new RectF();
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStyle(Paint.Style.FILL);
-        paint.setColor(-16711936);
+        this.f = lb5Var;
+        this.d = new OvershootInterpolator(1.5f);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        RectF rectF = this.a;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, gl.M(8.0f), gl.M(8.0f), this.b);
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Paint paint = this.b;
-        paint.setColor(-16711936);
-        RectF rectF = this.a;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, gl.M(8.0f), gl.M(8.0f), paint);
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
+    public final void dispatchDraw(android.graphics.Canvas r43) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u85.dispatchDraw(android.graphics.Canvas):void");
     }
 }

@@ -1,24 +1,17 @@
 package defpackage;
+public final class wzd implements cu7 {
+    public static final wzd a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class wzd extends c4 {
-    public static final Parcelable.Creator<wzd> CREATOR = new exd((byte) 10);
-    public final int a;
-    public final boolean b;
-
-    public wzd(int i, boolean z) {
-        this.a = i;
-        this.b = z;
+    static {
+        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        a1f.q(parcel, 3, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        a1f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

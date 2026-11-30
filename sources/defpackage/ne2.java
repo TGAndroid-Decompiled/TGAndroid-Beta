@@ -1,17 +1,31 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-public final class ne2 extends ftb {
-    public final byte m2;
+import org.telegram.tgnet.TLRPC;
+public final class ne2 implements mub {
+    public final byte a;
+    public final s12 b;
+    public final ch1 c;
 
-    public ne2(Object obj, Bitmap bitmap, boolean z, byte b) {
-        super(obj, bitmap, z);
-        this.m2 = b;
+    public ne2(s12 s12Var, ch1 ch1Var, byte b) {
+        this.a = b;
+        this.b = s12Var;
+        this.c = ch1Var;
     }
 
     @Override
-    public final boolean V0() {
-        byte b = this.m2;
-        return true;
+    public final void a(TLRPC.WallPaper wallPaper) {
+        byte b = this.a;
+        ch1 ch1Var = this.c;
+        s12 s12Var = this.b;
+        switch (b) {
+            case 0:
+                s12Var.H();
+                ch1Var.a(wallPaper);
+                return;
+            default:
+                s12Var.H();
+                ch1Var.a(wallPaper);
+                return;
+        }
     }
 }

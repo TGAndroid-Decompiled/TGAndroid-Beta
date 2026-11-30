@@ -1,112 +1,84 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Point;
-import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class g67 extends FrameLayout implements hqb {
-    public final kqb a;
-    public final gn b;
-    public final gn c;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class g67 extends qa9 {
+    public final Context c;
+    public final tl0 d;
+    public final n00 e;
+    public final boolean f;
+    public final yz7 h;
 
-    public g67(Context context, kqb kqbVar) {
-        super(context);
-        this.a = kqbVar;
-        gn gnVar = new gn(true, true, true);
-        this.b = gnVar;
-        t43 t43Var = t43.h;
-        gnVar.n(0.3f, 430L, t43Var);
-        gnVar.x(gl.o());
-        gnVar.u(pqb.v0(pqb.A8, kqbVar));
-        gnVar.w(gl.M(18.0f));
-        gnVar.q(!sc6.a0);
-        gnVar.setCallback(this);
-        Point point = gl.q;
-        gnVar.N = point.x;
-        gn gnVar2 = new gn(true, true, true);
-        this.c = gnVar2;
-        gnVar2.n(0.3f, 430L, t43Var);
-        gnVar2.u(pqb.v0(pqb.B8, kqbVar));
-        gnVar2.w(gl.M(14.0f));
-        gnVar2.q(!sc6.a0);
-        gnVar2.setCallback(this);
-        gnVar2.N = point.x;
-    }
-
-    public final void a(CharSequence charSequence, boolean z) {
-        boolean z2;
-        if (z && !sc6.a0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.c.t(charSequence, z2, true);
+    public g67(yz7 yz7Var, Context context, tl0 tl0Var, n00 n00Var, boolean z) {
+        this.h = yz7Var;
+        this.c = context;
+        this.d = tl0Var;
+        this.e = n00Var;
+        this.f = z;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(pqb.A8));
-        hashSet.add(Integer.valueOf(pqb.B8));
-    }
-
-    public final void b(CharSequence charSequence, boolean z) {
-        boolean z2;
-        if (z && !sc6.a0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.b.t(charSequence, z2, true);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int M = gl.M(29.0f);
-        int M2 = gl.M(18.83f);
-        gn gnVar = this.c;
-        int paddingLeft = getPaddingLeft();
-        int M3 = r0 - gl.M(32.0f);
-        int measuredWidth = getMeasuredWidth() - getPaddingRight();
-        int M4 = gl.M(32.0f) + r0;
-        gn gnVar2 = this.b;
-        gnVar2.setBounds(paddingLeft, M3, measuredWidth, M4);
-        gnVar2.draw(canvas);
-        gnVar.setBounds(getPaddingLeft(), r0 - gl.M(32.0f), getMeasuredWidth() - getPaddingRight(), gl.M(32.0f) + r0);
-        gnVar.draw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(56.0f), 1073741824));
-        setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            gn gnVar = this.b;
-            kqb kqbVar = this.a;
-            if (gnVar != null) {
-                gnVar.u(pqb.v0(pqb.A8, kqbVar));
-            }
-            gn gnVar2 = this.c;
-            if (gnVar2 != null) {
-                gnVar2.u(pqb.v0(pqb.B8, kqbVar));
-            }
-            invalidate();
-        } catch (Exception e) {
-            yc4.g(e, true);
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (this.b != drawable && this.c != drawable && !super.verifyDrawable(drawable)) {
-            return false;
-        }
+    public final boolean D(ub9 ub9Var) {
         return true;
+    }
+
+    @Override
+    public final int b() {
+        return this.h.u0.size();
+    }
+
+    @Override
+    public final int d(int i) {
+        ArrayList arrayList = this.h.u0;
+        return ((a77) arrayList.get((arrayList.size() - 1) - i)).U;
+    }
+
+    @Override
+    public final void t(ub9 ub9Var, int i) {
+        boolean z;
+        boolean z2;
+        s67 d;
+        boolean z3;
+        yz7 yz7Var = this.h;
+        ArrayList arrayList = yz7Var.u0;
+        a77 a77Var = (a77) arrayList.get((arrayList.size() - 1) - i);
+        View view = ub9Var.a;
+        if (view instanceof fc2) {
+            fc2 fc2Var = (fc2) view;
+            v67 v67Var = yz7Var.v0;
+            if (v67Var != null && (d = v67Var.d(a77Var)) != null) {
+                if (d.c != 0) {
+                    z3 = true;
+                } else {
+                    z3 = false;
+                }
+                z = z3;
+            } else {
+                z = false;
+            }
+            v67 v67Var2 = yz7Var.v0;
+            if (v67Var2 != null) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            fc2Var.z3(a77Var, v67Var2, z2, z, false, false);
+        } else if (view instanceof fl1) {
+            ((fl1) view).setMessageObject(a77Var);
+        }
+    }
+
+    @Override
+    public final ub9 x(ViewGroup viewGroup, int i) {
+        i67 i67Var = this.h.F0;
+        Context context = this.c;
+        if (i == 1) {
+            return new ub9(new e67(this, context, i67Var));
+        }
+        f67 f67Var = new f67(this, context, wec.t0, i67Var);
+        f67Var.f6 = true;
+        return new ub9(f67Var);
     }
 }

@@ -23,7 +23,7 @@ public final class ml1 implements DialogInterface.OnDismissListener {
                 }
                 return;
             case 1:
-                cv1Var.D9();
+                cv1Var.C9();
                 return;
             case 2:
                 cv1Var.x6(false, true, 0.0f);
@@ -41,7 +41,7 @@ public final class ml1 implements DialogInterface.OnDismissListener {
                 cv1Var.x6(false, true, 0.0f);
                 return;
             case 7:
-                cv1Var.wc = null;
+                cv1Var.zc = null;
                 return;
             default:
                 cv1Var.x6(false, true, 0.0f);

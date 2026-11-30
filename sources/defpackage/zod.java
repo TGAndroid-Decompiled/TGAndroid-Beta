@@ -1,17 +1,14 @@
 package defpackage;
-public final class zod implements us7 {
-    public static final zod a = new Object();
+public abstract class zod {
+    public static final pod a = new Object();
+    public static final pod b;
 
     static {
-        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
+        pod podVar = null;
+        try {
+            podVar = (pod) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        b = podVar;
     }
 }

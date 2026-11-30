@@ -1,123 +1,90 @@
 package defpackage;
 
-import android.app.Application;
-import android.os.Bundle;
-import java.lang.reflect.Constructor;
-public final class fw9 implements hkc {
-    public final Application a;
-    public final gkc b;
-    public final Bundle c;
-    public final c46 d;
-    public final oo e;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.WeakHashMap;
+public class fw9 implements Iterable {
+    public cw9 a;
+    public cw9 b;
+    public final WeakHashMap c = new WeakHashMap();
+    public int d = 0;
 
-    public fw9(Application application, ew9 ew9Var, Bundle bundle) {
-        gkc gkcVar;
-        this.e = ew9Var.g();
-        this.d = ew9Var.m();
-        this.c = bundle;
-        this.a = application;
-        if (application != null) {
-            gkcVar = gkc.H;
-            if (gkcVar == null) {
-                gkcVar = new gkc(application);
-                gkc.H = gkcVar;
-            }
-        } else {
-            gkcVar = new gkc(null);
-        }
-        this.b = gkcVar;
+    public final boolean equals(java.lang.Object r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fw9.equals(java.lang.Object):boolean");
     }
 
-    @Override
-    public final ekc g(Class cls, n23 n23Var) {
-        Constructor a;
-        ekc b;
-        AutoCloseable autoCloseable;
-        Application application;
-        Constructor a2;
-        n23Var.getClass();
-        String str = (String) n23Var.b(w6f.e);
-        if (str != null) {
-            if (n23Var.b(ckd.a) != null && n23Var.b(ckd.b) != null) {
-                Application application2 = (Application) n23Var.b(gkc.I);
-                boolean isAssignableFrom = hl.class.isAssignableFrom(cls);
-                if (isAssignableFrom && application2 != null) {
-                    a2 = gw9.a(cls, gw9.a);
-                } else {
-                    a2 = gw9.a(cls, gw9.b);
-                }
-                if (a2 == null) {
-                    return this.b.g(cls, n23Var);
-                }
-                if (isAssignableFrom && application2 != null) {
-                    return gw9.b(cls, a2, application2, ckd.a(n23Var));
-                }
-                return gw9.b(cls, a2, ckd.a(n23Var));
-            } else if (this.d != null) {
-                c46 c46Var = this.d;
-                if (c46Var != null) {
-                    boolean isAssignableFrom2 = hl.class.isAssignableFrom(cls);
-                    if (isAssignableFrom2 && this.a != null) {
-                        a = gw9.a(cls, gw9.a);
-                    } else {
-                        a = gw9.a(cls, gw9.b);
-                    }
-                    if (a == null) {
-                        if (this.a != null) {
-                            return this.b.f(cls);
-                        }
-                        og5 og5Var = og5.F;
-                        if (og5Var == null) {
-                            og5Var = new og5((byte) 29);
-                            og5.F = og5Var;
-                        }
-                        return og5Var.f(cls);
-                    }
-                    oo ooVar = this.e;
-                    ooVar.getClass();
-                    Bundle bundle = this.c;
-                    Bundle c = ooVar.c(str);
-                    Class[] clsArr = xv9.f;
-                    xv9 a3 = f1f.a(c, bundle);
-                    yv9 yv9Var = new yv9(str, a3);
-                    yv9Var.a(ooVar, c46Var);
-                    b46 b46Var = ((m46) c46Var).b;
-                    if (b46Var != b46.b && b46Var.compareTo(b46.d) < 0) {
-                        c46Var.a(new kc3(c46Var, ooVar, (byte) 1));
-                    } else {
-                        ooVar.g();
-                    }
-                    if (isAssignableFrom2 && (application = this.a) != null) {
-                        b = gw9.b(cls, a, application, a3);
-                    } else {
-                        b = gw9.b(cls, a, a3);
-                    }
-                    ekc ekcVar = b;
-                    ekcVar.getClass();
-                    fkc fkcVar = ekcVar.a;
-                    if (fkcVar.d) {
-                        fkc.a(yv9Var);
-                        return ekcVar;
-                    }
-                    synchronized (fkcVar.a) {
-                        autoCloseable = (AutoCloseable) fkcVar.b.put("androidx.lifecycle.savedstate.vm.tag", yv9Var);
-                    }
-                    fkc.a(autoCloseable);
-                    return ekcVar;
-                }
-                n1d.c("SavedStateViewModelFactory constructed with empty constructor supports only calls to create(modelClass: Class<T>, extras: CreationExtras).");
-                return null;
+    public cw9 h(Object obj) {
+        cw9 cw9Var = this.a;
+        while (cw9Var != null && !cw9Var.a.equals(obj)) {
+            cw9Var = cw9Var.c;
+        }
+        return cw9Var;
+    }
+
+    public final int hashCode() {
+        Iterator it = iterator();
+        int i = 0;
+        while (true) {
+            bw9 bw9Var = (bw9) it;
+            if (bw9Var.hasNext()) {
+                i += ((Map.Entry) bw9Var.next()).hashCode();
             } else {
-                wtb.i("SAVED_STATE_REGISTRY_OWNER_KEY andVIEW_MODEL_STORE_OWNER_KEY must be provided in the creation extras tosuccessfully create a ViewModel.");
-                return null;
+                return i;
             }
         }
-        wtb.i("VIEW_MODEL_KEY must always be provided by ViewModelProvider");
-        return null;
+    }
+
+    public Object i(Object obj) {
+        cw9 h = h(obj);
+        if (h == null) {
+            return null;
+        }
+        this.d--;
+        WeakHashMap weakHashMap = this.c;
+        if (!weakHashMap.isEmpty()) {
+            for (ew9 ew9Var : weakHashMap.keySet()) {
+                ew9Var.a(h);
+            }
+        }
+        cw9 cw9Var = h.d;
+        cw9 cw9Var2 = h.c;
+        if (cw9Var != null) {
+            cw9Var.c = cw9Var2;
+        } else {
+            this.a = cw9Var2;
+        }
+        cw9 cw9Var3 = h.c;
+        if (cw9Var3 != null) {
+            cw9Var3.d = cw9Var;
+        } else {
+            this.b = cw9Var;
+        }
+        h.c = null;
+        h.d = null;
+        return h.b;
     }
 
     @Override
-    public final ekc j(si2 si2Var, n23 n23Var) {
-        return mqb.a(this, si2Var, n23Var);
+    public final Iterator iterator() {
+        bw9 bw9Var = new bw9(this.a, this.b, (byte) 0);
+        this.c.put(bw9Var, Boolean.FALSE);
+        return bw9Var;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("[");
+        Iterator it = iterator();
+        while (true) {
+            bw9 bw9Var = (bw9) it;
+            if (bw9Var.hasNext()) {
+                sb.append(((Map.Entry) bw9Var.next()).toString());
+                if (bw9Var.hasNext()) {
+                    sb.append(", ");
+                }
+            } else {
+                sb.append("]");
+                return sb.toString();
+            }
+        }
     }
 }

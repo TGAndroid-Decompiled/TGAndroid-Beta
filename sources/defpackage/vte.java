@@ -1,17 +1,20 @@
 package defpackage;
-public final class vte implements us7 {
-    public static final vte a = new Object();
+public enum vte implements egd {
+    SOURCE_UNKNOWN(0),
+    BITMAP(1),
+    BYTEARRAY(2),
+    BYTEBUFFER(3),
+    FILEPATH(4),
+    ANDROID_MEDIA_IMAGE(5);
+    
+    public final byte a;
 
-    static {
-        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)), 3)));
+    vte(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final int zza() {
+        return this.a;
     }
 }

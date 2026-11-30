@@ -1,23 +1,33 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import org.telegram.ui.ActionBar.e;
-public final class st5 extends l66 {
-    public final wt5 N;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+public abstract class st5 {
+    public static final Charset a;
+    public static final byte[] b;
 
-    public st5(wt5 wt5Var, Context context, e eVar, nx0 nx0Var, boolean z) {
-        super(context, eVar, nx0Var, false, z);
-        this.N = wt5Var;
+    static {
+        Charset.forName("US-ASCII");
+        a = Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        try {
+            new dl2(bArr, 0, 0, false).e(0);
+        } catch (eu5 e) {
+            throw new IllegalArgumentException(e);
+        }
     }
 
-    @Override
-    public final void e(SpannableStringBuilder spannableStringBuilder) {
-        bu5 bu5Var = this.N.c;
-        ex0 ex0Var = bu5Var.c;
-        int i = bu5.h2;
-        w21 Q = new e31(ex0Var, bu5Var.J0).Q(2131624029, 36, spannableStringBuilder);
-        Q.s = false;
-        Q.k(true);
+    public static void a(Object obj, String str) {
+        if (obj != null) {
+            return;
+        }
+        p4d.j(str);
+    }
+
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

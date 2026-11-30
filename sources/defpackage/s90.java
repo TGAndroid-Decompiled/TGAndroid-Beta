@@ -44,6 +44,6 @@ public final class s90 {
         sb.append(", eventCleanUpAge=");
         sb.append(this.d);
         sb.append(", maxBlobByteSizePerRow=");
-        return ck9.l(sb, this.e, "}");
+        return jl9.k(sb, this.e, "}");
     }
 }

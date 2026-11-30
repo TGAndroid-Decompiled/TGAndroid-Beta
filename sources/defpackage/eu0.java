@@ -36,52 +36,52 @@ public final class eu0 implements RequestDelegate {
         Object obj4 = this.c;
         switch (b) {
             case 0:
-                gl.d3(new rt((rv0) obj4, (String) obj, tLObject, tL_error, this.b, (nv0) obj2, (pv0) obj3));
+                hl.d3(new rt((rv0) obj4, (String) obj, tLObject, tL_error, this.b, (nv0) obj2, (pv0) obj3));
                 return;
             case 1:
-                gl.d3(new se(tLObject, this.b, (hd) obj4, (Context) obj, (kqb) obj2, (ed5) obj3));
+                hl.d3(new te(tLObject, this.b, (id) obj4, (Context) obj, (trb) obj2, (ie5) obj3));
                 return;
             case 2:
-                gl.d3(new se((dd2) obj4, this.b, tLObject, (ps0) obj, (ArrayList) obj2, (HashSet) obj3, (byte) 5));
+                hl.d3(new te((ed2) obj4, this.b, tLObject, (ps0) obj, (ArrayList) obj2, (HashSet) obj3, (byte) 5));
                 return;
             case 3:
-                gl.d3(new rt(tL_error, tLObject, (ArrayList) obj4, this.b, (AtomicInteger) obj, (ArrayList) obj2, (qn1) obj3));
+                hl.d3(new rt(tL_error, tLObject, (ArrayList) obj4, this.b, (AtomicInteger) obj, (ArrayList) obj2, (qn1) obj3));
                 return;
             case 4:
-                gl.d3(new rt((hd) obj4, (m01) obj, tLObject, this.b, (Activity) obj2, (TLRPC.TL_inputGroupCallSlug) obj3, tL_error));
+                hl.d3(new rt((id) obj4, (m01) obj, tLObject, this.b, (Activity) obj2, (TLRPC.TL_inputGroupCallSlug) obj3, tL_error));
                 return;
             case 5:
                 String str = LaunchActivity.C1;
-                gl.d3(new rt((LaunchActivity) obj4, tLObject, (m01) obj2, tL_error, (ce7) obj3, this.b, (String) obj, (byte) 9));
+                hl.d3(new rt((LaunchActivity) obj4, tLObject, (m01) obj2, tL_error, (ef7) obj3, this.b, (String) obj, (byte) 9));
                 return;
             case 6:
                 String str2 = LaunchActivity.C1;
-                gl.d3(new rt((LaunchActivity) obj4, tL_error, tLObject, (TLRPC.TL_inputInvoiceSlug) obj2, (sh5) obj3, this.b, (String) obj));
+                hl.d3(new rt((LaunchActivity) obj4, tL_error, tLObject, (TLRPC.TL_inputInvoiceSlug) obj2, (qi5) obj3, this.b, (String) obj));
                 return;
             case 7:
                 String str3 = LaunchActivity.C1;
-                gl.d3(new rt((LaunchActivity) obj4, tL_error, tLObject, this.b, (hd) obj2, (sh5) obj3, (String) obj));
+                hl.d3(new rt((LaunchActivity) obj4, tL_error, tLObject, this.b, (id) obj2, (qi5) obj3, (String) obj));
                 return;
             case 8:
-                gl.d3(new rt((r27) obj4, this.b, (ArrayList) obj, (ej6) obj2, tL_error, tLObject, (ce7) obj3));
+                hl.d3(new rt((t37) obj4, this.b, (ArrayList) obj, (ik6) obj2, tL_error, tLObject, (ef7) obj3));
                 return;
             case 9:
-                gl.d3(new se(tLObject, this.b, (TLRPC.PhotoSize) obj4, (TLRPC.PhotoSize) obj, (et1) obj2, (vl5) obj3, (byte) 8));
+                hl.d3(new te(tLObject, this.b, (TLRPC.PhotoSize) obj4, (TLRPC.PhotoSize) obj, (et1) obj2, (zm5) obj3, (byte) 8));
                 return;
             case 10:
-                gl.d3(new se((wk8) obj4, (Integer[]) obj, this.b, tLObject, (ArrayList) obj2, (TLRPC.PollAnswerVoters) obj3, (byte) 9));
+                hl.d3(new te((gm8) obj4, (Integer[]) obj, this.b, tLObject, (ArrayList) obj2, (TLRPC.PollAnswerVoters) obj3, (byte) 9));
                 return;
             case 11:
-                gl.d3(new se((d51) obj4, tLObject, (nx0[]) obj, (kqb) obj2, this.b, (TLRPC.TL_messages_checkChatInvite) obj3));
+                hl.d3(new te((d51) obj4, tLObject, (nx0[]) obj, (trb) obj2, this.b, (TLRPC.TL_messages_checkChatInvite) obj3));
                 return;
             case 12:
-                gl.d3(new s87((d51) obj4, (nx0[]) obj2, this.b, (TLObject) obj3, (String) obj, (byte) 26));
+                hl.d3(new u97((d51) obj4, (nx0[]) obj2, this.b, (TLObject) obj3, (String) obj, (byte) 27));
                 return;
             case 13:
-                gl.d3(new rt((hd) obj4, tLObject, this.b, (TLRPC.Document) obj, tL_error, this.e, (TLRPC.TL_stickers_addStickerToSet) obj3));
+                hl.d3(new rt((id) obj4, tLObject, this.b, (TLRPC.Document) obj, tL_error, this.e, (TLRPC.TL_stickers_addStickerToSet) obj3));
                 return;
             default:
-                gl.d3(new se((jab) obj4, tLObject, this.d, (ArrayList) obj2, (boolean[]) obj3, this.b));
+                hl.d3(new te((rbb) obj4, tLObject, this.d, (ArrayList) obj2, (boolean[]) obj3, this.b));
                 return;
         }
     }
@@ -95,18 +95,18 @@ public final class eu0 implements RequestDelegate {
         this.f = obj4;
     }
 
-    public eu0(d51 d51Var, nx0[] nx0VarArr, kqb kqbVar, int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
+    public eu0(d51 d51Var, nx0[] nx0VarArr, trb trbVar, int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
         this.a = (byte) 11;
         this.c = d51Var;
         this.d = nx0VarArr;
-        this.e = kqbVar;
+        this.e = trbVar;
         this.b = i;
         this.f = tL_messages_checkChatInvite;
     }
 
-    public eu0(jab jabVar, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
+    public eu0(rbb rbbVar, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
         this.a = (byte) 14;
-        this.c = jabVar;
+        this.c = rbbVar;
         this.d = obj;
         this.e = arrayList;
         this.f = zArr;
@@ -131,12 +131,12 @@ public final class eu0 implements RequestDelegate {
         this.f = obj4;
     }
 
-    public eu0(LaunchActivity launchActivity, int i, hd hdVar, sh5 sh5Var, String str) {
+    public eu0(LaunchActivity launchActivity, int i, id idVar, qi5 qi5Var, String str) {
         this.a = (byte) 7;
         this.c = launchActivity;
         this.b = i;
-        this.e = hdVar;
-        this.f = sh5Var;
+        this.e = idVar;
+        this.f = qi5Var;
         this.d = str;
     }
 

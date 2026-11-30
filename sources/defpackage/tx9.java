@@ -1,38 +1,21 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class tx9 implements by9 {
-    public final qu2 a;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ActionBar.e;
+public abstract class tx9 {
+    public final String a;
 
-    public tx9(qu2 qu2Var) {
-        this.a = qu2Var;
+    public tx9(String str) {
+        this.a = str;
     }
 
-    @Override
-    public final boolean C1(int i) {
-        return true;
+    public String a() {
+        return xd6.M0(2131743190, null);
     }
 
-    @Override
-    public final ej6 D0() {
-        return null;
-    }
+    public abstract String b();
 
-    @Override
-    public final ej6 Z0() {
-        return null;
-    }
+    public abstract void c(e eVar);
 
-    @Override
-    public final void p(int i) {
-        qu2 qu2Var = this.a;
-        qu2Var.f();
-        if (i != 0) {
-            qu2Var.F();
-        }
-    }
-
-    @Override
-    public final void X1(ArrayList arrayList) {
-    }
+    public abstract void d(ImageReceiver imageReceiver);
 }

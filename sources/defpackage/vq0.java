@@ -14,10 +14,10 @@ public final class vq0 implements Runnable {
 
     @Override
     public final void run() {
-        su3 su3Var;
+        vu3 vu3Var;
         long j;
         k12 k12Var;
-        i62 i62Var;
+        j62 j62Var;
         byte b = this.a;
         boolean z = true;
         boolean z2 = false;
@@ -28,11 +28,11 @@ public final class vq0 implements Runnable {
                 return;
             case 1:
                 if (s12Var.W1) {
-                    su3Var = s12Var.M2;
+                    vu3Var = s12Var.M2;
                 } else {
-                    su3Var = s12Var.B2;
+                    vu3Var = s12Var.B2;
                 }
-                if (su3Var.getEditText().getLineCount() <= 2 || TextUtils.isEmpty(su3Var.getText().toString().trim())) {
+                if (vu3Var.getEditText().getLineCount() <= 2 || TextUtils.isEmpty(vu3Var.getText().toString().trim())) {
                     z = false;
                 }
                 s12Var.x1(z);
@@ -83,11 +83,11 @@ public final class vq0 implements Runnable {
             default:
                 s12Var.q3 = null;
                 k12 k12Var3 = s12Var.v2;
-                if (k12Var3 != s12Var.d2 && (k12Var = s12Var.w2) != (i62Var = s12Var.k2) && k12Var3 != k12Var && k12Var3 != i62Var) {
+                if (k12Var3 != s12Var.d2 && (k12Var = s12Var.w2) != (j62Var = s12Var.k2) && k12Var3 != k12Var && k12Var3 != j62Var) {
                     s12Var.b.removeView(k12Var3);
                 }
                 s12Var.v2.setVisibility(8);
-                s12Var.v2.u();
+                s12Var.v2.t();
                 s12Var.w2.I();
                 s12Var.v2 = s12Var.w2;
                 s12Var.w2 = null;

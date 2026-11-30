@@ -1,5 +1,5 @@
 package defpackage;
-public final class z70 extends pj2 {
+public final class z70 extends qj2 {
     public final w70 a;
 
     public z70(w70 w70Var) {
@@ -8,11 +8,11 @@ public final class z70 extends pj2 {
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof pj2) {
-                pj2 pj2Var = (pj2) obj;
-                Object obj2 = oj2.a;
+            if (obj instanceof qj2) {
+                qj2 qj2Var = (qj2) obj;
+                Object obj2 = pj2.a;
                 if (obj2.equals(obj2)) {
-                    if (this.a.equals(((z70) pj2Var).a)) {
+                    if (this.a.equals(((z70) qj2Var).a)) {
                         return true;
                     }
                     return false;
@@ -25,10 +25,10 @@ public final class z70 extends pj2 {
     }
 
     public final int hashCode() {
-        return ((oj2.a.hashCode() ^ 1000003) * 1000003) ^ this.a.hashCode();
+        return ((pj2.a.hashCode() ^ 1000003) * 1000003) ^ this.a.hashCode();
     }
 
     public final String toString() {
-        return "ClientInfo{clientType=" + oj2.a + ", androidClientInfo=" + this.a + "}";
+        return "ClientInfo{clientType=" + pj2.a + ", androidClientInfo=" + this.a + "}";
     }
 }

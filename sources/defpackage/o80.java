@@ -1,5 +1,5 @@
 package defpackage;
-public final class o80 extends sz2 {
+public final class o80 extends tz2 {
     public final String a;
     public final String b;
     public final String c;
@@ -20,8 +20,8 @@ public final class o80 extends sz2 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof sz2) {
-            o80 o80Var = (o80) ((sz2) obj);
+        if (obj instanceof tz2) {
+            o80 o80Var = (o80) ((tz2) obj);
             if (this.a.equals(o80Var.a) && this.b.equals(o80Var.b)) {
                 String str = o80Var.c;
                 String str2 = this.c;

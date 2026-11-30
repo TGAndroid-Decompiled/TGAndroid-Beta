@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.KeyEvent;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class hw1 implements lq0, ed, fu3, k8 {
+public final class hw1 implements lq0, fd, ju3, k8 {
     public final ChatActivityEnterView a;
 
     public hw1(ChatActivityEnterView chatActivityEnterView) {
@@ -10,7 +10,7 @@ public final class hw1 implements lq0, ed, fu3, k8 {
     }
 
     @Override
-    public final void c() {
+    public final void n() {
         int i = ChatActivityEnterView.X7;
         ChatActivityEnterView chatActivityEnterView = this.a;
         chatActivityEnterView.F0.f();
@@ -21,7 +21,7 @@ public final class hw1 implements lq0, ed, fu3, k8 {
     }
 
     @Override
-    public final void o(KeyEvent keyEvent) {
+    public final void q(KeyEvent keyEvent) {
         ChatActivityEnterView chatActivityEnterView;
         qx1 qx1Var;
         int i = ChatActivityEnterView.X7;
@@ -31,7 +31,7 @@ public final class hw1 implements lq0, ed, fu3, k8 {
     }
 
     @Override
-    public final void w(hd hdVar, int i) {
+    public final void u(id idVar, int i) {
         int i2 = ChatActivityEnterView.X7;
         ChatActivityEnterView chatActivityEnterView = this.a;
         chatActivityEnterView.T();

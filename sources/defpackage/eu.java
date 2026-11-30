@@ -22,14 +22,14 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class eu extends FrameLayout implements pob, hqb {
+public final class eu extends FrameLayout implements xpb, qrb {
     public AnimatorSet E;
     public final boolean F;
     public TL_iv.pageBlockChannel G;
     public int a;
-    public final wj5 b;
+    public final al5 b;
     public final dx c;
-    public final fx2 d;
+    public final hx2 d;
     public final TextView e;
     public final ImageView f;
     public byte h;
@@ -40,11 +40,11 @@ public final class eu extends FrameLayout implements pob, hqb {
     public int x;
     public final Paint y;
 
-    public eu(Context context, wj5 wj5Var, dx dxVar, int i) {
+    public eu(Context context, al5 al5Var, dx dxVar, int i) {
         super(context);
-        this.s = gl.M(18.0f);
-        this.w = gl.M(11.0f);
-        this.b = wj5Var;
+        this.s = hl.M(18.0f);
+        this.w = hl.M(11.0f);
+        this.b = al5Var;
         this.c = dxVar;
         setWillNotDraw(false);
         this.y = new Paint();
@@ -52,19 +52,19 @@ public final class eu extends FrameLayout implements pob, hqb {
         TextView textView = new TextView(context);
         this.e = textView;
         textView.setTextSize(1, 14.0f);
-        textView.setTypeface(gl.o());
-        textView.setText(sc6.M0(2131752361, null));
+        textView.setTypeface(hl.o());
+        textView.setText(xd6.M0(2131752361, null));
         textView.setGravity(19);
-        addView(textView, que.e(-2, 39, 53));
-        textView.setOnClickListener(new t(this, wj5Var, (byte) 18));
+        addView(textView, rwe.e(-2, 39, 53));
+        textView.setOnClickListener(new t(this, al5Var, (byte) 18));
         ImageView imageView = new ImageView(context);
         this.f = imageView;
         imageView.setImageResource(2131231629);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, que.e(39, 39, 53));
-        fx2 fx2Var = new fx2(context, 0);
-        this.d = fx2Var;
-        addView(fx2Var, que.e(39, 39, 53));
+        addView(imageView, rwe.e(39, 39, 53));
+        hx2 hx2Var = new hx2(context, 0);
+        this.d = hx2Var;
+        addView(hx2Var, rwe.e(39, 39, 53));
     }
 
     public final void a(int i, boolean z) {
@@ -92,7 +92,7 @@ public final class eu extends FrameLayout implements pob, hqb {
         }
         this.h = i;
         ImageView imageView = this.f;
-        fx2 fx2Var = this.d;
+        hx2 hx2Var = this.d;
         TextView textView = this.e;
         if (z) {
             AnimatorSet animatorSet2 = new AnimatorSet();
@@ -125,19 +125,19 @@ public final class eu extends FrameLayout implements pob, hqb {
             } else {
                 f13 = 0.0f;
             }
-            ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(fx2Var, property, f13);
+            ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(hx2Var, property, f13);
             if (i == 1) {
                 f14 = 1.0f;
             } else {
                 f14 = 0.1f;
             }
-            ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(fx2Var, property2, f14);
+            ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(hx2Var, property2, f14);
             if (i == 1) {
                 f15 = 1.0f;
             } else {
                 f15 = 0.1f;
             }
-            ObjectAnimator ofFloat6 = ObjectAnimator.ofFloat(fx2Var, property3, f15);
+            ObjectAnimator ofFloat6 = ObjectAnimator.ofFloat(hx2Var, property3, f15);
             if (i == 2) {
                 f16 = 1.0f;
             } else {
@@ -183,19 +183,19 @@ public final class eu extends FrameLayout implements pob, hqb {
         } else {
             f4 = 0.0f;
         }
-        fx2Var.setAlpha(f4);
+        hx2Var.setAlpha(f4);
         if (i == 1) {
             f5 = 1.0f;
         } else {
             f5 = 0.1f;
         }
-        fx2Var.setScaleX(f5);
+        hx2Var.setScaleX(f5);
         if (i == 1) {
             f6 = 1.0f;
         } else {
             f6 = 0.1f;
         }
-        fx2Var.setScaleY(f6);
+        hx2Var.setScaleY(f6);
         if (i == 2) {
             f7 = 1.0f;
         } else {
@@ -218,9 +218,9 @@ public final class eu extends FrameLayout implements pob, hqb {
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(pqb.M6));
-        hashSet.add(Integer.valueOf(pqb.J6));
-        hashSet.add(Integer.valueOf(pqb.y6));
+        hashSet.add(Integer.valueOf(xrb.M6));
+        hashSet.add(Integer.valueOf(xrb.J6));
+        hashSet.add(Integer.valueOf(xrb.y6));
     }
 
     @Override
@@ -236,7 +236,7 @@ public final class eu extends FrameLayout implements pob, hqb {
         super.onAttachedToWindow();
         bw bwVar = this.n;
         if (bwVar != null) {
-            bwVar.i(this);
+            bwVar.k(this);
         }
     }
 
@@ -245,14 +245,14 @@ public final class eu extends FrameLayout implements pob, hqb {
         super.onDetachedFromWindow();
         bw bwVar = this.n;
         if (bwVar != null) {
-            bwVar.f(this);
+            bwVar.h(this);
         }
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
         if (this.G != null) {
-            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), gl.M(39.0f), this.y);
+            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), hl.M(39.0f), this.y);
             bw bwVar = this.n;
             if (bwVar != null && bwVar.d.getLineCount() > 0) {
                 canvas.save();
@@ -286,12 +286,12 @@ public final class eu extends FrameLayout implements pob, hqb {
 
     @Override
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int M = ((this.r / 2) + this.x) - gl.M(19.0f);
+        int M = ((this.r / 2) + this.x) - hl.M(19.0f);
         int i5 = this.x;
-        int M2 = gl.M(20.0f);
-        int M3 = gl.M(39.0f);
+        int M2 = hl.M(20.0f);
+        int M3 = hl.M(39.0f);
         this.f.layout(M, 0, M2 + (this.r / 2) + i5, M3);
-        this.d.layout(((this.r / 2) + this.x) - gl.M(19.0f), 0, gl.M(20.0f) + (this.r / 2) + this.x, gl.M(39.0f));
+        this.d.layout(((this.r / 2) + this.x) - hl.M(19.0f), 0, hl.M(20.0f) + (this.r / 2) + this.x, hl.M(39.0f));
         int i6 = this.x;
         TextView textView = this.e;
         textView.layout(i6, 0, textView.getMeasuredWidth() + i6, textView.getMeasuredHeight());
@@ -301,20 +301,20 @@ public final class eu extends FrameLayout implements pob, hqb {
     public final void onMeasure(int i, int i2) {
         Layout.Alignment alignment;
         int size = View.MeasureSpec.getSize(i);
-        setMeasuredDimension(size, gl.M(48.0f));
+        setMeasuredDimension(size, hl.M(48.0f));
         int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), Integer.MIN_VALUE);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(gl.M(39.0f), 1073741824);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(hl.M(39.0f), 1073741824);
         TextView textView = this.e;
         textView.measure(makeMeasureSpec, makeMeasureSpec2);
         this.r = textView.getMeasuredWidth();
-        this.d.measure(View.MeasureSpec.makeMeasureSpec(gl.M(39.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(39.0f), 1073741824));
-        this.f.measure(View.MeasureSpec.makeMeasureSpec(gl.M(39.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(39.0f), 1073741824));
+        this.d.measure(View.MeasureSpec.makeMeasureSpec(hl.M(39.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(39.0f), 1073741824));
+        this.f.measure(View.MeasureSpec.makeMeasureSpec(hl.M(39.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(39.0f), 1073741824));
         TL_iv.pageBlockChannel pageblockchannel = this.G;
         if (pageblockchannel != null) {
             String str = pageblockchannel.channel.title;
-            int M = (size - gl.M(52.0f)) - this.r;
+            int M = (size - hl.M(52.0f)) - this.r;
             TL_iv.pageBlockChannel pageblockchannel2 = this.G;
-            Layout.Alignment[] alignmentArr = c3b.a;
+            Layout.Alignment[] alignmentArr = i4b.a;
             if (alignmentArr.length >= 5) {
                 alignment = alignmentArr[3];
             } else {
@@ -355,29 +355,29 @@ public final class eu extends FrameLayout implements pob, hqb {
         ImageView imageView = this.f;
         Paint paint = this.y;
         TextView textView = this.e;
-        wj5 wj5Var = this.b;
+        al5 al5Var = this.b;
         if (!z) {
-            int i = pqb.M6;
-            o oVar = (o) wj5Var;
+            int i = xrb.M6;
+            o oVar = (o) al5Var;
             oVar.getClass();
-            int w0 = pqb.w0(null, i, false);
+            int w0 = xrb.w0(null, i, false);
             int red = Color.red(w0);
             int green = Color.green(w0);
             int blue = Color.blue(w0);
             oVar.getClass();
-            textView.setTextColor(pqb.w0(null, pqb.J6, false));
+            textView.setTextColor(xrb.w0(null, xrb.J6, false));
             paint.setColor(Color.argb(34, red, green, blue));
             oVar.getClass();
-            this.a = pqb.w0(null, pqb.y6, false);
+            this.a = xrb.w0(null, xrb.y6, false);
             imageView.setColorFilter(new PorterDuffColorFilter(this.a, PorterDuff.Mode.MULTIPLY));
         } else {
             textView.setTextColor(-1);
             paint.setColor(2130706432);
             imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
         }
-        TLRPC.Chat M0 = ce7.s1(((o) wj5Var).Y).M0(Long.valueOf(pageblockchannel.channel.id));
+        TLRPC.Chat M0 = ef7.s1(((o) al5Var).Y).M0(Long.valueOf(pageblockchannel.channel.id));
         if (M0 != null && !M0.min) {
-            wj5Var.n = M0;
+            al5Var.n = M0;
             if (M0.left && !M0.kicked) {
                 a(0, false);
             } else {
@@ -386,13 +386,13 @@ public final class eu extends FrameLayout implements pob, hqb {
             euVar = this;
         } else {
             TLRPC.Chat chat = pageblockchannel.channel;
-            if (!wj5Var.r && fd2.t0(chat)) {
-                wj5Var.r = true;
-                int i2 = ((o) wj5Var).Y;
+            if (!al5Var.r && gd2.t0(chat)) {
+                al5Var.r = true;
+                int i2 = ((o) al5Var).Y;
                 TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
                 tL_contacts_resolveUsername.username = chat.username;
                 euVar = this;
-                ConnectionsManager.getInstance(i2).sendRequest(tL_contacts_resolveUsername, new kh(wj5Var, this.c, i2, euVar, (byte) 1));
+                ConnectionsManager.getInstance(i2).sendRequest(tL_contacts_resolveUsername, new lh(al5Var, this.c, i2, euVar, (byte) 1));
             } else {
                 euVar = this;
             }
@@ -408,10 +408,10 @@ public final class eu extends FrameLayout implements pob, hqb {
         Paint paint;
         try {
             if (!this.F && this.G != null && this.b != null && (textView = this.e) != null && (imageView = this.f) != null && (paint = this.y) != null) {
-                int w0 = pqb.w0(null, pqb.M6, false);
-                textView.setTextColor(pqb.w0(null, pqb.J6, false));
+                int w0 = xrb.w0(null, xrb.M6, false);
+                textView.setTextColor(xrb.w0(null, xrb.J6, false));
                 paint.setColor(Color.argb(34, Color.red(w0), Color.green(w0), Color.blue(w0)));
-                int w02 = pqb.w0(null, pqb.y6, false);
+                int w02 = xrb.w0(null, xrb.y6, false);
                 if (w02 != this.a) {
                     this.a = w02;
                     imageView.setColorFilter(new PorterDuffColorFilter(w02, PorterDuff.Mode.MULTIPLY));
@@ -419,7 +419,7 @@ public final class eu extends FrameLayout implements pob, hqb {
                 invalidate();
             }
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
     }
 }

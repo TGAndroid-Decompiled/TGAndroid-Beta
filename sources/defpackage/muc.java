@@ -1,26 +1,11 @@
 package defpackage;
 
-import android.opengl.EGL14;
-import android.opengl.EGLSurface;
-import android.view.Surface;
-public final class muc {
-    public final nuc a;
-    public final Surface b;
-    public volatile boolean d;
-    public volatile luc e;
-    public int f;
-    public int g;
-    public boolean i;
-    public boolean j;
-    public volatile boolean c = true;
-    public EGLSurface h = EGL14.EGL_NO_SURFACE;
-    public int k = -1;
-    public float l = -1.0f;
-
-    public muc(nuc nucVar, Surface surface, int i) {
-        this.a = nucVar;
-        this.b = surface;
-        this.g = i;
-        this.f = i;
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
+import android.graphics.drawable.ShapeDrawable;
+public final class muc extends ShapeDrawable.ShaderFactory {
+    @Override
+    public final Shader resize(int i, int i2) {
+        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, -765355, -2148011, Shader.TileMode.CLAMP);
     }
 }

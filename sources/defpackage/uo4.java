@@ -1,10 +1,9 @@
 package defpackage;
-public final class uo4 {
-    public final ox3 a;
-    public boolean b = false;
-    public final nb3 c = new nb3();
 
-    public uo4(ox3 ox3Var) {
-        this.a = ox3Var;
-    }
+import android.database.Cursor;
+import android.net.Uri;
+public interface uo4 {
+    void close();
+
+    Cursor t(Uri uri, String[] strArr, String[] strArr2);
 }

@@ -16,8 +16,8 @@ public final class xv1 implements Runnable {
     public final Object f;
     public final Object h;
 
-    public xv1(rg7 rg7Var, long j, ArrayList arrayList, boolean z, int i, int i2) {
-        this.f = rg7Var;
+    public xv1(uh7 uh7Var, long j, ArrayList arrayList, boolean z, int i, int i2) {
+        this.f = uh7Var;
         this.b = j;
         this.h = arrayList;
         this.c = z;
@@ -50,7 +50,7 @@ public final class xv1 implements Runnable {
                 }
                 return;
             case 1:
-                ((rg7) obj2).Q0(this.d, this.e, this.b, (ArrayList) obj, this.c);
+                ((uh7) obj2).Q0(this.d, this.e, this.b, (ArrayList) obj, this.c);
                 return;
             default:
                 TLObject tLObject = (TLObject) obj2;
@@ -59,8 +59,8 @@ public final class xv1 implements Runnable {
                 int i2 = this.d;
                 if (z) {
                     TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
-                    ce7.s1(i2).j4(tL_payments_uniqueStarGift.users, false);
-                    ce7.s1(i2).c4(tL_payments_uniqueStarGift.chats, false);
+                    ef7.s1(i2).j4(tL_payments_uniqueStarGift.users, false);
+                    ef7.s1(i2).c4(tL_payments_uniqueStarGift.chats, false);
                     TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
                     if (starGift instanceof TL_stars.TL_starGiftUnique) {
                         tL_starGiftUnique = (TL_stars.TL_starGiftUnique) starGift;
@@ -68,19 +68,19 @@ public final class xv1 implements Runnable {
                 }
                 boolean z2 = this.c;
                 long j = this.b;
-                if (tL_starGiftUnique == null || ev7.n(tL_starGiftUnique) != z2 || (z2 && j != 0 && tL_starGiftUnique.getResellAmount(oj.b).b != j)) {
+                if (tL_starGiftUnique == null || lw7.n(tL_starGiftUnique) != z2 || (z2 && j != 0 && tL_starGiftUnique.getResellAmount(pj.b).b != j)) {
                     int i3 = this.e + 1;
-                    if (i3 < ev7.b.length) {
-                        gl.e3(new wv1(i2, i3, j, str, z2), iArr[i3]);
+                    if (i3 < lw7.b.length) {
+                        hl.e3(new wv1(i2, i3, j, str, z2), iArr[i3]);
                         return;
                     }
                 }
                 if (tL_starGiftUnique != null) {
-                    c.C(i2).A().i(tL_starGiftUnique);
-                    wza.v(i2, false).b0(tL_starGiftUnique);
-                    ArrayList arrayList = xf9.c0;
+                    c.D(i2).B().i(tL_starGiftUnique);
+                    e1b.v(i2, false).b0(tL_starGiftUnique);
+                    ArrayList arrayList = eh9.c0;
                     if (!TextUtils.isEmpty(tL_starGiftUnique.slug)) {
-                        boolean n = ev7.n(tL_starGiftUnique);
+                        boolean n = lw7.n(tL_starGiftUnique);
                         ArrayList arrayList2 = new ArrayList(arrayList);
                         int size = arrayList2.size();
                         int i4 = 0;
@@ -88,27 +88,27 @@ public final class xv1 implements Runnable {
                             Object obj3 = arrayList2.get(i4);
                             i4++;
                             WeakReference weakReference = (WeakReference) obj3;
-                            of9 of9Var = (of9) weakReference.get();
-                            if (of9Var == null) {
+                            vg9 vg9Var = (vg9) weakReference.get();
+                            if (vg9Var == null) {
                                 arrayList.remove(weakReference);
                             } else {
-                                ArrayList arrayList3 = of9Var.e;
-                                if (of9Var.a == i2) {
-                                    if (of9Var.b.contains(Long.valueOf(tL_starGiftUnique.gift_id))) {
+                                ArrayList arrayList3 = vg9Var.e;
+                                if (vg9Var.a == i2) {
+                                    if (vg9Var.b.contains(Long.valueOf(tL_starGiftUnique.gift_id))) {
                                         int i5 = 0;
                                         while (true) {
                                             if (i5 < arrayList3.size()) {
                                                 TL_stars.TL_starGiftUnique tL_starGiftUnique2 = (TL_stars.TL_starGiftUnique) arrayList3.get(i5);
                                                 if (!tL_starGiftUnique.slug.equals(tL_starGiftUnique2.slug)) {
                                                     i5++;
-                                                } else if (ev7.n(tL_starGiftUnique2)) {
+                                                } else if (lw7.n(tL_starGiftUnique2)) {
                                                     if (!n) {
-                                                        of9Var.q(tL_starGiftUnique2);
+                                                        vg9Var.q(tL_starGiftUnique2);
                                                     } else {
                                                         arrayList3.set(i5, tL_starGiftUnique);
-                                                        gfc gfcVar = of9Var.d;
-                                                        if (gfcVar != null) {
-                                                            gfcVar.a(Boolean.FALSE);
+                                                        ngc ngcVar = vg9Var.d;
+                                                        if (ngcVar != null) {
+                                                            ngcVar.a(Boolean.FALSE);
                                                         }
                                                     }
                                                 }

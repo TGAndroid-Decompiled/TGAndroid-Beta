@@ -1,25 +1,25 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class lrc implements vn {
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public final class lrc extends CharacterStyle implements UpdateAppearance {
     public final byte a;
 
-    public lrc(d00 d00Var) {
-        this.a = d00Var.a;
-    }
-
-    public final boolean equals(Object obj) {
-        if ((obj instanceof lrc) && txe.a(Integer.valueOf(this.a), Integer.valueOf(((lrc) obj).a)) && txe.a(1, 1) && txe.a(null, null)) {
-            Boolean bool = Boolean.TRUE;
-            if (txe.a(bool, bool)) {
-                return true;
-            }
-            return false;
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                int alpha = textPaint.getAlpha();
+                textPaint.setColor(orc.L3);
+                textPaint.setAlpha((int) (alpha * 1.0f));
+                return;
+            default:
+                int alpha2 = textPaint.getAlpha();
+                textPaint.setColor(zrc.Z1);
+                textPaint.setAlpha(alpha2 / 2);
+                textPaint.clearShadowLayer();
+                return;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), 1, null, Boolean.TRUE});
     }
 }

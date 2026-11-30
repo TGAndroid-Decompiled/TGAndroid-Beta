@@ -2,18 +2,18 @@ package defpackage;
 
 import java.util.HashMap;
 public final class la0 {
-    public final xj2 a;
+    public final yj2 a;
     public final HashMap b;
 
-    public la0(xj2 xj2Var, HashMap hashMap) {
-        this.a = xj2Var;
+    public la0(yj2 yj2Var, HashMap hashMap) {
+        this.a = yj2Var;
         this.b = hashMap;
     }
 
-    public final long a(uo8 uo8Var, long j, int i) {
+    public final long a(cq8 cq8Var, long j, int i) {
         long j2;
         long e = j - this.a.e();
-        ma0 ma0Var = (ma0) this.b.get(uo8Var);
+        ma0 ma0Var = (ma0) this.b.get(cq8Var);
         long j3 = ma0Var.a;
         int i2 = i - 1;
         if (j3 > 1) {

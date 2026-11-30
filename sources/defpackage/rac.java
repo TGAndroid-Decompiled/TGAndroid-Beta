@@ -1,152 +1,42 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.view.animation.DecelerateInterpolator;
-public final class rac extends r4b {
-    public final int a = pdc.t0;
-    public boolean b = false;
-    public final float[] c = new float[3];
-    public final float[] d = {0.0f, 150.0f, 300.0f};
-    public final float[] e = {0.0f, 0.0f, 0.0f};
-    public long f = 0;
-    public boolean g = false;
-    public final DecelerateInterpolator h = new DecelerateInterpolator();
-    public boolean i;
-    public final Paint j;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class rac implements Runnable {
+    public final byte a;
+    public final TwoStepVerificationActivity b;
 
-    public rac(boolean z) {
-        if (z) {
-            this.j = new Paint(1);
-        }
+    public rac(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = twoStepVerificationActivity;
     }
 
     @Override
-    public final void b(int i) {
-        Paint paint = this.j;
-        if (paint != null) {
-            paint.setColor(i);
-        }
-    }
-
-    @Override
-    public final void c(boolean z) {
-        this.b = z;
-    }
-
-    @Override
-    public final void d() {
-        this.f = System.currentTimeMillis();
-        this.g = true;
-        invalidateSelf();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        int M;
-        int i;
-        int i2 = getBounds().left;
-        if (this.b) {
-            M = gl.M(8.5f);
-            i = getBounds().top;
-        } else {
-            M = gl.M(9.3f);
-            i = getBounds().top;
-        }
-        int i3 = M + i;
-        Paint paint = this.j;
-        if (paint == null) {
-            paint = pqb.c2;
-            paint.setAlpha(255);
-        }
-        float f = i3;
-        float[] fArr = this.c;
-        canvas.drawCircle(gl.M(3.0f) + i2, f, fArr[0] * gl.p, paint);
-        canvas.drawCircle(gl.M(9.0f) + i2, f, fArr[1] * gl.p, paint);
-        canvas.drawCircle(gl.M(15.0f) + i2, f, fArr[2] * gl.p, paint);
-        f();
-    }
-
-    @Override
-    public final void e() {
-        for (int i = 0; i < 3; i++) {
-            this.e[i] = 0.0f;
-            this.c[i] = 1.33f;
-        }
-        float[] fArr = this.d;
-        fArr[0] = 0.0f;
-        fArr[1] = 150.0f;
-        fArr[2] = 300.0f;
-        this.g = false;
-    }
-
-    public final void f() {
-        if (this.g) {
-            if (ep7.f(this.a).g() && !this.i) {
-                gl.e3(new l1c(this, (byte) 7), 100L);
-                return;
-            }
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = currentTimeMillis - this.f;
-            this.f = currentTimeMillis;
-            if (j > 50) {
-                j = 50;
-            }
-            for (int i = 0; i < 3; i++) {
-                float[] fArr = this.e;
-                float f = fArr[i] + ((float) j);
-                fArr[i] = f;
-                float[] fArr2 = this.d;
-                float f2 = f - fArr2[i];
-                int i2 = (f2 > 0.0f ? 1 : (f2 == 0.0f ? 0 : -1));
-                float[] fArr3 = this.c;
-                if (i2 > 0) {
-                    int i3 = (f2 > 320.0f ? 1 : (f2 == 320.0f ? 0 : -1));
-                    DecelerateInterpolator decelerateInterpolator = this.h;
-                    if (i3 <= 0) {
-                        fArr3[i] = decelerateInterpolator.getInterpolation(f2 / 320.0f) + 1.33f;
-                    } else if (f2 <= 640.0f) {
-                        fArr3[i] = (1.0f - decelerateInterpolator.getInterpolation((f2 - 320.0f) / 320.0f)) + 1.33f;
-                    } else if (f2 >= 800.0f) {
-                        fArr[i] = 0.0f;
-                        fArr2[i] = 0.0f;
-                        fArr3[i] = 1.33f;
-                    } else {
-                        fArr3[i] = 1.33f;
-                    }
-                } else {
-                    fArr3[i] = 1.33f;
+    public final void run() {
+        EditTextBoldCursor editTextBoldCursor;
+        byte b = this.a;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.b;
+        switch (b) {
+            case 0:
+                if (!twoStepVerificationActivity.isFinishing() && !twoStepVerificationActivity.I && (editTextBoldCursor = twoStepVerificationActivity.s) != null) {
+                    editTextBoldCursor.requestFocus();
+                    hl.F3(twoStepVerificationActivity.s);
+                    return;
                 }
-            }
-            a();
+                return;
+            case 1:
+                rac racVar = twoStepVerificationActivity.W;
+                hl.r(racVar);
+                hl.e3(racVar, 1500L);
+                twoStepVerificationActivity.V = true;
+                return;
+            case 2:
+                twoStepVerificationActivity.V = false;
+                twoStepVerificationActivity.w.a(0.0f);
+                return;
+            default:
+                twoStepVerificationActivity.C0();
+                return;
         }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return gl.M(18.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return gl.M(18.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        Paint paint = this.j;
-        if (paint != null) {
-            paint.setColorFilter(colorFilter);
-        }
-    }
-
-    @Override
-    public final void setAlpha(int i) {
     }
 }

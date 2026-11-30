@@ -1,17 +1,19 @@
 package defpackage;
-public final class q3f implements us7 {
-    public static final q3f a = new Object();
 
-    static {
-        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
+import java.nio.ByteBuffer;
+public abstract class q3f {
+    public final fi7 a(hi7 hi7Var) {
+        boolean z;
+        ByteBuffer byteBuffer = hi7Var.c;
+        byteBuffer.getClass();
+        if (byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        throw new ClassCastException();
+        u0f.f(z);
+        return b(hi7Var, byteBuffer);
     }
+
+    public abstract fi7 b(hi7 hi7Var, ByteBuffer byteBuffer);
 }

@@ -1,95 +1,121 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
+import android.content.Context;
 import android.graphics.drawable.Drawable;
-public final class xhb extends Drawable {
-    public boolean a;
-    public final lm b;
-    public final Drawable c;
-    public final Drawable d;
-    public int e = 255;
+import android.view.MenuItem;
+import android.view.SubMenu;
+import android.view.View;
+public final class xhb extends l47 implements SubMenu {
+    public final p47 A;
+    public final l47 z;
 
-    public xhb(ec2 ec2Var) {
-        this.b = new lm(420L, ec2Var, t43.h);
-        this.c = ec2Var.getContext().getResources().getDrawable(2131232795);
-        this.d = ec2Var.getContext().getResources().getDrawable(2131232796);
+    public xhb(Context context, l47 l47Var, p47 p47Var) {
+        super(context);
+        this.z = l47Var;
+        this.A = p47Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        Drawable drawable = this.d;
-        drawable.setBounds(bounds);
-        drawable.setAlpha(this.e);
-        drawable.draw(canvas);
-        float d = this.b.d(this.a);
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        float width = getBounds().width();
-        canvas.save();
-        if (d < 0.5f) {
-            float abs = Math.abs(d - 0.5f) + 0.5f;
-            canvas.scale(abs, abs, centerX, centerY);
+    public final boolean d(p47 p47Var) {
+        return this.z.d(p47Var);
+    }
+
+    @Override
+    public final boolean e(l47 l47Var, MenuItem menuItem) {
+        if (!super.e(l47Var, menuItem) && !this.z.e(l47Var, menuItem)) {
+            return false;
         }
-        canvas.save();
-        int i = (d > 0.5f ? 1 : (d == 0.5f ? 0 : -1));
-        if (i > 0) {
-            float abs2 = Math.abs(d - 0.5f) + 0.5f;
-            float f = -abs2;
-            float f2 = width * 0.32f;
-            canvas.scale(f, f, getBounds().left + f2, getBounds().bottom - f2);
-            float f3 = 1.0f - abs2;
-            canvas.translate((-width) * f3 * 0.4f, f3 * width * 0.4f);
+        return true;
+    }
+
+    @Override
+    public final boolean f(p47 p47Var) {
+        return this.z.f(p47Var);
+    }
+
+    @Override
+    public final MenuItem getItem() {
+        return this.A;
+    }
+
+    @Override
+    public final String j() {
+        int i = this.A.a;
+        if (i == 0) {
+            return null;
         }
-        Rect bounds2 = getBounds();
-        Drawable drawable2 = this.c;
-        drawable2.setBounds(bounds2);
-        drawable2.setAlpha(this.e);
-        drawable2.draw(canvas);
-        canvas.restore();
-        canvas.save();
-        if (i > 0) {
-            float f4 = -(Math.abs(d - 0.5f) + 0.5f);
-            float f5 = 0.32f * width;
-            canvas.scale(f4, f4, getBounds().right - f5, getBounds().top + f5);
-        }
-        canvas.rotate(180.0f, centerX, centerY);
-        if (i > 0) {
-            float abs3 = 1.0f - (Math.abs(d - 0.5f) + 0.5f);
-            canvas.translate((-width) * abs3 * 0.4f, width * abs3 * 0.4f);
-        }
-        drawable2.setBounds(getBounds());
-        drawable2.setAlpha(this.e);
-        drawable2.draw(canvas);
-        canvas.restore();
-        canvas.restore();
+        return jl9.j(i, "android:menu:actionviewstates:");
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return this.c.getIntrinsicHeight();
+    public final l47 k() {
+        return this.z.k();
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        return this.c.getIntrinsicWidth();
+    public final boolean m() {
+        return this.z.m();
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final boolean n() {
+        return this.z.n();
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.e = i;
+    public final boolean o() {
+        return this.z.o();
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        this.d.setColorFilter(colorFilter);
+    public final void setGroupDividerEnabled(boolean z) {
+        this.z.setGroupDividerEnabled(z);
+    }
+
+    @Override
+    public final SubMenu setHeaderIcon(Drawable drawable) {
+        u(0, null, 0, drawable, null);
+        return this;
+    }
+
+    @Override
+    public final SubMenu setHeaderTitle(CharSequence charSequence) {
+        u(0, charSequence, 0, null, null);
+        return this;
+    }
+
+    @Override
+    public final SubMenu setHeaderView(View view) {
+        u(0, null, 0, null, view);
+        return this;
+    }
+
+    @Override
+    public final SubMenu setIcon(Drawable drawable) {
+        this.A.setIcon(drawable);
+        return this;
+    }
+
+    @Override
+    public final void setQwertyMode(boolean z) {
+        this.z.setQwertyMode(z);
+    }
+
+    @Override
+    public final SubMenu setIcon(int i) {
+        this.A.setIcon(i);
+        return this;
+    }
+
+    @Override
+    public final SubMenu setHeaderIcon(int i) {
+        u(0, null, i, null, null);
+        return this;
+    }
+
+    @Override
+    public final SubMenu setHeaderTitle(int i) {
+        u(i, null, 0, null, null);
+        return this;
     }
 }

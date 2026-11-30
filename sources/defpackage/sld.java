@@ -1,13 +1,46 @@
 package defpackage;
-public abstract class sld {
-    public static final j94 a;
-    public static final j94[] b;
+public final class sld extends vld {
+    public final transient int h;
+    public final transient int n;
+    public final vld r;
 
-    static {
-        j94 j94Var = new j94("sms_code_autofill", 2L);
-        j94 j94Var2 = new j94("sms_code_browser", 2L);
-        j94 j94Var3 = new j94("sms_retrieve", 1L);
-        a = j94Var3;
-        b = new j94[]{j94Var, j94Var2, j94Var3, new j94("user_consent", 3L)};
+    public sld(vld vldVar, int i, int i2) {
+        super((byte) 1);
+        this.r = vldVar;
+        this.h = i;
+        this.n = i2;
+    }
+
+    @Override
+    public final Object get(int i) {
+        udf.a(i, this.n);
+        return this.r.get(i + this.h);
+    }
+
+    @Override
+    public final int i() {
+        return this.r.j() + this.h + this.n;
+    }
+
+    @Override
+    public final int j() {
+        return this.r.j() + this.h;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override
+    public final vld subList(int i, int i2) {
+        udf.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

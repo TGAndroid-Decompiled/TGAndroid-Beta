@@ -1,48 +1,58 @@
 package defpackage;
-public final class qqd implements yrd {
-    public final byte a;
+public final class qqd extends drd {
+    public final transient drd r;
 
-    public qqd(int i) {
-        this.a = i;
+    public qqd(drd drdVar) {
+        super((byte) 4);
+        this.r = drdVar;
     }
 
     @Override
-    public final Class annotationType() {
-        return yrd.class;
+    public final boolean contains(Object obj) {
+        return this.r.contains(obj);
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof yrd) {
-                yrd yrdVar = (yrd) obj;
-                if (this.a == yrdVar.zza() && srd.a.equals(yrdVar.zzb())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final Object get(int i) {
+        drd drdVar = this.r;
+        t9f.a(i, drdVar.size());
+        return drdVar.get((drdVar.size() - 1) - i);
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        drd drdVar = this.r;
+        int lastIndexOf = drdVar.lastIndexOf(obj);
+        if (lastIndexOf < 0) {
+            return -1;
         }
-        return true;
+        return (drdVar.size() - 1) - lastIndexOf;
     }
 
     @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (srd.a.hashCode() ^ 2041407134);
+    public final int lastIndexOf(Object obj) {
+        drd drdVar = this.r;
+        int indexOf = drdVar.indexOf(obj);
+        if (indexOf < 0) {
+            return -1;
+        }
+        return (drdVar.size() - 1) - indexOf;
     }
 
     @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + srd.a + ')';
+    public final int size() {
+        return this.r.size();
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final drd y() {
+        return this.r;
     }
 
     @Override
-    public final srd zzb() {
-        return srd.a;
+    public final drd subList(int i, int i2) {
+        drd drdVar = this.r;
+        t9f.b(i, i2, drdVar.size());
+        return drdVar.subList(drdVar.size() - i2, drdVar.size() - i).y();
     }
 }

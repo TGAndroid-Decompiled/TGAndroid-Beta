@@ -36,29 +36,29 @@ public final class jy1 implements ValueAnimator.AnimatorUpdateListener {
                 return;
             case 1:
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vt4 vt4Var = ((jm3) obj).a;
-                vt4Var.d = f2 * floatValue2;
-                vt4Var.i = f * floatValue2;
+                au4 au4Var = ((lm3) obj).a;
+                au4Var.d = f2 * floatValue2;
+                au4Var.i = f * floatValue2;
                 return;
             case 2:
-                gz3 gz3Var = (gz3) obj;
+                jz3 jz3Var = (jz3) obj;
                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gz3Var.L = floatValue3;
-                gz3Var.K = gl.S1(f2, f, floatValue3);
-                gz3Var.b.invalidate();
+                jz3Var.L = floatValue3;
+                jz3Var.K = hl.S1(f2, f, floatValue3);
+                jz3Var.b.invalidate();
                 return;
             case 3:
-                c94 c94Var = (c94) obj;
-                if (c94Var.h) {
-                    DecelerateInterpolator decelerateInterpolator = tn.a;
+                e94 e94Var = (e94) obj;
+                if (e94Var.h) {
+                    DecelerateInterpolator decelerateInterpolator = un.a;
                     float animatedFraction = valueAnimator.getAnimatedFraction();
-                    c94Var.d((f * animatedFraction) + f2, animatedFraction);
+                    e94Var.d((f * animatedFraction) + f2, animatedFraction);
                     return;
                 }
                 return;
             case 4:
                 PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.d9;
+                Drawable[] drawableArr = PhotoViewer.e9;
                 CropAreaView cropAreaView = photoViewer.D1.b.a;
                 float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue() * f2;
                 float f3 = photoViewer.Z5;
@@ -67,42 +67,42 @@ public final class jy1 implements ValueAnimator.AnimatorUpdateListener {
                 cropAreaView.q0 = 0.0f;
                 cropAreaView.r0 = 0.0f;
                 cropAreaView.invalidate();
-                photoViewer.D1.c.b(gl.S1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                photoViewer.D1.c.b(hl.S1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
                 return;
             case 5:
-                ymc ymcVar = (ymc) obj;
-                ymcVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float M = f2 + gl.M(28.0f);
-                float M2 = f + gl.M(52.0f);
-                float f4 = ymcVar.E;
-                ymcVar.H = M - (M * f4);
-                ymcVar.I = M2 - (f4 * M2);
-                ymcVar.invalidate();
+                hoc hocVar = (hoc) obj;
+                hocVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float M = f2 + hl.M(28.0f);
+                float M2 = f + hl.M(52.0f);
+                float f4 = hocVar.E;
+                hocVar.H = M - (M * f4);
+                hocVar.I = M2 - (f4 * M2);
+                hocVar.invalidate();
                 return;
             case 6:
-                jeb jebVar = (jeb) obj;
+                qfb qfbVar = (qfb) obj;
                 float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jebVar.r.setTranslationY(f2 * floatValue5);
-                jebVar.r.b(f * floatValue5);
+                qfbVar.r.setTranslationY(f2 * floatValue5);
+                qfbVar.r.b(f * floatValue5);
                 return;
             case 7:
-                trc trcVar = (trc) obj;
+                dtc dtcVar = (dtc) obj;
                 float floatValue6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                trcVar.A = (f2 * floatValue6) + trcVar.g();
-                trcVar.B = (f * floatValue6) + (trcVar.k.F * 0.14f);
+                dtcVar.A = (f2 * floatValue6) + dtcVar.g();
+                dtcVar.B = (f * floatValue6) + (dtcVar.k.F * 0.14f);
                 if (floatValue6 > 0.0f) {
                     z = true;
                 } else {
                     z = false;
                 }
-                trcVar.D = z;
-                trcVar.a.invalidate();
+                dtcVar.D = z;
+                dtcVar.a.invalidate();
                 return;
             default:
-                utc utcVar = (utc) obj;
+                fvc fvcVar = (fvc) obj;
                 float floatValue7 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                utcVar.O = f2 * floatValue7;
-                utcVar.P = f * floatValue7;
+                fvcVar.O = f2 * floatValue7;
+                fvcVar.P = f * floatValue7;
                 return;
         }
     }

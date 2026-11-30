@@ -1,59 +1,59 @@
 package defpackage;
 
-import java.util.List;
-public final class czc implements n84 {
-    public p84 a;
-    public o4c b;
-    public byte c;
-    public long d;
-    public azc e;
-    public int f;
-    public long g;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class czc extends Drawable {
+    public final Paint a = new Paint(1);
+    public final boolean b;
+    public final int c;
 
-    @Override
-    public final int b(defpackage.o84 r26, defpackage.w11 r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.czc.b(o84, w11):int");
+    public czc(int i, boolean z) {
+        this.b = z;
+        this.c = i;
     }
 
     @Override
-    public final boolean c(o84 o84Var) {
-        return ald.a((lb3) o84Var);
-    }
-
-    @Override
-    public final void d(long j, long j2) {
-        byte b;
-        if (j == 0) {
-            b = 0;
-        } else {
-            b = 4;
-        }
-        this.c = b;
-        azc azcVar = this.e;
-        if (azcVar != null) {
-            azcVar.b(j2);
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float exactCenterX = bounds.exactCenterX();
+        float exactCenterY = bounds.exactCenterY();
+        float min = Math.min(bounds.width(), bounds.height()) / 2.0f;
+        Paint paint = this.a;
+        paint.setColor(-1);
+        canvas.drawCircle(exactCenterX, exactCenterY, min, paint);
+        paint.setColor(this.c);
+        float f = 0.5f * min;
+        float max = Math.max(hl.M(1.0f), min * 0.22f) / 2.0f;
+        canvas.drawRoundRect(exactCenterX - f, exactCenterY - max, exactCenterX + f, exactCenterY + max, max, max, paint);
+        if (this.b) {
+            canvas.drawRoundRect(exactCenterX - max, exactCenterY - f, exactCenterX + max, exactCenterY + f, max, max, paint);
         }
     }
 
     @Override
-    public final List e() {
-        mp5 mp5Var = op5.b;
-        return rb9.e;
+    public final int getIntrinsicHeight() {
+        return hl.M(20.0f);
     }
 
     @Override
-    public final void f(p84 p84Var) {
-        this.a = p84Var;
-        this.b = p84Var.e0(0, 1);
-        p84Var.D();
+    public final int getIntrinsicWidth() {
+        return hl.M(20.0f);
     }
 
     @Override
-    public final n84 a() {
-        return this;
+    public final int getOpacity() {
+        return -3;
     }
 
     @Override
-    public final void release() {
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

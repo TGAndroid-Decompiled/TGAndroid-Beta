@@ -1,36 +1,25 @@
 package defpackage;
 
-import java.io.IOException;
-import java.nio.charset.Charset;
-public abstract class ezd {
-    protected int zza;
-
-    public final byte[] a() {
-        try {
-            p9e p9eVar = (p9e) this;
-            int e = p9eVar.e();
-            byte[] bArr = new byte[e];
-            p3e p3eVar = new p3e(e, bArr);
-            oie a = whe.c.a(p9eVar.getClass());
-            ltd ltdVar = p3eVar.a;
-            ltd ltdVar2 = ltdVar;
-            if (ltdVar == null) {
-                ?? obj = new Object();
-                Charset charset = uae.a;
-                obj.a = p3eVar;
-                p3eVar.a = obj;
-                ltdVar2 = obj;
+import java.util.LinkedHashMap;
+public final class ezd {
+    public static ryd a(Object obj, Object obj2) {
+        ryd rydVar = (ryd) obj;
+        ryd rydVar2 = (ryd) obj2;
+        if (!rydVar2.isEmpty()) {
+            if (!rydVar.a) {
+                if (rydVar.isEmpty()) {
+                    rydVar = new ryd();
+                } else {
+                    ?? linkedHashMap = new LinkedHashMap(rydVar);
+                    linkedHashMap.a = true;
+                    rydVar = linkedHashMap;
+                }
             }
-            a.f(p9eVar, ltdVar2);
-            if (e - p3eVar.d == 0) {
-                return bArr;
+            rydVar.b();
+            if (!rydVar2.isEmpty()) {
+                rydVar.putAll(rydVar2);
             }
-            throw new IllegalStateException("Did not write as much data as expected.");
-        } catch (IOException e2) {
-            wtb.j(me4.y("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
-            return null;
         }
+        return rydVar;
     }
-
-    public abstract int b(oie oieVar);
 }

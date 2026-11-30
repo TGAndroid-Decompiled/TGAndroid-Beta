@@ -7,7 +7,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.ui.Components.EditTextBoldCursor;
-public final class re1 extends FrameLayout implements hqb {
+public final class re1 extends FrameLayout implements qrb {
     public final EditTextBoldCursor a;
     public final TextView b;
     public final xe1 c;
@@ -21,15 +21,15 @@ public final class re1 extends FrameLayout implements hqb {
         EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(getContext());
         this.a = editTextBoldCursor;
         editTextBoldCursor.setTextSize(1, 17.0f);
-        nrb.D(editTextBoldCursor, pqb.H6, null);
-        int i2 = pqb.G6;
-        nrb.X(editTextBoldCursor, i2, null);
+        vsb.D(editTextBoldCursor, xrb.H6, null);
+        int i2 = xrb.G6;
+        vsb.X(editTextBoldCursor, i2, null);
         editTextBoldCursor.setBackgroundDrawable(null);
         editTextBoldCursor.setMaxLines(1);
         editTextBoldCursor.setLines(1);
         editTextBoldCursor.setPadding(0, 0, 0, 0);
         editTextBoldCursor.setSingleLine(true);
-        if (sc6.a0) {
+        if (xd6.a0) {
             i = 5;
         } else {
             i = 3;
@@ -37,9 +37,9 @@ public final class re1 extends FrameLayout implements hqb {
         editTextBoldCursor.setGravity(i | 48);
         editTextBoldCursor.setInputType(180224);
         editTextBoldCursor.setImeOptions(6);
-        editTextBoldCursor.setHint(sc6.M0(2131743295, null));
-        nrb.l(editTextBoldCursor, 30, i2, null);
-        editTextBoldCursor.setCursorSize(gl.M(19.0f));
+        editTextBoldCursor.setHint(xd6.M0(2131743295, null));
+        vsb.l(editTextBoldCursor, 30, i2, null);
+        editTextBoldCursor.setCursorSize(hl.M(19.0f));
         editTextBoldCursor.setCursorWidth(1.5f);
         editTextBoldCursor.setOnEditorActionListener(new j(this, (byte) 4));
         String str = xe1Var.r;
@@ -58,12 +58,12 @@ public final class re1 extends FrameLayout implements hqb {
         textView.setSingleLine(true);
         textView.setText(xe1Var.getMessagesController().N2 + "/");
         textView.setTextSize(1, 17.0f);
-        nrb.X(textView, i2, null);
-        textView.setGravity((sc6.a0 ? 5 : 3) | 48);
-        textView.setTranslationY(-gl.M(3.0f));
-        linearLayout.addView(textView, que.q(-2, -2, 0.0f, 16, 21, 15, 0, 15));
-        linearLayout.addView(editTextBoldCursor, que.q(-2, -2, 1.0f, 16, 0, 15, 21, 15));
-        addView(linearLayout, que.e(-1, -1, 48));
+        vsb.X(textView, i2, null);
+        textView.setGravity((xd6.a0 ? 5 : 3) | 48);
+        textView.setTranslationY(-hl.M(3.0f));
+        linearLayout.addView(textView, rwe.q(-2, -2, 0.0f, 16, 21, 15, 0, 15));
+        linearLayout.addView(editTextBoldCursor, rwe.q(-2, -2, 1.0f, 16, 0, 15, 21, 15));
+        addView(linearLayout, rwe.e(-1, -1, 48));
         if (i3 != 0) {
             editTextBoldCursor.setAlpha(0.6f);
             textView.setAlpha(0.6f);
@@ -72,16 +72,16 @@ public final class re1 extends FrameLayout implements hqb {
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(50.0f), 1073741824));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(50.0f), 1073741824));
     }
 
     @Override
     public final void updateColors() {
         try {
-            this.a.setCursorColor(pqb.w0(null, pqb.G6, false));
+            this.a.setCursorColor(xrb.w0(null, xrb.G6, false));
             invalidate();
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
     }
 

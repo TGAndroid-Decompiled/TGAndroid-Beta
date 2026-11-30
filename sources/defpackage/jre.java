@@ -1,35 +1,17 @@
 package defpackage;
-public final class jre extends p9e {
-    private static final jre zzb;
+public final class jre implements cu7 {
+    public static final jre a = new Object();
 
     static {
-        ?? p9eVar = new p9e();
-        zzb = p9eVar;
-        p9e.k(jre.class, p9eVar);
-    }
-
-    public static jre n() {
-        return zzb;
+        irb.z(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, new isd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new r7e(zzb);
-                }
-                return new p9e();
-            }
-            return new iie(zzb, "\u0004\u0000", null);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

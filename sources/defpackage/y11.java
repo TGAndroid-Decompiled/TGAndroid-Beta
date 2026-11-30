@@ -2,7 +2,7 @@ package defpackage;
 
 import android.animation.AnimatorSet;
 import java.util.LinkedList;
-public final class y11 implements zs3 {
+public final class y11 implements dt3 {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -14,7 +14,7 @@ public final class y11 implements zs3 {
     }
 
     @Override
-    public final void a(hsa hsaVar, boolean z, float f, float f2) {
+    public final void a(pta ptaVar, boolean z, float f, float f2) {
         byte b = this.a;
         Object obj = this.c;
         Object obj2 = this.b;
@@ -47,7 +47,7 @@ public final class y11 implements zs3 {
             case 3:
                 n22 n22Var = (n22) obj2;
                 Runnable runnable = (Runnable) obj;
-                if (hsaVar == n22Var.H) {
+                if (ptaVar == n22Var.H) {
                     n22Var.H = null;
                     if (runnable != null) {
                         runnable.run();
@@ -69,42 +69,42 @@ public final class y11 implements zs3 {
                 }
                 return;
             case 4:
-                ((ww4) obj2).b(0.0f);
-                ((lm4) obj).run();
+                ((rx4) obj2).b(0.0f);
+                ((qm4) obj).run();
                 return;
             case 5:
-                e18 e18Var = (e18) obj2;
-                pi7 pi7Var = (pi7) obj;
-                LinkedList linkedList = e18Var.V;
-                e18Var.U = null;
-                pi7Var.C = null;
-                pi7Var.x();
+                k28 k28Var = (k28) obj2;
+                sj7 sj7Var = (sj7) obj;
+                LinkedList linkedList = k28Var.V;
+                k28Var.U = null;
+                sj7Var.C = null;
+                sj7Var.x();
                 if (!z) {
-                    pi7Var.h = 1.0f;
-                    pi7Var.x();
+                    sj7Var.h = 1.0f;
+                    sj7Var.x();
                     if (!linkedList.isEmpty()) {
                         ((Runnable) linkedList.poll()).run();
-                        e18Var.W.poll();
+                        k28Var.W.poll();
                         return;
                     }
                     return;
                 }
                 return;
             case 6:
-                oaa oaaVar = (oaa) obj2;
-                hsa hsaVar2 = (hsa) obj;
+                uba ubaVar = (uba) obj2;
+                pta ptaVar2 = (pta) obj;
                 if (!z) {
-                    oaaVar.z.remove(hsaVar2);
-                    hsaVar.d();
+                    ubaVar.z.remove(ptaVar2);
+                    ptaVar.d();
                     return;
                 }
                 return;
             default:
                 lx1 lx1Var = (lx1) obj2;
-                hsa hsaVar3 = (hsa) obj;
+                pta ptaVar3 = (pta) obj;
                 if (!z) {
-                    lx1Var.z.remove(hsaVar3);
-                    hsaVar.d();
+                    lx1Var.z.remove(ptaVar3);
+                    ptaVar.d();
                     return;
                 }
                 lx1Var.getClass();

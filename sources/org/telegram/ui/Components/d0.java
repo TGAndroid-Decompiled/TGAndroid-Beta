@@ -8,12 +8,12 @@ import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.ui.Components.ThemeEditorView;
-public final class d0 extends k99 {
+public final class d0 extends qa9 {
     public final Context c;
     public int d;
     public ArrayList e = new ArrayList();
     public ArrayList f = new ArrayList();
-    public i59 h;
+    public o69 h;
     public String n;
     public final ThemeEditorView.EditorAlert r;
 
@@ -60,7 +60,7 @@ public final class d0 extends k99 {
     }
 
     @Override
-    public final boolean D(na9 na9Var) {
+    public final boolean D(ub9 ub9Var) {
         return true;
     }
 
@@ -81,39 +81,39 @@ public final class d0 extends k99 {
     }
 
     @Override
-    public final void t(na9 na9Var, int i) {
+    public final void t(ub9 ub9Var, int i) {
         int c;
-        if (na9Var.f == 0) {
+        if (ub9Var.f == 0) {
             boolean z = true;
             int i2 = i - 1;
-            prb prbVar = (prb) ((ArrayList) this.e.get(i2)).get(0);
-            if (prbVar.e == pqb.Ee) {
+            xsb xsbVar = (xsb) ((ArrayList) this.e.get(i2)).get(0);
+            if (xsbVar.e == xrb.Ee) {
                 c = 0;
             } else {
-                c = prbVar.c();
+                c = xsbVar.c();
             }
-            onb onbVar = (onb) na9Var.a;
-            onbVar.a.setText((CharSequence) this.f.get(i2));
-            onbVar.b = c;
+            wob wobVar = (wob) ub9Var.a;
+            wobVar.a.setText((CharSequence) this.f.get(i2));
+            wobVar.b = c;
             if (c != 0) {
                 z = false;
             }
-            onbVar.setWillNotDraw(z);
-            onbVar.invalidate();
+            wobVar.setWillNotDraw(z);
+            wobVar.invalidate();
         }
     }
 
     @Override
-    public final na9 x(ViewGroup viewGroup, int i) {
-        View onbVar;
+    public final ub9 x(ViewGroup viewGroup, int i) {
+        View wobVar;
         Context context = this.c;
         if (i != 0) {
-            onbVar = new View(context);
-            onbVar.setLayoutParams(new z99(-1, gl.M(56.0f)));
+            wobVar = new View(context);
+            wobVar.setLayoutParams(new gb9(-1, hl.M(56.0f)));
         } else {
-            onbVar = new onb(context);
-            onbVar.setLayoutParams(new z99(-1, -2));
+            wobVar = new wob(context);
+            wobVar.setLayoutParams(new gb9(-1, -2));
         }
-        return new na9(onbVar);
+        return new ub9(wobVar);
     }
 }

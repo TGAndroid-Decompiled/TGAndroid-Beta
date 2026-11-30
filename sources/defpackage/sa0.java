@@ -31,7 +31,7 @@ public final class sa0 {
                             return true;
                         }
                         return false;
-                    } else if (km8.c(i2, i)) {
+                    } else if (tn8.c(i2, i)) {
                         return true;
                     } else {
                         return false;
@@ -57,7 +57,7 @@ public final class sa0 {
         int i2 = (((hashCode ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003;
         int i3 = this.c;
         if (i3 != 0) {
-            i = km8.F(i3);
+            i = tn8.F(i3);
         }
         return i2 ^ i;
     }

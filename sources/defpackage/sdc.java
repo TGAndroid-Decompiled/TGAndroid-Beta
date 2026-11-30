@@ -1,39 +1,23 @@
 package defpackage;
+public final class sdc extends ay2 {
+    public static final sdc c = new ay2();
 
-import android.content.Context;
-import android.text.Editable;
-import org.telegram.ui.UserInfoActivity;
-public final class sdc extends ju3 {
-    public final byte F;
-    public final UserInfoActivity G;
-
-    public sdc(UserInfoActivity userInfoActivity, Context context, String str, int i, kqb kqbVar) {
-        super(context, str, true, false, i, kqbVar);
-        this.F = (byte) 2;
-        this.G = userInfoActivity;
+    @Override
+    public final void c(xx2 xx2Var, Runnable runnable) {
+        cd3.d.c.b(runnable, true);
     }
 
     @Override
-    public final void b(Editable editable) {
-        byte b = this.F;
-        UserInfoActivity userInfoActivity = this.G;
-        switch (b) {
-            case 0:
-                userInfoActivity.d0(true);
-                return;
-            case 1:
-                userInfoActivity.d0(true);
-                return;
-            default:
-                userInfoActivity.d0(true);
-                userInfoActivity.h0();
-                return;
+    public final ay2 e(int i) {
+        exe.a(i);
+        if (i >= wnb.d) {
+            return this;
         }
+        return super.e(i);
     }
 
-    public sdc(UserInfoActivity userInfoActivity, Context context, String str, kqb kqbVar, byte b) {
-        super(context, str, false, false, -1, kqbVar);
-        this.F = b;
-        this.G = userInfoActivity;
+    @Override
+    public final String toString() {
+        return "Dispatchers.IO";
     }
 }

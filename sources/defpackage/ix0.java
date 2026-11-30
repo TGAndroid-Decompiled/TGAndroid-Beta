@@ -1,6 +1,6 @@
 package defpackage;
 public interface ix0 {
-    void x();
+    void w();
 
-    boolean y();
+    boolean x();
 }

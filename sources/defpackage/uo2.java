@@ -1,185 +1,203 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Typeface;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.view.View;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class uo2 implements zec {
-    public final byte a;
-    public final gp2 b;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class uo2 extends LinearLayout implements qrb {
+    public final trb a;
+    public final w77 b;
+    public final FrameLayout c;
+    public final ImageView d;
+    public final TextView e;
+    public final TextView f;
+    public final boolean h;
+    public boolean n;
 
-    public uo2(gp2 gp2Var, byte b) {
-        this.a = b;
-        this.b = gp2Var;
+    public uo2(trb trbVar, Context context, boolean z) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        this.a = trbVar;
+        this.h = z;
+        setOrientation(0);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        w77 w77Var = new w77((byte) 1);
+        this.b = w77Var;
+        frameLayout.setBackground(w77Var);
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        frameLayout.addView(imageView, rwe.e(24, 24, 17));
+        LinearLayout i5 = jl9.i(context, 1);
+        TextView textView = new TextView(context);
+        this.e = textView;
+        textView.setTextSize(1, 16.0f);
+        TextView m = tn8.m(i5, textView, rwe.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
+        this.f = m;
+        m.setGravity(17);
+        m.setMinWidth(hl.M(20.66f));
+        m.setPadding(hl.M(6.33f), 0, hl.M(6.33f), 0);
+        m.setTextSize(1, 16.0f);
+        if (xd6.a0) {
+            addView(m, rwe.j(13.33f, 0.0f));
+            if (z) {
+                i3 = 12;
+            } else {
+                i3 = 16;
+            }
+            addView(i5, rwe.q(0, -2, 1.0f, 23, 20, 0, i3, 0));
+            if (z) {
+                i4 = 9;
+            } else {
+                i4 = 14;
+            }
+            addView(frameLayout, rwe.t(28, 28, 21, 0, 0, i4, 0));
+        } else {
+            if (z) {
+                i = 9;
+            } else {
+                i = 14;
+            }
+            addView(frameLayout, rwe.t(28, 28, 19, i, 0, 0, 0));
+            if (z) {
+                i2 = 12;
+            } else {
+                i2 = 16;
+            }
+            addView(i5, rwe.q(0, -2, 1.0f, 23, i2, 0, 20, 0));
+            addView(m, rwe.j(0.0f, 13.33f));
+        }
+        updateColors();
+        setUnreadMode(true);
+    }
+
+    public final void a(int i, int i2, int i3, CharSequence charSequence, CharSequence charSequence2, boolean z) {
+        int i4;
+        float f;
+        if (i3 != 0) {
+            i4 = 0;
+        } else {
+            i4 = 8;
+        }
+        this.c.setVisibility(i4);
+        if (i3 == 0) {
+            f = hl.M(2.0f);
+        } else {
+            f = 0.0f;
+        }
+        this.e.setTranslationX(f);
+        this.b.b(i, i2);
+        this.d.setImageResource(i3);
+        setTitle(charSequence);
+        setValue(charSequence2);
+        setUnreadMode(z);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        String G;
-        String str;
-        boolean z;
-        byte b = this.a;
-        boolean z2 = true;
-        int i = 0;
-        gp2 gp2Var = this.b;
-        switch (b) {
-            case 0:
-                ccc cccVar = (ccc) obj2;
-                gp2Var.F0((ArrayList) obj, true);
-                return;
-            case 1:
-                TLRPC.Bool bool = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (tL_error != null) {
-                    km8.u((FrameLayout) gp2Var.b, gp2Var.J0, tL_error, false);
-                    return;
-                }
-                return;
-            case 2:
-                ArrayList arrayList = (ArrayList) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                gp2Var.r1.setLoading(false);
-                if (tL_error2 != null) {
-                    km8.u((FrameLayout) gp2Var.b, gp2Var.J0, tL_error2, false);
-                    return;
-                } else if (arrayList != null) {
-                    gp2Var.K1 = arrayList;
-                    if (arrayList.isEmpty()) {
-                        ks2.v(null, 2131751862, new e31((FrameLayout) gp2Var.b, gp2Var.J0), 2131624068, 36);
-                        return;
-                    }
-                    gp2Var.w1.d.g3.O(false);
-                    gp2Var.n1.F(2);
-                    return;
-                } else {
-                    return;
-                }
-            case 3:
-                ccc cccVar2 = (ccc) obj2;
-                int i2 = gp2.P1;
-                gp2Var.F0((ArrayList) obj, false);
-                return;
-            case 4:
-                ArrayList arrayList2 = (ArrayList) obj;
-                ccc cccVar3 = (ccc) obj2;
-                int i3 = gp2.P1;
-                arrayList2.add(tac.E(99, Math.min(gl.M(176.0f) + gl.m, (int) (gl.q.y * 0.25f))));
-                arrayList2.add(tac.E(0, gl.M(56.0f)));
-                String M0 = sc6.M0(2131751806, null);
-                tac tacVar = new tac(39);
-                tacVar.d = 101;
-                tacVar.m = M0;
-                tacVar.A = 0;
-                tacVar.L(gp2Var.q1);
-                arrayList2.add(tacVar);
-                arrayList2.add(tac.B(2, sc6.M0(2131751805, null)));
-                op2 op2Var = gp2Var.G1;
-                if (op2Var.n && op2Var.l == 1 && op2Var.j.size() == 1) {
-                    arrayList2.add(tac.t(3, sc6.M0(2131751861, null)));
-                    op2Var.c(arrayList2);
-                    arrayList2.add(tac.E(5, gl.M(14.33f)));
-                } else {
-                    int i4 = op2Var.l;
-                    if (i4 > 0) {
-                        int i5 = op2Var.p;
-                        if (i4 == i5) {
-                            G = sc6.M0(2131751852, null);
-                        } else {
-                            G = sc6.G(i4, "CommunityPendingRequestsRow", new Object[0]);
-                        }
-                        if (i5 > 0) {
-                            str = Integer.toString(i5);
-                        } else {
-                            str = null;
-                        }
-                        int i6 = so2.b;
-                        tac K = tac.K(so2.class);
-                        K.d = 100;
-                        K.k = 2131231172;
-                        K.m = G;
-                        K.o = str;
-                        K.C = -66560164762966547L;
-                        K.r = true;
-                        arrayList2.add(K);
-                        arrayList2.add(tac.E(5, gl.M(14.33f)));
-                    }
-                }
-                i1d v = ce7.s1(gp2Var.a).v(gp2Var.o1);
-                ArrayList arrayList3 = (ArrayList) v.e;
-                ArrayList arrayList4 = (ArrayList) v.d;
-                ArrayList arrayList5 = (ArrayList) v.c;
-                ArrayList arrayList6 = (ArrayList) v.b;
-                if (!arrayList6.isEmpty()) {
-                    arrayList2.add(tac.t(21, sc6.M0(2131751835, null)));
-                    int size = arrayList6.size();
-                    int i7 = 0;
-                    while (i7 < size) {
-                        Object obj3 = arrayList6.get(i7);
-                        i7++;
-                        arrayList2.add(kp2.i((hd7) obj3, gp2Var));
-                    }
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (!arrayList5.isEmpty()) {
-                    if (z) {
-                        arrayList2.add(tac.E(22, gl.M(12.0f)));
-                    }
-                    arrayList2.add(tac.t(23, sc6.M0(2131751832, null)));
-                    int size2 = arrayList5.size();
-                    int i8 = 0;
-                    while (i8 < size2) {
-                        Object obj4 = arrayList5.get(i8);
-                        i8++;
-                        arrayList2.add(kp2.i((hd7) obj4, gp2Var));
-                    }
-                    z = true;
-                }
-                if (!arrayList4.isEmpty()) {
-                    if (z) {
-                        arrayList2.add(tac.E(24, gl.M(12.0f)));
-                    }
-                    arrayList2.add(tac.t(25, sc6.M0(2131751833, null)));
-                    int size3 = arrayList4.size();
-                    int i9 = 0;
-                    while (i9 < size3) {
-                        Object obj5 = arrayList4.get(i9);
-                        i9++;
-                        arrayList2.add(kp2.i((hd7) obj5, gp2Var));
-                    }
-                } else {
-                    z2 = z;
-                }
-                if (!arrayList3.isEmpty()) {
-                    if (z2) {
-                        arrayList2.add(tac.E(26, gl.M(12.0f)));
-                    }
-                    arrayList2.add(tac.t(27, sc6.M0(2131751830, null)));
-                    int size4 = arrayList3.size();
-                    while (i < size4) {
-                        Object obj6 = arrayList3.get(i);
-                        i++;
-                        arrayList2.add(kp2.i((hd7) obj6, gp2Var));
-                    }
-                    return;
-                }
-                return;
-            default:
-                ArrayList arrayList7 = (ArrayList) obj;
-                ccc cccVar4 = (ccc) obj2;
-                int i10 = gp2.P1;
-                op2 op2Var2 = gp2Var.G1;
-                arrayList7.add(tac.E(99, (int) (gl.q.y * 0.35f)));
-                arrayList7.add(tac.E(0, gl.M(48.0f)));
-                if (fd2.w(2, gp2Var.p1)) {
-                    arrayList7.add(tac.B(1, gl.E2(gl.O2(sc6.M0(2131751851, null), -1, 0, new wo2(gp2Var, (byte) 2), null), true)));
-                } else {
-                    arrayList7.add(tac.B(1, sc6.M0(2131751850, null)));
-                }
-                arrayList7.add(tac.j(2, gp2Var.F1));
-                arrayList7.add(tac.t(3, sc6.G(op2Var2.l, "CommunityPendingRequestsSuggestedHeader", new Object[0])));
-                op2Var2.c(arrayList7);
-                return;
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(xrb.G6));
+        hashSet.add(Integer.valueOf(xrb.U8));
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+        if (this.h) {
+            f = 44.0f;
+        } else {
+            f = 50.0f;
         }
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(hl.M(f), 1073741824));
+    }
+
+    public void setTitle(CharSequence charSequence) {
+        this.e.setText(charSequence);
+    }
+
+    public void setUnreadMode(boolean z) {
+        float f;
+        Typeface typeface;
+        int i;
+        if (this.n != z) {
+            this.n = z;
+            if (z) {
+                f = 13.0f;
+            } else {
+                f = 16.0f;
+            }
+            TextView textView = this.f;
+            textView.setTextSize(1, f);
+            ShapeDrawable shapeDrawable = null;
+            if (z) {
+                typeface = hl.o();
+            } else {
+                typeface = null;
+            }
+            textView.setTypeface(typeface);
+            if (z) {
+                i = xrb.W8;
+            } else {
+                i = xrb.n6;
+            }
+            trb trbVar = this.a;
+            vsb.X(textView, i, trbVar);
+            if (z) {
+                shapeDrawable = xrb.b0(hl.M(10.33f), xrb.v0(xrb.U8, trbVar));
+            }
+            textView.setBackground(shapeDrawable);
+        }
+    }
+
+    public void setValue(CharSequence charSequence) {
+        int i;
+        if (!TextUtils.isEmpty(charSequence)) {
+            i = 0;
+        } else {
+            i = 8;
+        }
+        TextView textView = this.f;
+        textView.setVisibility(i);
+        textView.setText(charSequence);
+    }
+
+    @Override
+    public final void updateColors() {
+        int i;
+        ShapeDrawable shapeDrawable;
+        boolean o;
+        int i2 = xrb.G6;
+        trb trbVar = this.a;
+        this.e.setTextColor(xrb.v0(i2, trbVar));
+        if (this.n) {
+            i = xrb.W8;
+        } else {
+            i = xrb.n6;
+        }
+        int v0 = xrb.v0(i, trbVar);
+        TextView textView = this.f;
+        textView.setTextColor(v0);
+        if (this.n) {
+            shapeDrawable = xrb.b0(hl.M(10.33f), xrb.v0(xrb.U8, trbVar));
+        } else {
+            shapeDrawable = null;
+        }
+        textView.setBackground(shapeDrawable);
+        if (trbVar != null) {
+            o = trbVar.a();
+        } else {
+            o = xrb.I.o();
+        }
+        this.b.b = o;
     }
 }

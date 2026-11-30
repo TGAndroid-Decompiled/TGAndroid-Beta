@@ -1,76 +1,104 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class eaf extends imf {
-    private static final mmf zzb = new Object();
-    private static final eaf zzd;
-    private int zze;
-    private xaf zzf;
-    private sff zzg;
-    private qmf zzh = eof.d;
-    private lmf zzi = jmf.d;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
+public abstract class eaf {
+    public static Context a;
+    public static o2e b;
 
-    static {
-        eaf eafVar = new eaf();
-        zzd = eafVar;
-        imf.e(eaf.class, eafVar);
-    }
-
-    public static baf l() {
-        return (baf) zzd.j();
-    }
-
-    public static void m(eaf eafVar, xaf xafVar) {
-        eafVar.zzf = xafVar;
-        eafVar.zze |= 1;
-    }
-
-    public static void n(eaf eafVar, ArrayList arrayList) {
-        int i;
-        lmf lmfVar = eafVar.zzi;
-        if (!((ykf) lmfVar).a) {
-            int size = lmfVar.size();
-            if (size == 0) {
-                i = 10;
-            } else {
-                i = size << 1;
-            }
-            jmf jmfVar = (jmf) lmfVar;
-            if (i >= jmfVar.c) {
-                eafVar.zzi = new jmf(Arrays.copyOf(jmfVar.b, i), jmfVar.c, true);
-            } else {
-                q09.c();
-                return;
-            }
-        }
-        int size2 = arrayList.size();
-        int i2 = 0;
-        while (i2 < size2) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            ((jmf) eafVar.zzi).zzh(((y8f) obj).a);
-        }
-    }
-
-    @Override
-    public final Object h(int i, imf imfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
+    public static o2e a(Context context) {
+        Class cls;
+        Class cls2;
+        o2e o2eVar;
+        r0f.h(context);
+        Log.d("eaf", "preferredRenderer: null");
+        o2e o2eVar2 = b;
+        if (o2eVar2 == null) {
+            int i = u25.e;
+            int c = u25.c(context, 13400000);
+            if (c == 0) {
+                Log.i("eaf", "Making Creator dynamically");
+                ClassLoader classLoader = b(context).getClassLoader();
+                try {
+                    r0f.h(classLoader);
+                    try {
+                        try {
+                            IBinder iBinder = (IBinder) classLoader.loadClass("com.google.android.gms.maps.internal.CreatorImpl").newInstance();
+                            if (iBinder == null) {
+                                o2eVar = 0;
+                            } else {
+                                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.maps.internal.ICreator");
+                                if (queryLocalInterface instanceof o2e) {
+                                    o2eVar = (o2e) queryLocalInterface;
+                                } else {
+                                    o2eVar = new k8d(iBinder, "com.google.android.gms.maps.internal.ICreator", (byte) 6);
+                                }
+                            }
+                            b = o2eVar;
+                            try {
+                                Context b2 = b(context);
+                                b2.getClass();
+                                eu7 eu7Var = new eu7(b2.getResources());
+                                Parcel R = o2eVar.R();
+                                ypd.c(R, eu7Var);
+                                R.writeInt(12451000);
+                                o2eVar.V(R, 6);
+                                return b;
+                            } catch (RemoteException e) {
+                                p4d.k(e);
+                                return null;
+                            }
+                        } catch (InstantiationException unused) {
+                            throw new IllegalStateException("Unable to instantiate the dynamic class ".concat(cls2.getName()));
                         }
-                        return zzd;
+                    } catch (IllegalAccessException unused2) {
+                        throw new IllegalStateException("Unable to call the default constructor of ".concat(cls.getName()));
                     }
-                    return new hmf(zzd);
+                } catch (ClassNotFoundException unused3) {
+                    llb.g("Unable to find dynamic class com.google.android.gms.maps.internal.CreatorImpl");
+                    return null;
                 }
-                return new eaf();
             }
-            return new fof(zzd, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003\u001b\u0004ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", mff.class, "zzi", w6f.E});
+            throw new t25(c);
         }
-        return (byte) 1;
+        return o2eVar2;
+    }
+
+    public static Context b(Context context) {
+        Context context2;
+        Context context3 = a;
+        if (context3 == null) {
+            context.getApplicationContext();
+            try {
+                context2 = jt3.c(context, jt3.b, "com.google.android.gms.maps_dynamite").a;
+            } catch (Exception e) {
+                try {
+                    if (!"com.google.android.gms.maps_dynamite".equals("com.google.android.gms.maps_dynamite")) {
+                        try {
+                            Log.d("eaf", "Attempting to load maps_dynamite again.");
+                            context2 = jt3.c(context, jt3.b, "com.google.android.gms.maps_dynamite").a;
+                        } catch (Exception e2) {
+                            Log.e("eaf", "Failed to load maps module, use pre-Chimera", e2);
+                            int i = u25.e;
+                            context2 = context.createPackageContext("com.google.android.gms", 3);
+                        }
+                    } else {
+                        Log.e("eaf", "Failed to load maps module, use pre-Chimera", e);
+                        int i2 = u25.e;
+                        context2 = context.createPackageContext("com.google.android.gms", 3);
+                    }
+                } catch (PackageManager.NameNotFoundException unused) {
+                    context2 = null;
+                }
+            }
+            a = context2;
+            return context2;
+        }
+        return context3;
     }
 }

@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.ActionBar.e;
-public final class lt1 extends o89 {
+public final class lt1 extends u99 {
     public int E;
     public int F;
     public int G;
@@ -61,15 +61,15 @@ public final class lt1 extends o89 {
     }
 
     @Override
-    public final boolean D(na9 na9Var) {
+    public final boolean D(ub9 ub9Var) {
         return false;
     }
 
     public final void F(boolean z) {
         cv1 cv1Var = this.R;
-        if (cec.w(cv1Var.f)) {
+        if (jfc.w(cv1Var.f)) {
             if (z) {
-                cv1Var.jd = true;
+                cv1Var.md = true;
             }
             if (this.J >= 0 && !I()) {
                 super.s(this.J);
@@ -88,15 +88,15 @@ public final class lt1 extends o89 {
         return this.R.M6;
     }
 
-    public final void H(y57 y57Var) {
+    public final void H(a77 a77Var) {
         cv1 cv1Var = this.R;
         int childCount = cv1Var.A0.getChildCount();
         for (int i = 0; i < childCount; i++) {
             View childAt = cv1Var.A0.getChildAt(i);
-            if (childAt instanceof ec2) {
-                ec2 ec2Var = (ec2) childAt;
-                if (ec2Var.getMessageObject() == y57Var) {
-                    ec2Var.invalidate();
+            if (childAt instanceof fc2) {
+                fc2 fc2Var = (fc2) childAt;
+                if (fc2Var.getMessageObject() == a77Var) {
+                    fc2Var.invalidate();
                     return;
                 }
             }
@@ -105,7 +105,7 @@ public final class lt1 extends o89 {
 
     public final boolean I() {
         cv1 cv1Var = this.R;
-        if (cec.x(cv1Var.f) && cv1Var.c() == 0 && !cv1Var.jd && cv1Var.g4 == 0) {
+        if (jfc.x(cv1Var.f) && cv1Var.c() == 0 && !cv1Var.md && cv1Var.g4 == 0) {
             return true;
         }
         return false;
@@ -117,10 +117,10 @@ public final class lt1 extends o89 {
         cv1 cv1Var = this.R;
         ArrayList arrayList = cv1Var.M6;
         if (g11.a) {
-            yc4.b("notify data set changed fragmentOpened=" + cv1Var.g6);
+            ed4.b("notify data set changed fragmentOpened=" + cv1Var.g6);
         }
         if (z && cv1Var.g6) {
-            w99 itemAnimator = cv1Var.A0.getItemAnimator();
+            cb9 itemAnimator = cv1Var.A0.getItemAnimator();
             ar1 ar1Var = cv1Var.B0;
             if (itemAnimator != ar1Var) {
                 cv1Var.A0.setItemAnimator(ar1Var);
@@ -132,18 +132,18 @@ public final class lt1 extends o89 {
         try {
             super.f();
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
         int size = arrayList.size() - 1;
         while (true) {
             if (size < 0) {
                 break;
             }
-            y57 y57Var = (y57) arrayList.get(size);
-            if (y57Var.l0) {
+            a77 a77Var = (a77) arrayList.get(size);
+            if (a77Var.l0) {
                 size--;
             } else {
-                TLRPC.Message message = y57Var.k;
+                TLRPC.Message message = a77Var.k;
                 if (message != null) {
                     TLRPC.MessageAction messageAction = message.action;
                     if ((messageAction instanceof TLRPC.TL_messageActionTopicCreate) || (messageAction instanceof TLRPC.TL_messageActionChannelCreate)) {
@@ -162,7 +162,7 @@ public final class lt1 extends o89 {
 
     public final void K(int i, boolean z) {
         boolean z2;
-        y57 messageObject;
+        a77 messageObject;
         String str;
         if (g11.a) {
             StringBuilder sb = new StringBuilder("notify item removed ");
@@ -172,7 +172,7 @@ public final class lt1 extends o89 {
             } else {
                 str = "";
             }
-            ck9.s(str, sb);
+            jl9.r(str, sb);
         }
         cv1 cv1Var = this.R;
         z2 = ((e) cv1Var).fragmentBeginToShow;
@@ -180,23 +180,23 @@ public final class lt1 extends o89 {
         if (!z2) {
             yq1Var.setItemAnimator(null);
         } else {
-            w99 itemAnimator = yq1Var.getItemAnimator();
+            cb9 itemAnimator = yq1Var.getItemAnimator();
             ar1 ar1Var = cv1Var.B0;
             if (itemAnimator != ar1Var) {
                 cv1Var.A0.setItemAnimator(ar1Var);
             }
         }
         if (z && cv1Var.B0 != null) {
-            w99 itemAnimator2 = cv1Var.A0.getItemAnimator();
+            cb9 itemAnimator2 = cv1Var.A0.getItemAnimator();
             ar1 ar1Var2 = cv1Var.B0;
             if (itemAnimator2 == ar1Var2) {
-                na9 L = cv1Var.A0.L(i);
+                ub9 L = cv1Var.A0.L(i);
                 if (L == null) {
                     ar1Var2.getClass();
                 } else {
                     ar1Var2.S.add(L);
                     View view = L.a;
-                    if ((view instanceof ec2) && (messageObject = ((ec2) view).getMessageObject()) != null) {
+                    if ((view instanceof fc2) && (messageObject = ((fc2) view).getMessageObject()) != null) {
                         messageObject.a0 = true;
                     }
                 }
@@ -206,7 +206,7 @@ public final class lt1 extends o89 {
         try {
             super.s(i);
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
     }
 
@@ -216,7 +216,7 @@ public final class lt1 extends o89 {
         ArrayList arrayList = cv1Var.M6;
         if (cv1Var.C0 != null && !this.M && !this.O) {
             int i3 = 0;
-            if (!cv1Var.R4 && cv1Var.b8 != null) {
+            if (!cv1Var.R4 && cv1Var.c8 != null) {
                 int childCount = cv1Var.A0.getChildCount();
                 int i4 = 0;
                 while (true) {
@@ -224,13 +224,13 @@ public final class lt1 extends o89 {
                         break;
                     }
                     View childAt = cv1Var.A0.getChildAt(i4);
-                    if (childAt instanceof ec2) {
-                        y57 messageObject = ((ec2) childAt).getMessageObject();
-                        y57 y57Var = cv1Var.b8;
-                        if (messageObject == y57Var) {
-                            if (arrayList.indexOf(y57Var) >= 0) {
-                                i2 = arrayList.indexOf(cv1Var.b8) + this.K;
-                                i3 = cv1Var.h7(childAt);
+                    if (childAt instanceof fc2) {
+                        a77 messageObject = ((fc2) childAt).getMessageObject();
+                        a77 a77Var = cv1Var.c8;
+                        if (messageObject == a77Var) {
+                            if (arrayList.indexOf(a77Var) >= 0) {
+                                i2 = arrayList.indexOf(cv1Var.c8) + this.K;
+                                i3 = cv1Var.g7(childAt);
                             }
                         }
                     }
@@ -245,7 +245,7 @@ public final class lt1 extends o89 {
         }
     }
 
-    public final ec2 M(y57 y57Var, boolean z, boolean z2) {
+    public final fc2 M(a77 a77Var, boolean z, boolean z2) {
         ArrayList arrayList;
         cv1 cv1Var = this.R;
         if (z) {
@@ -253,18 +253,18 @@ public final class lt1 extends o89 {
             int i = 0;
             while (i < childCount) {
                 View childAt = cv1Var.A0.getChildAt(i);
-                if (childAt instanceof ec2) {
-                    ec2 ec2Var = (ec2) childAt;
-                    if (ec2Var.getMessageObject() == y57Var && TextUtils.equals(ec2Var.z5, ec2Var.Q5.k.post_author)) {
-                        ec2Var.z3(y57Var, ec2Var.getCurrentMessagesGroup(), ec2Var.K2(), ec2Var.L2(), ec2Var.C2(), ec2Var.G2());
-                        return ec2Var;
+                if (childAt instanceof fc2) {
+                    fc2 fc2Var = (fc2) childAt;
+                    if (fc2Var.getMessageObject() == a77Var && TextUtils.equals(fc2Var.z5, fc2Var.Q5.k.post_author)) {
+                        fc2Var.z3(a77Var, fc2Var.getCurrentMessagesGroup(), fc2Var.K2(), fc2Var.L2(), fc2Var.C2(), fc2Var.G2());
+                        return fc2Var;
                     }
                 }
                 i++;
-                y57Var = y57Var;
+                a77Var = a77Var;
             }
         }
-        y57 y57Var2 = y57Var;
+        a77 a77Var2 = a77Var;
         if (this.M) {
             arrayList = this.N;
         } else if (this.O) {
@@ -272,14 +272,14 @@ public final class lt1 extends o89 {
         } else {
             arrayList = cv1Var.M6;
         }
-        int indexOf = arrayList.indexOf(y57Var2);
+        int indexOf = arrayList.indexOf(a77Var2);
         if (indexOf == -1) {
             return null;
         }
         if (z2) {
-            int i2 = cv1.Dd;
-            cv1.Dd = i2 + 1;
-            y57Var2.m1 = i2;
+            int i2 = cv1.Gd;
+            cv1.Gd = i2 + 1;
+            a77Var2.m1 = i2;
             J(true);
             return null;
         }
@@ -315,10 +315,10 @@ public final class lt1 extends o89 {
     public final int b() {
         this.y = -5;
         cv1 cv1Var = this.R;
-        ej6 ej6Var = cv1Var.v8;
+        ik6 ik6Var = cv1Var.w8;
         if (cv1Var.e6.get(cv1Var.s4, 0) != 0) {
             TLRPC.User user = cv1Var.f;
-            if (user == null || !user.bot || cv1Var.g4 != 0 || ((ej6Var.m() <= 0 || (((TL_bots.BotInfo) ej6Var.f(cv1Var.f.id)).description == null && ((TL_bots.BotInfo) ej6Var.f(cv1Var.f.id)).description_photo == null && ((TL_bots.BotInfo) ej6Var.f(cv1Var.f.id)).description_document == null)) && !cec.B(cv1Var.f) && !cec.w(cv1Var.f))) {
+            if (user == null || !user.bot || cv1Var.g4 != 0 || ((ik6Var.m() <= 0 || (((TL_bots.BotInfo) ik6Var.f(cv1Var.f.id)).description == null && ((TL_bots.BotInfo) ik6Var.f(cv1Var.f.id)).description_photo == null && ((TL_bots.BotInfo) ik6Var.f(cv1Var.f.id)).description_document == null)) && !jfc.B(cv1Var.f) && !jfc.w(cv1Var.f))) {
                 return 0;
             }
             this.y = 0;
@@ -341,7 +341,7 @@ public final class lt1 extends o89 {
             }
             int i2 = this.K;
             if (i >= i2 && i < this.L) {
-                return ((y57) arrayList.get(i - i2)).m1;
+                return ((a77) arrayList.get(i - i2)).m1;
             }
             if (i != this.x && i != this.y) {
                 if (i == this.F) {
@@ -390,7 +390,7 @@ public final class lt1 extends o89 {
                     } else {
                         arrayList = cv1Var.M6;
                     }
-                    return ((y57) arrayList.get(i - i2)).U;
+                    return ((a77) arrayList.get(i - i2)).U;
                 } else if (i == this.x) {
                     return 3;
                 } else {
@@ -420,12 +420,12 @@ public final class lt1 extends o89 {
     public final void g(int i) {
         boolean z;
         if (g11.a) {
-            yc4.b("notify item changed " + i);
+            ed4.b("notify item changed " + i);
         }
         cv1 cv1Var = this.R;
         z = ((e) cv1Var).fragmentBeginToShow;
         if (z && !cv1Var.c1) {
-            w99 itemAnimator = cv1Var.A0.getItemAnimator();
+            cb9 itemAnimator = cv1Var.A0.getItemAnimator();
             ar1 ar1Var = cv1Var.B0;
             if (itemAnimator != ar1Var) {
                 cv1Var.A0.setItemAnimator(ar1Var);
@@ -437,7 +437,7 @@ public final class lt1 extends o89 {
         try {
             super.g(i);
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
     }
 
@@ -445,7 +445,7 @@ public final class lt1 extends o89 {
     public final void i(int i) {
         boolean z;
         if (g11.a) {
-            yc4.b("notify item inserted " + i);
+            ed4.b("notify item inserted " + i);
         }
         cv1 cv1Var = this.R;
         z = ((e) cv1Var).fragmentBeginToShow;
@@ -453,7 +453,7 @@ public final class lt1 extends o89 {
         if (!z) {
             yq1Var.setItemAnimator(null);
         } else {
-            w99 itemAnimator = yq1Var.getItemAnimator();
+            cb9 itemAnimator = yq1Var.getItemAnimator();
             ar1 ar1Var = cv1Var.B0;
             if (itemAnimator != ar1Var) {
                 cv1Var.A0.setItemAnimator(ar1Var);
@@ -463,7 +463,7 @@ public final class lt1 extends o89 {
         try {
             super.i(i);
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
     }
 
@@ -471,7 +471,7 @@ public final class lt1 extends o89 {
     public final void j(int i, int i2) {
         boolean z;
         if (g11.a) {
-            yc4.b("notify item moved" + i + ":" + i2);
+            ed4.b("notify item moved" + i + ":" + i2);
         }
         cv1 cv1Var = this.R;
         z = ((e) cv1Var).fragmentBeginToShow;
@@ -479,7 +479,7 @@ public final class lt1 extends o89 {
         if (!z) {
             yq1Var.setItemAnimator(null);
         } else {
-            w99 itemAnimator = yq1Var.getItemAnimator();
+            cb9 itemAnimator = yq1Var.getItemAnimator();
             ar1 ar1Var = cv1Var.B0;
             if (itemAnimator != ar1Var) {
                 cv1Var.A0.setItemAnimator(ar1Var);
@@ -489,7 +489,7 @@ public final class lt1 extends o89 {
         try {
             super.j(i, i2);
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
     }
 
@@ -497,7 +497,7 @@ public final class lt1 extends o89 {
     public final void l(int i, int i2) {
         boolean z;
         if (g11.a) {
-            yc4.b("notify item range changed " + i + ":" + i2);
+            ed4.b("notify item range changed " + i + ":" + i2);
         }
         cv1 cv1Var = this.R;
         z = ((e) cv1Var).fragmentBeginToShow;
@@ -505,7 +505,7 @@ public final class lt1 extends o89 {
         if (!z) {
             yq1Var.setItemAnimator(null);
         } else {
-            w99 itemAnimator = yq1Var.getItemAnimator();
+            cb9 itemAnimator = yq1Var.getItemAnimator();
             ar1 ar1Var = cv1Var.B0;
             if (itemAnimator != ar1Var) {
                 cv1Var.A0.setItemAnimator(ar1Var);
@@ -515,7 +515,7 @@ public final class lt1 extends o89 {
         try {
             super.l(i, i2);
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
     }
 
@@ -527,14 +527,14 @@ public final class lt1 extends o89 {
         cv1 cv1Var = this.R;
         ArrayList arrayList = cv1Var.M6;
         if (g11.a) {
-            yc4.b("notify item range inserted " + i + ":" + i2);
+            ed4.b("notify item range inserted " + i + ":" + i2);
         }
         z = ((e) cv1Var).fragmentBeginToShow;
         yq1 yq1Var = cv1Var.A0;
         if (!z) {
             yq1Var.setItemAnimator(null);
         } else {
-            w99 itemAnimator = yq1Var.getItemAnimator();
+            cb9 itemAnimator = yq1Var.getItemAnimator();
             ar1 ar1Var = cv1Var.B0;
             if (itemAnimator != ar1Var) {
                 cv1Var.A0.setItemAnimator(ar1Var);
@@ -542,16 +542,16 @@ public final class lt1 extends o89 {
         }
         N();
         if (i == 1 && i2 > 0 && (i3 = i + i2) >= (i4 = this.K) && i3 < this.L) {
-            y57 y57Var = (y57) arrayList.get(i3 - i4);
-            y57 y57Var2 = (y57) arrayList.get((i3 - this.K) - 1);
-            if ((cv1Var.e != null && y57Var.Z0() == y57Var2.Z0()) || (cv1Var.f != null && y57Var.O3() == y57Var2.O3())) {
+            a77 a77Var = (a77) arrayList.get(i3 - i4);
+            a77 a77Var2 = (a77) arrayList.get((i3 - this.K) - 1);
+            if ((cv1Var.e != null && a77Var.Z0() == a77Var2.Z0()) || (cv1Var.f != null && a77Var.O3() == a77Var2.O3())) {
                 g(i);
             }
         }
         try {
             super.p(i, i2);
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
     }
 
@@ -559,7 +559,7 @@ public final class lt1 extends o89 {
     public final void q(int i, int i2) {
         boolean z;
         if (g11.a) {
-            yc4.b("notify item range removed" + i + ":" + i2);
+            ed4.b("notify item range removed" + i + ":" + i2);
         }
         cv1 cv1Var = this.R;
         z = ((e) cv1Var).fragmentBeginToShow;
@@ -567,7 +567,7 @@ public final class lt1 extends o89 {
         if (!z) {
             yq1Var.setItemAnimator(null);
         } else {
-            w99 itemAnimator = yq1Var.getItemAnimator();
+            cb9 itemAnimator = yq1Var.getItemAnimator();
             ar1 ar1Var = cv1Var.B0;
             if (itemAnimator != ar1Var) {
                 cv1Var.A0.setItemAnimator(ar1Var);
@@ -577,7 +577,7 @@ public final class lt1 extends o89 {
         try {
             super.q(i, i2);
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
     }
 
@@ -585,7 +585,7 @@ public final class lt1 extends o89 {
     public final void s(int i) {
         boolean z;
         if (g11.a) {
-            yc4.b("notify item removed " + i);
+            ed4.b("notify item removed " + i);
         }
         cv1 cv1Var = this.R;
         z = ((e) cv1Var).fragmentBeginToShow;
@@ -593,7 +593,7 @@ public final class lt1 extends o89 {
         if (!z) {
             yq1Var.setItemAnimator(null);
         } else {
-            w99 itemAnimator = yq1Var.getItemAnimator();
+            cb9 itemAnimator = yq1Var.getItemAnimator();
             ar1 ar1Var = cv1Var.B0;
             if (itemAnimator != ar1Var) {
                 cv1Var.A0.setItemAnimator(ar1Var);
@@ -603,95 +603,95 @@ public final class lt1 extends o89 {
         try {
             super.s(i);
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
     }
 
     @Override
-    public final void t(defpackage.na9 r29, int r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lt1.t(na9, int):void");
+    public final void t(defpackage.ub9 r29, int r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lt1.t(ub9, int):void");
     }
 
     @Override
-    public final na9 x(ViewGroup viewGroup, int i) {
-        ec2 ec2Var;
+    public final ub9 x(ViewGroup viewGroup, int i) {
+        fc2 fc2Var;
         int i2;
         int i3;
         it1 it1Var;
         int i4;
-        kf2 kf2Var;
+        lf2 lf2Var;
         int i5;
         cv1 cv1Var = this.R;
         if (i == 0) {
             i5 = ((e) cv1Var).currentAccount;
-            ec2 ec2Var2 = new ec2(this.h, i5, true, cv1Var.ab, cv1Var.Ca);
-            ec2Var2.setResourcesProvider(cv1Var.Ca);
-            mu1 mu1Var = cv1Var.ld;
+            fc2 fc2Var2 = new fc2(this.h, i5, true, cv1Var.bb, cv1Var.Da);
+            fc2Var2.setResourcesProvider(cv1Var.Da);
+            mu1 mu1Var = cv1Var.od;
             if (mu1Var == null) {
                 mu1Var = new mu1(cv1Var);
-                cv1Var.ld = mu1Var;
+                cv1Var.od = mu1Var;
             }
-            ec2Var2.setDelegate(mu1Var);
-            ec2Var2.kc = cv1Var.Fc;
-            ec2Var = ec2Var2;
+            fc2Var2.setDelegate(mu1Var);
+            fc2Var2.kc = cv1Var.Ic;
+            fc2Var = fc2Var2;
             if (cv1Var.h == null) {
-                ec2Var2.setAllowAssistant(true);
-                ec2Var = ec2Var2;
+                fc2Var2.setAllowAssistant(true);
+                fc2Var = fc2Var2;
             }
         } else {
             Context context = this.h;
             if (i == 1) {
-                fl1 fl1Var = new fl1(cv1Var.Ca, context, true);
+                fl1 fl1Var = new fl1(cv1Var.Da, context, true);
                 fl1Var.setInvalidateColors(true);
                 fl1Var.setDelegate(new gt1(this));
-                ec2Var = fl1Var;
+                fc2Var = fl1Var;
             } else {
                 if (i == 2) {
-                    kf2 kf2Var2 = new kf2(context, cv1Var.Ca);
-                    kf2Var = kf2Var2;
-                    if (!cv1Var.T7()) {
-                        nrb.X(kf2Var2.getTextView(), pqb.wf, cv1Var.Ca);
-                        nrb.x(kf2Var2.getBackgroundLayout(), kf2Var2.getBackgroundLayout().getBackground(), pqb.xf, cv1Var.Ca, PorterDuff.Mode.MULTIPLY);
-                        kf2Var = kf2Var2;
+                    lf2 lf2Var2 = new lf2(context, cv1Var.Da);
+                    lf2Var = lf2Var2;
+                    if (!cv1Var.S7()) {
+                        vsb.X(lf2Var2.getTextView(), xrb.wf, cv1Var.Da);
+                        vsb.x(lf2Var2.getBackgroundLayout(), lf2Var2.getBackgroundLayout().getBackground(), xrb.xf, cv1Var.Da, PorterDuff.Mode.MULTIPLY);
+                        lf2Var = lf2Var2;
                     }
                 } else {
                     if (i == 3) {
                         i4 = ((e) cv1Var).currentAccount;
-                        ?? ht1Var = new ht1(this, context, i4, cv1Var.Ca);
-                        ht1Var.setDelegate(new td1(this, (byte) 11));
+                        ?? ht1Var = new ht1(this, context, i4, cv1Var.Da);
+                        ht1Var.setDelegate(new ce1(this, (byte) 10));
                         it1Var = ht1Var;
                     } else if (i == 4) {
-                        kf2Var = new jb2(context, cv1Var.Ca);
+                        lf2Var = new kb2(context, cv1Var.Da);
                     } else if (i == 6) {
                         i3 = ((e) cv1Var).currentAccount;
-                        kf2Var = new xdc(i3, cv1Var.Ca, context);
+                        lf2Var = new efc(i3, cv1Var.Da, context);
                     } else if (i == 7) {
-                        kf2Var = new fl1(cv1Var.Ca, context, false);
+                        lf2Var = new fl1(cv1Var.Da, context, false);
                     } else if (i == 8) {
                         i2 = ((e) cv1Var).currentAccount;
-                        it1Var = new it1(this, context, i2, cv1Var.Ca);
+                        it1Var = new it1(this, context, i2, cv1Var.Da);
                     } else if (i == 10) {
-                        ?? mc2Var = new mc2(context, cv1Var.Ca);
-                        mu1 mu1Var2 = cv1Var.ld;
+                        ?? nc2Var = new nc2(context, cv1Var.Da);
+                        mu1 mu1Var2 = cv1Var.od;
                         if (mu1Var2 == null) {
                             mu1Var2 = new mu1(cv1Var);
-                            cv1Var.ld = mu1Var2;
+                            cv1Var.od = mu1Var2;
                         }
-                        mc2Var.setDelegate(mu1Var2);
-                        kf2Var = mc2Var;
+                        nc2Var.setDelegate(mu1Var2);
+                        lf2Var = nc2Var;
                     } else {
-                        ec2Var = null;
+                        fc2Var = null;
                     }
-                    ec2Var = it1Var;
+                    fc2Var = it1Var;
                 }
-                ec2Var = kf2Var;
+                fc2Var = lf2Var;
             }
         }
-        return uv6.h(ec2Var, ec2Var, -1, -2);
+        return uv6.h(fc2Var, fc2Var, -1, -2);
     }
 
     @Override
-    public final void y(defpackage.na9 r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lt1.y(na9):void");
+    public final void y(defpackage.ub9 r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lt1.y(ub9):void");
     }
 }

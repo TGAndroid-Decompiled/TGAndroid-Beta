@@ -1,12 +1,36 @@
 package defpackage;
-public final class kw2 {
-    public final jw2 a;
 
-    public kw2(jw2 jw2Var) {
-        this.a = jw2Var;
+import android.content.ClipData;
+import android.view.ContentInfo;
+public final class kw2 implements lw2 {
+    public final ContentInfo a;
+
+    public kw2(ContentInfo contentInfo) {
+        contentInfo.getClass();
+        this.a = contentInfo;
+    }
+
+    @Override
+    public final int a() {
+        return this.a.getFlags();
+    }
+
+    @Override
+    public final ClipData b() {
+        return this.a.getClip();
+    }
+
+    @Override
+    public final ContentInfo e() {
+        return this.a;
+    }
+
+    @Override
+    public final int f() {
+        return this.a.getSource();
     }
 
     public final String toString() {
-        return this.a.toString();
+        return "ContentInfoCompat{" + this.a + "}";
     }
 }

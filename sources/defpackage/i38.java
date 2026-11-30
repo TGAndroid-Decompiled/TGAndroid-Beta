@@ -1,33 +1,68 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.text.TextWatcher;
 import java.util.regex.Pattern;
-public abstract class i38 {
-    static {
-        Pattern.compile("(....|\\.\\.)(\\[(.*)\\])?");
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class i38 implements TextWatcher {
+    public final byte a;
+    public final Object b;
+    public String c;
+    public final Object d;
+
+    public i38(bn2 bn2Var) {
+        this.a = (byte) 3;
+        this.d = bn2Var;
+        this.b = Pattern.compile("^[0-9a-fA-F]*$");
     }
 
-    public static String a(ry0 ry0Var, String str) {
-        zv2 parent = ry0Var.getParent();
-        ArrayList arrayList = ((zg0) parent).b;
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            ry0 ry0Var2 = (ry0) obj;
-            if (ry0Var2.getType().equals(ry0Var.getType())) {
-                if (ry0Var2 == ry0Var) {
-                    break;
-                }
-                i++;
-            }
+    @Override
+    public final void afterTextChanged(android.text.Editable r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i38.afterTextChanged(android.text.Editable):void");
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+                return;
+            default:
+                this.c = charSequence.toString();
+                return;
         }
-        String concat = String.format("/%s[%d]", ry0Var.getType(), Integer.valueOf(i)).concat(str);
-        if (parent instanceof ry0) {
-            return a((ry0) parent, concat);
-        }
-        return concat;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    public i38(g48 g48Var, EditTextBoldCursor editTextBoldCursor, String str, byte b) {
+        this.a = b;
+        this.d = g48Var;
+        this.b = editTextBoldCursor;
+        this.c = str;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void g(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

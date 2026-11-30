@@ -2,7 +2,7 @@ package defpackage;
 
 import android.graphics.drawable.Drawable;
 import org.telegram.ui.PhotoViewer;
-public final class wy0 implements cjc {
+public final class wy0 implements kkc {
     public int a;
     public boolean b;
     public Object c;
@@ -12,37 +12,37 @@ public final class wy0 implements cjc {
         this.d = photoViewer;
     }
 
-    public final waa a(tca tcaVar) {
-        waa waaVar;
+    public final cca a(zda zdaVar) {
+        cca ccaVar;
         synchronized (this.c) {
             int d = d();
-            waaVar = new waa(d, tcaVar);
+            ccaVar = new cca(d, zdaVar);
             if (this.b) {
-                waaVar.o();
+                ccaVar.o();
             } else {
-                ((ps) this.d).put(Integer.valueOf(d), waaVar);
+                ((ps) this.d).put(Integer.valueOf(d), ccaVar);
             }
         }
-        return waaVar;
+        return ccaVar;
     }
 
     public final void b(int i) {
         PhotoViewer photoViewer = (PhotoViewer) this.d;
-        Object obj = djc.g0;
+        Object obj = lkc.g0;
         if (i == 2) {
-            Drawable[] drawableArr = PhotoViewer.d9;
+            Drawable[] drawableArr = PhotoViewer.e9;
             photoViewer.m();
             boolean z = true;
             if (photoViewer.d2 == 1) {
                 photoViewer.k();
-                photoViewer.a8 = -1L;
+                photoViewer.b8 = -1L;
             }
-            ne8 ne8Var = photoViewer.g0;
-            if (ne8Var != null && ne8Var.y) {
-                z = ne8Var.H;
+            vf8 vf8Var = photoViewer.g0;
+            if (vf8Var != null && vf8Var.y) {
+                z = vf8Var.H;
             } else {
-                bic bicVar = photoViewer.G2;
-                if (bicVar == null || !bicVar.c0()) {
+                jjc jjcVar = photoViewer.G2;
+                if (jjcVar == null || !jjcVar.c0()) {
                     z = false;
                 }
             }
@@ -57,20 +57,20 @@ public final class wy0 implements cjc {
 
     public final void c(int i) {
         PhotoViewer photoViewer = (PhotoViewer) this.d;
-        h58 h58Var = (h58) this.c;
-        if (h58Var != null) {
-            gl.r(h58Var);
-            ((h58) this.c).run();
+        a68 a68Var = (a68) this.c;
+        if (a68Var != null) {
+            hl.r(a68Var);
+            ((a68) this.c).run();
         }
-        Drawable[] drawableArr = PhotoViewer.d9;
+        Drawable[] drawableArr = PhotoViewer.e9;
         photoViewer.m();
         int i2 = photoViewer.d2;
         if (i2 == 1 && photoViewer.A2 != null) {
-            Object obj = djc.g0;
+            Object obj = lkc.g0;
             if (i == 2) {
                 photoViewer.k();
-                photoViewer.a8 = photoViewer.A8;
-                if (photoViewer.b8 == this.a) {
+                photoViewer.b8 = photoViewer.B8;
+                if (photoViewer.c8 == this.a) {
                     photoViewer.n();
                     return;
                 }
@@ -95,11 +95,11 @@ public final class wy0 implements cjc {
 
     public final void e(float f) {
         PhotoViewer photoViewer = (PhotoViewer) this.d;
-        bic bicVar = photoViewer.G2;
-        if (bicVar == null) {
+        jjc jjcVar = photoViewer.G2;
+        if (jjcVar == null) {
             return;
         }
-        if (bicVar.c0()) {
+        if (jjcVar.c0()) {
             photoViewer.H2 = false;
             photoViewer.G2.f0();
             photoViewer.f0.invalidate();
@@ -107,27 +107,27 @@ public final class wy0 implements cjc {
         g(2);
         f(f);
         photoViewer.q3.h(false, 1.0f);
-        photoViewer.X7.setProgress(f);
+        photoViewer.Y7.setProgress(f);
         photoViewer.P2();
     }
 
     public final void f(float f) {
         PhotoViewer photoViewer = (PhotoViewer) this.d;
-        this.a = (int) (photoViewer.n8 * f);
-        if (kha.o() == 2) {
+        this.a = (int) (photoViewer.o8 * f);
+        if (qia.o() == 2) {
             photoViewer.C1(this.a);
             if (photoViewer.d2 == 1) {
                 long j = this.a;
-                photoViewer.c8 = j;
-                if (photoViewer.b8 != j) {
-                    photoViewer.b8 = -1L;
+                photoViewer.d8 = j;
+                if (photoViewer.c8 != j) {
+                    photoViewer.c8 = -1L;
                 }
             }
             this.c = null;
-        } else if (((h58) this.c) == null) {
-            h58 h58Var = new h58(this, (byte) 11);
-            this.c = h58Var;
-            gl.e3(h58Var, 100L);
+        } else if (((a68) this.c) == null) {
+            a68 a68Var = new a68(this, (byte) 12);
+            this.c = a68Var;
+            hl.e3(a68Var, 100L);
         }
     }
 
@@ -136,24 +136,24 @@ public final class wy0 implements cjc {
         if (photoViewer.d2 == 1) {
             if (i != 0) {
                 if (photoViewer.D1 != null) {
-                    if (photoViewer.X7.getLeftProgress() > photoViewer.B8 || photoViewer.X7.getRightProgress() < photoViewer.B8) {
+                    if (photoViewer.Y7.getLeftProgress() > photoViewer.C8 || photoViewer.Y7.getRightProgress() < photoViewer.C8) {
                         photoViewer.D1.setVideoThumbVisible(false);
-                        float f = photoViewer.n8 * 1000.0f;
+                        float f = photoViewer.o8 * 1000.0f;
                         if (i == 1) {
-                            photoViewer.A8 = photoViewer.X7.getLeftProgress() * f;
+                            photoViewer.B8 = photoViewer.Y7.getLeftProgress() * f;
                         } else {
-                            photoViewer.A8 = photoViewer.X7.getRightProgress() * f;
+                            photoViewer.B8 = photoViewer.Y7.getRightProgress() * f;
                         }
-                        photoViewer.a8 = -1L;
+                        photoViewer.b8 = -1L;
                         return;
                     }
                     return;
                 }
                 return;
             }
-            float progress = photoViewer.X7.getProgress();
-            photoViewer.B8 = progress;
-            photoViewer.A8 = photoViewer.n8 * 1000.0f * progress;
+            float progress = photoViewer.Y7.getProgress();
+            photoViewer.C8 = progress;
+            photoViewer.B8 = photoViewer.o8 * 1000.0f * progress;
         }
     }
 }

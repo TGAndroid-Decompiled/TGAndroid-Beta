@@ -1,22 +1,27 @@
 package defpackage;
 
-import android.view.View;
-public final class p1c implements View.OnClickListener {
-    public final k2c a;
+import org.telegram.ui.ActionBar.e;
+public final class p1c implements Runnable {
+    public final byte a;
+    public final u1c b;
 
-    public p1c(k2c k2cVar) {
-        this.a = k2cVar;
+    public p1c(u1c u1cVar, byte b) {
+        this.a = b;
+        this.b = u1cVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        k2c k2cVar = this.a;
-        if (k2cVar.N) {
-            ij.g0(k2cVar, -k2cVar.a, null, k2cVar.e(), null, false, k2cVar.K, new bf1(this, (byte) 7), k2cVar.getResourceProvider());
-            return;
+    public final void run() {
+        byte b = this.a;
+        u1c u1cVar = this.b;
+        switch (b) {
+            case 0:
+                new io8((e) u1cVar, 11, false).show();
+                return;
+            default:
+                u1cVar.e.requestFocus();
+                hl.F3(u1cVar.e);
+                return;
         }
-        k2cVar.getMessagesController().k(k2cVar.a, k2cVar.getUserConfig().f(), null, k2cVar, false, new np4(k2cVar, (byte) 3), new j1c(k2cVar));
-        ep7.e().k(ep7.L4, new Object[0]);
-        k2cVar.R0(false);
     }
 }

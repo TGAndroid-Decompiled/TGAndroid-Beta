@@ -8,15 +8,15 @@ import android.view.ActionMode;
 import android.view.Menu;
 import android.view.MotionEvent;
 import org.telegram.ui.ActionBar.e;
-public final class u02 extends su3 {
+public final class u02 extends vu3 {
     public boolean W;
     public int a0;
     public int b0;
     public ValueAnimator c0;
     public final s12 d0;
 
-    public u02(s12 s12Var, Context context, f12 f12Var, kqb kqbVar) {
-        super(context, f12Var, null, 1, true, kqbVar);
+    public u02(s12 s12Var, Context context, f12 f12Var, trb trbVar) {
+        super(context, f12Var, null, 1, true, trbVar);
         this.d0 = s12Var;
     }
 
@@ -34,17 +34,17 @@ public final class u02 extends su3 {
     @Override
     public final void dispatchDraw(Canvas canvas) {
         if (this.W) {
-            hu3 editText = this.d0.B2.getEditText();
+            lu3 editText = this.d0.B2.getEditText();
             editText.setOffsetY(editText.getOffsetY() - ((this.b0 - editText.getScrollY()) + (this.a0 - editText.getMeasuredHeight())));
             ValueAnimator ofFloat = ValueAnimator.ofFloat(editText.getOffsetY(), 0.0f);
-            ofFloat.addUpdateListener(new kk(this, editText, (byte) 7));
+            ofFloat.addUpdateListener(new lk(this, editText, (byte) 7));
             ValueAnimator valueAnimator = this.c0;
             if (valueAnimator != null) {
                 valueAnimator.cancel();
             }
             this.c0 = ofFloat;
             ofFloat.setDuration(200L);
-            ofFloat.setInterpolator(t43.f);
+            ofFloat.setInterpolator(v43.f);
             ofFloat.start();
             this.W = false;
         }
@@ -59,12 +59,12 @@ public final class u02 extends su3 {
     @Override
     public final void f() {
         super.f();
-        x24 emojiView = getEmojiView();
+        a34 emojiView = getEmojiView();
         if (emojiView != null) {
             emojiView.x0 = false;
             emojiView.x2 = false;
             emojiView.setShouldDrawBackground(false);
-            emojiView.setBottomInset(gl.n);
+            emojiView.setBottomInset(hl.n);
         }
     }
 

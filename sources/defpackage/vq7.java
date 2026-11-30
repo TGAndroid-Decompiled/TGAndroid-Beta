@@ -1,22 +1,34 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
-public final class vq7 implements Runnable {
-    public final byte a;
-    public final dr7 b;
-    public final LongSparseIntArray c;
-    public final ArrayList d;
-
-    public vq7(dr7 dr7Var, LongSparseIntArray longSparseIntArray, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = dr7Var;
-        this.c = longSparseIntArray;
-        this.d = arrayList;
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vq7.run():void");
+import android.app.Notification;
+import android.app.PendingIntent;
+import androidx.core.graphics.drawable.IconCompat;
+public abstract class vq7 {
+    public static Notification.BubbleMetadata a(wq7 wq7Var) {
+        boolean z;
+        if (wq7Var == null) {
+            return null;
+        }
+        PendingIntent pendingIntent = wq7Var.a;
+        IconCompat iconCompat = wq7Var.b;
+        iconCompat.getClass();
+        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder(pendingIntent, fue.a(iconCompat, null));
+        Notification.BubbleMetadata.Builder deleteIntent = builder.setDeleteIntent(null);
+        boolean z2 = true;
+        if ((wq7Var.d & 1) != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        Notification.BubbleMetadata.Builder autoExpandBubble = deleteIntent.setAutoExpandBubble(z);
+        if ((wq7Var.d & 2) == 0) {
+            z2 = false;
+        }
+        autoExpandBubble.setSuppressNotification(z2);
+        int i = wq7Var.c;
+        if (i != 0) {
+            builder.setDesiredHeight(i);
+        }
+        return builder.build();
     }
 }

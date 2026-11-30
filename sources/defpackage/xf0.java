@@ -24,18 +24,18 @@ public class xf0 {
             byte[] bArr = uf0Var.g;
             if (charValue < bArr.length && bArr[charValue] != -1) {
                 z = false;
-                yye.h(z, "Padding character %s was already in alphabet", ch);
+                u0f.h(z, "Padding character %s was already in alphabet", ch);
                 this.b = ch;
             }
         }
         z = true;
-        yye.h(z, "Padding character %s was already in alphabet", ch);
+        u0f.h(z, "Padding character %s was already in alphabet", ch);
         this.b = ch;
     }
 
     public final void a(int i, int i2, StringBuilder sb, byte[] bArr) {
         boolean z;
-        yye.n(i, i + i2, bArr.length);
+        u0f.n(i, i + i2, bArr.length);
         uf0 uf0Var = this.a;
         int i3 = uf0Var.f;
         int i4 = uf0Var.d;
@@ -45,7 +45,7 @@ public class xf0 {
         } else {
             z = false;
         }
-        yye.f(z);
+        u0f.f(z);
         long j = 0;
         for (int i6 = 0; i6 < i2; i6++) {
             j = (j | (bArr[i + i6] & 255)) << 8;
@@ -66,7 +66,7 @@ public class xf0 {
 
     public void b(StringBuilder sb, byte[] bArr, int i) {
         int i2 = 0;
-        yye.n(0, i, bArr.length);
+        u0f.n(0, i, bArr.length);
         while (i2 < i) {
             uf0 uf0Var = this.a;
             a(i2, Math.min(uf0Var.f, i - i2), sb, bArr);

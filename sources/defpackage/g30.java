@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class g30 implements dt3 {
+public final class g30 implements ht3 {
     public int a;
 
     @Override

@@ -19,15 +19,15 @@ public final class v32 extends AnimatorListenerAdapter {
                 ((y32) w32Var.d).V.e();
                 return;
             default:
-                pl4 pl4Var = w32Var.b;
-                pl4Var.setAlpha(1.0f);
-                y99.w0(pl4Var);
-                ((y32) w32Var.d).Y.r.removeView(pl4Var);
+                ul4 ul4Var = w32Var.b;
+                ul4Var.setAlpha(1.0f);
+                fb9.w0(ul4Var);
+                ((y32) w32Var.d).Y.r.removeView(ul4Var);
                 return;
         }
     }
 
-    public v32(w32 w32Var, y99 y99Var) {
+    public v32(w32 w32Var, fb9 fb9Var) {
         this.b = w32Var;
     }
 }

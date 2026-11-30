@@ -9,7 +9,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
-public final class o22 extends k12 implements ap7 {
+public final class o22 extends k12 implements hq7 {
     public int E;
     public long F;
     public int G;
@@ -38,44 +38,6 @@ public final class o22 extends k12 implements ap7 {
     public long y;
 
     @Override
-    public final void A(int i, boolean z) {
-        boolean z2;
-        pw0 pw0Var = this.n;
-        ow0 ow0Var = this.K;
-        if (z) {
-            pw0Var.setViewPortByMeasureSuppressed(true);
-            float topActionBarOffsetY = ow0Var.getTopActionBarOffsetY() + (-ow0Var.getOffsetY());
-            if (ow0Var.getSwipeOffsetY() != topActionBarOffsetY) {
-                ow0Var.d(topActionBarOffsetY);
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            int Q = this.b.o3.Q() + i;
-            setMeasuredDimension(getMeasuredWidth(), i);
-            this.P = true;
-            ow0Var.setSwipeOffsetAnimationDisallowed(true);
-            if (!z2) {
-                ValueAnimator valueAnimator = this.r;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                    this.r = null;
-                }
-                if (pw0Var.getWebView() != null) {
-                    int scrollY = pw0Var.getWebView().getScrollY();
-                    int i2 = (Q - i) + scrollY;
-                    ValueAnimator duration = ValueAnimator.ofInt(scrollY, i2).setDuration(250L);
-                    this.r = duration;
-                    duration.setInterpolator(ib2.V);
-                    this.r.addUpdateListener(new e22(this, (byte) 1));
-                    this.r.addListener(new cn(this, i2, (byte) 4));
-                    this.r.start();
-                }
-            }
-        }
-    }
-
-    @Override
     public final void C(int r4, int r5) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.o22.C(int, int):void");
     }
@@ -83,11 +45,11 @@ public final class o22 extends k12 implements ap7 {
     @Override
     public final void H(k12 k12Var) {
         pw0 pw0Var = this.n;
-        CharSequence r = cec.r(ce7.s1(this.G).X1(Long.valueOf(this.w)));
+        CharSequence r = jfc.r(ef7.s1(this.G).X1(Long.valueOf(this.w)));
         try {
             TextPaint textPaint = new TextPaint();
-            textPaint.setTextSize(gl.M(20.0f));
-            r = yv3.m(r, textPaint.getFontMetricsInt(), false, null, 0);
+            textPaint.setTextSize(hl.M(20.0f));
+            r = bw3.m(r, textPaint.getFontMetricsInt(), false, null, 0);
         } catch (Exception unused) {
         }
         s12 s12Var = this.b;
@@ -102,7 +64,7 @@ public final class o22 extends k12 implements ap7 {
         }
         this.L.setVisibility(0);
         if (!pw0Var.S) {
-            gl.M3(s12Var.U2.getBackButton(), 2131231275);
+            hl.M3(s12Var.U2.getBackButton(), 2131231275);
         }
     }
 
@@ -112,7 +74,7 @@ public final class o22 extends k12 implements ap7 {
             P();
         }
         this.K.setSwipeOffsetAnimationDisallowed(false);
-        gl.d3(new d22(this, (byte) 0));
+        hl.d3(new d22(this, (byte) 0));
     }
 
     @Override
@@ -129,20 +91,20 @@ public final class o22 extends k12 implements ap7 {
     public final boolean O() {
         String str;
         if (this.T) {
-            TLRPC.User X1 = ce7.s1(this.G).X1(Long.valueOf(this.w));
+            TLRPC.User X1 = ef7.s1(this.G).X1(Long.valueOf(this.w));
             if (X1 != null) {
-                str = uv2.m(0, X1.first_name, X1.last_name);
+                str = wv2.m(0, X1.first_name, X1.last_name);
             } else {
                 str = null;
             }
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
-            hd hdVar = alertDialog$Builder.a;
-            hdVar.S = str;
-            hdVar.U = sc6.M0(2131752890, null);
-            alertDialog$Builder.j(sc6.M0(2131752889, null), new f22(this));
-            alertDialog$Builder.g(sc6.M0(2131752562, null), null);
-            hdVar.show();
-            nrb.X((TextView) hdVar.c(-1), pqb.q7, this.a);
+            id idVar = alertDialog$Builder.a;
+            idVar.S = str;
+            idVar.U = xd6.M0(2131752890, null);
+            alertDialog$Builder.j(xd6.M0(2131752889, null), new f22(this));
+            alertDialog$Builder.g(xd6.M0(2131752562, null), null);
+            idVar.show();
+            vsb.X((TextView) idVar.c(-1), xrb.q7, this.a);
             return false;
         }
         this.b.dismiss();
@@ -152,9 +114,9 @@ public final class o22 extends k12 implements ap7 {
     public final void P() {
         s12 s12Var = this.b;
         e eVar = s12Var.Z1;
-        if ((eVar instanceof cv1) && ((cv1) eVar).m1.Q() > gl.M(20.0f)) {
-            gl.u1(s12Var.Z1.getFragmentView());
-            gl.e3(new d22(this, (byte) 1), 250L);
+        if ((eVar instanceof cv1) && ((cv1) eVar).m1.Q() > hl.M(20.0f)) {
+            hl.u1(s12Var.Z1.getFragmentView());
+            hl.e3(new d22(this, (byte) 1), 250L);
             return;
         }
         s12Var.getWindow().setSoftInputMode(20);
@@ -165,14 +127,14 @@ public final class o22 extends k12 implements ap7 {
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         pw0 pw0Var = this.n;
-        if (i == ep7.z1) {
+        if (i == lq7.z1) {
             if (this.y == ((Long) objArr[0]).longValue()) {
                 pw0Var.f();
                 this.I = true;
                 this.b.dismiss();
             }
-        } else if (i == ep7.q4) {
-            pw0Var.n.b(pqb.v0(pqb.h5, this.a), 153);
+        } else if (i == lq7.q4) {
+            pw0Var.n.b(xrb.v0(xrb.h5, this.a), 153);
         }
     }
 
@@ -183,7 +145,7 @@ public final class o22 extends k12 implements ap7 {
 
     @Override
     public int getButtonsHideOffset() {
-        return gl.M(12.0f) + ((int) this.K.getTopActionBarOffsetY());
+        return hl.M(12.0f) + ((int) this.K.getTopActionBarOffsetY());
     }
 
     @Override
@@ -204,7 +166,7 @@ public final class o22 extends k12 implements ap7 {
 
     @Override
     public int getFirstOffset() {
-        return gl.M(56.0f) + getListTopPadding();
+        return hl.M(56.0f) + getListTopPadding();
     }
 
     @Override
@@ -250,18 +212,18 @@ public final class o22 extends k12 implements ap7 {
 
     @Override
     public final void p() {
-        ep7.f(this.G).n(this, ep7.z1);
-        ep7.e().n(this, ep7.q4);
-        r6 u = this.b.U2.u();
+        lq7.f(this.G).n(this, lq7.z1);
+        lq7.e().n(this, lq7.q4);
+        r6 t = this.b.U2.t();
         r7 r7Var = this.L;
         ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = r7Var.b;
         if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
             actionBarPopupWindow$ActionBarPopupWindowLayout.d();
         }
-        u.removeView(r7Var);
+        t.removeView(r7Var);
         this.n.f();
         this.U = true;
-        gl.r(this.V);
+        hl.r(this.V);
     }
 
     @Override
@@ -312,21 +274,21 @@ public final class o22 extends k12 implements ap7 {
     }
 
     @Override
-    public final void u() {
+    public final void t() {
         s12 s12Var = this.b;
         s12Var.w0(false);
         s12Var.getWindow().setSoftInputMode(48);
     }
 
     @Override
-    public final void v() {
+    public final void u() {
         this.L.setVisibility(8);
         this.Q = false;
         pw0 pw0Var = this.n;
         boolean z = pw0Var.S;
         s12 s12Var = this.b;
         if (!z) {
-            gl.M3(s12Var.U2.getBackButton(), 2131231246);
+            hl.M3(s12Var.U2.getBackButton(), 2131231246);
         }
         s12Var.U2.setBackground(null);
         if (pw0Var.U) {
@@ -336,7 +298,7 @@ public final class o22 extends k12 implements ap7 {
     }
 
     @Override
-    public final void x(int i) {
+    public final void w(int i) {
         i22 i22Var = this.J;
         pw0 pw0Var = this.n;
         if (i == -1) {
@@ -363,18 +325,18 @@ public final class o22 extends k12 implements ap7 {
             i22Var.setLoadProgress(0.0f);
             i22Var.setAlpha(1.0f);
             i22Var.setVisibility(0);
-            pw0Var.setBotUser(ce7.s1(this.G).X1(Long.valueOf(this.w)));
+            pw0Var.setBotUser(ef7.s1(this.G).X1(Long.valueOf(this.w)));
             pw0Var.p(this.G, this.w);
-            ep7.f(pw0Var.N).d(new bu0(pw0Var, (byte) 1));
+            lq7.f(pw0Var.N).d(new bu0(pw0Var, (byte) 1));
         } else if (i == 2131296497) {
-            ArrayList<TLRPC.TL_attachMenuBot> arrayList = ot6.d0(this.G).b.bots;
+            ArrayList<TLRPC.TL_attachMenuBot> arrayList = qu6.d0(this.G).b.bots;
             int size = arrayList.size();
             while (i2 < size) {
                 TLRPC.TL_attachMenuBot tL_attachMenuBot = arrayList.get(i2);
                 i2++;
                 TLRPC.TL_attachMenuBot tL_attachMenuBot2 = tL_attachMenuBot;
                 if (tL_attachMenuBot2.bot_id == this.w) {
-                    s12Var.g1(tL_attachMenuBot2, ce7.s1(this.G).X1(Long.valueOf(this.w)));
+                    s12Var.g1(tL_attachMenuBot2, ef7.s1(this.G).X1(Long.valueOf(this.w)));
                     return;
                 }
             }
@@ -383,19 +345,57 @@ public final class o22 extends k12 implements ap7 {
             pw0Var.Q = System.currentTimeMillis();
             pw0Var.v("settings_button_pressed", null);
         } else if (i == 2131296492) {
-            ot6.d0(this.G).z0(this.w, ot6.f2 ? 1 : 0, null);
+            qu6.d0(this.G).z0(this.w, qu6.f2 ? 1 : 0, null);
         } else if (i == 2131296512) {
-            n01.u(getContext(), sc6.M0(2131752866, null));
+            n01.u(getContext(), xd6.M0(2131752866, null));
         } else if (i == 2131296507) {
-            xd9.F0(this.G, getContext(), new e31(p11.a(getContext()), this.a), this.w);
+            ef9.F0(this.G, getContext(), new e31(p11.a(getContext()), this.a), this.w);
         }
     }
 
     @Override
-    public final void z() {
+    public final void y() {
         this.P = false;
         this.K.setSwipeOffsetAnimationDisallowed(false);
         this.n.setViewPortByMeasureSuppressed(false);
         requestLayout();
+    }
+
+    @Override
+    public final void z(int i, boolean z) {
+        boolean z2;
+        pw0 pw0Var = this.n;
+        ow0 ow0Var = this.K;
+        if (z) {
+            pw0Var.setViewPortByMeasureSuppressed(true);
+            float topActionBarOffsetY = ow0Var.getTopActionBarOffsetY() + (-ow0Var.getOffsetY());
+            if (ow0Var.getSwipeOffsetY() != topActionBarOffsetY) {
+                ow0Var.d(topActionBarOffsetY);
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            int Q = this.b.o3.Q() + i;
+            setMeasuredDimension(getMeasuredWidth(), i);
+            this.P = true;
+            ow0Var.setSwipeOffsetAnimationDisallowed(true);
+            if (!z2) {
+                ValueAnimator valueAnimator = this.r;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    this.r = null;
+                }
+                if (pw0Var.getWebView() != null) {
+                    int scrollY = pw0Var.getWebView().getScrollY();
+                    int i2 = (Q - i) + scrollY;
+                    ValueAnimator duration = ValueAnimator.ofInt(scrollY, i2).setDuration(250L);
+                    this.r = duration;
+                    duration.setInterpolator(jb2.V);
+                    this.r.addUpdateListener(new e22(this, (byte) 1));
+                    this.r.addListener(new dn(this, i2, (byte) 4));
+                    this.r.start();
+                }
+            }
+        }
     }
 }

@@ -2,82 +2,83 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-import android.widget.FrameLayout;
-public abstract class oa5 extends FrameLayout {
-    public int a;
-    public qc5 b;
-    public hb5 c;
-    public ed2 d;
-    public boolean e;
-    public final boolean f;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class oa5 extends LinearLayout {
+    public final byte a = 1;
+    public final LinearLayout b;
+    public final LinearLayout c;
 
-    public oa5(Context context, boolean z) {
+    public oa5(Context context) {
         super(context);
-        this.f = z;
+        setOrientation(0);
+        setGravity(17);
+        setPadding(hl.M(3.0f), hl.M(3.0f), hl.M(3.0f), hl.M(3.0f));
+        LinearLayout a = a(2131232339, xd6.M0(2131745990, null));
+        this.c = a;
+        addView(a, rwe.o(-2, -1));
+        LinearLayout a2 = a(2131231735, xd6.M0(2131751292, null));
+        this.b = a2;
+        addView(a2, rwe.o(-2, -1));
     }
 
-    public float getItemHeight() {
-        int measuredHeight;
-        qc5 qc5Var = this.b;
-        if (qc5Var != null) {
-            measuredHeight = qc5Var.F();
-        } else {
-            measuredHeight = getMeasuredHeight();
-        }
-        return measuredHeight;
-    }
-
-    public ed2 getParticipant() {
-        return this.d;
-    }
-
-    public hb5 getRenderer() {
-        return this.c;
-    }
-
-    @Override
-    public void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e = true;
-    }
-
-    @Override
-    public void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.e = false;
+    public final LinearLayout a(int i, String str) {
+        Context context = getContext();
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        linearLayout.setGravity(17);
+        linearLayout.setPadding(hl.M(25.0f), hl.M(7.0f), hl.M(25.0f), hl.M(7.0f));
+        linearLayout.addView(se4.k(context, i), rwe.k(0.0f, 0.0f, 8.0f, 0.0f, 24, 24));
+        TextView textView = new TextView(context);
+        textView.setGravity(16);
+        textView.setText(str);
+        textView.setTextSize(2, 14.0f);
+        textView.setSingleLine(true);
+        textView.setTextColor(-1);
+        linearLayout.addView(textView, rwe.o(-2, -2));
+        c3f.a(linearLayout);
+        return linearLayout;
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        float f;
-        int i3;
-        float f2;
-        if (this.f) {
-            ((View) getParent()).getMeasuredWidth();
-            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.F(), 1073741824));
-            return;
+        byte b = this.a;
+        LinearLayout linearLayout = this.c;
+        LinearLayout linearLayout2 = this.b;
+        switch (b) {
+            case 0:
+                linearLayout2.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), Integer.MIN_VALUE), 0);
+                if (linearLayout != null) {
+                    linearLayout.measure(View.MeasureSpec.makeMeasureSpec(linearLayout2.getMeasuredWidth(), 1073741824), 0);
+                    setMeasuredDimension(linearLayout2.getMeasuredWidth(), linearLayout.getMeasuredHeight() + linearLayout2.getMeasuredHeight());
+                    return;
+                }
+                setMeasuredDimension(linearLayout2.getMeasuredWidth(), linearLayout2.getMeasuredHeight());
+                return;
+            default:
+                ViewGroup.LayoutParams layoutParams = linearLayout2.getLayoutParams();
+                ViewGroup.LayoutParams layoutParams2 = linearLayout2.getLayoutParams();
+                int size = View.MeasureSpec.getSize(i);
+                int size2 = View.MeasureSpec.getSize(i2);
+                int paddingRight = getPaddingRight() + getPaddingLeft();
+                int paddingTop = getPaddingTop();
+                int max = Math.max(0, size - paddingRight);
+                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, size2 - (getPaddingBottom() + paddingTop)), 1073741824);
+                int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(max, Integer.MIN_VALUE);
+                linearLayout2.measure(makeMeasureSpec2, makeMeasureSpec);
+                linearLayout.measure(makeMeasureSpec2, makeMeasureSpec);
+                int min = Math.min(Math.max(linearLayout2.getMeasuredWidth(), linearLayout.getMeasuredWidth()), max / 2);
+                layoutParams2.width = min;
+                layoutParams.width = min;
+                super.onMeasure(i, i2);
+                return;
         }
-        if (ha5.u5) {
-            f = 3.0f;
-        } else {
-            f = 2.0f;
-        }
-        int M = gl.q.x - (gl.M(14.0f) << 1);
-        if (ha5.u5) {
-            i3 = -gl.M(90.0f);
-        } else {
-            i3 = 0;
-        }
-        float f3 = M + i3;
-        if (ha5.v5) {
-            f2 = f3 / 2.0f;
-        } else {
-            f2 = f3 / f;
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (f2 + gl.M(4.0f)), 1073741824));
     }
 
-    public void setRenderer(hb5 hb5Var) {
-        this.c = hb5Var;
+    public oa5(Context context, LinearLayout linearLayout, LinearLayout linearLayout2) {
+        super(context);
+        this.b = linearLayout;
+        this.c = linearLayout2;
     }
 }

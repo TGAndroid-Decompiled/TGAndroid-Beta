@@ -59,7 +59,7 @@ public final class vr0 implements SensorEventListener {
         wr0 wr0Var = this.e;
         oz ozVar = wr0Var.s;
         if (ozVar != null) {
-            gl.r(ozVar);
+            hl.r(ozVar);
             wr0Var.s = null;
         }
         if (!wr0Var.l && wr0Var.k != null) {
@@ -68,7 +68,7 @@ public final class vr0 implements SensorEventListener {
             if (currentTimeMillis < j) {
                 oz ozVar2 = new oz(this, (byte) 28);
                 wr0Var.s = ozVar2;
-                gl.e3(ozVar2, j - currentTimeMillis);
+                hl.e3(ozVar2, j - currentTimeMillis);
                 return;
             }
             if (sensorEvent.sensor.getType() == 15) {

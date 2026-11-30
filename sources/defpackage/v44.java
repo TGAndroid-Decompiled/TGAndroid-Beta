@@ -1,44 +1,90 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.AbstractMap;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_ephemeral;
-public final class v44 extends u44 {
-    public final void b(int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, int i2) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            TLRPC.TL_message b = x44.b((TL_ephemeral.EphemeralMessage) obj);
-            int i4 = i;
-            ConcurrentHashMap concurrentHashMap3 = concurrentHashMap;
-            ConcurrentHashMap concurrentHashMap4 = concurrentHashMap2;
-            y57 y57Var = new y57(i4, (TLRPC.Message) b, (AbstractMap) concurrentHashMap3, (AbstractMap) concurrentHashMap4, true, true);
-            long B0 = y57.B0(b);
-            if (i2 != 0) {
-                b.edit_date = i2;
-                b.flags |= 32768;
+import java.io.Serializable;
+public final class v44 extends z2 implements u44, Serializable {
+    public final Enum[] a;
+
+    public v44(Enum[] enumArr) {
+        enumArr.getClass();
+        this.a = enumArr;
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        Enum r2;
+        if (obj instanceof Enum) {
+            Enum r3 = (Enum) obj;
+            int ordinal = r3.ordinal();
+            Enum[] enumArr = this.a;
+            enumArr.getClass();
+            if (ordinal >= 0 && ordinal < enumArr.length) {
+                r2 = enumArr[ordinal];
+            } else {
+                r2 = null;
             }
-            ej6 ej6Var = this.b;
-            TLRPC.TL_messages_messages tL_messages_messages = (TLRPC.TL_messages_messages) ej6Var.f(B0);
-            if (tL_messages_messages == null) {
-                tL_messages_messages = new TLRPC.TL_messages_messages();
-                ej6Var.k(B0, tL_messages_messages);
+            if (r2 == r3) {
+                return true;
             }
-            tL_messages_messages.messages.add(b);
-            ej6 ej6Var2 = this.c;
-            ArrayList arrayList2 = (ArrayList) ej6Var2.f(B0);
-            if (arrayList2 == null) {
-                arrayList2 = me4.s(ej6Var2, B0);
-            }
-            arrayList2.add(y57Var);
-            i = i4;
-            concurrentHashMap = concurrentHashMap3;
-            concurrentHashMap2 = concurrentHashMap4;
+            return false;
         }
+        return false;
+    }
+
+    @Override
+    public final Object get(int i) {
+        Enum[] enumArr = this.a;
+        int length = enumArr.length;
+        if (i >= 0 && i < length) {
+            return enumArr[i];
+        }
+        js3.g(b00.h(i, length, "index: ", ", size: "));
+        return null;
+    }
+
+    @Override
+    public final int h() {
+        return this.a.length;
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        Enum r3;
+        if (!(obj instanceof Enum)) {
+            return -1;
+        }
+        Enum r4 = (Enum) obj;
+        int ordinal = r4.ordinal();
+        Enum[] enumArr = this.a;
+        enumArr.getClass();
+        if (ordinal >= 0 && ordinal < enumArr.length) {
+            r3 = enumArr[ordinal];
+        } else {
+            r3 = null;
+        }
+        if (r3 != r4) {
+            return -1;
+        }
+        return ordinal;
+    }
+
+    @Override
+    public final int lastIndexOf(Object obj) {
+        Enum r3;
+        if (!(obj instanceof Enum)) {
+            return -1;
+        }
+        Enum r4 = (Enum) obj;
+        int ordinal = r4.ordinal();
+        Enum[] enumArr = this.a;
+        enumArr.getClass();
+        if (ordinal >= 0 && ordinal < enumArr.length) {
+            r3 = enumArr[ordinal];
+        } else {
+            r3 = null;
+        }
+        if (r3 != r4) {
+            return -1;
+        }
+        return ordinal;
     }
 }

@@ -2,7 +2,7 @@ package defpackage;
 
 import android.app.Activity;
 import org.telegram.ui.Components.NumberTextView;
-public final class bv1 extends qoa {
+public final class bv1 extends xpa {
     public boolean N0;
     public final cv1 O0;
 
@@ -16,7 +16,7 @@ public final class bv1 extends qoa {
     public final void d(int i) {
         super.d(i);
         if (this.N0 && getVisibility() == 0) {
-            int M = gl.M(4.0f) + getTextWidth();
+            int M = hl.M(4.0f) + getTextWidth();
             cv1 cv1Var = this.O0;
             cv1Var.V2 = M;
             NumberTextView numberTextView = cv1Var.U2;

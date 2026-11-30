@@ -24,10 +24,10 @@ public final class to1 implements Runnable {
         cv1 cv1Var = this.b;
         switch (b) {
             case 0:
-                cv1Var.k9(tL_attachMenuBot, tL_error, user);
+                cv1Var.j9(tL_attachMenuBot, tL_error, user);
                 return;
             default:
-                cv1Var.i9(tL_attachMenuBot, tL_error, user);
+                cv1Var.h9(tL_attachMenuBot, tL_error, user);
                 return;
         }
     }

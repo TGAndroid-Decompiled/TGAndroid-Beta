@@ -12,15 +12,15 @@ public abstract class to {
         }
     }
 
-    public static uc6 b(Configuration configuration) {
-        return uc6.b(configuration.getLocales().toLanguageTags());
+    public static zd6 b(Configuration configuration) {
+        return zd6.b(configuration.getLocales().toLanguageTags());
     }
 
-    public static void c(uc6 uc6Var) {
-        LocaleList.setDefault(LocaleList.forLanguageTags(uc6Var.a.a()));
+    public static void c(zd6 zd6Var) {
+        LocaleList.setDefault(LocaleList.forLanguageTags(zd6Var.a.a()));
     }
 
-    public static void d(Configuration configuration, uc6 uc6Var) {
-        configuration.setLocales(LocaleList.forLanguageTags(uc6Var.a.a()));
+    public static void d(Configuration configuration, zd6 zd6Var) {
+        configuration.setLocales(LocaleList.forLanguageTags(zd6Var.a.a()));
     }
 }

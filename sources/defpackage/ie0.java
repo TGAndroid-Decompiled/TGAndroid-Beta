@@ -7,117 +7,117 @@ import android.view.MotionEvent;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.ui.Wallet.c;
-public final class ie0 extends LinearLayout implements ap7 {
+public final class ie0 extends LinearLayout implements hq7 {
     public final int a;
-    public final kqb b;
+    public final trb b;
     public final TextView c;
-    public final s76 d;
-    public oj e;
-    public final fn2[] f;
+    public final v86 d;
+    public pj e;
+    public final gn2[] f;
     public boolean h;
     public boolean n;
 
-    public ie0(Context context, int i, oj ojVar, kqb kqbVar) {
+    public ie0(Context context, int i, pj pjVar, trb trbVar) {
         super(context);
-        this.f = new fn2[1];
+        this.f = new gn2[1];
         this.a = i;
-        this.b = kqbVar;
-        this.e = ojVar;
+        this.b = trbVar;
+        this.e = pjVar;
         setOrientation(1);
-        setPadding(gl.M(18.0f), gl.M(9.0f), gl.M(18.0f), gl.M(9.0f));
-        int M = gl.M(24.0f);
-        int i2 = pqb.wj;
-        Drawable b0 = pqb.b0(M, pqb.v0(i2, kqbVar));
-        jrb M2 = nrb.M(i2);
+        setPadding(hl.M(18.0f), hl.M(9.0f), hl.M(18.0f), hl.M(9.0f));
+        int M = hl.M(24.0f);
+        int i2 = xrb.wj;
+        Drawable b0 = xrb.b0(M, xrb.v0(i2, trbVar));
+        rsb M2 = vsb.M(i2);
         setBackground(b0);
-        nrb.j(this, b0, M2, null, kqbVar);
+        vsb.j(this, b0, M2, null, trbVar);
         TextView textView = new TextView(context);
         this.c = textView;
         textView.setTextSize(1, 13.0f);
-        nrb.X(textView, pqb.yj, kqbVar);
+        vsb.X(textView, xrb.yj, trbVar);
         textView.setGravity(17);
-        addView(textView, que.q(-2, -2, 0.0f, 17, 0, 0, 0, 0));
-        s76 s76Var = new s76(context, kqbVar);
-        this.d = s76Var;
-        s76Var.setTextSize(1, 12.0f);
-        s76Var.setText(gl.F2(gl.O2(sc6.M0(2131750066, null), -1, 0, new he0(context, kqbVar, (byte) 0), null), true, gl.M(2.6666667f), gl.M(1.0f)));
-        s76Var.setGravity(17);
-        addView(s76Var, que.q(-2, -2, 0.0f, 17, 0, 1, 0, 0));
+        addView(textView, rwe.q(-2, -2, 0.0f, 17, 0, 0, 0, 0));
+        v86 v86Var = new v86(context, trbVar);
+        this.d = v86Var;
+        v86Var.setTextSize(1, 12.0f);
+        v86Var.setText(hl.F2(hl.O2(xd6.M0(2131750066, null), -1, 0, new he0(context, trbVar, (byte) 0), null), true, hl.M(2.6666667f), hl.M(1.0f)));
+        v86Var.setGravity(17);
+        addView(v86Var, rwe.q(-2, -2, 0.0f, 17, 0, 1, 0, 0));
         b();
     }
 
     public final void a() {
         this.h = true;
-        this.e = oj.b;
-        setPadding(gl.M(14.0f), gl.M(7.0f), gl.M(12.0f), gl.M(7.0f));
-        int M = gl.M(18.0f);
-        int i = pqb.h5;
-        kqb kqbVar = this.b;
-        ShapeDrawable b0 = pqb.b0(M, pqb.v0(i, kqbVar));
-        jrb M2 = nrb.M(i);
+        this.e = pj.b;
+        setPadding(hl.M(14.0f), hl.M(7.0f), hl.M(12.0f), hl.M(7.0f));
+        int M = hl.M(18.0f);
+        int i = xrb.h5;
+        trb trbVar = this.b;
+        ShapeDrawable b0 = xrb.b0(M, xrb.v0(i, trbVar));
+        rsb M2 = vsb.M(i);
         setBackground(b0);
-        nrb.j(this, b0, M2, null, kqbVar);
-        setElevation(gl.M(2.0f));
-        int i2 = pqb.G6;
+        vsb.j(this, b0, M2, null, trbVar);
+        setElevation(hl.M(2.0f));
+        int i2 = xrb.G6;
         TextView textView = this.c;
-        nrb.X(textView, i2, kqbVar);
+        vsb.X(textView, i2, trbVar);
         textView.setTextSize(1, 14.0f);
         this.d.setVisibility(8);
         int i3 = this.a;
-        if (c.C(i3).z() == 0) {
-            c.C(i3).J();
+        if (c.D(i3).A() == 0) {
+            c.D(i3).M();
         }
         b();
     }
 
     public final void b() {
-        nj j;
+        oj j;
         String b;
-        oj ojVar = oj.b;
-        if (!this.h && (!this.n || this.e != ojVar)) {
-            j = wza.u(this.a, this.e).p();
+        pj pjVar = pj.b;
+        if (!this.h && (!this.n || this.e != pjVar)) {
+            j = e1b.u(this.a, this.e).p();
         } else {
-            j = nj.j(c.C(this.a).z(), ojVar);
+            j = oj.j(c.D(this.a).A(), pjVar);
         }
         if (this.h) {
-            this.c.setText(gl.F2(b2b.a1(true, sc6.a0(null, null, 2131749563, "⭐️ ".concat(j.o(2).d())), 0.85f, this.f), true, gl.M(2.0f), gl.M(0.5f)));
+            this.c.setText(hl.F2(h3b.a1(true, xd6.a0(null, null, 2131749563, "⭐️ ".concat(j.o(2).d())), 0.85f, this.f), true, hl.M(2.0f), hl.M(0.5f)));
             return;
         }
-        oj ojVar2 = this.e;
-        if (ojVar2 == oj.a) {
-            this.c.setText(b2b.a1(false, sc6.a0(null, null, 2131750067, sc6.E(j.a(), ',')), 0.6f, null));
-            s76 s76Var = this.d;
-            int i = pqb.xj;
-            nrb.X(s76Var, i, this.b);
-            nrb.G(this.d, i, this.b);
-            this.d.setText(gl.F2(gl.O2(sc6.M0(2131750066, null), -1, 0, new oz(this, (byte) 7), null), true, gl.M(2.6666667f), gl.M(1.0f)));
-        } else if (ojVar2 == ojVar) {
+        pj pjVar2 = this.e;
+        if (pjVar2 == pj.a) {
+            this.c.setText(h3b.a1(false, xd6.a0(null, null, 2131750067, xd6.E(j.a(), ',')), 0.6f, null));
+            v86 v86Var = this.d;
+            int i = xrb.xj;
+            vsb.X(v86Var, i, this.b);
+            vsb.G(this.d, i, this.b);
+            this.d.setText(hl.F2(hl.O2(xd6.M0(2131750066, null), -1, 0, new oz(this, (byte) 7), null), true, hl.M(2.6666667f), hl.M(1.0f)));
+        } else if (pjVar2 == pjVar) {
             TextView textView = this.c;
             if (this.n) {
                 b = j.o(2).d();
             } else {
                 b = j.b();
             }
-            textView.setText(b2b.a1(true, gl.T2(sc6.a0(null, null, 2131750065, b)), 0.6f, this.f));
-            this.f[0].a(pqb.xj);
+            textView.setText(h3b.a1(true, hl.T2(xd6.a0(null, null, 2131750065, b)), 0.6f, this.f));
+            this.f[0].a(xrb.xj);
             StringBuilder sb = new StringBuilder(10);
             sb.append('~');
             di0.h();
-            sb.append(di0.f("USD", 2, (long) (j.c() * ce7.s1(this.a).l4.k.i * 100.0d), false));
-            s76 s76Var2 = this.d;
-            int i2 = pqb.yj;
-            int i3 = pqb.wj;
-            mrb mrbVar = nrb.a;
-            nrb.m(s76Var2, i2, i3, 3, 0.33f, this.b);
-            nrb.n(this.d, 2, i2, i3, 3, 0.33f, this.b);
+            sb.append(di0.f("USD", 2, (long) (j.c() * ef7.s1(this.a).l4.k.i * 100.0d), false));
+            v86 v86Var2 = this.d;
+            int i2 = xrb.yj;
+            int i3 = xrb.wj;
+            usb usbVar = vsb.a;
+            vsb.m(v86Var2, i2, i3, 3, 0.33f, this.b);
+            vsb.n(this.d, 2, i2, i3, 3, 0.33f, this.b);
             this.d.setText(sb);
         }
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i != ep7.A3) {
-            if (i == ep7.d4) {
+        if (i != lq7.z3) {
+            if (i == lq7.c4) {
                 if (!this.h && !this.n) {
                     return;
                 }
@@ -141,21 +141,21 @@ public final class ie0 extends LinearLayout implements ap7 {
         super.onAttachedToWindow();
         b();
         int i = this.a;
-        ep7.f(i).b(this, ep7.A3);
-        ep7.f(i).b(this, ep7.E3);
-        ep7.f(i).b(this, ep7.d4);
+        lq7.f(i).b(this, lq7.z3);
+        lq7.f(i).b(this, lq7.D3);
+        lq7.f(i).b(this, lq7.c4);
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         int i = this.a;
-        ep7.f(i).n(this, ep7.A3);
-        ep7.f(i).n(this, ep7.E3);
-        ep7.f(i).n(this, ep7.d4);
+        lq7.f(i).n(this, lq7.z3);
+        lq7.f(i).n(this, lq7.D3);
+        lq7.f(i).n(this, lq7.c4);
     }
 
-    public ie0(int i, kqb kqbVar, Context context) {
-        this(context, i, oj.a, kqbVar);
+    public ie0(int i, trb trbVar, Context context) {
+        this(context, i, pj.a, trbVar);
     }
 }

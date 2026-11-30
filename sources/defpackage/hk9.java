@@ -1,144 +1,88 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
-public final class hk9 implements po9 {
-    public final xk9 a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.KeyEvent;
+public final class hk9 extends rqa {
+    public boolean m0;
+    public final Paint n0;
+    private final Path o0;
+    public final RectF p0;
+    public final nk9 q0;
 
-    public hk9(xk9 xk9Var) {
-        this.a = xk9Var;
+    public hk9(nk9 nk9Var, Context context) {
+        super(context, null);
+        this.q0 = nk9Var;
+        this.n0 = new Paint(1);
+        this.o0 = new Path();
+        this.p0 = new RectF();
     }
 
-    public final int a(mk0 mk0Var) {
-        float f;
-        int i;
-        ArrayList arrayList = this.a.t3;
-        int indexOf = arrayList.indexOf(mk0Var);
-        if (indexOf >= 0 && (i = indexOf + 1) < arrayList.size() && ((mk0) arrayList.get(i)).c > 0) {
-            f = 5.0f;
-        } else {
-            f = 11.0f;
-        }
-        return gl.M(f);
-    }
-
-    public final int b(mk0 mk0Var) {
-        float f;
-        ArrayList arrayList = this.a.t3;
-        int indexOf = arrayList.indexOf(mk0Var);
-        if (indexOf > 0 && ((mk0) arrayList.get(indexOf - 1)).c > 0) {
-            f = 2.0f;
-        } else {
-            f = 8.0f;
-        }
-        return gl.M(f);
-    }
-
-    public final void c(mk0 mk0Var, int i) {
-        xk9 xk9Var = this.a;
-        vk9 vk9Var = xk9Var.p3;
-        if (i == 7) {
-            xk9Var.X4(mk0Var, new TL_iv.pageBlockButtonRow(), 0, 0, false, false);
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        nk9 nk9Var = this.q0;
+        Rect rect = nk9Var.x;
+        int p1 = xrb.p1(nk9Var.J, nk9Var.getThemedColor(xrb.d6));
+        Paint paint = this.n0;
+        paint.setColor(p1);
+        if (nk9Var.F && nk9Var.y != null) {
+            RectF rectF = this.p0;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            rectF.inset(-hl.M(7.0f), -hl.M(7.0f));
+            float S1 = hl.S1(hl.O(22.0f), 0.0f, nk9Var.J);
+            hl.W1(nk9Var.J, nk9Var.E, rectF, rectF);
+            rect.set(nk9Var.y.getBounds());
+            nk9Var.y.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+            nk9Var.y.s(S1);
+            nk9Var.y.setAlpha((int) ((1.0f - nk9Var.J) * 255.0f));
+            nk9Var.y.draw(canvas);
+            nk9Var.y.setBounds(rect);
+            rectF.inset(hl.M(7.0f), hl.M(7.0f));
+            canvas.drawRoundRect(rectF, S1, S1, paint);
+            if (nk9Var.w != null) {
+                canvas.save();
+                canvas.translate(hl.V1(nk9Var.J, nk9Var.H[0], nk9Var.I[0]), hl.V1(nk9Var.J, nk9Var.H[1], nk9Var.I[1]));
+                canvas.saveLayerAlpha(0.0f, 0.0f, nk9Var.w.getWidth(), nk9Var.w.getHeight(), (int) ((1.0f - nk9Var.J) * 255.0f), 31);
+                nk9Var.w.draw(canvas);
+                canvas.restore();
+                canvas.restore();
+                canvas.save();
+                canvas.translate(hl.S1(rectF.right, (nk9Var.z0.getX() + (nk9Var.b0.getX() + (nk9Var.a0.getX() + nk9Var.Z.getX()))) + nk9Var.z0.getWidth(), nk9Var.J) - nk9Var.w.p2.getWidth(), hl.S1(rectF.bottom, (nk9Var.z0.getY() + (nk9Var.b0.getY() + (nk9Var.a0.getY() + nk9Var.Z.getY()))) + nk9Var.z0.getHeight(), nk9Var.J) - nk9Var.w.p2.getHeight());
+                canvas.saveLayerAlpha(-hl.M(6.0f), -hl.M(6.0f), nk9Var.w.p2.getWidth(), nk9Var.w.p2.getHeight(), (int) ((1.0f - nk9Var.J) * 255.0f), 31);
+                nk9Var.w.p2.draw(canvas);
+                canvas.restore();
+                canvas.restore();
+            }
+            canvas.save();
+            super.dispatchDraw(canvas);
+            canvas.restore();
             return;
         }
-        xk9Var.j4 = null;
-        xk9Var.k4 = mk0Var;
-        kj9 kj9Var = xk9Var.R3;
-        if (kj9Var != null) {
-            kj9Var.d();
-        }
-        if (mk0Var != null) {
-            so9.c(mk0Var.b, "");
-            View F1 = xk9Var.F1(mk0Var);
-            if (F1 instanceof so9) {
-                ((so9) F1).getEditText().setTextSilently("");
-            }
-        }
-        kj9 kj9Var2 = xk9Var.R3;
-        if (kj9Var2 != null) {
-            kj9Var2.h();
-        }
-        switch (i) {
-            case 1:
-                vk9Var.d(3);
-                return;
-            case 2:
-                vk9Var.d(6);
-                return;
-            case 3:
-                b82.W(xk9Var.getContext(), "", new ak9(xk9Var, (byte) 0), xk9Var.o3);
-                return;
-            case 4:
-            case 5:
-                vk9Var.d(1);
-                return;
-            case 6:
-                xk9Var.s3();
-                return;
-            default:
-                return;
-        }
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+        super.dispatchDraw(canvas);
     }
 
-    public final void d(mk0 mk0Var, TL_iv.PageBlock pageBlock, int i, int i2, boolean z, boolean z2) {
-        boolean z3;
-        boolean z4 = pageBlock instanceof TL_iv.pageBlockBlockquote;
-        xk9 xk9Var = this.a;
-        if (z4) {
-            if (mk0Var == null) {
-                mk0Var = xk9Var.d5();
+    @Override
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        int action = keyEvent.getAction();
+        nk9 nk9Var = this.q0;
+        if (action == 0 && keyEvent.getKeyCode() == 47 && keyEvent.isCtrlPressed()) {
+            if (nk9Var.r0()) {
+                ls2.u(null, 2131745722, new e31(nk9Var.Y, nk9Var.getResourceProvider()), 2131623990, 36);
+                return true;
             }
-            if (mk0Var != null) {
-                ArrayList arrayList = mk0Var.k;
-                if (xk9Var.t3.indexOf(mk0Var) >= 0 && !xk9.w3(mk0Var) && !mk0Var.i) {
-                    kj9 kj9Var = xk9Var.R3;
-                    if (kj9Var != null) {
-                        kj9Var.d();
-                    }
-                    if (arrayList.isEmpty() && !so9.n(mk0Var.b)) {
-                        z3 = true;
-                    } else {
-                        z3 = false;
-                    }
-                    if (z3) {
-                        TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
-                        pageblockblockquote.caption = new TL_iv.textEmpty();
-                        mk0Var.b = pageblockblockquote;
-                    } else {
-                        if (so9.n(mk0Var.b)) {
-                            long a = wh9.a();
-                            TL_iv.RichText h = so9.h(mk0Var.b);
-                            if (h != null && !(h instanceof TL_iv.textEmpty)) {
-                                xk9Var.u3.put(Long.valueOf(a), h);
-                            }
-                            arrayList.add(Long.valueOf(a));
-                        }
-                        mk0Var.b = new TL_iv.pageBlockParagraph();
-                        arrayList.add(Long.valueOf(wh9.a()));
-                    }
-                    xk9Var.w4();
-                    if (z3 && (xk9Var.findFocus() instanceof mi9)) {
-                        xk9Var.W1();
-                        kj9 kj9Var2 = xk9Var.R3;
-                        if (kj9Var2 != null) {
-                            kj9Var2.h();
-                        }
-                        xk9Var.c3(mk0Var);
-                        return;
-                    }
-                    xk9Var.g3.O(false);
-                    kj9 kj9Var3 = xk9Var.R3;
-                    if (kj9Var3 != null) {
-                        kj9Var3.h();
-                    }
-                    xk9Var.post(new bk9(xk9Var, mk0Var, (byte) 5));
-                    return;
-                }
-                return;
-            }
-            return;
+        } else if (!nk9Var.Q.g3(keyEvent)) {
+            return super.dispatchKeyEvent(keyEvent);
         }
-        xk9Var.X4(mk0Var, pageBlock, i, i2, z, z2);
+        return true;
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(android.view.MotionEvent r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hk9.dispatchTouchEvent(android.view.MotionEvent):boolean");
     }
 }

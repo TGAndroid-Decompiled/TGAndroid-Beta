@@ -1,13 +1,13 @@
 package defpackage;
-
-import sun.misc.Unsafe;
 public abstract class q8f {
-    public static boolean a(Unsafe unsafe, ord ordVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(ordVar, j, obj, obj2)) {
-            if (unsafe.getObject(ordVar, j) != obj && unsafe.getObject(ordVar, j) != obj) {
-                return false;
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                StringBuilder sb = new StringBuilder(String.valueOf(i2).length() + 9);
+                sb.append("at index ");
+                sb.append(i2);
+                throw new NullPointerException(sb.toString());
             }
         }
-        return true;
     }
 }

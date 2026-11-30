@@ -1,46 +1,44 @@
 package defpackage;
-public final class ked extends qed {
-    public final transient int r;
-    public final transient int s;
-    public final qed w;
 
-    public ked(qed qedVar, int i, int i2) {
+import java.util.Iterator;
+import java.util.Map;
+public final class ked extends oqf {
+    public final transient ngd h;
+    public final transient Object[] n;
+    public final transient boolean r;
+
+    public ked(ngd ngdVar, Object[] objArr) {
         super((byte) 3);
-        this.w = qedVar;
-        this.r = i;
-        this.s = i2;
+        this.h = ngdVar;
+        this.n = objArr;
+        this.r = true;
     }
 
     @Override
-    public final Object get(int i) {
-        sbf.a(i, this.s);
-        return this.w.get(i + this.r);
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public final Object[] r() {
-        return this.w.r();
+    public final int h(Object[] objArr) {
+        return l().h(objArr);
     }
 
     @Override
-    public final int s() {
-        return this.w.s() + this.r;
+    public final Iterator iterator() {
+        return l().listIterator(0);
     }
 
     @Override
     public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final int t() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override
-    public final qed subList(int i, int i2) {
-        sbf.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+        return this.r ? 1 : 0;
     }
 }

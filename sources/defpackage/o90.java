@@ -1,34 +1,34 @@
 package defpackage;
 
 import android.content.Context;
-public final class o90 extends j23 {
+public final class o90 extends k23 {
     public final Context a;
-    public final xj2 b;
-    public final xj2 c;
+    public final yj2 b;
+    public final yj2 c;
     public final String d;
 
-    public o90(Context context, xj2 xj2Var, xj2 xj2Var2, String str) {
+    public o90(Context context, yj2 yj2Var, yj2 yj2Var2, String str) {
         if (context != null) {
             this.a = context;
-            if (xj2Var != null) {
-                this.b = xj2Var;
-                if (xj2Var2 != null) {
-                    this.c = xj2Var2;
+            if (yj2Var != null) {
+                this.b = yj2Var;
+                if (yj2Var2 != null) {
+                    this.c = yj2Var2;
                     if (str != null) {
                         this.d = str;
                         return;
                     } else {
-                        m6d.h("Null backendName");
+                        p4d.j("Null backendName");
                         throw null;
                     }
                 }
-                m6d.h("Null monotonicClock");
+                p4d.j("Null monotonicClock");
                 throw null;
             }
-            m6d.h("Null wallClock");
+            p4d.j("Null wallClock");
             throw null;
         }
-        m6d.h("Null applicationContext");
+        p4d.j("Null applicationContext");
         throw null;
     }
 
@@ -36,8 +36,8 @@ public final class o90 extends j23 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof j23) {
-            o90 o90Var = (o90) ((j23) obj);
+        if (obj instanceof k23) {
+            o90 o90Var = (o90) ((k23) obj);
             if (this.a.equals(o90Var.a) && this.b.equals(o90Var.b) && this.c.equals(o90Var.c) && this.d.equals(o90Var.d)) {
                 return true;
             }

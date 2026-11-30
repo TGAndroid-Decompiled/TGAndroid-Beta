@@ -18,9 +18,9 @@ import android.widget.FrameLayout;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-public abstract class a21 extends FrameLayout implements hqb {
-    public static final rl4 IN_OUT_OFFSET_Y = new u11((byte) 0);
-    public static final Property<a21, Float> IN_OUT_OFFSET_Y2 = new pm("offsetY", (byte) 5);
+public abstract class a21 extends FrameLayout implements qrb {
+    public static final wl4 IN_OUT_OFFSET_Y = new u11((byte) 0);
+    public static final Property<a21, Float> IN_OUT_OFFSET_Y2 = new qm("offsetY", (byte) 5);
     Drawable background;
     private Drawable backgroundBeforeGlass;
     private int backgroundColor;
@@ -37,7 +37,7 @@ public abstract class a21 extends FrameLayout implements hqb {
     public View.OnClickListener onClickListener;
     private Runnable onGlassBackgroundRemoved;
     private boolean pillStyle;
-    private final kqb resourcesProvider;
+    private final trb resourcesProvider;
     private Drawable themeBackground;
     public boolean top;
     public boolean transitionRunningEnter;
@@ -45,24 +45,24 @@ public abstract class a21 extends FrameLayout implements hqb {
     private int wideScreenGravity;
     private int wideScreenWidth;
 
-    public a21(Context context, kqb kqbVar) {
+    public a21(Context context, trb trbVar) {
         super(context);
         this.callbacks = new ArrayList();
         this.wideScreenWidth = -2;
         this.wideScreenGravity = 1;
-        this.resourcesProvider = kqbVar;
-        setMinimumHeight(gl.M(48.0f));
-        setBackground(getThemedColor(pqb.wj));
+        this.resourcesProvider = trbVar;
+        setMinimumHeight(hl.M(48.0f));
+        setBackground(getThemedColor(xrb.wj));
         this.themeBackground = this.background;
         f();
-        setPadding(gl.M(16.0f), gl.M(8.0f), gl.M(16.0f), gl.M(8.0f));
+        setPadding(hl.M(16.0f), hl.M(8.0f), hl.M(16.0f), hl.M(8.0f));
         setWillNotDraw(false);
-        g1f.b(this, 0.02f, 1.5f);
+        c3f.b(this, 0.02f, 1.5f);
     }
 
     public static boolean d() {
-        if (!gl.P1()) {
-            Point point = gl.q;
+        if (!hl.P1()) {
+            Point point = hl.q;
             if (point.x < point.y) {
                 return false;
             }
@@ -102,14 +102,14 @@ public abstract class a21 extends FrameLayout implements hqb {
     }
 
     public boolean canHaveGlassBackground() {
-        if (!this.hasCustomBackground && this.glassBackground == null && this.backgroundColor == getThemedColor(pqb.wj)) {
+        if (!this.hasCustomBackground && this.glassBackground == null && this.backgroundColor == getThemedColor(xrb.wj)) {
             return true;
         }
         return false;
     }
 
     public z11 createTransition() {
-        return new w9f((byte) 14);
+        return new obf((byte) 14);
     }
 
     @Override
@@ -123,9 +123,9 @@ public abstract class a21 extends FrameLayout implements hqb {
             }
             al0 al0Var2 = al0Var;
             if (al0Var.c == null) {
-                al0Var2.b(getMeasuredWidth(), getMeasuredHeight(), 6.0f, gl.M(10.0f));
+                al0Var2.b(getMeasuredWidth(), getMeasuredHeight(), 6.0f, hl.M(10.0f));
             }
-            this.blurVisibilityDrawable.i = bwe.b((int) ck9.e(this.inOutOffset, getMeasuredHeight(), 1.0f, 255.0f), 0, 255);
+            this.blurVisibilityDrawable.i = xxe.b((int) jl9.e(this.inOutOffset, getMeasuredHeight(), 1.0f, 255.0f), 0, 255);
             this.blurVisibilityDrawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
             this.blurVisibilityDrawable.draw(canvas);
             return;
@@ -168,7 +168,7 @@ public abstract class a21 extends FrameLayout implements hqb {
                         Paint paint = new Paint(1);
                         this.clipPaint = paint;
                         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-                        this.clipGradient = new LinearGradient(0.0f, 0.0f, 0.0f, gl.M(8.0f), this.top ? new int[]{-16777216, 0} : new int[]{0, -16777216}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                        this.clipGradient = new LinearGradient(0.0f, 0.0f, 0.0f, hl.M(8.0f), this.top ? new int[]{-16777216, 0} : new int[]{0, -16777216}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
                         Matrix matrix = new Matrix();
                         this.clipMatrix = matrix;
                         this.clipGradient.setLocalMatrix(matrix);
@@ -180,16 +180,16 @@ public abstract class a21 extends FrameLayout implements hqb {
                     if (this.top) {
                         M = h;
                     } else {
-                        M = measuredHeight - gl.M(8.0f);
+                        M = measuredHeight - hl.M(8.0f);
                     }
                     matrix2.postTranslate(0.0f, M);
                     this.clipGradient.setLocalMatrix(this.clipMatrix);
                     if (this.top) {
-                        canvas2.drawRect(0.0f, h, getWidth(), h + gl.M(8.0f), this.clipPaint);
+                        canvas2.drawRect(0.0f, h, getWidth(), h + hl.M(8.0f), this.clipPaint);
                         canvas2 = canvas;
                     } else {
                         canvas2 = canvas;
-                        canvas2.drawRect(0.0f, measuredHeight - gl.M(8.0f), getWidth(), measuredHeight, this.clipPaint);
+                        canvas2.drawRect(0.0f, measuredHeight - hl.M(8.0f), getWidth(), measuredHeight, this.clipPaint);
                     }
                     canvas2.restore();
                 }
@@ -235,7 +235,7 @@ public abstract class a21 extends FrameLayout implements hqb {
             if (this.top) {
                 i2 = 48;
             }
-            setLayoutParams(que.e(-2, -2, i2 | 1));
+            setLayoutParams(rwe.e(-2, -2, i2 | 1));
             return;
         }
         boolean d = d();
@@ -253,7 +253,7 @@ public abstract class a21 extends FrameLayout implements hqb {
         } else if (z) {
             i2 = 48;
         }
-        setLayoutParams(que.e(i, -2, i2));
+        setLayoutParams(rwe.e(i, -2, i2));
     }
 
     public CharSequence getAccessibilityText() {
@@ -265,8 +265,8 @@ public abstract class a21 extends FrameLayout implements hqb {
         int e;
         s11 s11Var;
         w21 w21Var;
-        hsa hsaVar;
-        if (this.bulletin != null && (((s11Var = this.delegate) == null || s11Var.d()) && (hsaVar = (w21Var = this.bulletin).d) != null && hsaVar.f)) {
+        pta ptaVar;
+        if (this.bulletin != null && (((s11Var = this.delegate) == null || s11Var.d()) && (ptaVar = (w21Var = this.bulletin).d) != null && ptaVar.f)) {
             e = w21Var.p;
         } else {
             s11 s11Var2 = this.delegate;
@@ -294,7 +294,7 @@ public abstract class a21 extends FrameLayout implements hqb {
     }
 
     public int getThemedColor(int i) {
-        return pqb.v0(i, this.resourcesProvider);
+        return xrb.v0(i, this.resourcesProvider);
     }
 
     public float getTopOffset() {
@@ -410,7 +410,7 @@ public abstract class a21 extends FrameLayout implements hqb {
 
     public void setBackground(int i, int i2) {
         if (!this.hasCustomBackground) {
-            this.background = pqb.b0(gl.M(i2), i);
+            this.background = xrb.b0(hl.M(i2), i);
             this.backgroundColor = i;
         }
     }
@@ -445,11 +445,11 @@ public abstract class a21 extends FrameLayout implements hqb {
         try {
             Drawable drawable = this.background;
             if (drawable != null && drawable == this.themeBackground && (drawable instanceof ShapeDrawable)) {
-                ((ShapeDrawable) drawable).getPaint().setColor(getThemedColor(pqb.wj));
+                ((ShapeDrawable) drawable).getPaint().setColor(getThemedColor(xrb.wj));
                 invalidate();
             }
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
     }
 

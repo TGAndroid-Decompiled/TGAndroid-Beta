@@ -1,16 +1,16 @@
 package defpackage;
-public interface i2e {
-    Object a();
 
-    void b(Object obj);
+import android.os.IBinder;
+import android.os.IInterface;
+public final class i2e implements IInterface {
+    public final IBinder a;
 
-    void c(Object obj, byte[] bArr, int i, int i2, iid iidVar);
+    public i2e(IBinder iBinder) {
+        this.a = iBinder;
+    }
 
-    void d(jqd jqdVar, jqd jqdVar2);
-
-    int e(jqd jqdVar);
-
-    boolean f(jqd jqdVar, jqd jqdVar2);
-
-    boolean g(Object obj);
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

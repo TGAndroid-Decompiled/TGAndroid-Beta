@@ -18,7 +18,7 @@ public final class l21 extends GestureDetector.SimpleOnGestureListener {
         if (m11Var.s) {
             return false;
         }
-        rl4 rl4Var = a21.IN_OUT_OFFSET_Y;
+        wl4 wl4Var = a21.IN_OUT_OFFSET_Y;
         a21 a21Var = this.a;
         m11Var.w = a21Var.c(true);
         m11Var.x = a21Var.c(false);
@@ -40,9 +40,9 @@ public final class l21 extends GestureDetector.SimpleOnGestureListener {
         }
         float signum = Math.signum(f);
         a21 a21Var = this.a;
-        hsa hsaVar = new hsa(a21Var, hsa.o, signum * a21Var.getWidth() * 2.0f);
+        pta ptaVar = new pta(a21Var, pta.o, signum * a21Var.getWidth() * 2.0f);
         if (!z) {
-            hsaVar.a(new zs3(this) {
+            ptaVar.a(new dt3(this) {
                 public final l21 b;
 
                 {
@@ -50,7 +50,7 @@ public final class l21 extends GestureDetector.SimpleOnGestureListener {
                 }
 
                 @Override
-                public final void a(hsa hsaVar2, boolean z2, float f3, float f4) {
+                public final void a(pta ptaVar2, boolean z2, float f3, float f4) {
                     byte b = r2;
                     l21 l21Var = this.b;
                     switch (b) {
@@ -63,15 +63,15 @@ public final class l21 extends GestureDetector.SimpleOnGestureListener {
                     }
                 }
             });
-            hsaVar.b(new h10(a21Var, (byte) 2));
+            ptaVar.b(new h10(a21Var, (byte) 2));
         }
-        hsaVar.m.a(1.0f);
-        hsaVar.m.b(100.0f);
-        hsaVar.a = f;
-        hsaVar.h();
+        ptaVar.m.a(1.0f);
+        ptaVar.m.b(100.0f);
+        ptaVar.a = f;
+        ptaVar.h();
         if (z) {
-            hsa hsaVar2 = new hsa((Object) a21Var, (rl4) hsa.v, 0.0f);
-            hsaVar2.a(new zs3(this) {
+            pta ptaVar2 = new pta((Object) a21Var, (wl4) pta.v, 0.0f);
+            ptaVar2.a(new dt3(this) {
                 public final l21 b;
 
                 {
@@ -79,7 +79,7 @@ public final class l21 extends GestureDetector.SimpleOnGestureListener {
                 }
 
                 @Override
-                public final void a(hsa hsaVar22, boolean z2, float f3, float f4) {
+                public final void a(pta ptaVar22, boolean z2, float f3, float f4) {
                     byte b = r2;
                     l21 l21Var = this.b;
                     switch (b) {
@@ -92,11 +92,11 @@ public final class l21 extends GestureDetector.SimpleOnGestureListener {
                     }
                 }
             });
-            hsaVar2.b(new Object());
-            hsaVar.m.a(1.0f);
-            hsaVar.m.b(10.0f);
-            hsaVar.a = f;
-            hsaVar2.h();
+            ptaVar2.b(new Object());
+            ptaVar.m.a(1.0f);
+            ptaVar.m.b(10.0f);
+            ptaVar.a = f;
+            ptaVar2.h();
         }
         m11Var.s = true;
         return true;
@@ -109,7 +109,7 @@ public final class l21 extends GestureDetector.SimpleOnGestureListener {
         m11Var.h = f3;
         float f4 = m11Var.n + f2;
         m11Var.n = f4;
-        if (Utilities.t(0.0f, 0.0f, f3, f4) > gl.e) {
+        if (Utilities.t(0.0f, 0.0f, f3, f4) > hl.e) {
             m11Var.r = true;
         }
         if (!m11Var.d) {

@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.os.HandlerThread;
-public final class px implements cib {
+public final class px implements jjb {
     public final byte a;
     public final int b;
 

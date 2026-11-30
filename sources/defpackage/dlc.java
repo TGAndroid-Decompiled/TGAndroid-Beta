@@ -1,30 +1,15 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.util.AttributeSet;
 import android.view.View;
-public final class dlc extends AnimatorListenerAdapter {
-    public boolean a;
-    public final View b;
-    public final float c;
-    public final mlc d;
-
-    public dlc(mlc mlcVar, View view, float f) {
-        this.d = mlcVar;
-        this.b = view;
-        this.c = f;
+public abstract class dlc {
+    public static View.AccessibilityDelegate a(View view) {
+        return view.getAccessibilityDelegate();
     }
 
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-        super.onAnimationCancel(animator);
-        this.a = true;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        if (!this.a) {
-            this.d.G(this.b, this.c);
-        }
+    public static void b(View view, Context context, int[] iArr, AttributeSet attributeSet, TypedArray typedArray, int i, int i2) {
+        view.saveAttributeDataForStyleable(context, iArr, attributeSet, typedArray, i, i2);
     }
 }

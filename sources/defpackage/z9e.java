@@ -1,17 +1,17 @@
 package defpackage;
+public final class z9e implements cu7 {
+    public static final z9e a = new Object();
 
-import com.google.android.gms.common.api.Status;
-public final class z9e implements sg9 {
-    public final Status a;
-    public final int b;
-
-    public z9e(Status status, int i) {
-        this.a = status;
-        this.b = i;
+    static {
+        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final Status a() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

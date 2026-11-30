@@ -1,72 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ViewGroup;
-import java.lang.ref.WeakReference;
+import android.widget.Toast;
 import java.util.ArrayList;
-import java.util.HashMap;
-public final class ve2 extends k99 {
-    public final kqb c;
-    public ArrayList d;
-    public WeakReference e;
-    public final int h;
-    public final boolean n;
-    public final long r;
-    public int f = -1;
-    public final HashMap s = new HashMap();
-    public final HashMap w = new HashMap();
+import org.telegram.tgnet.ResultCallback;
+import org.telegram.tgnet.TLRPC;
+public final class ve2 implements ResultCallback {
+    public final kf2 a;
+    public final ye2 b;
 
-    public ve2(int i, long j, kqb kqbVar, int i2) {
-        this.n = i2;
-        this.r = j;
-        this.c = kqbVar;
-        this.h = i;
+    public ve2(ye2 ye2Var, kf2 kf2Var) {
+        this.b = ye2Var;
+        this.a = kf2Var;
     }
 
     @Override
-    public final boolean D(na9 na9Var) {
-        return false;
-    }
-
-    public final void E(int i) {
-        ptb ptbVar;
-        int i2 = this.f;
-        if (i2 == i) {
-            return;
+    public final void onComplete(Object obj) {
+        int i;
+        Void r6 = (Void) obj;
+        kf2 kf2Var = this.a;
+        if (kf2Var.f.c) {
+            i = 2;
+        } else {
+            i = 0;
         }
-        if (i2 >= 0) {
-            g(i2);
-            WeakReference weakReference = this.e;
-            if (weakReference == null) {
-                ptbVar = null;
-            } else {
-                ptbVar = (ptb) weakReference.get();
-            }
-            if (ptbVar != null) {
-                ptbVar.setSelected(false);
-            }
-        }
-        this.f = i;
-        g(i);
+        ArrayList d = kf2Var.d(i | 5);
+        ye2 ye2Var = this.b;
+        lq7.f(ye2Var.a).d(new ma2(this, d, (byte) 10));
+        ye2Var.U1 = false;
     }
 
     @Override
-    public final int b() {
-        ArrayList arrayList = this.d;
-        if (arrayList == null) {
-            return 0;
-        }
-        return arrayList.size();
+    public final void onError(TLRPC.TL_error tL_error) {
+        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
     }
 
     @Override
-    public final void t(defpackage.na9 r19, int r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ve2.t(na9, int):void");
-    }
-
-    @Override
-    public final na9 x(ViewGroup viewGroup, int i) {
-        Context context = viewGroup.getContext();
-        return new na9(new ptb(this.h, this.n ? 1 : 0, this.c, context));
+    public final void onError(Throwable th) {
     }
 }

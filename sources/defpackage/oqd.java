@@ -1,17 +1,16 @@
 package defpackage;
-public final class oqd implements us7 {
-    public static final oqd a = new Object();
 
-    static {
-        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)), 4)), 5)));
+import android.os.IBinder;
+import android.os.IInterface;
+public final class oqd implements h2e, IInterface {
+    public final IBinder a;
+
+    public oqd(IBinder iBinder) {
+        this.a = iBinder;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

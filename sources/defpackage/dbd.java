@@ -1,16 +1,8 @@
 package defpackage;
+public final class dbd extends d25 {
+    public final y15 b;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class dbd extends fm5 {
-    public final TaskCompletionSource b;
-
-    public dbd(TaskCompletionSource taskCompletionSource) {
-        this.b = taskCompletionSource;
-    }
-
-    @Override
-    public final void T(Status status) {
-        u2f.a(status, null, this.b);
+    public dbd(y15 y15Var) {
+        this.b = y15Var;
     }
 }

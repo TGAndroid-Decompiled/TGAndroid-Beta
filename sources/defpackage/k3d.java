@@ -1,105 +1,82 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import android.os.SystemClock;
-import android.util.Log;
-import org.telegram.utils.twidget.n;
-import org.telegram.utils.twidget.o;
-import org.telegram.utils.twidget.x;
-public final class k3d implements ServiceConnection, IBinder.DeathRecipient {
-    public final x E;
-    public final int a;
-    public final boolean b;
-    public final boolean c;
-    public volatile im5 d;
-    public int e;
-    public int f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public long s;
-    public volatile int w;
-    public final long x = SystemClock.uptimeMillis();
-    public final snc y = new snc(this, (byte) 26);
-
-    public k3d(x xVar, int i, boolean z, boolean z2) {
-        this.E = xVar;
-        this.a = i;
-        this.b = z;
-        this.c = z2;
-    }
-
-    @Override
-    public final void binderDied() {
-        this.E.q(this, "died");
-    }
-
-    @Override
-    public final void onBindingDied(ComponentName componentName) {
-        this.E.q(this, "died");
-    }
-
-    @Override
-    public final void onNullBinding(ComponentName componentName) {
-        this.E.q(this, "no binding");
-    }
-
-    @Override
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        im5 im5Var;
-        String str;
-        synchronized (this.E.a) {
-            if (this.n) {
-                return;
-            }
-            try {
-                iBinder.linkToDeath(this, 0);
-                int i = n.b;
-                IInterface queryLocalInterface = iBinder.queryLocalInterface("org.telegram.utils.twidget.IWidgetEngine");
-                if (queryLocalInterface != null && (queryLocalInterface instanceof im5)) {
-                    im5Var = (im5) queryLocalInterface;
-                } else {
-                    ?? obj = new Object();
-                    obj.a = iBinder;
-                    im5Var = obj;
-                }
-                try {
-                    im5Var.v(o.b());
-                    this.d = im5Var;
-                    if (g11.a) {
-                        StringBuilder sb = new StringBuilder("process ");
-                        sb.append(this.a);
-                        sb.append(" up in ");
-                        sb.append(SystemClock.uptimeMillis() - this.x);
-                        sb.append(" ms");
-                        if (this.b) {
-                            str = " (app zygote)";
-                        } else {
-                            str = "";
-                        }
-                        sb.append(str);
-                        Log.d("WidgetEngine", sb.toString());
-                    }
-                    if (this.r) {
-                        try {
-                            im5Var.L();
-                        } catch (RemoteException unused) {
-                        }
-                    }
-                    this.E.a.notifyAll();
-                } catch (RemoteException unused2) {
-                }
-            } catch (RemoteException unused3) {
-            }
+import java.io.BufferedOutputStream;
+public final class k3d extends BufferedOutputStream {
+    public final void a(j3d j3dVar) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int length;
+        int i5;
+        int length2;
+        byte[] bArr;
+        if (j3dVar.a) {
+            i = 128;
+        } else {
+            i = 0;
         }
-    }
-
-    @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-        this.E.q(this, "died");
+        if (j3dVar.b) {
+            i2 = 64;
+        } else {
+            i2 = 0;
+        }
+        int i6 = i | i2;
+        if (j3dVar.c) {
+            i3 = 32;
+        } else {
+            i3 = 0;
+        }
+        int i7 = i6 | i3;
+        if (j3dVar.d) {
+            i4 = 16;
+        } else {
+            i4 = 0;
+        }
+        write(i7 | i4 | (j3dVar.e & 15));
+        byte[] bArr2 = j3dVar.g;
+        if (bArr2 == null) {
+            length = 0;
+        } else {
+            length = bArr2.length;
+        }
+        if (length <= 125) {
+            i5 = length | 128;
+        } else if (length <= 65535) {
+            i5 = 254;
+        } else {
+            i5 = 255;
+        }
+        write(i5);
+        byte[] bArr3 = j3dVar.g;
+        if (bArr3 == null) {
+            length2 = 0;
+        } else {
+            length2 = bArr3.length;
+        }
+        if (length2 > 125) {
+            if (length2 <= 65535) {
+                bArr = new byte[]{(byte) ((length2 >> 8) & 255), (byte) (length2 & 255)};
+            } else {
+                bArr = new byte[8];
+                for (int i8 = 7; i8 >= 0; i8--) {
+                    bArr[i8] = (byte) (length2 & 255);
+                    length2 >>>= 8;
+                }
+            }
+            write(bArr);
+        }
+        byte[] bArr4 = new byte[4];
+        si7.a.nextBytes(bArr4);
+        write(bArr4);
+        byte[] bArr5 = j3dVar.g;
+        if (bArr5 == null) {
+            return;
+        }
+        byte[] bArr6 = new byte[bArr5.length];
+        for (int i9 = 0; i9 < bArr5.length; i9++) {
+            bArr6[i9] = (byte) ((bArr5[i9] ^ bArr4[i9 % 4]) & 255);
+        }
+        write(bArr6);
     }
 }

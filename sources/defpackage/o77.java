@@ -1,43 +1,40 @@
 package defpackage;
 
 import android.content.Context;
-public final class o77 extends ez1 {
-    public final boolean A0;
-    public final x77 B0;
-    public final ez1 z0;
+import android.view.MotionEvent;
+public final class o77 extends a8 {
+    public final byte W;
 
-    public o77(x77 x77Var, Context context, int i, kqb kqbVar, ez1 ez1Var, boolean z) {
-        super(i, kqbVar, context, false);
-        this.B0 = x77Var;
-        this.z0 = ez1Var;
-        this.A0 = z;
+    public o77(Context context, int i, boolean z, boolean z2, trb trbVar, byte b) {
+        super(i, trbVar, context, z, z2);
+        this.W = b;
     }
 
     @Override
-    public final boolean b() {
-        return this.z0.b();
-    }
-
-    @Override
-    public final boolean c() {
-        return this.z0.c();
-    }
-
-    @Override
-    public final boolean d() {
-        if (this.A0 && this.B0.u0 && this.w <= 0) {
-            return false;
+    public final void l() {
+        switch (this.W) {
+            case 0:
+                setBackground(null);
+                return;
+            default:
+                setBackground(null);
+                return;
         }
-        return true;
     }
 
     @Override
-    public final int getFillColor() {
-        return this.z0.getFillColor();
-    }
-
-    @Override
-    public final boolean j() {
-        return this.z0.j();
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.W) {
+            case 0:
+                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
+                    return super.onTouchEvent(motionEvent);
+                }
+                return false;
+            default:
+                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
+                    return super.onTouchEvent(motionEvent);
+                }
+                return false;
+        }
     }
 }

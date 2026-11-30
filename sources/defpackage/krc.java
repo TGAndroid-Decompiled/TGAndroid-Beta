@@ -1,154 +1,138 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.os.SystemClock;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class krc implements djd {
-    public boolean a;
-    public boolean b;
-    public final Object c;
-    public final Object d;
-    public Object e;
+import android.text.SpannableStringBuilder;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.c;
+public final class krc implements Runnable {
+    public final byte a;
+    public final orc b;
 
-    public krc(Context context, Looper looper, ljb ljbVar) {
-        this.c = new qkc(context.getApplicationContext(), (byte) 1);
-        this.d = ljbVar.a(looper, null);
-        this.e = ljbVar.a(Looper.getMainLooper(), null);
+    public krc(orc orcVar, byte b) {
+        this.a = b;
+        this.b = orcVar;
     }
 
     @Override
-    public final ArrayList a(ir5 ir5Var) {
-        if (((hdf) this.e) == null) {
-            zzb();
-        }
-        hdf hdfVar = (hdf) this.e;
-        vye.h(hdfVar);
-        if (!this.a) {
-            try {
-                hdfVar.V(hdfVar.R(), 1);
-                this.a = true;
-            } catch (RemoteException e) {
-                throw new sh7("Failed to init thin image labeler.", e);
-            }
-        }
-        int i = ir5Var.b;
-        int i2 = ir5Var.c;
-        int a = izd.a(ir5Var.d);
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        Bitmap bitmap = ir5Var.a;
-        vye.h(bitmap);
-        ws7 ws7Var = new ws7(bitmap);
-        try {
-            Parcel R = hdfVar.R();
-            int i3 = jod.a;
-            R.writeStrongBinder(ws7Var);
-            R.writeInt(1);
-            int r = a1f.r(R, 20293);
-            a1f.q(R, 1, 4);
-            R.writeInt(-1);
-            a1f.q(R, 2, 4);
-            R.writeInt(i);
-            a1f.q(R, 3, 4);
-            R.writeInt(i2);
-            a1f.q(R, 4, 4);
-            R.writeInt(a);
-            a1f.q(R, 5, 8);
-            R.writeLong(elapsedRealtime);
-            a1f.s(R, r);
-            Parcel T = hdfVar.T(R, 3);
-            ArrayList createTypedArrayList = T.createTypedArrayList(rdf.CREATOR);
-            T.recycle();
-            ArrayList arrayList = new ArrayList();
-            int size = createTypedArrayList.size();
-            int i4 = 0;
-            while (i4 < size) {
-                Object obj = createTypedArrayList.get(i4);
-                i4++;
-                rdf rdfVar = (rdf) obj;
-                arrayList.add(new hn5(rdfVar.b, rdfVar.d, rdfVar.a, rdfVar.c));
-            }
-            return arrayList;
-        } catch (RemoteException e2) {
-            throw new sh7("Failed to run thin image labeler.", e2);
-        }
-    }
-
-    public final void b(boolean z, boolean z2) {
-        njb njbVar = (njb) this.d;
-        if (z && z2) {
-            njbVar.e(new vz3(this, z, z2, (byte) 5));
-            return;
-        }
-        AtomicBoolean atomicBoolean = new AtomicBoolean(true);
-        ((njb) this.e).a.postDelayed(new fmc(this, atomicBoolean, (byte) 12), 1000L);
-        njbVar.e(new da1(this, atomicBoolean, z, z2, (byte) 6));
-    }
-
-    public final void c(boolean z) {
-        if (this.b != z) {
-            this.b = z;
-            if (this.a) {
-                b(true, z);
-            }
-        }
-    }
-
-    @Override
-    public final void zzb() {
-        IInterface s6dVar;
-        Context context = (Context) this.c;
-        if (((hdf) this.e) != null) {
-            return;
-        }
-        try {
-            IBinder b = ft3.c(context, ft3.b, "com.google.android.gms.vision.ica").b("com.google.android.gms.vision.label.mlkit.ImageLabelerCreator");
-            int i = mdf.b;
-            if (b == null) {
-                s6dVar = null;
-            } else {
-                IInterface queryLocalInterface = b.queryLocalInterface("com.google.mlkit.vision.label.aidls.IImageLabelerCreator");
-                if (queryLocalInterface instanceof odf) {
-                    s6dVar = (odf) queryLocalInterface;
-                } else {
-                    s6dVar = new s6d(b, "com.google.mlkit.vision.label.aidls.IImageLabelerCreator", (byte) 7);
+    public final void run() {
+        orc orcVar;
+        qx qxVar;
+        int i;
+        byte b = this.a;
+        orc orcVar2 = this.b;
+        switch (b) {
+            case 0:
+                if (!orcVar2.R && orcVar2.W <= 0.0f && (orcVar = ((wrc) orcVar2.a.e).L) != null) {
+                    hl.C2(orcVar);
+                    return;
                 }
-            }
-            this.e = ((jdf) s6dVar).Z(new ws7(context), new wdf(((kn5) this.d).a, -1));
-        } catch (RemoteException e) {
-            throw new sh7("Failed to create thin image labeler.", e);
-        } catch (ct3 unused) {
-            if (!this.b) {
-                vv7.a(context);
-                this.b = true;
-            }
-            throw new sh7("Waiting for the label optional module to be downloaded. Please wait.", 14);
+                return;
+            default:
+                if (orcVar2.f0 == 0) {
+                    orcVar2.f0 = -1;
+                    orcVar2.invalidate();
+                    try {
+                        orcVar2.performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                    wrc wrcVar = (wrc) orcVar2.a.e;
+                    String trim = wrcVar.n.trim();
+                    if (!trim.isEmpty() && wrcVar.c == 4) {
+                        c cVar = wrcVar.b;
+                        boolean z = true;
+                        prc prcVar = new prc(wrcVar, (byte) 1);
+                        orc orcVar3 = wrcVar.L;
+                        ChatActivityEnterView chatActivityEnterView = cVar.a;
+                        int i2 = ChatActivityEnterView.X7;
+                        trb trbVar = chatActivityEnterView.K4;
+                        cv1 cv1Var = chatActivityEnterView.E3;
+                        ex1 ex1Var = chatActivityEnterView.K0;
+                        if (ex1Var != null && ex1Var.getWidth() > 0) {
+                            z87 z87Var = chatActivityEnterView.M0;
+                            if (z87Var != null) {
+                                z87Var.f(false);
+                            }
+                            hl.r(chatActivityEnterView.p6);
+                            by1 by1Var = new by1(chatActivityEnterView, chatActivityEnterView.getContext(), trbVar, orcVar3);
+                            chatActivityEnterView.M0 = by1Var;
+                            by1Var.setOnDismissListener(new dw1(chatActivityEnterView, (byte) 0));
+                            if (orcVar3 != null) {
+                                qxVar = new qx(orcVar3);
+                            } else {
+                                qxVar = null;
+                            }
+                            boolean[] zArr = new boolean[1];
+                            if (qxVar != null) {
+                                z87 z87Var2 = chatActivityEnterView.M0;
+                                ?? obj = new Object();
+                                obj.c = zArr;
+                                obj.d = qxVar;
+                                obj.b = new float[4];
+                                z87Var2.m0 = obj;
+                                z87Var2.n0 = qxVar;
+                            }
+                            TLRPC.TL_message tL_message = new TLRPC.TL_message();
+                            tL_message.out = true;
+                            tL_message.peer_id = ef7.s1(chatActivityEnterView.R).y1(chatActivityEnterView.F3);
+                            tL_message.from_id = ef7.s1(chatActivityEnterView.R).y1(wec.h(chatActivityEnterView.R).e());
+                            CharSequence[] charSequenceArr = {new SpannableStringBuilder(trim)};
+                            a77.d(charSequenceArr[0], true);
+                            tL_message.entities.addAll(qu6.d0(chatActivityEnterView.R).Y(charSequenceArr, true, true));
+                            tL_message.message = charSequenceArr[0].toString();
+                            a77 a77Var = chatActivityEnterView.I3;
+                            if (a77Var != null && !a77Var.p) {
+                                TLRPC.TL_messageReplyHeader tL_messageReplyHeader = new TLRPC.TL_messageReplyHeader();
+                                a77 a77Var2 = chatActivityEnterView.J3;
+                                if (a77Var2 != null) {
+                                    tL_messageReplyHeader.flags |= 2;
+                                    tL_messageReplyHeader.reply_to_top_id = a77Var2.e1();
+                                }
+                                tL_messageReplyHeader.flags |= 16;
+                                tL_messageReplyHeader.reply_to_msg_id = chatActivityEnterView.I3.e1();
+                                tL_message.reply_to = tL_messageReplyHeader;
+                            }
+                            a77 a77Var3 = new a77(chatActivityEnterView.R, tL_message, false, false);
+                            a77 a77Var4 = chatActivityEnterView.I3;
+                            if (a77Var4 != null && !a77Var4.p) {
+                                a77Var3.C = a77Var4;
+                            }
+                            a77Var3.B0 = true;
+                            a77Var3.W2 = Boolean.TRUE;
+                            a77Var3.D = 0;
+                            a77Var3.n0(null);
+                            a77Var3.w1 = true;
+                            chatActivityEnterView.M0.r(se4.u(a77Var3));
+                            ew1 ew1Var = new ew1(chatActivityEnterView, zArr, prcVar, trim, (byte) 0);
+                            chatActivityEnterView.M0.s(ex1Var, true, new t81(ew1Var, (byte) 10));
+                            if (chatActivityEnterView.F3 >= 0) {
+                                chatActivityEnterView.M0.a(cv1Var);
+                                chatActivityEnterView.M0.p(chatActivityEnterView.o7);
+                            }
+                            jw5 I = jw5.I(chatActivityEnterView, trbVar, ex1Var);
+                            if (cv1Var == null || !jfc.D(cv1Var.i())) {
+                                z = false;
+                            }
+                            if (cv1Var != null && cv1Var.L4()) {
+                                if (z) {
+                                    i = 2131745234;
+                                } else {
+                                    i = 2131745579;
+                                }
+                                I.b(2131232085, xd6.M0(i, null), new lj1(chatActivityEnterView, ew1Var, (byte) 26), false);
+                            }
+                            if (!z && (chatActivityEnterView.H0 <= 0 || chatActivityEnterView.c())) {
+                                I.b(2131231515, xd6.M0(2131745303, null), new io1(ew1Var, (byte) 11), false);
+                            }
+                            I.b0();
+                            chatActivityEnterView.M0.q(I);
+                            chatActivityEnterView.M0.show();
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final void zzc() {
-        hdf hdfVar = (hdf) this.e;
-        if (hdfVar != null) {
-            try {
-                hdfVar.V(hdfVar.R(), 2);
-            } catch (RemoteException unused) {
-                Log.e("DecoupledImageLabeler", "Failed to release thin image labeler.");
-            }
-            this.e = null;
-            this.a = false;
-        }
-    }
-
-    public krc(Context context, kn5 kn5Var) {
-        this.c = context;
-        this.d = kn5Var;
     }
 }

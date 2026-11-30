@@ -1,17 +1,19 @@
 package defpackage;
-public final class ssd implements us7 {
-    public static final ssd a = new Object();
 
-    static {
-        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)), 3)));
+import java.util.concurrent.Executor;
+public final class ssd {
+    public static final ssd d = new ssd();
+    public final Runnable a;
+    public final Executor b;
+    public ssd c;
+
+    public ssd() {
+        this.a = null;
+        this.b = null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public ssd(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

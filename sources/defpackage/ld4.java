@@ -1,33 +1,42 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class ld4 implements Runnable {
-    public final byte a;
-    public final td4 b;
-    public final TLRPC.TL_messages_sendMultiMedia c;
-    public final Object[] d;
+import android.net.Uri;
+import androidx.core.content.FileProvider;
+import java.io.File;
+import java.io.IOException;
+import java.util.HashMap;
+public final class ld4 {
+    public final String a;
+    public final HashMap b = new HashMap();
 
-    public ld4(td4 td4Var, TLRPC.TL_messages_sendMultiMedia tL_messages_sendMultiMedia, Object[] objArr, byte b) {
-        this.a = b;
-        this.b = td4Var;
-        this.c = tL_messages_sendMultiMedia;
-        this.d = objArr;
+    public ld4(String str) {
+        this.a = str;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Object[] objArr = this.d;
-        td4 td4Var = this.b;
-        switch (b) {
-            case 0:
-                boolean booleanValue = ((Boolean) objArr[5]).booleanValue();
-                td4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (p9a) objArr[4], booleanValue);
-                return;
-            default:
-                td4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (p9a) objArr[4], ((Boolean) objArr[5]).booleanValue());
-                return;
+    public final File a(Uri uri) {
+        String encodedPath = uri.getEncodedPath();
+        int indexOf = encodedPath.indexOf(47, 1);
+        if (indexOf != -1) {
+            String decode = Uri.decode(encodedPath.substring(1, indexOf));
+            String decode2 = Uri.decode(encodedPath.substring(indexOf + 1));
+            File file = (File) this.b.get(decode);
+            if (file != null) {
+                File file2 = new File(file, decode2);
+                try {
+                    File canonicalFile = file2.getCanonicalFile();
+                    if (FileProvider.e(canonicalFile.getPath()).startsWith(FileProvider.e(file.getPath()).concat("/"))) {
+                        return canonicalFile;
+                    }
+                    throw new SecurityException("Resolved path jumped beyond configured root");
+                } catch (IOException unused) {
+                    wd6.h(file2, "Failed to resolve canonical path for ");
+                    return null;
+                }
+            }
+            wd6.h(uri, "Unable to find configured root for ");
+            return null;
         }
+        wd6.h(uri, "Unable to find path from root: ");
+        return null;
     }
 }

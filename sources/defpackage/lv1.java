@@ -6,10 +6,10 @@ public final class lv1 {
     public int d;
     public boolean e;
 
-    public final boolean a(y57 y57Var) {
-        if (y57Var != null) {
-            if (y57Var.e1() != this.b) {
-                if (this.c != 0 && y57Var.c1() == this.c) {
+    public final boolean a(a77 a77Var) {
+        if (a77Var != null) {
+            if (a77Var.e1() != this.b) {
+                if (this.c != 0 && a77Var.c1() == this.c) {
                     return true;
                 }
                 return false;

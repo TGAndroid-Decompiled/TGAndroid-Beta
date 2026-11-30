@@ -1,25 +1,20 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class q59 extends da9 {
-    public final a66 a;
-    public final w59 b;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class q59 extends ImageReceiver {
+    public final s59 K1;
 
-    public q59(w59 w59Var, a66 a66Var) {
-        this.b = w59Var;
-        this.a = a66Var;
+    public q59(s59 s59Var) {
+        super(null);
+        this.K1 = s59Var;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        int loadCount;
-        w59 w59Var = this.b;
-        if (w59Var.x && w59Var.y && !w59Var.w) {
-            int M0 = this.a.M0();
-            loadCount = w59Var.getLoadCount();
-            if (M0 >= (w59Var.f.b() - 1) - loadCount) {
-                w59Var.c();
-            }
+    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
+        if (drawable != null) {
+            this.K1.c();
         }
+        return super.h0(drawable, str, i, z, i2);
     }
 }

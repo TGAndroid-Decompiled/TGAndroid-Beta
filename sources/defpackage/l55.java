@@ -1,313 +1,712 @@
 package defpackage;
 
-import android.text.SpannableString;
-import android.text.style.CharacterStyle;
-import android.widget.ImageView;
+import android.app.KeyguardManager;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.os.Build;
+import android.security.keystore.KeyGenParameterSpec;
+import android.system.Os;
+import android.system.OsConstants;
+import android.util.Base64;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileDescriptor;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.lang.ref.WeakReference;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.security.Key;
+import java.security.KeyStore;
+import java.security.MessageDigest;
+import java.util.ArrayList;
 import java.util.Arrays;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class l55 implements gfc {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
+import java.util.Enumeration;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import javax.crypto.Cipher;
+import javax.crypto.KeyGenerator;
+import javax.crypto.SecretKey;
+import javax.crypto.spec.GCMParameterSpec;
+import javax.crypto.spec.IvParameterSpec;
+import javax.crypto.spec.SecretKeySpec;
+import org.json.JSONObject;
+public final class l55 {
+    public static final Object g = new Object();
+    public static final HashMap h = new HashMap();
+    public static final ExecutorService i = Executors.newSingleThreadExecutor(new x20((byte) 3));
+    public static final CopyOnWriteArrayList j = new CopyOnWriteArrayList();
+    public final Context a;
+    public final int b;
+    public final String c;
+    public final File d;
+    public final String e;
+    public volatile Exception f;
 
-    public l55(d51 d51Var, d51 d51Var2, dm7 dm7Var, kqb kqbVar, of4 of4Var, t55 t55Var) {
-        this.a = (byte) 1;
-        this.b = d51Var;
-        this.c = d51Var2;
-        this.e = dm7Var;
-        this.d = kqbVar;
-        this.f = of4Var;
-        this.g = t55Var;
+    public l55(int i2, Context context, String str) {
+        if (context != null && str != null && !str.isEmpty()) {
+            Context applicationContext = context.getApplicationContext();
+            context = applicationContext != null ? applicationContext : context;
+            this.a = context;
+            this.b = i2;
+            this.c = str;
+            try {
+                String p = p(MessageDigest.getInstance("SHA-256").digest(str.getBytes(StandardCharsets.UTF_8)));
+                this.d = new File(new File(context.getNoBackupFilesDir(), "gramwallets"), p.concat(".json"));
+                this.e = uv6.o("gramwallet_v2_", p, "_");
+                return;
+            } catch (Exception e) {
+                qja.k(e);
+                throw null;
+            }
+        }
+        wd6.i("context/address");
+        throw null;
     }
 
-    @Override
-    public final void a(Object obj) {
-        boolean z;
-        ui3 ui3Var;
-        final TLRPC.UserFull userFull;
-        SpannableString spannableString;
-        byte b;
-        SpannableString spannableString2;
-        byte b2 = this.a;
-        Object obj2 = this.g;
-        Object obj3 = this.d;
-        Object obj4 = this.f;
-        Object obj5 = this.e;
-        Object obj6 = this.c;
-        Object obj7 = this.b;
-        boolean z2 = false;
-        switch (b2) {
-            case 0:
-                um7 um7Var = (um7) obj4;
-                kqb kqbVar = (kqb) obj3;
-                rr6 rr6Var = (rr6) obj2;
-                String str = (String) obj;
-                ((d51) obj7).setLoading(false);
-                ((d51) obj6).setEnabled(true);
-                ((ImageView) obj5).setEnabled(true);
-                if (str == null) {
-                    um7Var.dismiss();
-                    return;
+    public static synchronized void A(s35 s35Var) {
+        synchronized (l55.class) {
+            Iterator it = j.iterator();
+            while (it.hasNext()) {
+                WeakReference weakReference = (WeakReference) it.next();
+                Runnable runnable = (Runnable) weakReference.get();
+                if (runnable == null || runnable == s35Var) {
+                    j.remove(weakReference);
                 }
-                e31.d0(str, um7Var.F, kqbVar);
-                rr6Var.run();
-                return;
-            case 1:
-                d51 d51Var = (d51) obj6;
-                dm7 dm7Var = (dm7) obj5;
-                kqb kqbVar2 = (kqb) obj3;
-                of4 of4Var = (of4) obj4;
-                t55 t55Var = (t55) obj2;
-                String str2 = (String) obj;
-                ((d51) obj7).setLoading(false);
-                d51Var.setLoading(false);
-                if (str2 == null) {
-                    dm7Var.dismiss();
-                    return;
-                }
-                e31.d0(str2, dm7Var.F, kqbVar2);
-                of4Var.run();
-                if (!t55Var.n && !t55Var.o) {
-                    z = true;
+            }
+        }
+    }
+
+    public static byte[] B(String str) {
+        if (str != null && str.length() % 2 == 0) {
+            int length = str.length() / 2;
+            byte[] bArr = new byte[length];
+            for (int i2 = 0; i2 < length; i2++) {
+                int i3 = i2 << 1;
+                int digit = Character.digit(str.charAt(i3), 16);
+                int digit2 = Character.digit(str.charAt(i3 + 1), 16);
+                if (digit >= 0 && digit2 >= 0) {
+                    bArr[i2] = (byte) ((digit << 4) | digit2);
                 } else {
-                    z = false;
+                    js3.e("hex digit");
+                    return null;
                 }
-                d51Var.setEnabled(z);
-                return;
-            case 2:
-                LaunchActivity launchActivity = (LaunchActivity) obj7;
-                m01 m01Var = (m01) obj6;
-                sh5 sh5Var = (sh5) obj5;
-                zg1 zg1Var = (zg1) obj4;
-                Long l = (Long) obj3;
-                ec2 ec2Var = (ec2) obj2;
-                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
-                String str3 = LaunchActivity.C1;
-                if (tL_premium_boostsStatus == null) {
-                    if (m01Var != null) {
-                        m01Var.b();
+            }
+            return bArr;
+        }
+        js3.e("hex length");
+        return null;
+    }
+
+    public static boolean i(Context context) {
+        String str;
+        if (context != null && (str = qia.r) != null && str.length() != 0) {
+            try {
+                KeyguardManager keyguardManager = (KeyguardManager) context.getSystemService("keyguard");
+                if (keyguardManager != null) {
+                    if (keyguardManager.isDeviceSecure()) {
+                        return true;
                     }
-                    if (sh5Var != null) {
-                        sh5Var.run();
+                }
+            } catch (Exception e) {
+                ed4.g(e, true);
+            }
+        }
+        return false;
+    }
+
+    public static ArrayList o(Context context, long j2) {
+        ArrayList arrayList;
+        int i2;
+        synchronized (g) {
+            arrayList = new ArrayList();
+            File[] listFiles = new File(context.getNoBackupFilesDir(), "gramwallets").listFiles();
+            if (listFiles != null) {
+                for (File file : listFiles) {
+                    if (file.getName().endsWith(".json")) {
+                        try {
+                            JSONObject jSONObject = new JSONObject(new String(x(file), StandardCharsets.UTF_8));
+                            String string = jSONObject.getString("address");
+                            l55 l55Var = new l55(0, context, string);
+                            if (l55Var.d.equals(file)) {
+                                k55 v = l55Var.v(jSONObject);
+                                if (v.d == j2 && !((LinkedHashMap) v.e).isEmpty()) {
+                                    arrayList.add(string);
+                                }
+                            }
+                        } catch (Exception e) {
+                            ed4.g(e, true);
+                        }
+                    }
+                }
+            }
+            File[] listFiles2 = new File(context.getApplicationInfo().dataDir, "shared_prefs").listFiles();
+            if (listFiles2 != null) {
+                for (File file2 : listFiles2) {
+                    String name = file2.getName();
+                    if (name.endsWith(".xml.bak")) {
+                        i2 = 8;
+                    } else if (name.endsWith(".xml")) {
+                        i2 = 4;
+                    } else {
+                        i2 = 0;
+                    }
+                    if (name.startsWith("gramwallet_") && i2 != 0) {
+                        String substring = name.substring(11, name.length() - i2);
+                        try {
+                            l55 l55Var2 = new l55(0, context, substring);
+                            if (!l55Var2.d.exists()) {
+                                k55 s = l55Var2.s();
+                                if (s.d == j2 && !((LinkedHashMap) s.e).isEmpty() && !arrayList.contains(substring)) {
+                                    arrayList.add(substring);
+                                }
+                            }
+                        } catch (Exception e2) {
+                            ed4.g(e2, true);
+                        }
+                    }
+                }
+            }
+        }
+        return arrayList;
+    }
+
+    public static String p(byte[] bArr) {
+        char[] cArr = new char[bArr.length << 1];
+        char[] cArr2 = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
+        for (int i2 = 0; i2 < bArr.length; i2++) {
+            int i3 = i2 << 1;
+            byte b = bArr[i2];
+            cArr[i3] = cArr2[(b & 255) >>> 4];
+            cArr[i3 + 1] = cArr2[b & 15];
+        }
+        return new String(cArr);
+    }
+
+    public static boolean u(java.lang.Exception r1) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.l55.u(java.lang.Exception):boolean");
+    }
+
+    public static byte[] x(File file) {
+        FileInputStream fileInputStream = new FileInputStream(file);
+        try {
+            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+            byte[] bArr = new byte[4096];
+            while (true) {
+                int read = fileInputStream.read(bArr);
+                if (read != -1) {
+                    if (byteArrayOutputStream.size() + read <= 4194304) {
+                        byteArrayOutputStream.write(bArr, 0, read);
+                    } else {
+                        throw new IOException("wallet too large");
+                    }
+                } else {
+                    byte[] byteArray = byteArrayOutputStream.toByteArray();
+                    byteArrayOutputStream.close();
+                    fileInputStream.close();
+                    return byteArray;
+                }
+            }
+        } catch (Throwable th) {
+            try {
+                fileInputStream.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
+        }
+    }
+
+    public static boolean z(k55 k55Var, String str) {
+        for (JSONObject jSONObject : ((LinkedHashMap) k55Var.e).values()) {
+            if (str.equals(jSONObject.optString("alias"))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final void C() {
+        synchronized (g) {
+            HashMap hashMap = h;
+            File file = this.d;
+            hashMap.put(file.getAbsolutePath(), Long.valueOf(l() + 1));
+            hl.d3(new bv2(file.getAbsolutePath(), (byte) 6));
+            try {
+                this.f = null;
+                k55 k55Var = new k55();
+                k55Var.b = i(this.a);
+                w(k55Var, new LinkedHashMap());
+                d(k55Var);
+            } catch (Exception e) {
+                m(e);
+            }
+        }
+    }
+
+    public final byte[] a(k55 k55Var, String str) {
+        return ("GramWallet:2\n" + this.c + "\n" + k55Var.d + "\n" + str + "\n" + k55Var.b).getBytes(StandardCharsets.UTF_8);
+    }
+
+    public final void b(long j2, boolean z) {
+        String str;
+        qm4 qm4Var;
+        Object obj = g;
+        synchronized (obj) {
+            c(j2);
+        }
+        String absolutePath = this.d.getAbsolutePath();
+        l02 l02Var = new l02(this, j2, (byte) 7);
+        q55 q55Var = new q55();
+        q55Var.d = absolutePath;
+        hl.d3(new jc7(q55Var, l02Var, z, (byte) 22));
+        try {
+            if (!q55Var.a.await(90L, TimeUnit.SECONDS)) {
+                str = "AUTH_TIMEOUT";
+                q55Var.b = true;
+                qm4Var = new qm4(q55Var, (byte) 24);
+            } else {
+                str = q55Var.c;
+                q55Var.b = true;
+                qm4Var = new qm4(q55Var, (byte) 24);
+            }
+            hl.d3(qm4Var);
+            synchronized (obj) {
+                c(j2);
+            }
+            if (str == null) {
+                return;
+            }
+            throw new Exception(str);
+        } catch (Throwable th) {
+            q55Var.b = true;
+            hl.d3(new qm4(q55Var, (byte) 24));
+            throw th;
+        }
+    }
+
+    public final void c(long j2) {
+        if (j2 == l()) {
+            return;
+        }
+        throw new Exception("STORAGE_CANCELED");
+    }
+
+    public final void d(k55 k55Var) {
+        String str = this.c;
+        try {
+            FileDescriptor open = Os.open(this.d.getParent(), OsConstants.O_RDONLY, 0);
+            Os.fsync(open);
+            Os.close(open);
+            KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
+            keyStore.load(null);
+            Enumeration<String> aliases = keyStore.aliases();
+            while (aliases.hasMoreElements()) {
+                String nextElement = aliases.nextElement();
+                if (nextElement.startsWith(this.e) && !z(k55Var, nextElement)) {
+                    keyStore.deleteEntry(nextElement);
+                }
+            }
+            if (!k55Var.c) {
+                if (r().edit().clear().commit()) {
+                    keyStore.deleteEntry("gramwallet_free_" + str);
+                    keyStore.deleteEntry("gramwallet_lock_" + str);
+                    return;
+                }
+                throw new IOException("legacy cleanup");
+            }
+        } catch (Exception e) {
+            m(e);
+        }
+    }
+
+    public final void e(ArrayList arrayList) {
+        if (!arrayList.isEmpty()) {
+            synchronized (g) {
+                try {
+                    k55 s = s();
+                    KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
+                    keyStore.load(null);
+                    int size = arrayList.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        String str = (String) obj;
+                        if (!z(s, str)) {
+                            keyStore.deleteEntry(str);
+                        }
+                    }
+                } catch (Exception e) {
+                    m(e);
+                }
+            }
+        }
+    }
+
+    public final boolean f(byte[] bArr) {
+        boolean containsKey;
+        if (bArr != null && bArr.length != 0) {
+            synchronized (g) {
+                try {
+                    containsKey = ((LinkedHashMap) s().e).containsKey(p(bArr));
+                } catch (Exception e) {
+                    this.m(e);
+                    return false;
+                }
+            }
+            return containsKey;
+        }
+        return false;
+    }
+
+    public final byte[] g(k55 k55Var, String str) {
+        String str2;
+        Key key;
+        JSONObject jSONObject = (JSONObject) ((LinkedHashMap) k55Var.e).get(str);
+        if (jSONObject != null) {
+            if (jSONObject.optBoolean("legacy", false)) {
+                String string = r().getString("swkey", null);
+                if (string != null) {
+                    key = new SecretKeySpec(Base64.decode(string, 2), "AES");
+                } else {
+                    KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
+                    keyStore.load(null);
+                    if (k55Var.b) {
+                        str2 = "gramwallet_lock_";
+                    } else {
+                        str2 = "gramwallet_free_";
+                    }
+                    Key key2 = keyStore.getKey(str2 + this.c, null);
+                    if (key2 instanceof SecretKey) {
+                        key = (SecretKey) key2;
+                    } else {
+                        js3.e("legacy key missing");
+                        return null;
+                    }
+                }
+                Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7Padding");
+                cipher.init(2, key, new IvParameterSpec(B(jSONObject.getString("iv"))));
+                return cipher.doFinal(B(jSONObject.getString("ciphertext")));
+            }
+            Cipher cipher2 = Cipher.getInstance("AES/GCM/NoPadding");
+            cipher2.init(2, y(jSONObject), new GCMParameterSpec(128, Base64.decode(jSONObject.getString("iv"), 2)));
+            cipher2.updateAAD(a(k55Var, str));
+            return cipher2.doFinal(Base64.decode(jSONObject.getString("ciphertext"), 2));
+        }
+        js3.e("record missing");
+        return null;
+    }
+
+    public final u45 h(k55 k55Var, String str, long j2) {
+        byte[] g2;
+        try {
+            g2 = g(k55Var, str);
+        } catch (Exception e) {
+            if (k55Var.b && u(e)) {
+                this.b(j2, false);
+                try {
+                    g2 = this.g(k55Var, str);
+                } catch (Exception e2) {
+                    if (u(e2)) {
+                        this.b(j2, true);
+                        g2 = this.g(k55Var, str);
+                    } else {
+                        throw e2;
+                    }
+                }
+            } else {
+                throw e;
+            }
+        }
+        try {
+            return new u45(g2);
+        } finally {
+            Arrays.fill(g2, (byte) 0);
+        }
+    }
+
+    public final JSONObject j(k55 k55Var, String str, u45 u45Var, ArrayList arrayList, long j2) {
+        Cipher k;
+        String str2 = this.e + UUID.randomUUID();
+        arrayList.add(str2);
+        JSONObject put = new JSONObject().put("alias", str2);
+        KeyGenParameterSpec.Builder userAuthenticationRequired = new KeyGenParameterSpec.Builder(str2, 3).setKeySize(256).setBlockModes("GCM").setEncryptionPaddings("NoPadding").setUserAuthenticationRequired(k55Var.b);
+        if (k55Var.b) {
+            int i2 = Build.VERSION.SDK_INT;
+            if (i2 >= 30) {
+                userAuthenticationRequired.setUserAuthenticationParameters(30, 3);
+            } else {
+                userAuthenticationRequired.setUserAuthenticationValidityDurationSeconds(30);
+            }
+            if (i2 >= 24) {
+                userAuthenticationRequired.setInvalidatedByBiometricEnrollment(false);
+            }
+        }
+        KeyGenerator keyGenerator = KeyGenerator.getInstance("AES", "AndroidKeyStore");
+        keyGenerator.init(userAuthenticationRequired.build());
+        keyGenerator.generateKey();
+        try {
+            k = k(k55Var, str, put);
+        } catch (Exception e) {
+            if (k55Var.b && u(e)) {
+                this.b(j2, false);
+                try {
+                    k = this.k(k55Var, str, put);
+                } catch (Exception e2) {
+                    if (u(e2)) {
+                        this.b(j2, true);
+                        k = this.k(k55Var, str, put);
+                    } else {
+                        throw e2;
+                    }
+                }
+            } else {
+                throw e;
+            }
+        }
+        byte[] c = u45Var.c();
+        try {
+            put.put("ciphertext", Base64.encodeToString(k.doFinal(c), 2));
+            put.put("iv", Base64.encodeToString(k.getIV(), 2));
+            return put;
+        } finally {
+            Arrays.fill(c, (byte) 0);
+        }
+    }
+
+    public final Cipher k(k55 k55Var, String str, JSONObject jSONObject) {
+        Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+        cipher.init(1, y(jSONObject));
+        cipher.updateAAD(a(k55Var, str));
+        return cipher;
+    }
+
+    public final long l() {
+        long longValue;
+        synchronized (g) {
+            Long l = (Long) h.get(this.d.getAbsolutePath());
+            if (l == null) {
+                longValue = 0;
+            } else {
+                longValue = l.longValue();
+            }
+        }
+        return longValue;
+    }
+
+    public final void m(Exception exc) {
+        this.f = exc;
+        ed4.g(exc, true);
+    }
+
+    public final byte[][] n() {
+        byte[][] bArr;
+        synchronized (g) {
+            try {
+                ArrayList arrayList = new ArrayList();
+                for (String str : ((LinkedHashMap) s().e).keySet()) {
+                    arrayList.add(B(str));
+                }
+                bArr = (byte[][]) arrayList.toArray(new byte[0]);
+            } catch (Exception e) {
+                m(e);
+                return new byte[0];
+            }
+        }
+        return bArr;
+    }
+
+    public final void q(long j2, byte[] bArr, u45 u45Var, ngc ngcVar) {
+        u45 b;
+        String p;
+        if (u45Var == null) {
+            b = null;
+        } else {
+            b = u45Var.b();
+        }
+        u45 u45Var2 = b;
+        if (bArr == null) {
+            p = "";
+        } else {
+            p = p(bArr);
+        }
+        i.execute(new i55(this, p, u45Var2, l(), j2, ngcVar));
+    }
+
+    public final SharedPreferences r() {
+        return this.a.getSharedPreferences("gramwallet_" + this.c, 0);
+    }
+
+    public final k55 s() {
+        File file = this.d;
+        if (file.exists()) {
+            return v(new JSONObject(new String(x(file), StandardCharsets.UTF_8)));
+        }
+        k55 k55Var = new k55();
+        SharedPreferences r = r();
+        k55Var.b = r.getBoolean("locked", i(this.a));
+        k55Var.d = r.getLong("userId", 0L);
+        k55Var.a = r.getInt("lastUsageDate", 0);
+        if (r.contains("phrase")) {
+            String p = p(B(r.getString("pubkey", "")));
+            if (!p.isEmpty()) {
+                JSONObject jSONObject = new JSONObject();
+                jSONObject.put("legacy", true);
+                jSONObject.put("ciphertext", r.getString("phrase", null));
+                jSONObject.put("iv", r.getString("iv", null));
+                ((LinkedHashMap) k55Var.e).put(p, jSONObject);
+                k55Var.c = true;
+                return k55Var;
+            }
+            js3.e("legacy public key missing");
+            return null;
+        }
+        return k55Var;
+    }
+
+    public final void t(k55 k55Var, String str, LinkedHashMap linkedHashMap, ArrayList arrayList, long j2) {
+        LinkedHashMap linkedHashMap2 = (LinkedHashMap) k55Var.e;
+        ArrayList arrayList2 = new ArrayList(linkedHashMap2.keySet());
+        int size = arrayList2.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            String str2 = (String) obj;
+            if (!str2.equals(str) && ((JSONObject) linkedHashMap2.get(str2)).optBoolean("legacy", false)) {
+                u45 h2 = h(k55Var, str2, j2);
+                linkedHashMap.put(str2, h2);
+                linkedHashMap2.put(str2, j(k55Var, str2, h2, arrayList, j2));
+            }
+        }
+        k55Var.c = false;
+    }
+
+    public final k55 v(JSONObject jSONObject) {
+        if (jSONObject.getInt("version") == 2) {
+            if (this.c.equals(jSONObject.getString("address"))) {
+                k55 k55Var = new k55();
+                k55Var.d = jSONObject.getLong("userId");
+                k55Var.a = jSONObject.getInt("lastUsage");
+                k55Var.b = jSONObject.getBoolean("locked");
+                JSONObject jSONObject2 = jSONObject.getJSONObject("records");
+                Iterator<String> keys = jSONObject2.keys();
+                while (keys.hasNext()) {
+                    String next = keys.next();
+                    if (!next.isEmpty() && next.equals(p(B(next)))) {
+                        JSONObject jSONObject3 = jSONObject2.getJSONObject(next);
+                        ((LinkedHashMap) k55Var.e).put(next, jSONObject3);
+                        k55Var.c |= jSONObject3.optBoolean("legacy", false);
+                    } else {
+                        js3.e("public key encoding");
+                        return null;
+                    }
+                }
+                return k55Var;
+            }
+        }
+        js3.e("wallet format/address");
+        return null;
+    }
+
+    public final void w(k55 k55Var, LinkedHashMap linkedHashMap) {
+        boolean exists;
+        boolean delete;
+        File file = this.d;
+        File parentFile = file.getParentFile();
+        if (!parentFile.isDirectory() && !parentFile.mkdirs()) {
+            js3.e("wallet directory");
+            return;
+        }
+        JSONObject jSONObject = new JSONObject();
+        for (Map.Entry entry : ((LinkedHashMap) k55Var.e).entrySet()) {
+            jSONObject.put((String) entry.getKey(), entry.getValue());
+        }
+        String jSONObject2 = new JSONObject().put("version", 2).put("address", this.c).put("userId", k55Var.d).put("lastUsage", k55Var.a).put("locked", k55Var.b).put("records", jSONObject).toString();
+        Charset charset = StandardCharsets.UTF_8;
+        byte[] bytes = jSONObject2.getBytes(charset);
+        if (bytes.length <= 4194304) {
+            File file2 = new File(parentFile, file.getName() + ".pending");
+            try {
+                FileOutputStream fileOutputStream = new FileOutputStream(file2);
+                fileOutputStream.write(bytes);
+                fileOutputStream.flush();
+                fileOutputStream.getFD().sync();
+                fileOutputStream.close();
+                byte[] x = x(file2);
+                if (Arrays.equals(bytes, x)) {
+                    k55 v = v(new JSONObject(new String(x, charset)));
+                    for (Map.Entry entry2 : linkedHashMap.entrySet()) {
+                        byte[] c = ((u45) entry2.getValue()).c();
+                        byte[] g2 = g(v, (String) entry2.getKey());
+                        if (MessageDigest.isEqual(c, g2)) {
+                            Arrays.fill(c, (byte) 0);
+                            if (g2 != null) {
+                                Arrays.fill(g2, (byte) 0);
+                            }
+                        } else {
+                            throw new IOException("wallet decryption mismatch");
+                        }
+                    }
+                    Os.rename(file2.getAbsolutePath(), file.getAbsolutePath());
+                    hl.d3(new wm3((byte) 11));
+                    if (exists) {
+                        if (!delete) {
+                            return;
+                        }
                         return;
                     }
                     return;
                 }
-                zg1Var.b(l.longValue(), tL_premium_boostsStatus, new l55(launchActivity, m01Var, l, tL_premium_boostsStatus, ec2Var, sh5Var, (byte) 3));
-                return;
-            case 3:
-                LaunchActivity launchActivity2 = (LaunchActivity) obj7;
-                m01 m01Var2 = (m01) obj6;
-                Long l2 = (Long) obj5;
-                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus2 = (TL_stories.TL_premium_boostsStatus) obj4;
-                ec2 ec2Var2 = (ec2) obj3;
-                sh5 sh5Var2 = (sh5) obj2;
-                yg1 yg1Var = (yg1) obj;
-                String str4 = LaunchActivity.C1;
-                if (m01Var2 != null) {
-                    m01Var2.b();
+                throw new IOException("wallet read-back mismatch");
+            } finally {
+                if (file2.exists() && !file2.delete()) {
+                    ed4.g(new IOException("wallet staging cleanup"), true);
                 }
-                e Q = LaunchActivity.Q();
-                if (Q instanceof kk6) {
-                    Q = ((kk6) Q).a0();
-                }
-                e eVar = Q;
-                if (eVar != null) {
-                    kqb resourceProvider = eVar.getResourceProvider();
-                    if (eVar.getLastStoryViewer() != null && eVar.getLastStoryViewer().K0) {
-                        resourceProvider = eVar.getLastStoryViewer().E;
-                    }
-                    o56 o56Var = new o56(19, launchActivity2.P, resourceProvider, launchActivity2, eVar);
-                    o56Var.s1(yg1Var);
-                    if (!(eVar instanceof cv1) ? !(!(eVar instanceof dk3) || (ui3Var = ((dk3) eVar).H3) == null || ui3Var.getCurrentFragmetDialogId() != l2.longValue()) : ((cv1) eVar).a() == l2.longValue()) {
-                        z2 = true;
-                    }
-                    o56Var.r1(tL_premium_boostsStatus2, z2);
-                    o56Var.t1(l2.longValue());
-                    o56Var.b2 = ec2Var2;
-                    eVar.showDialog(o56Var);
-                    if (sh5Var2 != null) {
-                        try {
-                            sh5Var2.run();
-                            return;
-                        } catch (Exception e) {
-                            yc4.g(e, true);
-                            return;
-                        }
-                    }
-                    return;
-                }
-                return;
-            case 4:
-                final go7 go7Var = (go7) obj7;
-                s76 s76Var = (s76) obj6;
-                String str5 = (String) obj5;
-                TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) obj4;
-                uv2 uv2Var = (uv2) obj3;
-                CharacterStyle characterStyle = (CharacterStyle) obj2;
-                final TLRPC.User user = (TLRPC.User) obj;
-                zn7 zn7Var = go7Var.a;
-                if (zn7Var.getParentActivity() != null) {
-                    if (user != null) {
-                        userFull = go7Var.a().Y1(user.id);
-                    } else {
-                        userFull = null;
-                    }
-                    gv5 L = gv5.L(zn7Var, s76Var);
-                    ww9 ww9Var = new ww9(zn7Var.getParentActivity(), go7Var.b);
-                    L.p = new fm1(ww9Var, (byte) 1);
-                    ft ftVar = new ft(go7Var, user, str5, (byte) 29);
-                    gv5 M = L.M();
-                    M.b(2131231246, sc6.M0(2131753741, null), new xn1(L, (byte) 0), false);
-                    M.k();
-                    M.b(2131232052, sc6.M0(2131751674, null), new oe7(go7Var, L, str5, (byte) 13), false);
-                    M.b(2131231787, sc6.M0(2131754368, null), new vi7(ftVar, (byte) 8), false);
-                    if (tL_contact == null && (user == null || !uv2Var.g0.containsKey(Long.valueOf(user.id)))) {
-                        L.b(2131232107, sc6.M0(2131754370, null), new b10(L, M, (byte) 6), false);
-                        L.k();
-                    }
-                    if (user == null) {
-                        spannableString = null;
-                        L.b(2131231843, sc6.M0(2131748853, null), new oe7(go7Var, str5, uv2Var, (byte) 14), false);
-                        L.b(2131232093, sc6.M0(2131743166, null), new co7(go7Var, str5, (byte) 2), false);
-                        L.b(2131232111, sc6.M0(2131751717, null), new co7(go7Var, str5, (byte) 3), false);
-                        L.k();
-                        L.p(13, -1, sc6.M0(2131747552, null));
-                    } else {
-                        spannableString = null;
-                        L.b(2131232121, sc6.M0(2131745321, null), new an7(go7Var, user, (byte) 3), false);
-                        if (!cec.D(user)) {
-                            L.b(2131232091, sc6.M0(2131743165, null), new Runnable() {
-                                @Override
-                                public final void run() {
-                                    boolean z3;
-                                    boolean z4;
-                                    byte b3 = r4;
-                                    go7 go7Var2 = go7Var;
-                                    switch (b3) {
-                                        case 0:
-                                            zn7 zn7Var2 = go7Var2.a;
-                                            TLRPC.UserFull userFull2 = userFull;
-                                            if (userFull2 != null && userFull2.video_calls_available) {
-                                                z3 = true;
-                                            } else {
-                                                z3 = false;
-                                            }
-                                            pnc.m(user, false, z3, zn7Var2.getParentActivity(), userFull2, zn7Var2.getAccountInstance());
-                                            return;
-                                        default:
-                                            zn7 zn7Var3 = go7Var2.a;
-                                            TLRPC.UserFull userFull3 = userFull;
-                                            if (userFull3 != null && userFull3.video_calls_available) {
-                                                z4 = true;
-                                            } else {
-                                                z4 = false;
-                                            }
-                                            pnc.m(user, true, z4, zn7Var3.getParentActivity(), userFull3, zn7Var3.getAccountInstance());
-                                            return;
-                                    }
-                                }
-                            }, false);
-                            b = 1;
-                            L.b(2131232427, sc6.M0(2131743255, null), new Runnable() {
-                                @Override
-                                public final void run() {
-                                    boolean z3;
-                                    boolean z4;
-                                    byte b3 = r4;
-                                    go7 go7Var2 = go7Var;
-                                    switch (b3) {
-                                        case 0:
-                                            zn7 zn7Var2 = go7Var2.a;
-                                            TLRPC.UserFull userFull2 = userFull;
-                                            if (userFull2 != null && userFull2.video_calls_available) {
-                                                z3 = true;
-                                            } else {
-                                                z3 = false;
-                                            }
-                                            pnc.m(user, false, z3, zn7Var2.getParentActivity(), userFull2, zn7Var2.getAccountInstance());
-                                            return;
-                                        default:
-                                            zn7 zn7Var3 = go7Var2.a;
-                                            TLRPC.UserFull userFull3 = userFull;
-                                            if (userFull3 != null && userFull3.video_calls_available) {
-                                                z4 = true;
-                                            } else {
-                                                z4 = false;
-                                            }
-                                            pnc.m(user, true, z4, zn7Var3.getParentActivity(), userFull3, zn7Var3.getAccountInstance());
-                                            return;
-                                    }
-                                }
-                            }, false);
-                        } else {
-                            b = 1;
-                        }
-                        L.b(2131232093, sc6.M0(2131743166, null), new co7(go7Var, str5, (byte) 0), false);
-                        L.b(2131232111, sc6.M0(2131751717, null), new co7(go7Var, str5, b), false);
-                        L.k();
-                        L.n(user, sc6.M0(2131743190, null), new oe7(go7Var, ww9Var, user, (byte) 12));
-                    }
-                    if (characterStyle instanceof zac) {
-                        String url = ((zac) characterStyle).getURL();
-                        if (url == null) {
-                            url = "";
-                        }
-                        String trim = url.trim();
-                        if (trim.startsWith("tel:")) {
-                            trim = trim.substring(4);
-                        }
-                        if (trim.length() > 204) {
-                            trim = trim.substring(0, 204).concat("…");
-                        }
-                        SpannableString spannableString3 = new SpannableString(trim);
-                        spannableString3.setSpan(characterStyle, 0, spannableString3.length(), 33);
-                        spannableString2 = spannableString3;
-                    } else {
-                        spannableString2 = spannableString;
-                    }
-                    go7Var.h(ww9Var, L, s76Var, characterStyle, spannableString2);
-                    return;
-                }
-                return;
-            default:
-                TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr = (TL_wallet.inputTonConnectOauthSession[]) obj5;
-                TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest = (TLRPC.TL_urlAuthResultRequest) obj4;
-                nx0 nx0Var = (nx0) obj3;
-                se seVar = (se) obj2;
-                TL_wallet.inputTonConnectOauthSession inputtonconnectoauthsession = (TL_wallet.inputTonConnectOauthSession) obj;
-                ((nx0[]) obj7)[0] = null;
-                ps7.a = null;
-                if (((boolean[]) obj6)[0]) {
-                    Arrays.fill(inputtonconnectoauthsession.challenge_answer, (byte) 0);
-                    return;
-                }
-                inputtonconnectoauthsessionArr[0] = inputtonconnectoauthsession;
-                if (!tL_urlAuthResultRequest.request_write_access && !tL_urlAuthResultRequest.request_phone_number) {
-                    seVar.run();
-                    return;
-                }
-                ps7.a = nx0Var;
-                nx0Var.show();
-                return;
+            }
         }
+        js3.e("wallet too large");
     }
 
-    public l55(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.e = obj3;
-        this.f = obj4;
-        this.d = obj5;
-        this.g = obj6;
+    public final SecretKey y(JSONObject jSONObject) {
+        String string = jSONObject.getString("alias");
+        if (string.startsWith(this.e)) {
+            KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
+            keyStore.load(null);
+            Key key = keyStore.getKey(string, null);
+            if (key != null) {
+                if (jSONObject.has("wrappedKey")) {
+                    Cipher cipher = Cipher.getInstance("RSA/ECB/PKCS1Padding");
+                    cipher.init(2, key);
+                    byte[] doFinal = cipher.doFinal(Base64.decode(jSONObject.getString("wrappedKey"), 2));
+                    try {
+                        if (doFinal.length == 32) {
+                            return new SecretKeySpec(doFinal, "AES");
+                        }
+                        throw new IOException("wrapped key length");
+                    } finally {
+                        Arrays.fill(doFinal, (byte) 0);
+                    }
+                } else if (key instanceof SecretKey) {
+                    return (SecretKey) key;
+                } else {
+                    js3.e("keystore key type");
+                    return null;
+                }
+            }
+            js3.e("keystore key missing");
+            return null;
+        }
+        js3.e("key alias outside wallet");
+        return null;
     }
 }

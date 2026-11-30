@@ -1,29 +1,30 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-public final class q78 extends lbb {
-    public final cfb I;
-    public final m88 J;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+public final class q78 implements NativeLifecycleLock.NativeRunnable {
+    public final byte a;
+    public final PeerConnection b;
+    public final boolean c;
 
-    public q78(m88 m88Var, Context context, s78 s78Var, g63 g63Var, cfb cfbVar) {
-        super(context, s78Var, g63Var);
-        this.J = m88Var;
-        this.I = cfbVar;
+    public q78(PeerConnection peerConnection, boolean z, byte b) {
+        this.a = b;
+        this.b = peerConnection;
+        this.c = z;
     }
 
     @Override
-    public final void b(boolean z) {
-        i88 i88Var = this.J.A1;
-        if (i88Var != null) {
-            cfb cfbVar = ((teb) i88Var).d;
-            cfbVar.i1 = z;
-            cfbVar.U();
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                peerConnection.lambda$setAudioRecording$11(z);
+                return;
+            default:
+                peerConnection.lambda$setAudioPlayout$10(z);
+                return;
         }
-    }
-
-    @Override
-    public final Bitmap getPlayingBitmap() {
-        return this.J.getPlayingBitmap();
     }
 }

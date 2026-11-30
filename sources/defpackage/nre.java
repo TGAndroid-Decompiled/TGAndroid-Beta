@@ -1,14 +1,14 @@
 package defpackage;
+public final class nre {
+    public final i2f a;
+    public final pqe b;
+    public final bqe c;
+    public final oxe d;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class nre {
-    public static void a(Parcel parcel, Parcelable parcelable) {
-        if (parcelable != null) {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
-            return;
-        }
-        parcel.writeInt(0);
+    public nre(nca ncaVar) {
+        this.a = (i2f) ncaVar.a;
+        this.b = (pqe) ncaVar.b;
+        this.c = (bqe) ncaVar.c;
+        this.d = (oxe) ncaVar.d;
     }
 }

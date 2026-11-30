@@ -1,23 +1,25 @@
 package defpackage;
+public final class pyc implements Runnable {
+    public final byte a;
+    public final syc b;
 
-import android.graphics.Bitmap;
-import java.io.File;
-import org.telegram.ui.WallpapersListActivity;
-public final class pyc implements lyc {
-    public final WallpapersListActivity a;
-
-    public pyc(WallpapersListActivity wallpapersListActivity) {
-        this.a = wallpapersListActivity;
+    public pyc(syc sycVar, byte b) {
+        this.a = b;
+        this.b = sycVar;
     }
 
     @Override
-    public final void b(File file, Bitmap bitmap, boolean z) {
-        ftb ftbVar = new ftb(new vyc(file, file, ""), bitmap, false);
-        ftbVar.g1(0L);
-        this.a.presentFragment(ftbVar, z);
-    }
-
-    @Override
-    public final void a() {
+    public final void run() {
+        byte b = this.a;
+        syc sycVar = this.b;
+        switch (b) {
+            case 0:
+                sycVar.e0 = null;
+                return;
+            default:
+                sycVar.getClass();
+                e31.b0(sycVar).N(xd6.M0(2131745581, null), xd6.M0(2131751062, null)).j();
+                return;
+        }
     }
 }

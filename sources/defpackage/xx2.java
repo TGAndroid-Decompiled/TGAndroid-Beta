@@ -1,11 +1,10 @@
 package defpackage;
-public final class xx2 implements ux2 {
-    public final rs4 a;
-    public final ux2 b;
+public interface xx2 {
+    Object fold(Object obj, kt4 kt4Var);
 
-    public xx2(ux2 ux2Var, rs4 rs4Var) {
-        ux2Var.getClass();
-        this.a = rs4Var;
-        this.b = ux2Var instanceof xx2 ? ((xx2) ux2Var).b : ux2Var;
-    }
+    vx2 get(wx2 wx2Var);
+
+    xx2 minusKey(wx2 wx2Var);
+
+    xx2 plus(xx2 xx2Var);
 }

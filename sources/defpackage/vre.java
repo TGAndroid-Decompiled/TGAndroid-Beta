@@ -1,17 +1,8 @@
 package defpackage;
-public final class vre implements us7 {
-    public static final vre a = new Object();
 
-    static {
-        mqb.y(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, new qqd(1)), 2)));
-    }
+import android.view.View;
+public abstract class vre {
+    public abstract View b(int i);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    public abstract boolean c();
 }

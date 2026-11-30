@@ -1,37 +1,35 @@
 package defpackage;
-public enum wyb extends izb {
+public enum wyb extends p0c {
     public wyb() {
-        super("BetweenDoctypePublicAndSystemIdentifiers", 59);
+        super("ScriptDataDoubleEscapedDash", 29);
     }
 
     @Override
-    public final void c(swb swbVar, kk1 kk1Var) {
+    public final void c(zxb zxbVar, kk1 kk1Var) {
         char d = kk1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    dxb dxbVar = izb.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            swbVar.m(this);
-                            swbVar.c = izb.D0;
-                            return;
-                        }
-                        swbVar.l(this);
-                        swbVar.j();
-                        swbVar.c = dxbVar;
+        uyb uybVar = p0c.S;
+        if (d != 0) {
+            if (d != '-') {
+                if (d != '<') {
+                    if (d != 65535) {
+                        zxbVar.f(d);
+                        zxbVar.c = uybVar;
                         return;
                     }
-                    swbVar.j();
-                    swbVar.c = dxbVar;
+                    zxbVar.l(this);
+                    zxbVar.c = p0c.a;
                     return;
                 }
-                swbVar.m(this);
-                swbVar.c = izb.B0;
+                zxbVar.f(d);
+                zxbVar.c = p0c.V;
                 return;
             }
-            swbVar.m(this);
-            swbVar.c = izb.A0;
+            zxbVar.f(d);
+            zxbVar.c = p0c.U;
+            return;
         }
+        zxbVar.m(this);
+        zxbVar.f((char) 65533);
+        zxbVar.c = uybVar;
     }
 }

@@ -1,29 +1,83 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_update;
-public final class t7a implements Runnable {
-    public final byte a;
-    public final eaa b;
-    public final TL_update.TL_updateNewChannelMessage c;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class t7a extends emc {
+    public boolean x0;
+    public final y7a y0;
+    public final y7a z0;
 
-    public t7a(eaa eaaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, byte b) {
-        this.a = b;
-        this.b = eaaVar;
-        this.c = tL_updateNewChannelMessage;
+    public t7a(y7a y7aVar, Context context) {
+        super(context);
+        this.z0 = y7aVar;
+        this.y0 = y7aVar;
+    }
+
+    public final boolean A(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            this.x0 = true;
+        }
+        if (this.x0 && this.y0.y <= 0) {
+            try {
+                return super.onInterceptTouchEvent(motionEvent);
+            } catch (Exception unused) {
+            }
+        }
+        return false;
+    }
+
+    public final boolean B(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            this.x0 = true;
+        }
+        if (this.x0 && this.y0.y <= 0) {
+            return super.onTouchEvent(motionEvent);
+        }
+        return false;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
-        eaa eaaVar = this.b;
-        switch (b) {
-            case 0:
-                eaaVar.getMessagesController().V3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
-                return;
-            default:
-                eaaVar.getMessagesController().V3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
-                return;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float y = motionEvent.getY();
+        currentTopOffset = this.z0.getCurrentTopOffset();
+        if (y < currentTopOffset && motionEvent.getAction() == 0) {
+            return false;
         }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float currentTopOffset2;
+        float y = motionEvent.getY();
+        y7a y7aVar = this.z0;
+        currentTopOffset = y7aVar.getCurrentTopOffset();
+        if (y >= currentTopOffset) {
+            currentTopOffset2 = y7aVar.getCurrentTopOffset();
+            if (Math.abs(currentTopOffset2 - y7aVar.d) > hl.M(1.0f)) {
+                return false;
+            }
+            return A(motionEvent);
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float currentTopOffset2;
+        float y = motionEvent.getY();
+        y7a y7aVar = this.z0;
+        currentTopOffset = y7aVar.getCurrentTopOffset();
+        if (y >= currentTopOffset) {
+            currentTopOffset2 = y7aVar.getCurrentTopOffset();
+            if (Math.abs(currentTopOffset2 - y7aVar.d) > hl.M(1.0f)) {
+                return false;
+            }
+            return B(motionEvent);
+        }
+        return false;
     }
 }

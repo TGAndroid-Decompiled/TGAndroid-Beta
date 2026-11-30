@@ -1,17 +1,18 @@
 package defpackage;
-public final class wae implements us7 {
-    public static final wae a = new Object();
+public enum wae implements ixe {
+    FORMAT_UNKNOWN(0),
+    FORMAT_LUMINANCE(1),
+    FORMAT_RGB8(2),
+    FORMAT_MONOCHROME(3);
+    
+    public final byte a;
 
-    static {
-        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)), 4)), 5)));
+    wae(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final String toString() {
+        return "<" + wae.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

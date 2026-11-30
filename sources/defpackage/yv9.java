@@ -1,37 +1,9 @@
 package defpackage;
-
-import java.io.Closeable;
-public final class yv9 implements h46, Closeable {
-    public final String a;
-    public final xv9 b;
-    public boolean c;
-
-    public yv9(String str, xv9 xv9Var) {
-        this.a = str;
-        this.b = xv9Var;
-    }
-
-    public final void a(oo ooVar, c46 c46Var) {
-        ooVar.getClass();
-        c46Var.getClass();
-        if (!this.c) {
-            this.c = true;
-            c46Var.a(this);
-            ooVar.f(this.a, this.b.e);
-            return;
-        }
-        wtb.i("Already attached to lifecycleOwner");
-    }
+public final class yv9 extends wt4 implements mt4 {
+    public static final yv9 a = new wt4(3, pn4.class, "emit", "emit(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", 0);
 
     @Override
-    public final void b(k46 k46Var, a46 a46Var) {
-        if (a46Var == a46.ON_DESTROY) {
-            this.c = false;
-            k46Var.m().b(this);
-        }
-    }
-
-    @Override
-    public final void close() {
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        return ((pn4) obj).c(obj2, (kx2) obj3);
     }
 }

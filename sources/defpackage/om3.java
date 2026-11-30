@@ -1,38 +1,25 @@
 package defpackage;
 
-import org.telegram.ui.Dictation.DictationAsr;
-public final class om3 implements Runnable {
-    public final byte a;
-    public final boolean[] b;
-    public final j5c c;
+import org.telegram.tgnet.tl.TL_aicompose;
+public final class om3 {
+    public final String a;
+    public final long b;
+    public final TL_aicompose.AiComposeTone c;
+    public final boolean d;
+    public String e;
+    public int f;
 
-    public om3(boolean[] zArr, j5c j5cVar, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = j5cVar;
+    public om3(String str, long j, TL_aicompose.AiComposeTone aiComposeTone, boolean z) {
+        this.a = str;
+        this.b = j;
+        this.c = aiComposeTone;
+        this.d = z;
     }
 
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                boolean[] zArr = this.b;
-                j5c j5cVar = this.c;
-                xm3[] xm3VarArr = DictationAsr.a;
-                if (!zArr[0]) {
-                    j5cVar.a(null, null, true);
-                    return;
-                }
-                return;
-            default:
-                boolean[] zArr2 = this.b;
-                j5c j5cVar2 = this.c;
-                xm3[] xm3VarArr2 = DictationAsr.a;
-                if (!zArr2[0]) {
-                    j5cVar2.a(null, null, true);
-                    return;
-                }
-                return;
+    public final String a() {
+        if (this.d) {
+            return xd6.M0(2131744971, null);
         }
+        return this.a;
     }
 }

@@ -1,23 +1,25 @@
 package defpackage;
 
-import java.util.concurrent.ConcurrentLinkedQueue;
-import org.telegram.ui.Dictation.DictationAsr;
-public final class x96 {
-    public final m85 a;
-    public boolean c;
-    public volatile boolean d;
-    public Thread e;
-    public final ConcurrentLinkedQueue b = new ConcurrentLinkedQueue();
-    public long f = 1;
+import android.widget.AbsListView;
+public final class x96 implements AbsListView.OnScrollListener {
+    public final y96 a;
 
-    public x96(m85 m85Var) {
-        this.a = m85Var;
+    public x96(y96 y96Var) {
+        this.a = y96Var;
     }
 
-    public static boolean a() {
-        if (!DictationAsr.G() || !ce7.e1().getBoolean("asr_live_captions", false)) {
-            return false;
+    @Override
+    public final void onScrollStateChanged(AbsListView absListView, int i) {
+        y96 y96Var = this.a;
+        w96 w96Var = y96Var.H;
+        np npVar = y96Var.P;
+        if (i == 1 && npVar.getInputMethodMode() != 2 && npVar.getContentView() != null) {
+            y96Var.L.removeCallbacks(w96Var);
+            w96Var.run();
         }
-        return true;
+    }
+
+    @Override
+    public final void onScroll(AbsListView absListView, int i, int i2, int i3) {
     }
 }

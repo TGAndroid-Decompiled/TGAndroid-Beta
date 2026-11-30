@@ -1,32 +1,10 @@
 package defpackage;
+public interface nib {
+    public static final hof B = new hof((byte) 26);
 
-import org.webrtc.SurfaceTextureHelper;
-public final class nib implements Runnable {
-    public final byte a;
-    public final SurfaceTextureHelper b;
+    int B(np4 np4Var);
 
-    public nib(SurfaceTextureHelper surfaceTextureHelper, byte b) {
-        this.a = b;
-        this.b = surfaceTextureHelper;
-    }
+    boolean j(np4 np4Var);
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        SurfaceTextureHelper surfaceTextureHelper = this.b;
-        switch (b) {
-            case 0:
-                SurfaceTextureHelper.c(surfaceTextureHelper);
-                return;
-            case 1:
-                SurfaceTextureHelper.b(surfaceTextureHelper);
-                return;
-            case 2:
-                SurfaceTextureHelper.a(surfaceTextureHelper);
-                return;
-            default:
-                SurfaceTextureHelper.g(surfaceTextureHelper);
-                return;
-        }
-    }
+    pib r(np4 np4Var);
 }

@@ -1,50 +1,14 @@
 package defpackage;
 
-import android.view.View;
-import java.lang.ref.WeakReference;
+import java.util.LinkedHashMap;
 public final class qlc {
-    public final WeakReference a;
+    public final LinkedHashMap a = new LinkedHashMap();
 
-    public qlc(View view) {
-        this.a = new WeakReference(view);
-    }
-
-    public final void a(float f) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().alpha(f);
+    public final void a() {
+        LinkedHashMap linkedHashMap = this.a;
+        for (mlc mlcVar : linkedHashMap.values()) {
+            mlcVar.a();
         }
-    }
-
-    public final void b() {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().cancel();
-        }
-    }
-
-    public final void c(long j) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().setDuration(j);
-        }
-    }
-
-    public final void d(tlc tlcVar) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            if (tlcVar != null) {
-                view.animate().setListener(new xf8((Object) tlcVar, view, (byte) 21));
-            } else {
-                view.animate().setListener(null);
-            }
-        }
-    }
-
-    public final void e(float f) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().translationY(f);
-        }
+        linkedHashMap.clear();
     }
 }

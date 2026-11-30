@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.ui.o;
-public final class yt extends z2f {
+public final class yt extends s4f {
     public final byte a;
     public final o b;
 
@@ -35,8 +35,8 @@ public final class yt extends z2f {
     public final void b() {
         switch (this.a) {
             case 0:
-                if (gl.D3()) {
-                    new e31(this.b.h0, null).i(sc6.M0(2131743839, null)).j();
+                if (hl.D3()) {
+                    new e31(this.b.h0, null).i(xd6.M0(2131743839, null)).j();
                     return;
                 }
                 return;

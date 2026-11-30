@@ -42,7 +42,7 @@ public final class tk1 {
             if (i == 0) {
                 staticLayoutArr2 = staticLayoutArr3;
             }
-            staticLayout = new StaticLayout(charSequence, textPaint, gl.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            staticLayout = new StaticLayout(charSequence, textPaint, hl.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
             staticLayoutArr2[i2] = staticLayout;
         }
         canvas.save();
@@ -71,14 +71,14 @@ public final class tk1 {
                 i3 = 6;
             }
             decimalFormat2.setMaximumFractionDigits(i3);
-            return kj1.L("TON " + this.h.format(j / 1.0E9d), textPaint, 0.8f, -gl.M(0.66f), false);
+            return kj1.L("TON " + this.h.format(j / 1.0E9d), textPaint, 0.8f, -hl.M(0.66f), false);
         } else if (i2 == 2) {
             if (i == 1) {
                 return "≈" + di0.h().e(j, "USD");
             }
-            return b2b.a1(false, "XTR ".concat(sc6.E(j, ' ')), 0.65f, null);
+            return h3b.a1(false, "XTR ".concat(xd6.E(j, ' ')), 0.65f, null);
         } else {
-            return gl.p0((int) j, 0);
+            return hl.p0((int) j, 0);
         }
     }
 }

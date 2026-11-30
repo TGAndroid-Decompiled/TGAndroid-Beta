@@ -9,13 +9,13 @@ import android.widget.FrameLayout;
 public final class a extends FrameLayout {
     public final Paint a;
     public final RectF b;
-    public final kqb c;
+    public final trb c;
     public final ChatActivityEnterView d;
 
-    public a(ChatActivityEnterView chatActivityEnterView, Activity activity, kqb kqbVar) {
+    public a(ChatActivityEnterView chatActivityEnterView, Activity activity, trb trbVar) {
         super(activity);
         this.d = chatActivityEnterView;
-        this.c = kqbVar;
+        this.c = trbVar;
         this.a = new Paint(1);
         this.b = new RectF();
     }
@@ -29,13 +29,13 @@ public final class a extends FrameLayout {
             if (yw1Var != null && yw1Var.getVisibility() == 0) {
                 f = 1.0f - chatActivityEnterView.T0.getAlpha();
             }
-            float O = gl.O(19.0f);
-            int J0 = chatActivityEnterView.J0(pqb.Pe);
+            float O = hl.O(19.0f);
+            int J0 = chatActivityEnterView.J0(xrb.Pe);
             Paint paint = this.a;
             paint.setColor(J0);
-            float O2 = gl.O(3.0f);
-            float O3 = gl.O(38.0f);
-            float measuredWidth = (getMeasuredWidth() - gl.O(38.0f)) - O2;
+            float O2 = hl.O(3.0f);
+            float O3 = hl.O(38.0f);
+            float measuredWidth = (getMeasuredWidth() - hl.O(38.0f)) - O2;
             float measuredHeight = (getMeasuredHeight() - O3) - O2;
             float measuredWidth2 = getMeasuredWidth() - O2;
             float measuredHeight2 = getMeasuredHeight() - O2;

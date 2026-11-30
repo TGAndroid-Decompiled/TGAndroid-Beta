@@ -7,10 +7,10 @@ public abstract class d11 {
 
     static {
         if (Build.VERSION.SDK_INT >= 30) {
-            yma.f(30);
-            yma.f(31);
-            yma.f(33);
-            yma.f(1000000);
+            foa.f(30);
+            foa.f(31);
+            foa.f(33);
+            foa.f(1000000);
         }
     }
 

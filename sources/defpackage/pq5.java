@@ -1,23 +1,13 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class pq5 extends c4 {
-    public static final Parcelable.Creator<pq5> CREATOR = new d6e((byte) 7);
-
-    public final boolean equals(Object obj) {
-        if (this == obj || (obj instanceof pq5)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return 0;
-    }
-
+public final class pq5 extends kq5 {
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        a1f.s(parcel, a1f.r(parcel, 20293));
+    public final lq5 a(Object obj) {
+        c(obj);
+        return this;
+    }
+
+    public final yc9 f() {
+        this.c = true;
+        return sq5.o(this.b, this.a);
     }
 }

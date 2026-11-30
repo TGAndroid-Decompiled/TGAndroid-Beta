@@ -1,50 +1,29 @@
 package defpackage;
 
-import android.view.View;
-public final class ji3 extends qn {
-    public final byte b;
-    public final dk3 c;
+import android.text.SpannableStringBuilder;
+public final class ji3 extends v19 {
+    public final byte f0 = 0;
+    public final Object g0;
 
-    public ji3(dk3 dk3Var, byte b) {
-        super("animationValue", (byte) 0);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = dk3Var;
-                super("viewPagerTranslation", (byte) 0);
-                return;
-            default:
-                this.c = dk3Var;
-                return;
-        }
+    public ji3(r3c r3cVar, SpannableStringBuilder spannableStringBuilder, SpannableStringBuilder spannableStringBuilder2) {
+        super(spannableStringBuilder, spannableStringBuilder2);
+        this.g0 = r3cVar;
     }
 
     @Override
-    public final void c(Object obj, float f) {
-        switch (this.b) {
+    public final float d() {
+        byte b = this.f0;
+        Object obj = this.g0;
+        switch (b) {
             case 0:
-                ((dk3) obj).V4(f);
-                return;
+                return ((fk3) obj).a.getViewOffset();
             default:
-                dk3 dk3Var = this.c;
-                dk3Var.J0 = f;
-                ((View) obj).setTranslationY(dk3Var.K0 + f);
-                dk3Var.a3();
-                return;
+                return ((r3c) obj).O.m3;
         }
     }
 
-    @Override
-    public final Object get(Object obj) {
-        byte b = this.b;
-        dk3 dk3Var = this.c;
-        switch (b) {
-            case 0:
-                dk3 dk3Var2 = (dk3) obj;
-                return Float.valueOf(dk3Var.O);
-            default:
-                View view = (View) obj;
-                return Float.valueOf(dk3Var.J0);
-        }
+    public ji3(String str, String str2, fk3 fk3Var) {
+        super(str, str2);
+        this.g0 = fk3Var;
     }
 }

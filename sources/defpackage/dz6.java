@@ -1,24 +1,32 @@
 package defpackage;
-public final class dz6 implements Runnable {
-    public final byte a;
-    public final uz6 b;
 
-    public dz6(uz6 uz6Var, byte b) {
-        this.a = b;
-        this.b = uz6Var;
+import java.util.List;
+public final class dz6 {
+    public final sq5 a;
+    public final int b;
+    public final long c;
+
+    public dz6(List list, int i, long j) {
+        this.a = sq5.q(list);
+        this.b = i;
+        this.c = j;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        uz6 uz6Var = this.b;
-        switch (b) {
-            case 0:
-                uz6Var.m0(new dz6(uz6Var, (byte) 1));
-                return;
-            default:
-                uz6Var.p0();
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof dz6)) {
+            return false;
+        }
+        dz6 dz6Var = (dz6) obj;
+        if (this.a.equals(dz6Var.a) && this.b == dz6Var.b && this.c == dz6Var.c) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return pxe.b(this.c) + (((this.a.hashCode() * 31) + this.b) * 31);
     }
 }

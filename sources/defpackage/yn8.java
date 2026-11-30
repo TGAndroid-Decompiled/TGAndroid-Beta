@@ -1,150 +1,70 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
-public final class yn8 {
-    public final TLRPC.TL_premiumSubscriptionOption a;
-    public int b;
-    public long c;
-    public long d;
-    public long e;
-    public cr8 f;
-    public br8 g;
-    public int h;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class yn8 extends FrameLayout {
+    public final byte a = 1;
+    public final zn8 b;
 
-    public yn8(TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption) {
-        this.a = tL_premiumSubscriptionOption;
+    public yn8(Context context, trb trbVar) {
+        super(context);
+        LinearLayout linearLayout = new LinearLayout(context);
+        addView(linearLayout, rwe.e(-1, -2, 80));
+        linearLayout.setOrientation(1);
+        TextView textView = new TextView(context);
+        vsb.Y(textView, vsb.g(xrb.G6, 100), trbVar);
+        textView.setTextSize(1, 13.0f);
+        jl9.p(textView, 17, null, 2131743503);
+        linearLayout.addView(textView, rwe.t(-1, -2, 0, 16, 17, 17, 16));
+        zn8 zn8Var = new zn8(trbVar, context, false);
+        this.b = zn8Var;
+        String M0 = xd6.M0(2131743504, null);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "d ").setSpan(new gn2(0, context.getDrawable(2131232317)), 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) M0);
+        zn8Var.f.setText(spannableStringBuilder);
+        linearLayout.addView(zn8Var, rwe.t(-1, 48, 0, 16, 0, 16, 16));
     }
 
-    public final void a() {
-        cr8 cr8Var = this.f;
-        if (cr8Var != null && this.g == null) {
-            ArrayList arrayList = cr8Var.h;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                br8 br8Var = (br8) obj;
-                String str = ((ar8) br8Var.b.a.get(0)).d;
-                int i2 = this.a.months;
-                if (i2 == 12) {
-                    if (str.equals("P1Y")) {
-                        this.g = br8Var;
-                        return;
-                    }
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        CharSequence charSequence;
+        xn8 xn8Var;
+        xn8 xn8Var2;
+        switch (this.a) {
+            case 0:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setClassName("android.widget.Button");
+                zn8 zn8Var = this.b;
+                if (zn8Var.r && (xn8Var2 = zn8Var.h) != null) {
+                    charSequence = xn8Var2.getText();
                 } else {
-                    Locale locale = Locale.ROOT;
-                    if (str.equals("P" + i2 + "M")) {
-                        this.g = br8Var;
+                    charSequence = null;
+                }
+                if (charSequence == null && (xn8Var = zn8Var.f) != null) {
+                    charSequence = xn8Var.getText();
+                }
+                if (charSequence != null) {
+                    accessibilityNodeInfo.setText(charSequence);
+                    if (getContentDescription() == null) {
+                        accessibilityNodeInfo.setContentDescription(charSequence);
                         return;
                     }
+                    return;
                 }
-            }
+                return;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                return;
         }
     }
 
-    public final String b() {
-        boolean b = g11.b();
-        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
-        if (!b && tL_premiumSubscriptionOption.store_product != null) {
-            if (this.f != null) {
-                a();
-                br8 br8Var = this.g;
-                if (br8Var == null) {
-                    return "";
-                }
-                return ((ar8) br8Var.b.a.get(0)).c;
-            }
-            return "";
-        }
-        return tL_premiumSubscriptionOption.currency;
-    }
-
-    public final int c() {
-        if (this.b == 0) {
-            if (h() == 0) {
-                return 0;
-            }
-            if (this.e != 0) {
-                int i = (int) ((1.0d - (i() / this.e)) * 100.0d);
-                this.b = i;
-                if (i == 0) {
-                    this.b = -1;
-                }
-            }
-        }
-        return this.b;
-    }
-
-    public final String d() {
-        if (!g11.b() && this.a.store_product != null) {
-            if (this.f == null) {
-                return "";
-            }
-            di0.h();
-            return di0.f(b(), 6, g(), false);
-        }
-        return di0.h().e(g(), b());
-    }
-
-    public final String e() {
-        if (!g11.b() && this.a.store_product != null) {
-            if (this.f == null) {
-                return "";
-            }
-            di0.h();
-            return di0.f(b(), 6, h(), false);
-        }
-        return di0.h().e(h(), b());
-    }
-
-    public final String f() {
-        if (!g11.b() && this.a.store_product != null) {
-            if (this.f == null) {
-                return "";
-            }
-            di0.h();
-            return di0.f(b(), 6, i(), false);
-        }
-        return di0.h().e(i(), b());
-    }
-
-    public final long g() {
-        boolean b = g11.b();
-        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
-        if (!b && tL_premiumSubscriptionOption.store_product != null) {
-            if (this.f != null) {
-                a();
-                br8 br8Var = this.g;
-                if (br8Var == null) {
-                    return 0L;
-                }
-                return ((ar8) br8Var.b.a.get(0)).b;
-            }
-            return 0L;
-        }
-        return tL_premiumSubscriptionOption.amount;
-    }
-
-    public final long h() {
-        if (this.c == 0) {
-            long g = g();
-            if (g != 0) {
-                this.c = g / this.a.months;
-            }
-        }
-        return this.c;
-    }
-
-    public final long i() {
-        if (this.d == 0) {
-            long g = g();
-            if (g != 0) {
-                this.d = (long) ((g / this.a.months) * 12.0d);
-            }
-        }
-        return this.d;
+    public yn8(zn8 zn8Var, Context context) {
+        super(context);
+        this.b = zn8Var;
     }
 }

@@ -1,95 +1,132 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class yl8 extends oib implements ft4 {
-    public final byte a;
-    public boolean b;
-    public Object c;
-    public final ft4 d;
-
-    public yl8(ft4 ft4Var, ix2 ix2Var, byte b) {
-        super(2, ix2Var);
-        this.a = b;
-        this.d = ft4Var;
-    }
-
-    @Override
-    public final ix2 create(Object obj, ix2 ix2Var) {
-        byte b = this.a;
-        ft4 ft4Var = this.d;
-        switch (b) {
-            case 0:
-                yl8 yl8Var = new yl8(ft4Var, ix2Var, (byte) 0);
-                yl8Var.c = obj;
-                return yl8Var;
-            default:
-                yl8 yl8Var2 = new yl8(ft4Var, ix2Var, (byte) 1);
-                yl8Var2.c = obj;
-                return yl8Var2;
-        }
-    }
-
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        xbc xbcVar = xbc.a;
-        bl7 bl7Var = (bl7) obj;
-        ix2 ix2Var = (ix2) obj2;
-        switch (b) {
-            case 0:
-                return ((yl8) create(bl7Var, ix2Var)).invokeSuspend(xbcVar);
-            default:
-                return ((yl8) create(bl7Var, ix2Var)).invokeSuspend(xbcVar);
-        }
-    }
-
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        ft4 ft4Var = this.d;
-        ey2 ey2Var = ey2.a;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                if (z) {
-                    if (z) {
-                        k0f.b(obj);
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public abstract class yl8 {
+    public static int a(a77 a77Var) {
+        TLRPC.MessageMedia messageMedia;
+        long B0;
+        int i;
+        int i2 = 0;
+        if (a77Var.D == 17) {
+            TLRPC.Message message = a77Var.k;
+            int i3 = a77Var.K1;
+            TLRPC.MessageMedia n1 = a77.n1(message);
+            if (TLRPC.TL_messageMediaPoll.class.isInstance(n1)) {
+                messageMedia = (TLRPC.MessageMedia) TLRPC.TL_messageMediaPoll.class.cast(n1);
+            } else {
+                messageMedia = null;
+            }
+            TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) messageMedia;
+            if (tL_messageMediaPoll != null) {
+                TLRPC.Poll poll = tL_messageMediaPoll.poll;
+                if (poll.closed) {
+                    i2 = 8;
+                }
+                if (poll.subscribers_only) {
+                    TLRPC.MessageFwdHeader messageFwdHeader = message.fwd_from;
+                    if (messageFwdHeader != null) {
+                        B0 = ig3.n(messageFwdHeader.from_id);
                     } else {
-                        wtb.i("call to 'resume' before 'invoke' with coroutine");
-                        return null;
+                        B0 = a77.B0(a77Var.k);
                     }
-                } else {
-                    k0f.b(obj);
-                    this.b = true;
-                    obj = ft4Var.invoke((bl7) this.c, this);
-                    if (obj == ey2Var) {
-                        return ey2Var;
+                    TLRPC.Chat M0 = ef7.s1(i3).M0(Long.valueOf(-B0));
+                    if (M0 != null) {
+                        if (M0.left || M0.kicked) {
+                            i2 |= 1;
+                        }
+                        TLRPC.MessageFwdHeader messageFwdHeader2 = message.fwd_from;
+                        if (messageFwdHeader2 != null) {
+                            i = messageFwdHeader2.date;
+                        } else {
+                            i = message.date;
+                        }
+                        if (i - M0.date < 86400) {
+                            i2 |= 2;
+                        }
                     }
                 }
-                bl7 bl7Var = (bl7) obj;
-                bl7Var.getClass();
-                ((AtomicBoolean) bl7Var.b.b).set(true);
-                return bl7Var;
-            default:
-                boolean z2 = this.b;
-                if (z2) {
-                    if (z2) {
-                        bl7 bl7Var2 = (bl7) this.c;
-                        k0f.b(obj);
-                        return bl7Var2;
+                ArrayList<String> arrayList = tL_messageMediaPoll.poll.countries_iso2;
+                if (arrayList != null && !arrayList.isEmpty()) {
+                    if (!tL_messageMediaPoll.poll.countries_iso2.contains(ef7.s1(i3).l4.Z.f)) {
+                        return i2 | 4;
                     }
-                    wtb.i("call to 'resume' before 'invoke' with coroutine");
-                    return null;
+                    return i2;
                 }
-                k0f.b(obj);
-                bl7 bl7Var3 = new bl7(new LinkedHashMap(((bl7) this.c).a()), false);
-                this.c = bl7Var3;
-                this.b = true;
-                if (ft4Var.invoke(bl7Var3, this) == ey2Var) {
-                    return ey2Var;
-                }
-                return bl7Var3;
+                return i2;
+            }
         }
+        return 0;
+    }
+
+    public static SpannableStringBuilder b(int i, a77 a77Var) {
+        TLRPC.MessageMedia messageMedia;
+        long B0;
+        int i2;
+        int i3;
+        if (a77Var.D == 17) {
+            TLRPC.Message message = a77Var.k;
+            int i4 = a77Var.K1;
+            TLRPC.MessageMedia n1 = a77.n1(message);
+            if (TLRPC.TL_messageMediaPoll.class.isInstance(n1)) {
+                messageMedia = (TLRPC.MessageMedia) TLRPC.TL_messageMediaPoll.class.cast(n1);
+            } else {
+                messageMedia = null;
+            }
+            TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) messageMedia;
+            if (tL_messageMediaPoll != null) {
+                if (uxd.a(i, 4)) {
+                    ArrayList arrayList = new ArrayList(tL_messageMediaPoll.poll.countries_iso2.size());
+                    ArrayList<String> arrayList2 = tL_messageMediaPoll.poll.countries_iso2;
+                    int size = arrayList2.size();
+                    int i5 = 0;
+                    while (i5 < size) {
+                        String str = arrayList2.get(i5);
+                        i5++;
+                        String str2 = str;
+                        String i0 = xd6.i0(2131750473, str2);
+                        if (!TextUtils.isEmpty(i0)) {
+                            str2 = i0;
+                        }
+                        arrayList.add(str2);
+                    }
+                    boolean z = tL_messageMediaPoll.poll.subscribers_only;
+                    if (arrayList.size() == 1) {
+                        if (z) {
+                            i3 = 2131746836;
+                        } else {
+                            i3 = 2131746833;
+                        }
+                        return hl.T2(xd6.a0(null, null, i3, arrayList.get(0)));
+                    }
+                    StringBuffer stringBuffer = new StringBuffer();
+                    for (int i6 = 0; i6 < arrayList.size() - 1; i6++) {
+                        if (stringBuffer.length() > 0) {
+                            stringBuffer.append(", ");
+                        }
+                        stringBuffer.append((String) arrayList.get(i6));
+                    }
+                    if (z) {
+                        i2 = 2131746835;
+                    } else {
+                        i2 = 2131746832;
+                    }
+                    return hl.T2(xd6.a0(null, null, i2, stringBuffer, b00.g(1, arrayList)));
+                } else if (uxd.a(i, 1)) {
+                    TLRPC.MessageFwdHeader messageFwdHeader = message.fwd_from;
+                    if (messageFwdHeader != null) {
+                        B0 = ig3.n(messageFwdHeader.from_id);
+                    } else {
+                        B0 = a77.B0(a77Var.k);
+                    }
+                    return hl.T2(xd6.a0(null, null, 2131746837, ig3.t(ef7.s1(i4).M0(Long.valueOf(-B0)))));
+                } else if (uxd.a(i, 2)) {
+                    return hl.T2(xd6.M0(2131746834, null));
+                }
+            }
+        }
+        return null;
     }
 }

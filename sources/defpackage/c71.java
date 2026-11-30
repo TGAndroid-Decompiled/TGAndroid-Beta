@@ -31,12 +31,12 @@ public abstract class c71 {
         return false;
     }
 
-    public final void c(int i, Object obj, gfc gfcVar) {
+    public final void c(int i, Object obj, ngc ngcVar) {
         Object obj2;
         Pair pair = new Pair(Integer.valueOf(i), obj);
         HashMap hashMap = this.c;
         if (hashMap != null && hashMap.get(pair) != null) {
-            gl.d3(new tu0(this, pair, gfcVar, (byte) 10));
+            hl.d3(new tu0(this, pair, ngcVar, (byte) 10));
             return;
         }
         HashMap hashMap2 = this.b;
@@ -46,10 +46,10 @@ public abstract class c71 {
             obj2 = hashMap2.get(pair);
         }
         if (obj2 != null && !i(pair)) {
-            gfcVar.a(obj2);
+            ngcVar.a(obj2);
             return;
         }
-        gl.d3(new tu0(this, pair, gfcVar, (byte) 10));
+        hl.d3(new tu0(this, pair, ngcVar, (byte) 10));
         e(i, obj, new f(this, pair, obj, i, (byte) 4));
     }
 
@@ -57,21 +57,21 @@ public abstract class c71 {
         if (this.d != null) {
             Pair pair = new Pair(Integer.valueOf(i), num);
             this.d.remove(pair);
-            if (this instanceof cd7) {
+            if (this instanceof ee7) {
                 h(pair.hashCode(), 0L);
             }
         }
     }
 
-    public void e(int i, Object obj, zec zecVar) {
-        ((f) zecVar).a(0L, null);
+    public void e(int i, Object obj, ggc ggcVar) {
+        ((f) ggcVar).a(0L, null);
     }
 
     public void f(int i, Object obj, long j, b71 b71Var) {
         TLRPC.TL_messages_searchCustomEmoji tL_messages_searchCustomEmoji = new TLRPC.TL_messages_searchCustomEmoji();
         tL_messages_searchCustomEmoji.emoticon = (String) obj;
         tL_messages_searchCustomEmoji.hash = j;
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_searchCustomEmoji, new zc7(b71Var, (byte) 3));
+        ConnectionsManager.getInstance(i).sendRequest(tL_messages_searchCustomEmoji, new be7(b71Var, (byte) 3));
     }
 
     public final boolean i(Pair pair) {
@@ -82,9 +82,9 @@ public abstract class c71 {
         } else {
             l = null;
         }
-        if ((this instanceof cd7) && l == null) {
+        if ((this instanceof ee7) && l == null) {
             int hashCode = pair.hashCode();
-            SharedPreferences sharedPreferences = ((cd7) this).e.Y3;
+            SharedPreferences sharedPreferences = ((ee7) this).e.Y3;
             l = Long.valueOf(sharedPreferences.getLong("effects_last_" + hashCode, 0L));
         }
         if (l != null && System.currentTimeMillis() - l.longValue() < this.a) {

@@ -1,39 +1,40 @@
 package defpackage;
-public abstract class cgb extends bgb {
-    public static String c(String str, String str2, String str3) {
-        str.getClass();
-        str3.getClass();
-        int e = ufb.e(0, str, str2, false);
-        if (e < 0) {
-            return str;
-        }
-        int length = str2.length();
-        int i = 1;
-        if (length >= 1) {
-            i = length;
-        }
-        int length2 = str3.length() + (str.length() - length);
-        if (length2 >= 0) {
-            StringBuilder sb = new StringBuilder(length2);
-            int i2 = 0;
-            do {
-                sb.append((CharSequence) str, i2, e);
-                sb.append(str3);
-                i2 = e + length;
-                if (e >= str.length()) {
-                    break;
-                }
-                e = ufb.e(e + i, str, str2, false);
-            } while (e > 0);
-            sb.append((CharSequence) str, i2, str.length());
-            return sb.toString();
-        }
-        throw new OutOfMemoryError();
+
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class cgb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final sfb b;
+
+    public cgb(sfb sfbVar, byte b) {
+        this.a = b;
+        this.b = sfbVar;
     }
 
-    public static boolean d(String str, String str2) {
-        str.getClass();
-        str2.getClass();
-        return str.startsWith(str2);
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        sfb sfbVar = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                jgb jgbVar = sfbVar.b;
+                ii9 ii9Var = jgbVar.u1;
+                if (ii9Var != null) {
+                    ii9Var.b();
+                    jgbVar.w.removeView(jgbVar.u1);
+                }
+                jgbVar.u1 = null;
+                jgbVar.U();
+                return;
+            default:
+                super.onAnimationEnd(animator);
+                ii9 ii9Var2 = sfbVar.b.u1;
+                if (ii9Var2 != null) {
+                    ii9Var2.a(true);
+                    return;
+                }
+                return;
+        }
     }
 }

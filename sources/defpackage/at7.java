@@ -1,179 +1,85 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class at7 {
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final int f;
-    public final int g;
-    public final boolean h;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Parcelable;
+import android.util.SparseArray;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class at7 extends d6 {
+    public final Context a;
+    public final dt7 b;
 
-    public at7(zs7 zs7Var) {
-        boolean z;
-        boolean z2;
-        boolean e;
-        boolean z3;
-        boolean z4;
-        byte b;
-        byte b2;
-        byte b3;
-        byte b4 = zs7Var.a;
-        ByteBuffer byteBuffer = zs7Var.b;
-        boolean z5 = true;
-        if (b4 == 1) {
-            z = true;
-        } else {
-            z = false;
+    public at7(dt7 dt7Var, Context context) {
+        this.b = dt7Var;
+        this.a = context;
+    }
+
+    @Override
+    public final void b(int i) {
+        int i2;
+        int i3;
+        cpa cpaVar;
+        dt7 dt7Var = this.b;
+        trb trbVar = dt7Var.f;
+        SparseArray sparseArray = dt7Var.J;
+        if (i == -1) {
+            cpaVar = ((e) dt7Var).simpleActionBar;
+            if (cpaVar.y()) {
+                dt7Var.c0();
+                return;
+            } else {
+                dt7Var.finishFragment();
+                return;
+            }
         }
-        yye.f(z);
-        int remaining = byteBuffer.remaining();
-        byte[] bArr = new byte[remaining];
-        byteBuffer.asReadOnlyBuffer().get(bArr);
-        be1 be1Var = new be1(remaining, bArr);
-        this.g = be1Var.f(3);
-        be1Var.m();
-        boolean e2 = be1Var.e();
-        this.a = e2;
-        if (e2) {
-            be1Var.f(5);
-            this.b = false;
-            this.h = false;
-        } else {
-            if (be1Var.e()) {
-                be1Var.n(64);
-                if (be1Var.e()) {
-                    int i = 0;
-                    while (!be1Var.e()) {
-                        i++;
-                    }
-                    if (i < 32) {
-                        be1Var.n(i);
-                    }
-                }
-                boolean e3 = be1Var.e();
-                this.b = e3;
-                if (e3) {
-                    be1Var.n(47);
+        if (i == 1) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, trbVar, dt7Var.getParentActivity());
+            String G = xd6.G(sparseArray.size(), "DeleteTones", new Object[0]);
+            id idVar = alertDialog$Builder.a;
+            idVar.S = G;
+            idVar.U = hl.T2(xd6.G(sparseArray.size(), "DeleteTonesMessage", new Object[0]));
+            alertDialog$Builder.g(xd6.M0(2131752562, null), new xr7((byte) 2));
+            alertDialog$Builder.j(xd6.M0(2131751555, null), new fp6(this, (byte) 22));
+            TextView textView = (TextView) alertDialog$Builder.o().c(-1);
+            if (textView != null) {
+                vsb.X(textView, xrb.q7, trbVar);
+            }
+        } else if (i == 2) {
+            int size = sparseArray.size();
+            Context context = this.a;
+            if (size == 1) {
+                Intent intent = new Intent(context, LaunchActivity.class);
+                intent.setAction("android.intent.action.SEND");
+                i3 = ((e) dt7Var).currentAccount;
+                Uri a = ((bt7) sparseArray.valueAt(0)).a(i3);
+                if (a != null) {
+                    intent.putExtra("android.intent.extra.STREAM", a);
+                    context.startActivity(intent);
                 }
             } else {
-                this.b = false;
-            }
-            this.h = be1Var.e();
-            int f = be1Var.f(5);
-            for (int i2 = 0; i2 <= f; i2++) {
-                be1Var.n(12);
-                if (i2 == 0) {
-                    if (be1Var.f(5) > 7) {
-                        be1Var.e();
-                    }
-                } else if (be1Var.f(5) > 7) {
-                    be1Var.m();
-                }
-                if (this.b) {
-                    be1Var.m();
-                }
-                if (this.h && be1Var.e()) {
-                    if (i2 == 0) {
-                        be1Var.f(4);
-                    } else {
-                        be1Var.n(4);
+                Intent intent2 = new Intent(context, LaunchActivity.class);
+                intent2.setAction("android.intent.action.SEND_MULTIPLE");
+                ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
+                for (int i4 = 0; i4 < sparseArray.size(); i4++) {
+                    i2 = ((e) dt7Var).currentAccount;
+                    Uri a2 = ((bt7) sparseArray.valueAt(i4)).a(i2);
+                    if (a2 != null) {
+                        arrayList.add(a2);
                     }
                 }
-            }
-        }
-        int f2 = be1Var.f(4);
-        int f3 = be1Var.f(4);
-        be1Var.n(f2 + 1);
-        be1Var.n(f3 + 1);
-        if (!this.a) {
-            z2 = be1Var.e();
-            this.c = z2;
-        } else {
-            this.c = false;
-            z2 = false;
-        }
-        if (z2) {
-            be1Var.n(4);
-            be1Var.n(3);
-        }
-        be1Var.n(3);
-        if (this.a) {
-            this.e = true;
-            this.d = true;
-            this.f = 0;
-        } else {
-            be1Var.n(4);
-            boolean e4 = be1Var.e();
-            if (e4) {
-                be1Var.n(2);
-            }
-            if (be1Var.e()) {
-                this.d = true;
-                e = true;
-            } else {
-                e = be1Var.e();
-                this.d = e;
-            }
-            if (e) {
-                if (be1Var.e()) {
-                    this.e = true;
-                } else {
-                    this.e = be1Var.e();
+                if (!arrayList.isEmpty()) {
+                    intent2.putParcelableArrayListExtra("android.intent.extra.STREAM", arrayList);
+                    context.startActivity(intent2);
                 }
-            } else {
-                this.e = true;
             }
-            if (e4) {
-                this.f = be1Var.f(3) + 1;
-            } else {
-                this.f = 0;
-            }
+            dt7Var.c0();
+            dt7Var.h0();
+            dt7Var.e.f();
         }
-        be1Var.n(3);
-        boolean e5 = be1Var.e();
-        if (this.g == 2 && e5) {
-            z3 = be1Var.e();
-        } else {
-            z3 = false;
-        }
-        if (this.g != 1) {
-            z4 = be1Var.e();
-        } else {
-            z4 = false;
-        }
-        if (be1Var.e()) {
-            b2 = (byte) be1Var.f(8);
-            b3 = (byte) be1Var.f(8);
-            b = (byte) be1Var.f(8);
-        } else {
-            b = 0;
-            b2 = 0;
-            b3 = 0;
-        }
-        if (z4) {
-            be1Var.m();
-        } else if (b2 != 1 || b3 != 13 || b != 0) {
-            be1Var.m();
-            int i3 = this.g;
-            if (i3 == 0) {
-                r1 = true;
-            } else if (i3 == 1) {
-                z5 = false;
-            } else if (z3) {
-                boolean e6 = be1Var.e();
-                z5 = e6 ? be1Var.e() : false;
-                r1 = e6;
-            } else {
-                z5 = false;
-                r1 = true;
-            }
-            if (r1 && z5) {
-                be1Var.f(2);
-            }
-        }
-        be1Var.m();
     }
 }

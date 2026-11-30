@@ -1,83 +1,16 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class pbd extends mcc implements ListIterator {
-    public final int b;
-    public int c;
-    public final sbd d;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class pbd extends unb {
+    public final tnb d;
 
-    public pbd(sbd sbdVar, int i) {
-        super((byte) 2);
-        int size = sbdVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = sbdVar;
-            return;
-        }
-        bv3.g(p6f.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
+    public pbd(tnb tnbVar, l94[] l94VarArr, boolean z, int i) {
+        super(l94VarArr, z, i);
+        this.d = tnbVar;
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        kr5.n();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        kr5.n();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public final void c(v15 v15Var, TaskCompletionSource taskCompletionSource) {
+        this.d.a.accept(v15Var, taskCompletionSource);
     }
 }

@@ -8,9 +8,9 @@ import android.view.ActionMode;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
 import android.widget.CheckedTextView;
-public final class no extends CheckedTextView implements rvb {
+public final class no extends CheckedTextView implements xwb {
     public final oo a;
-    public final ko b;
+    public final sv4 b;
     public final pq c;
     public ip d;
 
@@ -35,9 +35,9 @@ public final class no extends CheckedTextView implements rvb {
         if (pqVar != null) {
             pqVar.b();
         }
-        ko koVar = this.b;
-        if (koVar != null) {
-            koVar.b();
+        sv4 sv4Var = this.b;
+        if (sv4Var != null) {
+            sv4Var.b();
         }
         oo ooVar = this.a;
         if (ooVar != null) {
@@ -47,21 +47,21 @@ public final class no extends CheckedTextView implements rvb {
 
     @Override
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return a3f.d(super.getCustomSelectionActionModeCallback());
+        return t4f.d(super.getCustomSelectionActionModeCallback());
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        ko koVar = this.b;
-        if (koVar != null) {
-            return koVar.e();
+        sv4 sv4Var = this.b;
+        if (sv4Var != null) {
+            return sv4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        ko koVar = this.b;
-        if (koVar != null) {
-            return koVar.f();
+        sv4 sv4Var = this.b;
+        if (sv4Var != null) {
+            return sv4Var.g();
         }
         return null;
     }
@@ -93,7 +93,7 @@ public final class no extends CheckedTextView implements rvb {
     @Override
     public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
         InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
-        utd.a(editorInfo, onCreateInputConnection, this);
+        rvd.a(editorInfo, onCreateInputConnection, this);
         return onCreateInputConnection;
     }
 
@@ -106,18 +106,18 @@ public final class no extends CheckedTextView implements rvb {
     @Override
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        ko koVar = this.b;
-        if (koVar != null) {
-            koVar.h();
+        sv4 sv4Var = this.b;
+        if (sv4Var != null) {
+            sv4Var.i();
         }
     }
 
     @Override
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        ko koVar = this.b;
-        if (koVar != null) {
-            koVar.i(i);
+        sv4 sv4Var = this.b;
+        if (sv4Var != null) {
+            sv4Var.j(i);
         }
     }
 
@@ -155,7 +155,7 @@ public final class no extends CheckedTextView implements rvb {
 
     @Override
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(a3f.e(callback, this));
+        super.setCustomSelectionActionModeCallback(t4f.e(callback, this));
     }
 
     public void setEmojiCompatEnabled(boolean z) {
@@ -163,16 +163,16 @@ public final class no extends CheckedTextView implements rvb {
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        ko koVar = this.b;
-        if (koVar != null) {
-            koVar.m(colorStateList);
+        sv4 sv4Var = this.b;
+        if (sv4Var != null) {
+            sv4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        ko koVar = this.b;
-        if (koVar != null) {
-            koVar.n(mode);
+        sv4 sv4Var = this.b;
+        if (sv4Var != null) {
+            sv4Var.q(mode);
         }
     }
 
@@ -219,6 +219,6 @@ public final class no extends CheckedTextView implements rvb {
 
     @Override
     public void setCheckMarkDrawable(int i) {
-        setCheckMarkDrawable(vtd.a(getContext(), i));
+        setCheckMarkDrawable(svd.a(getContext(), i));
     }
 }

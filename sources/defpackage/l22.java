@@ -19,14 +19,14 @@ public final class l22 extends GestureDetector.SimpleOnGestureListener {
     public final boolean onDown(MotionEvent motionEvent) {
         switch (this.a) {
             case 1:
-                t53 t53Var = (t53) this.c;
-                q53 q53Var = t53Var.r;
-                if (t53Var.n) {
-                    t53Var.removeCallbacks(q53Var);
+                v53 v53Var = (v53) this.c;
+                s53 s53Var = v53Var.r;
+                if (v53Var.n) {
+                    v53Var.removeCallbacks(s53Var);
                 }
-                t53Var.n = true;
-                t53Var.postDelayed(q53Var, 200L);
-                t53Var.h.run();
+                v53Var.n = true;
+                v53Var.postDelayed(s53Var, 200L);
+                v53Var.h.run();
                 return true;
             case 2:
                 return true;
@@ -56,23 +56,23 @@ public final class l22 extends GestureDetector.SimpleOnGestureListener {
                 float y = motionEvent.getY();
                 float x2 = motionEvent2.getX();
                 float y2 = motionEvent2.getY();
-                Typeface typeface = gl.a;
+                Typeface typeface = hl.a;
                 float f3 = x2 - x;
                 float f4 = y2 - y;
                 float sqrt = (float) Math.sqrt((f4 * f4) + (f3 * f3));
                 float eventTime = (float) (motionEvent2.getEventTime() - motionEvent.getEventTime());
-                if (f2 >= gl.M(650.0f) && ((sqrt > gl.M(200.0f) || eventTime > 250.0f) && ((nv0Var = n22Var.y) == null || nv0Var.getScrollY() == 0))) {
+                if (f2 >= hl.M(650.0f) && ((sqrt > hl.M(200.0f) || eventTime > 250.0f) && ((nv0Var = n22Var.y) == null || nv0Var.getScrollY() == 0))) {
                     n22Var.x = true;
                     float f5 = n22Var.r;
                     int i = n22Var.I;
                     if (f5 < i && !n22Var.K) {
                         n22Var.d(0.0f);
-                    } else if (n22Var.K && n22Var.M && (n22Var.R == (-n22Var.f) + n22Var.e || (f5 <= (-i) && f2 < gl.M(1200.0f)))) {
+                    } else if (n22Var.K && n22Var.M && (n22Var.R == (-n22Var.f) + n22Var.e || (f5 <= (-i) && f2 < hl.M(1200.0f)))) {
                         n22Var.d((-n22Var.f) + n22Var.e);
                     } else {
                         m22 m22Var = n22Var.G;
                         if (m22Var != null) {
-                            m22Var.e(false);
+                            m22Var.d(false);
                         }
                     }
                 } else if (f2 > -700.0f) {
@@ -91,11 +91,11 @@ public final class l22 extends GestureDetector.SimpleOnGestureListener {
             default:
                 return super.onFling(motionEvent, motionEvent2, f, f2);
             case 2:
-                hl8 hl8Var = (hl8) viewGroup;
-                if (!hl8Var.f && !hl8Var.h && f >= 600.0f) {
-                    hl8Var.e = false;
-                    hl8Var.h = false;
-                    hl8Var.a(0.0f, f / 6000.0f);
+                rm8 rm8Var = (rm8) viewGroup;
+                if (!rm8Var.f && !rm8Var.h && f >= 600.0f) {
+                    rm8Var.e = false;
+                    rm8Var.h = false;
+                    rm8Var.a(0.0f, f / 6000.0f);
                 }
                 return false;
         }

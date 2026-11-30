@@ -1,22 +1,94 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
-public final class v8d extends n8d {
-    public final WeakReference c;
+import java.util.Iterator;
+import java.util.Set;
+public final class v8d extends q8d implements Set, j$.util.Set {
+    public static final Object[] w;
+    public static final v8d x;
+    public transient u8d n;
+    public final transient Object[] r;
+    public final transient Object[] s;
 
-    public v8d(x8d x8dVar) {
-        super((byte) 1);
-        this.c = new WeakReference(x8dVar);
+    static {
+        Object[] objArr = new Object[0];
+        w = objArr;
+        x = new v8d(objArr, objArr);
+    }
+
+    public v8d(Object[] objArr, Object[] objArr2) {
+        super((byte) 0);
+        this.r = objArr;
+        this.s = objArr2;
     }
 
     @Override
-    public final void U(qad qadVar) {
-        x8d x8dVar = (x8d) this.c.get();
-        if (x8dVar == null) {
-            return;
+    public final boolean contains(Object obj) {
+        if (obj != null) {
+            int length = this.s.length;
+            return false;
         }
-        t8d t8dVar = new t8d(this, x8dVar, x8dVar, qadVar);
-        y8d y8dVar = x8dVar.a.e;
-        y8dVar.sendMessage(y8dVar.obtainMessage(1, t8dVar));
+        return false;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (set.size() == 0) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        System.arraycopy(this.r, 0, objArr, 0, 0);
+        return 0;
+    }
+
+    @Override
+    public final int hashCode() {
+        return 0;
+    }
+
+    @Override
+    public final int i() {
+        return 0;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        u8d u8dVar = this.n;
+        if (u8dVar == null) {
+            r8d r8dVar = t8d.n;
+            u8dVar = u8d.s;
+            this.n = u8dVar;
+        }
+        return u8dVar.listIterator(0);
+    }
+
+    @Override
+    public final int j() {
+        return 0;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.r;
+    }
+
+    @Override
+    public final int size() {
+        return 0;
     }
 }

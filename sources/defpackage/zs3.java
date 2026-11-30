@@ -1,4 +1,10 @@
 package defpackage;
-public interface zs3 {
-    void a(hsa hsaVar, boolean z, float f, float f2);
+public final class zs3 {
+    public final int a;
+    public final int b;
+
+    public zs3(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
 }

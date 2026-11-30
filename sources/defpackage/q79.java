@@ -1,226 +1,210 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class q79 extends LinearLayout {
-    public final ArrayList a;
-    public final o79 b;
-    public final FrameLayout c;
-    public final FrameLayout d;
-    public final s76 e;
+import android.animation.ValueAnimator;
+import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.SecretMediaViewer;
+public final class q79 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final Object b;
 
-    public q79(Context context) {
-        super(context);
-        this.a = new ArrayList();
-        setOrientation(1);
-        setClipChildren(false);
-        FrameLayout frameLayout = new FrameLayout(getContext());
-        this.c = frameLayout;
-        frameLayout.setClipChildren(false);
-        FrameLayout frameLayout2 = new FrameLayout(getContext());
-        this.d = frameLayout2;
-        frameLayout2.setClipChildren(false);
-        frameLayout.addView(frameLayout2, que.d(-1, 70.0f, 0, 0.0f, 0.0f, 0.0f, 0.0f));
-        ot8 ot8Var = new ot8(context, (byte) 2);
-        ImageView imageView = new ImageView(ot8Var.getContext());
-        imageView.setImageResource(2131232064);
-        nrb.s(imageView, pqb.E6, null, PorterDuff.Mode.SRC_ATOP);
-        ot8Var.addView(imageView);
-        frameLayout.addView(ot8Var, que.e(24, 24, 17));
-        o79 o79Var = new o79(context);
-        this.b = o79Var;
-        o79Var.setLayerType(2, null);
-        frameLayout.addView(o79Var, que.e(70, 70, 17));
-        addView(frameLayout, que.k(0.0f, 15.0f, 0.0f, 0.0f, -1, 70));
-        TextView textView = new TextView(context);
-        textView.setTypeface(gl.o());
-        textView.setText(sc6.M0(2131753306, null));
-        textView.setTextSize(1, 20.0f);
-        nrb.X(textView, pqb.G6, null);
-        addView(textView, que.t(-2, -2, 1, 0, 15, 0, 7));
-        s76 s76Var = new s76(getContext(), null);
-        this.e = s76Var;
-        s76Var.setTextSize(1, 14.0f);
-        s76Var.setGravity(1);
-        nrb.X(s76Var, pqb.j5, null);
-        s76Var.setLineSpacing(s76Var.getLineSpacingExtra(), s76Var.getLineSpacingMultiplier() * 1.1f);
-        addView(s76Var, que.t(-2, -2, 1, 28, 0, 28, 18));
+    public q79(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a(ArrayList arrayList, TLRPC.Chat chat) {
-        ArrayList arrayList2;
-        FrameLayout frameLayout;
-        o79 o79Var;
-        FrameLayout frameLayout2;
-        FrameLayout frameLayout3;
-        ArrayList arrayList3 = new ArrayList(arrayList.size());
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            arrayList3.add(ce7.s1(pdc.t0).M0(Long.valueOf(-fg3.n(((TL_stories.TL_myBoost) obj).peer))));
-        }
-        ArrayList arrayList4 = new ArrayList();
-        ArrayList arrayList5 = new ArrayList();
-        t43 t43Var = t43.f;
-        int size2 = arrayList3.size();
-        int i3 = 0;
-        while (true) {
-            arrayList2 = this.a;
-            if (i3 >= size2) {
-                break;
-            }
-            Object obj2 = arrayList3.get(i3);
-            i3++;
-            TLRPC.Chat chat2 = (TLRPC.Chat) obj2;
-            if (!arrayList2.contains(chat2)) {
-                arrayList5.add(chat2);
-            }
-        }
-        int size3 = arrayList2.size();
-        int i4 = 0;
-        while (i4 < size3) {
-            Object obj3 = arrayList2.get(i4);
-            i4++;
-            TLRPC.Chat chat3 = (TLRPC.Chat) obj3;
-            if (!arrayList3.contains(chat3)) {
-                arrayList4.add(chat3);
-            }
-        }
-        ArrayList arrayList6 = new ArrayList();
-        int i5 = 0;
-        while (true) {
-            frameLayout = this.d;
-            if (i5 >= frameLayout.getChildCount()) {
-                break;
-            }
-            o79 o79Var2 = (o79) frameLayout.getChildAt(i5);
-            if (o79Var2.getTag() == null) {
-                arrayList6.add(o79Var2);
-            }
-            i5++;
-        }
-        int size4 = arrayList5.size();
-        int i6 = 0;
-        while (i6 < size4) {
-            Object obj4 = arrayList5.get(i6);
-            i6++;
-            TLRPC.Chat chat4 = (TLRPC.Chat) obj4;
-            o79 o79Var3 = new o79(getContext());
-            o79Var3.setLayerType(2, null);
-            o79Var3.d = chat4;
-            rb0 rb0Var = o79Var3.e;
-            rb0Var.p(chat4);
-            o79Var3.a.g(chat4, rb0Var);
-            int size5 = arrayList6.size();
-            frameLayout.addView(o79Var3, i, que.e(70, 70, 17));
-            o79Var3.setTranslationX(gl.M(23.0f) * (-size5));
-            o79Var3.setAlpha(0.0f);
-            o79Var3.setScaleX(0.1f);
-            o79Var3.setScaleY(0.1f);
-            ArrayList arrayList7 = arrayList5;
-            o79Var3.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setInterpolator(t43Var).setDuration(200L).start();
-            if (size5 == 0) {
-                kv kvVar = o79Var3.b;
-                kvVar.setScaleY(1.0f);
-                kvVar.setScaleX(1.0f);
-                kvVar.setAlpha(1.0f);
-            }
-            arrayList5 = arrayList7;
-            i = 0;
-        }
-        ArrayList arrayList8 = arrayList5;
-        int size6 = arrayList4.size();
-        int i7 = 0;
-        while (true) {
-            int i8 = 1;
-            if (i7 >= size6) {
-                break;
-            }
-            Object obj5 = arrayList4.get(i7);
-            i7++;
-            TLRPC.Chat chat5 = (TLRPC.Chat) obj5;
-            int size7 = arrayList6.size();
-            int i9 = 0;
-            while (true) {
-                if (i9 < size7) {
-                    Object obj6 = arrayList6.get(i9);
-                    i9++;
-                    o79Var = (o79) obj6;
-                    if (o79Var.d == chat5) {
-                        break;
-                    }
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float f;
+        byte b = this.a;
+        float f2 = 1.0f;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                u79 u79Var = (u79) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                u79Var.J = floatValue;
+                t79 t79Var = u79Var.b;
+                if (u79Var.x) {
+                    f = 0.76f;
                 } else {
-                    o79Var = null;
-                    break;
+                    f = 1.0f;
                 }
-            }
-            if (o79Var != null) {
-                o79Var.setTag("REMOVED");
-                o79Var.animate().alpha(0.0f).translationXBy(gl.M(23.0f)).scaleX(0.1f).scaleY(0.1f).setInterpolator(t43Var).setDuration(200L).setListener(new p79(this, o79Var)).start();
-                int size8 = arrayList6.size();
-                int i10 = 0;
-                int i11 = 0;
-                while (i11 < size8) {
-                    Object obj7 = arrayList6.get(i11);
-                    i11++;
-                    o79 o79Var4 = (o79) obj7;
-                    int size9 = arrayList6.size() - 1;
-                    if (o79Var4 != o79Var) {
-                        i10++;
-                        frameLayout3 = frameLayout;
-                        o79Var4.animate().translationX((-(size9 - i10)) * gl.M(23.0f)).setInterpolator(t43Var).setDuration(200L).start();
-                    } else {
-                        frameLayout3 = frameLayout;
-                    }
-                    frameLayout = frameLayout3;
-                    i8 = 1;
+                t79Var.setScaleY(floatValue * f);
+                float f3 = u79Var.J;
+                if (u79Var.x) {
+                    f2 = 0.76f;
                 }
-                frameLayout2 = frameLayout;
-                if (b00.g(i8, arrayList6) == o79Var && arrayList6.size() > i8) {
-                    ((o79) b00.g(2, arrayList6)).b.setScaleY(0.1f);
-                    ((o79) arrayList6.get(arrayList6.size() - 2)).b.setScaleX(0.1f);
-                    ((o79) arrayList6.get(arrayList6.size() - 2)).b.animate().alpha(1.0f).scaleY(1.0f).scaleX(1.0f).setDuration(200L).setInterpolator(t43Var).start();
+                t79Var.setScaleX(f3 * f2);
+                return;
+            case 1:
+                ne9 ne9Var = (ne9) obj;
+                ne9Var.h = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ne9Var.invalidateSelf();
+                return;
+            case 2:
+                bn9 bn9Var = (bn9) obj;
+                bn9Var.b0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bn9Var.requestLayout();
+                bn9Var.invalidate();
+                return;
+            case 3:
+                tn9 tn9Var = (tn9) obj;
+                tn9Var.v = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tn9Var.t.run();
+                return;
+            case 4:
+                jo9 jo9Var = (jo9) obj;
+                jo9Var.e0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View view = jo9Var.Y;
+                if (view != null) {
+                    view.invalidate();
+                    return;
                 }
-            } else {
-                frameLayout2 = frameLayout;
-            }
-            frameLayout = frameLayout2;
+                return;
+            case 5:
+                xi3 xi3Var = (xi3) obj;
+                xi3Var.getClass();
+                xi3Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xi3Var.g();
+                return;
+            case 6:
+                hs9 hs9Var = (hs9) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hs9Var.F = floatValue2;
+                fs9 fs9Var = hs9Var.a;
+                fs9Var.setScaleX(1.0f - floatValue2);
+                fs9Var.setScaleY(1.0f - hs9Var.F);
+                hs9Var.invalidate();
+                return;
+            case 7:
+                ((uu9) obj).k(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 8:
+                dy9 dy9Var = (dy9) obj;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dy9Var.r = floatValue3;
+                dy9Var.E.setScaleX(hl.S1(0.8f, 1.0f, floatValue3));
+                dy9Var.E.setScaleY(hl.S1(0.8f, 1.0f, dy9Var.r));
+                dy9Var.E.setAlpha(dy9Var.r);
+                dy9Var.s.invalidate();
+                dy9Var.w.invalidate();
+                return;
+            case 9:
+                oy9 oy9Var = (oy9) obj;
+                oy9Var.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                oy9Var.j();
+                return;
+            case 10:
+                ((oy9) ((tf8) obj).b).invalidate();
+                return;
+            case 11:
+                ((ty9) obj).setScrollX((int) ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 12:
+                g0a g0aVar = (g0a) obj;
+                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                g0aVar.G = floatValue4;
+                g0aVar.setShown(floatValue4);
+                g0aVar.b(false);
+                return;
+            case 13:
+                SecretMediaViewer secretMediaViewer = ((s1a) obj).d;
+                secretMediaViewer.Z.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                secretMediaViewer.Z.invalidate();
+                return;
+            case 14:
+                SecretMediaViewer secretMediaViewer2 = ((s1a) obj).d;
+                secretMediaViewer2.Z.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                secretMediaViewer2.Z.invalidate();
+                return;
+            case 15:
+                ((SecretMediaViewer) ((tf8) obj).b).Z.scrollTo(0, ((Integer) valueAnimator.getAnimatedValue()).intValue());
+                return;
+            case 16:
+                c2a c2aVar = (c2a) obj;
+                c2aVar.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (c2aVar.T) {
+                    c2aVar.O.invalidate();
+                    return;
+                }
+                return;
+            case 17:
+                ((v3a) obj).e.V0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                return;
+            case 18:
+                w3a w3aVar = (w3a) obj;
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                w3aVar.r = floatValue5;
+                View view2 = w3aVar.e;
+                if (view2 != null) {
+                    view2.setAlpha(floatValue5);
+                    return;
+                }
+                rj3 rj3Var = w3aVar.d;
+                if (rj3Var != null) {
+                    rj3Var.invalidate();
+                    return;
+                }
+                return;
+            case 19:
+                b5a b5aVar = (b5a) obj;
+                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                b5aVar.M = floatValue6;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = b5aVar.w;
+                actionBarPopupWindow$ActionBarPopupWindowLayout.setBackScaleY(floatValue6);
+                lsb lsbVar = actionBarPopupWindow$ActionBarPopupWindowLayout.M;
+                actionBarPopupWindow$ActionBarPopupWindowLayout.setAlpha(v43.g.getInterpolation(b5aVar.M));
+                int itemsCount = actionBarPopupWindow$ActionBarPopupWindowLayout.getItemsCount();
+                for (int i = 0; i < itemsCount; i++) {
+                    float s = hl.s(b5aVar.M, i, itemsCount, 4.0f);
+                    lsbVar.getChildAt(i).setTranslationY((1.0f - s) * hl.M(-12.0f));
+                    lsbVar.getChildAt(i).setAlpha(s);
+                }
+                return;
+            case 20:
+                ((t6a) obj).setContainerHeight(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 21:
+                j7a j7aVar = (j7a) obj;
+                j7aVar.r = ((Float) j7aVar.x.getAnimatedValue()).floatValue();
+                j7aVar.invalidate();
+                return;
+            case 22:
+                y7a y7aVar = (y7a) obj;
+                y7aVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                y7aVar.e.setTranslationY(((-y7aVar.d) + y7aVar.getMeasuredHeight()) - y7aVar.w);
+                return;
+            case 23:
+                vba vbaVar = (vba) obj;
+                vbaVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vbaVar.invalidate();
+                return;
+            case 24:
+                ((mfa) obj).k0(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 25:
+                hha hhaVar = (hha) obj;
+                dia diaVar = hhaVar.b;
+                diaVar.p2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                diaVar.m1.invalidate();
+                hhaVar.invalidate();
+                return;
+            case 26:
+                ((lu3) obj).setOffsetY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 27:
+                yma ymaVar = (yma) obj;
+                ymaVar.T0(ymaVar.getTabProgress());
+                return;
+            case 28:
+                ((tla) obj).h.invalidate();
+                return;
+            default:
+                cna cnaVar = (cna) obj;
+                cnaVar.j0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                cnaVar.invalidate();
+                return;
         }
-        FrameLayout frameLayout4 = frameLayout;
-        o79 o79Var5 = this.b;
-        if (o79Var5.d == null) {
-            o79Var5.d = chat;
-            rb0 rb0Var2 = o79Var5.e;
-            rb0Var2.p(chat);
-            o79Var5.a.g(chat, rb0Var2);
-        }
-        arrayList2.removeAll(arrayList4);
-        arrayList2.addAll(arrayList8);
-        FrameLayout frameLayout5 = this.c;
-        frameLayout5.animate().cancel();
-        if (!arrayList2.isEmpty() && arrayList2.size() != 1) {
-            frameLayout5.animate().setInterpolator(t43Var).translationX(gl.M(11.5f) * (arrayList2.size() - 1)).setDuration(200L).start();
-        } else {
-            frameLayout5.animate().setInterpolator(t43Var).translationX(0.0f).setDuration(200L).start();
-        }
-        o79Var5.animate().cancel();
-        frameLayout4.animate().cancel();
-        if (arrayList2.isEmpty()) {
-            frameLayout4.animate().setInterpolator(t43Var).translationX(0.0f).setDuration(200L).start();
-            o79Var5.animate().setInterpolator(t43Var).translationX(0.0f).setDuration(200L).start();
-            return;
-        }
-        frameLayout4.animate().setInterpolator(t43Var).translationX(-gl.M(48.0f)).setDuration(200L).start();
-        o79Var5.animate().setInterpolator(t43Var).translationX(gl.M(48.0f)).setDuration(200L).start();
     }
 }

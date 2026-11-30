@@ -1,44 +1,43 @@
 package defpackage;
-public final class ux8 implements Runnable {
-    public final byte a;
-    public final yx8 b;
 
-    public ux8(yx8 yx8Var, byte b) {
-        this.a = b;
-        this.b = yx8Var;
-    }
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class ux8 {
+    public final long a;
+    public final TLRPC.Document b;
+    public final long c;
+    public final int d;
+    public final String e;
+    public s3b f;
+    public RadialGradient h;
+    public Paint i;
+    public wl j;
+    public mm k;
+    public final w41 m;
+    public int g = -1;
+    public final RectF l = new RectF();
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        yx8 yx8Var = this.b;
-        switch (b) {
-            case 0:
-                if (!yx8Var.T && !yx8Var.S) {
-                    yx8Var.a(1.0f);
-                    return;
-                }
-                return;
-            default:
-                if (!yx8Var.T && !yx8Var.S) {
-                    uk0.c(yx8Var.F, yx8Var.h);
-                    yx8Var.G.d();
-                    auc aucVar = yx8Var.r;
-                    ux8 ux8Var = new ux8(yx8Var, (byte) 0);
-                    utc utcVar = aucVar.E;
-                    if (utcVar != null) {
-                        if (utcVar.b != null) {
-                            ux8Var.run();
-                            return;
-                        } else {
-                            utcVar.d = ux8Var;
-                            return;
-                        }
-                    }
-                    ux8Var.run();
-                    return;
-                }
-                return;
+    public ux8(vx8 vx8Var, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        long j;
+        this.m = new w41(vx8Var);
+        this.a = tL_starGiftUnique.id;
+        TLRPC.Document document = tL_starGiftUnique.getDocument();
+        this.b = document;
+        if (document == null) {
+            j = 0;
+        } else {
+            j = document.id;
         }
+        this.c = j;
+        this.d = ((TL_stars.starGiftAttributeBackdrop) e1b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class)).center_color | (-16777216);
+        this.e = tL_starGiftUnique.slug;
+        this.f = new s3b(1, 6);
+        float M = hl.M(36.0f);
+        float f = (-M) / 2.0f;
+        float f2 = M / 2.0f;
+        this.f.c.set(f, f, f2, f2);
     }
 }

@@ -1,37 +1,33 @@
 package defpackage;
+public final class gbc implements Runnable {
+    public final byte a;
+    public final nbc b;
+    public final byte[] c;
 
-import java.io.FileOutputStream;
-import java.io.OutputStream;
-public final class gbc extends OutputStream {
-    public final FileOutputStream a;
-
-    public gbc(FileOutputStream fileOutputStream) {
-        this.a = fileOutputStream;
+    public gbc(nbc nbcVar, byte[] bArr, byte b) {
+        this.a = b;
+        this.b = nbcVar;
+        this.c = bArr;
     }
 
     @Override
-    public final void flush() {
-        this.a.flush();
-    }
-
-    @Override
-    public final void write(byte[] bArr) {
-        bArr.getClass();
-        this.a.write(bArr);
-    }
-
-    @Override
-    public final void write(int i) {
-        this.a.write(i);
-    }
-
-    @Override
-    public final void write(byte[] bArr, int i, int i2) {
-        bArr.getClass();
-        this.a.write(bArr, i, i2);
-    }
-
-    @Override
-    public final void close() {
+    public final void run() {
+        byte b = this.a;
+        byte[] bArr = this.c;
+        nbc nbcVar = this.b;
+        switch (b) {
+            case 0:
+                nbcVar.r0(bArr);
+                return;
+            default:
+                nbcVar.A0();
+                nbcVar.W = bArr;
+                nbcVar.getMessagesController().v4(0L, "VALIDATE_PASSWORD");
+                nbc nbcVar2 = new nbc(9, nbcVar.V);
+                nbcVar2.I = nbcVar.I;
+                nbcVar2.H = nbcVar.H;
+                nbcVar.presentFragment(nbcVar2, true);
+                return;
+        }
     }
 }

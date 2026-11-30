@@ -1,29 +1,17 @@
 package defpackage;
+public abstract class pi2 extends yx7 {
+    public abstract int j();
 
-import android.content.Context;
-public abstract class pi2 extends wkc {
-    public oi2 x0;
-
-    public pi2(Context context) {
-        super(context);
-        b(new ni2((kv8) this, (byte) 0));
-    }
-
-    public void setAdapter(oi2 oi2Var) {
-        this.x0 = oi2Var;
-        super.setAdapter((rw7) oi2Var);
-        if (oi2Var != null) {
-            x(oi2Var.j(), false);
+    public final int k(int i) {
+        int size = ((sw8) this).c.size();
+        int j = j();
+        if (i < j) {
+            return ((size - (j << 1)) - ((j - i) - 1)) - 1;
         }
-    }
-
-    @Override
-    @Deprecated
-    public void setAdapter(rw7 rw7Var) {
-        if (rw7Var instanceof oi2) {
-            setAdapter((oi2) rw7Var);
-        } else {
-            q09.c();
+        int i2 = size - j;
+        if (i >= i2) {
+            return i - i2;
         }
+        return i - j;
     }
 }

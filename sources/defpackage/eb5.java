@@ -1,25 +1,13 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.webrtc.RendererCommon;
-public final class eb5 implements RendererCommon.RendererEvents {
-    public final hb5 a;
-
-    public eb5(hb5 hb5Var) {
-        this.a = hb5Var;
-    }
-
+import android.view.View;
+public final class eb5 extends tb5 {
     @Override
-    public final void onFirstFrameRendered() {
-        ArrayList arrayList = this.a.m0;
-        for (int i = 0; i < arrayList.size(); i++) {
-            gl.r((Runnable) arrayList.get(i));
-            ((Runnable) arrayList.get(i)).run();
+    public final void onMeasure(int i, int i2) {
+        if (hl.P1()) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(hl.M(420.0f), View.MeasureSpec.getSize(i)), 1073741824), i2);
+        } else {
+            super.onMeasure(i, i2);
         }
-        arrayList.clear();
-    }
-
-    @Override
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

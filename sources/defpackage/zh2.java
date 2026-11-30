@@ -1,23 +1,78 @@
 package defpackage;
-public abstract class zh2 implements sb6 {
-    public final long a = nb6.h.getAndIncrement();
-    public final w73 b;
-    public final byte c;
-    public final ip4 d;
-    public final int e;
-    public final Object f;
-    public final long h;
-    public final long n;
-    public final p4b r;
 
-    public zh2(q73 q73Var, w73 w73Var, int i, ip4 ip4Var, int i2, Object obj, long j, long j2, String str) {
-        this.r = new p4b(q73Var);
-        this.b = w73Var;
-        this.c = i;
-        this.d = ip4Var;
-        this.e = i2;
-        this.f = obj;
-        this.h = j;
-        this.n = j2;
+import android.os.Bundle;
+import java.util.ArrayList;
+public final class zh2 {
+    public ArrayList a;
+
+    public zh2(yh2 yh2Var) {
+        ArrayList arrayList = new ArrayList(1);
+        this.a = arrayList;
+        arrayList.add(yh2Var);
+    }
+
+    public final void a(ArrayList arrayList) {
+        if (!arrayList.isEmpty()) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                String str = (String) obj;
+                if (str != null) {
+                    ArrayList arrayList2 = this.a;
+                    if (arrayList2 == null) {
+                        arrayList2 = new ArrayList();
+                        this.a = arrayList2;
+                    }
+                    if (!arrayList2.contains(str)) {
+                        this.a.add(str);
+                    }
+                } else {
+                    wd6.i("category must not be null");
+                    return;
+                }
+            }
+        }
+    }
+
+    public final iy6 b() {
+        if (this.a == null) {
+            return iy6.c;
+        }
+        Bundle bundle = new Bundle();
+        bundle.putStringArrayList("controlCategories", this.a);
+        return new iy6(bundle, this.a);
+    }
+
+    public final yh2 c(int i) {
+        return (yh2) this.a.get(i);
+    }
+
+    public final ArrayList d(int i, int i2, int i3, boolean z) {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = this.a;
+        ArrayList arrayList3 = new ArrayList(arrayList2);
+        int size = arrayList3.size();
+        int i4 = 0;
+        while (i4 < size) {
+            Object obj = arrayList3.get(i4);
+            i4++;
+            int[] iArr = (int[]) obj;
+            if (!z || iArr[2] != 0) {
+                if (i3 != 0) {
+                    if (iArr[2] <= i3) {
+                        arrayList.add(iArr);
+                        arrayList2.remove(iArr);
+                    }
+                } else if (iArr[0] == i) {
+                    if (i2 != 0 && iArr[1] != i2) {
+                    }
+                    arrayList.add(iArr);
+                    arrayList2.remove(iArr);
+                }
+            }
+        }
+        return arrayList;
     }
 }

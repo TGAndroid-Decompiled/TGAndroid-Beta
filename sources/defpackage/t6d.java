@@ -1,38 +1,44 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import java.util.ArrayList;
-public final class t6d extends g8d {
-    public final IBinder h;
-    public final gba n;
-
-    public t6d(gba gbaVar, IBinder iBinder) {
-        this.h = iBinder;
-        this.n = gbaVar;
+import android.view.DisplayCutout;
+import android.view.WindowInsets;
+import j$.util.Objects;
+public class t6d extends s6d {
+    public t6d(a7d a7dVar, WindowInsets windowInsets) {
+        super(a7dVar, windowInsets);
     }
 
     @Override
-    public final void b() {
-        v6d v6dVar = (v6d) this.n.b;
-        v6dVar.n = (IInterface) v6dVar.i.a(this.h);
-        e8d e8dVar = v6dVar.b;
-        int i = 0;
-        e8dVar.b("linkToDeath", new Object[0]);
-        try {
-            v6dVar.n.asBinder().linkToDeath(v6dVar.k, 0);
-        } catch (RemoteException e) {
-            e8dVar.a(e, "linkToDeath failed", new Object[0]);
+    public a7d a() {
+        return a7d.h(null, this.c.consumeDisplayCutout());
+    }
+
+    @Override
+    public pp3 e() {
+        DisplayCutout displayCutout = this.c.getDisplayCutout();
+        if (displayCutout == null) {
+            return null;
         }
-        v6dVar.g = false;
-        ArrayList arrayList = v6dVar.d;
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
+        return new pp3(displayCutout);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        v6dVar.d.clear();
+        if (!(obj instanceof t6d)) {
+            return false;
+        }
+        t6d t6dVar = (t6d) obj;
+        if (Objects.equals(this.c, t6dVar.c) && Objects.equals(this.g, t6dVar.g) && r6d.B(this.h, t6dVar.h)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public int hashCode() {
+        return this.c.hashCode();
     }
 }

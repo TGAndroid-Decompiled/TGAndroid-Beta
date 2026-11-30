@@ -20,7 +20,7 @@ public final class qm3 implements Comparator {
         Integer num2 = (Integer) obj2;
         switch (b) {
             case 0:
-                xm3[] xm3VarArr = DictationAsr.a;
+                an3[] an3VarArr = DictationAsr.a;
                 return Float.compare(fArr[num2.intValue()], fArr[num.intValue()]);
             case 1:
                 return Float.compare(fArr[num2.intValue()], fArr[num.intValue()]);

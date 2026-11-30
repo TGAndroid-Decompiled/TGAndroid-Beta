@@ -9,18 +9,18 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class jv extends View implements pob, dw {
-    public final wj5 a;
+public final class jv extends View implements xpb, dw {
+    public final al5 a;
     public final dx b;
     public bw c;
     public final int d;
     public int e;
     public TL_iv.pageBlockRelatedArticles f;
 
-    public jv(Activity activity, wj5 wj5Var, dx dxVar) {
+    public jv(Activity activity, al5 al5Var, dx dxVar) {
         super(activity);
-        this.d = gl.M(18.0f);
-        this.a = wj5Var;
+        this.d = hl.M(18.0f);
+        this.a = al5Var;
         this.b = dxVar;
     }
 
@@ -31,7 +31,7 @@ public final class jv extends View implements pob, dw {
             return -1;
         }
         int i = bwVar.s;
-        return km8.h(this.a, 18.0f, bwVar.k() + i);
+        return tn8.h(this.a, 18.0f, bwVar.m() + i);
     }
 
     @Override
@@ -41,7 +41,7 @@ public final class jv extends View implements pob, dw {
             return -1;
         }
         int i = bwVar.s;
-        return km8.C(this.a, 18.0f, bwVar.l() + i);
+        return tn8.C(this.a, 18.0f, bwVar.n() + i);
     }
 
     @Override
@@ -51,11 +51,11 @@ public final class jv extends View implements pob, dw {
             return -1;
         }
         int i = bwVar.s;
-        return km8.C(this.a, 18.0f, bwVar.m() + i);
+        return tn8.C(this.a, 18.0f, bwVar.o() + i);
     }
 
     public int getMinWidth() {
-        return km8.a(this);
+        return tn8.a(this);
     }
 
     @Override
@@ -71,7 +71,7 @@ public final class jv extends View implements pob, dw {
         super.onAttachedToWindow();
         bw bwVar = this.c;
         if (bwVar != null) {
-            bwVar.i(this);
+            bwVar.k(this);
         }
     }
 
@@ -80,7 +80,7 @@ public final class jv extends View implements pob, dw {
         super.onDetachedFromWindow();
         bw bwVar = this.c;
         if (bwVar != null) {
-            bwVar.f(this);
+            bwVar.h(this);
         }
     }
 
@@ -119,16 +119,16 @@ public final class jv extends View implements pob, dw {
             Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
             dx dxVar = this.b;
             jvVar = this;
-            bw n = o.n(this.a, jvVar, null, pageblockrelatedarticles.title, size - gl.M(52.0f), 0, pageblockrelatedarticles2, alignment, 1, dxVar);
+            bw n = o.n(this.a, jvVar, null, pageblockrelatedarticles.title, size - hl.M(52.0f), 0, pageblockrelatedarticles2, alignment, 1, dxVar);
             jvVar.c = n;
             if (n != null) {
-                jvVar.e = ((gl.M(32.0f) - jvVar.c.d.getHeight()) / 2) + gl.M(6.0f);
+                jvVar.e = ((hl.M(32.0f) - jvVar.c.d.getHeight()) / 2) + hl.M(6.0f);
             }
         } else {
             jvVar = this;
         }
         if (jvVar.c != null) {
-            jvVar.setMeasuredDimension(size, gl.M(38.0f));
+            jvVar.setMeasuredDimension(size, hl.M(38.0f));
             bw bwVar = jvVar.c;
             bwVar.s = jvVar.d;
             bwVar.w = jvVar.e;

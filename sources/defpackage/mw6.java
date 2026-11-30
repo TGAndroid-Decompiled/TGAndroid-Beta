@@ -1,17 +1,15 @@
 package defpackage;
-public final class mw6 {
-    public final Object a;
-    public final byte b;
 
-    public mw6(Object obj) {
-        this.a = obj;
-        if (obj instanceof String) {
-            this.b = (byte) 1;
-        } else if (obj instanceof nx6) {
-            this.b = (byte) 2;
-        } else {
-            q09.c();
-            throw null;
-        }
+import android.media.MediaRouter2;
+import android.media.MediaRouter2$ControllerCallback;
+public final class mw6 extends MediaRouter2$ControllerCallback {
+    public final rw6 a;
+
+    public mw6(rw6 rw6Var) {
+        this.a = rw6Var;
+    }
+
+    public final void onControllerUpdated(MediaRouter2.RoutingController routingController) {
+        this.a.r(routingController);
     }
 }

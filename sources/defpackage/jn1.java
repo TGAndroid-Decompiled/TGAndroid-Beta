@@ -1,5 +1,5 @@
 package defpackage;
-public final class jn1 implements zec {
+public final class jn1 implements ggc {
     public final byte a;
     public final cv1 b;
     public final String c;

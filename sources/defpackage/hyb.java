@@ -1,29 +1,24 @@
 package defpackage;
-public enum hyb extends izb {
+public enum hyb extends p0c {
     public hyb() {
-        super("Comment", 46);
+        super("ScriptDataLessthanSign", 16);
     }
 
     @Override
-    public final void c(swb swbVar, kk1 kk1Var) {
-        iwb iwbVar = swbVar.n;
-        char i = kk1Var.i();
-        if (i != 0) {
-            if (i != '-') {
-                if (i != 65535) {
-                    iwbVar.e.append(kk1Var.g('-', 0));
-                    return;
-                }
-                swbVar.l(this);
-                swbVar.i();
-                swbVar.c = izb.a;
+    public final void c(zxb zxbVar, kk1 kk1Var) {
+        char d = kk1Var.d();
+        if (d != '!') {
+            if (d != '/') {
+                zxbVar.h("<");
+                kk1Var.q();
+                zxbVar.c = p0c.f;
                 return;
             }
-            swbVar.a(izb.l0);
+            zxbVar.e();
+            zxbVar.c = p0c.H;
             return;
         }
-        swbVar.m(this);
-        kk1Var.a();
-        iwbVar.e.append((char) 65533);
+        zxbVar.h("<!");
+        zxbVar.c = p0c.J;
     }
 }

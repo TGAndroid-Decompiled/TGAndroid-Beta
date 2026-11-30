@@ -1,13 +1,22 @@
 package defpackage;
+public final class b34 extends hl6 {
+    public final byte g;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-public abstract class b34 extends e {
     @Override
-    public final View createView(Context context) {
-        jpa jpaVar = new jpa(context, null);
-        this.fragmentView = jpaVar;
-        return jpaVar;
+    public final void a(yud yudVar) {
+        switch (this.g) {
+            case 0:
+                yudVar.e(this);
+                return;
+            case 1:
+                yudVar.r(this);
+                return;
+            case 2:
+                yudVar.t(this);
+                return;
+            default:
+                yudVar.u(this);
+                return;
+        }
     }
 }

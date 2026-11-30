@@ -1,47 +1,26 @@
 package defpackage;
-public abstract class caf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
-        }
-        if (i >= 0) {
-            if (i2 < 0) {
-                kr5.i(ck9.k(i2, "negative size: "));
-                return;
-            }
-            a = gaf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = gaf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-        }
-        throw new IndexOutOfBoundsException(a);
+
+import android.content.Context;
+import java.util.ArrayList;
+public final class caf implements u9f {
+    public final ArrayList a;
+
+    public caf(Context context, q9f q9fVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        q9fVar.getClass();
+        arrayList.add(new zaf(context, q9fVar));
     }
 
-    public static void b(int i, int i2, int i3) {
-        String c;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
+    @Override
+    public final void a(ylc ylcVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((u9f) obj).a(ylcVar);
         }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                c = gaf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                c = c(i2, i3, "end index");
-            }
-        } else {
-            c = c(i, i3, "start index");
-        }
-        throw new IndexOutOfBoundsException(c);
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return gaf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return gaf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        kr5.i(ck9.k(i2, "negative size: "));
-        return null;
     }
 }

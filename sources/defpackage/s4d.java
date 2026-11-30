@@ -1,36 +1,31 @@
 package defpackage;
 
-import android.view.animation.Interpolator;
+import android.graphics.Canvas;
 public abstract class s4d {
     public final int a;
-    public float b;
-    public final Interpolator c;
-    public final short d;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    public s4d(int i, Interpolator interpolator, long j) {
+    public s4d(int i, int i2, int i3, int i4) {
         this.a = i;
-        this.c = interpolator;
-        this.d = (int) j;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 
-    public long a() {
-        return this.d;
+    public abstract Canvas a();
+
+    public abstract void b();
+
+    public abstract void c(Canvas canvas, float f);
+
+    public abstract void d();
+
+    public boolean e() {
+        return true;
     }
 
-    public float b() {
-        float f = this.b;
-        Interpolator interpolator = this.c;
-        if (interpolator != null) {
-            return interpolator.getInterpolation(f);
-        }
-        return f;
-    }
-
-    public int c() {
-        return this.a;
-    }
-
-    public void d(float f) {
-        this.b = f;
+    public void f() {
     }
 }

@@ -1,274 +1,409 @@
 package defpackage;
 
-import android.graphics.Matrix;
-import android.opengl.GLES20;
-import java.nio.ByteBuffer;
-import org.webrtc.GlUtil;
-import org.webrtc.Logging;
-import org.webrtc.RendererCommon;
-import org.webrtc.VideoFrame;
-import org.webrtc.YuvHelper;
-public final class gpc {
-    public static final float[] g = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f};
-    public int b;
-    public int c;
-    public VideoFrame e;
-    public final float[] a = new float[6];
-    public final fpc d = new Object();
-    public final Matrix f = new Matrix();
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.SurfaceTexture;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.WindowManager;
+import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.LaunchActivity;
+public final class gpc implements th8 {
+    public static gpc h;
+    public wh8 a;
+    public s91 b;
+    public long c;
+    public boolean d;
+    public final mqa e = new mqa(this, (byte) 14);
+    public boolean f;
 
-    public final void a(VideoFrame videoFrame, fnc fncVar, Matrix matrix, int i, int i2, boolean z, boolean z2) {
-        int rotatedWidth;
-        int rotatedHeight;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        ByteBuffer byteBuffer;
-        ByteBuffer byteBuffer2;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        if (z) {
-            rotatedWidth = videoFrame.getRotatedHeight();
-            rotatedHeight = videoFrame.getRotatedWidth();
+    public static void c() {
+        boolean z;
+        ?? r5;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        boolean z2 = true;
+        if (noc.m1 == null && fpc.d() == null) {
+            z = false;
         } else {
-            rotatedWidth = videoFrame.getRotatedWidth();
-            rotatedHeight = videoFrame.getRotatedHeight();
+            z = true;
         }
-        float[] fArr = g;
-        float[] fArr2 = this.a;
-        matrix.mapPoints(fArr2, fArr);
-        for (int i11 = 0; i11 < 3; i11++) {
-            int i12 = i11 << 1;
-            fArr2[i12] = fArr2[i12] * rotatedWidth;
-            int i13 = i12 + 1;
-            fArr2[i13] = fArr2[i13] * rotatedHeight;
-        }
-        this.b = (int) Math.round(Math.hypot(fArr2[2] - fArr2[0], fArr2[3] - fArr2[1]));
-        int round = (int) Math.round(Math.hypot(fArr2[4] - fArr2[0], fArr2[5] - fArr2[1]));
-        this.c = round;
-        if (this.b > 0 && round > 0) {
-            boolean z3 = videoFrame.getBuffer() instanceof VideoFrame.TextureBuffer;
-            Matrix matrix2 = this.f;
-            matrix2.reset();
-            matrix2.preTranslate(0.5f, 0.5f);
-            if (!z3) {
-                matrix2.preScale(1.0f, -1.0f);
+        fpc fpcVar = null;
+        if (sharedInstance != null && z) {
+            gpc gpcVar = h;
+            if (gpcVar == null) {
+                gpcVar = new gpc();
+                h = gpcVar;
             }
-            matrix2.preRotate(videoFrame.getRotation());
-            matrix2.preTranslate(-0.5f, -0.5f);
-            matrix2.preConcat(matrix);
-            if (z3) {
-                this.e = null;
-                VideoFrame.TextureBuffer textureBuffer = (VideoFrame.TextureBuffer) videoFrame.getBuffer();
-                int rotatedWidth2 = videoFrame.getRotatedWidth();
-                int rotatedHeight2 = videoFrame.getRotatedHeight();
-                Matrix matrix3 = new Matrix(textureBuffer.getTransformMatrix());
-                matrix3.preConcat(matrix2);
-                float[] convertMatrixFromAndroidGraphicsMatrix = RendererCommon.convertMatrixFromAndroidGraphicsMatrix(matrix3);
-                int i14 = epc.a[textureBuffer.getType().ordinal()];
-                if (i14 != 1) {
-                    if (i14 == 2) {
-                        int textureId = textureBuffer.getTextureId();
-                        textureBuffer.getWidth();
-                        textureBuffer.getHeight();
-                        fncVar.c(1, convertMatrixFromAndroidGraphicsMatrix, rotatedWidth2, rotatedHeight2, 0);
-                        GLES20.glActiveTexture(33984);
-                        GLES20.glBindTexture(3553, textureId);
-                        GLES20.glViewport(0, 0, i, i2);
-                        GLES20.glDrawArrays(5, 0, 4);
-                        GLES20.glBindTexture(3553, 0);
-                        return;
-                    }
-                    uj4.l("Unknown texture type.");
-                    return;
-                }
-                int textureId2 = textureBuffer.getTextureId();
-                int width = textureBuffer.getWidth();
-                int height = textureBuffer.getHeight();
-                int[] iArr = fncVar.f;
-                if (z2) {
-                    fncVar.b(width, height, 1);
-                    fncVar.k = convertMatrixFromAndroidGraphicsMatrix;
-                    float f = fncVar.l;
-                    int i15 = (int) (width / f);
-                    int i16 = (int) (height / f);
-                    GLES20.glViewport(0, 0, i15, i16);
-                    fncVar.c(0, fncVar.h, rotatedWidth2, rotatedHeight2, 0);
-                    GLES20.glActiveTexture(33984);
-                    GLES20.glBindTexture(36197, textureId2);
-                    GLES20.glBindFramebuffer(36160, fncVar.g[1]);
-                    GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr[1], 0);
-                    GLES20.glDrawArrays(5, 0, 4);
-                    GLES20.glBindTexture(36197, 0);
-                    GLES20.glBindFramebuffer(36160, 0);
-                    if (rotatedWidth2 != width) {
-                        i16 = i15;
-                        i15 = i16;
-                    }
-                    fncVar.b(width, height, 0);
-                    float[] fArr3 = fncVar.h;
-                    if (rotatedWidth2 != width) {
-                        i8 = i15;
-                        i7 = i16;
-                    } else {
-                        i7 = i15;
-                        i8 = i16;
-                    }
-                    fncVar.c(1, fArr3, i7, i8, 1);
-                    GLES20.glActiveTexture(33984);
-                    GLES20.glBindTexture(3553, iArr[1]);
-                    GLES20.glBindFramebuffer(36160, fncVar.g[0]);
-                    GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr[0], 0);
-                    GLES20.glDrawArrays(5, 0, 4);
-                    GLES20.glBindFramebuffer(36160, 0);
-                    GLES20.glViewport(0, 0, i, i2);
-                    if (rotatedWidth2 != width) {
-                        i10 = i15;
-                        i9 = i16;
-                    } else {
-                        i9 = i15;
-                        i10 = i16;
-                    }
-                    fncVar.c(1, convertMatrixFromAndroidGraphicsMatrix, i9, i10, 2);
-                    GLES20.glActiveTexture(33984);
-                    GLES20.glBindTexture(3553, iArr[0]);
-                    GLES20.glDrawArrays(5, 0, 4);
-                    return;
-                }
-                fncVar.c(0, convertMatrixFromAndroidGraphicsMatrix, rotatedWidth2, rotatedHeight2, 0);
-                GLES20.glActiveTexture(33984);
-                GLES20.glBindTexture(36197, textureId2);
-                GLES20.glViewport(0, 0, i, i2);
-                GLES20.glDrawArrays(5, 0, 4);
-                GLES20.glBindTexture(36197, 0);
+            wh8 wh8Var = gpcVar.a;
+            if (wh8Var == null || !wh8Var.f()) {
+                gpcVar.a = rc3.b().k(gpcVar);
+            }
+            wh8 wh8Var2 = gpcVar.a;
+            if (wh8Var2.c == 2) {
+                wh8Var2.e();
                 return;
             }
-            VideoFrame videoFrame2 = this.e;
-            fpc fpcVar = this.d;
-            if (videoFrame != videoFrame2) {
-                this.e = videoFrame;
-                VideoFrame.I420Buffer i420 = videoFrame.getBuffer().toI420();
-                int[] iArr2 = {i420.getStrideY(), i420.getStrideU(), i420.getStrideV()};
-                ByteBuffer[] byteBufferArr = {i420.getDataY(), i420.getDataU(), i420.getDataV()};
-                int width2 = i420.getWidth();
-                int height2 = i420.getHeight();
-                int i17 = width2 / 2;
-                int[] iArr3 = {width2, i17, i17};
-                int i18 = height2 / 2;
-                int[] iArr4 = {height2, i18, i18};
-                int i19 = 0;
-                for (int i20 = 0; i20 < 3; i20++) {
-                    int i21 = iArr2[i20];
-                    int i22 = iArr3[i20];
-                    if (i21 > i22) {
-                        i19 = Math.max(i19, i22 * iArr4[i20]);
-                    }
-                }
-                if (i19 > 0 && ((byteBuffer2 = fpcVar.a) == null || byteBuffer2.capacity() < i19)) {
-                    fpcVar.a = ByteBuffer.allocateDirect(i19);
-                }
-                if (fpcVar.b == null) {
-                    fpcVar.b = new int[3];
-                    for (int i23 = 0; i23 < 3; i23++) {
-                        fpcVar.b[i23] = GlUtil.generateTexture(3553);
-                    }
-                }
-                for (int i24 = 0; i24 < 3; i24++) {
-                    GLES20.glActiveTexture(i24 + 33984);
-                    GLES20.glBindTexture(3553, fpcVar.b[i24]);
-                    int i25 = iArr2[i24];
-                    int i26 = iArr3[i24];
-                    if (i25 == i26) {
-                        byteBuffer = byteBufferArr[i24];
-                    } else {
-                        YuvHelper.copyPlane(byteBufferArr[i24], i25, fpcVar.a, i26, i26, iArr4[i24]);
-                        byteBuffer = fpcVar.a;
-                    }
-                    GLES20.glTexImage2D(3553, 0, 6409, iArr3[i24], iArr4[i24], 0, 6409, 5121, byteBuffer);
-                }
-                i420.release();
+            if (noc.m1 == null) {
+                fpcVar = fpc.d();
             }
-            int[] iArr5 = fpcVar.b;
-            int width3 = videoFrame.getBuffer().getWidth();
-            int height3 = videoFrame.getBuffer().getHeight();
-            int rotatedWidth3 = videoFrame.getRotatedWidth();
-            int rotatedHeight3 = videoFrame.getRotatedHeight();
-            float[] convertMatrixFromAndroidGraphicsMatrix2 = RendererCommon.convertMatrixFromAndroidGraphicsMatrix(matrix2);
-            int[] iArr6 = fncVar.f;
-            if (z2 && width3 > 0 && height3 > 0) {
-                fncVar.k = convertMatrixFromAndroidGraphicsMatrix2;
-                fncVar.b(width3, height3, 1);
-                float f2 = fncVar.l;
-                int i27 = (int) (width3 / f2);
-                int i28 = (int) (height3 / f2);
-                GLES20.glViewport(0, 0, i27, i28);
-                fncVar.c(2, fncVar.h, rotatedWidth3, rotatedHeight3, 0);
-                for (int i29 = 0; i29 < 3; i29++) {
-                    GLES20.glActiveTexture(i29 + 33984);
-                    GLES20.glBindTexture(3553, iArr5[i29]);
-                }
-                int i30 = 3553;
-                GLES20.glBindFramebuffer(36160, fncVar.g[1]);
-                GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr6[1], 0);
-                GLES20.glDrawArrays(5, 0, 4);
-                int i31 = 0;
-                while (i31 < 3) {
-                    GLES20.glActiveTexture(i31 + 33984);
-                    GLES20.glBindTexture(i30, 0);
-                    i31++;
-                    i30 = 3553;
-                }
-                GLES20.glBindFramebuffer(36160, 0);
-                if (rotatedWidth3 != width3) {
-                    i28 = i27;
-                    i27 = i28;
-                }
-                fncVar.b(width3, height3, 0);
-                float[] fArr4 = fncVar.h;
-                if (rotatedWidth3 != width3) {
-                    i4 = i27;
-                    i3 = i28;
+            wh8 wh8Var3 = gpcVar.a;
+            if (fpcVar != null) {
+                r5 = 1;
+            } else {
+                r5 = 0;
+            }
+            if (fpcVar == null || !fpcVar.e) {
+                z2 = false;
+            }
+            byte b = wh8Var3.c;
+            if (b != 3) {
+                wh8Var3.g = r5;
+                wh8Var3.h = z2;
+                if (b == 2) {
+                    wh8Var3.d = r5;
                 } else {
-                    i3 = i27;
-                    i4 = i28;
+                    wh8Var3.c = r5;
                 }
-                fncVar.c(1, fArr4, i3, i4, 1);
-                GLES20.glActiveTexture(33984);
-                GLES20.glBindTexture(3553, iArr6[1]);
-                GLES20.glBindFramebuffer(36160, fncVar.g[0]);
-                GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr6[0], 0);
-                GLES20.glDrawArrays(5, 0, 4);
-                GLES20.glBindFramebuffer(36160, 0);
-                GLES20.glViewport(0, 0, i, i2);
-                if (rotatedWidth3 != width3) {
-                    i6 = i27;
-                    i5 = i28;
-                } else {
-                    i5 = i27;
-                    i6 = i28;
-                }
-                fncVar.c(1, convertMatrixFromAndroidGraphicsMatrix2, i5, i6, 2);
-                GLES20.glActiveTexture(33984);
-                GLES20.glBindTexture(3553, iArr6[0]);
-                GLES20.glDrawArrays(5, 0, 4);
-                return;
+                wh8Var3.b.d();
             }
-            fncVar.c(2, convertMatrixFromAndroidGraphicsMatrix2, rotatedWidth3, rotatedHeight3, 0);
-            for (int i32 = 0; i32 < 3; i32++) {
-                GLES20.glActiveTexture(i32 + 33984);
-                GLES20.glBindTexture(3553, iArr5[i32]);
-            }
-            GLES20.glViewport(0, 0, i, i2);
-            GLES20.glDrawArrays(5, 0, 4);
-            for (int i33 = 0; i33 < 3; i33++) {
-                GLES20.glActiveTexture(i33 + 33984);
-                GLES20.glBindTexture(3553, 0);
-            }
+            gpcVar.a.e();
             return;
         }
-        Logging.w("VoIPVideoFrameDrawer", "Illegal frame size: " + this.b + "x" + this.c);
+        gpc gpcVar2 = h;
+        if (gpcVar2 != null) {
+            h = null;
+            wh8 wh8Var4 = gpcVar2.a;
+            if (wh8Var4 != null) {
+                gpcVar2.a = null;
+                wh8Var4.h();
+            }
+        }
+    }
+
+    @Override
+    public final void B0(int i) {
+        m91.b(i, false);
+        hl.e3(new jwa((byte) 12), 300L);
+    }
+
+    @Override
+    public final boolean D() {
+        return true;
+    }
+
+    @Override
+    public final boolean F(boolean z, float f, u2a u2aVar) {
+        return false;
+    }
+
+    @Override
+    public final boolean G() {
+        return false;
+    }
+
+    @Override
+    public final void I(Rect rect) {
+        rect.setEmpty();
+    }
+
+    @Override
+    public final View J(LaunchActivity launchActivity) {
+        return new s91(launchActivity);
+    }
+
+    @Override
+    public final void K(View view) {
+        hl.r(this.e);
+        if (this.b == view) {
+            this.b = null;
+        }
+        s91 s91Var = (s91) view;
+        s91Var.f.b();
+        s91Var.a.d.e();
+    }
+
+    @Override
+    public final void M(View view) {
+        s91 s91Var;
+        noc nocVar = noc.m1;
+        if (nocVar != null && (s91Var = this.b) == view && !this.f) {
+            this.f = true;
+            s91Var.getClass();
+            s91Var.r = SystemClock.elapsedRealtime();
+            s91Var.b();
+            nocVar.k1 = this.b.a;
+            nocVar.l1 = true;
+            nocVar.y();
+            try {
+                ((WindowManager) nocVar.b.getSystemService("window")).removeView(nocVar.u0);
+            } catch (Exception e) {
+                ed4.g(e, true);
+            }
+        }
+    }
+
+    @Override
+    public final View O() {
+        return null;
+    }
+
+    @Override
+    public final boolean P() {
+        noc nocVar = noc.m1;
+        if (nocVar != null && nocVar.d0.isAttachedToWindow()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int R() {
+        return 0;
+    }
+
+    @Override
+    public final int T() {
+        int i;
+        if (!s91.a(VoIPService.getSharedInstance())) {
+            return 1;
+        }
+        jqc a = a();
+        if (a != null && (i = a.e) > 0) {
+            return i;
+        }
+        return 9;
+    }
+
+    @Override
+    public final boolean W() {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null && !sharedInstance.isHangingUp() && sharedInstance.getCallState() != 11 && sharedInstance.getCallState() != 10) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean X() {
+        return false;
+    }
+
+    @Override
+    public final nj8 Z() {
+        return null;
+    }
+
+    public final jqc a() {
+        kqc kqcVar;
+        s91 s91Var = this.b;
+        if (s91Var != null) {
+            jqc jqcVar = s91Var.a.d;
+            if (jqcVar.e > 0) {
+                return jqcVar;
+            }
+        }
+        noc nocVar = noc.m1;
+        if (nocVar != null && (kqcVar = nocVar.d0) != null) {
+            return kqcVar.d;
+        }
+        fpc d = fpc.d();
+        if (d != null) {
+            return d.s.d;
+        }
+        return null;
+    }
+
+    @Override
+    public final boolean b0() {
+        return false;
+    }
+
+    @Override
+    public final void e0() {
+        this.a = null;
+        if (h == this) {
+            h = null;
+        }
+        noc nocVar = noc.m1;
+        if (nocVar != null) {
+            nocVar.G0 = true;
+            nocVar.d0.d.e();
+            nocVar.e0.d.e();
+            nocVar.c0.e();
+            nocVar.b();
+            nocVar.u0.d();
+            noc.m1 = null;
+            c();
+        }
+        fpc.b();
+    }
+
+    @Override
+    public final long getDuration() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean i() {
+        return true;
+    }
+
+    @Override
+    public final long k() {
+        return 0L;
+    }
+
+    @Override
+    public final void l(View view) {
+        m91.a = false;
+        hl.r(this.e);
+        this.b = null;
+        noc nocVar = noc.m1;
+        if (nocVar != null) {
+            try {
+                if (nocVar.u0.getParent() == null) {
+                    goc gocVar = nocVar.u0;
+                    gocVar.getClass();
+                    ((WindowManager) nocVar.b.getSystemService("window")).addView(gocVar, tqc.a());
+                }
+            } catch (Exception e) {
+                ed4.g(e, true);
+            }
+            nocVar.l1 = false;
+            nocVar.k1 = null;
+            nocVar.y();
+            nocVar.u0.invalidate();
+        } else if (fpc.d() != null) {
+            fpc d = fpc.d();
+            qtb qtbVar = d.a;
+            try {
+                if (qtbVar.getParent() == null) {
+                    d.c.addView(qtbVar, d.d);
+                }
+            } catch (Exception e2) {
+                ed4.g(e2, true);
+            }
+            VoIPService sharedInstance = VoIPService.getSharedInstance();
+            if (sharedInstance != null) {
+                sharedInstance.setSinks(d.r.d, d.s.d);
+            }
+        }
+    }
+
+    @Override
+    public final void m0(View view) {
+        boolean z;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null && sharedInstance.getVideoState(false) != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        m91.a = z;
+        s91 s91Var = (s91) view;
+        this.b = s91Var;
+        s91Var.b();
+        this.c = m91.c();
+        this.d = s91.a(VoIPService.getSharedInstance());
+        mqa mqaVar = this.e;
+        hl.r(mqaVar);
+        hl.e3(mqaVar, 500L);
+        this.f = false;
+        if (noc.m1 == null && fpc.d() != null) {
+            fpc d = fpc.d();
+            kqc kqcVar = this.b.a;
+            d.getClass();
+            VoIPService sharedInstance2 = VoIPService.getSharedInstance();
+            if (sharedInstance2 != null) {
+                sharedInstance2.setSinks(d.r.d, kqcVar.d);
+            }
+            try {
+                d.c.removeView(d.a);
+            } catch (Exception e) {
+                ed4.g(e, true);
+            }
+        }
+    }
+
+    @Override
+    public final int o0() {
+        int i;
+        if (!s91.a(VoIPService.getSharedInstance())) {
+            return 1;
+        }
+        jqc a = a();
+        if (a != null && (i = a.f) > 0) {
+            return i;
+        }
+        return 16;
+    }
+
+    @Override
+    public final float p0() {
+        return 0.0f;
+    }
+
+    @Override
+    public final int q() {
+        return 10;
+    }
+
+    @Override
+    public final void r(SurfaceTexture surfaceTexture, Bitmap bitmap) {
+        surfaceTexture.release();
+    }
+
+    @Override
+    public final void r0(int i, ArrayList arrayList) {
+        m91.a(i, arrayList, false);
+    }
+
+    @Override
+    public final boolean v() {
+        return false;
+    }
+
+    @Override
+    public final boolean y0() {
+        return true;
+    }
+
+    @Override
+    public final boolean z0() {
+        return true;
+    }
+
+    @Override
+    public final void Q(xh8 xh8Var) {
+    }
+
+    @Override
+    public final void S() {
+    }
+
+    @Override
+    public final void U(float f) {
+    }
+
+    @Override
+    public final void b() {
+    }
+
+    @Override
+    public final void g(long j) {
+    }
+
+    @Override
+    public final void j() {
+    }
+
+    @Override
+    public final void n0() {
+    }
+
+    @Override
+    public final void v0(Canvas canvas, int i, int i2) {
     }
 }

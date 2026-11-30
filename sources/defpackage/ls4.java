@@ -1,27 +1,99 @@
 package defpackage;
 
-import android.os.Build;
-import java.util.UUID;
-public final class ls4 {
-    public static final boolean c;
-    public final UUID a;
-    public final byte[] b;
+import android.graphics.Rect;
+import android.os.SystemClock;
+import android.view.Choreographer;
+import org.telegram.utils.twidget.z;
+import org.webrtc.RenderSynchronizer;
+public final class ls4 implements Choreographer.FrameCallback {
+    public final byte a;
+    public final Object b;
 
-    static {
-        boolean z;
-        if ("Amazon".equals(Build.MANUFACTURER)) {
-            String str = Build.MODEL;
-            if ("AFTM".equals(str) || "AFTB".equals(str)) {
-                z = true;
-                c = z;
-            }
-        }
-        z = false;
-        c = z;
+    public ls4(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public ls4(UUID uuid, byte[] bArr) {
-        this.a = uuid;
-        this.b = bArr;
+    @Override
+    public final void doFrame(long j) {
+        boolean z;
+        boolean z2;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                os4 os4Var = (os4) obj;
+                if (os4Var.G.get()) {
+                    long j2 = os4Var.b;
+                    if (j2 == 0) {
+                        os4Var.b = j;
+                    } else {
+                        int i = ((j - j2) > 1000000000L ? 1 : ((j - j2) == 1000000000L ? 0 : -1));
+                        int i2 = os4Var.a;
+                        if (i >= 0) {
+                            os4Var.c = i2;
+                            os4Var.f = os4Var.e.getAndSet(0);
+                            os4Var.a = 0;
+                            os4Var.b = j;
+                        } else {
+                            os4Var.a = i2 + 1;
+                        }
+                    }
+                    Choreographer.getInstance().postFrameCallback(os4Var.d);
+                    return;
+                }
+                return;
+            case 1:
+                sm6 sm6Var = (sm6) obj;
+                sm6Var.j = false;
+                sm6Var.c();
+                return;
+            case 2:
+                ((Runnable) obj).run();
+                return;
+            case 3:
+                ((RenderSynchronizer) obj).onDisplayRefreshCycleBegin(j);
+                return;
+            case 4:
+                jta jtaVar = (jta) obj;
+                Rect rect = jtaVar.m;
+                long currentTimeMillis = System.currentTimeMillis();
+                if (currentTimeMillis - jtaVar.h > 32 && !jtaVar.j && !rect.isEmpty()) {
+                    jtaVar.h = currentTimeMillis;
+                    jtaVar.j = true;
+                    jtaVar.o.set(rect);
+                    jtaVar.a.postRunnable(new ita(jtaVar, (jtaVar.d + 1) % 2, (byte) 0));
+                }
+                rect.set(0, 0, 0, 0);
+                jtaVar.l = false;
+                return;
+            default:
+                z zVar = (z) obj;
+                zVar.J = false;
+                long j3 = zVar.v;
+                if (!zVar.A && j3 != 0 && zVar.o.compareAndSet(false, true)) {
+                    if (zVar.L && (zVar.r.getAndSet(false) | zVar.q.get())) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    if (zVar.L && zVar.p.getAndSet(false)) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    if (z2) {
+                        zVar.c0 = j;
+                    }
+                    zVar.Z = SystemClock.uptimeMillis();
+                    if (!zVar.a0) {
+                        zVar.a0 = true;
+                        zVar.a.postDelayed(zVar.b0, 5000L);
+                    }
+                    zVar.c.j(j3, ((float) (j - zVar.m)) / 1000000.0f, z2, z, zVar.n.getAndSet(false));
+                    return;
+                }
+                return;
+        }
     }
 }

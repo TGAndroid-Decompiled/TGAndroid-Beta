@@ -1,11 +1,17 @@
 package defpackage;
+public final class fo5 extends v15 {
+    @Override
+    public final l94[] f() {
+        return wnd.c;
+    }
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class fo5 {
-    public TLRPC.Document a;
-    public String b;
-    public ArrayList c;
-    public ArrayList d;
-    public boolean e;
+    @Override
+    public final boolean p() {
+        return true;
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
+    }
 }

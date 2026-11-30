@@ -1,58 +1,107 @@
 package defpackage;
-public final class uc3 implements gt7 {
-    public final ft7 a;
-    public final long b;
-    public final long c;
-    public final lfb d;
-    public byte e;
-    public long f;
-    public long h;
-    public long n;
-    public long r;
-    public long s;
-    public long w;
-    public long x;
 
-    public uc3(lfb lfbVar, long j, long j2, long j3, long j4, boolean z) {
-        boolean z2;
-        if (j >= 0 && j2 > j) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        yye.f(z2);
-        this.d = lfbVar;
-        this.b = j;
-        this.c = j2;
-        if (j3 != j2 - j && !z) {
-            this.e = (byte) 0;
-        } else {
-            this.f = j4;
-            this.e = (byte) 4;
-        }
-        this.a = new ft7();
+import java.util.List;
+public final class uc3 implements p84 {
+    public final byte a;
+    public final Object b;
+
+    public uc3() {
+        this.a = (byte) 1;
+        this.b = new kk7(nib.B, 16);
     }
 
     @Override
-    public final k1a C() {
-        if (this.f != 0) {
-            return new tc3(this);
+    public final p84 a() {
+        switch (this.a) {
+            case 0:
+                return this;
+            default:
+                return (kk7) this.b;
         }
-        return null;
     }
 
     @Override
-    public final long p(defpackage.lb3 r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uc3.p(lb3):long");
+    public final int b(q84 q84Var, w11 w11Var) {
+        switch (this.a) {
+            case 0:
+                if (((ob3) q84Var).l(Integer.MAX_VALUE) == -1) {
+                    return -1;
+                }
+                return 0;
+            default:
+                return ((kk7) this.b).b(q84Var, w11Var);
+        }
     }
 
     @Override
-    public final void p0(long j) {
-        this.n = xec.j(j, 0L, this.f - 1);
-        this.e = (byte) 2;
-        this.r = this.b;
-        this.s = this.c;
-        this.w = 0L;
-        this.x = this.f;
+    public final boolean c(q84 q84Var) {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return ((kk7) this.b).c(q84Var);
+        }
+    }
+
+    @Override
+    public final void d(long j, long j2) {
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                ((kk7) this.b).d(j, j2);
+                return;
+        }
+    }
+
+    @Override
+    public final List e() {
+        switch (this.a) {
+            case 0:
+                qq5 qq5Var = sq5.b;
+                return yc9.e;
+            default:
+                return ((kk7) this.b).m;
+        }
+    }
+
+    @Override
+    public final void f(r84 r84Var) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                v5c e0 = r84Var.e0(0, 3);
+                r84Var.m0(new qc0(-9223372036854775807L));
+                r84Var.C();
+                np4 np4Var = (np4) obj;
+                mp4 a = np4Var.a();
+                a.s = oi7.n("text/x-unknown");
+                a.k = np4Var.t;
+                irb.w(a, e0);
+                return;
+            default:
+                ((kk7) obj).f(new eb9(r84Var, (byte) 6));
+                return;
+        }
+    }
+
+    @Override
+    public final void release() {
+        byte b = this.a;
+    }
+
+    public uc3(np4 np4Var) {
+        this.a = (byte) 0;
+        this.b = np4Var;
+    }
+
+    private final void g() {
+    }
+
+    private final void h() {
+    }
+
+    private final void i(long j, long j2) {
     }
 }

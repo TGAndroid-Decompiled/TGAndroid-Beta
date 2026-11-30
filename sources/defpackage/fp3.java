@@ -1,38 +1,12 @@
 package defpackage;
-
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
 public final class fp3 {
-    public static ArrayList j;
-    public static fp3 k;
-    public static final ArrayList l = new ArrayList();
-    public static final sv m = new sv((byte) 6);
-    public ArrayList a;
-    public SparseIntArray b;
-    public ArrayList c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public boolean h;
-    public p1 i;
+    public final boolean a;
+    public final Runnable b;
+    public final long c;
 
-    public static void a(Runnable runnable) {
-        if (Thread.currentThread() != a.d.getLooper().getThread()) {
-            boolean z = g11.a;
-            yc4.g(new RuntimeException("wrong thread"), true);
-            return;
-        }
-        if (j == null) {
-            ArrayList arrayList = l;
-            if (!arrayList.isEmpty()) {
-                j = (ArrayList) me4.l(1, arrayList);
-            } else {
-                j = new ArrayList(100);
-            }
-            gl.d3(m);
-        }
-        j.add(runnable);
+    public fp3(int i, long j, Runnable runnable) {
+        this.a = i;
+        this.b = runnable;
+        this.c = j;
     }
 }

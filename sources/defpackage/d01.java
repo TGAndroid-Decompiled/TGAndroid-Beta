@@ -27,7 +27,7 @@ public final class d01 implements VideoSink {
                 }
                 return;
             case 1:
-                Iterator it = ((bu9) obj).a.iterator();
+                Iterator it = ((kv9) obj).a.iterator();
                 while (it.hasNext()) {
                     ((VideoSink) it.next()).onFrame(videoFrame);
                 }

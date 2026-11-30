@@ -1,86 +1,73 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-public final class iz8 extends Drawable {
-    public final Drawable a;
-    public final Drawable b;
-    public final Paint c;
-    public final RectF d;
-    public int e;
-    public long f;
-    public float g;
-    public boolean h;
-    public boolean i;
+import j$.util.Objects;
+public final class iz8 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
 
-    public iz8(Context context) {
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = new RectF();
-        this.e = 0;
-        this.a = b00.e(context, 2131232526);
-        this.b = b00.e(context, 2131232525);
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(gl.M(1.66f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        this.f = SystemClock.elapsedRealtime();
+    public iz8(String str, String str2, String str3, String str4, String str5) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
     }
 
-    public final void a(Drawable drawable) {
-        Rect bounds = getBounds();
-        drawable.setBounds(dp1.A(2, bounds.centerX(), drawable), dp1.y(2, bounds.centerY(), drawable), dp1.w(2, bounds.centerX(), drawable), dp1.i(2, bounds.centerY(), drawable));
-    }
-
-    public final void b(boolean z, boolean z2, boolean z3) {
-        float f;
-        this.i = z;
-        this.h = z2;
-        this.f = SystemClock.elapsedRealtime();
-        if (!z3) {
-            if (this.h) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            this.g = f;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        invalidateSelf();
+        if (!(obj instanceof iz8)) {
+            return false;
+        }
+        iz8 iz8Var = (iz8) obj;
+        if (Objects.equals(this.a, iz8Var.a) && Objects.equals(this.b, iz8Var.b) && Objects.equals(this.c, iz8Var.c) && Objects.equals(this.d, iz8Var.d) && Objects.equals(this.e, iz8Var.e)) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void draw(android.graphics.Canvas r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iz8.draw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return gl.M(24.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return gl.M(24.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-        this.b.setColorFilter(colorFilter);
-        this.c.setColorFilter(colorFilter);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
+    public final int hashCode() {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5 = 0;
+        String str = this.a;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        int i6 = (527 + i) * 31;
+        String str2 = this.b;
+        if (str2 != null) {
+            i2 = str2.hashCode();
+        } else {
+            i2 = 0;
+        }
+        int i7 = (i6 + i2) * 31;
+        String str3 = this.c;
+        if (str3 != null) {
+            i3 = str3.hashCode();
+        } else {
+            i3 = 0;
+        }
+        int i8 = (i7 + i3) * 31;
+        String str4 = this.d;
+        if (str4 != null) {
+            i4 = str4.hashCode();
+        } else {
+            i4 = 0;
+        }
+        int i9 = (i8 + i4) * 31;
+        String str5 = this.e;
+        if (str5 != null) {
+            i5 = str5.hashCode();
+        }
+        return i9 + i5;
     }
 }

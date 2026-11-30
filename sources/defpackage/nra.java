@@ -1,15 +1,46 @@
 package defpackage;
+public final class nra implements di7 {
+    public final float a;
+    public final short b;
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import java.util.ArrayList;
-public final class nra {
-    public int g;
-    public final RectF a = new RectF();
-    public final RectF b = new RectF();
-    public final Paint c = new Paint();
-    public final ArrayList e = new ArrayList();
-    public float f = 1.0f;
-    public final float h = 1000.0f / gl.r;
-    public final float[] d = new float[800];
+    public nra(float f, int i) {
+        this.a = f;
+        this.b = i;
+    }
+
+    @Override
+    public final np4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && nra.class == obj.getClass()) {
+                nra nraVar = (nra) obj;
+                if (this.a == nraVar.a && this.b == nraVar.b) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return ((Float.valueOf(this.a).hashCode() + 527) * 31) + this.b;
+    }
+
+    public final String toString() {
+        return "smta: captureFrameRate=" + this.a + ", svcTemporalLayerCount=" + ((int) this.b);
+    }
+
+    @Override
+    public final void b(rv6 rv6Var) {
+    }
 }

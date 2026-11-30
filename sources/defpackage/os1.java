@@ -22,10 +22,10 @@ public final class os1 extends FrameLayout {
         cv1 cv1Var = this.c;
         if (view == cv1Var.O2) {
             canvas.save();
-            canvas.clipRect(0, 0, getMeasuredWidth(), gl.M(48.0f));
+            canvas.clipRect(0, 0, getMeasuredWidth(), hl.M(48.0f));
         }
-        qoa[] qoaVarArr = cv1Var.S2;
-        if (view != qoaVarArr[0] && view != qoaVarArr[1]) {
+        xpa[] xpaVarArr = cv1Var.S2;
+        if (view != xpaVarArr[0] && view != xpaVarArr[1]) {
             boolean drawChild = super.drawChild(canvas, view, j);
             if (view == cv1Var.O2) {
                 canvas.restore();
@@ -33,7 +33,7 @@ public final class os1 extends FrameLayout {
             return drawChild;
         }
         canvas.save();
-        canvas.clipRect(0, 0, getMeasuredWidth() - gl.M(38.0f), getMeasuredHeight());
+        canvas.clipRect(0, 0, getMeasuredWidth() - hl.M(38.0f), getMeasuredHeight());
         boolean drawChild2 = super.drawChild(canvas, view, j);
         canvas.restore();
         return drawChild2;

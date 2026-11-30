@@ -14,7 +14,7 @@ public final class gj1 extends LinearLayout {
     public final int a;
     public final cj1 b;
     public final fj1 c;
-    public final yc d;
+    public final zc d;
     public final long e;
     public final pi1 f;
     public String h;
@@ -24,7 +24,7 @@ public final class gj1 extends LinearLayout {
     public final boolean[] w;
     public final kj1 x;
 
-    public gj1(kj1 kj1Var, Activity activity, int i, long j, int i2, pi1 pi1Var, kqb kqbVar) {
+    public gj1(kj1 kj1Var, Activity activity, int i, long j, int i2, pi1 pi1Var, trb trbVar) {
         super(activity);
         this.x = kj1Var;
         this.h = "";
@@ -38,21 +38,21 @@ public final class gj1 extends LinearLayout {
         setOrientation(1);
         setClipChildren(false);
         setClipToPadding(false);
-        cj1 cj1Var = new cj1(this, activity, kqbVar, kj1Var);
+        cj1 cj1Var = new cj1(this, activity, trbVar, kj1Var);
         this.b = cj1Var;
-        fj1 fj1Var = new fj1(this, activity, i, j, i2, kqbVar);
+        fj1 fj1Var = new fj1(this, activity, i, j, i2, trbVar);
         this.c = fj1Var;
         cj1Var.setAdapter(fj1Var);
-        llc l = cj1Var.l(-2, true);
-        sz4 sz4Var = kj1Var.d1;
-        if (sz4Var != null) {
-            sz4Var.c(cj1Var);
+        tmc l = cj1Var.l(-2, true);
+        n05 n05Var = kj1Var.d1;
+        if (n05Var != null) {
+            n05Var.c(cj1Var);
         }
-        yc ycVar = new yc((byte) 8, activity, this);
-        this.d = ycVar;
-        ycVar.setPadding(gl.M(4.0f), gl.M(4.0f), gl.M(4.0f), gl.M(4.0f));
-        ycVar.addView(l, que.e(-1, 48, 48));
-        addView(cj1Var, que.o(-1, -1));
+        zc zcVar = new zc((byte) 8, activity, this);
+        this.d = zcVar;
+        zcVar.setPadding(hl.M(4.0f), hl.M(4.0f), hl.M(4.0f), hl.M(4.0f));
+        zcVar.addView(l, rwe.e(-1, 48, 48));
+        addView(cj1Var, rwe.o(-1, -1));
         c(1);
         c(0);
     }
@@ -90,7 +90,7 @@ public final class gj1 extends LinearLayout {
                     zArr[i] = true;
                     TL_stars.TL_payments_getStarsTransactions tL_payments_getStarsTransactions = new TL_stars.TL_payments_getStarsTransactions();
                     tL_payments_getStarsTransactions.ton = true;
-                    tL_payments_getStarsTransactions.peer = ce7.s1(i3).j1(j);
+                    tL_payments_getStarsTransactions.peer = ef7.s1(i3).j1(j);
                     tL_payments_getStarsTransactions.offset = this.h;
                     if (this.n.isEmpty()) {
                         i2 = 5;
@@ -111,7 +111,7 @@ public final class gj1 extends LinearLayout {
                                     final int i4 = i;
                                     final boolean z = a;
                                     final boolean z2 = b;
-                                    gl.d3(new Runnable() {
+                                    hl.d3(new Runnable() {
                                         @Override
                                         public final void run() {
                                             pi1 pi1Var;
@@ -128,8 +128,8 @@ public final class gj1 extends LinearLayout {
                                                     int i6 = gj1Var2.a;
                                                     if (tLObject2 instanceof TL_stars.StarsStatus) {
                                                         TL_stars.StarsStatus starsStatus = (TL_stars.StarsStatus) tLObject2;
-                                                        ce7.s1(i6).j4(starsStatus.users, false);
-                                                        ce7.s1(i6).c4(starsStatus.chats, false);
+                                                        ef7.s1(i6).j4(starsStatus.users, false);
+                                                        ef7.s1(i6).c4(starsStatus.chats, false);
                                                         gj1Var2.r.addAll(starsStatus.history);
                                                         gj1Var2.s = starsStatus.next_offset;
                                                         gj1Var2.w[i5] = false;
@@ -149,8 +149,8 @@ public final class gj1 extends LinearLayout {
                                                     int i7 = gj1Var2.a;
                                                     if (tLObject2 instanceof TL_stars.StarsStatus) {
                                                         TL_stars.StarsStatus starsStatus2 = (TL_stars.StarsStatus) tLObject2;
-                                                        ce7.s1(i7).j4(starsStatus2.users, false);
-                                                        ce7.s1(i7).c4(starsStatus2.chats, false);
+                                                        ef7.s1(i7).j4(starsStatus2.users, false);
+                                                        ef7.s1(i7).c4(starsStatus2.chats, false);
                                                         gj1Var2.n.addAll(starsStatus2.history);
                                                         gj1Var2.h = starsStatus2.next_offset;
                                                         gj1Var2.w[i5] = false;
@@ -175,7 +175,7 @@ public final class gj1 extends LinearLayout {
                                     final int i5 = i;
                                     final boolean z3 = a;
                                     final boolean z4 = b;
-                                    gl.d3(new Runnable() {
+                                    hl.d3(new Runnable() {
                                         @Override
                                         public final void run() {
                                             pi1 pi1Var;
@@ -192,8 +192,8 @@ public final class gj1 extends LinearLayout {
                                                     int i6 = gj1Var22.a;
                                                     if (tLObject2 instanceof TL_stars.StarsStatus) {
                                                         TL_stars.StarsStatus starsStatus = (TL_stars.StarsStatus) tLObject2;
-                                                        ce7.s1(i6).j4(starsStatus.users, false);
-                                                        ce7.s1(i6).c4(starsStatus.chats, false);
+                                                        ef7.s1(i6).j4(starsStatus.users, false);
+                                                        ef7.s1(i6).c4(starsStatus.chats, false);
                                                         gj1Var22.r.addAll(starsStatus.history);
                                                         gj1Var22.s = starsStatus.next_offset;
                                                         gj1Var22.w[i52] = false;
@@ -213,8 +213,8 @@ public final class gj1 extends LinearLayout {
                                                     int i7 = gj1Var22.a;
                                                     if (tLObject2 instanceof TL_stars.StarsStatus) {
                                                         TL_stars.StarsStatus starsStatus2 = (TL_stars.StarsStatus) tLObject2;
-                                                        ce7.s1(i7).j4(starsStatus2.users, false);
-                                                        ce7.s1(i7).c4(starsStatus2.chats, false);
+                                                        ef7.s1(i7).j4(starsStatus2.users, false);
+                                                        ef7.s1(i7).c4(starsStatus2.chats, false);
                                                         gj1Var22.n.addAll(starsStatus2.history);
                                                         gj1Var22.h = starsStatus2.next_offset;
                                                         gj1Var22.w[i52] = false;
@@ -242,7 +242,7 @@ public final class gj1 extends LinearLayout {
                 zArr[i] = true;
                 TL_stars.TL_payments_getStarsTransactions tL_payments_getStarsTransactions2 = new TL_stars.TL_payments_getStarsTransactions();
                 tL_payments_getStarsTransactions2.ton = false;
-                tL_payments_getStarsTransactions2.peer = ce7.s1(i3).j1(j);
+                tL_payments_getStarsTransactions2.peer = ef7.s1(i3).j1(j);
                 tL_payments_getStarsTransactions2.offset = this.s;
                 if (this.r.isEmpty()) {
                     i2 = 5;
@@ -263,7 +263,7 @@ public final class gj1 extends LinearLayout {
                                 final int i4 = i;
                                 final boolean z = a;
                                 final boolean z2 = b;
-                                gl.d3(new Runnable() {
+                                hl.d3(new Runnable() {
                                     @Override
                                     public final void run() {
                                         pi1 pi1Var;
@@ -280,8 +280,8 @@ public final class gj1 extends LinearLayout {
                                                 int i6 = gj1Var22.a;
                                                 if (tLObject2 instanceof TL_stars.StarsStatus) {
                                                     TL_stars.StarsStatus starsStatus = (TL_stars.StarsStatus) tLObject2;
-                                                    ce7.s1(i6).j4(starsStatus.users, false);
-                                                    ce7.s1(i6).c4(starsStatus.chats, false);
+                                                    ef7.s1(i6).j4(starsStatus.users, false);
+                                                    ef7.s1(i6).c4(starsStatus.chats, false);
                                                     gj1Var22.r.addAll(starsStatus.history);
                                                     gj1Var22.s = starsStatus.next_offset;
                                                     gj1Var22.w[i52] = false;
@@ -301,8 +301,8 @@ public final class gj1 extends LinearLayout {
                                                 int i7 = gj1Var22.a;
                                                 if (tLObject2 instanceof TL_stars.StarsStatus) {
                                                     TL_stars.StarsStatus starsStatus2 = (TL_stars.StarsStatus) tLObject2;
-                                                    ce7.s1(i7).j4(starsStatus2.users, false);
-                                                    ce7.s1(i7).c4(starsStatus2.chats, false);
+                                                    ef7.s1(i7).j4(starsStatus2.users, false);
+                                                    ef7.s1(i7).c4(starsStatus2.chats, false);
                                                     gj1Var22.n.addAll(starsStatus2.history);
                                                     gj1Var22.h = starsStatus2.next_offset;
                                                     gj1Var22.w[i52] = false;
@@ -327,7 +327,7 @@ public final class gj1 extends LinearLayout {
                                 final int i5 = i;
                                 final boolean z3 = a;
                                 final boolean z4 = b;
-                                gl.d3(new Runnable() {
+                                hl.d3(new Runnable() {
                                     @Override
                                     public final void run() {
                                         pi1 pi1Var;
@@ -344,8 +344,8 @@ public final class gj1 extends LinearLayout {
                                                 int i6 = gj1Var22.a;
                                                 if (tLObject2 instanceof TL_stars.StarsStatus) {
                                                     TL_stars.StarsStatus starsStatus = (TL_stars.StarsStatus) tLObject2;
-                                                    ce7.s1(i6).j4(starsStatus.users, false);
-                                                    ce7.s1(i6).c4(starsStatus.chats, false);
+                                                    ef7.s1(i6).j4(starsStatus.users, false);
+                                                    ef7.s1(i6).c4(starsStatus.chats, false);
                                                     gj1Var22.r.addAll(starsStatus.history);
                                                     gj1Var22.s = starsStatus.next_offset;
                                                     gj1Var22.w[i52] = false;
@@ -365,8 +365,8 @@ public final class gj1 extends LinearLayout {
                                                 int i7 = gj1Var22.a;
                                                 if (tLObject2 instanceof TL_stars.StarsStatus) {
                                                     TL_stars.StarsStatus starsStatus2 = (TL_stars.StarsStatus) tLObject2;
-                                                    ce7.s1(i7).j4(starsStatus2.users, false);
-                                                    ce7.s1(i7).c4(starsStatus2.chats, false);
+                                                    ef7.s1(i7).j4(starsStatus2.users, false);
+                                                    ef7.s1(i7).c4(starsStatus2.chats, false);
                                                     gj1Var22.n.addAll(starsStatus2.history);
                                                     gj1Var22.h = starsStatus2.next_offset;
                                                     gj1Var22.w[i52] = false;
@@ -401,11 +401,11 @@ public final class gj1 extends LinearLayout {
                 View view = cj1Var.getViewPages()[i];
                 if (view instanceof ej1) {
                     ej1 ej1Var = (ej1) view;
-                    hcc hccVar = ej1Var.a;
-                    hccVar.g3.O(true);
-                    if (hccVar.canScrollVertically(1)) {
-                        for (int i2 = 0; i2 < hccVar.getChildCount(); i2++) {
-                            if (!(hccVar.getChildAt(i2) instanceof pl4)) {
+                    odc odcVar = ej1Var.a;
+                    odcVar.g3.O(true);
+                    if (odcVar.canScrollVertically(1)) {
+                        for (int i2 = 0; i2 < odcVar.getChildCount(); i2++) {
+                            if (!(odcVar.getChildAt(i2) instanceof ul4)) {
                             }
                         }
                     }
@@ -455,7 +455,7 @@ public final class gj1 extends LinearLayout {
         this.x.s();
     }
 
-    public l99 getCurrentListView() {
+    public ra9 getCurrentListView() {
         View currentView = this.b.getCurrentView();
         if (!(currentView instanceof ej1)) {
             return null;

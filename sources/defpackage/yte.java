@@ -1,17 +1,25 @@
 package defpackage;
-public final class yte implements us7 {
-    public static final yte a = new Object();
+
+import java.util.Collections;
+import java.util.Map;
+public final class yte {
+    public static volatile yte a;
+    public static volatile yte b;
+    public static final yte c;
 
     static {
-        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)), 3)));
+        ?? obj = new Object();
+        Map map = Collections.EMPTY_MAP;
+        c = obj;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
+    public static void a() {
+        if (a == null) {
+            synchronized (yte.class) {
+                if (a == null) {
+                    a = c;
+                }
+            }
         }
-        throw new ClassCastException();
     }
 }

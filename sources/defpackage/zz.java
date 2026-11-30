@@ -1,6 +1,7 @@
 package defpackage;
 
 import android.media.AudioManager;
+import j$.util.concurrent.ConcurrentHashMap;
 import org.telegram.messenger.MediaController;
 public final class zz implements AudioManager.OnAudioFocusChangeListener {
     public final byte a;
@@ -27,16 +28,16 @@ public final class zz implements AudioManager.OnAudioFocusChangeListener {
                             return;
                         }
                         c00Var.b(2);
-                        l74 l74Var = c00Var.c;
-                        if (l74Var != null) {
-                            l74Var.h.b(33, 1, 0).b();
+                        n74 n74Var = c00Var.c;
+                        if (n74Var != null) {
+                            n74Var.h.b(33, 1, 0).b();
                             return;
                         }
                         return;
                     }
-                    l74 l74Var2 = c00Var.c;
-                    if (l74Var2 != null) {
-                        l74Var2.h.b(33, -1, 0).b();
+                    n74 n74Var2 = c00Var.c;
+                    if (n74Var2 != null) {
+                        n74Var2.h.b(33, -1, 0).b();
                     }
                     c00Var.a();
                     c00Var.b(1);
@@ -45,16 +46,16 @@ public final class zz implements AudioManager.OnAudioFocusChangeListener {
                     c00Var.b(4);
                     return;
                 } else {
-                    l74 l74Var3 = c00Var.c;
-                    if (l74Var3 != null) {
-                        l74Var3.h.b(33, 0, 0).b();
+                    n74 n74Var3 = c00Var.c;
+                    if (n74Var3 != null) {
+                        n74Var3.h.b(33, 0, 0).b();
                     }
                     c00Var.b(3);
                     return;
                 }
             default:
                 MediaController mediaController = (MediaController) obj;
-                String[] strArr = MediaController.W1;
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
                 if (i != 1) {
                     mediaController.W = false;
                     return;

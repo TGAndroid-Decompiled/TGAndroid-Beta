@@ -1,47 +1,46 @@
 package defpackage;
+
+import android.app.AppOpsManager;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.util.Log;
 public abstract class p6f {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
-        }
-        if (i >= 0) {
-            if (i2 < 0) {
-                kr5.i(ck9.k(i2, "negative size: "));
-                return;
+    public static boolean a(Context context, int i) {
+        if (b(i, context, "com.google.android.gms")) {
+            try {
+                PackageInfo packageInfo = context.getPackageManager().getPackageInfo("com.google.android.gms", 64);
+                y25 a = y25.a(context);
+                if (packageInfo != null) {
+                    if (!y25.b(packageInfo, false)) {
+                        if (y25.b(packageInfo, true)) {
+                            if (!u25.b(a.a)) {
+                                Log.w("GoogleSignatureVerifier", "Test-keys aren't accepted on this build.");
+                                return false;
+                            }
+                        }
+                    }
+                    return true;
+                }
+            } catch (PackageManager.NameNotFoundException unused) {
+                if (Log.isLoggable("UidVerifier", 3)) {
+                    Log.d("UidVerifier", "Package manager can't find google play services package, defaulting to false");
+                }
             }
-            a = q6f.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = q6f.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
         }
-        throw new IndexOutOfBoundsException(a);
+        return false;
     }
 
-    public static void b(int i, int i2, int i3) {
-        String c;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                c = q6f.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                c = c(i2, i3, "end index");
+    public static boolean b(int i, Context context, String str) {
+        try {
+            AppOpsManager appOpsManager = (AppOpsManager) x7d.a(context).a.getSystemService("appops");
+            if (appOpsManager != null) {
+                appOpsManager.checkPackage(i, str);
+                return true;
             }
-        } else {
-            c = c(i, i3, "start index");
+            throw new NullPointerException("context.getSystemService(Context.APP_OPS_SERVICE) is null");
+        } catch (SecurityException unused) {
+            return false;
         }
-        throw new IndexOutOfBoundsException(c);
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return q6f.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return q6f.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        kr5.i(ck9.k(i2, "negative size: "));
-        return null;
     }
 }

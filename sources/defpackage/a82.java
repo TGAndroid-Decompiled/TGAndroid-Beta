@@ -1,190 +1,56 @@
 package defpackage;
 
-import android.text.SpannableString;
-import android.view.KeyEvent;
-import android.view.View;
+import android.content.Intent;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class a82 implements y14 {
-    public final b82 a;
+public final class a82 implements p32 {
+    public final s12 a;
+    public final c82 b;
 
-    public a82(b82 b82Var) {
-        this.a = b82Var;
+    public a82(c82 c82Var, s12 s12Var) {
+        this.b = c82Var;
+        this.a = s12Var;
     }
 
     @Override
-    public final boolean A() {
-        return false;
-    }
-
-    @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final boolean c() {
-        return false;
-    }
-
-    @Override
-    public final int f() {
-        return 0;
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
-    }
-
-    @Override
-    public final void j(int i) {
-        mi9 focusedEditTextOrNull;
-        boolean z = false;
-        b82 b82Var = this.a;
-        if (i != 0 && (focusedEditTextOrNull = b82Var.r.getFocusedEditTextOrNull()) != null) {
-            b82Var.G = focusedEditTextOrNull;
-            b82Var.H = Math.max(0, focusedEditTextOrNull.getSelectionEnd());
-        }
-        if (i != 0) {
-            z = true;
-        }
-        b82Var.E = z;
-        b82Var.R();
-    }
-
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final boolean l() {
-        mi9 U = this.a.U();
-        if (U == null || U.length() == 0) {
-            return false;
-        }
-        U.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override
-    public final void m(String str) {
-        b82 b82Var = this.a;
-        mi9 U = b82Var.U();
-        if (U != null) {
-            int V = b82Var.V(U);
-            try {
-                CharSequence m = yv3.m(str, U.getPaint().getFontMetricsInt(), false, null, 0);
-                U.setText(U.getText().insert(V, m));
-                int length = V + m.length();
-                U.setSelection(length, length);
-                if (U == b82Var.G) {
-                    b82Var.H = length;
-                }
-            } catch (Exception unused) {
-            }
-        }
-    }
-
-    @Override
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        gm gmVar;
-        b82 b82Var = this.a;
-        mi9 U = b82Var.U();
-        if (U != null) {
-            int V = b82Var.V(U);
-            try {
-                if (str == null) {
-                    str = "😀";
-                }
-                SpannableString spannableString = new SpannableString(str);
-                if (document != null) {
-                    gmVar = new gm(document, U.getPaint().getFontMetricsInt());
+    public final void k(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        String str2;
+        em9 em9Var = this.b.r;
+        if (!arrayList.isEmpty()) {
+            em9Var.a2((String) arrayList.get(0));
+        } else if (!arrayList3.isEmpty()) {
+            a77 a77Var = (a77) arrayList3.get(0);
+            em9Var.getClass();
+            if (a77Var != null && a77Var.F0() != null) {
+                TLRPC.Document F0 = a77Var.F0();
+                TLRPC.Message message = a77Var.k;
+                if (message != null) {
+                    str2 = message.attachPath;
                 } else {
-                    gmVar = new gm(j, U.getPaint().getFontMetricsInt());
+                    str2 = null;
                 }
-                gmVar.cacheType = vl.f();
-                spannableString.setSpan(gmVar, 0, spannableString.length(), 33);
-                U.setText(U.getText().insert(V, spannableString));
-                int length = V + spannableString.length();
-                U.setSelection(length, length);
-                if (U == b82Var.G) {
-                    b82Var.H = length;
-                }
-            } catch (Exception unused) {
+                em9Var.b2(F0, str2);
             }
+        }
+        this.a.a(true);
+    }
+
+    @Override
+    public final void y() {
+        try {
+            Intent intent = new Intent("android.intent.action.GET_CONTENT");
+            intent.setType("*/*");
+            this.b.b.Z1.startActivityForResult(intent, 21);
+        } catch (Exception e) {
+            ed4.g(e, true);
         }
     }
 
     @Override
-    public final boolean z() {
-        return this.a.E;
+    public final void R() {
     }
 
     @Override
-    public final void n() {
-    }
-
-    @Override
-    public final void p() {
-    }
-
-    @Override
-    public final void t() {
-    }
-
-    @Override
-    public final void v() {
-    }
-
-    @Override
-    public final void g(t8c t8cVar) {
-    }
-
-    @Override
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void r(int i) {
-    }
-
-    @Override
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override
-    public final void y(long j) {
-    }
-
-    @Override
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override
-    public final void x(View view, TLRPC.Document document, String str, Object obj, u57 u57Var, boolean z, int i) {
+    public final void m(ArrayList arrayList, boolean z, int i, long j) {
     }
 }

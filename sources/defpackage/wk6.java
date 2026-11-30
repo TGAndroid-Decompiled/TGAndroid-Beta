@@ -1,34 +1,37 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class wk6 implements Runnable {
-    public final byte a;
-    public final hl6 b;
-    public final TLRPC.TL_chatInviteExported c;
-    public final TLRPC.TL_error d;
-    public final TLObject e;
-    public final boolean f;
+import android.util.Base64InputStream;
+import java.io.BufferedInputStream;
+import java.io.File;
+import java.io.FilterInputStream;
+import java.util.HashMap;
+public final class wk6 {
+    public final HashMap a = new HashMap();
+    public File b;
+    public long c;
+    public long d;
 
-    public wk6(hl6 hl6Var, TLRPC.TL_chatInviteExported tL_chatInviteExported, TLRPC.TL_error tL_error, TLObject tLObject, boolean z, byte b) {
-        this.a = b;
-        this.b = hl6Var;
-        this.c = tL_chatInviteExported;
-        this.d = tL_error;
-        this.e = tLObject;
-        this.f = z;
-    }
-
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                hl6 hl6Var = this.b;
-                hl6Var.getNotificationCenter().d(new wk6(hl6Var, this.c, this.d, this.e, this.f, (byte) 1));
-                return;
-            default:
-                this.b.f0(this.c, this.d, this.e, this.f);
-                return;
+    public final FilterInputStream a() {
+        String str;
+        BufferedInputStream bufferedInputStream = new BufferedInputStream(new vk6(this.c, this.d, this.b));
+        HashMap hashMap = this.a;
+        xk6 xk6Var = (xk6) hashMap.get("content-transfer-encoding");
+        String str2 = null;
+        if (xk6Var == null) {
+            str = null;
+        } else {
+            str = xk6Var.a;
         }
+        if ("base64".equals(str)) {
+            return new Base64InputStream(bufferedInputStream, 0);
+        }
+        xk6 xk6Var2 = (xk6) hashMap.get("content-transfer-encoding");
+        if (xk6Var2 != null) {
+            str2 = xk6Var2.a;
+        }
+        if ("quoted-printable".equalsIgnoreCase(str2)) {
+            return new yk6(bufferedInputStream, (byte) 0);
+        }
+        return bufferedInputStream;
     }
 }

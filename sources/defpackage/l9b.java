@@ -1,35 +1,24 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-public final class l9b extends FrameLayout {
-    public m88 a;
-    public long b;
-    public ArrayList c;
-    public boolean d;
-    public final seb e;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.tgnet.tl.TL_stories;
+public final class l9b extends TL_stories.StoryItem {
+    public final m9b a;
 
-    public l9b(seb sebVar, Context context) {
-        super(context);
-        this.e = sebVar;
-    }
-
-    public final void a(boolean z) {
-        if (this.d != z) {
-            this.d = z;
-            invalidate();
-            this.a.setIsVisible(z);
-            this.e.A();
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (!this.d) {
+    public l9b(m9b m9bVar, long j, TL_bots.botPreviewMedia botpreviewmedia) {
+        this.a = m9bVar;
+        this.dialogId = j;
+        TLRPC.MessageMedia messageMedia = botpreviewmedia.media;
+        this.media = messageMedia;
+        TLRPC.Document document = messageMedia.document;
+        if (document != null) {
+            document.date = botpreviewmedia.date;
             return;
         }
-        super.dispatchDraw(canvas);
+        TLRPC.Photo photo = messageMedia.photo;
+        if (photo != null) {
+            photo.date = botpreviewmedia.date;
+        }
     }
 }

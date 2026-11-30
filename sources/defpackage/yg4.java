@@ -1,65 +1,53 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.text.TextUtils;
-public final class yg4 {
-    public int a;
-    public CharSequence b;
-    public int c;
-    public int d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public final ch4 h;
+import android.graphics.RectF;
+import android.view.View;
+public final class yg4 implements ga9, ha9 {
+    public final ih4 a;
 
-    public yg4(ch4 ch4Var, int i, CharSequence charSequence, boolean z) {
-        this.h = ch4Var;
-        this.a = i;
-        this.b = charSequence;
-        this.g = z;
+    public yg4(ih4 ih4Var) {
+        this.a = ih4Var;
     }
 
-    public final int a(boolean z) {
-        int i;
-        int i2;
-        CharSequence charSequence = this.b;
-        ch4 ch4Var = this.h;
-        int ceil = (int) Math.ceil(jh5.h(charSequence, ch4Var.b));
-        this.c = ceil;
-        int i3 = 0;
-        if (z) {
-            i = ch4Var.K.q(this.a);
-            if (i < 0) {
-                i = 0;
-            }
-            if (z) {
-                this.d = i;
-            }
-        } else {
-            i = this.d;
+    @Override
+    public final boolean d(int i, View view) {
+        ih4 ih4Var = this.a;
+        if (ih4Var.K.b() && !ih4Var.n && ih4Var.K.f((gh4) view)) {
+            ih4Var.G.h1(true);
+            return true;
         }
-        if (i > 0) {
-            i2 = gl.M(-2.0f) + gl.M(10.0f) + Math.max(gl.M(7.333f), (int) Math.ceil(ch4Var.c.measureText(String.format("%d", Integer.valueOf(i)))));
-        } else {
-            if (!this.e && ch4Var.n) {
-                i3 = gl.M(12.333f);
-            }
-            i2 = i3;
-        }
-        return Math.max(gl.M(16.0f), ceil + i2);
+        return false;
     }
 
-    public final void b(String str) {
-        TextPaint textPaint = this.h.b;
-        if (TextUtils.equals(this.b, str)) {
-            return;
+    @Override
+    public final void h(float f, float f2, int i, View view) {
+        dh4 dh4Var;
+        ih4 ih4Var = this.a;
+        if (ih4Var.K.b()) {
+            gh4 gh4Var = (gh4) view;
+            if (ih4Var.n) {
+                if (i != 0) {
+                    int M = hl.M(6.0f);
+                    RectF rectF = gh4Var.f;
+                    float f3 = M;
+                    if (rectF.left - f3 < f && rectF.right + f3 > f) {
+                        ih4Var.K.j(gh4Var.b.a);
+                    }
+                }
+            } else if (i == ih4Var.L && (dh4Var = ih4Var.K) != null) {
+                dh4Var.e();
+            } else {
+                ih4Var.i(gh4Var.b, i);
+            }
         }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
-        this.b = spannableStringBuilder;
-        CharSequence m = yv3.m(spannableStringBuilder, textPaint.getFontMetricsInt(), false, null, 0);
-        this.b = m;
-        this.b = y57.A5(m, null, textPaint.getFontMetricsInt(), false);
-        this.g = false;
+    }
+
+    @Override
+    public final boolean r(View view) {
+        return false;
+    }
+
+    @Override
+    public final void m(View view, float f, float f2) {
     }
 }

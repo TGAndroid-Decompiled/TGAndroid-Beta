@@ -2,48 +2,59 @@ package defpackage;
 
 import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import android.view.View;
-public final class rm4 extends View {
-    public final RectF a;
-    public final lm4 b;
-    public long c;
-    public final um4 d;
+import android.widget.FrameLayout;
+public final class rm4 extends FrameLayout {
+    public final byte a;
+    public final zm4 b;
 
-    public rm4(um4 um4Var, Activity activity) {
+    public rm4(zm4 zm4Var, Activity activity, byte b) {
         super(activity);
-        this.d = um4Var;
-        this.a = new RectF();
-        this.b = new lm4(this, (byte) 2);
+        this.a = b;
+        this.b = zm4Var;
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                super.dispatchDraw(canvas);
+                zm4 zm4Var = this.b;
+                u2a u2aVar = zm4Var.J;
+                if (u2aVar != null && u2aVar.a()) {
+                    zm4Var.J.setBounds(getLeft(), getTop(), getRight(), getBottom());
+                    zm4Var.J.draw(canvas);
+                    return;
+                }
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(android.view.MotionEvent r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rm4.dispatchTouchEvent(android.view.MotionEvent):boolean");
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        um4 um4Var = this.d;
-        lg8 lg8Var = um4Var.b;
-        long duration = lg8Var.getDuration();
-        if (duration > 0 && pqb.k2 != null) {
-            float a = bwe.a(((float) lg8Var.k()) / ((float) duration), 0.0f, 1.0f);
-            float O = gl.O(1.5f);
-            RectF rectF = this.a;
-            rectF.set(O, O, getWidth() - O, getHeight() - O);
-            canvas.drawArc(rectF, -90.0f, a * 360.0f, false, pqb.k2);
-        }
-        lm4 lm4Var = this.b;
-        removeCallbacks(lm4Var);
-        if (um4Var.N) {
-            return;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (elapsedRealtime - this.c > 500) {
-            this.c = elapsedRealtime;
-            um4Var.u();
-        }
-        if (lg8Var.i()) {
-            postInvalidateOnAnimation();
-        } else {
-            postDelayed(lm4Var, 250L);
+        switch (this.a) {
+            case 0:
+                zm4 zm4Var = this.b;
+                qic qicVar = zm4Var.I;
+                if (qicVar.j) {
+                    qicVar.setBounds(getLeft(), getTop(), getRight(), getBottom());
+                    qicVar.draw(canvas);
+                }
+                canvas.save();
+                canvas.translate(getLeft(), getTop());
+                zm4Var.b.v0(canvas, getRight() - getLeft(), getBottom() - getTop());
+                canvas.restore();
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
         }
     }
 }

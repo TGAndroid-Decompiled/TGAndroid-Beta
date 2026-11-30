@@ -1,29 +1,37 @@
 package defpackage;
-public final class lya implements Runnable {
-    public final byte a;
-    public final fw4 b;
 
-    public lya(fw4 fw4Var, byte b) {
+import android.animation.ValueAnimator;
+import android.widget.FrameLayout;
+public final class lya implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final oya b;
+
+    public lya(oya oyaVar, byte b) {
         this.a = b;
-        this.b = fw4Var;
+        this.b = oyaVar;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        fw4 fw4Var = this.b;
+        oya oyaVar = this.b;
         switch (b) {
             case 0:
-                fw4Var.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
+                oyaVar.z0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                oyaVar.d(oyaVar.b0);
                 return;
             case 1:
-                fw4Var.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
-                return;
-            case 2:
-                gl.d3(new lya(fw4Var, (byte) 3));
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float x = b00.x((float) Math.pow((floatValue * 2.0f) - 2.0f, 2.0d), 0.075f, floatValue, 1.0f);
+                oyaVar.A0 = x;
+                FrameLayout frameLayout = oyaVar.b;
+                frameLayout.setScaleX(x);
+                frameLayout.setScaleY(oyaVar.A0);
+                oyaVar.invalidate();
                 return;
             default:
-                fw4Var.a(Boolean.FALSE, null);
+                oyaVar.z0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                oyaVar.d(oyaVar.b0);
                 return;
         }
     }

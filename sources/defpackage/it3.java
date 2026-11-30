@@ -1,12 +1,6 @@
 package defpackage;
+
+import android.content.Context;
 public interface it3 {
-    int a(int i);
-
-    boolean b(int i);
-
-    char charAt(int i);
-
-    int length();
-
-    CharSequence subSequence(int i, int i2);
+    rc0 a(Context context, String str, ht3 ht3Var);
 }

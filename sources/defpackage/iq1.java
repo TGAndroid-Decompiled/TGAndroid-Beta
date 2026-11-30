@@ -22,9 +22,9 @@ public final class iq1 extends FrameLayout {
 
     @Override
     public final void onMeasure(int i, int i2) {
-        int min = Math.min(View.MeasureSpec.getSize(i2), gl.M(300.0f));
+        int min = Math.min(View.MeasureSpec.getSize(i2), hl.M(300.0f));
         if (min == 0) {
-            min = gl.M(300.0f);
+            min = hl.M(300.0f);
         }
         super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(min, Integer.MIN_VALUE));
     }

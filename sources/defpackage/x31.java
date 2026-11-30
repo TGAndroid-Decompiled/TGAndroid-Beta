@@ -23,13 +23,13 @@ public final class x31 implements Runnable {
             case 1:
                 TL_account.disablePeerConnectedBot disablepeerconnectedbot = new TL_account.disablePeerConnectedBot();
                 int i = y31Var.a;
-                disablepeerconnectedbot.peer = ce7.s1(i).j1(y31Var.s);
+                disablepeerconnectedbot.peer = ef7.s1(i).j1(y31Var.s);
                 ConnectionsManager.getInstance(i).sendRequest(disablepeerconnectedbot, null);
-                SharedPreferences.Editor edit = ce7.s1(i).X3.edit();
+                SharedPreferences.Editor edit = ef7.s1(i).X3.edit();
                 SharedPreferences.Editor remove = edit.remove("dialog_botid" + y31Var.s);
                 SharedPreferences.Editor remove2 = remove.remove("dialog_boturl" + y31Var.s);
                 remove2.remove("dialog_botflags" + y31Var.s).apply();
-                ep7.f(i).k(80, Long.valueOf(y31Var.s));
+                lq7.f(i).k(80, Long.valueOf(y31Var.s));
                 z31.a(i).f = false;
                 return;
             default:

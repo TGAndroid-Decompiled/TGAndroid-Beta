@@ -1,49 +1,41 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-public final class xy2 implements z89 {
-    public final kqb a;
-    public final Context b;
-    public final az2 c;
+import android.view.WindowInsets;
+public final class xy2 implements ur4, qu7 {
+    public final cz2 a;
 
-    public xy2(az2 az2Var, kqb kqbVar, Context context) {
-        this.c = az2Var;
-        this.a = kqbVar;
-        this.b = context;
+    public xy2(cz2 cz2Var) {
+        this.a = cz2Var;
     }
 
     @Override
-    public final void e(int i, View view) {
-        TLRPC.TL_help_country tL_help_country;
-        az2 az2Var = this.c;
-        sr4 sr4Var = az2Var.c2;
-        HashMap hashMap = az2Var.e2;
-        if (i == 0 || (tL_help_country = (TLRPC.TL_help_country) az2Var.Y1.G(i - 1).H) == null) {
-            return;
-        }
-        boolean z = false;
-        if (hashMap.containsKey(tL_help_country.iso2)) {
-            sr4Var.c((xd5) hashMap.remove(tL_help_country.iso2));
-        } else {
-            int size = hashMap.size();
-            int i2 = az2Var.h2;
-            if (size >= i2) {
-                b00.v(sc6.a0(null, null, 2131746831, Integer.valueOf(i2)), new e31(az2Var.i2, this.a), 2131624068, 36);
-                return;
-            }
-            xd5 xd5Var = new xd5(this.b, tL_help_country);
-            xd5Var.setOnClickListener(new uy2(az2Var, (byte) 4));
-            sr4Var.a(xd5Var);
-            hashMap.put(tL_help_country.iso2, xd5Var);
+    public final a7d O(View view, a7d a7dVar) {
+        boolean z;
+        WindowInsets g = a7dVar.g();
+        cz2 cz2Var = this.a;
+        cz2Var.r0(g);
+        fm0 fm0Var = cz2Var.T1;
+        if (a7dVar.a.f(8).d > 0) {
             z = true;
+        } else {
+            z = false;
         }
-        if (view instanceof g5a) {
-            ((g5a) view).c(z, true);
+        fm0Var.a(z, true);
+        return a7d.b;
+    }
+
+    @Override
+    public final void a(int i) {
+        int min = Math.min(i, hl.M(144.0f));
+        if (i > 0) {
+            min -= hl.M(8.0f);
         }
-        az2Var.Y1.O(true);
-        az2Var.Z1.c(hashMap.size(), true);
+        cz2 cz2Var = this.a;
+        if (cz2Var.g2 != min) {
+            cz2Var.g2 = min;
+            cz2Var.S1.a(min);
+            cz2Var.c2.postOnAnimation(new fe2(cz2Var, (byte) 18));
+        }
     }
 }

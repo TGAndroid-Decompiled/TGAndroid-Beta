@@ -1,50 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextPaint;
-import android.view.View;
-import org.telegram.messenger.Utilities;
-public final class kpc extends View {
-    public final TextPaint a;
-    public final Paint b;
-    public final float c;
-    public final String d;
-    public volatile Bitmap e;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class kpc implements RequestDelegate {
+    public final byte a;
+    public final VoIPService b;
 
-    public kpc(Context context, String str) {
-        super(context);
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.b = new Paint(1);
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        textPaint.setTextSize(gl.M(13.0f));
-        textPaint.setColor(-1);
-        textPaint.setTypeface(gl.o());
-        this.c = textPaint.measureText(str);
-        this.d = str;
+    public kpc(VoIPService voIPService, byte b) {
+        this.a = b;
+        this.b = voIPService;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.e != null) {
-            canvas.drawBitmap(this.e, 0.0f, 0.0f, this.b);
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startGroupCheckShortpoll$65(tLObject, tL_error);
+                return;
+            case 1:
+                voIPService.lambda$startOutgoingCall$7(tLObject, tL_error);
+                return;
+            case 2:
+                voIPService.lambda$acceptIncomingCall$99(tLObject, tL_error);
+                return;
+            case 3:
+                voIPService.lambda$declineIncomingCall$102(tLObject, tL_error);
+                return;
+            case 4:
+                voIPService.lambda$processAcceptedCall$23(tLObject, tL_error);
+                return;
+            case 5:
+                voIPService.lambda$startGroupCall$26(tLObject, tL_error);
+                return;
+            case 6:
+                voIPService.lambda$stopScreenCapture$15(tLObject, tL_error);
+                return;
+            case 7:
+                voIPService.lambda$hangUp$4(tLObject, tL_error);
+                return;
+            default:
+                voIPService.lambda$hangUp$5(tLObject, tL_error);
+                return;
         }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (z) {
-            Utilities.e.c(new snc(this, (byte) 6));
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + ((int) this.c), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
     }
 }

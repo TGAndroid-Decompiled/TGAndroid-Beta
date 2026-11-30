@@ -20,7 +20,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class l81 extends e implements ap7 {
+public final class l81 extends e implements hq7 {
     public long E;
     public boolean F;
     public boolean G;
@@ -30,9 +30,9 @@ public final class l81 extends e implements ap7 {
     public int K;
     public int L;
     public jr M;
-    public t29 N;
+    public d39 N;
     public cv1 O;
-    public jh5 P;
+    public ni5 P;
     public int Q;
     public int R;
     public ValueAnimator S;
@@ -47,7 +47,7 @@ public final class l81 extends e implements ap7 {
     public final int a0;
     public fu b;
     public final int b0;
-    public a66 c;
+    public e76 c;
     public c81 c0;
     public final TextPaint d;
     public int d0;
@@ -55,16 +55,16 @@ public final class l81 extends e implements ap7 {
     public boolean e0;
     public final TextPaint f;
     public int f0;
-    public l8b g0;
+    public s9b g0;
     public TextView h;
-    public wbd h0;
+    public pdd h0;
     public int i0;
     public tg0 j0;
     public b81 k0;
     public View l0;
     private Path m0;
     public TextView n;
-    public final zra n0;
+    public final hta n0;
     public int o0;
     public boolean p0;
     public int q0;
@@ -72,7 +72,7 @@ public final class l81 extends e implements ap7 {
     public int r0;
     public final Paint s;
     public int s0;
-    public sb w;
+    public tb w;
     public final Paint x;
     public long y;
 
@@ -88,7 +88,7 @@ public final class l81 extends e implements ap7 {
         this.T = new SparseArray();
         this.V = 0;
         this.m0 = new Path();
-        this.n0 = new zra();
+        this.n0 = new hta();
         this.Y = i;
         if (i2 != 0) {
             Calendar calendar = Calendar.getInstance();
@@ -98,30 +98,30 @@ public final class l81 extends e implements ap7 {
         }
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(gl.M(2.0f));
+        paint.setStrokeWidth(hl.M(2.0f));
     }
 
-    public static vl5 j0(l81 l81Var) {
+    public static zm5 k0(l81 l81Var) {
         return l81Var.parentLayout;
     }
 
-    public static vl5 k0(l81 l81Var) {
+    public static zm5 l0(l81 l81Var) {
         return l81Var.parentLayout;
     }
 
-    public static vl5 l0(l81 l81Var) {
+    public static zm5 m0(l81 l81Var) {
         return l81Var.parentLayout;
     }
 
-    public static vl5 m0(l81 l81Var) {
+    public static zm5 n0(l81 l81Var) {
         return l81Var.parentLayout;
     }
 
-    public static vl5 n0(l81 l81Var) {
+    public static zm5 o0(l81 l81Var) {
         return l81Var.parentLayout;
     }
 
-    public static vl5 o0(l81 l81Var) {
+    public static zm5 p0(l81 l81Var) {
         return l81Var.parentLayout;
     }
 
@@ -185,9 +185,9 @@ public final class l81 extends e implements ap7 {
         boolean z;
         String M0;
         TextView textView;
-        jh5 jh5Var;
+        ni5 ni5Var;
         if (!this.e0) {
-            this.simpleActionBar.setTitle(sc6.M0(2131752615, null));
+            this.simpleActionBar.setTitle(xd6.M0(2131752615, null));
             this.I.c(true, 0.0f);
             return;
         }
@@ -213,20 +213,20 @@ public final class l81 extends e implements ap7 {
         this.p0 = z3;
         float f = 1.0f;
         if (abs > 0) {
-            M0 = sc6.G(abs, "Days", new Object[0]);
+            M0 = xd6.G(abs, "Days", new Object[0]);
             this.I.c(true, 1.0f);
         } else if (z3) {
-            M0 = sc6.M0(2131745380, null);
+            M0 = xd6.M0(2131745380, null);
             this.I.c(true, 1.0f);
         } else {
-            M0 = sc6.M0(2131752615, null);
+            M0 = xd6.M0(2131752615, null);
             this.I.c(true, 0.0f);
         }
         String str = M0;
         if (abs > 1) {
-            this.n.setText(sc6.a0("ClearHistoryForTheseDays", null, 2131752044, new Object[0]));
+            this.n.setText(xd6.a0("ClearHistoryForTheseDays", null, 2131752044, new Object[0]));
         } else if (abs > 0 || this.H) {
-            this.n.setText(sc6.a0("ClearHistoryForThisDay", null, 2131752043, new Object[0]));
+            this.n.setText(xd6.a0("ClearHistoryForThisDay", null, 2131752043, new Object[0]));
         }
         c81 c81Var = this.c0;
         if (abs <= 0 && !this.H) {
@@ -235,34 +235,34 @@ public final class l81 extends e implements ap7 {
             textView = this.n;
         }
         c81Var.a(textView, true);
-        vna vnaVar = this.simpleActionBar;
-        vnaVar.getClass();
-        vnaVar.K(str, z, 150L, t43.h);
-        if ((!this.H || abs > 0) && (jh5Var = this.P) != null) {
-            jh5Var.f(true);
+        cpa cpaVar = this.simpleActionBar;
+        cpaVar.getClass();
+        cpaVar.K(str, z, 150L, v43.h);
+        if ((!this.H || abs > 0) && (ni5Var = this.P) != null) {
+            ni5Var.f(true);
         }
         if (abs <= 0 && !this.H) {
             if (this.h.getVisibility() == 8) {
                 this.h.setAlpha(0.0f);
-                this.h.setTranslationY(gl.M(20.0f));
+                this.h.setTranslationY(hl.M(20.0f));
             }
             this.h.setVisibility(0);
             this.h.animate().setListener(null).cancel();
             this.n.animate().setListener(null).cancel();
             this.h.animate().alpha(1.0f).translationY(0.0f).start();
-            this.n.animate().alpha(0.0f).translationY(-gl.M(20.0f)).setDuration(150L).setListener(new dg4(this.n)).start();
+            this.n.animate().alpha(0.0f).translationY(-hl.M(20.0f)).setDuration(150L).setListener(new jg4(this.n)).start();
             this.h.setEnabled(true);
             this.n.setEnabled(false);
             return;
         }
         if (this.n.getVisibility() == 8) {
             this.n.setAlpha(0.0f);
-            this.n.setTranslationY(-gl.M(20.0f));
+            this.n.setTranslationY(-hl.M(20.0f));
         }
         this.n.setVisibility(0);
         this.h.animate().setListener(null).cancel();
         this.n.animate().setListener(null).cancel();
-        this.h.animate().alpha(0.0f).translationY(gl.M(20.0f)).setDuration(150L).setListener(new dg4(this.h)).start();
+        this.h.animate().alpha(0.0f).translationY(hl.M(20.0f)).setDuration(150L).setListener(new jg4(this.h)).start();
         ViewPropertyAnimator animate = this.n.animate();
         if (abs == 0) {
             f = 0.5f;
@@ -277,27 +277,27 @@ public final class l81 extends e implements ap7 {
         boolean z;
         float f;
         TextPaint textPaint = this.d;
-        textPaint.setTextSize(gl.M(16.0f));
+        textPaint.setTextSize(hl.M(16.0f));
         Paint.Align align = Paint.Align.CENTER;
         textPaint.setTextAlign(align);
         TextPaint textPaint2 = this.f;
-        textPaint2.setTextSize(gl.M(11.0f));
+        textPaint2.setTextSize(hl.M(11.0f));
         textPaint2.setTextAlign(align);
-        textPaint2.setTypeface(gl.o());
+        textPaint2.setTypeface(hl.o());
         TextPaint textPaint3 = this.e;
-        textPaint3.setTextSize(gl.M(16.0f));
-        textPaint3.setTypeface(gl.o());
+        textPaint3.setTextSize(hl.M(16.0f));
+        textPaint3.setTypeface(hl.o());
         textPaint3.setTextAlign(align);
         a81 a81Var = new a81(this, context);
         this.a = a81Var;
-        a81Var.setBackgroundColor(getThemedColor(pqb.a7));
+        a81Var.setBackgroundColor(getThemedColor(xrb.a7));
         this.a.addView(this.simpleActionBar);
-        this.simpleActionBar.setTitle(sc6.M0(2131752615, null));
+        this.simpleActionBar.setTitle(xd6.M0(2131752615, null));
         fu fuVar = new fu((byte) 4, context, this);
         this.b = fuVar;
-        a66 a66Var = new a66();
-        this.c = a66Var;
-        fuVar.setLayoutManager(a66Var);
+        e76 e76Var = new e76();
+        this.c = e76Var;
+        fuVar.setLayoutManager(e76Var);
         this.c.j1(true);
         fu fuVar2 = this.b;
         jr jrVar = new jr(this, (byte) 2);
@@ -316,17 +316,17 @@ public final class l81 extends e implements ap7 {
         } else {
             f = 0.0f;
         }
-        a81Var2.addView(fuVar3, que.d(-1, -1.0f, 0, 0.0f, 36.0f, 0.0f, f));
-        b81 b81Var = new b81(this, context, new String[]{sc6.M0(2131752613, null), sc6.M0(2131752609, null), sc6.M0(2131752608, null), sc6.M0(2131752610, null), sc6.M0(2131752614, null), sc6.M0(2131752612, null), sc6.M0(2131752611, null)}, (byte) 0);
+        a81Var2.addView(fuVar3, rwe.d(-1, -1.0f, 0, 0.0f, 36.0f, 0.0f, f));
+        b81 b81Var = new b81(this, context, new String[]{xd6.M0(2131752613, null), xd6.M0(2131752609, null), xd6.M0(2131752608, null), xd6.M0(2131752610, null), xd6.M0(2131752614, null), xd6.M0(2131752612, null), xd6.M0(2131752611, null)}, (byte) 0);
         this.k0 = b81Var;
-        b81Var.setPadding(gl.M(4.0f), 0, gl.M(4.0f), 0);
+        b81Var.setPadding(hl.M(4.0f), 0, hl.M(4.0f), 0);
         b81 b81Var2 = this.k0;
         jl0 c = getBaseSimpleGlass().c.c(this.k0, null, false);
-        c.q(awd.l(this.resourceProvider));
-        c.r(gl.M(9.66f));
-        c.s(gl.M(18.0f));
+        c.q(cyd.l(this.resourceProvider));
+        c.r(hl.M(9.66f));
+        c.s(hl.M(18.0f));
         b81Var2.setBackground(c);
-        this.k0.setTranslationY(eg0.f(0) - gl.M(9.66f));
+        this.k0.setTranslationY(eg0.f(0) - hl.M(9.66f));
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 15));
         this.fragmentView = this.a;
         Calendar calendar = Calendar.getInstance();
@@ -337,7 +337,7 @@ public final class l81 extends e implements ap7 {
         if (i2 != 0) {
             int h = dp1.h(this.J, i2, 12, i) - this.b0;
             this.L = h + 1;
-            this.c.g1(h, gl.M(120.0f));
+            this.c.g1(h, hl.M(120.0f));
         }
         if (this.L < 3) {
             this.L = 3;
@@ -354,10 +354,10 @@ public final class l81 extends e implements ap7 {
             TextView textView = new TextView(context);
             this.h = textView;
             textView.setGravity(17);
-            this.h.setPadding(gl.M(16.0f), 0, gl.M(16.0f), 0);
+            this.h.setPadding(hl.M(16.0f), 0, hl.M(16.0f), 0);
             this.h.setSingleLine();
             this.h.setTextSize(1, 15.0f);
-            this.h.setTypeface(gl.o());
+            this.h.setTypeface(hl.o());
             this.h.setOnClickListener(new View.OnClickListener(this) {
                 public final l81 b;
 
@@ -378,37 +378,37 @@ public final class l81 extends e implements ap7 {
                             int i3 = l81Var2.o0;
                             if (i3 == 0) {
                                 if (l81Var2.P == null) {
-                                    jh5 jh5Var = new jh5(l81Var2.a.getContext(), 3);
-                                    jh5Var.q(true);
-                                    jh5Var.h = gl.M(310.0f);
-                                    jh5Var.d = 2300L;
-                                    jh5Var.U = true;
-                                    jh5Var.e = true;
-                                    jh5Var.n(11.0f, 6.0f, 11.0f, 7.0f);
-                                    jh5Var.v0 = -gl.M(10.0f);
-                                    l81Var2.P = jh5Var;
-                                    jh5Var.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
+                                    ni5 ni5Var = new ni5(l81Var2.a.getContext(), 3);
+                                    ni5Var.q(true);
+                                    ni5Var.h = hl.M(310.0f);
+                                    ni5Var.d = 2300L;
+                                    ni5Var.U = true;
+                                    ni5Var.e = true;
+                                    ni5Var.n(11.0f, 6.0f, 11.0f, 7.0f);
+                                    ni5Var.v0 = -hl.M(10.0f);
+                                    l81Var2.P = ni5Var;
+                                    ni5Var.setPadding(hl.M(8.0f), 0, hl.M(8.0f), 0);
                                     l81Var2.P.l(l81Var2.getBaseSimpleGlass().c);
-                                    l81Var2.a.addView(l81Var2.P, que.e(-1, 150, 55));
-                                    l81Var2.P.u(sc6.M0(2131745379, null));
+                                    l81Var2.a.addView(l81Var2.P, rwe.e(-1, 150, 55));
+                                    l81Var2.P.u(xd6.M0(2131745379, null));
                                 }
                                 l81Var2.P.y(l81Var2.c0, true);
                                 return;
                             }
-                            ij.q(l81Var2, i3, l81Var2.getMessagesController().X1(Long.valueOf(l81Var2.y)), null, false, new kp9(l81Var2, (byte) 13), null);
+                            jj.q(l81Var2, i3, l81Var2.getMessagesController().X1(Long.valueOf(l81Var2.y)), null, false, new rq9(l81Var2, (byte) 14), null);
                             return;
                     }
                 }
             });
-            this.h.setText(sc6.M0(2131745380, null));
-            this.c0.addView(this.h, que.e(-2, 38, 17));
+            this.h.setText(xd6.M0(2131745380, null));
+            this.c0.addView(this.h, rwe.e(-2, 38, 17));
             TextView textView2 = new TextView(context);
             this.n = textView2;
             textView2.setGravity(17);
-            this.n.setPadding(gl.M(16.0f), 0, gl.M(16.0f), 0);
+            this.n.setPadding(hl.M(16.0f), 0, hl.M(16.0f), 0);
             this.n.setSingleLine();
             this.n.setTextSize(1, 15.0f);
-            this.n.setTypeface(gl.o());
+            this.n.setTypeface(hl.o());
             this.n.setOnClickListener(new View.OnClickListener(this) {
                 public final l81 b;
 
@@ -429,73 +429,73 @@ public final class l81 extends e implements ap7 {
                             int i3 = l81Var2.o0;
                             if (i3 == 0) {
                                 if (l81Var2.P == null) {
-                                    jh5 jh5Var = new jh5(l81Var2.a.getContext(), 3);
-                                    jh5Var.q(true);
-                                    jh5Var.h = gl.M(310.0f);
-                                    jh5Var.d = 2300L;
-                                    jh5Var.U = true;
-                                    jh5Var.e = true;
-                                    jh5Var.n(11.0f, 6.0f, 11.0f, 7.0f);
-                                    jh5Var.v0 = -gl.M(10.0f);
-                                    l81Var2.P = jh5Var;
-                                    jh5Var.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
+                                    ni5 ni5Var = new ni5(l81Var2.a.getContext(), 3);
+                                    ni5Var.q(true);
+                                    ni5Var.h = hl.M(310.0f);
+                                    ni5Var.d = 2300L;
+                                    ni5Var.U = true;
+                                    ni5Var.e = true;
+                                    ni5Var.n(11.0f, 6.0f, 11.0f, 7.0f);
+                                    ni5Var.v0 = -hl.M(10.0f);
+                                    l81Var2.P = ni5Var;
+                                    ni5Var.setPadding(hl.M(8.0f), 0, hl.M(8.0f), 0);
                                     l81Var2.P.l(l81Var2.getBaseSimpleGlass().c);
-                                    l81Var2.a.addView(l81Var2.P, que.e(-1, 150, 55));
-                                    l81Var2.P.u(sc6.M0(2131745379, null));
+                                    l81Var2.a.addView(l81Var2.P, rwe.e(-1, 150, 55));
+                                    l81Var2.P.u(xd6.M0(2131745379, null));
                                 }
                                 l81Var2.P.y(l81Var2.c0, true);
                                 return;
                             }
-                            ij.q(l81Var2, i3, l81Var2.getMessagesController().X1(Long.valueOf(l81Var2.y)), null, false, new kp9(l81Var2, (byte) 13), null);
+                            jj.q(l81Var2, i3, l81Var2.getMessagesController().X1(Long.valueOf(l81Var2.y)), null, false, new rq9(l81Var2, (byte) 14), null);
                             return;
                     }
                 }
             });
             this.n.setVisibility(8);
-            this.c0.addView(this.n, que.e(-2, 38, 17));
-            this.a.addView(this.c0, que.e(-1, 50, 80));
+            this.c0.addView(this.n, rwe.e(-2, 38, 17));
+            this.a.addView(this.c0, rwe.e(-1, 50, 80));
             this.c0.a(this.h, false);
-            int M = gl.M(19.0f);
+            int M = hl.M(19.0f);
             TextView textView3 = this.h;
-            int i3 = pqb.sf;
-            nrb.R(textView3, pqb.Y(en2.o(pqb.w0(null, i3, false), 51), M, M), null, nrb.g(i3, 51), null);
+            int i3 = xrb.sf;
+            vsb.R(textView3, xrb.Y(fn2.o(xrb.w0(null, i3, false), 51), M, M), null, vsb.g(i3, 51), null);
             TextView textView4 = this.n;
-            int i4 = pqb.q7;
-            nrb.R(textView4, pqb.Y(en2.o(pqb.w0(null, i4, false), 51), M, M), null, nrb.g(i4, 51), null);
-            nrb.X(this.h, i3, null);
-            nrb.X(this.n, i4, null);
+            int i4 = xrb.q7;
+            vsb.R(textView4, xrb.Y(fn2.o(xrb.w0(null, i4, false), 51), M, M), null, vsb.g(i4, 51), null);
+            vsb.X(this.h, i3, null);
+            vsb.X(this.n, i4, null);
         }
         View view = new View(context);
         this.l0 = view;
-        this.a.addView(view, que.e(-1, 0, 48));
-        this.l0.getLayoutParams().height = gl.M(44.0f) + a.getCurrentActionBarHeight() + this.mSystemInsets.b;
-        this.a.addView(this.k0, que.d(-1, 56.0f, 0, -4.0f, 0.0f, -4.0f, 0.0f));
+        this.a.addView(view, rwe.e(-1, 0, 48));
+        this.l0.getLayoutParams().height = hl.M(44.0f) + a.getCurrentActionBarHeight() + this.mSystemInsets.b;
+        this.a.addView(this.k0, rwe.d(-1, 56.0f, 0, -4.0f, 0.0f, -4.0f, 0.0f));
         return this.fragmentView;
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ep7.A5 && this.g0 == ((l8b) objArr[0])) {
+        if (i == lq7.A5 && this.g0 == ((s9b) objArr[0])) {
             z0();
         }
     }
 
     @Override
-    public final l99 getListViewForSimpleGlass() {
+    public final ra9 getListViewForSimpleGlass() {
         return this.b;
     }
 
     @Override
     public final ArrayList getThemeDescriptions() {
-        int i = pqb.a;
-        int i2 = pqb.a;
-        int i3 = pqb.a;
+        int i = xrb.a;
+        int i2 = xrb.a;
+        int i3 = xrb.a;
         return super.getThemeDescriptions();
     }
 
     @Override
     public final boolean isLightStatusBar() {
-        if (en2.h(pqb.w0(null, pqb.d6, true)) > 0.699999988079071d) {
+        if (fn2.h(xrb.w0(null, xrb.d6, true)) > 0.699999988079071d) {
             return true;
         }
         return false;
@@ -519,7 +519,7 @@ public final class l81 extends e implements ap7 {
                 this.R = 0;
                 this.Q = 0;
                 B0();
-                r0();
+                s0();
             }
             return false;
         }
@@ -533,21 +533,21 @@ public final class l81 extends e implements ap7 {
         int i = getArguments().getInt("type");
         this.f0 = i;
         if (i == 2) {
-            this.g0 = ce7.s1(this.currentAccount).O1().z(0, -1, this.y, true);
+            this.g0 = ef7.s1(this.currentAccount).O1().z(0, -1, this.y, true);
         } else if (i == 3) {
-            this.g0 = ce7.s1(this.currentAccount).O1().z(1, -1, this.y, true);
+            this.g0 = ef7.s1(this.currentAccount).O1().z(1, -1, this.y, true);
         }
-        l8b l8bVar = this.g0;
-        if (l8bVar != null) {
-            this.h0 = new wbd(this, (byte) 15);
+        s9b s9bVar = this.g0;
+        if (s9bVar != null) {
+            this.h0 = new pdd(this, (byte) 15);
         }
         if (this.y >= 0) {
             this.e0 = true;
         } else {
             this.e0 = false;
         }
-        if (l8bVar != null) {
-            ep7.f(this.currentAccount).b(this, ep7.A5);
+        if (s9bVar != null) {
+            lq7.f(this.currentAccount).b(this, lq7.A5);
         }
         return super.onFragmentCreate();
     }
@@ -556,24 +556,24 @@ public final class l81 extends e implements ap7 {
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
         if (this.g0 != null) {
-            ep7.f(this.currentAccount).n(this, ep7.A5);
+            lq7.f(this.currentAccount).n(this, lq7.A5);
         }
     }
 
     @Override
     public final void onInsets(int i, int i2, int i3, int i4) {
-        this.l0.getLayoutParams().height = gl.M(44.0f) + a.getCurrentActionBarHeight() + i2;
-        this.k0.setTranslationY(eg0.f(i2) - gl.M(9.66f));
-        t0(i2, i4);
+        this.l0.getLayoutParams().height = hl.M(44.0f) + a.getCurrentActionBarHeight() + i2;
+        this.k0.setTranslationY(eg0.f(i2) - hl.M(9.66f));
+        u0(i2, i4);
     }
 
     @Override
     public final void onThemeColorsChanged() {
         super.onThemeColorsChanged();
         if (this.actionBar != null && this.I != null && this.d != null && this.f != null && this.e != null) {
-            int w0 = pqb.w0(null, pqb.d6, false);
-            int w02 = pqb.w0(null, pqb.G6, false);
-            int w03 = pqb.w0(null, pqb.i6, false);
+            int w0 = xrb.w0(null, xrb.d6, false);
+            int w02 = xrb.w0(null, xrb.G6, false);
+            int w03 = xrb.w0(null, xrb.i6, false);
             if (w0 != this.q0 || w02 != this.r0 || w03 != this.s0) {
                 this.q0 = w0;
                 this.r0 = w02;
@@ -585,8 +585,8 @@ public final class l81 extends e implements ap7 {
 
     @Override
     public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        sb sbVar;
-        if (z && (sbVar = this.w) != null && sbVar.getVisibility() == 0) {
+        tb tbVar;
+        if (z && (tbVar = this.w) != null && tbVar.getVisibility() == 0) {
             this.w.setVisibility(8);
             this.w.setBackground(null);
         }
@@ -595,13 +595,13 @@ public final class l81 extends e implements ap7 {
     @Override
     public final void onTransitionAnimationProgress(boolean z, float f) {
         super.onTransitionAnimationProgress(z, f);
-        sb sbVar = this.w;
-        if (sbVar != null && sbVar.getVisibility() == 0) {
-            sb sbVar2 = this.w;
+        tb tbVar = this.w;
+        if (tbVar != null && tbVar.getVisibility() == 0) {
+            tb tbVar2 = this.w;
             if (z) {
-                sbVar2.setAlpha(1.0f - f);
+                tbVar2.setAlpha(1.0f - f);
             } else {
-                sbVar2.setAlpha(f);
+                tbVar2.setAlpha(f);
             }
         }
     }
@@ -617,13 +617,13 @@ public final class l81 extends e implements ap7 {
         super.onViewCreated(view);
         this.l0.setBackground(this.simpleActionBar.getBackground());
         this.simpleActionBar.setBackground(null);
-        lr5 lr5Var = this.mSystemInsets;
-        t0(lr5Var.b, lr5Var.d);
+        os5 os5Var = this.mSystemInsets;
+        u0(os5Var.b, os5Var.d);
     }
 
-    public final void r0() {
+    public final void s0() {
         ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(300L);
-        duration.setInterpolator(t43.f);
+        duration.setInterpolator(v43.f);
         duration.addUpdateListener(new g0(this, (byte) 23));
         duration.addListener(new h0(this, (byte) 28));
         duration.start();
@@ -660,7 +660,7 @@ public final class l81 extends e implements ap7 {
         }
     }
 
-    public final void s0() {
+    public final void t0() {
         if (!this.F && !this.U) {
             int i = Integer.MAX_VALUE;
             for (int i2 = 0; i2 < this.b.getChildCount(); i2++) {
@@ -680,21 +680,26 @@ public final class l81 extends e implements ap7 {
         }
     }
 
-    public final void t0(int i, int i2) {
+    public final void u0(int i, int i2) {
         int i3;
         if (this.c0 != null) {
-            i3 = gl.M(50.0f);
+            i3 = hl.M(50.0f);
         } else {
             i3 = 0;
         }
-        eg0.g(this.b, i, i2, gl.M(42.0f) + a.getCurrentActionBarHeight(), i3);
+        eg0.g(this.b, i, i2, hl.M(42.0f) + a.getCurrentActionBarHeight(), i3);
         c81 c81Var = this.c0;
         if (c81Var != null) {
-            c81Var.setTranslationY((-i2) - gl.M(6.0f));
+            c81Var.setTranslationY((-i2) - hl.M(6.0f));
         }
     }
 
-    public final void u0(TLRPC.TL_error tL_error, TLObject tLObject, Calendar calendar) {
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
+    }
+
+    public final void v0(TLRPC.TL_error tL_error, TLObject tLObject, Calendar calendar) {
         SparseArray sparseArray;
         long j;
         long j2;
@@ -716,7 +721,7 @@ public final class l81 extends e implements ap7 {
                     sparseArray.put(i2, sparseArray2);
                 }
                 j81 j81Var = new j81();
-                j81Var.a = new y57(this.currentAccount, tL_messages_searchResultsCalendar.messages.get(i), false, false);
+                j81Var.a = new a77(this.currentAccount, tL_messages_searchResultsCalendar.messages.get(i), false, false);
                 j81Var.h = (int) (calendar.getTimeInMillis() / 1000);
                 int i3 = this.V + tL_messages_searchResultsCalendar.periods.get(i).count;
                 this.V = i3;
@@ -764,7 +769,7 @@ public final class l81 extends e implements ap7 {
             if (!tL_messages_searchResultsCalendar.messages.isEmpty()) {
                 this.W = ((TLRPC.Message) b00.g(1, tL_messages_searchResultsCalendar.messages)).id;
                 this.U = false;
-                s0();
+                t0();
             } else {
                 this.U = true;
             }
@@ -783,11 +788,6 @@ public final class l81 extends e implements ap7 {
                 resumeDelayedFragmentAnimation();
             }
         }
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
     }
 
     public final void w0() {
@@ -816,7 +816,7 @@ public final class l81 extends e implements ap7 {
             tL_messages_getSearchResultsCalendar.offset_id = this.W;
             Calendar calendar = Calendar.getInstance();
             this.b.setItemAnimator(null);
-            getConnectionsManager().sendRequest(tL_messages_getSearchResultsCalendar, new pl(this, calendar, (byte) 9));
+            getConnectionsManager().sendRequest(tL_messages_getSearchResultsCalendar, new ql(this, calendar, (byte) 9));
         }
     }
 
@@ -838,10 +838,10 @@ public final class l81 extends e implements ap7 {
 
     public final void y0() {
         this.e.setColor(-1);
-        int i = pqb.G6;
-        this.d.setColor(pqb.w0(null, i, false));
-        this.f.setColor(pqb.w0(null, i, false));
-        this.I.a(pqb.w0(null, i, false));
+        int i = xrb.G6;
+        this.d.setColor(xrb.w0(null, i, false));
+        this.f.setColor(xrb.w0(null, i, false));
+        this.I.a(xrb.w0(null, i, false));
     }
 
     public final void z0() {
@@ -851,9 +851,9 @@ public final class l81 extends e implements ap7 {
         sparseArray.clear();
         this.d0 = Integer.MAX_VALUE;
         for (int i = 0; i < this.g0.i.size(); i++) {
-            y57 y57Var = (y57) this.g0.i.get(i);
-            this.d0 = Math.min(this.d0, y57Var.k.date);
-            calendar.setTimeInMillis(y57Var.k.date * 1000);
+            a77 a77Var = (a77) this.g0.i.get(i);
+            this.d0 = Math.min(this.d0, a77Var.k.date);
+            calendar.setTimeInMillis(a77Var.k.date * 1000);
             int i2 = calendar.get(2) + (calendar.get(1) * 100);
             SparseArray sparseArray2 = (SparseArray) sparseArray.get(i2);
             if (sparseArray2 == null) {
@@ -866,8 +866,8 @@ public final class l81 extends e implements ap7 {
                 j81Var = new j81();
                 j81Var.b = new ArrayList();
             }
-            j81Var.b.add(Integer.valueOf(y57Var.e1()));
-            j81Var.a = y57Var;
+            j81Var.b.add(Integer.valueOf(a77Var.e1()));
+            j81Var.a = a77Var;
             j81Var.h = (int) (calendar.getTimeInMillis() / 1000);
             sparseArray2.put(i3, j81Var);
             int i4 = this.X;

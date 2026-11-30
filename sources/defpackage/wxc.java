@@ -1,91 +1,62 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-public final class wxc {
-    public static final Rect f = new Rect();
-    public final l05 a = new l05();
-    public final k05 b = new k05();
-    public final vy6 c = new vy6(new wtb((byte) 25));
-    public final vy6 d = new vy6(new wtb((byte) 26));
-    public final vy6 e = new vy6(new wtb((byte) 27));
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class wxc implements Runnable {
+    public final byte a;
+    public final kyc b;
 
-    public final int a(j05 j05Var) {
-        if (j05Var instanceof l05) {
-            return ((l05) j05Var).b;
-        }
-        if (j05Var instanceof k05) {
-            return ((Integer) this.d.H(((k05) j05Var).d)).intValue();
-        } else if (j05Var instanceof p05) {
-            return a(((p05) j05Var).a);
-        } else {
-            return 0;
-        }
+    public wxc(kyc kycVar, byte b) {
+        this.a = b;
+        this.b = kycVar;
     }
 
-    public final int b(j05 j05Var) {
-        if (j05Var instanceof l05) {
-            return ((l05) j05Var).b;
-        }
-        if (j05Var instanceof k05) {
-            return ((Integer) this.e.H(((k05) j05Var).d)).intValue();
-        } else if (j05Var instanceof p05) {
-            return b(((p05) j05Var).a);
-        } else {
-            return 0;
-        }
-    }
-
-    public final j05 c(Drawable drawable) {
-        boolean z = drawable instanceof ColorDrawable;
-        l05 l05Var = this.a;
-        if (z) {
-            l05Var.a(((ColorDrawable) drawable).getColor());
-            return l05Var;
-        }
-        boolean z2 = drawable instanceof pi7;
-        k05 k05Var = this.b;
-        if (z2) {
-            pi7 pi7Var = (pi7) drawable;
-            if (pi7Var.q < 0) {
-                l05Var.a(-16777216);
-                return l05Var;
-            }
-            k05Var.a(pi7Var.k);
-            return k05Var;
-        }
-        boolean z3 = drawable instanceof BitmapDrawable;
-        vy6 vy6Var = this.c;
-        if (z3) {
-            k05Var.a((Bitmap) vy6Var.H(((BitmapDrawable) drawable).getBitmap()));
-            return k05Var;
-        } else if (drawable instanceof m82) {
-            return c(((m82) drawable).c(false));
-        } else {
-            if (drawable != null) {
-                Bitmap bitmap = k05Var.f;
-                if (bitmap != null && !bitmap.isRecycled() && k05Var.f.getWidth() == 120 && k05Var.f.getHeight() == 120) {
-                    k05Var.f.eraseColor(0);
-                } else {
-                    k05Var.f = Bitmap.createBitmap(120, 120, Bitmap.Config.ARGB_8888);
+    @Override
+    public final void run() {
+        EditTextBoldCursor editTextBoldCursor;
+        byte b = this.a;
+        kyc kycVar = this.b;
+        switch (b) {
+            case 0:
+                if (kycVar.J && (editTextBoldCursor = kycVar.I) != null && editTextBoldCursor.isAttachedToWindow() && kycVar.I.hasWindowFocus()) {
+                    kycVar.I.requestFocus();
+                    if (hl.F3(kycVar.I)) {
+                        kycVar.J = false;
+                        return;
+                    }
+                    return;
                 }
-                Canvas canvas = new Canvas(k05Var.f);
-                canvas.scale(1.0f, 1.3333334f);
-                Rect bounds = drawable.getBounds();
-                Rect rect = f;
-                rect.set(bounds);
-                drawable.setBounds(0, 0, 120, 160);
-                drawable.draw(canvas);
-                drawable.setBounds(rect);
-                k05Var.a(k05Var.f);
-                k05Var.f = null;
-                k05Var.a((Bitmap) vy6Var.H(k05Var.d));
-            }
-            return k05Var;
+                return;
+            case 1:
+                float f = kycVar.c0;
+                if (f < 1.0f && kycVar.b0 == null) {
+                    pta ptaVar = new pta(new yl4(f));
+                    kycVar.b0 = ptaVar;
+                    qta qtaVar = new qta(1.0f);
+                    qtaVar.a(0.55f);
+                    qtaVar.b(65.0f);
+                    ptaVar.m = qtaVar;
+                    kycVar.b0.f(0.001f);
+                    kycVar.b0.b(new h10(kycVar, (byte) 21));
+                    kycVar.b0.a(new iw0(kycVar, (byte) 14));
+                    kycVar.b0.h();
+                    return;
+                }
+                return;
+            case 2:
+                kycVar.e0.setLoading(false);
+                return;
+            case 3:
+                kycVar.e0.setLoading(false);
+                return;
+            case 4:
+                kycVar.u0();
+                return;
+            case 5:
+                kycVar.presentFragment(cv1.fa(kycVar.f.id));
+                return;
+            default:
+                ls2.u(null, 2131742844, e31.b0(kycVar), 2131623994, 36);
+                return;
         }
     }
 }

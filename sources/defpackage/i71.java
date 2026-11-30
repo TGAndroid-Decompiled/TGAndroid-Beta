@@ -4,70 +4,70 @@ import android.content.Context;
 import android.view.View;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
-public final class i71 extends elc {
+public final class i71 extends mmc {
     public m8 a;
     public final Context b;
-    public final sz4 c;
+    public final n05 c;
     public final e d;
-    public final ina e;
+    public final poa e;
     public final x71 f;
 
-    public i71(x71 x71Var, Context context, sz4 sz4Var, e eVar, ina inaVar) {
+    public i71(x71 x71Var, Context context, n05 n05Var, e eVar, poa poaVar) {
         this.f = x71Var;
         this.b = context;
-        this.c = sz4Var;
+        this.c = n05Var;
         this.d = eVar;
-        this.e = inaVar;
+        this.e = poaVar;
     }
 
     @Override
     public final void b(View view, int i, int i2) {
         x71 x71Var = this.f;
-        l99 a = x71Var.a(view);
+        ra9 a = x71Var.a(view);
         ArrayList arrayList = x71Var.f;
         a.setAdapter(((v71) arrayList.get(i)).c);
         if (((v71) arrayList.get(i)).b != 1 && ((v71) arrayList.get(i)).b != 4) {
             view.getContext();
-            a.setLayoutManager(new a66());
+            a.setLayoutManager(new e76());
         } else {
             view.getContext();
-            a.setLayoutManager(new r65(3));
+            a.setLayoutManager(new u75(3));
         }
         a.setTag(Integer.valueOf(((v71) arrayList.get(i)).b));
         view.setTag(Integer.valueOf(((v71) arrayList.get(i)).b));
         if (this.e != null) {
-            ((p99) x71Var.n).M(view);
+            ((va9) x71Var.n).M(view);
         }
     }
 
     @Override
     public final View d(int i) {
         Context context = this.b;
-        l99 l99Var = new l99(context, null);
-        sz4 sz4Var = this.c;
-        if (sz4Var != null) {
-            sz4Var.b(l99Var);
+        ra9 ra9Var = new ra9(context, null);
+        n05 n05Var = this.c;
+        if (n05Var != null) {
+            n05Var.b(ra9Var);
         }
-        ic3 ic3Var = (ic3) l99Var.getItemAnimator();
-        ic3Var.C = false;
-        ic3Var.m = false;
-        l99Var.setClipToPadding(false);
-        if (i != 1 && i != 4 && sz4Var != null) {
-            l99Var.setSections(false);
+        lc3 lc3Var = (lc3) ra9Var.getItemAnimator();
+        lc3Var.C = false;
+        lc3Var.m = false;
+        ra9Var.setClipToPadding(false);
+        if (i != 1 && i != 4 && n05Var != null) {
+            ra9Var.setSections(false);
         }
-        l99Var.setCaptureSectionsDecoratorAllowed(true);
+        ra9Var.setCaptureSectionsDecoratorAllowed(true);
         x71 x71Var = this.f;
         if (i == 1) {
-            l99Var.setPadding(gl.M(2.0f), 0, 0, x71Var.w);
+            ra9Var.setPadding(hl.M(2.0f), 0, 0, x71Var.w);
         } else {
-            l99Var.setPadding(0, 0, 0, x71Var.w);
+            ra9Var.setPadding(0, 0, 0, x71Var.w);
         }
-        l99Var.setOnItemClickListener(new h71(this, l99Var));
-        l99Var.setOnItemLongClickListener(new he(this, l99Var, this.d, (byte) 9));
+        ra9Var.setOnItemClickListener(new h71(this, ra9Var));
+        ra9Var.setOnItemLongClickListener(new ie(this, ra9Var, this.d, (byte) 9));
         if (this.e == null) {
-            return l99Var;
+            return ra9Var;
         }
-        return new w71(l99Var, context);
+        return new w71(ra9Var, context);
     }
 
     @Override

@@ -1,62 +1,68 @@
 package defpackage;
 
-import android.view.View;
-import android.view.inputmethod.InputMethodManager;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 public final class uc implements Runnable {
     public final byte a;
-    public final View b;
+    public final id b;
 
-    public uc(View view, byte b) {
+    public uc(id idVar, byte b) {
         this.a = b;
-        this.b = view;
+        this.b = idVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        View view = this.b;
+        id idVar = this.b;
         switch (b) {
             case 0:
-                if (view instanceof npb) {
-                    npb npbVar = (npb) view;
-                    if (!npbVar.a) {
-                        npbVar.a = true;
-                        npbVar.invalidate();
-                        return;
-                    }
-                    return;
-                }
+                idVar.dismiss();
                 return;
             case 1:
-                view.setBackgroundDrawable(null);
+                if (!idVar.isShowing()) {
+                    try {
+                        idVar.show();
+                        return;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
                 return;
             case 2:
-            case 4:
-                view.callOnClick();
-                return;
+                try {
+                    idVar.dismiss();
+                    return;
+                } catch (Exception e) {
+                    ed4.g(e, true);
+                    return;
+                }
             case 3:
-                view.performClick();
+                idVar.dismiss();
+                return;
+            case 4:
+                idVar.dismiss();
                 return;
             case 5:
-                gl.u1(view);
-                return;
-            case 6:
-                view.invalidate();
-                return;
-            case 7:
-                ((InputMethodManager) view.getContext().getSystemService("input_method")).showSoftInput(view, 0);
-                return;
-            case 8:
-                kha.H(0);
-                ((gpb) view).c.c(sc6.M0(2131744046, null), true, true);
-                return;
-            case 9:
-                kha.H(1);
-                ((gpb) view).c.c(sc6.M0(2131744045, null), true, true);
-                return;
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                try {
+                    idVar.dismiss();
+                    return;
+                } catch (Exception e2) {
+                    ed4.g(e2, true);
+                    return;
+                }
             default:
-                kha.H(2);
-                ((gpb) view).c.c(sc6.M0(2131744044, null), true, true);
+                idVar.dismiss();
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    w21 Q = e31.b0(S).Q(2131624012, 36, xd6.M0(2131748298, null));
+                    Q.u = true;
+                    Q.j();
+                    return;
+                }
                 return;
         }
     }

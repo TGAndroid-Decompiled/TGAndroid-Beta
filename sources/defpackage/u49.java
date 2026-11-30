@@ -1,43 +1,29 @@
 package defpackage;
 
-import java.io.InputStream;
-public final class u49 extends j51 {
-    public final long d;
+import android.view.animation.Interpolator;
+public final class u49 implements Interpolator {
+    public final boolean a;
+    public final float b;
+    public final float c;
+    public final Interpolator d;
 
-    public u49(InputStream inputStream, long j, long j2) {
-        super(inputStream, j);
-        this.d = j + j2;
-    }
-
-    public final long e() {
-        return this.d - this.b;
-    }
-
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        long j = this.b;
-        long j2 = this.d;
-        if (i2 + j > j2 && (i2 = (int) (j2 - j)) == 0) {
-            return -1;
-        }
-        return super.read(bArr, i, i2);
+    public u49(boolean z, float f, float f2, Interpolator interpolator) {
+        this.a = z;
+        this.b = f;
+        this.c = f2;
+        this.d = interpolator;
     }
 
     @Override
-    public final long skip(long j) {
-        long j2 = this.b;
-        long j3 = this.d;
-        if (j2 + j > j3) {
-            j = (int) (j3 - j2);
+    public final float getInterpolation(float f) {
+        boolean z = this.a;
+        float f2 = this.b;
+        float f3 = this.c;
+        Interpolator interpolator = this.d;
+        float f4 = (f - f2) / (f3 - f2);
+        if (z) {
+            return 1.0f - interpolator.getInterpolation(1.0f - xxe.a(f4, 0.0f, 1.0f));
         }
-        return super.skip(j);
-    }
-
-    @Override
-    public final int read() {
-        if (this.b == this.d) {
-            return -1;
-        }
-        return super.read();
+        return interpolator.getInterpolation(xxe.a(f4, 0.0f, 1.0f));
     }
 }

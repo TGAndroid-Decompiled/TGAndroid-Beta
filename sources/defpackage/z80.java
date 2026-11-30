@@ -1,5 +1,5 @@
 package defpackage;
-public final class z80 extends wz2 {
+public final class z80 extends xz2 {
     public final String a;
     public final String b;
     public final long c;
@@ -14,8 +14,8 @@ public final class z80 extends wz2 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof wz2) {
-            z80 z80Var = (z80) ((wz2) obj);
+        if (obj instanceof xz2) {
+            z80 z80Var = (z80) ((xz2) obj);
             if (this.a.equals(z80Var.a) && this.b.equals(z80Var.b) && this.c == z80Var.c) {
                 return true;
             }
@@ -34,6 +34,6 @@ public final class z80 extends wz2 {
         sb.append(", code=");
         sb.append(this.b);
         sb.append(", address=");
-        return uv6.p(sb, this.c, "}");
+        return uv6.q(sb, this.c, "}");
     }
 }

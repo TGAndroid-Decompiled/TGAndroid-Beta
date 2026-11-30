@@ -1,20 +1,50 @@
 package defpackage;
+public final class kdb extends lc3 {
+    public final pdb F;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class kdb extends AnimatorListenerAdapter {
-    public final byte a;
-    public final byte b;
-    public final jeb c;
-
-    public kdb(jeb jebVar, int i, int i2) {
-        this.c = jebVar;
-        this.a = i;
-        this.b = i2;
+    public kdb(pdb pdbVar) {
+        this.F = pdbVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        this.c.M(this.a, this.b);
+    public final void M() {
+        pdb pdbVar = this.F;
+        udb udbVar = pdbVar.a0;
+        int i = udb.X1;
+        udbVar.b.invalidate();
+        pdbVar.e.invalidate();
+    }
+
+    @Override
+    public final void O() {
+        pdb pdbVar = this.F;
+        udb udbVar = pdbVar.a0;
+        int i = udb.X1;
+        udbVar.b.invalidate();
+        pdbVar.e.invalidate();
+    }
+
+    @Override
+    public final void P(ub9 ub9Var) {
+        pdb pdbVar = this.F;
+        udb udbVar = pdbVar.a0;
+        int i = udb.X1;
+        udbVar.b.invalidate();
+        pdbVar.e.invalidate();
+        pdbVar.f.invalidate();
+    }
+
+    @Override
+    public final void Q() {
+        pdb pdbVar = this.F;
+        udb udbVar = pdbVar.a0;
+        int i = udb.X1;
+        udbVar.b.invalidate();
+        pdbVar.e.invalidate();
+    }
+
+    @Override
+    public final boolean t(ub9 ub9Var) {
+        return true;
     }
 }

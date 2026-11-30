@@ -15,7 +15,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-public class a8 extends FrameLayout implements hqb {
+public class a8 extends FrameLayout implements qrb {
     public int E;
     public int F;
     public int G;
@@ -27,18 +27,18 @@ public class a8 extends FrameLayout implements hqb {
     public boolean M;
     public boolean N;
     public int O;
-    public final kqb P;
+    public final trb P;
     public Runnable Q;
     public boolean R;
     public ValueAnimator S;
     public boolean T;
     public int U;
     public float V;
-    public final fm a;
+    public final gm a;
     public TextView b;
-    public final m49 c;
+    public final s59 c;
     public boolean d;
-    public xg2 e;
+    public yg2 e;
     public ImageView f;
     public de0 h;
     public int n;
@@ -48,53 +48,53 @@ public class a8 extends FrameLayout implements hqb {
     public int x;
     public int y;
 
-    public a8(int i, kqb kqbVar, Context context, boolean z, boolean z2) {
+    public a8(int i, trb trbVar, Context context, boolean z, boolean z2) {
         super(context);
         int i2;
-        int i3 = pqb.E8;
+        int i3 = xrb.E8;
         this.x = i3;
-        int i4 = pqb.F8;
+        int i4 = xrb.F8;
         this.y = i4;
-        int i5 = pqb.I5;
+        int i5 = xrb.I5;
         this.E = i5;
         this.L = 12;
         this.O = 48;
         this.V = 1.0f;
-        this.P = kqbVar;
+        this.P = trbVar;
         this.M = z;
         this.N = z2;
-        this.n = pqb.v0(i3, kqbVar);
-        this.r = pqb.v0(i4, kqbVar);
+        this.n = xrb.v0(i3, trbVar);
+        this.r = xrb.v0(i4, trbVar);
         this.s = PorterDuff.Mode.MULTIPLY;
-        int v0 = pqb.v0(i5, kqbVar);
+        int v0 = xrb.v0(i5, trbVar);
         this.w = v0;
         this.F = this.n;
         this.G = this.r;
         this.H = v0;
         l();
-        setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
+        setPadding(hl.M(18.0f), 0, hl.M(18.0f), 0);
         ?? imageView = new ImageView(context);
         this.c = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(this.r, PorterDuff.Mode.SRC_IN);
         this.J = porterDuffColorFilter;
         imageView.setColorFilter(porterDuffColorFilter);
-        if (sc6.a0) {
+        if (xd6.a0) {
             i2 = 5;
         } else {
             i2 = 3;
         }
-        addView((View) imageView, que.e(-2, 40, i2 | 16));
-        fm fmVar = new fm(context);
-        this.a = fmVar;
-        fmVar.setLines(1);
-        fmVar.setSingleLine(true);
-        fmVar.setGravity(3);
-        fmVar.setEllipsize(TextUtils.TruncateAt.END);
-        fmVar.setTextColor(this.n);
-        fmVar.setTextSize(1, 16.0f);
-        addView(fmVar, que.e(-2, -2, (sc6.a0 ? 5 : 3) | 16));
-        this.d = sc6.a0;
+        addView((View) imageView, rwe.e(-2, 40, i2 | 16));
+        gm gmVar = new gm(context);
+        this.a = gmVar;
+        gmVar.setLines(1);
+        gmVar.setSingleLine(true);
+        gmVar.setGravity(3);
+        gmVar.setEllipsize(TextUtils.TruncateAt.END);
+        gmVar.setTextColor(this.n);
+        gmVar.setTextSize(1, 16.0f);
+        addView(gmVar, rwe.e(-2, -2, (xd6.a0 ? 5 : 3) | 16));
+        this.d = xd6.a0;
         a(i);
     }
 
@@ -104,50 +104,50 @@ public class a8 extends FrameLayout implements hqb {
         int i3;
         int M2;
         if (i > 0) {
-            xg2 xg2Var = new xg2(26, this.P, getContext());
-            this.e = xg2Var;
-            xg2Var.setDrawUnchecked(false);
-            this.e.b(-1, -1, pqb.E8);
+            yg2 yg2Var = new yg2(26, this.P, getContext());
+            this.e = yg2Var;
+            yg2Var.setDrawUnchecked(false);
+            this.e.b(-1, -1, xrb.E8);
             this.e.setDrawBackgroundAsArc(-1);
-            fm fmVar = this.a;
+            gm gmVar = this.a;
             int i4 = 3;
             if (i == 1) {
-                boolean z = sc6.a0;
+                boolean z = xd6.a0;
                 this.d = !z;
-                xg2 xg2Var2 = this.e;
+                yg2 yg2Var2 = this.e;
                 if (z) {
                     i4 = 5;
                 }
-                addView(xg2Var2, que.e(26, -1, i4 | 16));
-                if (!sc6.a0) {
-                    i3 = gl.M(34.0f);
+                addView(yg2Var2, rwe.e(26, -1, i4 | 16));
+                if (!xd6.a0) {
+                    i3 = hl.M(34.0f);
                 } else {
                     i3 = 0;
                 }
-                if (!sc6.a0) {
+                if (!xd6.a0) {
                     M2 = 0;
                 } else {
-                    M2 = gl.M(34.0f);
+                    M2 = hl.M(34.0f);
                 }
-                fmVar.setPadding(i3, 0, M2, 0);
+                gmVar.setPadding(i3, 0, M2, 0);
                 return;
             }
-            xg2 xg2Var3 = this.e;
-            if (!sc6.a0) {
+            yg2 yg2Var3 = this.e;
+            if (!xd6.a0) {
                 i4 = 5;
             }
-            addView(xg2Var3, que.e(26, -1, i4 | 16));
-            if (sc6.a0) {
-                i2 = gl.M(34.0f);
+            addView(yg2Var3, rwe.e(26, -1, i4 | 16));
+            if (xd6.a0) {
+                i2 = hl.M(34.0f);
             } else {
                 i2 = 0;
             }
-            if (sc6.a0) {
+            if (xd6.a0) {
                 M = 0;
             } else {
-                M = gl.M(34.0f);
+                M = hl.M(34.0f);
             }
-            fmVar.setPadding(i2, 0, M, 0);
+            gmVar.setPadding(i2, 0, M, 0);
         }
     }
 
@@ -175,8 +175,8 @@ public class a8 extends FrameLayout implements hqb {
     }
 
     public final void c(int i, int i2) {
-        kqb kqbVar = this.P;
-        d(pqb.v0(i, kqbVar), pqb.v0(i2, kqbVar));
+        trb trbVar = this.P;
+        d(xrb.v0(i, trbVar), xrb.v0(i2, trbVar));
         this.x = i;
         this.y = i2;
         this.F = this.n;
@@ -212,14 +212,14 @@ public class a8 extends FrameLayout implements hqb {
                 float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
                 int i4 = i;
                 int i5 = i3;
-                int f3 = en2.f(floatValue, i4, i5);
+                int f3 = fn2.f(floatValue, i4, i5);
                 a8 a8Var = a8.this;
                 a8Var.setTextColor(f3);
-                a8Var.setIconColor(en2.f(floatValue, i2, i5));
+                a8Var.setIconColor(fn2.f(floatValue, i2, i5));
             }
         });
         this.S.addListener(new z7(this, z, i, i3, i2));
-        this.S.setInterpolator(t43.h);
+        this.S.setInterpolator(v43.h);
         this.S.start();
     }
 
@@ -243,7 +243,7 @@ public class a8 extends FrameLayout implements hqb {
         this.T = z;
         ofFloat.addUpdateListener(new g0(this, (byte) 2));
         this.S.addListener(new y7((byte) 0, this, z));
-        this.S.setInterpolator(t43.h);
+        this.S.setInterpolator(v43.h);
         this.S.start();
     }
 
@@ -259,7 +259,7 @@ public class a8 extends FrameLayout implements hqb {
         this.I = true;
     }
 
-    public xg2 getCheckView() {
+    public yg2 getCheckView() {
         return this.e;
     }
 
@@ -279,13 +279,13 @@ public class a8 extends FrameLayout implements hqb {
         return this.b;
     }
 
-    public fm getTextView() {
+    public gm getTextView() {
         return this.a;
     }
 
     public final void h(float f, int i) {
         this.V = f;
-        setSelectorColor(pqb.p1(f, pqb.v0(i, this.P)));
+        setSelectorColor(xrb.p1(f, xrb.v0(i, this.P)));
         this.E = i;
         this.H = this.w;
     }
@@ -298,27 +298,27 @@ public class a8 extends FrameLayout implements hqb {
         float f;
         int M;
         int i2;
-        fm fmVar = this.a;
-        fmVar.setText(charSequence);
-        m49 m49Var = this.c;
+        gm gmVar = this.a;
+        gmVar.setText(charSequence);
+        s59 s59Var = this.c;
         if (i == 0 && drawable == null && this.e == null) {
             this.U = 0;
-            m49Var.setVisibility(4);
-            fmVar.setPadding(0, 0, 0, 0);
+            s59Var.setVisibility(4);
+            gmVar.setPadding(0, 0, 0, 0);
             return;
         }
         if (drawable != null) {
             this.U = 0;
-            m49Var.setImageDrawable(drawable);
+            s59Var.setImageDrawable(drawable);
         } else {
             this.U = i;
-            m49Var.setImageResource(i);
+            s59Var.setImageResource(i);
         }
-        m49Var.setVisibility(0);
+        s59Var.setVisibility(0);
         float f2 = 0.0f;
         if (this.d) {
             if (this.e != null) {
-                M = gl.M(43.0f);
+                M = hl.M(43.0f);
             } else {
                 M = 0;
             }
@@ -328,52 +328,52 @@ public class a8 extends FrameLayout implements hqb {
             } else {
                 f = 43.0f;
             }
-            M = gl.M(f);
+            M = hl.M(f);
         }
         if (this.d) {
             if (i != 0 || drawable != null) {
                 f2 = 43.0f;
             }
-            i2 = gl.M(f2);
+            i2 = hl.M(f2);
         } else if (this.e != null) {
-            i2 = gl.M(43.0f);
+            i2 = hl.M(43.0f);
         } else {
             i2 = 0;
         }
-        fmVar.setPadding(M, 0, i2, 0);
+        gmVar.setPadding(M, 0, i2, 0);
     }
 
-    public final void k(CharSequence charSequence, io5 io5Var, String str, wib wibVar, TLRPC.TL_attachMenuBot tL_attachMenuBot) {
+    public final void k(CharSequence charSequence, mp5 mp5Var, String str, dkb dkbVar, TLRPC.TL_attachMenuBot tL_attachMenuBot) {
         int M;
         int M2;
         int i;
-        fm fmVar = this.a;
-        fmVar.setText(charSequence);
+        gm gmVar = this.a;
+        gmVar.setText(charSequence);
         if (this.d && this.e == null) {
             M = 0;
         } else {
-            M = gl.M(43.0f);
+            M = hl.M(43.0f);
         }
         if (this.d || this.e != null) {
-            M2 = gl.M(43.0f);
+            M2 = hl.M(43.0f);
         } else {
             M2 = 0;
         }
-        fmVar.setPadding(M, 0, M2, 0);
+        gmVar.setPadding(M, 0, M2, 0);
         if (this.h == null) {
             de0 de0Var = new de0(getContext());
             this.h = de0Var;
-            de0Var.setRoundRadius(gl.M(5.0f));
+            de0Var.setRoundRadius(hl.M(5.0f));
             de0 de0Var2 = this.h;
-            if (sc6.a0) {
+            if (xd6.a0) {
                 i = 5;
             } else {
                 i = 3;
             }
-            addView(de0Var2, que.e(28, 28, i | 16));
+            addView(de0Var2, rwe.e(28, 28, i | 16));
         }
         this.c.setVisibility(4);
-        this.h.n(io5Var, str, wibVar, tL_attachMenuBot);
+        this.h.n(mp5Var, str, dkbVar, tL_attachMenuBot);
     }
 
     public void l() {
@@ -388,7 +388,7 @@ public class a8 extends FrameLayout implements hqb {
         if (this.N) {
             i3 = this.L;
         }
-        hf0 Y = pqb.Y(i2, i, i3);
+        hf0 Y = xrb.Y(i2, i, i3);
         this.K = Y;
         setBackground(Y);
     }
@@ -416,8 +416,8 @@ public class a8 extends FrameLayout implements hqb {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(isEnabled());
-        xg2 xg2Var = this.e;
-        if (xg2Var != null && xg2Var.a.q) {
+        yg2 yg2Var = this.e;
+        if (yg2Var != null && yg2Var.a.q) {
             accessibilityNodeInfo.setCheckable(true);
             accessibilityNodeInfo.setChecked(this.e.a.q);
             accessibilityNodeInfo.setClassName("android.widget.CheckBox");
@@ -426,9 +426,9 @@ public class a8 extends FrameLayout implements hqb {
 
     @Override
     public void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(this.O), 1073741824));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(this.O), 1073741824));
         if (this.R && this.a.getLayout().getLineCount() > 1) {
-            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(this.O + 8), 1073741824));
+            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(this.O + 8), 1073741824));
         }
     }
 
@@ -442,11 +442,11 @@ public class a8 extends FrameLayout implements hqb {
     }
 
     public void setChecked(boolean z) {
-        xg2 xg2Var = this.e;
-        if (xg2Var == null) {
+        yg2 yg2Var = this.e;
+        if (yg2Var == null) {
             return;
         }
-        xg2Var.a(z, true);
+        yg2Var.a(z, true);
     }
 
     public void setEmojiCacheType(int i) {
@@ -474,15 +474,15 @@ public class a8 extends FrameLayout implements hqb {
     }
 
     public void setMultiline(boolean z) {
-        fm fmVar = this.a;
-        fmVar.setLines(2);
+        gm gmVar = this.a;
+        gmVar.setLines(2);
         if (z) {
-            fmVar.setTextSize(1, 14.0f);
+            gmVar.setTextSize(1, 14.0f);
         } else {
             this.R = true;
         }
-        fmVar.setSingleLine(false);
-        fmVar.setGravity(16);
+        gmVar.setSingleLine(false);
+        gmVar.setGravity(16);
     }
 
     public void setRightIcon(int i) {
@@ -495,48 +495,48 @@ public class a8 extends FrameLayout implements hqb {
             this.f = imageView;
             imageView.setScaleType(ImageView.ScaleType.CENTER);
             this.f.setColorFilter(this.r, PorterDuff.Mode.MULTIPLY);
-            if (sc6.a0) {
+            if (xd6.a0) {
                 this.f.setScaleX(-1.0f);
             }
             ImageView imageView2 = this.f;
-            if (sc6.a0) {
+            if (xd6.a0) {
                 i4 = 3;
             } else {
                 i4 = 5;
             }
-            addView(imageView2, que.e(24, -1, i4 | 16));
+            addView(imageView2, rwe.e(24, -1, i4 | 16));
         }
-        fm fmVar = this.a;
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) fmVar.getLayoutParams();
-        boolean z = sc6.a0;
+        gm gmVar = this.a;
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) gmVar.getLayoutParams();
+        boolean z = xd6.a0;
         ImageView imageView3 = this.f;
         if (z) {
             if (imageView3 != null) {
-                i3 = gl.M(32.0f);
+                i3 = hl.M(32.0f);
             } else {
                 i3 = 0;
             }
             layoutParams.leftMargin = i3;
         } else {
             if (imageView3 != null) {
-                i2 = gl.M(32.0f);
+                i2 = hl.M(32.0f);
             } else {
                 i2 = 0;
             }
             layoutParams.rightMargin = i2;
         }
-        fmVar.setLayoutParams(layoutParams);
+        gmVar.setLayoutParams(layoutParams);
         float f2 = 18.0f;
-        if (sc6.a0) {
+        if (xd6.a0) {
             f = 8.0f;
         } else {
             f = 18.0f;
         }
-        int M = gl.M(f);
-        if (!sc6.a0) {
+        int M = hl.M(f);
+        if (!xd6.a0) {
             f2 = 8.0f;
         }
-        setPadding(M, 0, gl.M(f2), 0);
+        setPadding(M, 0, hl.M(f2), 0);
         ImageView imageView4 = this.f;
         if (i == 0) {
             imageView4.setVisibility(8);
@@ -553,7 +553,7 @@ public class a8 extends FrameLayout implements hqb {
                 Drawable background = getBackground();
                 hf0 hf0Var = this.K;
                 if (background == hf0Var) {
-                    pqb.F1(hf0Var, i, true);
+                    xrb.F1(hf0Var, i, true);
                     return;
                 }
             }
@@ -575,26 +575,26 @@ public class a8 extends FrameLayout implements hqb {
             int i4 = 3;
             this.b.setGravity(3);
             this.b.setEllipsize(TextUtils.TruncateAt.END);
-            nrb.X(this.b, pqb.Ri, this.P);
+            vsb.X(this.b, xrb.Ri, this.P);
             this.b.setVisibility(8);
             this.b.setTextSize(1, 13.0f);
             TextView textView2 = this.b;
-            if (sc6.a0) {
+            if (xd6.a0) {
                 M = 0;
             } else {
-                M = gl.M(43.0f);
+                M = hl.M(43.0f);
             }
-            if (sc6.a0) {
-                i = gl.M(43.0f);
+            if (xd6.a0) {
+                i = hl.M(43.0f);
             } else {
                 i = 0;
             }
             textView2.setPadding(M, 0, i, 0);
             TextView textView3 = this.b;
-            if (sc6.a0) {
+            if (xd6.a0) {
                 i4 = 5;
             }
-            addView(textView3, que.d(-2, -2.0f, i4 | 16, 0.0f, 10.0f, 0.0f, 0.0f));
+            addView(textView3, rwe.d(-2, -2.0f, i4 | 16, 0.0f, 10.0f, 0.0f, 0.0f));
         }
         boolean isEmpty = TextUtils.isEmpty(charSequence);
         boolean z2 = !isEmpty;
@@ -607,13 +607,13 @@ public class a8 extends FrameLayout implements hqb {
                 i2 = 0;
             }
             textView4.setVisibility(i2);
-            fm fmVar = this.a;
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) fmVar.getLayoutParams();
+            gm gmVar = this.a;
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) gmVar.getLayoutParams();
             if (!isEmpty) {
-                i3 = gl.M(10.0f);
+                i3 = hl.M(10.0f);
             }
             layoutParams.bottomMargin = i3;
-            fmVar.setLayoutParams(layoutParams);
+            gmVar.setLayoutParams(layoutParams);
         }
         this.b.setText(charSequence);
     }
@@ -621,7 +621,7 @@ public class a8 extends FrameLayout implements hqb {
     public void setSubtextColor(int i) {
         TextView textView = this.b;
         if (textView != null) {
-            nrb.q(textView);
+            vsb.q(textView);
             this.b.setTextColor(i);
         }
     }
@@ -639,19 +639,19 @@ public class a8 extends FrameLayout implements hqb {
 
     @Override
     public final void updateColors() {
-        m49 m49Var;
+        s59 s59Var;
         PorterDuff.Mode mode;
-        fm fmVar;
+        gm gmVar;
         try {
             int i = this.x;
-            kqb kqbVar = this.P;
-            if (i >= 0 && this.n == this.F && (fmVar = this.a) != null && fmVar.getCurrentTextColor() == this.n) {
-                int v0 = pqb.v0(this.x, kqbVar);
+            trb trbVar = this.P;
+            if (i >= 0 && this.n == this.F && (gmVar = this.a) != null && gmVar.getCurrentTextColor() == this.n) {
+                int v0 = xrb.v0(this.x, trbVar);
                 setTextColor(v0);
                 this.F = v0;
             }
-            if (this.y >= 0 && this.r == this.G && (m49Var = this.c) != null && m49Var.getColorFilter() == this.J) {
-                int v02 = pqb.v0(this.y, kqbVar);
+            if (this.y >= 0 && this.r == this.G && (s59Var = this.c) != null && s59Var.getColorFilter() == this.J) {
+                int v02 = xrb.v0(this.y, trbVar);
                 if (v02 != this.r) {
                     this.r = v02;
                     if (!this.I || (mode = this.s) == null) {
@@ -659,7 +659,7 @@ public class a8 extends FrameLayout implements hqb {
                     }
                     PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(v02, mode);
                     this.J = porterDuffColorFilter;
-                    m49Var.setColorFilter(porterDuffColorFilter);
+                    s59Var.setColorFilter(porterDuffColorFilter);
                     ImageView imageView = this.f;
                     if (imageView != null) {
                         imageView.setColorFilter(v02, PorterDuff.Mode.MULTIPLY);
@@ -669,7 +669,7 @@ public class a8 extends FrameLayout implements hqb {
             }
             int i2 = this.E;
             if (i2 >= 0 && this.w == this.H) {
-                int p1 = pqb.p1(this.V, pqb.v0(i2, kqbVar));
+                int p1 = xrb.p1(this.V, xrb.v0(i2, trbVar));
                 if (p1 != this.w) {
                     this.w = p1;
                     Drawable background = getBackground();
@@ -680,7 +680,7 @@ public class a8 extends FrameLayout implements hqb {
                 this.H = p1;
             }
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
     }
 
@@ -689,8 +689,8 @@ public class a8 extends FrameLayout implements hqb {
         this.c.setImageResource(i);
     }
 
-    public a8(kqb kqbVar, Context context, boolean z, boolean z2) {
-        this(0, kqbVar, context, z, z2);
+    public a8(trb trbVar, Context context, boolean z, boolean z2) {
+        this(0, trbVar, context, z, z2);
     }
 
     public a8(Context context, boolean z, boolean z2) {

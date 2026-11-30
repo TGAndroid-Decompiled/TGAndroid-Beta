@@ -1,43 +1,40 @@
 package defpackage;
 
-import android.app.Activity;
-public final class mh3 implements gfc {
-    public final byte a;
-    public final Activity b;
+import java.util.ArrayList;
+import java.util.HashSet;
+public final class mh3 implements Runnable {
+    public final byte a = 0;
+    public final gk3 b;
+    public final ArrayList c;
+    public final int d;
+    public final boolean e;
+    public final HashSet f;
 
-    public mh3(Activity activity, byte b) {
-        this.a = b;
-        this.b = activity;
+    public mh3(gk3 gk3Var, int i, ArrayList arrayList, boolean z, HashSet hashSet) {
+        this.b = gk3Var;
+        this.d = i;
+        this.c = arrayList;
+        this.e = z;
+        this.f = hashSet;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        Activity activity = this.b;
-        Boolean bool = (Boolean) obj;
-        switch (b) {
+    public final void run() {
+        switch (this.a) {
             case 0:
-                if (bool.booleanValue()) {
-                    if (!kye.a()) {
-                        kye.f();
-                        return;
-                    } else {
-                        activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
-                        return;
-                    }
-                }
+                this.b.X3(this.d, this.c, this.e, this.f);
                 return;
             default:
-                if (bool.booleanValue()) {
-                    if (!kye.a()) {
-                        kye.f();
-                        return;
-                    } else {
-                        activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
-                        return;
-                    }
-                }
+                this.b.J4(this.c, this.d, false, this.e, this.f);
                 return;
         }
+    }
+
+    public mh3(gk3 gk3Var, ArrayList arrayList, int i, boolean z, HashSet hashSet) {
+        this.b = gk3Var;
+        this.c = arrayList;
+        this.d = i;
+        this.e = z;
+        this.f = hashSet;
     }
 }

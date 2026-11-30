@@ -1,7 +1,3 @@
 package defpackage;
-
-import android.content.BroadcastReceiver;
-public abstract class tjb extends BroadcastReceiver {
-    public static final int a = 0;
-    public static final int b = 0;
+public final class tjb extends IllegalArgumentException {
 }

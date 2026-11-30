@@ -1,12 +1,13 @@
 package defpackage;
+
+import java.io.IOException;
 public abstract class tle {
-    public static Exception a(i1 i1Var, String str, Exception exc) {
-        if (exc instanceof b23) {
-            return new b23(i1Var, str);
+    public static void a(t73 t73Var) {
+        if (t73Var != null) {
+            try {
+                t73Var.close();
+            } catch (IOException unused) {
+            }
         }
-        if (exc instanceof bw4) {
-            return new bw4(i1Var, str);
-        }
-        throw new Exception();
     }
 }

@@ -6,7 +6,7 @@ import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import android.view.ViewTreeObserver;
 import android.widget.ListAdapter;
-public final class cq extends v86 implements eq {
+public final class cq extends y96 implements eq {
     public CharSequence T;
     public zp U;
     public final Rect V;
@@ -46,18 +46,18 @@ public final class cq extends v86 implements eq {
         q();
         npVar.setInputMethodMode(2);
         g();
-        fs3 fs3Var = this.c;
-        fs3Var.setChoiceMode(1);
-        wp.d(fs3Var, i);
-        wp.c(fs3Var, i2);
+        is3 is3Var = this.c;
+        is3Var.setChoiceMode(1);
+        wp.d(is3Var, i);
+        wp.c(is3Var, i2);
         fq fqVar = this.X;
         int selectedItemPosition = fqVar.getSelectedItemPosition();
-        fs3 fs3Var2 = this.c;
-        if (npVar.isShowing() && fs3Var2 != null) {
-            fs3Var2.setListSelectionHidden(false);
-            fs3Var2.setSelection(selectedItemPosition);
-            if (fs3Var2.getChoiceMode() != 0) {
-                fs3Var2.setItemChecked(selectedItemPosition, true);
+        is3 is3Var2 = this.c;
+        if (npVar.isShowing() && is3Var2 != null) {
+            is3Var2.setListSelectionHidden(false);
+            is3Var2.setSelection(selectedItemPosition);
+            if (is3Var2.getChoiceMode() != 0) {
+                is3Var2.setItemChecked(selectedItemPosition, true);
             }
         }
         if (!isShowing && (viewTreeObserver = fqVar.getViewTreeObserver()) != null) {
@@ -82,7 +82,7 @@ public final class cq extends v86 implements eq {
         Rect rect = fqVar.n;
         if (background != null) {
             background.getPadding(rect);
-            if (wlc.a(fqVar)) {
+            if (enc.a(fqVar)) {
                 i = rect.right;
             } else {
                 i = -rect.left;
@@ -108,7 +108,7 @@ public final class cq extends v86 implements eq {
         } else {
             p(i3);
         }
-        if (wlc.a(fqVar)) {
+        if (enc.a(fqVar)) {
             i2 = (((width - paddingRight) - this.e) - this.W) + i;
         } else {
             i2 = paddingLeft + this.W + i;

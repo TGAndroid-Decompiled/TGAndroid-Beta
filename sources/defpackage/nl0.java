@@ -1,4 +1,4 @@
 package defpackage;
 public interface nl0 {
-    int k(kqb kqbVar, boolean z);
+    int k(trb trbVar, boolean z);
 }

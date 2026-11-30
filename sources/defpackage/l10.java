@@ -26,22 +26,22 @@ public final class l10 implements Runnable {
                     i20Var.A2 = -1;
                     i20Var.B2 = MediaController.z().v0.b0;
                     m10Var.x = System.currentTimeMillis();
-                    gl.e3(this, 2000L);
-                    gl.d3(m10Var.F);
+                    hl.e3(this, 2000L);
+                    hl.d3(m10Var.F);
                     return;
                 } else if (i == 2) {
-                    gl.e3(this, 2000L);
+                    hl.e3(this, 2000L);
                     return;
                 } else {
                     return;
                 }
             default:
                 i20 i20Var2 = m10Var.I;
-                bic bicVar = MediaController.z().j0;
-                if (bicVar == null) {
+                jjc jjcVar = MediaController.z().j0;
+                if (jjcVar == null) {
                     U = 0;
                 } else {
-                    U = bicVar.U();
+                    U = jjcVar.U();
                 }
                 if (U != 0 && U != -9223372036854775807L) {
                     float f2 = i20Var2.B2;
@@ -63,25 +63,25 @@ public final class l10 implements Runnable {
                         f3 = 0.0f;
                     }
                     i20Var2.B2 = f3;
-                    y57 y57Var = MediaController.z().v0;
-                    if (y57Var != null && y57Var.I3()) {
-                        i20Var2.X0(y57Var, false);
+                    a77 a77Var = MediaController.z().v0;
+                    if (a77Var != null && a77Var.I3()) {
+                        i20Var2.X0(a77Var, false);
                     }
                     if (i20Var2.A2 == -1 && m10Var.w > 0) {
                         if (j3 > 200 || i20Var2.B2 == 0.0f) {
                             m10Var.y = currentTimeMillis;
                             if (i20Var2.B2 == 0.0f) {
-                                MediaController.z().l0(MediaController.z().v0, 0.0f);
-                                bic bicVar2 = MediaController.z().j0;
-                                if (bicVar2 != null) {
-                                    bicVar2.f0();
+                                MediaController.z().k0(MediaController.z().v0, 0.0f);
+                                jjc jjcVar2 = MediaController.z().j0;
+                                if (jjcVar2 != null) {
+                                    jjcVar2.f0();
                                 }
                             } else {
-                                MediaController.z().l0(MediaController.z().v0, f3);
+                                MediaController.z().k0(MediaController.z().v0, f3);
                             }
                         }
                         if (m10Var.w > 0 && i20Var2.B2 > 0.0f) {
-                            gl.e3(m10Var.F, 16L);
+                            hl.e3(m10Var.F, 16L);
                             return;
                         }
                         return;

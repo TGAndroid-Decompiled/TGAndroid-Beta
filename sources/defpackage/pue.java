@@ -1,20 +1,17 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class pue extends c4 {
-    public static final Parcelable.Creator<pue> CREATOR = new fpe((byte) 19);
-    public final boolean a;
-
-    public pue(boolean z) {
-        this.a = z;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.q(parcel, 2, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        a1f.s(parcel, r);
+public abstract class pue {
+    public static kx2 a(kx2 kx2Var) {
+        lx2 lx2Var;
+        kx2 intercepted;
+        kx2Var.getClass();
+        if (kx2Var instanceof lx2) {
+            lx2Var = (lx2) kx2Var;
+        } else {
+            lx2Var = null;
+        }
+        if (lx2Var != null && (intercepted = lx2Var.intercepted()) != null) {
+            return intercepted;
+        }
+        return kx2Var;
     }
 }

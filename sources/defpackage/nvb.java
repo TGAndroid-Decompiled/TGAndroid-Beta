@@ -1,28 +1,39 @@
 package defpackage;
+public final class nvb implements rw9 {
+    public final rw9 a;
+    public final long b;
 
-import org.telegram.tgnet.TLObject;
-public final class nvb implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-
-    public nvb(byte b, Object obj, Object obj2, TLObject tLObject) {
-        this.a = b;
-        this.b = obj;
-        this.d = obj2;
-        this.c = tLObject;
+    public nvb(rw9 rw9Var, long j) {
+        this.a = rw9Var;
+        this.b = j;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nvb.run():void");
+    public final int a() {
+        return this.a.a();
     }
 
-    public nvb(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+    @Override
+    public final void g() {
+        this.a.g();
+    }
+
+    @Override
+    public final int h(ao4 ao4Var, ea3 ea3Var, int i) {
+        int h = this.a.h(ao4Var, ea3Var, i);
+        if (h == -4) {
+            ea3Var.e += this.b;
+        }
+        return h;
+    }
+
+    @Override
+    public final boolean j() {
+        return this.a.j();
+    }
+
+    @Override
+    public final int n(long j) {
+        return this.a.n(j - this.b);
     }
 }

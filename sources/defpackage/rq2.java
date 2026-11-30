@@ -3,54 +3,40 @@ package defpackage;
 import android.os.Bundle;
 import java.util.ArrayList;
 import java.util.HashMap;
-public final class rq2 {
+public final class rq2 implements lx9 {
     public final byte a;
-    public final yq2 b;
+    public final Object b;
 
-    public rq2(yq2 yq2Var, byte b) {
+    public rq2(Object obj, byte b) {
         this.a = b;
-        this.b = yq2Var;
+        this.b = obj;
     }
 
-    public final void a() {
+    @Override
+    public final Bundle c() {
         byte b = this.a;
-        yq2 yq2Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                Bundle c = ((oo) yq2Var.e.d).c("android:support:activity-result");
-                if (c != null) {
-                    sq2 sq2Var = yq2Var.x;
-                    HashMap hashMap = sq2Var.b;
-                    HashMap hashMap2 = sq2Var.a;
-                    Bundle bundle = sq2Var.g;
-                    ArrayList<Integer> integerArrayList = c.getIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS");
-                    ArrayList<String> stringArrayList = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS");
-                    if (stringArrayList != null && integerArrayList != null) {
-                        sq2Var.d = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS");
-                        bundle.putAll(c.getBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT"));
-                        for (int i = 0; i < stringArrayList.size(); i++) {
-                            String str = stringArrayList.get(i);
-                            if (hashMap.containsKey(str)) {
-                                Integer num = (Integer) hashMap.remove(str);
-                                if (!bundle.containsKey(str)) {
-                                    hashMap2.remove(num);
-                                }
-                            }
-                            Integer num2 = integerArrayList.get(i);
-                            num2.intValue();
-                            String str2 = stringArrayList.get(i);
-                            hashMap2.put(num2, str2);
-                            sq2Var.b.put(str2, num2);
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
+                Bundle bundle = new Bundle();
+                tq2 tq2Var = ((zq2) obj).x;
+                tq2Var.getClass();
+                HashMap hashMap = tq2Var.b;
+                bundle.putIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS", new ArrayList<>(hashMap.values()));
+                bundle.putStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS", new ArrayList<>(hashMap.keySet()));
+                bundle.putStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS", new ArrayList<>(tq2Var.d));
+                bundle.putBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT", (Bundle) tq2Var.g.clone());
+                return bundle;
+            case 1:
+                mq4 mq4Var = (mq4) obj;
+                do {
+                } while (mq4.v(mq4Var.u()));
+                mq4Var.L.e(d56.ON_STOP);
+                return new Bundle();
+            case 2:
+                return ((mr4) obj).Y();
             default:
-                gq4 gq4Var = (gq4) ((hq4) yq2Var).K.b;
-                gq4Var.d.b(gq4Var, gq4Var, null);
-                return;
+                return fx9.a((fx9) obj);
         }
     }
 }

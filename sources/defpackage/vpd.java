@@ -1,40 +1,18 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class vpd extends lnd {
-    public final transient eqd c;
-    public final transient ypd d;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class vpd {
+    public static final int a = 0;
 
-    public vpd(eqd eqdVar, ypd ypdVar) {
-        this.c = eqdVar;
-        this.d = ypdVar;
+    static {
+        vpd.class.getClassLoader();
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.c.get(obj) != null) {
-            return true;
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        return this.d.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.d.listIterator(0);
-    }
-
-    @Override
-    public final smd k() {
-        return this.d;
-    }
-
-    @Override
-    public final int size() {
-        return this.c.h;
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 }

@@ -1,43 +1,39 @@
 package defpackage;
-
-import android.os.IBinder;
-import android.os.RemoteException;
-import android.util.Log;
-import java.util.HashMap;
-import java.util.Map;
 public final class ib4 {
-    public final HashMap a;
+    public long a;
+    public int b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final float f;
+    public final float g;
+    public final float h;
+    public final float i;
+    public final hb4 j;
 
-    public ib4(byte b) {
-        switch (b) {
-            case 1:
-                this.a = new HashMap();
-                return;
-            default:
-                this.a = new HashMap();
-                return;
-        }
+    public ib4(long j, int i, long j2, float f, float f2, float f3, float f4, hb4 hb4Var) {
+        this.c = j;
+        this.e = i;
+        this.d = j2;
+        this.f = f;
+        this.g = f2;
+        this.h = f3;
+        this.i = f4;
+        this.j = hb4Var;
     }
 
-    public final void a(IBinder iBinder) {
-        synchronized (this.a) {
-            if (iBinder != null) {
-                iBinder.queryLocalInterface("com.google.android.gms.wearable.internal.IWearableService");
-            }
-            new mcd();
-            for (Map.Entry entry : this.a.entrySet()) {
-                if (entry.getValue() == null) {
-                    try {
-                        throw null;
-                        break;
-                    } catch (RemoteException unused) {
-                        String valueOf = String.valueOf(entry.getKey());
-                        Log.w("WearableClient", "onPostInitHandler: Didn't add: " + valueOf + "/null");
-                    }
-                } else {
-                    throw new ClassCastException();
-                }
-            }
+    public final String a() {
+        Object valueOf;
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.c);
+        sb.append(":");
+        long j = this.d;
+        if (j != 0) {
+            valueOf = uv6.n(j, "g");
+        } else {
+            valueOf = Integer.valueOf(this.e);
         }
+        sb.append(valueOf);
+        return sb.toString();
     }
 }

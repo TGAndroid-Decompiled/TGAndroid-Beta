@@ -1,32 +1,27 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import java.nio.ByteBuffer;
+import org.webrtc.JavaI420Buffer;
+import org.webrtc.YuvConverter;
 public final class fx5 implements Runnable {
     public final byte a;
-    public final kx5 b;
-    public final TLRPC.TL_chatInviteJoinResultWebView c;
-    public final long d;
+    public final ByteBuffer b;
 
-    public fx5(kx5 kx5Var, TLRPC.TL_chatInviteJoinResultWebView tL_chatInviteJoinResultWebView, long j, byte b) {
+    public fx5(ByteBuffer byteBuffer, byte b) {
         this.a = b;
-        this.b = kx5Var;
-        this.c = tL_chatInviteJoinResultWebView;
-        this.d = j;
+        this.b = byteBuffer;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        TLRPC.TL_chatInviteJoinResultWebView tL_chatInviteJoinResultWebView = this.c;
-        kx5 kx5Var = this.b;
+        ByteBuffer byteBuffer = this.b;
         switch (b) {
             case 0:
-                ce7.s1(kx5Var.a).j4(tL_chatInviteJoinResultWebView.users, false);
-                bq0.b(kx5Var.a).c(this.d, tL_chatInviteJoinResultWebView.bot_id, tL_chatInviteJoinResultWebView.query_id, false);
+                JavaI420Buffer.a(byteBuffer);
                 return;
             default:
-                ce7.s1(kx5Var.a).j4(tL_chatInviteJoinResultWebView.users, false);
-                bq0.b(kx5Var.a).c(this.d, tL_chatInviteJoinResultWebView.bot_id, tL_chatInviteJoinResultWebView.query_id, false);
+                YuvConverter.a(byteBuffer);
                 return;
         }
     }

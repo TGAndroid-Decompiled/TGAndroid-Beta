@@ -1,15 +1,10 @@
 package defpackage;
-public final class ibb implements Runnable {
-    public final byte a;
-    public final Object b;
 
-    public ibb(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
+import java.util.ArrayList;
+public interface ibb {
+    void d(ArrayList arrayList);
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ibb.run():void");
-    }
+    void e(long j, long j2, boolean z);
+
+    void h();
 }

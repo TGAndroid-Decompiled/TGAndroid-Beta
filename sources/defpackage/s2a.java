@@ -1,71 +1,100 @@
 package defpackage;
+public final class s2a {
+    public static final s2a c;
+    public static final s2a d;
+    public static final s2a e;
+    public static final s2a f;
+    public final long a;
+    public final long b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class s2a extends FrameLayout {
-    private final Path a;
-    public final Paint b;
-    public final boolean c;
-    public final boolean d;
-    public final kqb e;
-    public final Integer f;
-    public final y3a h;
-
-    public s2a(y3a y3aVar, Context context, boolean z, boolean z2, kqb kqbVar, Integer num) {
-        super(context);
-        this.h = y3aVar;
-        this.c = z;
-        this.d = z2;
-        this.e = kqbVar;
-        this.f = num;
-        this.a = new Path();
-        this.b = new Paint(1);
+    static {
+        s2a s2aVar = new s2a(0L, 0L);
+        c = s2aVar;
+        d = new s2a(Long.MAX_VALUE, Long.MAX_VALUE);
+        e = new s2a(Long.MAX_VALUE, 0L);
+        new s2a(0L, Long.MAX_VALUE);
+        f = s2aVar;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float intValue;
-        RectF rectF;
-        y3a y3aVar = this.h;
-        if (!y3aVar.R0) {
-            super.dispatchDraw(canvas);
-        } else if (this.c) {
-            canvas.save();
-            boolean z = this.d;
-            Paint paint = this.b;
-            if (z) {
-                pqb.m(paint);
-            }
-            paint.setColor(pqb.v0(pqb.G8, this.e));
-            paint.setAlpha((int) (getAlpha() * 255.0f));
-            Integer num = this.f;
-            if (num == null) {
-                intValue = getWidth() / 2.0f;
-            } else {
-                intValue = num.intValue();
-            }
-            float M = intValue + gl.M(20.0f);
-            float width = (getWidth() - getPaddingLeft()) - getPaddingRight();
-            float height = (getHeight() - getPaddingBottom()) - getPaddingTop();
-            if (y3aVar.m()) {
-                rectF = gl.P;
-                rectF.set((M - (y3aVar.b1 * M)) + getPaddingLeft(), me4.A(1.0f, y3aVar.c1, height, getPaddingTop()), ((width - M) * y3aVar.b1) + getPaddingLeft() + M, getPaddingTop() + height);
-            } else {
-                rectF = gl.P;
-                rectF.set((M - (y3aVar.b1 * M)) + getPaddingLeft(), getPaddingTop(), ((width - M) * y3aVar.b1) + getPaddingLeft() + M, (height * y3aVar.c1) + getPaddingTop());
-            }
-            this.a.rewind();
-            this.a.addRoundRect(rectF, gl.M(12.0f), gl.M(12.0f), Path.Direction.CW);
-            canvas.drawPath(this.a, paint);
-            canvas.clipPath(this.a);
-            super.dispatchDraw(canvas);
-            canvas.restore();
+    public s2a(long j, long j2) {
+        boolean z;
+        if (j >= 0) {
+            z = true;
         } else {
-            super.dispatchDraw(canvas);
+            z = false;
         }
+        u0f.f(z);
+        u0f.f(j2 >= 0);
+        this.a = j;
+        this.b = j2;
+    }
+
+    public final long a(long j, long j2, long j3) {
+        boolean z;
+        boolean z2;
+        long j4;
+        boolean z3;
+        long j5 = this.a;
+        int i = (j5 > 0L ? 1 : (j5 == 0L ? 0 : -1));
+        long j6 = this.b;
+        if (i == 0 && j6 == 0) {
+            return j;
+        }
+        String str = egc.a;
+        long j7 = j - j5;
+        int i2 = ((j5 ^ j) > 0L ? 1 : ((j5 ^ j) == 0L ? 0 : -1));
+        boolean z4 = true;
+        if (i2 >= 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if ((j ^ j7) >= 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z | z2) {
+            j4 = j7;
+        } else {
+            j4 = ((j7 >>> 63) ^ 1) + Long.MAX_VALUE;
+        }
+        if ((j4 == Long.MIN_VALUE && j7 != Long.MIN_VALUE) || (j4 == Long.MAX_VALUE && j7 != Long.MAX_VALUE)) {
+            j4 = Long.MIN_VALUE;
+        }
+        long a = egc.a(j, j6);
+        if (j4 <= j2 && j2 <= a) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        if (j4 > j3 || j3 > a) {
+            z4 = false;
+        }
+        if (z3) {
+            if (!z4 || Math.abs(j2 - j) <= Math.abs(j3 - j)) {
+                return j2;
+            }
+        } else if (!z4) {
+            return j4;
+        }
+        return j3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && s2a.class == obj.getClass()) {
+            s2a s2aVar = (s2a) obj;
+            if (this.a == s2aVar.a && this.b == s2aVar.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

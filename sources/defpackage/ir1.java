@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
-public final class ir1 implements yw2 {
+public final class ir1 implements ax2 {
     public final cv1 a;
 
     public ir1(cv1 cv1Var) {
@@ -15,7 +15,7 @@ public final class ir1 implements yw2 {
     }
 
     @Override
-    public final boolean C(TLRPC.Document document) {
+    public final boolean B(TLRPC.Document document) {
         return false;
     }
 
@@ -30,7 +30,7 @@ public final class ir1 implements yw2 {
     }
 
     @Override
-    public final gv5 J(ViewGroup viewGroup) {
+    public final jw5 J(ViewGroup viewGroup) {
         return null;
     }
 
@@ -47,12 +47,12 @@ public final class ir1 implements yw2 {
                 TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
                 tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
                 tL_inputStickerSetID.id = inputStickerSet.id;
-                i7b i7bVar = new i7b(cv1Var.getParentActivity(), cv1Var, tL_inputStickerSetID, null, cv1Var.a0, cv1Var.Ca);
-                boolean X7 = cv1Var.X7();
-                i7bVar.i0 = X7;
-                i7bVar.n = X7;
-                i7bVar.c2 = z;
-                cv1Var.showDialog(i7bVar);
+                p8b p8bVar = new p8b(cv1Var.getParentActivity(), cv1Var, tL_inputStickerSetID, null, cv1Var.a0, cv1Var.Da);
+                boolean W7 = cv1Var.W7();
+                p8bVar.i0 = W7;
+                p8bVar.n = W7;
+                p8bVar.c2 = z;
+                cv1Var.showDialog(p8bVar);
             }
         }
     }
@@ -63,12 +63,12 @@ public final class ir1 implements yw2 {
     }
 
     @Override
-    public final Boolean S(TLRPC.Document document) {
+    public final Boolean T(TLRPC.Document document) {
         return null;
     }
 
     @Override
-    public final boolean T() {
+    public final boolean U() {
         return true;
     }
 
@@ -141,29 +141,13 @@ public final class ir1 implements yw2 {
     }
 
     @Override
-    public final y57 x() {
+    public final a77 x() {
         return null;
     }
 
     @Override
     public final boolean y() {
         return false;
-    }
-
-    @Override
-    public final void N() {
-    }
-
-    @Override
-    public final void O() {
-    }
-
-    @Override
-    public final void p() {
-    }
-
-    @Override
-    public final void r() {
     }
 
     @Override
@@ -175,11 +159,19 @@ public final class ir1 implements yw2 {
     }
 
     @Override
-    public final void K(w9a w9aVar) {
+    public final void K(dba dbaVar) {
     }
 
     @Override
-    public final void R(String str) {
+    public final void N() {
+    }
+
+    @Override
+    public final void O() {
+    }
+
+    @Override
+    public final void S(String str) {
     }
 
     @Override
@@ -195,7 +187,15 @@ public final class ir1 implements yw2 {
     }
 
     @Override
-    public final void s(TLRPC.Document document) {
+    public final void p() {
+    }
+
+    @Override
+    public final void q() {
+    }
+
+    @Override
+    public final void r(TLRPC.Document document) {
     }
 
     @Override

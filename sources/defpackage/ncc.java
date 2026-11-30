@@ -1,12 +1,37 @@
 package defpackage;
 
-import android.text.PrecomputedText;
-public final class ncc extends zh7 {
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+public final class ncc extends OutputStream {
+    public final FileOutputStream a;
+
+    public ncc(FileOutputStream fileOutputStream) {
+        this.a = fileOutputStream;
+    }
+
     @Override
-    public final boolean c(CharSequence charSequence) {
-        if (!(charSequence instanceof PrecomputedText)) {
-            return false;
-        }
-        return true;
+    public final void flush() {
+        this.a.flush();
+    }
+
+    @Override
+    public final void write(byte[] bArr) {
+        bArr.getClass();
+        this.a.write(bArr);
+    }
+
+    @Override
+    public final void write(int i) {
+        this.a.write(i);
+    }
+
+    @Override
+    public final void write(byte[] bArr, int i, int i2) {
+        bArr.getClass();
+        this.a.write(bArr, i, i2);
+    }
+
+    @Override
+    public final void close() {
     }
 }

@@ -5,13 +5,13 @@ import java.nio.channels.WritableByteChannel;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
-public abstract class zg0 implements zv2, Iterator, Closeable {
+public abstract class zg0 implements bw2, Iterator, Closeable {
     public static final yg0 c = new z1("eof ");
     public ry0 a;
     public ArrayList b;
 
     static {
-        lf6.a(zg0.class);
+        qg6.a(zg0.class);
     }
 
     public final void a(ry0 ry0Var) {
@@ -78,7 +78,7 @@ public abstract class zg0 implements zv2, Iterator, Closeable {
             return ry0Var;
         }
         this.a = yg0Var;
-        kr5.n();
+        d85.m();
         return null;
     }
 

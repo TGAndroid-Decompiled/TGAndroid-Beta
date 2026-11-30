@@ -1,41 +1,38 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class n73 implements View.OnClickListener {
+import org.telegram.ui.DataSettingsActivity;
+public final class n73 implements Runnable {
     public final byte a;
-    public final boolean b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+    public final DataSettingsActivity b;
 
-    public n73(z28 z28Var, ArrayList arrayList, TLRPC.TL_secureRequiredType tL_secureRequiredType, boolean z) {
-        this.a = (byte) 1;
-        this.c = z28Var;
-        this.d = arrayList;
-        this.e = tL_secureRequiredType;
-        this.b = z;
+    public n73(DataSettingsActivity dataSettingsActivity, byte b) {
+        this.a = b;
+        this.b = dataSettingsActivity;
     }
 
     @Override
-    public final void onClick(android.view.View r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.n73.onClick(android.view.View):void");
-    }
-
-    public n73(u4b u4bVar, TLRPC.User user, int i, kqb kqbVar) {
-        this.a = (byte) 6;
-        this.c = u4bVar;
-        this.d = user;
-        this.b = i;
-        this.e = kqbVar;
-    }
-
-    public n73(Object obj, Object obj2, boolean z, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = z;
-        this.e = obj3;
+    public final void run() {
+        ?? r9;
+        byte b = this.a;
+        DataSettingsActivity dataSettingsActivity = this.b;
+        switch (b) {
+            case 0:
+                dataSettingsActivity.getMediaDataController().G(true);
+                return;
+            case 1:
+                dataSettingsActivity.X = true;
+                if (dataSettingsActivity.a != null && (r9 = dataSettingsActivity.s) >= 0) {
+                    dataSettingsActivity.r0(r9 == true ? 1 : 0);
+                    return;
+                }
+                return;
+            default:
+                a71.k0 = null;
+                DataSettingsActivity dataSettingsActivity2 = this.b;
+                n73 n73Var = new n73(dataSettingsActivity2, (byte) 1);
+                hl.e3(n73Var, 100L);
+                a71.c0(new n8c(dataSettingsActivity2, n73Var, System.currentTimeMillis(), (byte) 1));
+                return;
+        }
     }
 }

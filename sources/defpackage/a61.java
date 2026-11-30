@@ -17,7 +17,7 @@ import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.view.View;
 import java.util.HashSet;
-public abstract class a61 extends View implements hqb {
+public abstract class a61 extends View implements qrb {
     public static final int[] a0;
     public static final int[] b0;
     public static long c0;
@@ -32,11 +32,11 @@ public abstract class a61 extends View implements hqb {
     public final LinearGradient K;
     public final Matrix L;
     public final Matrix M;
-    public final gn N;
-    public final gn O;
-    public final gn P;
-    public final gn Q;
-    public rxa R;
+    public final hn N;
+    public final hn O;
+    public final hn P;
+    public final hn Q;
+    public yya R;
     public boolean S;
     public boolean T;
     public int U;
@@ -49,23 +49,23 @@ public abstract class a61 extends View implements hqb {
     public final boolean e;
     public final int[] f;
     public boolean h;
-    public final lm n;
+    public final mm n;
     public boolean r;
-    public final lm s;
+    public final mm s;
     public final y51[] w;
     public final float[] x;
     public final RectF y;
 
     static {
-        int i = pqb.ck;
-        int i2 = pqb.Yj;
-        int i3 = pqb.Zj;
-        int i4 = pqb.gk;
-        int i5 = pqb.dk;
-        int i6 = pqb.ak;
-        int i7 = pqb.ek;
-        int i8 = pqb.hk;
-        int i9 = pqb.bk;
+        int i = xrb.ck;
+        int i2 = xrb.Yj;
+        int i3 = xrb.Zj;
+        int i4 = xrb.gk;
+        int i5 = xrb.dk;
+        int i6 = xrb.ak;
+        int i7 = xrb.ek;
+        int i8 = xrb.hk;
+        int i9 = xrb.bk;
         a0 = new int[]{i, i2, i3, i4, i5, i6, i7, i8, i4, i9, i9};
         b0 = new int[]{2131623951, 2131623954, 2131623948, 2131623949, 2131623954, 2131623949, 2131623953, 2131623952, 2131623950, 2131623950, 2131623948};
         c0 = -1L;
@@ -77,10 +77,10 @@ public abstract class a61 extends View implements hqb {
         this.b = new RectF();
         this.c = new RectF();
         this.h = true;
-        t43 t43Var = t43.h;
-        this.n = new lm(750L, this, t43Var);
+        v43 v43Var = v43.h;
+        this.n = new mm(750L, this, v43Var);
         this.r = false;
-        this.s = new lm(650L, this, t43Var);
+        this.s = new mm(650L, this, v43Var);
         this.x = new float[2];
         this.y = new RectF();
         Paint paint = new Paint(1);
@@ -90,14 +90,14 @@ public abstract class a61 extends View implements hqb {
         this.H = paint2;
         Paint paint3 = new Paint(1);
         this.I = paint3;
-        gn gnVar = new gn(false, true, true);
-        this.N = gnVar;
-        gn gnVar2 = new gn(false, true, true);
-        this.O = gnVar2;
-        gn gnVar3 = new gn(false, true, true);
-        this.P = gnVar3;
-        gn gnVar4 = new gn(false, true, true);
-        this.Q = gnVar4;
+        hn hnVar = new hn(false, true, true);
+        this.N = hnVar;
+        hn hnVar2 = new hn(false, true, true);
+        this.O = hnVar2;
+        hn hnVar3 = new hn(false, true, true);
+        this.P = hnVar3;
+        hn hnVar4 = new hn(false, true, true);
+        this.Q = hnVar4;
         this.S = true;
         this.U = -1;
         setLayerType(2, null);
@@ -107,12 +107,12 @@ public abstract class a61 extends View implements hqb {
         this.w = new y51[i];
         Paint.Style style = Paint.Style.STROKE;
         paint.setStyle(style);
-        paint.setColor(pqb.w0(null, pqb.i6, false));
+        paint.setColor(xrb.w0(null, xrb.i6, false));
         paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
         Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, gl.M(200.0f), new int[]{7263574, -9513642, -12469647, 4307569}, new float[]{0.0f, 0.07f, 0.93f, 1.0f}, tileMode);
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, hl.M(200.0f), new int[]{7263574, -9513642, -12469647, 4307569}, new float[]{0.0f, 0.07f, 0.93f, 1.0f}, tileMode);
         this.J = linearGradient;
-        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, gl.M(200.0f), new int[]{7263574, -9513642, -12469647, 4307569}, new float[]{0.0f, 0.07f, 0.93f, 1.0f}, tileMode);
+        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, hl.M(200.0f), new int[]{7263574, -9513642, -12469647, 4307569}, new float[]{0.0f, 0.07f, 0.93f, 1.0f}, tileMode);
         this.K = linearGradient2;
         this.L = new Matrix();
         this.M = new Matrix();
@@ -121,39 +121,39 @@ public abstract class a61 extends View implements hqb {
         paint2.setStyle(style);
         paint2.setStrokeCap(Paint.Cap.ROUND);
         paint2.setStrokeJoin(Paint.Join.ROUND);
-        gnVar.n(0.2f, 450L, t43Var);
-        gnVar.B = 0.6f;
-        gnVar.u(pqb.w0(null, pqb.G6, false));
-        gnVar.x(gl.o());
-        gnVar.w(gl.M(32.0f));
-        gnVar.b = 17;
-        gnVar2.n(0.6f, 450L, t43Var);
-        gnVar2.B = 0.6f;
-        gnVar2.u(pqb.w0(null, pqb.y6, false));
-        gnVar2.w(gl.M(12.0f));
-        gnVar2.b = 17;
-        gnVar3.n(0.2f, 450L, t43Var);
-        gnVar3.B = 0.6f;
-        gnVar3.a.setShader(linearGradient2);
-        gnVar3.x(gl.o());
-        gnVar3.w(gl.M(32.0f));
-        gnVar3.b = 17;
-        gnVar4.n(0.6f, 450L, t43Var);
-        gnVar4.B = 0.6f;
-        gnVar4.a.setShader(linearGradient2);
-        gnVar4.x(gl.o());
-        gnVar4.w(gl.M(12.0f));
-        gnVar4.b = 17;
+        hnVar.n(0.2f, 450L, v43Var);
+        hnVar.B = 0.6f;
+        hnVar.u(xrb.w0(null, xrb.G6, false));
+        hnVar.x(hl.o());
+        hnVar.w(hl.M(32.0f));
+        hnVar.b = 17;
+        hnVar2.n(0.6f, 450L, v43Var);
+        hnVar2.B = 0.6f;
+        hnVar2.u(xrb.w0(null, xrb.y6, false));
+        hnVar2.w(hl.M(12.0f));
+        hnVar2.b = 17;
+        hnVar3.n(0.2f, 450L, v43Var);
+        hnVar3.B = 0.6f;
+        hnVar3.a.setShader(linearGradient2);
+        hnVar3.x(hl.o());
+        hnVar3.w(hl.M(32.0f));
+        hnVar3.b = 17;
+        hnVar4.n(0.6f, 450L, v43Var);
+        hnVar4.B = 0.6f;
+        hnVar4.a.setShader(linearGradient2);
+        hnVar4.x(hl.o());
+        hnVar4.w(hl.M(12.0f));
+        hnVar4.b = 17;
         int i3 = 0;
         while (true) {
             y51[] y51VarArr = this.w;
             if (i3 < y51VarArr.length) {
                 y51 y51Var = new y51(this);
                 y51VarArr[i3] = y51Var;
-                int v = pqb.v(pqb.w0(null, iArr[i3], false), 50331648);
-                int v2 = pqb.v(pqb.w0(null, iArr[i3], false), 822083583);
-                Typeface typeface = gl.a;
-                RadialGradient radialGradient = new RadialGradient(0.0f, 0.0f, gl.M(86.0f), new int[]{v2, v}, new float[]{0.3f, 1.0f}, Shader.TileMode.CLAMP);
+                int v = xrb.v(xrb.w0(null, iArr[i3], false), 50331648);
+                int v2 = xrb.v(xrb.w0(null, iArr[i3], false), 822083583);
+                Typeface typeface = hl.a;
+                RadialGradient radialGradient = new RadialGradient(0.0f, 0.0f, hl.M(86.0f), new int[]{v2, v}, new float[]{0.3f, 1.0f}, Shader.TileMode.CLAMP);
                 y51Var.v = radialGradient;
                 Matrix matrix = new Matrix();
                 y51Var.w = matrix;
@@ -166,18 +166,18 @@ public abstract class a61 extends View implements hqb {
         }
     }
 
-    public static void a(Canvas canvas, gn gnVar, float f, float f2, float f3, float f4) {
+    public static void a(Canvas canvas, hn hnVar, float f, float f2, float f3, float f4) {
         if (f4 <= 0.0f) {
             return;
         }
-        gnVar.C = (int) (f4 * 255.0f);
-        gnVar.setBounds(0, 0, 0, 0);
+        hnVar.C = (int) (f4 * 255.0f);
+        hnVar.setBounds(0, 0, 0, 0);
         canvas.save();
         canvas.translate(f, f2);
         canvas.scale(f3, f3);
-        gnVar.draw(canvas);
+        hnVar.draw(canvas);
         canvas.restore();
-        gnVar.h();
+        hnVar.h();
     }
 
     public static float f(float f) {
@@ -221,7 +221,7 @@ public abstract class a61 extends View implements hqb {
                     boolean z = this.e;
                     int[] iArr = this.f;
                     if (z) {
-                        y51Var.b = xib.d(iArr[i], gl.M(16.0f), gl.M(16.0f), -1);
+                        y51Var.b = ekb.d(iArr[i], hl.M(16.0f), hl.M(16.0f), -1);
                     } else {
                         y51Var.b = BitmapFactory.decodeResource(getContext().getResources(), iArr[i]);
                     }
@@ -262,8 +262,8 @@ public abstract class a61 extends View implements hqb {
     @Override
     public final void onMeasure(int i, int i2) {
         int size = View.MeasureSpec.getSize(i);
-        int M = gl.M(b());
-        int M2 = gl.M(172.0f);
+        int M = hl.M(b());
+        int M2 = hl.M(172.0f);
         RectF rectF = this.a;
         rectF.set((size - M2) / 2.0f, (M - M2) / 2.0f, (size + M2) / 2.0f, (M2 + M) / 2.0f);
         Matrix matrix = this.L;
@@ -274,9 +274,9 @@ public abstract class a61 extends View implements hqb {
         matrix2.reset();
         matrix2.setTranslate(rectF.left, -rectF.centerY());
         this.K.setLocalMatrix(matrix2);
-        rxa rxaVar = this.R;
-        if (rxaVar != null) {
-            rxaVar.a.set(0.0f, 0.0f, gl.M(140.0f), gl.M(140.0f));
+        yya yyaVar = this.R;
+        if (yyaVar != null) {
+            yyaVar.a.set(0.0f, 0.0f, hl.M(140.0f), hl.M(140.0f));
             this.R.a.offset((getMeasuredWidth() - this.R.a.width()) / 2.0f, (getMeasuredHeight() - this.R.a.height()) / 2.0f);
             this.R.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
             this.R.f();
@@ -319,22 +319,22 @@ public abstract class a61 extends View implements hqb {
     @Override
     public final void updateColors() {
         try {
-            this.E.setColor(pqb.w0(null, pqb.i6, false));
+            this.E.setColor(xrb.w0(null, xrb.i6, false));
             try {
-                gn gnVar = this.N;
-                if (gnVar != null) {
-                    gnVar.u(pqb.w0(null, pqb.G6, false));
+                hn hnVar = this.N;
+                if (hnVar != null) {
+                    hnVar.u(xrb.w0(null, xrb.G6, false));
                 }
-                gn gnVar2 = this.O;
-                if (gnVar2 != null) {
-                    gnVar2.u(pqb.w0(null, pqb.y6, false));
+                hn hnVar2 = this.O;
+                if (hnVar2 != null) {
+                    hnVar2.u(xrb.w0(null, xrb.y6, false));
                 }
             } catch (Exception e) {
-                yc4.g(e, true);
+                ed4.g(e, true);
             }
             invalidate();
         } catch (Exception e2) {
-            yc4.g(e2, true);
+            ed4.g(e2, true);
         }
     }
 

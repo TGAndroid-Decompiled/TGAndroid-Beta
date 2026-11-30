@@ -1,87 +1,252 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import org.telegram.ui.ActionBar.e;
-public final class a2c extends ka {
-    public final k2c d;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class a2c {
+    public final int a;
+    public final View b;
+    public final trb c;
+    public final boolean d;
+    public mob e;
+    public final ImageReceiver g;
+    public wl h;
+    public tp4 i;
+    public int k;
+    public int l;
+    public boolean m;
+    public boolean n;
+    public final Paint o;
+    private final Path p;
+    public final RectF q;
+    public final w41 r;
+    public Runnable s;
+    public long t;
+    public final rb0 f = new rb0((trb) null);
+    private final Path j = new Path();
 
-    public a2c(k2c k2cVar) {
-        this.d = k2cVar;
+    public a2c(int i, View view, trb trbVar, boolean z) {
+        Paint paint = new Paint(1);
+        this.o = paint;
+        Path path = new Path();
+        this.p = path;
+        this.q = new RectF();
+        this.a = i;
+        this.b = view;
+        this.c = trbVar;
+        this.d = z;
+        this.r = new w41(view);
+        this.g = new ImageReceiver(view);
+        path.rewind();
+        path.moveTo(-hl.M(1.75f), -hl.M(4.0f));
+        path.lineTo(hl.M(1.75f), 0.0f);
+        path.lineTo(-hl.M(1.75f), hl.M(4.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeCap(Paint.Cap.ROUND);
     }
 
-    @Override
-    public final boolean D(na9 na9Var) {
-        int i = na9Var.f;
-        if (i != 0 && i != 3) {
+    public final void a() {
+        this.g.I();
+        wl wlVar = this.h;
+        if (wlVar != null) {
+            wlVar.b(this.b);
+        }
+    }
+
+    public final void b() {
+        this.g.K();
+        wl wlVar = this.h;
+        if (wlVar != null) {
+            wlVar.o(this.b);
+        }
+    }
+
+    public final void c(Canvas canvas, int i, float f, float f2, float f3, float f4, boolean z) {
+        float f5;
+        float f6;
+        int i2;
+        mob mobVar = this.e;
+        if (mobVar != null) {
+            mobVar.p = i - hl.M(144.66f);
+            float j = this.e.j() + hl.M(48.66f);
+            float f7 = i;
+            float f8 = (f7 - j) / 2.0f;
+            int i3 = this.l;
+            int i4 = (int) j;
+            boolean z2 = this.d;
+            if (i3 == i4 && this.k == i && this.n == z && this.m == z2) {
+                f6 = j;
+                f5 = 2.0f;
+            } else {
+                this.j.rewind();
+                RectF rectF = hl.P;
+                rectF.set(f8, hl.M(4.5f), f8 + j, hl.M(28.5f));
+                if (z) {
+                    f5 = 2.0f;
+                    this.j.addRoundRect(rectF, hl.M(12.0f), hl.M(12.0f), Path.Direction.CW);
+                } else {
+                    f5 = 2.0f;
+                }
+                if (z2) {
+                    float f9 = f7 / f5;
+                    float f10 = 1.833f;
+                    float M = f9 - hl.M(1.833f);
+                    while (M > 0.0f) {
+                        RectF rectF2 = hl.P;
+                        rectF2.set(M - hl.M(3.66f), hl.M(15.5f), M, hl.M(17.5f));
+                        this.j.addRoundRect(rectF2, hl.M(1.0f), hl.M(1.0f), Path.Direction.CW);
+                        M -= hl.M(8.33f);
+                        f10 = f10;
+                        f7 = f7;
+                        j = j;
+                    }
+                    float f11 = f7;
+                    f6 = j;
+                    int M2 = hl.M(f10);
+                    while (true) {
+                        f9 += M2;
+                        if (f9 >= f11) {
+                            break;
+                        }
+                        RectF rectF3 = hl.P;
+                        rectF3.set(f9, hl.M(15.5f), hl.M(3.66f) + f9, hl.M(17.5f));
+                        this.j.addRoundRect(rectF3, hl.M(1.0f), hl.M(1.0f), Path.Direction.CW);
+                        M2 = hl.M(8.33f);
+                    }
+                } else {
+                    f6 = j;
+                }
+                this.l = i4;
+                this.k = i;
+                this.m = z2;
+                this.n = z;
+            }
+            canvas.save();
+            float f12 = f / f5;
+            canvas.translate(f12, f2);
+            trb trbVar = this.c;
+            Paint U0 = xrb.U0("paintChatActionBackground", trbVar);
+            int alpha = U0.getAlpha();
+            U0.setAlpha((int) (alpha * f4 * f3));
+            canvas.drawPath(this.j, U0);
+            U0.setAlpha(alpha);
+            if (trbVar != null ? trbVar.g() : xrb.b1()) {
+                Paint U02 = xrb.U0("paintChatActionBackgroundDarken", trbVar);
+                int alpha2 = U02.getAlpha();
+                U02.setAlpha((int) (alpha2 * f4 * f3));
+                canvas.drawPath(this.j, U02);
+                U02.setAlpha(alpha2);
+            }
+            canvas.restore();
+            float f13 = f12 + f8;
+            float f14 = f13 + f6;
+            this.q.set(f13 - hl.M(4.0f), f2 - hl.M(4.0f), hl.M(4.0f) + f14, hl.M(32.0f) + f2);
+            if (z) {
+                wl wlVar = this.h;
+                if (wlVar != null) {
+                    wlVar.setBounds((int) (hl.M(2.66f) + f13), (int) (hl.M(6.5f) + f2), (int) (hl.M(22.66f) + f13), (int) (hl.M(26.5f) + f2));
+                    this.h.setAlpha((int) (255.0f * f4));
+                    this.h.draw(canvas);
+                } else {
+                    tp4 tp4Var = this.i;
+                    if (tp4Var != null) {
+                        tp4Var.a(xrb.v0(xrb.v8, trbVar));
+                    }
+                    ImageReceiver imageReceiver = this.g;
+                    imageReceiver.i0(hl.M(2.66f) + f13, hl.M(6.5f) + f2, hl.M(20.0f), hl.M(20.0f));
+                    imageReceiver.setAlpha(f4);
+                    imageReceiver.h(canvas, null);
+                }
+                if (xrb.g1(trbVar)) {
+                    i2 = xrb.za;
+                } else {
+                    i2 = xrb.Zc;
+                }
+                int v0 = xrb.v0(i2, trbVar);
+                this.e.c(f13 + hl.M(27.66f), hl.M(16.5f) + f2, f4, v0, canvas);
+                canvas.save();
+                canvas.translate(f14 - hl.M(11.25f), hl.M(16.5f) + f2);
+                int p1 = xrb.p1(0.75f * f4, v0);
+                Paint paint = this.o;
+                paint.setColor(p1);
+                paint.setStrokeWidth(hl.M(1.66f));
+                canvas.drawPath(this.p, paint);
+                canvas.restore();
+            }
+        }
+    }
+
+    public final boolean d(android.view.MotionEvent r6, boolean r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a2c.d(android.view.MotionEvent, boolean):boolean");
+    }
+
+    public final boolean e(a77 a77Var) {
+        wl wlVar = this.h;
+        View view = this.b;
+        mob mobVar = null;
+        if (wlVar != null) {
+            wlVar.o(view);
+            this.h = null;
+        }
+        this.l = 0;
+        this.t = 0L;
+        this.i = null;
+        if (a77Var == null) {
+            this.e = null;
+            this.t = 0L;
+        } else {
+            int i = this.a;
+            boolean p0 = gd2.p0(ef7.s1(i).M0(Long.valueOf(-a77.B0(a77Var.k))));
+            ImageReceiver imageReceiver = this.g;
+            if (p0) {
+                imageReceiver.q0(hl.M(10.0f));
+                long u1 = a77.u1(a77Var.k);
+                TLObject b2 = ef7.s1(i).b2(u1);
+                this.t = u1;
+                if (b2 == null) {
+                    this.e = null;
+                    return false;
+                }
+                rb0 rb0Var = this.f;
+                rb0Var.k(b2);
+                imageReceiver.U(b2, rb0Var, null);
+                mobVar = new mob(ig3.l(b2), 14.0f, hl.o());
+                this.e = mobVar;
+            } else {
+                imageReceiver.q0(0);
+                long Y1 = a77Var.Y1();
+                this.t = Y1;
+                TLRPC.TL_forumTopic f = ef7.s1(i).h4.f(-a77.B0(a77Var.k), Y1);
+                if (f == null) {
+                    this.e = null;
+                    return false;
+                }
+                if (Y1 == 1) {
+                    tp4 d = up4.d(view.getContext(), 0.75f, xrb.v0(xrb.v8, this.c), false);
+                    this.i = d;
+                    imageReceiver.g0(d);
+                } else if (f.icon_emoji_id != 0) {
+                    this.h = new wl(0, i, f.icon_emoji_id);
+                    imageReceiver.K();
+                    this.h.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+                } else {
+                    imageReceiver.g0(up4.f(f));
+                }
+                mobVar = new mob(f.title, 14.0f, hl.o());
+                this.e = mobVar;
+            }
+        }
+        if (mobVar == null) {
             return false;
         }
         return true;
-    }
-
-    @Override
-    public final int b() {
-        return this.d.b.size() + 1;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == b() - 1) {
-            return 2;
-        }
-        return ((b2c) this.d.b.get(i)).a;
-    }
-
-    @Override
-    public final void f() {
-        this.d.c = b();
-        super.f();
-    }
-
-    @Override
-    public final void t(defpackage.na9 r21, int r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a2c.t(na9, int):void");
-    }
-
-    @Override
-    public final na9 x(ViewGroup viewGroup, int i) {
-        boolean z;
-        int i2;
-        int i3;
-        int i4;
-        k2c k2cVar = this.d;
-        if (i != 0 && i != 3) {
-            if (i == 2) {
-                z1c z1cVar = new z1c(this, k2cVar.getParentActivity());
-                k2cVar.F0 = z1cVar;
-                return new na9(z1cVar);
-            }
-            pl4 pl4Var = new pl4(viewGroup.getContext(), null);
-            pl4Var.setViewType(24);
-            pl4Var.setIsSingleCell(true);
-            pl4Var.x = true;
-            return new na9(pl4Var);
-        }
-        g2c g2cVar = new g2c(k2cVar, viewGroup.getContext(), false);
-        if (i == 3) {
-            i2 = ((e) k2cVar).currentAccount;
-            boolean x = cec.x(ce7.s1(i2).X1(Long.valueOf(-k2cVar.a)));
-            g2cVar.setForumIcon(pp4.e(mp4.k[0], ""));
-            if (!x) {
-                i3 = 2131753051;
-            } else {
-                i3 = 2131753053;
-            }
-            g2cVar.setTitleOverride(sc6.M0(i3, null));
-            if (!x) {
-                i4 = 2131753052;
-            } else {
-                i4 = 2131753054;
-            }
-            g2cVar.setCustomMessage(sc6.M0(i4, null));
-        }
-        z = ((e) k2cVar).inPreviewMode;
-        g2cVar.l0 = z;
-        g2cVar.setArchivedPullAnimation(k2cVar.x);
-        return new na9(g2cVar);
     }
 }

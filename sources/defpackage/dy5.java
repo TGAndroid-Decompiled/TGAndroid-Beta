@@ -1,6 +1,6 @@
 package defpackage;
 
-import java.util.List;
+import org.telegram.tgnet.TLRPC;
 public interface dy5 {
-    List getAnnotations();
+    void a(TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3);
 }

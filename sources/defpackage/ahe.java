@@ -1,30 +1,17 @@
 package defpackage;
-public abstract class ahe {
-    public static kma a;
+public final class ahe implements cu7 {
+    public static final ahe a = new Object();
 
-    public static final void a() {
-        try {
-            kma kmaVar = a;
-            if (kmaVar == null) {
-                kmaVar = (kma) ((c63) ((gk4) gj4.c().b(gk4.class))).o.mo24get();
-                kmaVar.getClass();
-                a = kmaVar;
-            }
-            if (kmaVar != null) {
-                if (kmaVar.i) {
-                    if (kmaVar != null) {
-                        kmaVar.a();
-                        return;
-                    } else {
-                        us5.e("sharedSessionRepository");
-                        throw null;
-                    }
-                }
-                return;
-            }
-            us5.e("sharedSessionRepository");
+    static {
+        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
             throw null;
-        } catch (Exception unused) {
         }
+        throw new ClassCastException();
     }
 }

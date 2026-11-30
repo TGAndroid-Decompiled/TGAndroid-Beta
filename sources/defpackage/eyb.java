@@ -1,22 +1,17 @@
 package defpackage;
-public enum eyb extends izb {
+public enum eyb extends p0c {
     public eyb() {
-        super("MarkupDeclarationOpen", 43);
+        super("RawtextLessthanSign", 13);
     }
 
     @Override
-    public final void c(swb swbVar, kk1 kk1Var) {
-        if (kk1Var.k("--")) {
-            swbVar.n.s();
-            swbVar.c = izb.i0;
-        } else if (kk1Var.l("DOCTYPE")) {
-            swbVar.c = izb.o0;
-        } else if (kk1Var.k("[CDATA[")) {
-            swbVar.e();
-            swbVar.c = izb.E0;
-        } else {
-            swbVar.m(this);
-            swbVar.a(izb.g0);
+    public final void c(zxb zxbVar, kk1 kk1Var) {
+        if (kk1Var.m('/')) {
+            zxbVar.e();
+            zxbVar.a(p0c.E);
+            return;
         }
+        zxbVar.f('<');
+        zxbVar.c = p0c.e;
     }
 }

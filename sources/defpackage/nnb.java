@@ -1,128 +1,453 @@
 package defpackage;
 
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.util.Property;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.graphics.RectF;
+import android.text.style.CharacterStyle;
 import java.util.ArrayList;
-public final class nnb extends FrameLayout {
-    public static Paint d;
-    public static final int[] e = {-1031100, -29183, -12769, -8792480, -12521994, -12140801, -2984711, -45162, -4473925};
-    public static final int[] f = {-65536, -29183, -256, -16711936, -16711681, -16776961, -2984711, -65281, -1};
-    public final TextView a;
-    public boolean b;
-    public int c;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
+public final class nnb implements zb2 {
+    public final boolean a;
+    public final boolean b;
 
-    public nnb(Context context, kqb kqbVar) {
-        super(context);
-        int i;
-        if (d == null) {
-            d = new Paint(1);
-        }
-        TextView textView = new TextView(context);
-        this.a = textView;
-        nrb.X(textView, pqb.G6, kqbVar);
-        km8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        if (sc6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        textView.setGravity(i | 16);
-        addView(textView, que.d(-1, -1.0f, (sc6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
-    }
-
-    public final void a(ArrayList arrayList, boolean z) {
-        float f2;
-        float f3;
-        setEnabled(z);
-        float f4 = 0.5f;
-        TextView textView = this.a;
-        if (arrayList != null) {
-            if (z) {
-                f3 = 1.0f;
-            } else {
-                f3 = 0.5f;
-            }
-            float[] fArr = {f3};
-            Property property = View.ALPHA;
-            arrayList.add(ObjectAnimator.ofFloat(textView, property, fArr));
-            if (z) {
-                f4 = 1.0f;
-            }
-            arrayList.add(ObjectAnimator.ofFloat(this, property, f4));
-            return;
-        }
-        if (z) {
-            f2 = 1.0f;
-        } else {
-            f2 = 0.5f;
-        }
-        textView.setAlpha(f2);
-        if (z) {
-            f4 = 1.0f;
-        }
-        setAlpha(f4);
-    }
-
-    public final void b(int i, String str, boolean z) {
-        boolean z2;
-        this.a.setText(str);
-        this.b = z;
-        this.c = i;
-        if (!z && i == 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        setWillNotDraw(z2);
-        invalidate();
+    public nnb(boolean z, boolean z2) {
+        this.a = z;
+        this.b = z2;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        int measuredWidth;
-        float M;
-        int i;
-        if (this.b) {
-            if (sc6.a0) {
-                M = 0.0f;
-            } else {
-                M = gl.M(20.0f);
-            }
-            float f2 = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth2 = getMeasuredWidth();
-            if (sc6.a0) {
-                i = gl.M(20.0f);
-            } else {
-                i = 0;
-            }
-            canvas2 = canvas;
-            canvas2.drawLine(f2, measuredHeight, measuredWidth2 - i, getMeasuredHeight() - 1, pqb.j0);
-        } else {
-            canvas2 = canvas;
-        }
-        int i2 = this.c;
-        if (i2 != 0) {
-            d.setColor(i2);
-            if (sc6.a0) {
-                measuredWidth = gl.M(33.0f);
-            } else {
-                measuredWidth = getMeasuredWidth() - gl.M(33.0f);
-            }
-            canvas2.drawCircle(measuredWidth, getMeasuredHeight() / 2, gl.M(10.0f), d);
-        }
+    public final boolean A1(hm hmVar) {
+        return false;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(50.0f) + (this.b ? 1 : 0), 1073741824));
+    public final boolean E(fc2 fc2Var, TLRPC.TodoItem todoItem) {
+        return false;
+    }
+
+    @Override
+    public final boolean G0(fc2 fc2Var, TLRPC.TodoItem todoItem, boolean z) {
+        return false;
+    }
+
+    @Override
+    public final nh8 J1() {
+        return null;
+    }
+
+    @Override
+    public final boolean K() {
+        return false;
+    }
+
+    @Override
+    public final boolean L1(long j) {
+        return this.a;
+    }
+
+    @Override
+    public final boolean M() {
+        return false;
+    }
+
+    @Override
+    public final String M0(fc2 fc2Var) {
+        return null;
+    }
+
+    @Override
+    public final int N() {
+        return 0;
+    }
+
+    @Override
+    public final int P(fc2 fc2Var) {
+        return 0;
+    }
+
+    @Override
+    public final boolean P0(fc2 fc2Var, TL_iv.PageBlock pageBlock) {
+        return false;
+    }
+
+    @Override
+    public final boolean R1(a77 a77Var) {
+        return true;
+    }
+
+    @Override
+    public final lv1 S() {
+        return null;
+    }
+
+    @Override
+    public final boolean V1(fc2 fc2Var, TLRPC.User user) {
+        return false;
+    }
+
+    @Override
+    public final boolean W1(fc2 fc2Var) {
+        return false;
+    }
+
+    @Override
+    public final boolean Z() {
+        return false;
+    }
+
+    @Override
+    public final CharacterStyle a0(fc2 fc2Var) {
+        return null;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final boolean c0() {
+        return false;
+    }
+
+    @Override
+    public final boolean h() {
+        return true;
+    }
+
+    @Override
+    public final boolean i1() {
+        return false;
+    }
+
+    @Override
+    public final boolean i2(int i) {
+        return false;
+    }
+
+    @Override
+    public final boolean j1(a77 a77Var) {
+        return dp1.a(a77Var);
+    }
+
+    @Override
+    public final boolean j2(fc2 fc2Var, a77 a77Var) {
+        return false;
+    }
+
+    @Override
+    public final boolean k0(fc2 fc2Var, boolean z) {
+        return false;
+    }
+
+    @Override
+    public final boolean k1(fc2 fc2Var, int i) {
+        return false;
+    }
+
+    @Override
+    public final zpb l2() {
+        return null;
+    }
+
+    @Override
+    public final boolean o0(fc2 fc2Var, TLRPC.Chat chat) {
+        return false;
+    }
+
+    @Override
+    public final boolean s0(fc2 fc2Var, TLRPC.PollAnswer pollAnswer) {
+        return false;
+    }
+
+    @Override
+    public final String t(long j) {
+        int i;
+        if (this.a) {
+            if (this.b) {
+                i = 2131743922;
+            } else {
+                i = 2131743930;
+            }
+        } else {
+            i = 2131743924;
+        }
+        return xd6.M0(i, null);
+    }
+
+    @Override
+    public final void u1(fc2 fc2Var, TLRPC.WebPage webPage, String str, boolean z) {
+        n01.u(fc2Var.getContext(), str);
+    }
+
+    @Override
+    public final boolean w0(fc2 fc2Var) {
+        return false;
+    }
+
+    @Override
+    public final boolean w1() {
+        return false;
+    }
+
+    @Override
+    public final boolean y0(long j) {
+        if (this.a && this.b) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void A(fc2 fc2Var) {
+    }
+
+    @Override
+    public final void C0(fc2 fc2Var) {
+    }
+
+    @Override
+    public final void G(fc2 fc2Var) {
+    }
+
+    @Override
+    public final void G1(fc2 fc2Var) {
+    }
+
+    @Override
+    public final void I1(fc2 fc2Var) {
+    }
+
+    @Override
+    public final void J0(fc2 fc2Var) {
+    }
+
+    @Override
+    public final void N0(fc2 fc2Var) {
+    }
+
+    @Override
+    public final void N1(fc2 fc2Var) {
+    }
+
+    @Override
+    public final void O(fc2 fc2Var) {
+    }
+
+    @Override
+    public final void Q(fc2 fc2Var) {
+    }
+
+    @Override
+    public final void Q0() {
+    }
+
+    @Override
+    public final void T(a77 a77Var) {
+    }
+
+    @Override
+    public final void U0(fc2 fc2Var) {
+    }
+
+    @Override
+    public final void Y(int i) {
+    }
+
+    @Override
+    public final void Y0(fc2 fc2Var) {
+    }
+
+    @Override
+    public final void a1(fc2 fc2Var) {
+    }
+
+    @Override
+    public final void d() {
+    }
+
+    @Override
+    public final void d0(a77 a77Var) {
+    }
+
+    @Override
+    public final void d2() {
+    }
+
+    @Override
+    public final void e2(fc2 fc2Var) {
+    }
+
+    @Override
+    public final void g0(String str) {
+    }
+
+    @Override
+    public final void h1(fc2 fc2Var) {
+    }
+
+    @Override
+    public final void i() {
+    }
+
+    @Override
+    public final void j0(fc2 fc2Var) {
+    }
+
+    @Override
+    public final void k(fc2 fc2Var) {
+    }
+
+    @Override
+    public final void k2() {
+    }
+
+    @Override
+    public final void m2(fc2 fc2Var) {
+    }
+
+    @Override
+    public final void n1(x67 x67Var) {
+    }
+
+    @Override
+    public final void q() {
+    }
+
+    @Override
+    public final void r0() {
+    }
+
+    @Override
+    public final void v1(fc2 fc2Var) {
+    }
+
+    @Override
+    public final void z1() {
+    }
+
+    @Override
+    public final void A0(fc2 fc2Var, boolean z) {
+    }
+
+    @Override
+    public final void I0(fc2 fc2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override
+    public final void K1(String str, String str2) {
+    }
+
+    @Override
+    public final void M1(fc2 fc2Var, x68 x68Var) {
+    }
+
+    @Override
+    public final void U(fc2 fc2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
+    }
+
+    @Override
+    public final void U1(fc2 fc2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
+    }
+
+    @Override
+    public final void h0(fc2 fc2Var, int i) {
+    }
+
+    @Override
+    public final void l0(fc2 fc2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override
+    public final void l1(fc2 fc2Var, boolean z) {
+    }
+
+    @Override
+    public final void q1(fc2 fc2Var, int i) {
+    }
+
+    @Override
+    public final void u0(fc2 fc2Var, long j) {
+    }
+
+    @Override
+    public final void y1(fc2 fc2Var, iq0 iq0Var) {
+    }
+
+    @Override
+    public final void F(fc2 fc2Var, TLRPC.Document document, RectF rectF) {
+    }
+
+    @Override
+    public final void F1(fc2 fc2Var, TLObject tLObject, boolean z) {
+    }
+
+    @Override
+    public final void K0(fc2 fc2Var, float f, float f2) {
+    }
+
+    @Override
+    public final void L(fc2 fc2Var, CharacterStyle characterStyle, boolean z) {
+    }
+
+    @Override
+    public final void a2(fc2 fc2Var, float f, float f2) {
+    }
+
+    @Override
+    public final void f1(fc2 fc2Var, float f, float f2) {
+    }
+
+    @Override
+    public final void h2(fc2 fc2Var, boolean z, boolean z2) {
+    }
+
+    @Override
+    public final void n0(fc2 fc2Var, int i, int i2) {
+    }
+
+    @Override
+    public final void r1(fc2 fc2Var, boolean z, boolean z2) {
+    }
+
+    @Override
+    public final void u(fc2 fc2Var, float f, float f2) {
+    }
+
+    @Override
+    public final void W(fc2 fc2Var, TLRPC.User user, float f, float f2) {
+    }
+
+    @Override
+    public final void m(fc2 fc2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
+    }
+
+    @Override
+    public final void q0(fc2 fc2Var, float f, float f2, boolean z) {
+    }
+
+    @Override
+    public final void z(fc2 fc2Var, TLRPC.User user, TLRPC.Document document, String str) {
+    }
+
+    @Override
+    public final void H(fc2 fc2Var, int i, float f, float f2, boolean z) {
+    }
+
+    @Override
+    public final void V0(fc2 fc2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    }
+
+    @Override
+    public final void c1(fc2 fc2Var, ArrayList arrayList, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void T1(fc2 fc2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
+    }
+
+    @Override
+    public final void t1(a77 a77Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

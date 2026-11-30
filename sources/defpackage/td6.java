@@ -1,14 +1,18 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 public final class td6 {
-    public long a;
-    public TLRPC.Message b;
-    public TLRPC.User c;
-    public TLRPC.Chat d;
-    public t15 e;
-    public t15 f;
-    public boolean g;
-    public ImageReceiver h;
+    public boolean a;
+    public long b;
+    public int c;
+    public int d;
+    public ArrayList e;
+
+    public final void a() {
+        ArrayList arrayList = this.e;
+        this.e = new ArrayList();
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((Runnable) arrayList.get(i)).run();
+        }
+    }
 }

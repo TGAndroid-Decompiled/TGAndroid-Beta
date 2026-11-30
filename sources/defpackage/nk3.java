@@ -1,174 +1,70 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.HashMap;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_chatlists;
-public final class nk3 extends ja {
-    public final TLRPC.Dialog c;
-    public final TLRPC.RecentMeUrl d;
-    public final TLRPC.TL_contact e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
-    public final TL_chatlists.TL_chatlists_chatlistUpdates i;
-    public final int j;
-    public final int k;
-    public final String l;
-    public final TLRPC.Chat m;
-    public final TLRPC.User n;
+import android.content.Context;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+public final class nk3 extends fpb {
+    public long E;
+    public int F;
+    public int G;
+    public final rk3 H;
+    public boolean x;
+    public float y;
 
-    public nk3(pk3 pk3Var, int i, TLRPC.Dialog dialog) {
-        super(i, true);
-        char c;
-        LongSparseIntArray longSparseIntArray = pk3Var.Y;
-        boolean z = true;
-        this.c = dialog;
-        if (dialog != null) {
-            int i2 = longSparseIntArray.get(dialog.id, -1);
-            if (i2 >= 0) {
-                this.k = i2;
-            } else {
-                int i3 = pk3Var.X;
-                pk3Var.X = i3 + 1;
-                this.k = i3;
-                longSparseIntArray.put(dialog.id, i3);
-            }
-        } else if (i == 19) {
-            this.k = 5;
-        } else {
-            int i4 = pk3Var.X;
-            pk3Var.X = i4 + 1;
-            this.k = i4;
+    public nk3(rk3 rk3Var, Context context) {
+        super(context);
+        this.H = rk3Var;
+    }
+
+    @Override
+    public final void a() {
+        rk3 rk3Var = this.H;
+        Drawable drawable = rk3Var.P;
+        if (drawable != null) {
+            Rect bounds = drawable.getBounds();
+            Drawable drawable2 = rk3Var.P;
+            int i = this.F;
+            drawable2.setBounds(i, this.G, bounds.width() + i, bounds.height() + this.G);
         }
-        if (dialog != null) {
-            int i5 = pk3Var.h;
-            int i6 = pk3Var.G;
-            if (i5 != 7 && i5 != 8) {
-                this.g = dialog.pinned;
-            } else {
-                id7[] id7VarArr = ce7.s1(i6).N;
-                if (pk3Var.h == 8) {
-                    c = 1;
-                } else {
-                    c = 0;
+    }
+
+    @Override
+    public final void b() {
+        rk3 rk3Var = this.H;
+        Drawable drawable = rk3Var.P;
+        if (drawable != null) {
+            Rect bounds = drawable.getBounds();
+            int M = (int) (this.y * hl.M(3.0f));
+            int i = bounds.left;
+            this.F = i;
+            int i2 = bounds.top;
+            this.G = i2;
+            rk3Var.P.setBounds(i + M, hl.M(1.0f) + i2, bounds.width() + this.F + M, bounds.height() + hl.M(1.0f) + this.G);
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long j = elapsedRealtime - this.E;
+            if (j > 17) {
+                j = 17;
+            }
+            this.E = elapsedRealtime;
+            boolean z = this.x;
+            float f = this.y;
+            if (!z) {
+                float f2 = (((float) j) / 664.0f) + f;
+                this.y = f2;
+                if (f2 >= 1.0f) {
+                    this.x = true;
+                    this.y = 1.0f;
                 }
-                id7 id7Var = id7VarArr[c];
-                this.g = (id7Var == null || id7Var.j.indexOfKey(dialog.id) < 0) ? false : z;
+            } else {
+                float f3 = f - (((float) j) / 664.0f);
+                this.y = f3;
+                if (f3 <= 0.0f) {
+                    this.x = false;
+                    this.y = 0.0f;
+                }
             }
-            this.h = dialog.isFolder;
-            this.f = ce7.s1(i6).v2(dialog.id);
+            getTextView().invalidate();
         }
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.c, this.m, this.d, this.e, this.l);
-    }
-
-    public nk3(pk3 pk3Var, String str) {
-        super(22, false);
-        HashMap hashMap = pk3Var.Z;
-        Integer num = (Integer) hashMap.get(str);
-        if (num != null) {
-            this.k = num.intValue();
-        } else {
-            int i = pk3Var.X;
-            pk3Var.X = i + 1;
-            this.k = i;
-            hashMap.put(str, Integer.valueOf(i));
-        }
-        this.l = str;
-    }
-
-    public nk3(pk3 pk3Var, TLRPC.User user) {
-        super(23, false);
-        this.n = user;
-        long j = user.id;
-        LongSparseIntArray longSparseIntArray = pk3Var.Y;
-        int i = longSparseIntArray.get(j, -1);
-        if (i >= 0) {
-            this.k = i;
-            return;
-        }
-        int i2 = pk3Var.X;
-        pk3Var.X = i2 + 1;
-        this.k = i2;
-        longSparseIntArray.put(user.id, i2);
-    }
-
-    public nk3(pk3 pk3Var, TLRPC.Chat chat) {
-        super(23, false);
-        this.m = chat;
-        long j = chat.id;
-        LongSparseIntArray longSparseIntArray = pk3Var.Y;
-        int i = longSparseIntArray.get(-j, -1);
-        if (i >= 0) {
-            this.k = i;
-            return;
-        }
-        int i2 = pk3Var.X;
-        pk3Var.X = i2 + 1;
-        this.k = i2;
-        longSparseIntArray.put(-chat.id, i2);
-    }
-
-    public nk3(pk3 pk3Var, TL_chatlists.TL_chatlists_chatlistUpdates tL_chatlists_chatlistUpdates) {
-        super(17, true);
-        this.i = tL_chatlists_chatlistUpdates;
-        int i = pk3Var.X;
-        pk3Var.X = i + 1;
-        this.k = i;
-    }
-
-    public nk3(pk3 pk3Var, TLRPC.RecentMeUrl recentMeUrl) {
-        super(4, true);
-        this.d = recentMeUrl;
-        int i = pk3Var.X;
-        pk3Var.X = i + 1;
-        this.k = i;
-    }
-
-    public nk3(pk3 pk3Var, int i) {
-        super(i, true);
-        this.j = i;
-        if (i == 10) {
-            this.k = 1;
-        } else if (i == 19) {
-            this.k = 5;
-        } else {
-            int i2 = pk3Var.X;
-            pk3Var.X = i2 + 1;
-            this.k = i2;
-        }
-    }
-
-    public nk3(pk3 pk3Var, int i, int i2) {
-        super(5, true);
-        this.j = i;
-        int i3 = pk3Var.X;
-        pk3Var.X = i3 + 1;
-        this.k = i3;
-    }
-
-    public nk3(pk3 pk3Var, TLRPC.TL_contact tL_contact) {
-        super(6, true);
-        LongSparseIntArray longSparseIntArray = pk3Var.Y;
-        this.e = tL_contact;
-        if (tL_contact != null) {
-            int i = longSparseIntArray.get(tL_contact.user_id, -1);
-            if (i > 0) {
-                this.k = i;
-                return;
-            }
-            int i2 = pk3Var.X;
-            pk3Var.X = i2 + 1;
-            this.k = i2;
-            longSparseIntArray.put(tL_contact.user_id, i2);
-            return;
-        }
-        int i3 = pk3Var.X;
-        pk3Var.X = i3 + 1;
-        this.k = i3;
     }
 }

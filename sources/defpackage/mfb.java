@@ -1,3 +1,6 @@
 package defpackage;
-public final class mfb extends p53 {
+
+import android.view.MotionEvent;
+public interface mfb {
+    boolean h(MotionEvent motionEvent);
 }

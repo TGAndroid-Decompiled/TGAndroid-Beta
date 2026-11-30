@@ -74,19 +74,19 @@ public interface az1 {
 
     int j();
 
-    TLRPC.Peer k();
+    TLRPC.Peer l();
+
+    void m0();
 
     void n();
 
     void o(float f);
 
+    void o1();
+
     void p(boolean z);
 
-    void p1();
-
     void s();
-
-    void t0();
 
     void w();
 

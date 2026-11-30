@@ -1,17 +1,22 @@
 package defpackage;
-public final class fsd implements us7 {
-    public static final fsd a = new Object();
 
-    static {
-        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)));
+import java.util.AbstractMap;
+public final class fsd extends drd {
+    public final lsd r;
+
+    public fsd(lsd lsdVar) {
+        super((byte) 4);
+        this.r = lsdVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        tsd tsdVar = this.r.s;
+        return new AbstractMap.SimpleImmutableEntry(tsdVar.c.x.get(i), tsdVar.d.get(i));
+    }
+
+    @Override
+    public final int size() {
+        return this.r.s.d.size();
     }
 }

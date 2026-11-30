@@ -1,16 +1,25 @@
 package defpackage;
-public final class jb6 {
-    public final ki8 a;
-    public final qub b;
-    public final z07 c;
-    public final long d;
-    public final float e;
 
-    public jb6(ki8 ki8Var, qub qubVar, z07 z07Var, long j, float f, boolean z, long j2) {
-        this.a = ki8Var;
-        this.b = qubVar;
-        this.c = z07Var;
-        this.d = j;
-        this.e = f;
+import android.view.View;
+public final class jb6 extends lc3 {
+    public final h88 F;
+
+    public jb6(h88 h88Var) {
+        this.F = h88Var;
+    }
+
+    @Override
+    public final float A(View view) {
+        return 0.5f;
+    }
+
+    @Override
+    public final void M() {
+        this.F.c.invalidate();
+    }
+
+    @Override
+    public final void P(ub9 ub9Var) {
+        this.F.c.invalidate();
     }
 }

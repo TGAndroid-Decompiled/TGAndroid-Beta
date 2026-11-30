@@ -1,71 +1,65 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.media.MediaDescription;
-import android.net.Uri;
-import android.os.Bundle;
-public abstract class pt6 {
-    public static MediaDescription a(MediaDescription.Builder builder) {
-        return builder.build();
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+public final class pt6 implements RequestDelegate {
+    public final byte a;
+    public final qu6 b;
+    public final byte c;
+
+    public pt6(qu6 qu6Var, int i, byte b) {
+        this.a = b;
+        this.b = qu6Var;
+        this.c = i;
     }
 
-    public static MediaDescription.Builder b() {
-        return new MediaDescription.Builder();
-    }
-
-    public static CharSequence c(MediaDescription mediaDescription) {
-        return mediaDescription.getDescription();
-    }
-
-    public static Bundle d(MediaDescription mediaDescription) {
-        return mediaDescription.getExtras();
-    }
-
-    public static Bitmap e(MediaDescription mediaDescription) {
-        return mediaDescription.getIconBitmap();
-    }
-
-    public static Uri f(MediaDescription mediaDescription) {
-        return mediaDescription.getIconUri();
-    }
-
-    public static String g(MediaDescription mediaDescription) {
-        return mediaDescription.getMediaId();
-    }
-
-    public static CharSequence h(MediaDescription mediaDescription) {
-        return mediaDescription.getSubtitle();
-    }
-
-    public static CharSequence i(MediaDescription mediaDescription) {
-        return mediaDescription.getTitle();
-    }
-
-    public static void j(MediaDescription.Builder builder, CharSequence charSequence) {
-        builder.setDescription(charSequence);
-    }
-
-    public static void k(MediaDescription.Builder builder, Bundle bundle) {
-        builder.setExtras(bundle);
-    }
-
-    public static void l(MediaDescription.Builder builder, Bitmap bitmap) {
-        builder.setIconBitmap(bitmap);
-    }
-
-    public static void m(MediaDescription.Builder builder, Uri uri) {
-        builder.setIconUri(uri);
-    }
-
-    public static void n(MediaDescription.Builder builder, String str) {
-        builder.setMediaId(str);
-    }
-
-    public static void o(MediaDescription.Builder builder, CharSequence charSequence) {
-        builder.setSubtitle(charSequence);
-    }
-
-    public static void p(MediaDescription.Builder builder, CharSequence charSequence) {
-        builder.setTitle(charSequence);
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        ArrayList<TLRPC.Document> arrayList = null;
+        switch (this.a) {
+            case 0:
+                qu6 qu6Var = this.b;
+                Long[] lArr = qu6Var.G0;
+                Long valueOf = Long.valueOf(System.currentTimeMillis() / 1000);
+                byte b = this.c;
+                lArr[b] = valueOf;
+                if (tLObject instanceof TL_account.TL_emojiStatusesNotModified) {
+                    qu6Var.I0[b] = false;
+                    return;
+                } else if (tLObject instanceof TL_account.TL_emojiStatuses) {
+                    TL_account.TL_emojiStatuses tL_emojiStatuses = (TL_account.TL_emojiStatuses) tLObject;
+                    qu6Var.E0[b] = tL_emojiStatuses.hash;
+                    qu6Var.F0[b] = tL_emojiStatuses.statuses;
+                    qu6Var.getMessagesStorage().a.c(new uc4(qu6Var, b, tL_emojiStatuses, (byte) 7));
+                    hl.d3(new pr6(qu6Var, (byte) 2));
+                    return;
+                } else {
+                    return;
+                }
+            case 1:
+                if (tLObject instanceof TLRPC.TL_messages_savedGifs) {
+                    arrayList = ((TLRPC.TL_messages_savedGifs) tLObject).gifs;
+                }
+                this.b.A1(this.c, arrayList, true, 0, true);
+                return;
+            default:
+                byte b2 = this.c;
+                if (b2 != 3 && b2 != 7) {
+                    if (b2 == 2) {
+                        if (tLObject instanceof TLRPC.TL_messages_favedStickers) {
+                            arrayList = ((TLRPC.TL_messages_favedStickers) tLObject).stickers;
+                        }
+                    } else if (tLObject instanceof TLRPC.TL_messages_recentStickers) {
+                        arrayList = ((TLRPC.TL_messages_recentStickers) tLObject).stickers;
+                    }
+                } else if (tLObject instanceof TLRPC.TL_messages_stickers) {
+                    arrayList = ((TLRPC.TL_messages_stickers) tLObject).stickers;
+                }
+                this.b.A1(b2, arrayList, false, 0, true);
+                return;
+        }
     }
 }

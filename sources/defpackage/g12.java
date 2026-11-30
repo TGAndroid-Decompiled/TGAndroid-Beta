@@ -1,5 +1,5 @@
 package defpackage;
-public final class g12 implements ipa {
+public final class g12 implements qqa {
     public final s12 a;
 
     public g12(s12 s12Var) {

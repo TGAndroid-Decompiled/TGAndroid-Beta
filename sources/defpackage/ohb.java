@@ -1,25 +1,28 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public interface ohb {
-    boolean a();
+import java.io.IOException;
+public abstract class ohb extends Exception {
+    public final String a;
 
-    void d(TextWatcher textWatcher);
+    public ohb(String str, String str2) {
+        super(str, null);
+        this.a = str2;
+    }
 
-    EditTextBoldCursor getEditField();
+    @Override
+    public final String toString() {
+        String str;
+        String str2 = this.a;
+        if (str2 != null) {
+            str = b00.i("; request-id: ", str2);
+        } else {
+            str = "";
+        }
+        return b00.k(new StringBuilder(), super.toString(), str);
+    }
 
-    float getEditFieldBottomOffset();
-
-    Editable getEditText();
-
-    CharSequence getFieldText();
-
-    e getParentFragment();
-
-    int getVisibility();
-
-    void setFieldText(CharSequence charSequence);
+    public ohb(String str, String str2, IOException iOException) {
+        super(str, iOException);
+        this.a = str2;
+    }
 }

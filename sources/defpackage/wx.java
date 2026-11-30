@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.ConnectionsManager;
-public final class wx implements hqa {
+public final class wx implements pra {
     public final byte a = 2;
     public final long b;
     public final int c;
@@ -40,11 +40,11 @@ public final class wx implements hqa {
         switch (this.a) {
             case 0:
                 StringBuilder sb = new StringBuilder("AtomSizeTooSmall{type=");
-                sb.append(xec.f0(this.c));
+                sb.append(egc.f0(this.c));
                 sb.append(", size=");
                 sb.append(this.b);
                 sb.append(", minHeaderSize=");
-                return ck9.l(sb, this.d, "}");
+                return jl9.k(sb, this.d, "}");
             default:
                 return super.toString();
         }

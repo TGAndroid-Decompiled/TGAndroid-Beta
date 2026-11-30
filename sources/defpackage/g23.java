@@ -1,37 +1,97 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
 import android.text.SpannableStringBuilder;
-import android.view.View;
-public final class g23 extends sac {
-    public static final int b = 0;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+public final class g23 implements RequestDelegate {
+    public final byte a;
+    public final i23 b;
+    public final d51 c;
 
-    static {
-        sac.h(new sac());
+    public g23(i23 i23Var, d51 d51Var, byte b) {
+        this.a = b;
+        this.b = i23Var;
+        this.c = d51Var;
     }
 
     @Override
-    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
-        rnb rnbVar = (rnb) view;
-        rnbVar.c(tacVar.m, tacVar.o, !tacVar.j);
-        fsa fsaVar = rnbVar.a;
-        if (tacVar.m instanceof SpannableStringBuilder) {
-            fsaVar.setTextSize(1, 13.0f);
-            fsaVar.setTranslationY(gl.M(2.0f));
-            fsaVar.setTypeface(gl.o1("fonts/rmono.ttf"));
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final d51 d51Var = this.c;
+        final i23 i23Var = this.b;
+        switch (b) {
+            case 0:
+                hl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        d51 d51Var2 = d51Var;
+                        i23 i23Var2 = i23Var;
+                        switch (b2) {
+                            case 0:
+                                d51Var2.setLoading(false);
+                                if (tLObject2 != null && (tLObject2 instanceof TL_phone.groupCallStreamRtmpUrl)) {
+                                    TL_phone.groupCallStreamRtmpUrl groupcallstreamrtmpurl = (TL_phone.groupCallStreamRtmpUrl) tLObject2;
+                                    i23Var2.W1 = groupcallstreamrtmpurl.url;
+                                    i23Var2.X1 = groupcallstreamrtmpurl.key;
+                                    i23Var2.Y1 = new SpannableStringBuilder(i23Var2.X1);
+                                    i23Var2.Z1.O(true);
+                                    return;
+                                }
+                                return;
+                            default:
+                                d51Var2.setLoading(false);
+                                if (tLObject2 instanceof TL_phone.groupCallStreamRtmpUrl) {
+                                    TL_phone.groupCallStreamRtmpUrl groupcallstreamrtmpurl2 = (TL_phone.groupCallStreamRtmpUrl) tLObject2;
+                                    i23Var2.W1 = groupcallstreamrtmpurl2.url;
+                                    i23Var2.X1 = groupcallstreamrtmpurl2.key;
+                                    i23Var2.Y1 = new SpannableStringBuilder(i23Var2.X1);
+                                    i23Var2.Z1.O(true);
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                hl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        d51 d51Var2 = d51Var;
+                        i23 i23Var2 = i23Var;
+                        switch (b2) {
+                            case 0:
+                                d51Var2.setLoading(false);
+                                if (tLObject2 != null && (tLObject2 instanceof TL_phone.groupCallStreamRtmpUrl)) {
+                                    TL_phone.groupCallStreamRtmpUrl groupcallstreamrtmpurl = (TL_phone.groupCallStreamRtmpUrl) tLObject2;
+                                    i23Var2.W1 = groupcallstreamrtmpurl.url;
+                                    i23Var2.X1 = groupcallstreamrtmpurl.key;
+                                    i23Var2.Y1 = new SpannableStringBuilder(i23Var2.X1);
+                                    i23Var2.Z1.O(true);
+                                    return;
+                                }
+                                return;
+                            default:
+                                d51Var2.setLoading(false);
+                                if (tLObject2 instanceof TL_phone.groupCallStreamRtmpUrl) {
+                                    TL_phone.groupCallStreamRtmpUrl groupcallstreamrtmpurl2 = (TL_phone.groupCallStreamRtmpUrl) tLObject2;
+                                    i23Var2.W1 = groupcallstreamrtmpurl2.url;
+                                    i23Var2.X1 = groupcallstreamrtmpurl2.key;
+                                    i23Var2.Y1 = new SpannableStringBuilder(i23Var2.X1);
+                                    i23Var2.Z1.O(true);
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
         }
-    }
-
-    @Override
-    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
-        rnb rnbVar = new rnb(kqbVar, context, true);
-        nrb.h(pqb.d6, kqbVar, rnbVar);
-        Drawable mutate = context.getDrawable(2131232111).mutate();
-        nrb.x(rnbVar, mutate, pqb.L6, kqbVar, PorterDuff.Mode.MULTIPLY);
-        rnbVar.setImage(mutate);
-        rnbVar.setImageClickListener(new ub1(this, context, rnbVar));
-        return rnbVar;
     }
 }

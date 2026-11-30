@@ -1,5 +1,5 @@
 package defpackage;
-public abstract class qg0 implements ln6 {
+public abstract class qg0 implements no6 {
     public final long a;
     public final long b;
     public long c;
@@ -15,7 +15,7 @@ public abstract class qg0 implements ln6 {
         if (j >= this.a && j <= this.b) {
             return;
         }
-        kr5.n();
+        d85.m();
     }
 
     @Override

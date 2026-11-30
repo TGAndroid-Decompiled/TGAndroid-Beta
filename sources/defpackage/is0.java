@@ -1,5 +1,5 @@
 package defpackage;
-public final class is0 extends jpa {
+public final class is0 extends rqa {
     @Override
     public final boolean O() {
         return false;

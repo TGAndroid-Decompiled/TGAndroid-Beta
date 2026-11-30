@@ -1,21 +1,34 @@
 package defpackage;
 
-import java.io.Serializable;
-public enum ew5 {
-    VOID(Void.class, null),
-    INT(Integer.class, 0),
-    LONG(Long.class, 0L),
-    FLOAT(Float.class, Float.valueOf(0.0f)),
-    DOUBLE(Double.class, Double.valueOf(0.0d)),
-    BOOLEAN(Boolean.class, Boolean.FALSE),
-    STRING(String.class, ""),
-    BYTE_STRING(o51.class, o51.c),
-    ENUM(Integer.class, null),
-    MESSAGE(Object.class, null);
-    
-    public final Class a;
+import android.graphics.Path;
+import android.view.View;
+public final class ew5 implements ngc {
+    public final byte a;
+    public final float b;
+    public final float c;
+    public final View d;
 
-    ew5(Class cls, Serializable serializable) {
-        this.a = cls;
+    public ew5(View view, float f, float f2, byte b) {
+        this.a = b;
+        this.d = view;
+        this.b = f;
+        this.c = f2;
+    }
+
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        float f = this.c;
+        float f2 = this.b;
+        View view = this.d;
+        switch (b) {
+            case 0:
+                ((fw5) view).a(f2, f, (Path) obj);
+                return;
+            default:
+                Boolean bool = (Boolean) obj;
+                ((cna) view).n(f2, f);
+                return;
+        }
     }
 }

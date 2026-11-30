@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.TwoStepVerificationActivity;
-public final class ri1 implements s9c {
+public final class ri1 implements zac {
     public final byte a;
     public final kj1 b;
     public final TwoStepVerificationActivity c;
@@ -14,7 +14,7 @@ public final class ri1 implements s9c {
     }
 
     @Override
-    public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
+    public final void g(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
         byte b = this.a;
         TwoStepVerificationActivity twoStepVerificationActivity = this.c;
         kj1 kj1Var = this.b;

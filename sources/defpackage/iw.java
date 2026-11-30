@@ -9,7 +9,7 @@ public final class iw extends n22 {
         this.d0 = true;
         setOffsetY(View.MeasureSpec.getSize(i2) * 0.4f);
         this.d0 = false;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i2) - gl.M(56.0f)) - gl.m, 1073741824));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i2) - hl.M(56.0f)) - hl.m, 1073741824));
     }
 
     @Override

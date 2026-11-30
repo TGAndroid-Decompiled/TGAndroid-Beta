@@ -1,11 +1,13 @@
 package defpackage;
+public final class d46 extends uk4 {
+    @Override
+    public final void b() {
+        setVisibility(8);
+    }
 
-import android.app.Activity;
-public final class d46 {
-    public final Activity a;
-
-    public d46(Activity activity) {
-        vye.i(activity, "Activity must not be null");
-        this.a = activity;
+    @Override
+    public final void c(boolean z) {
+        setVisibility(0);
+        super.c(z);
     }
 }

@@ -1,232 +1,195 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import java.util.HashSet;
-import java.util.Iterator;
-import org.telegram.messenger.ImageReceiver;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-public final class zfc extends Drawable implements dm, yx, ap7 {
-    public final l25 a;
-    public final byte b;
-    public float c;
-    public final boolean d;
-    public ImageReceiver e;
-    public final HashSet f;
-    public final vl h;
-    public final yfc n;
-    public final ImageReceiver r;
+import org.telegram.ui.UsersSelectActivity;
+public final class zfc extends z99 {
+    public final Context c;
+    public final jz9 f;
+    public Runnable h;
+    public boolean n;
     public final int s;
-    public boolean w;
-    public final TLRPC.TL_videoSizeStickerMarkup x;
+    public final UsersSelectActivity w;
+    public ArrayList d = new ArrayList();
+    public ArrayList e = new ArrayList();
+    public final ArrayList r = new ArrayList();
 
-    public zfc(TLRPC.VideoSize videoSize, boolean z, int i) {
-        int i2;
-        int i3;
-        int i4;
-        l25 l25Var = new l25();
-        this.a = l25Var;
-        this.f = new HashSet();
-        this.r = new ImageReceiver(null);
-        this.s = pdc.t0;
-        this.b = i;
-        this.d = z;
-        int o = en2.o(videoSize.background_colors.get(0).intValue(), 255);
-        if (videoSize.background_colors.size() > 1) {
-            i2 = en2.o(videoSize.background_colors.get(1).intValue(), 255);
+    public zfc(UsersSelectActivity usersSelectActivity, Context context) {
+        boolean z;
+        boolean z2;
+        this.w = usersSelectActivity;
+        this.c = context;
+        if (usersSelectActivity.G) {
+            this.s = 0;
         } else {
-            i2 = 0;
-        }
-        if (videoSize.background_colors.size() > 2) {
-            i3 = en2.o(videoSize.background_colors.get(2).intValue(), 255);
-        } else {
-            i3 = 0;
-        }
-        l25Var.d(o, i2, i3, videoSize.background_colors.size() > 3 ? en2.o(videoSize.background_colors.get(3).intValue(), 255) : 0);
-        if (videoSize instanceof TLRPC.TL_videoSizeEmojiMarkup) {
-            TLRPC.TL_videoSizeEmojiMarkup tL_videoSizeEmojiMarkup = (TLRPC.TL_videoSizeEmojiMarkup) videoSize;
-            if (i == 1 && z) {
-                i4 = 7;
-            } else if (i == 2) {
-                i4 = 15;
+            byte b = usersSelectActivity.y;
+            if (b == 2) {
+                this.s = (!usersSelectActivity.J ? 1 : 0) + 5;
+            } else if (b == 0) {
+                if (usersSelectActivity.K) {
+                    this.s = 7;
+                } else {
+                    this.s = 5;
+                }
             } else {
-                i4 = 8;
-            }
-            vl vlVar = new vl(i4, pdc.t0, tL_videoSizeEmojiMarkup.emoji_id);
-            this.h = vlVar;
-            vlVar.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        } else if (videoSize instanceof TLRPC.TL_videoSizeStickerMarkup) {
-            this.x = (TLRPC.TL_videoSizeStickerMarkup) videoSize;
-            yfc yfcVar = new yfc(this);
-            this.n = yfcVar;
-            yfcVar.K0 = true;
-            if (i == 1) {
-                yfcVar.N(2);
-            }
-            d();
-        }
-    }
-
-    @Override
-    public final void b(ImageReceiver imageReceiver) {
-        HashSet hashSet = this.f;
-        hashSet.remove(imageReceiver);
-        if (hashSet.isEmpty()) {
-            vl vlVar = this.h;
-            if (vlVar != null) {
-                vlVar.n(this);
-            }
-            yfc yfcVar = this.n;
-            if (yfcVar != null) {
-                yfcVar.K();
-            }
-            ImageReceiver imageReceiver2 = this.r;
-            if (imageReceiver2 != null) {
-                imageReceiver2.K();
+                this.s = 0;
             }
         }
-        if (this.x != null) {
-            ep7.f(this.s).n(this, ep7.B0);
-        }
-    }
-
-    @Override
-    public final void c(ImageReceiver imageReceiver) {
-        if (imageReceiver != null) {
-            this.c = imageReceiver.X0[0];
-            HashSet hashSet = this.f;
-            if (hashSet.isEmpty()) {
-                vl vlVar = this.h;
-                if (vlVar != null) {
-                    vlVar.a(this);
-                }
-                yfc yfcVar = this.n;
-                if (yfcVar != null) {
-                    yfcVar.I();
-                }
-                ImageReceiver imageReceiver2 = this.r;
-                if (imageReceiver2 != null) {
-                    imageReceiver2.I();
-                }
-            }
-            hashSet.add(imageReceiver);
-            if (this.x != null) {
-                ep7.f(this.s).b(this, ep7.B0);
-            }
-        }
-    }
-
-    public final void d() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zfc.d():void");
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ep7.B0 && !this.w) {
-            d();
-        }
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        ImageReceiver imageReceiver;
-        l25 l25Var = this.a;
-        l25Var.b(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom);
-        Paint paint = l25Var.c;
-        if (this.e != null) {
-            this.c = imageReceiver.X0[0];
-        }
-        float f = this.c;
-        if (f == 0.0f) {
-            canvas.drawRect(getBounds(), paint);
+        byte b2 = usersSelectActivity.y;
+        if (b2 == 2 && !usersSelectActivity.I) {
+            z = false;
         } else {
-            canvas.drawRoundRect(l25Var.h, f, f, paint);
+            z = true;
         }
-        int centerX = getBounds().centerX();
-        int centerY = getBounds().centerY();
-        int width = ((int) (getBounds().width() * 0.7f)) >> 1;
-        vl vlVar = this.h;
-        if (vlVar != null) {
-            ml mlVar = vlVar.k;
-            if (mlVar != null) {
-                mlVar.q0((int) ((width << 1) * 0.13f));
-            }
-            vlVar.setBounds(centerX - width, centerY - width, centerX + width, centerY + width);
-            vlVar.draw(canvas);
+        if (b2 != 2) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        yfc yfcVar = this.n;
-        if (yfcVar != null) {
-            float f2 = width << 1;
-            yfcVar.q0((int) (0.13f * f2));
-            yfcVar.i0(centerX - width, centerY - width, f2, f2);
-            yfcVar.h(canvas, null);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        TLRPC.TL_videoSizeStickerMarkup tL_videoSizeStickerMarkup;
-        if (this != obj) {
-            if (obj != null && zfc.class == obj.getClass()) {
-                zfc zfcVar = (zfc) obj;
-                vl vlVar = zfcVar.h;
-                if (this.b == zfcVar.b) {
-                    l25 l25Var = this.a;
-                    int i = l25Var.d;
-                    l25 l25Var2 = zfcVar.a;
-                    if (i == l25Var2.d && l25Var.e == l25Var2.e && l25Var.f == l25Var2.f && l25Var.g == l25Var2.g) {
-                        vl vlVar2 = this.h;
-                        if (vlVar2 != null && vlVar != null) {
-                            if (vlVar2.h() == vlVar.h()) {
-                                return true;
-                            }
-                            return false;
+        ArrayList arrayList = usersSelectActivity.getMessagesController().y;
+        int size = arrayList.size();
+        int i = 0;
+        boolean z3 = false;
+        while (i < size) {
+            TLRPC.Dialog dialog = (TLRPC.Dialog) arrayList.get(i);
+            if (!ig3.B(dialog.id)) {
+                if (ig3.D(dialog.id)) {
+                    TLRPC.User X1 = usersSelectActivity.getMessagesController().X1(Long.valueOf(dialog.id));
+                    if (X1 != null && ((usersSelectActivity.H || !jfc.D(X1)) && (!X1.bot || z))) {
+                        this.r.add(X1);
+                        if (jfc.D(X1)) {
+                            z3 = true;
                         }
-                        TLRPC.TL_videoSizeStickerMarkup tL_videoSizeStickerMarkup2 = this.x;
-                        if (tL_videoSizeStickerMarkup2 != null && (tL_videoSizeStickerMarkup = zfcVar.x) != null && tL_videoSizeStickerMarkup2.stickerset.id == tL_videoSizeStickerMarkup.stickerset.id && tL_videoSizeStickerMarkup2.sticker_id == tL_videoSizeStickerMarkup.sticker_id) {
-                            return true;
-                        }
-                        return false;
                     }
-                    return false;
+                } else {
+                    TLRPC.Chat M0 = usersSelectActivity.getMessagesController().M0(Long.valueOf(-dialog.id));
+                    if (z2 && M0 != null) {
+                        this.r.add(M0);
+                    }
                 }
-                return false;
             }
-            return false;
+            i++;
+            z3 = z3;
         }
-        return true;
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void invalidate() {
-        Iterator it = this.f.iterator();
-        while (it.hasNext()) {
-            ((ImageReceiver) it.next()).invalidate();
+        if (!z3 && usersSelectActivity.H) {
+            this.r.add(0, usersSelectActivity.getMessagesController().X1(Long.valueOf(usersSelectActivity.getUserConfig().n)));
         }
+        jz9 jz9Var = new jz9(false);
+        this.f = jz9Var;
+        jz9Var.p = false;
+        jz9Var.a = new dxb(this, (byte) 7);
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.a.c.setAlpha(i);
-        vl vlVar = this.h;
-        if (vlVar != null) {
-            vlVar.setAlpha(i);
+    public final void A(ub9 ub9Var) {
+        View view = ub9Var.a;
+        if (view instanceof df5) {
+            ((df5) view).a.getImageReceiver().c();
         }
     }
 
     @Override
-    public final void a(m49 m49Var) {
+    public final boolean D(ub9 ub9Var) {
+        if (ub9Var.f == 1) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final String F(int i) {
+        return null;
+    }
+
+    @Override
+    public final void G(ra9 ra9Var, float f, int[] iArr) {
+        iArr[0] = (int) (b() * f);
+        iArr[1] = 0;
+    }
+
+    public final void L(String str) {
+        boolean z;
+        boolean z2;
+        if (this.h != null) {
+            Utilities.g.a(this.h);
+            this.h = null;
+        }
+        UsersSelectActivity usersSelectActivity = this.w;
+        byte b = usersSelectActivity.y;
+        if (b == 2 && !usersSelectActivity.I) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (b != 2) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (str == null) {
+            this.d.clear();
+            this.e.clear();
+            this.f.f(null, null);
+            this.f.g(null, true, false, false, false, 0L, false, 0, 0);
+            f();
+            return;
+        }
+        gp3 gp3Var = Utilities.g;
+        yfc yfcVar = new yfc(this, str, z2, z, (byte) 0);
+        this.h = yfcVar;
+        gp3Var.d(yfcVar, 300L);
+    }
+
+    @Override
+    public final int b() {
+        if (this.n) {
+            int size = this.d.size();
+            jz9 jz9Var = this.f;
+            return jz9Var.e.size() + jz9Var.d.size() + size;
+        }
+        UsersSelectActivity usersSelectActivity = this.w;
+        int i = 0;
+        if (!usersSelectActivity.G) {
+            byte b = usersSelectActivity.y;
+            if (b == 2) {
+                i = (!usersSelectActivity.J ? 1 : 0) + 3;
+            } else if (b == 0) {
+                i = usersSelectActivity.K ? 7 : 5;
+            }
+        }
+        return this.r.size() + i;
+    }
+
+    @Override
+    public final int d(int i) {
+        byte b;
+        if (!this.n) {
+            UsersSelectActivity usersSelectActivity = this.w;
+            if (!usersSelectActivity.G ? !((b = usersSelectActivity.y) != 2 ? b != 0 || (!usersSelectActivity.K ? !(i == 0 || i == 4) : !(i == 0 || i == 6)) : i != 0 && i != (!usersSelectActivity.J ? 1 : 0) + 4) : i == 0) {
+                return 2;
+            }
+        }
+        return 1;
+    }
+
+    @Override
+    public final void t(defpackage.ub9 r19, int r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zfc.t(ub9, int):void");
+    }
+
+    @Override
+    public final ub9 x(ViewGroup viewGroup, int i) {
+        View df5Var;
+        Context context = this.c;
+        if (i != 1) {
+            df5Var = new p75(context, null);
+        } else {
+            df5Var = new df5(context, 1, 0, true);
+        }
+        return new ub9(df5Var);
     }
 }

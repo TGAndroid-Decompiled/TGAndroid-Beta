@@ -1,28 +1,42 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class hh9 extends sac {
-    public static final int b = 0;
+import java.util.concurrent.atomic.AtomicReferenceArray;
+public final class hh9 {
+    private volatile AtomicReferenceArray<Object> array;
 
-    static {
-        sac.h(new sac());
+    public hh9(int i) {
+        this.array = new AtomicReferenceArray<>(i);
     }
 
-    @Override
-    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
-        ((ih9) view).h((mk0) tacVar.H, (rk9) tacVar.I);
+    public final int a() {
+        return this.array.length();
     }
 
-    @Override
-    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
-        ih9 ih9Var = new ih9(i, kqbVar, context);
-        ih9Var.setBackground(new dj9(pqb.v0(pqb.d6, kqbVar)));
-        return ih9Var;
+    public final Object b(int i) {
+        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
+        if (i < atomicReferenceArray.length()) {
+            return atomicReferenceArray.get(i);
+        }
+        return null;
     }
 
-    @Override
-    public final boolean f() {
-        return false;
+    public final void c(int i, cy2 cy2Var) {
+        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
+        int length = atomicReferenceArray.length();
+        if (i < length) {
+            atomicReferenceArray.set(i, cy2Var);
+            return;
+        }
+        int i2 = i + 1;
+        int i3 = length << 1;
+        if (i2 < i3) {
+            i2 = i3;
+        }
+        AtomicReferenceArray<Object> atomicReferenceArray2 = new AtomicReferenceArray<>(i2);
+        for (int i4 = 0; i4 < length; i4++) {
+            atomicReferenceArray2.set(i4, atomicReferenceArray.get(i4));
+        }
+        atomicReferenceArray2.set(i, cy2Var);
+        this.array = atomicReferenceArray2;
     }
 }

@@ -44,7 +44,7 @@ public final class sz1 {
                 e eVar = this.a;
                 TLRPC.Chat chat = this.b;
                 if (i == -1 && chat != null) {
-                    ce7 messagesController = eVar.getMessagesController();
+                    ef7 messagesController = eVar.getMessagesController();
                     long j = chat.id;
                     i = messagesController.Y3.getInt("chatPendingRequests" + j, 0);
                     this.l = i;
@@ -59,7 +59,7 @@ public final class sz1 {
             }
             rz1 rz1Var = this.m;
             if (rz1Var != null) {
-                rz1Var.g(z, z2);
+                rz1Var.e(z, z2);
             }
         }
     }
@@ -69,7 +69,7 @@ public final class sz1 {
             e eVar = this.a;
             FrameLayout frameLayout = new FrameLayout(eVar.getParentActivity());
             this.d = frameLayout;
-            frameLayout.setBackground(pqb.L0(false));
+            frameLayout.setBackground(xrb.L0(false));
             this.d.setOnClickListener(new View.OnClickListener(this) {
                 public final sz1 b;
 
@@ -102,37 +102,37 @@ public final class sz1 {
             LinearLayout linearLayout = new LinearLayout(eVar.getParentActivity());
             this.f = linearLayout;
             linearLayout.setOrientation(0);
-            this.d.addView(this.f, que.d(-1, -1.0f, 48, 0.0f, 0.0f, 100.0f, 0.0f));
+            this.d.addView(this.f, rwe.d(-1, -1.0f, 48, 0.0f, 0.0f, 100.0f, 0.0f));
             pz1 pz1Var = new pz1((byte) 0, eVar.getParentActivity(), false);
             this.e = pz1Var;
-            pz1Var.setAvatarsTextSize(gl.M(18.0f));
+            pz1Var.setAvatarsTextSize(hl.M(18.0f));
             ic0 ic0Var = this.e.a;
             for (int i = 0; i < ic0Var.c.length; i++) {
                 ic0Var.j(0, 0, null);
             }
-            this.f.addView(this.e, que.d(-2, -1.0f, 48, 8.0f, 0.0f, 10.0f, 0.0f));
+            this.f.addView(this.e, rwe.d(-2, -1.0f, 48, 8.0f, 0.0f, 10.0f, 0.0f));
             TextView textView = new TextView(eVar.getParentActivity());
             this.g = textView;
             textView.setEllipsize(TextUtils.TruncateAt.END);
             this.g.setGravity(16);
             this.g.setSingleLine();
             this.g.setText((CharSequence) null);
-            nrb.X(this.g, pqb.We, eVar.getResourceProvider());
-            this.g.setTypeface(gl.o());
-            this.f.addView(this.g, que.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
+            vsb.X(this.g, xrb.We, eVar.getResourceProvider());
+            this.g.setTypeface(hl.o());
+            this.f.addView(this.g, rwe.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
             this.h = new ImageView(eVar.getParentActivity());
-            int i2 = pqb.x7;
+            int i2 = xrb.x7;
             int themedColor = eVar.getThemedColor(i2);
-            hf0 f0 = pqb.f0(436207615 & themedColor, 1, gl.M(14.0f));
+            hf0 f0 = xrb.f0(436207615 & themedColor, 1, hl.M(14.0f));
             int i3 = themedColor >>> 24;
             ImageView imageView = this.h;
             if (i3 == 255) {
-                nrb.R(imageView, f0, null, nrb.g(i2, 25), eVar.getResourceProvider());
+                vsb.R(imageView, f0, null, vsb.g(i2, 25), eVar.getResourceProvider());
             } else {
                 imageView.setBackground(f0);
             }
-            nrb.s(this.h, pqb.Ue, eVar.getResourceProvider(), PorterDuff.Mode.MULTIPLY);
-            this.h.setContentDescription(sc6.M0(2131751998, null));
+            vsb.s(this.h, xrb.Ue, eVar.getResourceProvider(), PorterDuff.Mode.MULTIPLY);
+            this.h.setContentDescription(xd6.M0(2131751998, null));
             this.h.setImageResource(2131231990);
             this.h.setScaleType(ImageView.ScaleType.CENTER);
             this.h.setOnClickListener(new View.OnClickListener(this) {
@@ -164,7 +164,7 @@ public final class sz1 {
                     }
                 }
             });
-            this.d.addView(this.h, que.d(36, -1.0f, 53, 0.0f, 0.0f, 4.0f, 0.0f));
+            this.d.addView(this.h, rwe.d(36, -1.0f, 53, 0.0f, 0.0f, 4.0f, 0.0f));
             TLRPC.ChatFull chatFull = this.j;
             if (chatFull != null) {
                 c(chatFull.requests_pending, chatFull.recent_requesters, false);
@@ -186,7 +186,7 @@ public final class sz1 {
                 this.k = 0;
             } else if (this.k != i) {
                 this.k = i;
-                this.g.setText(sc6.G(i, "JoinUsersRequests", new Object[0]));
+                this.g.setText(xd6.G(i, "JoinUsersRequests", new Object[0]));
                 a(true, z);
                 if (list != null && !list.isEmpty()) {
                     int min = Math.min(3, list.size());

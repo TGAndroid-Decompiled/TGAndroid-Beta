@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class zt1 implements lg7 {
+public final class zt1 implements oh7 {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -24,18 +24,18 @@ public final class zt1 implements lg7 {
                 cv1 cv1Var = ((mu1) obj2).a;
                 if (i > 0 && cv1Var.getParentActivity() != null && cv1Var.fragmentView != null) {
                     e31 b0 = e31.b0(cv1Var);
-                    if (y57.J3(document)) {
+                    if (a77.J3(document)) {
                         d31Var = d31.H;
                     } else {
                         d31Var = d31.J;
                     }
-                    b0.m(d31Var, i, 0, 0, cv1Var.Ca).j();
+                    b0.m(d31Var, i, 0, 0, cv1Var.Da).j();
                     return;
                 }
                 return;
             default:
                 ((int[]) obj2)[0] = i;
-                ((qc2) obj).run();
+                ((rc2) obj).run();
                 return;
         }
     }

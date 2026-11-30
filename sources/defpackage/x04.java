@@ -1,34 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class x04 extends FrameLayout {
-    public final x24 a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class x04 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final a34 c;
 
-    public x04(x24 x24Var, Context context) {
-        super(context);
-        this.a = x24Var;
+    public x04(a34 a34Var, boolean z, byte b) {
+        this.a = b;
+        this.c = a34Var;
+        this.b = z;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        x24 x24Var = this.a;
-        c14 c14Var = x24Var.J;
-        xz3 xz3Var = x24Var.W;
-        k14 k14Var = x24Var.Q;
-        if (view != k14Var && view != xz3Var) {
-            return super.drawChild(canvas, view, j);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        a34 a34Var = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    a34Var.y.setVisibility(4);
+                    return;
+                }
+                return;
+            default:
+                if (!z) {
+                    a34Var.E.setVisibility(4);
+                    return;
+                }
+                return;
         }
-        canvas.save();
-        float y = c14Var.getY() + c14Var.getMeasuredHeight() + 1.0f;
-        if (view == k14Var && xz3Var != null) {
-            y = Math.max(y, xz3Var.getY() + xz3Var.getMeasuredHeight() + 1.0f);
-        }
-        canvas.clipRect(0.0f, y - (gl.M(16.0f) * x24Var.b.e), getMeasuredWidth(), getMeasuredHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
     }
 }

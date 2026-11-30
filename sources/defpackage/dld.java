@@ -1,18 +1,14 @@
 package defpackage;
-public abstract class dld {
-    public static final Object a = new Object();
-    public static int b;
-    public static boolean c;
 
-    public static void a() {
-        synchronized (a) {
-            if (c) {
-                return;
-            }
-            c = true;
-            Thread thread = new Thread(new bva((byte) 21), "widget-engine-memory");
-            thread.setDaemon(true);
-            thread.start();
-        }
+import android.os.Looper;
+public final class dld {
+    public static final rg6 c = new rg6("MediaRouterOPTListener", null);
+    public final end a;
+    public final qc9 b;
+
+    public dld(end endVar) {
+        r0f.h(endVar);
+        this.a = endVar;
+        this.b = new qc9(Looper.getMainLooper(), (byte) 3);
     }
 }

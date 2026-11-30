@@ -1,13 +1,34 @@
 package defpackage;
 public abstract class a5f {
-    public static byte a(long j) {
-        boolean z;
-        if ((j >> 8) == 0) {
-            z = true;
-        } else {
-            z = false;
+    public static boolean a(String str) {
+        if (str == null || str.length() == 0) {
+            return false;
         }
-        yye.d(j, "out of range: %s", z);
-        return (byte) j;
+        int length = str.length();
+        for (int i = 0; i < length; i++) {
+            char charAt = str.charAt(i);
+            if (charAt != '\t' && charAt != ' ' && charAt != '\"' && charAt != ',' && charAt != '/' && charAt != '{' && charAt != '}' && charAt != '(' && charAt != ')') {
+                switch (charAt) {
+                    case ':':
+                    case ';':
+                    case '<':
+                    case '=':
+                    case '>':
+                    case '?':
+                    case '@':
+                        break;
+                    default:
+                        switch (charAt) {
+                            case '[':
+                            case '\\':
+                            case ']':
+                                break;
+                            default:
+                        }
+                }
+            }
+            return false;
+        }
+        return true;
     }
 }

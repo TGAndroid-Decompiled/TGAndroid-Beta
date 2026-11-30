@@ -1,110 +1,125 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Point;
-import android.view.View;
-public final class eb8 extends jpa {
-    public int g0;
-    public boolean h0;
-    public int i0;
-    public final jb8 j0;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class eb8 extends de0 {
+    public final Paint H;
+    public long I;
+    public Drawable J;
+    public Drawable K;
+    public final ib8 L;
 
-    public eb8(jb8 jb8Var, Context context) {
-        super(context, null);
-        this.j0 = jb8Var;
+    public eb8(ib8 ib8Var, Context context) {
+        super(context);
+        this.L = ib8Var;
+        this.H = new Paint(1);
     }
 
     @Override
-    public final void onLayout(boolean r11, int r12, int r13, int r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eb8.onLayout(boolean, int, int, int, int):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        su3 su3Var;
-        int size = View.MeasureSpec.getSize(i2);
-        int size2 = View.MeasureSpec.getSize(i);
-        boolean P1 = gl.P1();
-        jb8 jb8Var = this.j0;
-        if (P1) {
-            jb8Var.h0 = (byte) 4;
+    public final void onDraw(Canvas canvas) {
+        ImageReceiver imageReceiver;
+        uq6 uq6Var;
+        Drawable drawable;
+        float floatValue;
+        wl wlVar = this.e;
+        if (wlVar != null) {
+            imageReceiver = wlVar.k;
         } else {
-            Point point = gl.q;
-            if (point.x > point.y) {
-                jb8Var.h0 = (byte) 4;
+            imageReceiver = this.a;
+        }
+        if (imageReceiver != null) {
+            if (this.c != -1 && this.d != -1) {
+                int height = getHeight();
+                int i = this.d;
+                imageReceiver.i0((getWidth() - this.c) / 2, (height - i) / 2, this.c, i);
+                int height2 = getHeight();
+                int i2 = this.d;
+                this.b.i0((getWidth() - this.c) / 2, (height2 - i2) / 2, this.c, i2);
             } else {
-                jb8Var.h0 = (byte) 3;
+                imageReceiver.i0(0.0f, 0.0f, getWidth(), getHeight());
+                this.b.i0(0.0f, 0.0f, getWidth(), getHeight());
             }
-        }
-        this.h0 = true;
-        int M = ((size2 - gl.M(4.0f)) - gl.M(4.0f)) / jb8Var.h0;
-        jb8Var.S = M;
-        if (this.i0 != M) {
-            this.i0 = M;
-            gl.d3(new h58(this, (byte) 9));
-        }
-        boolean z = jb8Var.Z;
-        fb8 fb8Var = jb8Var.N;
-        if (z) {
-            fb8Var.x1(1);
-        } else {
-            fb8Var.x1(Math.max(1, ((jb8Var.h0 - 1) * gl.M(2.0f)) + (jb8Var.S * jb8Var.h0)));
-        }
-        this.h0 = false;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
-        int size3 = View.MeasureSpec.getSize(i);
-        int size4 = View.MeasureSpec.getSize(makeMeasureSpec);
-        setMeasuredDimension(size3, size4);
-        int Q = Q();
-        if (gl.M(20.0f) >= 0 && !gl.E && jb8Var.e0 != null && jb8Var.a0.getParent() == this) {
-            size4 -= jb8Var.e0.getEmojiPadding();
-            makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size4, 1073741824);
-        }
-        int i3 = size4;
-        int i4 = makeMeasureSpec;
-        if (Q > gl.M(20.0f) && (su3Var = jb8Var.e0) != null) {
-            this.h0 = true;
-            su3Var.j();
-            this.h0 = false;
-        }
-        su3 su3Var2 = jb8Var.e0;
-        if (su3Var2 != null && su3Var2.e) {
-            jb8Var.fragmentView.setTranslationY(0.0f);
-            jb8Var.L.setTranslationY(0.0f);
-            jb8Var.O.setTranslationY(0.0f);
-        }
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            if (childAt != null && childAt.getVisibility() != 8) {
-                su3 su3Var3 = jb8Var.e0;
-                if (su3Var3 != null && su3Var3.l(childAt)) {
-                    if (!gl.E && !gl.P1()) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, 1073741824));
-                    } else if (gl.P1()) {
-                        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(size3, 1073741824);
-                        if (gl.P1()) {
-                            f = 200.0f;
-                        } else {
-                            f = 320.0f;
-                        }
-                        childAt.measure(makeMeasureSpec2, View.MeasureSpec.makeMeasureSpec(Math.min(gl.M(f), getPaddingTop() + (i3 - gl.m)), 1073741824));
-                    } else {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(getPaddingTop() + (i3 - gl.m), 1073741824));
+            imageReceiver.h(canvas, null);
+            ib8 ib8Var = this.L;
+            if (ib8Var.P) {
+                this.b.h(canvas, null);
+                if (ib8Var.O == null) {
+                    if (ib8Var.N == null) {
+                        hta htaVar = new hta();
+                        ib8Var.N = htaVar;
+                        htaVar.i(fn2.o(-1, 82));
                     }
-                } else {
-                    measureChildWithMargins(childAt, i, 0, i4, 0);
+                    ib8Var.N.setBounds(0, 0, getWidth(), getHeight());
+                    ib8Var.N.draw(canvas);
+                }
+                invalidate();
+            }
+            float f = ib8Var.W;
+            int i3 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+            Bitmap bitmap = ib8Var.U;
+            if (i3 != 0) {
+                if (bitmap != null) {
+                    Paint paint = this.H;
+                    paint.setAlpha((int) (v43.f.getInterpolation(1.0f - f) * 255.0f));
+                    canvas.drawBitmap(ib8Var.U, 0.0f, 0.0f, paint);
+                    long min = Math.min(16L, System.currentTimeMillis() - this.I);
+                    Float f2 = ib8Var.V;
+                    if (f2 == null) {
+                        floatValue = 250.0f;
+                    } else {
+                        floatValue = f2.floatValue();
+                    }
+                    ib8Var.W = uv6.A((float) min, floatValue, ib8Var.W, 1.0f);
+                    this.I = System.currentTimeMillis();
+                    invalidate();
+                    if (ib8Var.O != null) {
+                        ib8Var.b.invalidate();
+                    }
+                }
+            } else if (bitmap != null) {
+                bitmap.recycle();
+                ib8Var.U = null;
+                ib8Var.V = null;
+                invalidate();
+            }
+            if (ib8Var.s) {
+                gb8 gb8Var = ib8Var.a0;
+                if ((gb8Var == null || !((b62) ((ce1) gb8Var).b).s) && (uq6Var = ib8Var.I) != null && uq6Var.h() && ib8Var.I.d()) {
+                    if (ib8Var.I.i()) {
+                        drawable = this.K;
+                        if (drawable == null) {
+                            drawable = getContext().getResources().getDrawable(2131231753).mutate();
+                            this.K = drawable;
+                        }
+                    } else {
+                        drawable = this.J;
+                        if (drawable == null) {
+                            drawable = getContext().getResources().getDrawable(2131231754).mutate();
+                            this.J = drawable;
+                        }
+                    }
+                    drawable.setBounds((int) (imageReceiver.L0 + hl.M(8.0f)), (int) (imageReceiver.M0 + hl.M(8.0f)), (int) (imageReceiver.L0 + hl.M(30.0f)), (int) (imageReceiver.M0 + hl.M(26.0f)));
+                    drawable.draw(canvas);
                 }
             }
         }
     }
 
     @Override
-    public final void requestLayout() {
-        if (this.h0) {
-            return;
+    public final void onMeasure(int i, int i2) {
+        boolean z;
+        super.onMeasure(i, i2);
+        ib8 ib8Var = this.L;
+        uq6 uq6Var = ib8Var.I;
+        if (uq6Var != null && uq6Var.M) {
+            z = true;
+        } else {
+            z = false;
         }
-        super.requestLayout();
+        ib8Var.h(z);
     }
 }

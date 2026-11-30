@@ -1,4 +1,10 @@
 package defpackage;
-public interface ef3 {
-    void a();
+
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+@Retention(RetentionPolicy.RUNTIME)
+public @interface ef3 {
+    int objectTypeIndication() default -1;
+
+    int[] tags();
 }

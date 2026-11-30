@@ -1,19 +1,26 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.IInterface;
-public abstract class iq6 extends Binder implements fl5 {
-    public static fl5 a(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+import org.telegram.messenger.a;
+public final class iq6 implements Runnable {
+    public final byte a;
+    public final String b;
+    public final float c;
+
+    public iq6(String str, float f, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = f;
+    }
+
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
+                return;
+            default:
+                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
+                return;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("androidx.media3.session.IMediaController");
-        if (queryLocalInterface != null && (queryLocalInterface instanceof fl5)) {
-            return (fl5) queryLocalInterface;
-        }
-        ?? obj = new Object();
-        obj.a = iBinder;
-        return obj;
     }
 }

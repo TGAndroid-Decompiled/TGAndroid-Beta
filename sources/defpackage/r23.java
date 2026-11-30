@@ -1,56 +1,47 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class r23 extends c4 {
-    public static final Parcelable.Creator<r23> CREATOR = new h31((byte) 13);
-    public final String a;
-    public final Bundle b;
-    public final Bundle c;
-    public final String d;
-    public final String e;
-    public final String f;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+public final class r23 implements s23, OnCompleteListener {
+    public final xa1 a;
 
-    public r23(String str, Bundle bundle, Bundle bundle2, String str2, String str3, String str4) {
-        boolean z;
-        str.getClass();
-        bundle.getClass();
-        bundle2.getClass();
-        str2.getClass();
-        str3.getClass();
-        str4.getClass();
-        this.a = str;
-        this.b = bundle;
-        this.c = bundle2;
-        this.d = str2;
-        this.e = str3;
-        this.f = str4;
-        boolean z2 = true;
-        if (!ufb.h(str3) && !ufb.h(str4)) {
-            z = true;
-        } else {
-            z = false;
-        }
-        z2 = (!ufb.h(str) && str3.length() == 0 && str4.length() == 0) ? z2 : false;
-        if (!z && !z2) {
-            StringBuilder sb = new StringBuilder(String.valueOf(str4).length() + String.valueOf(str).length() + 31 + String.valueOf(str3).length() + 19 + 69);
-            uv6.u(sb, "Either type: ", str, ", or requestType: ", str3);
-            kr5.i(uv6.o(" and protocolType: ", str4, " must be specified, but at least one contains an invalid blank value.", sb));
-            throw null;
+    public r23(xa1 xa1Var) {
+        this.a = xa1Var;
+    }
+
+    @Override
+    public final void a(Object obj) {
+        g13 g13Var = (g13) obj;
+        g13Var.getClass();
+        xa1 xa1Var = this.a;
+        if (xa1Var.r() instanceof up7) {
+            xa1Var.resumeWith(new xh9(g13Var));
         }
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = a1f.r(parcel, 20293);
-        a1f.l(parcel, 1, this.a);
-        a1f.b(parcel, 2, this.b);
-        a1f.b(parcel, 3, this.c);
-        a1f.l(parcel, 4, this.d);
-        a1f.l(parcel, 5, this.e);
-        a1f.l(parcel, 6, this.f);
-        a1f.s(parcel, r);
+    public final void onComplete(Task task) {
+        Exception exception = task.getException();
+        xa1 xa1Var = this.a;
+        if (exception == null) {
+            if (task.isCanceled()) {
+                xa1Var.m(null);
+                return;
+            } else {
+                xa1Var.resumeWith(task.getResult());
+                return;
+            }
+        }
+        xa1Var.resumeWith(new xh9(exception));
+    }
+
+    @Override
+    public final void onResult(Object obj) {
+        n13 n13Var = (n13) obj;
+        n13Var.getClass();
+        xa1 xa1Var = this.a;
+        if (xa1Var.r() instanceof up7) {
+            xa1Var.resumeWith(n13Var);
+        }
     }
 }

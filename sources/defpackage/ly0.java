@@ -1,11 +1,11 @@
 package defpackage;
-public final class ly0 extends t99 {
-    public final t99 a;
+public final class ly0 extends za9 {
+    public final za9 a;
     public final my0 b;
 
-    public ly0(my0 my0Var, t99 t99Var) {
+    public ly0(my0 my0Var, za9 za9Var) {
         this.b = my0Var;
-        this.a = t99Var;
+        this.a = za9Var;
     }
 
     @Override

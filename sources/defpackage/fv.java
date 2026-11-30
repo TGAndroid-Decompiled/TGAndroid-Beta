@@ -10,14 +10,14 @@ import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 public final class fv extends View {
-    public final wj5 a;
+    public final al5 a;
     public final dx b;
     public final gv c;
 
-    public fv(gv gvVar, Activity activity, wj5 wj5Var, dx dxVar) {
+    public fv(gv gvVar, Activity activity, al5 al5Var, dx dxVar) {
         super(activity);
         this.c = gvVar;
-        this.a = wj5Var;
+        this.a = al5Var;
         this.b = dxVar;
     }
 
@@ -45,12 +45,12 @@ public final class fv extends View {
         if (pageblockpreformatted != null) {
             CharSequence charSequence = gvVar.h;
             dx dxVar = this.b;
-            wj5 wj5Var = this.a;
+            al5 al5Var = this.a;
             if (charSequence == null) {
                 TL_iv.RichText richText = pageblockpreformatted.text;
-                int M = gl.M(5000.0f);
+                int M = hl.M(5000.0f);
                 HashSet hashSet = o.d1;
-                CharSequence z = o.z(wj5Var, dxVar.F, this, richText, richText, pageblockpreformatted, M);
+                CharSequence z = o.z(al5Var, dxVar.F, this, richText, richText, pageblockpreformatted, M);
                 gvVar.h = z;
                 TL_iv.pageBlockPreformatted pageblockpreformatted2 = gvVar.f;
                 boolean z2 = pageblockpreformatted2.diff;
@@ -58,10 +58,10 @@ public final class fv extends View {
                 if (z2) {
                     gvVar.h = gvVar.a(z, str);
                 } else if (!TextUtils.isEmpty(str)) {
-                    gvVar.h = vk2.b(gvVar.h, gvVar.f.language);
+                    gvVar.h = wk2.b(gvVar.h, gvVar.f.language);
                 }
             }
-            bw m = o.m(wj5Var, this, gvVar.h, null, gl.M(5000.0f), 0, gvVar.f, dxVar);
+            bw m = o.m(al5Var, this, gvVar.h, null, hl.M(5000.0f), 0, gvVar.f, dxVar);
             gvVar.c = m;
             if (m != null) {
                 i3 = m.d.getHeight();
@@ -88,7 +88,7 @@ public final class fv extends View {
         } else {
             i3 = 1;
         }
-        setMeasuredDimension(gl.M(32.0f) + i4, i3);
+        setMeasuredDimension(hl.M(32.0f) + i4, i3);
     }
 
     @Override

@@ -1,32 +1,26 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class eh3 implements Runnable {
+import org.telegram.tgnet.tl.TL_account;
+public final class eh3 implements ngc {
     public final byte a;
-    public final dk3 b;
-    public final TLRPC.TL_attachMenuBot c;
-    public final LaunchActivity d;
+    public final gk3 b;
 
-    public eh3(dk3 dk3Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, LaunchActivity launchActivity, byte b) {
+    public eh3(gk3 gk3Var, byte b) {
         this.a = b;
-        this.b = dk3Var;
-        this.c = tL_attachMenuBot;
-        this.d = launchActivity;
+        this.b = gk3Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        LaunchActivity launchActivity = this.d;
-        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
-        dk3 dk3Var = this.b;
+        gk3 gk3Var = this.b;
         switch (b) {
             case 0:
-                dk3Var.c4(tL_attachMenuBot, launchActivity);
+                gk3Var.Q1 = (Long) obj;
+                gk3Var.p5();
                 return;
             default:
-                dk3Var.a4(tL_attachMenuBot, launchActivity);
+                gk3Var.p4((TL_account.TL_birthday) obj);
                 return;
         }
     }

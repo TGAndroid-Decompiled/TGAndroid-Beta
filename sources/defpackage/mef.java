@@ -1,48 +1,30 @@
 package defpackage;
-public final class mef extends imf {
-    private static final mef zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private lmf zzg;
-    private lmf zzh;
-    private qmf zzi;
-    private qmf zzj;
-    private int zzk;
+
+import android.content.Context;
+import android.util.Log;
+public abstract class mef {
+    public static final swd a;
+    public static final swd b;
+    public static Context c;
 
     static {
-        mef mefVar = new mef();
-        zzb = mefVar;
-        imf.e(mef.class, mefVar);
+        new swd(dwe.U("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u007f¢fú§p\u0085xb±"), (byte) 0);
+        new swd(dwe.U("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014QÕÛ\u0004÷XçB\u0086<"), (byte) 1);
+        new swd(dwe.U("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u0010\u008ae\bsù/\u008eQí"), (byte) 2);
+        new swd(dwe.U("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014\u0003£²\u00ad×árÊkì"), (byte) 3);
+        a = new swd(dwe.U("0\u0082\u0004C0\u0082\u0003+ \u0003\u0002\u0001\u0002\u0002\t\u0000Âà\u0087FdJ0\u008d0"), (byte) 4);
+        b = new swd(dwe.U("0\u0082\u0004¨0\u0082\u0003\u0090 \u0003\u0002\u0001\u0002\u0002\t\u0000Õ\u0085¸l}ÓNõ0"), (byte) 5);
     }
 
-    public mef() {
-        jmf jmfVar = jmf.d;
-        this.zzg = jmfVar;
-        this.zzh = jmfVar;
-        eof eofVar = eof.d;
-        this.zzi = eofVar;
-        this.zzj = eofVar;
-    }
-
-    @Override
-    public final Object h(int i, imf imfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new hmf(zzb);
+    public static synchronized void a(Context context) {
+        synchronized (mef.class) {
+            if (c == null) {
+                if (context != null) {
+                    c = context.getApplicationContext();
                 }
-                return new mef();
+                return;
             }
-            return new fof(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0004\u0000\u0001င\u0000\u0002᠌\u0001\u0003\u0016\u0004\u0016\u0005\u001a\u0006\u001a\u0007᠌\u0002", new Object[]{"zzd", "zze", "zzf", w9f.s, "zzg", "zzh", "zzi", "zzj", "zzk", zj2.r});
+            Log.w("GoogleCertificates", "GoogleCertificates has been initialized already");
         }
-        return (byte) 1;
     }
 }

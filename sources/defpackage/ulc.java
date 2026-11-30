@@ -1,10 +1,8 @@
 package defpackage;
-public abstract class ulc implements tlc {
-    @Override
-    public void a() {
-    }
 
-    @Override
-    public void b() {
-    }
+import java.util.ArrayList;
+public final class ulc {
+    public slc b;
+    public final ArrayList a = new ArrayList();
+    public final tlc c = new Object();
 }

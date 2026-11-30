@@ -1,17 +1,10 @@
 package defpackage;
-public final class atd implements us7 {
-    public static final atd a = new Object();
+public final class atd {
+    public static final atd c = new Object();
+    public volatile Thread a;
+    public volatile atd b;
 
-    static {
-        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public atd() {
+        gtd.h.d(this, Thread.currentThread());
     }
 }

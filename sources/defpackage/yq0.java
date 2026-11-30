@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-public final class yq0 extends ila {
+public final class yq0 extends oma {
     public final gr0 v3;
 
     public yq0(gr0 gr0Var, Context context) {
@@ -30,15 +30,15 @@ public final class yq0 extends ila {
         gr0 gr0Var = this.v3;
         dr0 dr0Var = gr0Var.K;
         if (gr0Var.b) {
-            mka mkaVar = gr0Var.r;
+            sla slaVar = gr0Var.r;
             int i4 = 0;
-            for (int i5 = 0; i5 < mkaVar.getChildCount(); i5++) {
-                int bottom2 = mkaVar.getChildAt(i5).getBottom() - mkaVar.getPaddingTop();
+            for (int i5 = 0; i5 < slaVar.getChildCount(); i5++) {
+                int bottom2 = slaVar.getChildAt(i5).getBottom() - slaVar.getPaddingTop();
                 if (bottom2 > i4) {
                     i4 = bottom2;
                 }
             }
-            f = gl.S1(f, i4, gr0Var.c);
+            f = hl.S1(f, i4, gr0Var.c);
         }
         if (gr0Var.w.b() <= 0) {
             i = 8;
@@ -63,7 +63,7 @@ public final class yq0 extends ila {
     }
 
     @Override
-    public final t89 getMovingAdapter() {
+    public final z99 getMovingAdapter() {
         gr0 gr0Var = this.v3;
         if (gr0Var.H.E == 0 && !gr0Var.a0.H.F1) {
             return gr0Var.w;
@@ -72,12 +72,12 @@ public final class yq0 extends ila {
     }
 
     @Override
-    public final t89 getSupportingAdapter() {
+    public final z99 getSupportingAdapter() {
         return this.v3.x;
     }
 
     @Override
-    public final mka getSupportingListView() {
+    public final sla getSupportingListView() {
         return this.v3.r;
     }
 }

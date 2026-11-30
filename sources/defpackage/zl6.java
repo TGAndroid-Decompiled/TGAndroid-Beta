@@ -1,72 +1,41 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.NoSuchElementException;
-public abstract class zl6 {
-    public static Object a(Map map, Object obj) {
-        map.getClass();
-        if (map instanceof rl6) {
-            return ((rl6) map).a();
-        }
-        Object obj2 = map.get(obj);
-        if (obj2 == null && !map.containsKey(obj)) {
-            throw new NoSuchElementException("Key " + obj + " is missing in the map.");
-        }
-        return obj2;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class zl6 implements ha9, fd {
+    public final lm6 a;
+
+    public zl6(lm6 lm6Var) {
+        this.a = lm6Var;
     }
 
-    public static int b(int i) {
-        if (i < 0) {
-            return i;
+    @Override
+    public final boolean d(int i, View view) {
+        lm6 lm6Var = this.a;
+        if ((i < lm6Var.E || i >= lm6Var.F) && (i < lm6Var.I || i >= lm6Var.J)) {
+            return false;
         }
-        if (i < 3) {
-            return i + 1;
-        }
-        if (i < 1073741824) {
-            return (int) ((i / 0.75f) + 1.0f);
-        }
-        return Integer.MAX_VALUE;
-    }
-
-    public static Map c(oz7... oz7VarArr) {
-        if (oz7VarArr.length > 0) {
-            LinkedHashMap linkedHashMap = new LinkedHashMap(b(oz7VarArr.length));
-            d(linkedHashMap, oz7VarArr);
-            return linkedHashMap;
-        }
-        return h34.a;
-    }
-
-    public static final void d(LinkedHashMap linkedHashMap, oz7[] oz7VarArr) {
-        for (oz7 oz7Var : oz7VarArr) {
-            linkedHashMap.put(oz7Var.a, oz7Var.b);
+        ((im6) view).y.callOnClick();
+        try {
+            view.performHapticFeedback(0, 2);
+            return true;
+        } catch (Exception unused) {
+            return true;
         }
     }
 
-    public static Map e(ArrayList arrayList) {
-        int size = arrayList.size();
-        if (size != 0) {
-            int i = 0;
-            if (size != 1) {
-                LinkedHashMap linkedHashMap = new LinkedHashMap(b(arrayList.size()));
-                int size2 = arrayList.size();
-                while (i < size2) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    oz7 oz7Var = (oz7) obj;
-                    linkedHashMap.put(oz7Var.a, oz7Var.b);
-                }
-                return linkedHashMap;
-            }
-            oz7 oz7Var2 = (oz7) arrayList.get(0);
-            oz7Var2.getClass();
-            Map singletonMap = Collections.singletonMap(oz7Var2.a, oz7Var2.b);
-            singletonMap.getClass();
-            return singletonMap;
+    @Override
+    public final void u(id idVar, int i) {
+        TLRPC.TL_messages_deleteRevokedExportedChatInvites tL_messages_deleteRevokedExportedChatInvites = new TLRPC.TL_messages_deleteRevokedExportedChatInvites();
+        lm6 lm6Var = this.a;
+        tL_messages_deleteRevokedExportedChatInvites.peer = lm6Var.getMessagesController().j1(-lm6Var.n);
+        long j = lm6Var.f;
+        if (j == lm6Var.getUserConfig().e()) {
+            tL_messages_deleteRevokedExportedChatInvites.admin_id = lm6Var.getMessagesController().q1(lm6Var.getUserConfig().f());
+        } else {
+            tL_messages_deleteRevokedExportedChatInvites.admin_id = lm6Var.getMessagesController().o1(j);
         }
-        return h34.a;
+        lm6Var.d0 = true;
+        lm6Var.getConnectionsManager().sendRequest(tL_messages_deleteRevokedExportedChatInvites, new wl6(lm6Var, (byte) 0));
     }
 }

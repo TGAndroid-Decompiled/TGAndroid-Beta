@@ -52,7 +52,7 @@ public final class p02 extends FrameLayout {
                         ValueAnimator ofFloat = ValueAnimator.ofFloat(top, 0.0f);
                         s12Var.U3 = ofFloat;
                         ofFloat.addUpdateListener(new dz1(this, (byte) 2));
-                        s12Var.U3.setInterpolator(t43.f);
+                        s12Var.U3.setInterpolator(v43.f);
                         s12Var.U3.setDuration(200L);
                         s12Var.U3.start();
                         s12Var.T3 = 0.0f;
@@ -76,15 +76,15 @@ public final class p02 extends FrameLayout {
                 k12 k12Var = s12Var.v2;
                 ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = s12Var.d2;
                 if (k12Var == chatAttachAlertPhotoLayout) {
-                    accessibilityNodeInfo.setText(sc6.G(chatAttachAlertPhotoLayout.getSelectedItemsCount(), "AccDescrSendPhotos", new Object[0]));
+                    accessibilityNodeInfo.setText(xd6.G(chatAttachAlertPhotoLayout.getSelectedItemsCount(), "AccDescrSendPhotos", new Object[0]));
                 } else {
                     z32 z32Var = s12Var.j2;
                     if (k12Var == z32Var) {
-                        accessibilityNodeInfo.setText(sc6.G(z32Var.getSelectedItemsCount(), "AccDescrSendFiles", new Object[0]));
+                        accessibilityNodeInfo.setText(xd6.G(z32Var.getSelectedItemsCount(), "AccDescrSendFiles", new Object[0]));
                     } else {
                         c22 c22Var = s12Var.f2;
                         if (k12Var == c22Var) {
-                            accessibilityNodeInfo.setText(sc6.G(c22Var.getSelectedItemsCount(), "AccDescrSendAudio", new Object[0]));
+                            accessibilityNodeInfo.setText(xd6.G(c22Var.getSelectedItemsCount(), "AccDescrSendAudio", new Object[0]));
                         }
                     }
                 }
@@ -117,7 +117,7 @@ public final class p02 extends FrameLayout {
             case 1:
                 s12 s12Var = this.b;
                 if (s12Var.B1 && s12Var.C1 != 0) {
-                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), gl.M(36.0f) + (gl.M(80.0f) * Integer.bitCount(s12Var.C1))), 1073741824), i2);
+                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), hl.M(36.0f) + (hl.M(80.0f) * Integer.bitCount(s12Var.C1))), 1073741824), i2);
                     return;
                 }
                 super.onMeasure(i, i2);

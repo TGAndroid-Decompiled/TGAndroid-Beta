@@ -1,35 +1,30 @@
 package defpackage;
-public final class ic6 implements Runnable {
-    public final byte a;
-    public final sc6 b;
-    public final int c;
 
-    public ic6(sc6 sc6Var, int i, byte b) {
-        this.a = b;
-        this.b = sc6Var;
-        this.c = i;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+public final class ic6 implements VideoSink {
+    public volatile VideoSink a;
+    public volatile int b;
+    public volatile int c;
+    public final hb6 d = new hb6(this, (byte) 1);
+    public final jc6 e;
+
+    public ic6(jc6 jc6Var) {
+        this.e = jc6Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        sc6 sc6Var = this.b;
-        switch (b) {
-            case 0:
-                sc6Var.P = false;
-                sc6Var.j(i);
-                return;
-            case 1:
-                sc6Var.P = false;
-                sc6Var.j(i);
-                return;
-            case 2:
-                sc6Var.Z0(i, null, true, null);
-                return;
-            default:
-                sc6Var.Z0(i, null, true, null);
-                return;
+    public final void onFrame(VideoFrame videoFrame) {
+        int rotatedWidth = videoFrame.getRotatedWidth();
+        int rotatedHeight = videoFrame.getRotatedHeight();
+        if (rotatedWidth != this.b || rotatedHeight != this.c) {
+            this.b = rotatedWidth;
+            this.c = rotatedHeight;
+            hl.d3(this.d);
+        }
+        VideoSink videoSink = this.a;
+        if (videoSink != null) {
+            videoSink.onFrame(videoFrame);
         }
     }
 }

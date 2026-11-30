@@ -1,20 +1,18 @@
 package defpackage;
-public final class iwb extends jv5 {
-    public final StringBuilder e;
+public final class iwb extends aq4 {
+    public final lv6 f;
 
-    public iwb() {
-        super(4, (byte) 2);
-        this.e = new StringBuilder();
+    public iwb(xvb xvbVar, lv6 lv6Var) {
+        super(xvbVar);
+        this.f = lv6Var;
     }
 
     @Override
-    public final jv5 s() {
-        jv5.t(this.e);
-        return this;
-    }
-
-    @Override
-    public final String toString() {
-        return "<!--" + this.e.toString() + "-->";
+    public final wvb m(int i, wvb wvbVar, long j) {
+        super.m(i, wvbVar, j);
+        lv6 lv6Var = this.f;
+        wvbVar.b = lv6Var;
+        gv6 gv6Var = lv6Var.b;
+        return wvbVar;
     }
 }

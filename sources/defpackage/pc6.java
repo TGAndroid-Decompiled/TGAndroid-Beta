@@ -1,18 +1,17 @@
 package defpackage;
-
-import java.util.ArrayList;
 public final class pc6 {
-    public boolean a;
-    public long b;
-    public int c;
-    public int d;
-    public ArrayList e;
+    public final byte a;
+    public final int b;
 
-    public final void a() {
-        ArrayList arrayList = this.e;
-        this.e = new ArrayList();
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((Runnable) arrayList.get(i)).run();
+    public pc6(int i, long j) {
+        boolean z;
+        if (j >= 0) {
+            z = true;
+        } else {
+            z = false;
         }
+        u0f.f(z);
+        this.a = i;
+        this.b = (int) j;
     }
 }

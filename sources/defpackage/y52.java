@@ -12,22 +12,22 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.io.File;
 import org.telegram.messenger.a;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class y52 extends x99 implements xj5 {
+public final class y52 extends db9 implements bl5 {
     public Drawable a;
     private final Path b = new Path();
     public final Drawable c;
-    public final o52 d;
+    public final n52 d;
     public final ChatAttachAlertPhotoLayout e;
 
-    public y52(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, o52 o52Var) {
+    public y52(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, n52 n52Var) {
         this.e = chatAttachAlertPhotoLayout;
-        this.d = o52Var;
+        this.d = n52Var;
         this.c = chatAttachAlertPhotoLayout.getContext().getResources().getDrawable(2131230930).mutate();
     }
 
     @Override
-    public final void a(hhb hhbVar, RectF rectF) {
-        h(null, this.d, hhbVar, rectF);
+    public final void a(oib oibVar, RectF rectF) {
+        h(null, this.d, oibVar, rectF);
     }
 
     @Override
@@ -36,11 +36,11 @@ public final class y52 extends x99 implements xj5 {
     }
 
     @Override
-    public final void g(Canvas canvas, RectF rectF) {
+    public final void f(Canvas canvas, RectF rectF) {
         h(canvas, this.d, null, rectF);
     }
 
-    public final void h(Canvas canvas, RecyclerView recyclerView, hhb hhbVar, RectF rectF) {
+    public final void h(Canvas canvas, RecyclerView recyclerView, oib oibVar, RectF rectF) {
         int top;
         x52 x52Var;
         boolean z;
@@ -49,15 +49,15 @@ public final class y52 extends x99 implements xj5 {
         x52 x52Var2;
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.e;
         if (!chatAttachAlertPhotoLayout.e0 && !chatAttachAlertPhotoLayout.c0 && chatAttachAlertPhotoLayout.H.e && !chatAttachAlertPhotoLayout.P0 && !chatAttachAlertPhotoLayout.Q0) {
-            na9 L = recyclerView.L(0);
+            ub9 L = recyclerView.L(0);
             if (L != null) {
                 top = L.a.getTop();
             } else {
                 L = recyclerView.L(chatAttachAlertPhotoLayout.N0);
                 if (L != null) {
-                    top = (L.a.getTop() - gl.M(2.0f)) - chatAttachAlertPhotoLayout.L0;
-                } else if (hhbVar != null) {
-                    hhbVar.b = true;
+                    top = (L.a.getTop() - hl.M(2.0f)) - chatAttachAlertPhotoLayout.L0;
+                } else if (oibVar != null) {
+                    oibVar.b = true;
                     return;
                 } else {
                     return;
@@ -66,37 +66,37 @@ public final class y52 extends x99 implements xj5 {
             int left = L.a.getLeft();
             int i = chatAttachAlertPhotoLayout.L0;
             int i2 = left + i;
-            int M = gl.M(2.0f) + (i << 1) + top;
-            if (hhbVar != null) {
-                hhbVar.a(left);
-                hhbVar.a(top);
-                hhbVar.a(i2);
-                hhbVar.a(M);
+            int M = hl.M(2.0f) + (i << 1) + top;
+            if (oibVar != null) {
+                oibVar.a(left);
+                oibVar.a(top);
+                oibVar.a(i2);
+                oibVar.a(M);
             }
             if (rectF == null || rectF.intersects(left, top, i2, M)) {
                 Drawable drawable = this.c;
-                if (hhbVar != null) {
+                if (oibVar != null) {
                     if (this.a != null && ((x52Var2 = chatAttachAlertPhotoLayout.Q) == null || !x52Var2.isInited() || chatAttachAlertPhotoLayout.O)) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    hhbVar.b(z);
+                    oibVar.b(z);
                     if (chatAttachAlertPhotoLayout.Q != null) {
                         z2 = true;
                     } else {
                         z2 = false;
                     }
-                    hhbVar.b(z2);
+                    oibVar.b(z2);
                     if (drawable != null) {
                         z3 = true;
                     } else {
                         z3 = false;
                     }
-                    hhbVar.b(z3);
+                    oibVar.b(z3);
                 }
                 if (canvas != null) {
-                    float M2 = gl.M(16.0f);
+                    float M2 = hl.M(16.0f);
                     this.b.rewind();
                     float f = left;
                     float f2 = top;
@@ -118,10 +118,10 @@ public final class y52 extends x99 implements xj5 {
                         chatAttachAlertPhotoLayout.Q.b = false;
                     }
                     if (drawable != null) {
-                        int M3 = gl.M(24.0f);
-                        int x = uv6.x(7.0f, i2, M3);
-                        int M4 = gl.M(7.0f) + top;
-                        drawable.setBounds(x, M4, x + M3, M3 + M4);
+                        int M3 = hl.M(24.0f);
+                        int y = uv6.y(7.0f, i2, M3);
+                        int M4 = hl.M(7.0f) + top;
+                        drawable.setBounds(y, M4, y + M3, M3 + M4);
                         drawable.draw(canvas);
                     }
                     canvas.restore();
@@ -130,8 +130,8 @@ public final class y52 extends x99 implements xj5 {
                     }
                 }
             }
-        } else if (hhbVar != null) {
-            hhbVar.b = true;
+        } else if (oibVar != null) {
+            oibVar.b = true;
         }
     }
 
@@ -148,9 +148,9 @@ public final class y52 extends x99 implements xj5 {
         } else {
             this.a = chatAttachAlertPhotoLayout.getContext().getResources().getDrawable(2131231498).mutate();
         }
-        o52 o52Var = chatAttachAlertPhotoLayout.F;
-        if (o52Var != null) {
-            o52Var.invalidate();
+        n52 n52Var = chatAttachAlertPhotoLayout.F;
+        if (n52Var != null) {
+            n52Var.invalidate();
         }
     }
 }

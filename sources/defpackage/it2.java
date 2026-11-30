@@ -1,46 +1,37 @@
 package defpackage;
 
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.ConnectionsManager;
-public final class it2 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final int c;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class it2 extends c4 {
+    public static final Parcelable.Creator<it2> CREATOR = new xqe((byte) 24);
+    public final sq9 a;
+    public final boolean b;
+    public final boolean c;
+    public final int[] d;
+    public final int e;
+    public final int[] f;
 
-    public it2(int i, int i2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
+    public it2(sq9 sq9Var, boolean z, boolean z2, int[] iArr, int i, int[] iArr2) {
+        this.a = sq9Var;
+        this.b = z;
+        this.c = z2;
+        this.d = iArr;
+        this.e = i;
+        this.f = iArr2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.lambda$onConnectionStateChanged$15(i2, i);
-                return;
-            case 1:
-                ConnectionsManager.lambda$onRequestNewServerIpAndPort$18(i2, i);
-                return;
-            case 2:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                return;
-            case 3:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                return;
-            case 4:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                return;
-            case 5:
-                String[] strArr = MediaController.W1;
-                ep7.f(i2).k(157, Integer.valueOf(i));
-                return;
-            default:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.k(parcel, 1, this.a, i);
+        u2f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        u2f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        u2f.g(parcel, 4, this.d);
+        u2f.q(parcel, 5, 4);
+        parcel.writeInt(this.e);
+        u2f.g(parcel, 6, this.f);
+        u2f.s(parcel, r);
     }
 }

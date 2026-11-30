@@ -1,17 +1,6 @@
 package defpackage;
-public final class fne implements us7 {
-    public static final fne a = new Object();
-
-    static {
-        mqb.y(mqb.p(upd.class, new pnd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class fne {
+    public static int a(android.content.Context r15, java.lang.String r16, java.lang.String r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fne.a(android.content.Context, java.lang.String, java.lang.String):int");
     }
 }

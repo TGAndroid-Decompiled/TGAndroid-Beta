@@ -1,22 +1,28 @@
 package defpackage;
 
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class zeb {
-    public View a;
-    public ImageReceiver b;
-    public ImageReceiver c;
-    public o49 d;
-    public xeb e;
-    public web f;
-    public View g;
-    public float h;
-    public float i;
-    public Paint j;
-    public float k;
-    public ImageReceiver l;
-    public f9b m;
-    public boolean n;
-    public int o;
+import android.graphics.drawable.Drawable;
+import android.text.style.ImageSpan;
+public final class zeb extends ImageSpan {
+    public final Drawable a;
+
+    public zeb(Drawable drawable, Drawable drawable2) {
+        super(drawable);
+        this.a = drawable2;
+    }
+
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        canvas.save();
+        canvas.translate(0.0f, hl.M(1.0f) + ((i5 - i3) / 2));
+        this.a.setAlpha(paint.getAlpha());
+        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+        canvas.restore();
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (super.getSize(paint, charSequence, i, i2, fontMetricsInt) / 3) << 1;
+    }
 }

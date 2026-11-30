@@ -1,16 +1,13 @@
 package defpackage;
 
-import java.util.Map;
-public final class e34 extends pp5 {
-    public static final e34 h = new pp5(wb9.h, 0);
-
+import android.content.Context;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+public abstract class e34 extends e {
     @Override
-    public final Map a() {
-        return this.e;
-    }
-
-    @Override
-    public final sp5 m() {
-        return this.e;
+    public final View createView(Context context) {
+        rqa rqaVar = new rqa(context, null);
+        this.fragmentView = rqaVar;
+        return rqaVar;
     }
 }

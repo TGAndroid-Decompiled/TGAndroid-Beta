@@ -1,42 +1,52 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class o19 implements Runnable {
-    public final byte a = 1;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class o19 extends c4 {
+    public static final Parcelable.Creator<o19> CREATOR = new bed((byte) 29);
+    public final String a;
     public final String b;
-    public final gfc c;
-    public final e d;
+    public final String c;
 
-    public o19(String str, gfc gfcVar, e eVar) {
-        this.b = str;
-        this.c = gfcVar;
-        this.d = eVar;
+    public o19(String str, String str2, String str3) {
+        r0f.h(str);
+        this.a = str;
+        r0f.h(str2);
+        this.b = str2;
+        this.c = str3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof o19)) {
+            return false;
+        }
+        o19 o19Var = (o19) obj;
+        if (!nze.a(this.a, o19Var.a) || !nze.a(this.b, o19Var.b) || !nze.a(this.c, o19Var.c)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("PublicKeyCredentialRpEntity{\n id='");
+        sb.append(this.a);
+        sb.append("', \n name='");
+        sb.append(this.b);
+        sb.append("', \n icon='");
+        return b00.k(sb, this.c, "'}");
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        e eVar = this.d;
-        gfc gfcVar = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                q19.p(eVar, 0, new o19(str, gfcVar, eVar));
-                return;
-            default:
-                if (str != null) {
-                    gfcVar.a(str);
-                    return;
-                } else {
-                    e31.b0(eVar).N(sc6.M0(2131745581, null), sc6.M0(2131751062, null)).j();
-                    return;
-                }
-        }
-    }
-
-    public o19(e eVar, String str, gfc gfcVar) {
-        this.d = eVar;
-        this.b = str;
-        this.c = gfcVar;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.l(parcel, 2, this.a);
+        u2f.l(parcel, 3, this.b);
+        u2f.l(parcel, 4, this.c);
+        u2f.s(parcel, r);
     }
 }

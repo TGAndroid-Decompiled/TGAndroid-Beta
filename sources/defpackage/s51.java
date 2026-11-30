@@ -8,7 +8,7 @@ import java.util.Locale;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicLong;
 public final class s51 {
-    public static final String b = sn2.k(UUID.randomUUID().toString() + System.currentTimeMillis());
+    public static final String b = tn2.k(UUID.randomUUID().toString() + System.currentTimeMillis());
     public static final AtomicLong c = new AtomicLong(0);
     public final String a;
 
@@ -30,7 +30,7 @@ public final class s51 {
         byte b8 = a2[0];
         byte b9 = a2[1];
         byte[] a3 = a(Integer.valueOf(Process.myPid()).shortValue());
-        String g = sn2.g(new byte[]{b2, b3, b4, b5, b6, b7, b8, b9, a3[0], a3[1]});
+        String g = tn2.g(new byte[]{b2, b3, b4, b5, b6, b7, b8, b9, a3[0], a3[1]});
         Locale locale = Locale.US;
         this.a = String.format(locale, "%s%s%s%s", g.substring(0, 12), g.substring(12, 16), g.subSequence(16, 20), b.substring(0, 12)).toUpperCase(locale);
     }

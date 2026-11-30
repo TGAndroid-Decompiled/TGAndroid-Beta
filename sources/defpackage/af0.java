@@ -6,12 +6,12 @@ import android.os.RemoteException;
 import android.util.Log;
 import android.util.SparseArray;
 import java.nio.ByteBuffer;
-public final class af0 extends n23 {
-    public final zid b;
+public final class af0 extends o23 {
+    public final rkd b;
 
-    public af0(zid zidVar) {
+    public af0(rkd rkdVar) {
         super((byte) 2);
-        this.b = zidVar;
+        this.b = rkdVar;
     }
 
     @Override
@@ -20,25 +20,25 @@ public final class af0 extends n23 {
         this.b.l();
     }
 
-    public final SparseArray h(zm3 zm3Var) {
+    public final SparseArray h(cn3 cn3Var) {
         ze0[] ze0VarArr;
-        if (zm3Var != null) {
-            ikf b = ikf.b(zm3Var);
-            Bitmap bitmap = (Bitmap) zm3Var.d;
-            zid zidVar = this.b;
+        if (cn3Var != null) {
+            amf b = amf.b(cn3Var);
+            Bitmap bitmap = (Bitmap) cn3Var.d;
+            rkd rkdVar = this.b;
             if (bitmap != null) {
-                if (!zidVar.k()) {
+                if (!rkdVar.k()) {
                     ze0VarArr = new ze0[0];
                 } else {
                     try {
-                        ws7 ws7Var = new ws7(bitmap);
-                        ncf ncfVar = (ncf) zidVar.m();
-                        vye.h(ncfVar);
-                        Parcel a = ncfVar.a();
-                        int i = rud.a;
-                        a.writeStrongBinder(ws7Var);
-                        rud.a(a, b);
-                        Parcel S = ncfVar.S(a, 2);
+                        eu7 eu7Var = new eu7(bitmap);
+                        fef fefVar = (fef) rkdVar.m();
+                        r0f.h(fefVar);
+                        Parcel a = fefVar.a();
+                        int i = kwd.a;
+                        a.writeStrongBinder(eu7Var);
+                        kwd.a(a, b);
+                        Parcel S = fefVar.S(a, 2);
                         ze0[] ze0VarArr2 = (ze0[]) S.createTypedArray(ze0.CREATOR);
                         S.recycle();
                         ze0VarArr = ze0VarArr2;
@@ -48,24 +48,24 @@ public final class af0 extends n23 {
                     }
                 }
                 if (ze0VarArr == null) {
-                    kr5.i("Internal barcode detector error; check logcat output.");
+                    wd6.i("Internal barcode detector error; check logcat output.");
                     return null;
                 }
             } else {
-                ByteBuffer v = zm3Var.v();
-                vye.h(v);
-                if (!zidVar.k()) {
+                ByteBuffer v = cn3Var.v();
+                r0f.h(v);
+                if (!rkdVar.k()) {
                     ze0VarArr = new ze0[0];
                 } else {
                     try {
-                        ws7 ws7Var2 = new ws7(v);
-                        ncf ncfVar2 = (ncf) zidVar.m();
-                        vye.h(ncfVar2);
-                        Parcel a2 = ncfVar2.a();
-                        int i2 = rud.a;
-                        a2.writeStrongBinder(ws7Var2);
-                        rud.a(a2, b);
-                        Parcel S2 = ncfVar2.S(a2, 1);
+                        eu7 eu7Var2 = new eu7(v);
+                        fef fefVar2 = (fef) rkdVar.m();
+                        r0f.h(fefVar2);
+                        Parcel a2 = fefVar2.a();
+                        int i2 = kwd.a;
+                        a2.writeStrongBinder(eu7Var2);
+                        kwd.a(a2, b);
+                        Parcel S2 = fefVar2.S(a2, 1);
                         ze0[] ze0VarArr3 = (ze0[]) S2.createTypedArray(ze0.CREATOR);
                         S2.recycle();
                         ze0VarArr = ze0VarArr3;
@@ -81,7 +81,7 @@ public final class af0 extends n23 {
             }
             return sparseArray;
         }
-        kr5.i("No frame supplied.");
+        wd6.i("No frame supplied.");
         return null;
     }
 }

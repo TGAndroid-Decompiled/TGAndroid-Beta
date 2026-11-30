@@ -1,57 +1,105 @@
 package defpackage;
 
-import android.view.WindowInsets;
-public class c5d extends b5d {
-    public lr5 o;
-    public lr5 p;
-    public lr5 q;
+import android.content.ComponentName;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import android.os.SystemClock;
+import android.util.Log;
+import org.telegram.utils.twidget.n;
+import org.telegram.utils.twidget.o;
+import org.telegram.utils.twidget.x;
+public final class c5d implements ServiceConnection, IBinder.DeathRecipient {
+    public final x E;
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+    public volatile mn5 d;
+    public int e;
+    public int f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public long s;
+    public volatile int w;
+    public final long x = SystemClock.uptimeMillis();
+    public final zoc y = new zoc(this, (byte) 29);
 
-    public c5d(i5d i5dVar, WindowInsets windowInsets) {
-        super(i5dVar, windowInsets);
-        this.o = null;
-        this.p = null;
-        this.q = null;
+    public c5d(x xVar, int i, boolean z, boolean z2) {
+        this.E = xVar;
+        this.a = i;
+        this.b = z;
+        this.c = z2;
     }
 
     @Override
-    public lr5 h() {
-        lr5 lr5Var = this.p;
-        if (lr5Var == null) {
-            lr5 c = lr5.c(this.c.getMandatorySystemGestureInsets());
-            this.p = c;
-            return c;
+    public final void binderDied() {
+        this.E.q(this, "died");
+    }
+
+    @Override
+    public final void onBindingDied(ComponentName componentName) {
+        this.E.q(this, "died");
+    }
+
+    @Override
+    public final void onNullBinding(ComponentName componentName) {
+        this.E.q(this, "no binding");
+    }
+
+    @Override
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        mn5 mn5Var;
+        String str;
+        synchronized (this.E.a) {
+            if (this.n) {
+                return;
+            }
+            try {
+                iBinder.linkToDeath(this, 0);
+                int i = n.b;
+                IInterface queryLocalInterface = iBinder.queryLocalInterface("org.telegram.utils.twidget.IWidgetEngine");
+                if (queryLocalInterface != null && (queryLocalInterface instanceof mn5)) {
+                    mn5Var = (mn5) queryLocalInterface;
+                } else {
+                    ?? obj = new Object();
+                    obj.a = iBinder;
+                    mn5Var = obj;
+                }
+                try {
+                    mn5Var.v(o.b());
+                    this.d = mn5Var;
+                    if (g11.a) {
+                        StringBuilder sb = new StringBuilder("process ");
+                        sb.append(this.a);
+                        sb.append(" up in ");
+                        sb.append(SystemClock.uptimeMillis() - this.x);
+                        sb.append(" ms");
+                        if (this.b) {
+                            str = " (app zygote)";
+                        } else {
+                            str = "";
+                        }
+                        sb.append(str);
+                        Log.d("WidgetEngine", sb.toString());
+                    }
+                    if (this.r) {
+                        try {
+                            mn5Var.L();
+                        } catch (RemoteException unused) {
+                        }
+                    }
+                    this.E.a.notifyAll();
+                } catch (RemoteException unused2) {
+                }
+            } catch (RemoteException unused3) {
+            }
         }
-        return lr5Var;
     }
 
     @Override
-    public lr5 j() {
-        lr5 lr5Var = this.o;
-        if (lr5Var == null) {
-            lr5 c = lr5.c(this.c.getSystemGestureInsets());
-            this.o = c;
-            return c;
-        }
-        return lr5Var;
-    }
-
-    @Override
-    public lr5 l() {
-        lr5 lr5Var = this.q;
-        if (lr5Var == null) {
-            lr5 c = lr5.c(this.c.getTappableElementInsets());
-            this.q = c;
-            return c;
-        }
-        return lr5Var;
-    }
-
-    @Override
-    public i5d m(int i, int i2, int i3, int i4) {
-        return i5d.h(null, this.c.inset(i, i2, i3, i4));
-    }
-
-    @Override
-    public void s(lr5 lr5Var) {
+    public final void onServiceDisconnected(ComponentName componentName) {
+        this.E.q(this, "died");
     }
 }

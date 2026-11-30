@@ -1,53 +1,38 @@
 package defpackage;
 
-import android.net.Uri;
-public final class lq3 implements gfc {
-    public final byte a;
-    public final pq3 b;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.Premium.LimitPreviewView;
+public final class lq3 extends LinearLayout {
+    public final TextView a;
+    public final TextView b;
+    public final LimitPreviewView c;
 
-    public lq3(pq3 pq3Var, byte b) {
-        this.a = b;
-        this.b = pq3Var;
+    public lq3(Context context, trb trbVar) {
+        super(context);
+        setOrientation(1);
+        setPadding(hl.M(6.0f), 0, hl.M(6.0f), 0);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        ls2.s(textView, 1, 15.0f);
+        vsb.X(textView, xrb.G6, trbVar);
+        addView(textView, rwe.q(-1, -2, 0.0f, 0, 16, 0, 16, 0));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        vsb.X(textView2, xrb.y6, trbVar);
+        textView2.setTextSize(1, 14.0f);
+        addView(textView2, rwe.q(-1, -2, 0.0f, 0, 16, 1, 16, 0));
+        LimitPreviewView limitPreviewView = new LimitPreviewView(context, 0, 10, 20, trbVar);
+        this.c = limitPreviewView;
+        addView(limitPreviewView, rwe.q(-1, -2, 0.0f, 0, 0, 8, 0, 21));
     }
 
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        pq3 pq3Var = this.b;
-        switch (b) {
-            case 0:
-                Float f = (Float) obj;
-                oq3 oq3Var = pq3Var.n;
-                if (oq3Var != null) {
-                    oq3Var.setProgress(f.floatValue());
-                    return;
-                }
-                return;
-            case 1:
-                Uri uri = (Uri) obj;
-                if (pq3Var.c && pq3Var.r != null) {
-                    pq3Var.n.b(2131624056, 3500, sc6.N0("VideoSavedHint"));
-                    pq3Var.c = false;
-                    pq3Var.d();
-                    pq3Var.w = uri;
-                    return;
-                }
-                return;
-            default:
-                Uri uri2 = (Uri) obj;
-                pq3Var.c = false;
-                pq3Var.d();
-                oq3 oq3Var2 = pq3Var.n;
-                if (oq3Var2 != null) {
-                    oq3Var2.a();
-                    pq3Var.n = null;
-                }
-                oq3 oq3Var3 = new oq3(pq3Var.getContext());
-                pq3Var.n = oq3Var3;
-                oq3Var3.b(2131624056, 2500, sc6.N0("PhotoSavedHint"));
-                pq3Var.b.addView(pq3Var.n);
-                pq3Var.w = uri2;
-                return;
-        }
+    public final void a(kq3 kq3Var) {
+        this.a.setText(kq3Var.a);
+        this.b.setText(kq3Var.b);
+        LimitPreviewView limitPreviewView = this.c;
+        limitPreviewView.w.setText(String.format("%d", Integer.valueOf(kq3Var.d)));
+        limitPreviewView.x.setText(String.format("%d", Integer.valueOf(kq3Var.c)));
     }
 }

@@ -1,4 +1,4 @@
 package defpackage;
 public interface wt2 {
-    void e(gi0 gi0Var);
+    void d(gi0 gi0Var);
 }

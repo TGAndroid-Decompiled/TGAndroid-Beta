@@ -1,44 +1,40 @@
 package defpackage;
+public final class zab implements Runnable {
+    public final byte a;
+    public final abb b;
 
-import android.graphics.Insets;
-import android.graphics.Rect;
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-public final class zab implements View.OnApplyWindowInsetsListener {
-    public final abb a;
-
-    public zab(abb abbVar) {
-        this.a = abbVar;
+    public zab(abb abbVar, byte b) {
+        this.a = b;
+        this.b = abbVar;
     }
 
     @Override
-    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        WindowInsets windowInsets2;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        abb abbVar = this.a;
-        wab wabVar = abbVar.b;
-        Rect rect = abbVar.h;
-        int i5 = Build.VERSION.SDK_INT;
-        if (i5 >= 30) {
-            Insets insets = windowInsets.getInsets(647);
-            i = insets.left;
-            i2 = insets.top;
-            i3 = insets.right;
-            i4 = insets.bottom;
-            rect.set(i, i2, i3, i4);
-        } else {
-            rect.set(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
+    public final void run() {
+        byte b = this.a;
+        abb abbVar = this.b;
+        switch (b) {
+            case 0:
+                bbb bbbVar = abbVar.v;
+                bbbVar.s = 0;
+                bbbVar.requestLayout();
+                cbb cbbVar = bbbVar.L;
+                cbbVar.L(cbbVar.getWidth(), cbbVar.getHeight());
+                cbbVar.requestLayout();
+                return;
+            case 1:
+                bbb bbbVar2 = abbVar.v;
+                bbbVar2.s = 0;
+                bbbVar2.requestLayout();
+                cbb cbbVar2 = bbbVar2.L;
+                cbbVar2.L(cbbVar2.getWidth(), cbbVar2.getHeight());
+                cbbVar2.requestLayout();
+                return;
+            case 2:
+                abbVar.v.post(new zab(abbVar, (byte) 3));
+                return;
+            default:
+                abbVar.v.y = true;
+                return;
         }
-        wabVar.setPadding(rect.left, rect.top, rect.right, rect.bottom);
-        wabVar.requestLayout();
-        if (i5 >= 30) {
-            windowInsets2 = WindowInsets.CONSUMED;
-            return windowInsets2;
-        }
-        return windowInsets.consumeSystemWindowInsets();
     }
 }

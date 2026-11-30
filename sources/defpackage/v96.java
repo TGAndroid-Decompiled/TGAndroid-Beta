@@ -1,6 +1,13 @@
 package defpackage;
-public final class v96 implements ym3 {
-    @Override
-    public final void a(boolean z) {
+
+import android.graphics.Rect;
+import android.widget.PopupWindow;
+public abstract class v96 {
+    public static void a(PopupWindow popupWindow, Rect rect) {
+        popupWindow.setEpicenterBounds(rect);
+    }
+
+    public static void b(PopupWindow popupWindow, boolean z) {
+        popupWindow.setIsClippedToScreen(z);
     }
 }

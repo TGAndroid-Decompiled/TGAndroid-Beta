@@ -14,75 +14,75 @@ import com.google.android.gms.common.api.Status;
 import com.google.android.gms.tasks.Task;
 import java.lang.reflect.Field;
 import java.util.HashSet;
-public final class od1 extends iba {
-    public static final mf6 m = new mf6("CastSession", null);
+public final class od1 extends oca {
+    public static final rg6 m = new rg6("CastSession", null);
     public final Context c;
     public final HashSet d;
-    public final vfd e;
+    public final nhd e;
     public final nd1 f;
-    public final ekd g;
-    public final xnf h;
-    public omd i;
-    public dc9 j;
+    public final wld g;
+    public final ppf h;
+    public god i;
+    public kd9 j;
     public CastDevice k;
-    public rde l;
+    public a8e l;
 
-    public od1(Context context, String str, String str2, nd1 nd1Var, ekd ekdVar, xnf xnfVar) {
+    public od1(Context context, String str, String str2, nd1 nd1Var, wld wldVar, ppf ppfVar) {
         super(context, str, str2);
         this.d = new HashSet();
         this.c = context.getApplicationContext();
         this.f = nd1Var;
-        this.g = ekdVar;
-        this.h = xnfVar;
-        zl5 f = f();
-        hdd hddVar = new hdd(this);
-        mf6 mf6Var = jed.a;
-        vfd vfdVar = null;
+        this.g = wldVar;
+        this.h = ppfVar;
+        dn5 f = f();
+        zed zedVar = new zed(this);
+        rg6 rg6Var = bgd.a;
+        nhd nhdVar = null;
         if (f != null) {
             try {
-                vfdVar = jed.b(context).Z(nd1Var, f, hddVar);
-            } catch (RemoteException | hi7 e) {
-                jed.a.a(e, "Unable to call %s on %s.", "newCastSessionImpl", efd.class.getSimpleName());
+                nhdVar = bgd.b(context).Z(nd1Var, f, zedVar);
+            } catch (RemoteException | kj7 e) {
+                bgd.a.a(e, "Unable to call %s on %s.", "newCastSessionImpl", wgd.class.getSimpleName());
             }
         }
-        this.e = vfdVar;
+        this.e = nhdVar;
     }
 
     public static void g(od1 od1Var, int i) {
-        xnf xnfVar = od1Var.h;
-        if (xnfVar.q) {
-            xnfVar.q = false;
-            dc9 dc9Var = xnfVar.n;
-            if (dc9Var != null) {
-                pif pifVar = xnfVar.m;
-                vye.e("Must be called from the main thread.");
-                if (pifVar != null) {
-                    dc9Var.i.remove(pifVar);
+        ppf ppfVar = od1Var.h;
+        if (ppfVar.q) {
+            ppfVar.q = false;
+            kd9 kd9Var = ppfVar.n;
+            if (kd9Var != null) {
+                hkf hkfVar = ppfVar.m;
+                r0f.e("Must be called from the main thread.");
+                if (hkfVar != null) {
+                    kd9Var.i.remove(hkfVar);
                 }
             }
-            xnfVar.c.T(null);
-            jm2 jm2Var = xnfVar.h;
-            if (jm2Var != null) {
-                jm2Var.J();
-                jm2Var.f = null;
+            ppfVar.c.T(null);
+            km2 km2Var = ppfVar.h;
+            if (km2Var != null) {
+                km2Var.J();
+                km2Var.f = null;
             }
-            jm2 jm2Var2 = xnfVar.i;
-            if (jm2Var2 != null) {
-                jm2Var2.J();
-                jm2Var2.f = null;
+            km2 km2Var2 = ppfVar.i;
+            if (km2Var2 != null) {
+                km2Var2.J();
+                km2Var2.f = null;
             }
-            vy6 vy6Var = xnfVar.p;
-            if (vy6Var != null) {
-                vy6Var.p0(null, null);
-                xnfVar.p.r0(new MediaMetadataCompat(new Bundle()));
-                xnfVar.j(0, null);
+            wz6 wz6Var = ppfVar.p;
+            if (wz6Var != null) {
+                wz6Var.l0(null, null);
+                ppfVar.p.o0(new MediaMetadataCompat(new Bundle()));
+                ppfVar.j(0, null);
             }
-            vy6 vy6Var2 = xnfVar.p;
-            if (vy6Var2 != null) {
-                vy6Var2.n0(false);
-                iy6 iy6Var = (iy6) xnfVar.p.b;
-                MediaSession mediaSession = iy6Var.a;
-                iy6Var.e.kill();
+            wz6 wz6Var2 = ppfVar.p;
+            if (wz6Var2 != null) {
+                wz6Var2.j0(false);
+                jz6 jz6Var = (jz6) ppfVar.p.b;
+                MediaSession mediaSession = jz6Var.a;
+                jz6Var.e.kill();
                 if (Build.VERSION.SDK_INT == 27) {
                     try {
                         Field declaredField = mediaSession.getClass().getDeclaredField("mCallback");
@@ -96,96 +96,96 @@ public final class od1 extends iba {
                     }
                 }
                 mediaSession.setCallback(null);
-                iy6Var.b.a.set(null);
+                jz6Var.b.a.set(null);
                 mediaSession.release();
-                xnfVar.p = null;
+                ppfVar.p = null;
             }
-            xnfVar.n = null;
-            xnfVar.o = null;
-            xnfVar.h();
+            ppfVar.n = null;
+            ppfVar.o = null;
+            ppfVar.h();
             if (i == 0) {
-                xnfVar.i();
+                ppfVar.i();
             }
         }
-        omd omdVar = od1Var.i;
-        if (omdVar != null) {
-            lmb b = mmb.b();
-            b.a = og5.e;
+        god godVar = od1Var.i;
+        if (godVar != null) {
+            tnb b = unb.b();
+            b.a = sh5.e;
             b.d = (char) 8403;
-            omdVar.e(1, b.a());
-            omdVar.h();
-            b96 b96Var = jj3.T(omdVar.g, omdVar.l, "castDeviceControllerListenerKey").b;
-            vye.i(b96Var, "Key must not be null");
-            omdVar.c(b96Var, 8415);
+            godVar.e(1, b.a());
+            godVar.h();
+            ea6 ea6Var = h44.I(godVar.g, godVar.l, "castDeviceControllerListenerKey").b;
+            r0f.i(ea6Var, "Key must not be null");
+            godVar.c(ea6Var, 8415);
             od1Var.i = null;
         }
         od1Var.k = null;
-        dc9 dc9Var2 = od1Var.j;
-        if (dc9Var2 != null) {
-            dc9Var2.v(null);
+        kd9 kd9Var2 = od1Var.j;
+        if (kd9Var2 != null) {
+            kd9Var2.v(null);
             od1Var.j = null;
         }
     }
 
     public static void h(od1 od1Var, String str, Task task) {
-        mf6 mf6Var = m;
-        vfd vfdVar = od1Var.e;
-        if (vfdVar == null) {
+        rg6 rg6Var = m;
+        nhd nhdVar = od1Var.e;
+        if (nhdVar == null) {
             return;
         }
         try {
             if (task.isSuccessful()) {
-                wgf wgfVar = (wgf) task.getResult();
-                Status status = wgfVar.a;
+                oif oifVar = (oif) task.getResult();
+                Status status = oifVar.a;
                 if (status.b()) {
-                    mf6Var.b("%s() -> success result", str);
-                    dc9 dc9Var = new dc9(new ogd());
-                    od1Var.j = dc9Var;
-                    dc9Var.v(od1Var.i);
-                    od1Var.j.p(new pif(od1Var, (byte) 0));
+                    rg6Var.b("%s() -> success result", str);
+                    kd9 kd9Var = new kd9(new gid());
+                    od1Var.j = kd9Var;
+                    kd9Var.v(od1Var.i);
+                    od1Var.j.p(new hkf(od1Var, (byte) 0));
                     od1Var.j.u();
-                    xnf xnfVar = od1Var.h;
-                    dc9 dc9Var2 = od1Var.j;
-                    vye.e("Must be called from the main thread.");
-                    xnfVar.a(dc9Var2, od1Var.k);
-                    wr wrVar = wgfVar.b;
-                    vye.h(wrVar);
-                    String str2 = wgfVar.c;
-                    String str3 = wgfVar.d;
-                    vye.h(str3);
-                    boolean z = wgfVar.e;
-                    kfd kfdVar = (kfd) vfdVar;
-                    Parcel R = kfdVar.R();
-                    xnd.c(R, wrVar);
+                    ppf ppfVar = od1Var.h;
+                    kd9 kd9Var2 = od1Var.j;
+                    r0f.e("Must be called from the main thread.");
+                    ppfVar.a(kd9Var2, od1Var.k);
+                    wr wrVar = oifVar.b;
+                    r0f.h(wrVar);
+                    String str2 = oifVar.c;
+                    String str3 = oifVar.d;
+                    r0f.h(str3);
+                    boolean z = oifVar.e;
+                    chd chdVar = (chd) nhdVar;
+                    Parcel R = chdVar.R();
+                    ppd.c(R, wrVar);
                     R.writeString(str2);
                     R.writeString(str3);
                     R.writeInt(z ? 1 : 0);
-                    kfdVar.V(R, 4);
+                    chdVar.V(R, 4);
                     return;
                 }
-                mf6Var.b("%s() -> failure result", str);
+                rg6Var.b("%s() -> failure result", str);
                 int i = status.a;
-                kfd kfdVar2 = (kfd) vfdVar;
-                Parcel R2 = kfdVar2.R();
+                chd chdVar2 = (chd) nhdVar;
+                Parcel R2 = chdVar2.R();
                 R2.writeInt(i);
-                kfdVar2.V(R2, 5);
+                chdVar2.V(R2, 5);
                 return;
             }
             Exception exception = task.getException();
-            if (exception instanceof zn) {
-                int statusCode = ((zn) exception).getStatusCode();
-                kfd kfdVar3 = (kfd) vfdVar;
-                Parcel R3 = kfdVar3.R();
+            if (exception instanceof ao) {
+                int statusCode = ((ao) exception).getStatusCode();
+                chd chdVar3 = (chd) nhdVar;
+                Parcel R3 = chdVar3.R();
                 R3.writeInt(statusCode);
-                kfdVar3.V(R3, 5);
+                chdVar3.V(R3, 5);
                 return;
             }
-            kfd kfdVar4 = (kfd) vfdVar;
-            Parcel R4 = kfdVar4.R();
+            chd chdVar4 = (chd) nhdVar;
+            Parcel R4 = chdVar4.R();
             R4.writeInt(2476);
-            kfdVar4.V(R4, 5);
+            chdVar4.V(R4, 5);
         } catch (RemoteException e) {
-            mf6Var.a(e, "Unable to call %s on %s.", "methods", vfd.class.getSimpleName());
+            rg6Var.a(e, "Unable to call %s on %s.", "methods", nhd.class.getSimpleName());
         }
     }
 

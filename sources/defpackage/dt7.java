@@ -1,103 +1,632 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class dt7 {
-    public static final byte[] d = {79, 103, 103, 83, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 28, -43, -59, -9, 1, 19, 79, 112, 117, 115, 72, 101, 97, 100, 1, 2, 56, 1, Byte.MIN_VALUE, -69, 0, 0, 0, 0, 0};
-    public static final byte[] e = {79, 103, 103, 83, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 11, -103, 87, 83, 1, 16, 79, 112, 117, 115, 84, 97, 103, 115, 0, 0, 0, 0, 0, 0, 0, 0};
-    public ByteBuffer a;
-    public int b;
-    public int c;
+import android.content.ClipData;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.database.Cursor;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.media.Ringtone;
+import android.media.RingtoneManager;
+import android.net.Uri;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.util.SparseArray;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class dt7 extends e implements p32, hq7 {
+    public int E;
+    public int F;
+    public int G;
+    public bt7 H;
+    public boolean I;
+    public final SparseArray J;
+    public m82 K;
+    public long L;
+    public int M;
+    public bt7 N;
+    public s12 O;
+    public Ringtone P;
+    public long Q;
+    public int R;
+    public int S;
+    public final ArrayList a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public ra9 d;
+    public ox0 e;
+    public final trb f;
+    public int h;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
+    public int y;
 
-    public dt7(ByteBuffer byteBuffer, byte b) {
-        switch (b) {
-            case 2:
-                this.c = 0;
-                this.a = byteBuffer;
-                this.b = byteBuffer.position();
-                return;
-            default:
-                this.a = byteBuffer;
-                this.b = byteBuffer.position();
-                return;
-        }
+    public dt7(Bundle bundle, trb trbVar) {
+        super(bundle);
+        this.a = new ArrayList();
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.G = 100;
+        this.J = new SparseArray();
+        this.M = -1;
+        this.Q = 0L;
+        this.f = trbVar;
     }
 
-    public static void d(ByteBuffer byteBuffer, long j, int i, int i2, boolean z) {
-        byte b;
-        byteBuffer.put((byte) 79);
-        byteBuffer.put((byte) 103);
-        byteBuffer.put((byte) 103);
-        byteBuffer.put((byte) 83);
-        byteBuffer.put((byte) 0);
-        if (z) {
-            b = 2;
-        } else {
-            b = 0;
-        }
-        byteBuffer.put(b);
-        byteBuffer.putLong(j);
-        byteBuffer.putInt(0);
-        byteBuffer.putInt(i);
-        byteBuffer.putInt(0);
-        byteBuffer.put(a5f.a(i2));
-    }
-
-    public final int a(int i) {
-        int a;
-        ByteBuffer byteBuffer = this.a;
-        int i2 = this.b;
-        int i3 = byteBuffer.get((this.c / 8) + i2);
-        if (i3 < 0) {
-            i3 += 256;
-        }
-        int i4 = this.c;
-        int i5 = 8 - (i4 % 8);
-        if (i <= i5) {
-            a = ((i3 << (i4 % 8)) & 255) >> ((i5 - i) + (i4 % 8));
-            this.c = i4 + i;
-        } else {
-            int i6 = i - i5;
-            a = (a(i5) << i6) + a(i6);
-        }
-        byteBuffer.position(i2 + ((int) Math.ceil(this.c / 8.0d)));
-        return a;
-    }
-
-    public final boolean b() {
-        if (a(1) == 1) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void c(int i, int i2) {
-        int i3 = this.b;
-        ByteBuffer byteBuffer = this.a;
-        int i4 = this.c;
-        int i5 = 8 - (i4 % 8);
-        int i6 = 1;
-        if (i2 <= i5) {
-            int i7 = byteBuffer.get((i4 / 8) + i3);
-            if (i7 < 0) {
-                i7 += 256;
+    public static void e0(View view, int i, int i2) {
+        if (view instanceof p23) {
+            p23 p23Var = (p23) view;
+            for (int i3 = 0; i3 < p23Var.getChildCount(); i3++) {
+                View childAt = p23Var.getChildAt(i3);
+                if (childAt instanceof ImageView) {
+                    ImageView imageView = (ImageView) childAt;
+                    if (imageView.getDrawable() instanceof jn2) {
+                        jn2 jn2Var = (jn2) imageView.getDrawable();
+                        Drawable drawable = jn2Var.a;
+                        if (drawable != null) {
+                            drawable.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+                        }
+                        Drawable drawable2 = jn2Var.b;
+                        if (drawable2 != null) {
+                            drawable2.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.MULTIPLY));
+                        }
+                        childAt.invalidate();
+                    }
+                }
             }
-            int i8 = i7 + (i << (i5 - i2));
-            int i9 = (this.c / 8) + i3;
-            if (i8 > 127) {
-                i8 -= 256;
-            }
-            byteBuffer.put(i9, (byte) i8);
-            this.c += i2;
+        }
+    }
+
+    public static String f0(TLRPC.Document document, String str) {
+        int lastIndexOf;
+        if (str != null && (lastIndexOf = str.lastIndexOf(46)) != -1) {
+            str = str.substring(0, lastIndexOf);
+        }
+        if (TextUtils.isEmpty(str) && document != null) {
+            return xd6.a0("SoundNameEmpty", null, 2131744998, xd6.u(document.date, true));
+        }
+        return str;
+    }
+
+    public final void b0(bt7 bt7Var) {
+        int i = bt7Var.c;
+        SparseArray sparseArray = this.J;
+        if (sparseArray.get(i) != null) {
+            sparseArray.remove(bt7Var.c);
+        } else if (bt7Var.a) {
+            sparseArray.put(bt7Var.c, bt7Var);
         } else {
-            int i10 = i2 - i5;
-            c(i >> i10, i5);
-            c(i & ((1 << i10) - 1), i10);
+            return;
         }
-        int i11 = this.c;
-        int i12 = (i11 / 8) + i3;
-        if (i11 % 8 <= 0) {
-            i6 = 0;
+        g0();
+        ox0 ox0Var = this.e;
+        ox0Var.l(0, ((dt7) ox0Var.d).h);
+    }
+
+    public final void c0() {
+        this.J.clear();
+        ox0 ox0Var = this.e;
+        ox0Var.l(0, ((dt7) ox0Var.d).h);
+        g0();
+    }
+
+    @Override
+    public final View createView(Context context) {
+        TLRPC.Document document;
+        TLRPC.Document document2;
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonDrawable(new gd0(false));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new at7(this, context));
+        if (this.L == 0) {
+            int i = this.M;
+            if (i == 1) {
+                this.simpleActionBar.setTitle(xd6.M0(2131747587, null));
+            } else if (i == 0) {
+                this.simpleActionBar.setTitle(xd6.M0(2131747588, null));
+            } else if (i == 2) {
+                this.simpleActionBar.setTitle(xd6.M0(2131747589, null));
+            } else if (i == 3) {
+                this.simpleActionBar.setTitle(xd6.M0(2131747585, null));
+            } else if (i == 5 || i == 4) {
+                this.simpleActionBar.setTitle(xd6.M0(2131747586, null));
+            }
+        } else {
+            this.K = new m82(context, null, false, this.f);
+            if (this.L < 0) {
+                if (this.Q != 0) {
+                    TLRPC.TL_forumTopic f = getMessagesController().h4.f(-this.L, this.Q);
+                    up4.q(this.K.getAvatarImageView(), f, false, true, this.f);
+                    this.simpleActionBar.setTitle(f.title);
+                } else {
+                    TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(-this.L));
+                    this.K.setChatAvatar(M0);
+                    this.simpleActionBar.setTitle(M0.title);
+                }
+            } else {
+                TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.L));
+                if (X1 != null) {
+                    this.K.setUserAvatar(X1);
+                    this.simpleActionBar.setTitle(wv2.m(0, X1.first_name, X1.last_name));
+                }
+            }
+            this.simpleActionBar.setSubtitle(xd6.M0(2131747590, null));
+            hl.C2(this.K.e);
+            this.simpleActionBar.addView(this.K.e, rwe.d(42, 42.0f, 5, 0.0f, 0.0f, 8.0f, 0.0f));
         }
-        byteBuffer.position(i12 + i6);
+        jpa r = this.simpleActionBar.r();
+        r.c(2, 2131232173, hl.M(54.0f), xd6.M0(2131745179, null));
+        r.c(1, 2131232116, hl.M(54.0f), xd6.M0(2131751555, null));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        ra9 ra9Var = new ra9(context, null);
+        this.d = ra9Var;
+        ra9Var.u1();
+        this.d.setSectionsDrawBackground(true);
+        frameLayout.addView(this.d, rwe.c(-1.0f, -1));
+        ox0 ox0Var = new ox0(this, (byte) 5);
+        this.e = ox0Var;
+        ox0Var.C(true);
+        this.d.setAdapter(this.e);
+        ((lc3) this.d.getItemAnimator()).m = false;
+        ((lc3) this.d.getItemAnimator()).C = false;
+        this.d.setLayoutManager(new e76());
+        this.d.setOnItemClickListener(new l0(this, context, (byte) 17));
+        this.d.setOnItemLongClickListener(new fp6(this, (byte) 21));
+        getMediaDataController().A0.g(false);
+        this.a.clear();
+        this.b.clear();
+        for (int i2 = 0; i2 < getMediaDataController().A0.e.size(); i2++) {
+            mq9 mq9Var = (mq9) getMediaDataController().A0.e.get(i2);
+            ?? obj = new Object();
+            int i3 = this.G;
+            this.G = i3 + 1;
+            obj.c = i3;
+            obj.a = true;
+            obj.d = mq9Var.c;
+            TLRPC.Document document3 = mq9Var.a;
+            String str = document3.file_name_fixed;
+            obj.f = str;
+            obj.e = document3;
+            obj.f = f0(document3, str);
+            obj.g = mq9Var.b;
+            bt7 bt7Var = this.N;
+            if (bt7Var != null && (document = bt7Var.e) != null && (document2 = mq9Var.a) != null && document.id == document2.id) {
+                this.N = null;
+                this.H = obj;
+            }
+            this.a.add(obj);
+        }
+        RingtoneManager ringtoneManager = new RingtoneManager(a.b);
+        ringtoneManager.setType(2);
+        Cursor cursor = ringtoneManager.getCursor();
+        ?? obj2 = new Object();
+        int i4 = this.G;
+        this.G = i4 + 1;
+        obj2.c = i4;
+        obj2.f = xd6.M0(2131747874, null);
+        this.b.add(obj2);
+        ?? obj3 = new Object();
+        int i5 = this.G;
+        this.G = i5 + 1;
+        obj3.c = i5;
+        obj3.f = xd6.M0(2131751556, null);
+        obj3.b = true;
+        this.b.add(obj3);
+        bt7 bt7Var2 = this.N;
+        if (bt7Var2 != null && bt7Var2.e == null && bt7Var2.g.equals("NoSound")) {
+            this.N = null;
+            this.H = obj2;
+        }
+        bt7 bt7Var3 = this.N;
+        if (bt7Var3 != null && bt7Var3.e == null && bt7Var3.g.equals("Default")) {
+            this.N = null;
+            this.H = obj3;
+        }
+        while (cursor.moveToNext()) {
+            String string = cursor.getString(1);
+            String str2 = cursor.getString(2) + "/" + cursor.getString(0);
+            ?? obj4 = new Object();
+            int i6 = this.G;
+            this.G = i6 + 1;
+            obj4.c = i6;
+            obj4.f = string;
+            obj4.g = str2;
+            bt7 bt7Var4 = this.N;
+            if (bt7Var4 != null && bt7Var4.e == null && bt7Var4.g.equals(str2)) {
+                this.N = null;
+                this.H = obj4;
+            }
+            this.b.add(obj4);
+        }
+        if (getMediaDataController().A0.f && this.H == null) {
+            this.H = obj3;
+            this.I = true;
+        }
+        h0();
+        h0();
+        return this.fragmentView;
+    }
+
+    public final void d0(android.content.Context r11, android.view.View r12, int r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dt7.d0(android.content.Context, android.view.View, int):void");
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        ArrayList arrayList;
+        String name;
+        TLRPC.Document document;
+        TLRPC.Document document2;
+        if (i == lq7.h5) {
+            HashMap hashMap = new HashMap();
+            int i3 = 0;
+            while (true) {
+                arrayList = this.a;
+                if (i3 >= arrayList.size()) {
+                    break;
+                }
+                hashMap.put(Integer.valueOf(((bt7) arrayList.get(i3)).d), (bt7) arrayList.get(i3));
+                i3++;
+            }
+            arrayList.clear();
+            for (int i4 = 0; i4 < getMediaDataController().A0.e.size(); i4++) {
+                mq9 mq9Var = (mq9) getMediaDataController().A0.e.get(i4);
+                ?? obj = new Object();
+                bt7 bt7Var = (bt7) hashMap.get(Integer.valueOf(mq9Var.c));
+                if (bt7Var != null) {
+                    if (bt7Var == this.H) {
+                        this.H = obj;
+                    }
+                    obj.c = bt7Var.c;
+                } else {
+                    int i5 = this.G;
+                    this.G = i5 + 1;
+                    obj.c = i5;
+                }
+                obj.a = true;
+                obj.d = mq9Var.c;
+                TLRPC.Document document3 = mq9Var.a;
+                if (document3 != null) {
+                    name = document3.file_name_fixed;
+                    obj.f = name;
+                } else {
+                    name = new File(mq9Var.b).getName();
+                    obj.f = name;
+                }
+                TLRPC.Document document4 = mq9Var.a;
+                obj.e = document4;
+                obj.f = f0(document4, name);
+                obj.g = mq9Var.b;
+                bt7 bt7Var2 = this.N;
+                if (bt7Var2 != null && (document = bt7Var2.e) != null && (document2 = mq9Var.a) != null && document.id == document2.id) {
+                    this.N = null;
+                    this.H = obj;
+                }
+                arrayList.add(obj);
+            }
+            h0();
+            this.e.f();
+            if (getMediaDataController().A0.f && this.H == null) {
+                ArrayList arrayList2 = this.b;
+                if (arrayList2.size() > 0) {
+                    this.N = null;
+                    this.H = (bt7) arrayList2.get(0);
+                }
+            }
+        }
+    }
+
+    public final void g0() {
+        SparseArray sparseArray = this.J;
+        int size = sparseArray.size();
+        cpa cpaVar = this.simpleActionBar;
+        if (size > 0) {
+            cpaVar.H(sparseArray.size(), this.simpleActionBar.y());
+            this.simpleActionBar.L();
+            return;
+        }
+        cpaVar.x();
+    }
+
+    @Override
+    public final ra9 getListViewForSimpleGlass() {
+        return this.d;
+    }
+
+    @Override
+    public final trb getResourceProvider() {
+        return this.f;
+    }
+
+    public final void h0() {
+        this.n = -1;
+        this.r = -1;
+        this.s = -1;
+        this.w = -1;
+        this.y = -1;
+        this.E = -1;
+        this.F = -1;
+        this.h = 1;
+        ArrayList arrayList = this.a;
+        if (!arrayList.isEmpty()) {
+            int i = this.h;
+            this.n = i;
+            int size = arrayList.size() + i;
+            this.h = size;
+            this.r = size;
+        }
+        int i2 = this.h;
+        this.s = i2;
+        this.h = i2 + 2;
+        this.w = i2 + 1;
+        ArrayList arrayList2 = this.b;
+        if (!arrayList2.isEmpty()) {
+            int i3 = this.h;
+            int i4 = i3 + 1;
+            this.h = i4;
+            this.y = i3;
+            this.E = i4;
+            int size2 = arrayList2.size() + i4;
+            this.h = size2;
+            this.F = size2;
+        }
+        int i5 = this.h;
+        this.h = i5 + 1;
+        this.x = i5;
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final void k(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            getMediaDataController().o2((String) arrayList.get(i2));
+        }
+        getNotificationCenter().k(lq7.h5, new Object[0]);
+    }
+
+    @Override
+    public final void onActivityResultFragment(int i, int i2, Intent intent) {
+        if (i == 21 && intent != null && this.O != null) {
+            Uri data = intent.getData();
+            int i3 = lq7.h5;
+            boolean z = true;
+            boolean z2 = false;
+            if (data != null) {
+                String T0 = hl.T0(intent.getData());
+                if (T0 != null) {
+                    if (T0.startsWith("content://")) {
+                        T0 = MediaController.q(-1L, intent.getData(), "mp3");
+                    }
+                    if (this.O.j2.P(new File(T0))) {
+                        getMediaDataController().o2(T0);
+                        getNotificationCenter().k(i3, new Object[0]);
+                        z2 = z;
+                    }
+                }
+                z = false;
+                z2 = z;
+            } else if (intent.getClipData() != null) {
+                ClipData clipData = intent.getClipData();
+                boolean z3 = false;
+                for (int i4 = 0; i4 < clipData.getItemCount(); i4++) {
+                    Uri uri = clipData.getItemAt(i4).getUri();
+                    String uri2 = uri.toString();
+                    if (uri2.startsWith("content://")) {
+                        uri2 = MediaController.q(-1L, uri, "mp3");
+                    }
+                    if (this.O.j2.P(new File(uri2))) {
+                        getMediaDataController().o2(uri2);
+                        getNotificationCenter().k(i3, new Object[0]);
+                        z3 = true;
+                    }
+                }
+                z2 = z3;
+            }
+            if (z2) {
+                this.O.dismiss();
+            }
+        }
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        String str;
+        String str2;
+        if (getArguments() != null) {
+            this.L = getArguments().getLong("dialog_id", 0L);
+            this.Q = getArguments().getLong("topic_id", 0L);
+            this.M = getArguments().getInt("type", -1);
+        }
+        long j = this.L;
+        if (j != 0) {
+            String p = ls7.p(j, this.Q, false);
+            str2 = b00.i("sound_document_id_", p);
+            str = b00.i("sound_path_", p);
+        } else {
+            int i = this.M;
+            if (i == 1) {
+                str = "GlobalSoundPath";
+                str2 = "GlobalSoundDocId";
+            } else if (i == 0) {
+                str = "GroupSoundPath";
+                str2 = "GroupSoundDocId";
+            } else if (i == 2) {
+                str = "ChannelSoundPath";
+                str2 = "ChannelSoundDocId";
+            } else if (i == 3) {
+                str = "StoriesSoundPath";
+                str2 = "StoriesSoundDocId";
+            } else if (i != 4 && i != 5) {
+                oj4.i("Unsupported type");
+                return false;
+            } else {
+                str = "ReactionSoundPath";
+                str2 = "ReactionSoundDocId";
+            }
+        }
+        SharedPreferences notificationsSettings = getNotificationsSettings();
+        long j2 = notificationsSettings.getLong(str2, 0L);
+        String string = notificationsSettings.getString(str, "NoSound");
+        ?? obj = new Object();
+        this.N = obj;
+        if (j2 != 0) {
+            obj.e = new TLRPC.TL_document();
+            this.N.e.id = j2;
+        } else {
+            obj.g = string;
+        }
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        String str;
+        String str2;
+        String str3;
+        TLRPC.Document document;
+        super.onFragmentDestroy();
+        if (this.H != null && this.I) {
+            SharedPreferences.Editor edit = getNotificationsSettings().edit();
+            if (this.L != 0) {
+                str = "sound_" + ls7.p(this.L, this.Q, false);
+                str2 = "sound_path_" + ls7.p(this.L, this.Q, false);
+                str3 = "sound_document_id_" + ls7.p(this.L, this.Q, false);
+                edit.putBoolean("sound_enabled_" + ls7.p(this.L, this.Q, false), true);
+            } else {
+                int i = this.M;
+                if (i == 1) {
+                    str = "GlobalSound";
+                    str2 = "GlobalSoundPath";
+                    str3 = "GlobalSoundDocId";
+                } else if (i == 0) {
+                    str = "GroupSound";
+                    str2 = "GroupSoundPath";
+                    str3 = "GroupSoundDocId";
+                } else if (i == 2) {
+                    str = "ChannelSound";
+                    str2 = "ChannelSoundPath";
+                    str3 = "ChannelSoundDocId";
+                } else if (i == 3) {
+                    str = "StoriesSound";
+                    str2 = "StoriesSoundPath";
+                    str3 = "StoriesSoundDocId";
+                } else if (i != 5 && i != 4) {
+                    oj4.i("Unsupported type");
+                    return;
+                } else {
+                    str = "ReactionSound";
+                    str2 = "ReactionSoundPath";
+                    str3 = "ReactionSoundDocId";
+                }
+            }
+            bt7 bt7Var = this.H;
+            if (bt7Var.a && (document = bt7Var.e) != null) {
+                edit.putLong(str3, document.id);
+                edit.putString(str, this.H.f);
+                edit.putString(str2, "NoSound");
+            } else if (bt7Var.g != null) {
+                edit.putString(str, bt7Var.f);
+                edit.putString(str2, this.H.g);
+                edit.remove(str3);
+            } else if (bt7Var.b) {
+                edit.putString(str, "Default");
+                edit.putString(str2, "Default");
+                edit.remove(str3);
+            } else {
+                edit.putString(str, "NoSound");
+                edit.putString(str2, "NoSound");
+                edit.remove(str3);
+            }
+            edit.apply();
+            if (this.L != 0) {
+                getNotificationsController().c0(this.L, this.Q, true);
+                return;
+            }
+            getNotificationsController().b0(this.M);
+            getNotificationCenter().k(lq7.f0, new Object[0]);
+        }
+    }
+
+    @Override
+    public final void onPause() {
+        super.onPause();
+        getNotificationCenter().n(this, lq7.h5);
+    }
+
+    @Override
+    public final void onResume() {
+        super.onResume();
+        getNotificationCenter().b(this, lq7.h5);
+    }
+
+    @Override
+    public final void onThemeColorsChanged() {
+        trb trbVar = this.f;
+        try {
+            int v0 = xrb.v0(xrb.N6, trbVar);
+            int v02 = xrb.v0(xrb.k7, trbVar);
+            if (this.d != null) {
+                if (v0 != this.R || v02 != this.S) {
+                    this.R = v0;
+                    this.S = v02;
+                    for (int i = 0; i < this.d.getChildCount(); i++) {
+                        e0(this.d.getChildAt(i), v0, v02);
+                    }
+                    for (int i2 = 0; i2 < this.d.getCachedChildCount(); i2++) {
+                        e0(this.d.Q(i2), v0, v02);
+                    }
+                    for (int i3 = 0; i3 < this.d.getHiddenChildCount(); i3++) {
+                        e0(this.d.X(i3), v0, v02);
+                    }
+                    for (int i4 = 0; i4 < this.d.getAttachedScrapChildCount(); i4++) {
+                        e0(this.d.P(i4), v0, v02);
+                    }
+                }
+            }
+        } catch (Exception e) {
+            ed4.g(e, true);
+        }
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
+    }
+
+    @Override
+    public final void y() {
+        try {
+            Intent intent = new Intent("android.intent.action.GET_CONTENT");
+            intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
+            intent.setType("audio/mpeg");
+            startActivityForResult(intent, 21);
+        } catch (Exception e) {
+            ed4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void R() {
+    }
+
+    @Override
+    public final void m(ArrayList arrayList, boolean z, int i, long j) {
     }
 }

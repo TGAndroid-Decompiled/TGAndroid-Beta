@@ -1,25 +1,27 @@
 package defpackage;
+public final class b37 implements Runnable {
+    public final byte a;
+    public final k37 b;
 
-import org.telegram.tgnet.TLRPC;
-public final class b37 extends ye8 {
-    public final f37 a;
-
-    public b37(f37 f37Var) {
-        this.a = f37Var;
+    public b37(k37 k37Var, byte b) {
+        this.a = b;
+        this.b = k37Var;
     }
 
     @Override
-    public final void L(int i, fhc fhcVar, boolean z, int i2, int i3, boolean z2) {
-        if (i >= 0) {
-            f37 f37Var = this.a;
-            if (i < f37Var.R.size()) {
-                f37Var.y.s((TLRPC.BotInlineResult) f37Var.R.get(i), z, i2);
-            }
+    public final void run() {
+        byte b = this.a;
+        k37 k37Var = this.b;
+        switch (b) {
+            case 0:
+                k37Var.e();
+                return;
+            case 1:
+                k37.k(k37Var.q, true, true);
+                return;
+            default:
+                k37Var.e();
+                return;
         }
-    }
-
-    @Override
-    public final defpackage.ff8 M(defpackage.y57 r4, org.telegram.tgnet.TLRPC.FileLocation r5, int r6, boolean r7, boolean r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b37.M(y57, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):ff8");
     }
 }

@@ -1,56 +1,35 @@
 package defpackage;
 
-import android.util.LongSparseArray;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public abstract class mwd {
-    public static boolean a;
-    public static boolean b;
-    public static ArrayList c;
-    public static LongSparseArray d;
-    public static ArrayList e;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class mwd extends c4 {
+    public static final Parcelable.Creator<mwd> CREATOR = new xyd((byte) 15);
+    public final long a;
+    public final qg5[] b;
+    public final int c;
+    public final boolean d;
 
-    public static ArrayList a(gfc gfcVar) {
-        boolean z;
-        if (gfcVar != null && !b) {
-            ArrayList arrayList = e;
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                e = arrayList;
-            }
-            arrayList.add(gfcVar);
-            z = true;
-        } else {
-            z = false;
-        }
-        b();
+    public mwd(long j, qg5[] qg5VarArr, int i, boolean z) {
+        this.a = j;
+        this.b = qg5VarArr;
+        this.d = z;
         if (z) {
-            return null;
-        }
-        return c;
-    }
-
-    public static void b() {
-        if (!a && !b) {
-            a = true;
-            c = new ArrayList();
-            d = new LongSparseArray();
-            Utilities.e.c(new jc((byte) 12));
+            this.c = i;
+        } else {
+            this.c = -1;
         }
     }
 
-    public static void c(o01 o01Var) {
-        if (o01Var != null && o01Var.d != null) {
-            b();
-            o01 o01Var2 = (o01) d.get(o01Var.a);
-            if (o01Var2 != null) {
-                o01Var2.d = o01Var.d;
-            } else {
-                c.add(o01Var);
-                d.put(o01Var.a, o01Var);
-            }
-            gl.r(new jc((byte) 11));
-            gl.e3(new jc((byte) 11), 1000L);
-        }
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.q(parcel, 2, 8);
+        parcel.writeLong(this.a);
+        u2f.o(parcel, 3, this.b, i);
+        u2f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        u2f.q(parcel, 5, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        u2f.s(parcel, r);
     }
 }

@@ -1,44 +1,25 @@
 package defpackage;
-
-import android.text.TextUtils;
 public final class xn6 {
-    public final String a;
-    public final boolean b;
-    public final boolean c;
+    public long a;
+    public int b;
+    public int c;
+    public Object d;
 
-    public xn6(String str, boolean z, boolean z2) {
-        this.a = str;
-        this.b = z;
-        this.c = z2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && obj.getClass() == xn6.class) {
-                xn6 xn6Var = (xn6) obj;
-                if (TextUtils.equals(this.a, xn6Var.a) && this.b == xn6Var.b && this.c == xn6Var.c) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
+    public final long a() {
         int i;
-        int j = ks2.j(31, 31, this.a);
-        int i2 = 1237;
-        if (this.b) {
-            i = 1231;
-        } else {
-            i = 1237;
+        long j = this.a;
+        if (j != -1 && j != 0) {
+            ok7 ok7Var = (ok7) this.d;
+            long j2 = j * ok7Var.g;
+            int i2 = this.b;
+            if (i2 != -1 && (i = this.c) != -1) {
+                j2 -= i2 + i;
+            }
+            if (j2 > 0) {
+                return egc.Z(ok7Var.d, j2 - 1);
+            }
+            return -9223372036854775807L;
         }
-        int i3 = (j + i) * 31;
-        if (this.c) {
-            i2 = 1231;
-        }
-        return i3 + i2;
+        return -9223372036854775807L;
     }
 }

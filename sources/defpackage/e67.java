@@ -1,63 +1,64 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-public final class e67 extends mlc {
-    public final z67 W;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
+import android.text.TextPaint;
+public final class e67 extends fl1 {
+    public final TextPaint A2;
+    public final g67 B2;
+    public final xl0 z2;
 
-    public e67(z67 z67Var, Context context, v67 v67Var) {
-        super(context, v67Var);
-        this.W = z67Var;
+    public e67(g67 g67Var, Context context, i67 i67Var) {
+        super(i67Var, context, false);
+        this.B2 = g67Var;
+        this.z2 = new xl0(g67Var.d, this, 10, false);
+        TextPaint textPaint = new TextPaint(1);
+        this.A2 = textPaint;
+        textPaint.setTypeface(hl.o());
+        textPaint.setTextSize(hl.M(Math.max(16, qia.S0) - 2));
+        textPaint.setColor(-1);
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        int i = 0;
-        while (true) {
-            View[] viewArr = this.W.f.e;
-            if (i < viewArr.length) {
-                View view = viewArr[i];
-                if (view != null) {
-                    t67 t67Var = (t67) view;
-                    if (t67Var.a == 0) {
-                        z = t67Var.e.i;
-                        break;
+    public final Paint Q(String str) {
+        float f;
+        float f2;
+        if (!"paintChatActionText".equals(str) && !"paintChatActionText2".equals(str)) {
+            if ("paintChatActionBackground".equals(str)) {
+                yz7 yz7Var = this.B2.h;
+                yz7Var.x0 = true;
+                boolean z = yz7Var.D0;
+                xl0 xl0Var = this.z2;
+                if (xl0Var.r != z) {
+                    xl0Var.r = z;
+                    if (xl0Var.i == 10) {
+                        ColorMatrix colorMatrix = new ColorMatrix();
+                        colorMatrix.setSaturation(1.6f);
+                        if (xl0Var.r) {
+                            f = 0.97f;
+                        } else {
+                            f = 0.92f;
+                        }
+                        hl.m2(colorMatrix, f);
+                        if (xl0Var.r) {
+                            f2 = 0.12f;
+                        } else {
+                            f2 = -0.06f;
+                        }
+                        hl.h(colorMatrix, f2);
+                        xl0Var.h.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                        xl0Var.g.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
                     }
                 }
-                i++;
-            } else {
-                z = false;
-                break;
+                Paint c = xl0Var.c(1.0f);
+                if (c != null) {
+                    return c;
+                }
             }
+            return super.Q(str);
         }
-        if (z) {
-            return false;
-        }
-        return C(motionEvent);
-    }
-
-    @Override
-    public final void v() {
-        View view = this.e[0];
-        if (view instanceof t67) {
-            ((t67) view).e.U();
-        }
-    }
-
-    @Override
-    public final void x(boolean z) {
-        z67 z67Var = this.W;
-        z67Var.e.setSelectedTab(z67Var.f.getPositionAnimated());
-        View[] viewArr = this.e;
-        View view = viewArr[0];
-        if (view instanceof t67) {
-            ((t67) view).e.F();
-        }
-        View view2 = viewArr[1];
-        if (view2 instanceof t67) {
-            ((t67) view2).e.F();
-        }
+        return this.A2;
     }
 }

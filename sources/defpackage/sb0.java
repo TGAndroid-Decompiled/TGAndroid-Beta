@@ -14,7 +14,7 @@ import android.text.TextPaint;
 import android.view.View;
 import java.util.Arrays;
 import org.telegram.ui.ActionBar.a;
-public abstract class sb0 extends View implements gv8 {
+public abstract class sb0 extends View implements pw8 {
     public final GradientDrawable[] E;
     public final boolean[] F;
     public final float[] G;
@@ -27,7 +27,7 @@ public abstract class sb0 extends View implements gv8 {
     public int N;
     public float O;
     public int P;
-    public kv8 Q;
+    public tw8 Q;
     public final TextPaint R;
     public float S;
     public int T;
@@ -92,7 +92,7 @@ public abstract class sb0 extends View implements gv8 {
         paint3.setAlpha(66);
         ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
         ofFloat.setDuration(250L);
-        ofFloat.setInterpolator(t43.j);
+        ofFloat.setInterpolator(v43.j);
         ofFloat.addUpdateListener(new g0(this, (byte) 11));
         ofFloat.addListener(new h0(this, (byte) 16));
         TextPaint textPaint = new TextPaint(1);
@@ -100,7 +100,7 @@ public abstract class sb0 extends View implements gv8 {
         textPaint.setColor(-1);
         textPaint.setTypeface(Typeface.SANS_SERIF);
         textPaint.setTextAlign(Paint.Align.CENTER);
-        textPaint.setTextSize(gl.O(15.0f));
+        textPaint.setTextSize(hl.O(15.0f));
     }
 
     private String getCurrentTitle() {
@@ -128,7 +128,7 @@ public abstract class sb0 extends View implements gv8 {
         invalidate();
     }
 
-    public kv8 getProfileGalleryView() {
+    public tw8 getProfileGalleryView() {
         return this.Q;
     }
 
@@ -203,12 +203,12 @@ public abstract class sb0 extends View implements gv8 {
                 paint6.setAlpha((int) (this.H * 255.0f));
             }
             z = true;
-            int D = km8.D((realCount - 1) << 1, getMeasuredWidth() - gl.M(10.0f), realCount);
-            int M = gl.M(8.0f);
+            int D = tn8.D((realCount - 1) << 1, getMeasuredWidth() - hl.M(10.0f), realCount);
+            int M = hl.M(8.0f);
             int i4 = 0;
             z2 = false;
             while (i4 < realCount) {
-                int M2 = (D * i4) + gl.M((i4 << 1) + 5);
+                int M2 = (D * i4) + hl.M((i4 << 1) + 5);
                 int i5 = this.L;
                 float f8 = f;
                 RectF rectF = this.e;
@@ -222,10 +222,10 @@ public abstract class sb0 extends View implements gv8 {
                     paint3 = paint6;
                     float f13 = M2 + D;
                     paint2 = paint5;
-                    canvas.clipRect((D * f9) + f11, f12, f13, gl.M(2.0f) + M);
-                    rectF.set(f11, f12, f13, gl.M(2.0f) + M);
+                    canvas.clipRect((D * f9) + f11, f12, f13, hl.M(2.0f) + M);
+                    rectF.set(f11, f12, f13, hl.M(2.0f) + M);
                     paint7.setAlpha((int) (this.H * 85.0f));
-                    canvas.drawRoundRect(rectF, gl.M(f10), gl.M(f10), paint7);
+                    canvas.drawRoundRect(rectF, hl.M(f10), hl.M(f10), paint7);
                     canvas.restore();
                     f4 = f9;
                     i2 = 80;
@@ -256,9 +256,9 @@ public abstract class sb0 extends View implements gv8 {
                             } else {
                                 f5 = currentItemProgress;
                             }
-                            rectF.set(M2, M, M2 + D, gl.M(2.0f) + M);
+                            rectF.set(M2, M, M2 + D, hl.M(2.0f) + M);
                             paint7.setAlpha((int) (((this.O * 48.0f) + 85.0f) * this.H));
-                            canvas.drawRoundRect(rectF, gl.M(1.0f), gl.M(1.0f), paint7);
+                            canvas.drawRoundRect(rectF, hl.M(1.0f), hl.M(1.0f), paint7);
                             f4 = f5;
                             z2 = true;
                             i2 = 80;
@@ -269,16 +269,16 @@ public abstract class sb0 extends View implements gv8 {
                     f4 = 1.0f;
                 }
                 float f17 = M2;
-                rectF.set(f17, M, (D * f4) + f17, gl.M(2.0f) + M);
+                rectF.set(f17, M, (D * f4) + f17, hl.M(2.0f) + M);
                 if (i4 != this.N) {
                     if (this.b == 3) {
-                        paint7.setAlpha((int) (gl.V1(t43.j.getInterpolation(this.I[i4]), i2, 255) * this.H));
+                        paint7.setAlpha((int) (hl.V1(v43.j.getInterpolation(this.I[i4]), i2, 255) * this.H));
                     }
                 } else {
                     this.I[i4] = 0.75f;
                 }
-                float M3 = gl.M(1.0f);
-                float M4 = gl.M(1.0f);
+                float M3 = hl.M(1.0f);
+                float M4 = hl.M(1.0f);
                 if (i4 == this.N) {
                     paint4 = paint3;
                 } else {
@@ -349,14 +349,14 @@ public abstract class sb0 extends View implements gv8 {
             String currentTitle = getCurrentTitle();
             TextPaint textPaint = this.R;
             float measureText = textPaint.measureText(currentTitle);
-            float measuredWidth = getMeasuredWidth() - gl.M(f3);
+            float measuredWidth = getMeasuredWidth() - hl.M(f3);
             RectF rectF2 = this.a;
             rectF2.right = measuredWidth;
-            rectF2.left = measuredWidth - (gl.O(16.0f) + measureText);
-            float M5 = gl.M(f3);
+            rectF2.left = measuredWidth - (hl.O(16.0f) + measureText);
+            float M5 = hl.M(f3);
             rectF2.top = M5;
-            rectF2.bottom = M5 + gl.M(26.0f);
-            float O = gl.O(12.0f);
+            rectF2.bottom = M5 + hl.M(26.0f);
+            float O = hl.O(12.0f);
             canvas.save();
             if (realCount > 20) {
                 z3 = z;
@@ -383,7 +383,7 @@ public abstract class sb0 extends View implements gv8 {
             float f23 = this.S;
             canvas.scale(f23, f23, rectF2.centerX(), rectF2.centerY());
             canvas.drawRoundRect(rectF2, O, O, paint);
-            canvas.drawText(getCurrentTitle(), rectF2.centerX(), gl.O(18.5f) + rectF2.top, textPaint);
+            canvas.drawText(getCurrentTitle(), rectF2.centerX(), hl.O(18.5f) + rectF2.top, textPaint);
             canvas.restore();
         }
         for (int i8 = 0; i8 < 2; i8++) {
@@ -420,7 +420,7 @@ public abstract class sb0 extends View implements gv8 {
         this.x.reset();
         RectF rectF = this.y;
         rectF.set(0.0f, 0.0f, getMeasuredHeight(), getMeasuredWidth());
-        this.x.addRoundRect(rectF, new float[]{gl.M(13.0f), gl.M(13.0f), gl.M(13.0f), gl.M(13.0f), 0.0f, 0.0f, 0.0f, 0.0f}, Path.Direction.CCW);
+        this.x.addRoundRect(rectF, new float[]{hl.M(13.0f), hl.M(13.0f), hl.M(13.0f), hl.M(13.0f), 0.0f, 0.0f, 0.0f, 0.0f}, Path.Direction.CCW);
     }
 
     @Override
@@ -429,17 +429,17 @@ public abstract class sb0 extends View implements gv8 {
         Rect rect = this.c;
         rect.set(0, 0, i, (int) (currentActionBarHeight * 0.5f));
         Rect rect2 = this.d;
-        rect2.set(0, (int) (i2 - (gl.M(72.0f) * 0.5f)), i, i2);
-        this.f.setBounds(0, rect.bottom, i, gl.M(16.0f) + currentActionBarHeight);
-        this.h.setBounds(0, (i2 - gl.M(72.0f)) - gl.M(24.0f), i, rect2.top);
+        rect2.set(0, (int) (i2 - (hl.M(72.0f) * 0.5f)), i, i2);
+        this.f.setBounds(0, rect.bottom, i, hl.M(16.0f) + currentActionBarHeight);
+        this.h.setBounds(0, (i2 - hl.M(72.0f)) - hl.M(24.0f), i, rect2.top);
         GradientDrawable[] gradientDrawableArr = this.E;
         int i5 = i / 5;
         gradientDrawableArr[0].setBounds(0, 0, i5, i2);
         gradientDrawableArr[1].setBounds(i - i5, 0, i, i2);
     }
 
-    public void setProfileGalleryView(kv8 kv8Var) {
-        this.Q = kv8Var;
+    public void setProfileGalleryView(tw8 tw8Var) {
+        this.Q = tw8Var;
     }
 
     public void c() {

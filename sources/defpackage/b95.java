@@ -1,37 +1,24 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.LaunchActivity;
-public final class b95 extends a {
-    public final ph2 H1;
-    public final ha5 I1;
+import android.graphics.RectF;
+import android.widget.TextView;
+public final class b95 extends TextView {
+    public final RectF a;
+    public final lb5 b;
 
-    public b95(ha5 ha5Var, LaunchActivity launchActivity, ph2 ph2Var) {
-        super(launchActivity, null);
-        this.I1 = ha5Var;
-        this.H1 = ph2Var;
+    public b95(lb5 lb5Var, Context context) {
+        super(context);
+        this.b = lb5Var;
+        this.a = new RectF();
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (getAdditionalSubtitleTextView().getVisibility() == 0) {
-            canvas.save();
-            canvas.translate(getSubtitleTextView().getLeft(), getSubtitleTextView().getY() - gl.M(1.0f));
-            ph2 ph2Var = this.H1;
-            ph2Var.f = (int) (getAdditionalSubtitleTextView().getAlpha() * 255.0f);
-            ph2Var.draw(canvas);
-            canvas.restore();
-            invalidate();
-        }
-    }
-
-    @Override
-    public final void setAlpha(float f) {
-        if (getAlpha() != f) {
-            super.setAlpha(f);
-            this.I1.b.invalidate();
-        }
+    public final void onDraw(Canvas canvas) {
+        RectF rectF = this.a;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.drawRoundRect(rectF, hl.M(12.0f), hl.M(12.0f), this.b.Z2);
+        super.onDraw(canvas);
     }
 }

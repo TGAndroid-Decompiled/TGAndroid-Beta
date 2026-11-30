@@ -1,83 +1,36 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.view.View;
-public final class ea5 extends Drawable {
-    public long b;
-    public boolean d;
-    public final View e;
-    public final Paint a = new Paint(1);
-    public float c = 1.0f;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class ea5 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final mc5 b;
+    public final lb5 c;
 
-    public ea5(View view) {
-        this.e = view;
+    public ea5(lb5 lb5Var, mc5 mc5Var, byte b) {
+        this.a = b;
+        this.c = lb5Var;
+        this.b = mc5Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        int M;
-        int centerX = getBounds().centerX();
-        int centerY = getBounds().centerY();
-        View view = this.e;
-        if (view instanceof qoa) {
-            M = gl.M(1.0f) + centerY;
-            centerX -= gl.M(3.0f);
-        } else {
-            M = gl.M(2.0f) + centerY;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        lb5 lb5Var = this.c;
+        mc5 mc5Var = this.b;
+        switch (b) {
+            case 0:
+                if (mc5Var.getParent() != null) {
+                    lb5Var.b.removeView(mc5Var);
+                    return;
+                }
+                return;
+            default:
+                if (mc5Var.getParent() != null) {
+                    lb5Var.b.removeView(mc5Var);
+                    return;
+                }
+                return;
         }
-        Paint paint = this.a;
-        paint.setColor(-1147527);
-        paint.setAlpha((int) (this.c * 255.0f));
-        canvas.drawCircle(centerX, M, gl.M(4.0f), paint);
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.b;
-        if (j > 17) {
-            j = 17;
-        }
-        this.b = elapsedRealtime;
-        boolean z = this.d;
-        if (!z) {
-            float f = (((float) j) / 2000.0f) + this.c;
-            this.c = f;
-            if (f >= 1.0f) {
-                this.c = 1.0f;
-                this.d = true;
-            }
-        } else if (z) {
-            float f2 = this.c - (((float) j) / 2000.0f);
-            this.c = f2;
-            if (f2 < 0.5f) {
-                this.c = 0.5f;
-                this.d = false;
-            }
-        }
-        view.invalidate();
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return gl.M(24.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return gl.M(24.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

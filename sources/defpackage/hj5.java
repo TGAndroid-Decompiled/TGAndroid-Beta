@@ -1,6 +1,16 @@
 package defpackage;
-public final class hj5 extends ij5 {
-    public final String toString() {
-        return "InlineImpl{name='" + this.a + "', start=" + this.b + ", end=" + this.d + ", attributes=" + this.c + '}';
+public final class hj5 {
+    public final long a;
+    public final boolean b;
+    public final long c;
+    public final long d;
+    public final boolean e;
+
+    public hj5(long j, boolean z, long j2, long j3, boolean z2) {
+        this.a = j;
+        this.b = z;
+        this.c = j2;
+        this.d = j3;
+        this.e = z2;
     }
 }

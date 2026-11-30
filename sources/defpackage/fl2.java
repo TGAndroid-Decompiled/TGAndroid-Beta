@@ -1,20 +1,73 @@
 package defpackage;
 
 import java.io.IOException;
-public final class fl2 extends IOException {
-    public fl2(int r3, int r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fl2.<init>(int, int):void");
-    }
+public abstract class fl2 {
+    public int a;
+    public cf0 b;
 
-    public fl2(IndexOutOfBoundsException indexOutOfBoundsException) {
-        super("CodedOutputStream was writing to a flat byte array and ran out of space.", indexOutOfBoundsException);
-    }
+    public abstract void a(int i);
 
-    public fl2(long r3, long r5, int r7, java.lang.IndexOutOfBoundsException r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fl2.<init>(long, long, int, java.lang.IndexOutOfBoundsException):void");
-    }
+    public abstract int b();
 
-    public fl2(String str, IndexOutOfBoundsException indexOutOfBoundsException) {
-        super("CodedOutputStream was writing to a flat byte array and ran out of space.: ".concat(str), indexOutOfBoundsException);
+    public abstract boolean c();
+
+    public abstract void d(int i);
+
+    public abstract int e(int i);
+
+    public abstract boolean f();
+
+    public abstract o51 g();
+
+    public abstract double h();
+
+    public abstract int i();
+
+    public abstract int j();
+
+    public abstract long k();
+
+    public abstract float l();
+
+    public abstract int m();
+
+    public abstract long n();
+
+    public abstract int o();
+
+    public abstract long p();
+
+    public abstract int q();
+
+    public abstract long r();
+
+    public abstract String s();
+
+    public abstract String t();
+
+    public abstract int u();
+
+    public abstract int v();
+
+    public abstract long w();
+
+    public abstract boolean x(int i);
+
+    public final void y() {
+        int u;
+        do {
+            u = u();
+            if (u != 0) {
+                int i = this.a;
+                if (i < 100) {
+                    this.a = i + 1;
+                    this.a--;
+                } else {
+                    throw new IOException("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
+                }
+            } else {
+                return;
+            }
+        } while (x(u));
     }
 }

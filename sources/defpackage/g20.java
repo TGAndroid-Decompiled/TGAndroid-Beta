@@ -30,10 +30,10 @@ public final class g20 implements Runnable {
                 h20Var.getClass();
                 String lowerCase = str3.trim().toLowerCase();
                 if (lowerCase.length() == 0) {
-                    gl.d3(new g20(h20Var, new ArrayList(), str3));
+                    hl.d3(new g20(h20Var, new ArrayList(), str3));
                     return;
                 }
-                String S0 = sc6.D0().S0(lowerCase, true, false);
+                String S0 = xd6.D0().S0(lowerCase, true, false);
                 if (!lowerCase.equals(S0) && S0.length() != 0) {
                     str2 = S0;
                 }
@@ -50,18 +50,18 @@ public final class g20 implements Runnable {
                 }
                 ArrayList arrayList2 = new ArrayList();
                 for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    y57 y57Var = (y57) arrayList.get(i3);
+                    a77 a77Var = (a77) arrayList.get(i3);
                     int i4 = 0;
                     while (true) {
                         if (i4 < i2) {
                             String str4 = strArr[i4];
-                            String I0 = y57Var.I0();
+                            String I0 = a77Var.I0();
                             if (I0 != null && I0.length() != 0) {
                                 if (I0.toLowerCase().contains(str4)) {
-                                    arrayList2.add(y57Var);
+                                    arrayList2.add(a77Var);
                                 } else {
-                                    int i5 = y57Var.D;
-                                    TLRPC.Message message = y57Var.k;
+                                    int i5 = a77Var.D;
+                                    TLRPC.Message message = a77Var.k;
                                     if (i5 == 0) {
                                         document = message.media.webpage.document;
                                     } else {
@@ -89,7 +89,7 @@ public final class g20 implements Runnable {
                                         }
                                     }
                                     if (z) {
-                                        arrayList2.add(y57Var);
+                                        arrayList2.add(a77Var);
                                     }
                                 }
                             }
@@ -97,7 +97,7 @@ public final class g20 implements Runnable {
                         }
                     }
                 }
-                gl.d3(new g20(h20Var, arrayList2, str3));
+                hl.d3(new g20(h20Var, arrayList2, str3));
                 return;
             default:
                 i20 i20Var = h20Var.n;
@@ -107,7 +107,7 @@ public final class g20 implements Runnable {
                     h20Var.e = str3;
                     h20Var.f();
                     i20Var.s1.m0(0);
-                    ck9.r(null, null, 2131747963, new Object[]{str3}, i20Var.w1);
+                    jl9.q(null, null, 2131747963, new Object[]{str3}, i20Var.w1);
                     return;
                 }
                 return;

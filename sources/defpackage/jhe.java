@@ -1,26 +1,17 @@
 package defpackage;
+public final class jhe implements cu7 {
+    public static final jhe a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class jhe extends c4 {
-    public static final Parcelable.Creator<jhe> CREATOR = new d6e((byte) 15);
-    public final String a;
-    public final String b;
-    public final long c;
-
-    public jhe(long j, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = j;
+    static {
+        irb.z(irb.o(ogd.class, new lfd(1)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.l(parcel, 2, this.a);
-        a1f.l(parcel, 3, this.b);
-        a1f.q(parcel, 4, 8);
-        parcel.writeLong(this.c);
-        a1f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

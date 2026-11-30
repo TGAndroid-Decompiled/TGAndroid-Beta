@@ -1,14 +1,17 @@
 package defpackage;
 
-import java.io.IOException;
-public abstract class zx3 {
-    public static final ay3 a;
+import android.text.InputFilter;
+import android.widget.TextView;
+public final class zx3 implements InputFilter {
+    public final TextView a;
+    public yx3 b;
 
-    static {
-        try {
-            a = new ay3();
-        } catch (IOException e) {
-            bv3.f("Unable to open emoji.pack", e);
-        }
+    public zx3(TextView textView) {
+        this.a = textView;
+    }
+
+    @Override
+    public final java.lang.CharSequence filter(java.lang.CharSequence r4, int r5, int r6, android.text.Spanned r7, int r8, int r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zx3.filter(java.lang.CharSequence, int, int, android.text.Spanned, int, int):java.lang.CharSequence");
     }
 }

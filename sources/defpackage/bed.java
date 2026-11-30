@@ -1,163 +1,81 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-public abstract class bed extends r6d {
-    public final byte b;
+import android.os.Parcelable;
+public final class bed implements Parcelable.Creator {
+    public final byte a;
 
     public bed(byte b) {
-        super("com.google.android.gms.cast.internal.IBundleCallback", (byte) 4);
-        this.b = b;
-        switch (b) {
-            case 1:
-                super("com.google.android.gms.cast.internal.ICastDeviceControllerListener", (byte) 4);
-                return;
-            default:
-                return;
-        }
+        this.a = b;
     }
-
-    public abstract void T(wr wrVar, String str, String str2, boolean z);
-
-    public abstract void U(Bundle bundle);
-
-    public abstract void V(int i);
-
-    public abstract void W(int i);
-
-    public abstract void X(int i);
-
-    public abstract void Y(qcd qcdVar);
-
-    public abstract void Z(int i);
-
-    public void a0(String str, byte[] bArr) {
-        omd.H.b("IGNORING: Receive (type=binary, ns=%s) <%d bytes>", str, Integer.valueOf(bArr.length));
-    }
-
-    public abstract void c0(cdd cddVar);
 
     @Override
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        boolean z = false;
-        switch (this.b) {
+    public final java.lang.Object createFromParcel(android.os.Parcel r48) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bed.createFromParcel(android.os.Parcel):java.lang.Object");
+    }
+
+    @Override
+    public final Object[] newArray(int i) {
+        switch (this.a) {
             case 0:
-                if (i != 1) {
-                    return false;
-                }
-                xnd.b(parcel);
-                U((Bundle) xnd.a(parcel, Bundle.CREATOR));
-                return true;
+                return new ne0[i];
+            case 1:
+                return new fk2[i];
+            case 2:
+                return new gt2[i];
+            case 3:
+                return new yf6[i];
+            case 4:
+                return new z48[i];
+            case 5:
+                return new rr7[i];
+            case 6:
+                return new grf[i];
+            case 7:
+                return new brf[i];
+            case 8:
+                return new zf6[i];
+            case 9:
+                return new a58[i];
+            case 10:
+                return new ued[i];
+            case 11:
+                return new ved[i];
+            case 12:
+                return new dfd[i];
+            case 13:
+                return new i68[i];
+            case 14:
+                return new hfd[i];
+            case 15:
+                return new j68[i];
+            case 16:
+                return new z25[i];
+            case 17:
+                return new sq9[i];
+            case 18:
+                return new agd[i];
+            case 19:
+                return new lgd[i];
+            case 20:
+                return new tgd[i];
+            case 21:
+                return new ehd[i];
+            case 22:
+                return new xna[i];
+            case 23:
+                return new l19[i];
+            case 24:
+                return new j19[i];
+            case 25:
+                return new k6c[i];
+            case 26:
+                return new xhd[i];
+            case 27:
+                return new m19[i];
+            case 28:
+                return new n19[i];
             default:
-                switch (i) {
-                    case 1:
-                        int readInt = parcel.readInt();
-                        xnd.b(parcel);
-                        d0(readInt);
-                        break;
-                    case 2:
-                        wr wrVar = (wr) xnd.a(parcel, wr.CREATOR);
-                        String readString = parcel.readString();
-                        String readString2 = parcel.readString();
-                        if (parcel.readInt() != 0) {
-                            z = true;
-                        }
-                        xnd.b(parcel);
-                        T(wrVar, readString, readString2, z);
-                        break;
-                    case 3:
-                        int readInt2 = parcel.readInt();
-                        xnd.b(parcel);
-                        V(readInt2);
-                        break;
-                    case 4:
-                        parcel.readString();
-                        parcel.readDouble();
-                        int i2 = xnd.a;
-                        parcel.readInt();
-                        xnd.b(parcel);
-                        g0();
-                        break;
-                    case 5:
-                        String readString3 = parcel.readString();
-                        String readString4 = parcel.readString();
-                        xnd.b(parcel);
-                        i0(readString3, readString4);
-                        break;
-                    case 6:
-                        String readString5 = parcel.readString();
-                        byte[] createByteArray = parcel.createByteArray();
-                        xnd.b(parcel);
-                        a0(readString5, createByteArray);
-                        break;
-                    case 7:
-                        int readInt3 = parcel.readInt();
-                        xnd.b(parcel);
-                        X(readInt3);
-                        break;
-                    case 8:
-                        int readInt4 = parcel.readInt();
-                        xnd.b(parcel);
-                        Z(readInt4);
-                        break;
-                    case 9:
-                        int readInt5 = parcel.readInt();
-                        xnd.b(parcel);
-                        W(readInt5);
-                        break;
-                    case 10:
-                        parcel.readString();
-                        long readLong = parcel.readLong();
-                        int readInt6 = parcel.readInt();
-                        xnd.b(parcel);
-                        f0(readInt6, readLong);
-                        break;
-                    case 11:
-                        parcel.readString();
-                        long readLong2 = parcel.readLong();
-                        xnd.b(parcel);
-                        e0(readLong2);
-                        break;
-                    case 12:
-                        xnd.b(parcel);
-                        Y((qcd) xnd.a(parcel, qcd.CREATOR));
-                        break;
-                    case 13:
-                        xnd.b(parcel);
-                        c0((cdd) xnd.a(parcel, cdd.CREATOR));
-                        break;
-                    case 14:
-                        int readInt7 = parcel.readInt();
-                        xnd.b(parcel);
-                        b0(readInt7);
-                        break;
-                    case 15:
-                        int readInt8 = parcel.readInt();
-                        xnd.b(parcel);
-                        h0(readInt8);
-                        break;
-                    default:
-                        return false;
-                }
-                return true;
+                return new o19[i];
         }
-    }
-
-    public abstract void d0(int i);
-
-    public abstract void e0(long j);
-
-    public abstract void f0(int i, long j);
-
-    public void g0() {
-        omd.H.b("Deprecated callback: \"onStatusReceived\"", new Object[0]);
-    }
-
-    public abstract void i0(String str, String str2);
-
-    public void b0(int i) {
-    }
-
-    public void h0(int i) {
     }
 }

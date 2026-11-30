@@ -1,85 +1,148 @@
 package defpackage;
 
-import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
-public abstract class l57 {
-    public static final char[] a;
+public final class l57 implements p74 {
+    public final p74 a;
+    public final r5c b;
 
-    static {
-        char[] cArr = new char[80];
-        a = cArr;
-        Arrays.fill(cArr, ' ');
+    public l57(p74 p74Var, r5c r5cVar) {
+        this.a = p74Var;
+        this.b = r5cVar;
     }
 
-    public static void a(int i, StringBuilder sb) {
-        while (i > 0) {
-            int i2 = 80;
-            if (i <= 80) {
-                i2 = i;
-            }
-            sb.append(a, 0, i2);
-            i -= i2;
+    @Override
+    public final boolean a(int i, long j) {
+        return this.a.a(i, j);
+    }
+
+    @Override
+    public final void b(long j, long j2, long j3, List list, no6[] no6VarArr) {
+        this.a.b(j, j2, j3, list, no6VarArr);
+    }
+
+    @Override
+    public final r5c c() {
+        return this.b;
+    }
+
+    @Override
+    public final int d() {
+        return this.a.d();
+    }
+
+    @Override
+    public final int e(np4 np4Var) {
+        return this.a.u(this.b.a(np4Var));
+    }
+
+    @Override
+    public final void enable() {
+        this.a.enable();
+    }
+
+    public final boolean equals(Object obj) {
+        if (v(obj) && (obj instanceof l57)) {
+            return this.b.equals(((l57) obj).b);
         }
+        return false;
     }
 
-    public static void b(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            for (Object obj2 : (List) obj) {
-                b(sb, i, str, obj2);
-            }
-        } else if (obj instanceof Map) {
-            for (Map.Entry entry : ((Map) obj).entrySet()) {
-                b(sb, i, str, entry);
-            }
-        } else {
-            sb.append('\n');
-            a(i, sb);
-            if (!str.isEmpty()) {
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append(Character.toLowerCase(str.charAt(0)));
-                for (int i2 = 1; i2 < str.length(); i2++) {
-                    char charAt = str.charAt(i2);
-                    if (Character.isUpperCase(charAt)) {
-                        sb2.append("_");
-                    }
-                    sb2.append(Character.toLowerCase(charAt));
-                }
-                str = sb2.toString();
-            }
-            sb.append(str);
-            if (obj instanceof String) {
-                sb.append(": \"");
-                o51 o51Var = o51.c;
-                sb.append(w2f.a(new o51(((String) obj).getBytes(ps5.a))));
-                sb.append('\"');
-            } else if (obj instanceof o51) {
-                sb.append(": \"");
-                sb.append(w2f.a((o51) obj));
-                sb.append('\"');
-            } else if (obj instanceof gv4) {
-                sb.append(" {");
-                c((gv4) obj, sb, i + 2);
-                sb.append("\n");
-                a(i, sb);
-                sb.append("}");
-            } else if (obj instanceof Map.Entry) {
-                sb.append(" {");
-                Map.Entry entry2 = (Map.Entry) obj;
-                int i3 = i + 2;
-                b(sb, i3, "key", entry2.getKey());
-                b(sb, i3, "value", entry2.getValue());
-                sb.append("\n");
-                a(i, sb);
-                sb.append("}");
-            } else {
-                sb.append(": ");
-                sb.append(obj);
-            }
+    @Override
+    public final void f() {
+        this.a.f();
+    }
+
+    @Override
+    public final boolean g(long j, ai2 ai2Var, List list) {
+        return this.a.g(j, ai2Var, list);
+    }
+
+    @Override
+    public final void h(boolean z) {
+        this.a.h(z);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
+    }
+
+    @Override
+    public final np4 i(int i) {
+        return this.b.d[this.a.j(i)];
+    }
+
+    @Override
+    public final int j(int i) {
+        return this.a.j(i);
+    }
+
+    @Override
+    public final int k(long j, List list) {
+        return this.a.k(j, list);
+    }
+
+    @Override
+    public final void l() {
+        this.a.l();
+    }
+
+    @Override
+    public final int length() {
+        return this.a.length();
+    }
+
+    @Override
+    public final int m() {
+        return this.a.m();
+    }
+
+    @Override
+    public final np4 n() {
+        return this.b.d[this.a.m()];
+    }
+
+    @Override
+    public final int o() {
+        return this.a.o();
+    }
+
+    @Override
+    public final boolean p(int i, long j) {
+        return this.a.p(i, j);
+    }
+
+    @Override
+    public final void q(float f) {
+        this.a.q(f);
+    }
+
+    @Override
+    public final Object r() {
+        return this.a.r();
+    }
+
+    @Override
+    public final void s() {
+        this.a.s();
+    }
+
+    @Override
+    public final void t() {
+        this.a.t();
+    }
+
+    @Override
+    public final int u(int i) {
+        return this.a.u(i);
+    }
+
+    public final boolean v(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    public static void c(defpackage.gv4 r21, java.lang.StringBuilder r22, int r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l57.c(gv4, java.lang.StringBuilder, int):void");
+        if (!(obj instanceof l57)) {
+            return false;
+        }
+        return this.a.equals(((l57) obj).a);
     }
 }

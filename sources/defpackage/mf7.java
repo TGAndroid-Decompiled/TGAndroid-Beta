@@ -1,64 +1,17 @@
 package defpackage;
-
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLitePreparedStatement;
 public final class mf7 implements Runnable {
     public final byte a;
-    public final rg7 b;
-    public final ArrayList c;
-    public final ArrayList d;
+    public final uh7 b;
+    public final ik6 c;
 
-    public mf7(rg7 rg7Var, ArrayList arrayList, ArrayList arrayList2, byte b) {
+    public mf7(uh7 uh7Var, ik6 ik6Var, byte b) {
         this.a = b;
-        this.b = rg7Var;
-        this.c = arrayList;
-        this.d = arrayList2;
+        this.b = uh7Var;
+        this.c = ik6Var;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.d;
-        ArrayList arrayList2 = this.c;
-        rg7 rg7Var = this.b;
-        switch (b) {
-            case 0:
-                if (!arrayList2.isEmpty()) {
-                    rg7Var.getMessagesController().j4(arrayList2, true);
-                }
-                if (!arrayList.isEmpty()) {
-                    rg7Var.getMessagesController().c4(arrayList, true);
-                    return;
-                }
-                return;
-            default:
-                SQLitePreparedStatement sQLitePreparedStatement = null;
-                try {
-                    try {
-                        sQLitePreparedStatement = rg7Var.b.executeFast("UPDATE dialogs SET pinned = ? WHERE did = ?");
-                        int size = arrayList2.size();
-                        for (int i = 0; i < size; i++) {
-                            sQLitePreparedStatement.requery();
-                            sQLitePreparedStatement.bindInteger(1, ((Integer) arrayList.get(i)).intValue());
-                            sQLitePreparedStatement.bindLong(2, ((Long) arrayList2.get(i)).longValue());
-                            sQLitePreparedStatement.step();
-                        }
-                        sQLitePreparedStatement.dispose();
-                        return;
-                    } catch (Exception e) {
-                        rg7Var.p(e, true);
-                        if (sQLitePreparedStatement != null) {
-                            sQLitePreparedStatement.dispose();
-                            return;
-                        }
-                        return;
-                    }
-                } catch (Throwable th) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                    }
-                    throw th;
-                }
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mf7.run():void");
     }
 }

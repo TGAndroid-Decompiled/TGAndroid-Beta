@@ -1,39 +1,53 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class jy4 extends kxa {
-    public final byte y3 = 1;
-    public final oy0 z3;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+public final class jy4 implements ngc {
+    public final byte a;
+    public final ty4 b;
 
-    public jy4(vy4 vy4Var, Context context, int i, long j, kqb kqbVar) {
-        super(context, i, j, kqbVar, null);
-        this.z3 = vy4Var;
+    public jy4(ty4 ty4Var, byte b) {
+        this.a = b;
+        this.b = ty4Var;
     }
 
     @Override
-    public final int O() {
-        switch (this.y3) {
-            case 1:
-                return ((kxa) this.z3).O();
-            default:
-                return super.O();
-        }
-    }
-
-    @Override
-    public final e31 j() {
-        switch (this.y3) {
+    public final void a(Object obj) {
+        TL_account.TL_birthday tL_birthday;
+        byte b = this.a;
+        ty4 ty4Var = this.b;
+        switch (b) {
             case 0:
-                vy4 vy4Var = (vy4) this.z3;
-                return new e31(vy4Var.c, vy4Var.J0);
+                ((Boolean) obj).getClass();
+                ty4Var.dismiss();
+                return;
+            case 1:
+                ArrayList arrayList = ty4Var.h2;
+                arrayList.clear();
+                arrayList.addAll((List) obj);
+                return;
             default:
-                return super.j();
+                TL_account.TL_birthday tL_birthday2 = (TL_account.TL_birthday) obj;
+                TL_account.updateBirthday updatebirthday = new TL_account.updateBirthday();
+                updatebirthday.flags |= 1;
+                updatebirthday.birthday = tL_birthday2;
+                TLRPC.UserFull Y1 = ef7.s1(ty4Var.a).Y1(wec.h(ty4Var.a).e());
+                if (Y1 != null) {
+                    tL_birthday = Y1.birthday;
+                    Y1.flags2 |= 32;
+                    Y1.birthday = tL_birthday2;
+                } else {
+                    tL_birthday = null;
+                }
+                ConnectionsManager.getInstance(ty4Var.a).sendRequest(updatebirthday, new fn0(ty4Var, Y1, tL_birthday, (byte) 27), 1024);
+                ef7.s1(ty4Var.a).j2();
+                ef7.s1(ty4Var.a).v4(0L, "BIRTHDAY_SETUP");
+                lq7.f(ty4Var.a).k(108, new Object[0]);
+                ty4Var.i2.O(true);
+                return;
         }
-    }
-
-    public jy4(kxa kxaVar, Context context, int i, long j, kqb kqbVar, View view) {
-        super(context, i, j, kqbVar, view);
-        this.z3 = kxaVar;
     }
 }

@@ -1,17 +1,88 @@
 package defpackage;
 
-import android.webkit.JavascriptInterface;
-public final class qv3 {
-    public final rv3 a;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import android.view.ViewParent;
+import android.webkit.WebView;
+public final class qv3 extends WebView {
+    public final byte a;
+    public final Context b;
+    public final KeyEvent.Callback c;
 
-    public qv3(rv3 rv3Var) {
-        this.a = rv3Var;
+    public qv3(KeyEvent.Callback callback, Context context, Context context2, byte b) {
+        super(context);
+        this.a = b;
+        this.c = callback;
+        this.b = context2;
     }
 
-    @JavascriptInterface
-    public void postEvent(String str, String str2) {
-        if ("loaded".equals(str)) {
-            gl.d3(new ih3(this, (byte) 26));
+    @Override
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                super.draw(canvas);
+                ViewParent parent = getParent();
+                vf8 vf8Var = (vf8) this.c;
+                if (parent != vf8Var && vf8Var.h.getVisibility() == 0) {
+                    canvas.drawColor(-16777216);
+                    vf8Var.j(canvas, getWidth(), getHeight());
+                    return;
+                }
+                return;
+            default:
+                super.draw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 0:
+                hl.u((Activity) this.b, true);
+                super.onAttachedToWindow();
+                return;
+            default:
+                hl.u(this.b, true);
+                super.onAttachedToWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 0:
+                hl.u((Activity) this.b, false);
+                super.onDetachedFromWindow();
+                return;
+            default:
+                hl.u(this.b, false);
+                super.onDetachedFromWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                boolean onTouchEvent = super.onTouchEvent(motionEvent);
+                if (onTouchEvent) {
+                    int action = motionEvent.getAction();
+                    uv3 uv3Var = (uv3) this.c;
+                    if (action == 1) {
+                        uv3Var.E0 = false;
+                    } else {
+                        uv3Var.E0 = true;
+                    }
+                }
+                return onTouchEvent;
+            default:
+                return super.onTouchEvent(motionEvent);
         }
     }
 }

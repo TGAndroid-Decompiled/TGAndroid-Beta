@@ -1,23 +1,41 @@
 package defpackage;
 
-import java.io.Serializable;
+import java.util.concurrent.CountDownLatch;
 public final class nk4 {
-    public long a;
-    public Object b;
-    public Serializable c;
-    public Object d;
+    public final CountDownLatch a;
+    public ez2 b = null;
 
-    public final void a(ty5 ty5Var, boolean z) {
-        ib5 ib5Var = (ib5) this.d;
-        if (((ty5) this.c) != ty5Var) {
-            gl.r(ib5Var);
-            this.c = ty5Var;
-            if (z) {
-                ((q5d) this.b).a(ty5Var);
+    public nk4(CountDownLatch countDownLatch) {
+        this.a = countDownLatch;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof nk4) {
+                nk4 nk4Var = (nk4) obj;
+                if (!this.a.equals(nk4Var.a) || !xt5.a(this.b, nk4Var.b)) {
+                    return false;
+                }
+                return true;
             }
-            if (ty5Var == ty5.b || ty5Var == ty5.c) {
-                gl.e3(ib5Var, this.a);
-            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2 = this.a.hashCode() * 31;
+        ez2 ez2Var = this.b;
+        if (ez2Var == null) {
+            hashCode = 0;
+        } else {
+            hashCode = ez2Var.hashCode();
+        }
+        return hashCode2 + hashCode;
+    }
+
+    public final String toString() {
+        return "Dependency(latch=" + this.a + ", subscriber=" + this.b + ')';
     }
 }

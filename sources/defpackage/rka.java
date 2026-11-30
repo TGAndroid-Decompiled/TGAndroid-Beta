@@ -1,8 +1,28 @@
 package defpackage;
-public interface rka {
-    void H();
 
-    a8 K(String str);
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
+public final class rka extends FragmentContextView {
+    public final yma X0;
 
-    a8 Z(int i, Runnable runnable, String str, boolean z, boolean z2);
+    public rka(yma ymaVar, Context context, e eVar, yma ymaVar2, trb trbVar) {
+        super(context, eVar, ymaVar2, false, trbVar);
+        this.X0 = ymaVar;
+    }
+
+    @Override
+    public final void setVisibility(int i) {
+        boolean z;
+        yma ymaVar = this.X0;
+        jk3 jk3Var = ymaVar.S0;
+        FrameLayout frameLayout = ymaVar.T0;
+        if (i == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        jk3Var.j(frameLayout, z, true);
+    }
 }

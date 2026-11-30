@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Intent;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-public final class zb0 implements ap7 {
+public final class zb0 implements hq7 {
     public final byte a;
     public final Object b;
 
@@ -24,35 +24,35 @@ public final class zb0 implements ap7 {
                 }
                 return;
             case 1:
-                ig6 ig6Var = (ig6) obj;
+                nh6 nh6Var = (nh6) obj;
                 int intValue = ((Integer) objArr[0]).intValue();
                 ((Integer) objArr[1]).getClass();
                 Intent intent = (Intent) objArr[2];
-                ep7.e().n(this, 309);
+                lq7.e().n(this, 309);
                 if (intValue == 200) {
                     try {
-                        ig6Var.G = (GoogleSignInAccount) pqe.b(intent).getResult(zn.class);
-                        ig6Var.h(null);
+                        nh6Var.G = (GoogleSignInAccount) nse.b(intent).getResult(ao.class);
+                        nh6Var.h(null);
                         return;
-                    } catch (zn e) {
-                        yc4.g(e, true);
+                    } catch (ao e) {
+                        ed4.g(e, true);
                         return;
                     }
                 }
                 return;
             default:
-                kh6 kh6Var = (kh6) obj;
+                pi6 pi6Var = (pi6) obj;
                 int intValue2 = ((Integer) objArr[0]).intValue();
                 ((Integer) objArr[1]).getClass();
                 Intent intent2 = (Intent) objArr[2];
-                ep7.e().n(this, 309);
+                lq7.e().n(this, 309);
                 if (intValue2 == 200) {
                     try {
-                        kh6Var.E = (GoogleSignInAccount) pqe.b(intent2).getResult(zn.class);
-                        kh6Var.h(null);
+                        pi6Var.E = (GoogleSignInAccount) nse.b(intent2).getResult(ao.class);
+                        pi6Var.h(null);
                         return;
-                    } catch (zn e2) {
-                        yc4.g(e2, true);
+                    } catch (ao e2) {
+                        ed4.g(e2, true);
                         return;
                     }
                 }

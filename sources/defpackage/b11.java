@@ -1,6 +1,6 @@
 package defpackage;
-public final class b11 extends rt4 implements ft4 {
-    public static final b11 a = new rt4(2, c11.class, "createSegment", "createSegment(JLkotlinx/coroutines/channels/ChannelSegment;)Lkotlinx/coroutines/channels/ChannelSegment;", 1);
+public final class b11 extends wt4 implements kt4 {
+    public static final b11 a = new wt4(2, c11.class, "createSegment", "createSegment(JLkotlinx/coroutines/channels/ChannelSegment;)Lkotlinx/coroutines/channels/ChannelSegment;", 1);
 
     @Override
     public final Object invoke(Object obj, Object obj2) {

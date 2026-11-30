@@ -1,5 +1,8 @@
 package defpackage;
+
+import org.telegram.tgnet.TLRPC;
 public final class l38 {
-    public float a;
-    public float b;
+    public TLRPC.TL_secureValue a;
+    public boolean b;
+    public boolean c;
 }

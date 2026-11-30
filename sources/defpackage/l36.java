@@ -1,70 +1,50 @@
 package defpackage;
 
-import java.util.logging.Logger;
-public final class l36 {
-    public final Object a;
-    public final Object b;
-    public volatile Object c;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.LaunchActivity;
+public final class l36 implements fd {
+    public final byte a;
+    public final int b;
+    public final HashMap c;
+    public final boolean d;
+    public final boolean e;
 
-    public l36(Class cls, byte b) {
-        switch (b) {
-            case 3:
-                this.b = new Object();
-                this.a = cls.getName();
+    public l36(int i, HashMap hashMap, boolean z, boolean z2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = hashMap;
+        this.d = z;
+        this.e = z2;
+    }
+
+    @Override
+    public final void u(id idVar, int i) {
+        switch (this.a) {
+            case 0:
+                int i2 = this.b;
+                HashMap hashMap = this.c;
+                boolean z = this.d;
+                boolean z2 = this.e;
+                String str = LaunchActivity.C1;
+                Utilities.e.c(new gv2(wv2.r(i2), hashMap, z, z2, false, (byte) 0));
+                return;
+            case 1:
+                int i3 = this.b;
+                HashMap hashMap2 = this.c;
+                boolean z3 = this.d;
+                boolean z4 = this.e;
+                String str2 = LaunchActivity.C1;
+                Utilities.e.c(new gv2(wv2.r(i3), hashMap2, z3, z4, true, (byte) 0));
                 return;
             default:
-                this.b = new Object();
-                this.a = cls.getName();
+                int i4 = this.b;
+                HashMap hashMap3 = this.c;
+                boolean z5 = this.d;
+                boolean z6 = this.e;
+                String str3 = LaunchActivity.C1;
+                Utilities.e.c(new gv2(wv2.r(i4), hashMap3, z5, z6, true, (byte) 0));
                 return;
         }
-    }
-
-    public final Logger a() {
-        Logger logger = (Logger) this.c;
-        if (logger != null) {
-            return logger;
-        }
-        synchronized (this.b) {
-            Logger logger2 = (Logger) this.c;
-            if (logger2 != null) {
-                return logger2;
-            }
-            Logger logger3 = Logger.getLogger((String) this.a);
-            this.c = logger3;
-            return logger3;
-        }
-    }
-
-    public final synchronized int[] b() {
-        if (((int[]) this.c) == null) {
-            this.c = ((cp8) this.a).b(this);
-        }
-        return (int[]) this.c;
-    }
-
-    public final Logger c() {
-        Logger logger = (Logger) this.c;
-        if (logger != null) {
-            return logger;
-        }
-        synchronized (((t91) this.b)) {
-            Logger logger2 = (Logger) this.c;
-            if (logger2 != null) {
-                return logger2;
-            }
-            Logger logger3 = Logger.getLogger((String) this.a);
-            this.c = logger3;
-            return logger3;
-        }
-    }
-
-    public l36(String str, r29 r29Var, rs4 rs4Var, dy2 dy2Var) {
-        this.a = str;
-        this.b = new Object();
-    }
-
-    public l36(int[] iArr, cp8 cp8Var) {
-        this.b = iArr;
-        this.a = cp8Var;
     }
 }

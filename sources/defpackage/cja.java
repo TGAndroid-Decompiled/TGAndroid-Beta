@@ -1,34 +1,36 @@
 package defpackage;
+public final class cja implements Runnable {
+    public final byte a;
+    public final yma b;
+    public final int c;
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class cja implements ud5 {
-    public final sla a;
-
-    public cja(sla slaVar) {
-        this.a = slaVar;
+    public cja(yma ymaVar, int i, byte b) {
+        this.a = b;
+        this.b = ymaVar;
+        this.c = i;
     }
 
     @Override
-    public final void a(vd5 vd5Var, long j) {
-        Bundle bundle = new Bundle();
-        bundle.putLong("chat_id", j);
-        bundle.putBoolean("just_created_chat", true);
-        vd5Var.presentFragment(new cv1(bundle), true);
-        gka gkaVar = this.a.S;
-        e eVar = gkaVar.r.y1;
-        if (gkaVar.n != 0) {
-            eVar.getConnectionsManager().cancelRequest(gkaVar.n, true);
-            gkaVar.n = 0;
-        }
-        gkaVar.d.clear();
-        gkaVar.e = false;
-        gkaVar.h = false;
-        gkaVar.E(0L);
-        TLRPC.User X1 = eVar.getMessagesController().X1(Long.valueOf(gkaVar.F()));
-        if (X1 != null) {
-            eVar.getMessagesController().f3(X1, eVar.getClassGuid(), true, null);
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        yma ymaVar = this.b;
+        switch (b) {
+            case 0:
+                ymaVar.U0(i, ymaVar.m1, ymaVar.y1);
+                return;
+            case 1:
+                ymaVar.n1(i, false);
+                return;
+            case 2:
+                ymaVar.o1(i);
+                return;
+            case 3:
+                ymaVar.V0(i, ymaVar.m1, ymaVar.y1);
+                return;
+            default:
+                ymaVar.o1(i);
+                return;
         }
     }
 }

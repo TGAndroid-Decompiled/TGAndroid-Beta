@@ -1,378 +1,265 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.media.session.MediaSession;
+import android.content.Context;
 import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.support.v4.media.RatingCompat;
-import android.support.v4.media.session.MediaSessionCompat$QueueItem;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
 import android.support.v4.media.session.MediaSessionCompat$Token;
-import android.support.v4.media.session.ParcelableVolumeInfo;
-import android.support.v4.media.session.PlaybackStateCompat;
-import android.view.View;
-import androidx.versionedparcelable.ParcelImpl;
+import android.util.Log;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
-public final class qy6 implements Parcelable.Creator {
-    public final byte a;
+public final class qy6 {
+    public static s15 c;
+    public final Context a;
+    public final ArrayList b = new ArrayList();
 
-    public qy6(byte b) {
-        this.a = b;
+    static {
+        Log.isLoggable("AxMediaRouter", 3);
     }
 
-    @Override
-    public final Object createFromParcel(Parcel parcel) {
-        int i = 0;
-        boolean z = false;
-        int i2 = 0;
-        int i3 = 0;
-        int i4 = 0;
-        PendingIntent pendingIntent = null;
-        String str = null;
-        ArrayList arrayList = null;
-        String str2 = null;
-        ArrayList arrayList2 = null;
-        String str3 = null;
-        bm5 bm5Var = null;
-        Bundle bundle = null;
-        PendingIntent pendingIntent2 = null;
-        switch (this.a) {
-            case 0:
-                return new sy6(parcel);
-            case 1:
-                return new MediaSessionCompat$QueueItem(parcel);
-            case 2:
-                MediaSession.Token token = (MediaSession.Token) parcel.readParcelable(null);
-                token.getClass();
-                return new ty6(token, null);
-            case 3:
-                return new MediaSessionCompat$Token(parcel.readParcelable(null), null);
-            case 4:
-                ?? baseSavedState = new View.BaseSavedState(parcel);
-                baseSavedState.a = parcel.readInt();
-                return baseSavedState;
-            case 5:
-                return new ParcelImpl(parcel);
-            case 6:
-                ?? obj = new Object();
-                obj.a = parcel.readInt();
-                obj.c = parcel.readInt();
-                obj.d = parcel.readInt();
-                obj.e = parcel.readInt();
-                obj.b = parcel.readInt();
-                return obj;
-            case 7:
-                int z2 = y0f.z(parcel);
-                while (parcel.dataPosition() < z2) {
-                    int readInt = parcel.readInt();
-                    if (((char) readInt) != 1) {
-                        y0f.y(parcel, readInt);
-                    } else {
-                        pendingIntent = (PendingIntent) y0f.g(parcel, readInt, PendingIntent.CREATOR);
+    public qy6(Context context) {
+        this.a = context;
+    }
+
+    public static void b() {
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            return;
+        }
+        llb.g("The media router service must only be accessed on the application's main thread.");
+    }
+
+    public static s15 c() {
+        s15 s15Var = c;
+        if (s15Var != null) {
+            return s15Var;
+        }
+        llb.g("getGlobalRouter cannot be called when sGlobal is null");
+        return null;
+    }
+
+    public static qy6 d(Context context) {
+        if (context != null) {
+            b();
+            s15 s15Var = c;
+            if (s15Var == null) {
+                s15Var = new s15(context.getApplicationContext());
+                c = s15Var;
+            }
+            ArrayList arrayList = s15Var.i;
+            int size = arrayList.size();
+            while (true) {
+                size--;
+                if (size >= 0) {
+                    qy6 qy6Var = (qy6) ((WeakReference) arrayList.get(size)).get();
+                    if (qy6Var == null) {
+                        arrayList.remove(size);
+                    } else if (qy6Var.a == context) {
+                        return qy6Var;
                     }
+                } else {
+                    qy6 qy6Var2 = new qy6(context);
+                    arrayList.add(new WeakReference(qy6Var2));
+                    return qy6Var2;
                 }
-                y0f.m(parcel, z2);
-                return new n88(pendingIntent);
-            case 8:
-                int z3 = y0f.z(parcel);
-                while (parcel.dataPosition() < z3) {
-                    int readInt2 = parcel.readInt();
-                    if (((char) readInt2) != 1) {
-                        y0f.y(parcel, readInt2);
-                    } else {
-                        pendingIntent2 = (PendingIntent) y0f.g(parcel, readInt2, PendingIntent.CREATOR);
-                    }
-                }
-                y0f.m(parcel, z3);
-                return new o88(pendingIntent2);
-            case 9:
-                return new uh8(parcel);
-            case 10:
-                return new PlaybackStateCompat(parcel);
-            case 11:
-                return new th8(parcel);
-            case 12:
-                return new c59(parcel.readInt(), parcel.readFloat());
-            case 13:
-                return new RatingCompat(parcel.readInt(), parcel.readFloat());
-            case 14:
-                int z4 = y0f.z(parcel);
-                while (parcel.dataPosition() < z4) {
-                    y0f.y(parcel, parcel.readInt());
-                }
-                y0f.m(parcel, z4);
-                return new Object();
-            case 15:
-                int z5 = y0f.z(parcel);
-                while (parcel.dataPosition() < z5) {
-                    y0f.y(parcel, parcel.readInt());
-                }
-                y0f.m(parcel, z5);
-                return new Object();
-            case 16:
-                int z6 = y0f.z(parcel);
-                while (parcel.dataPosition() < z6) {
-                    y0f.y(parcel, parcel.readInt());
-                }
-                y0f.m(parcel, z6);
-                return new Object();
-            case 17:
-                int z7 = y0f.z(parcel);
-                while (parcel.dataPosition() < z7) {
-                    int readInt3 = parcel.readInt();
-                    if (((char) readInt3) != 2) {
-                        y0f.y(parcel, readInt3);
-                    } else {
-                        bundle = y0f.a(parcel, readInt3);
-                    }
-                }
-                y0f.m(parcel, z7);
-                return new ec9(bundle);
-            case 18:
-                ?? obj2 = new Object();
-                IBinder readStrongBinder = parcel.readStrongBinder();
-                int i5 = vg9.b;
-                if (readStrongBinder != null) {
-                    IInterface queryLocalInterface = readStrongBinder.queryLocalInterface(bm5.h);
-                    if (queryLocalInterface != null && (queryLocalInterface instanceof bm5)) {
-                        bm5Var = (bm5) queryLocalInterface;
-                    } else {
-                        ?? obj3 = new Object();
-                        obj3.a = readStrongBinder;
-                        bm5Var = obj3;
-                    }
-                }
-                obj2.a = bm5Var;
-                return obj2;
-            case 19:
-                int z8 = y0f.z(parcel);
-                while (parcel.dataPosition() < z8) {
-                    y0f.y(parcel, parcel.readInt());
-                }
-                y0f.m(parcel, z8);
-                return new Object();
-            case 20:
-                return new jfb(parcel);
-            case 21:
-                int z9 = y0f.z(parcel);
-                while (parcel.dataPosition() < z9) {
-                    int readInt4 = parcel.readInt();
-                    if (((char) readInt4) != 1) {
-                        y0f.y(parcel, readInt4);
-                    } else {
-                        str3 = y0f.h(parcel, readInt4);
-                    }
-                }
-                y0f.m(parcel, z9);
-                return new l7d(str3);
-            case 22:
-                int z10 = y0f.z(parcel);
-                String str4 = null;
-                int i6 = 0;
-                while (parcel.dataPosition() < z10) {
-                    int readInt5 = parcel.readInt();
-                    char c = (char) readInt5;
-                    if (c != 1) {
-                        if (c != 2) {
-                            if (c != 3) {
-                                y0f.y(parcel, readInt5);
-                            } else {
-                                i6 = y0f.u(parcel, readInt5);
-                            }
-                        } else {
-                            str4 = y0f.h(parcel, readInt5);
-                        }
-                    } else {
-                        i = y0f.u(parcel, readInt5);
-                    }
-                }
-                y0f.m(parcel, z10);
-                return new p7d(i, i6, str4);
-            case 23:
-                int z11 = y0f.z(parcel);
-                String str5 = null;
-                int i7 = 0;
-                while (parcel.dataPosition() < z11) {
-                    int readInt6 = parcel.readInt();
-                    char c2 = (char) readInt6;
-                    if (c2 != 1) {
-                        if (c2 != 2) {
-                            if (c2 != 3) {
-                                y0f.y(parcel, readInt6);
-                            } else {
-                                i7 = y0f.u(parcel, readInt6);
-                            }
-                        } else {
-                            str5 = y0f.h(parcel, readInt6);
-                        }
-                    } else {
-                        i4 = y0f.u(parcel, readInt6);
-                    }
-                }
-                y0f.m(parcel, z11);
-                return new mgc(i4, i7, str5);
-            case 24:
-                int z12 = y0f.z(parcel);
-                while (parcel.dataPosition() < z12) {
-                    int readInt7 = parcel.readInt();
-                    if (((char) readInt7) != 1) {
-                        y0f.y(parcel, readInt7);
-                    } else {
-                        arrayList2 = y0f.l(parcel, readInt7, p7d.CREATOR);
-                    }
-                }
-                y0f.m(parcel, z12);
-                return new t7d(arrayList2);
-            case 25:
-                int z13 = y0f.z(parcel);
-                while (parcel.dataPosition() < z13) {
-                    int readInt8 = parcel.readInt();
-                    if (((char) readInt8) != 1) {
-                        y0f.y(parcel, readInt8);
-                    } else {
-                        str2 = y0f.h(parcel, readInt8);
-                    }
-                }
-                y0f.m(parcel, z13);
-                return new x7d(str2);
-            case 26:
-                int z14 = y0f.z(parcel);
-                while (parcel.dataPosition() < z14) {
-                    int readInt9 = parcel.readInt();
-                    if (((char) readInt9) != 1) {
-                        y0f.y(parcel, readInt9);
-                    } else {
-                        arrayList = y0f.e(parcel, readInt9);
-                    }
-                }
-                y0f.m(parcel, z14);
-                return new c8d(arrayList);
-            case 27:
-                int z15 = y0f.z(parcel);
-                Bundle bundle2 = null;
-                int i8 = 0;
-                while (parcel.dataPosition() < z15) {
-                    int readInt10 = parcel.readInt();
-                    char c3 = (char) readInt10;
-                    if (c3 != 1) {
-                        if (c3 != 2) {
-                            if (c3 != 3) {
-                                y0f.y(parcel, readInt10);
-                            } else {
-                                bundle2 = y0f.a(parcel, readInt10);
-                            }
-                        } else {
-                            i8 = y0f.u(parcel, readInt10);
-                        }
-                    } else {
-                        i3 = y0f.u(parcel, readInt10);
-                    }
-                }
-                y0f.m(parcel, z15);
-                return new b25(i3, i8, bundle2);
-            case 28:
-                int z16 = y0f.z(parcel);
-                while (parcel.dataPosition() < z16) {
-                    int readInt11 = parcel.readInt();
-                    char c4 = (char) readInt11;
-                    if (c4 != 1) {
-                        if (c4 != 2) {
-                            y0f.y(parcel, readInt11);
-                        } else {
-                            str = y0f.h(parcel, readInt11);
-                        }
-                    } else {
-                        i2 = y0f.u(parcel, readInt11);
-                    }
-                }
-                y0f.m(parcel, z16);
-                return new nj2(i2, str);
-            default:
-                int z17 = y0f.z(parcel);
-                int i9 = 0;
-                while (parcel.dataPosition() < z17) {
-                    int readInt12 = parcel.readInt();
-                    char c5 = (char) readInt12;
-                    if (c5 != 1) {
-                        if (c5 != 2) {
-                            y0f.y(parcel, readInt12);
-                        } else {
-                            i9 = y0f.u(parcel, readInt12);
-                        }
-                    } else {
-                        z = y0f.n(parcel, readInt12);
-                    }
-                }
-                y0f.m(parcel, z17);
-                return new di7(i9, z);
+            }
+        } else {
+            wd6.i("context must not be null");
+            return null;
         }
     }
 
-    @Override
-    public final Object[] newArray(int i) {
-        switch (this.a) {
-            case 0:
-                return new sy6[i];
-            case 1:
-                return new MediaSessionCompat$QueueItem[i];
-            case 2:
-                return new ty6[i];
-            case 3:
-                return new MediaSessionCompat$Token[i];
-            case 4:
-                return new jm7[i];
-            case 5:
-                return new ParcelImpl[i];
-            case 6:
-                return new ParcelableVolumeInfo[i];
-            case 7:
-                return new n88[i];
-            case 8:
-                return new o88[i];
-            case 9:
-                return new uh8[i];
-            case 10:
-                return new PlaybackStateCompat[i];
-            case 11:
-                return new th8[i];
-            case 12:
-                return new c59[i];
-            case 13:
-                return new RatingCompat[i];
-            case 14:
-                return new db9[i];
-            case 15:
-                return new eb9[i];
-            case 16:
-                return new pb9[i];
-            case 17:
-                return new ec9[i];
-            case 18:
-                return new wg9[i];
-            case 19:
-                return new pna[i];
-            case 20:
-                return new jfb[i];
-            case 21:
-                return new l7d[i];
-            case 22:
-                return new p7d[i];
-            case 23:
-                return new mgc[i];
-            case 24:
-                return new t7d[i];
-            case 25:
-                return new x7d[i];
-            case 26:
-                return new c8d[i];
-            case 27:
-                return new b25[i];
-            case 28:
-                return new nj2[i];
-            default:
-                return new di7[i];
+    public static MediaSessionCompat$Token e() {
+        s15 s15Var = c;
+        if (s15Var != null) {
+            cn3 cn3Var = s15Var.C;
+            if (cn3Var != null) {
+                wz6 wz6Var = (wz6) cn3Var.b;
+                if (wz6Var != null) {
+                    return ((jz6) wz6Var.b).c;
+                }
+                return null;
+            }
+            wz6 wz6Var2 = s15Var.D;
+            if (wz6Var2 != null) {
+                return ((jz6) wz6Var2.b).c;
+            }
+            return null;
         }
+        return null;
+    }
+
+    public static oy6 f() {
+        b();
+        return c().e();
+    }
+
+    public static boolean g() {
+        Bundle bundle;
+        if (c == null) {
+            return false;
+        }
+        sy6 sy6Var = c().u;
+        if (sy6Var != null && (bundle = sy6Var.e) != null && !bundle.getBoolean("androidx.mediarouter.media.MediaRouterParams.ENABLE_GROUP_VOLUME_UX", true)) {
+            return false;
+        }
+        return true;
+    }
+
+    public static void i(sy6 sy6Var) {
+        boolean z;
+        b();
+        s15 c2 = c();
+        sy6 sy6Var2 = c2.u;
+        p15 p15Var = c2.a;
+        c2.u = sy6Var;
+        boolean f = c2.f();
+        rw6 rw6Var = c2.r;
+        if (f) {
+            if (rw6Var == null) {
+                rw6 rw6Var2 = new rw6(c2.h, new bj4(c2, (byte) 4));
+                c2.r = rw6Var2;
+                c2.a(rw6Var2, true);
+                c2.k();
+                kf3 kf3Var = c2.c;
+                ((Handler) kf3Var.d).post((wk7) kf3Var.h);
+            }
+            if (sy6Var2 != null && sy6Var2.d) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (z != sy6Var.d) {
+                rw6 rw6Var3 = c2.r;
+                rw6Var3.h = c2.A;
+                if (!rw6Var3.b) {
+                    rw6Var3.b = true;
+                    ((d1) rw6Var3.e).sendEmptyMessage(2);
+                }
+            }
+        } else if (rw6Var != null) {
+            ny6 d = c2.d(rw6Var);
+            if (d != null) {
+                b();
+                rw6Var.f = null;
+                rw6Var.h(null);
+                c2.m(d, null);
+                p15Var.b(514, d);
+                c2.l.remove(d);
+            }
+            c2.r = null;
+            kf3 kf3Var2 = c2.c;
+            ((Handler) kf3Var2.d).post((wk7) kf3Var2.h);
+        }
+        p15Var.b(769, sy6Var);
+    }
+
+    public static void j(int i) {
+        if (i >= 0 && i <= 3) {
+            b();
+            s15 c2 = c();
+            oy6 c3 = c2.c();
+            if (c2.e() != c3) {
+                c2.i(c3, i);
+                return;
+            }
+            return;
+        }
+        wd6.i("Unsupported reason to unselect route");
+    }
+
+    public final void a(iy6 iy6Var, jy6 jy6Var, int i) {
+        ky6 ky6Var;
+        if (iy6Var != null) {
+            if (jy6Var != null) {
+                b();
+                ArrayList arrayList = this.b;
+                int size = arrayList.size();
+                boolean z = false;
+                int i2 = 0;
+                while (true) {
+                    if (i2 < size) {
+                        if (((ky6) arrayList.get(i2)).b == jy6Var) {
+                            break;
+                        }
+                        i2++;
+                    } else {
+                        i2 = -1;
+                        break;
+                    }
+                }
+                if (i2 < 0) {
+                    ky6Var = new ky6(this, jy6Var);
+                    arrayList.add(ky6Var);
+                } else {
+                    ky6Var = (ky6) arrayList.get(i2);
+                }
+                boolean z2 = true;
+                if (i != ky6Var.d) {
+                    ky6Var.d = i;
+                    z = true;
+                }
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                if ((i & 1) != 0) {
+                    z = true;
+                }
+                ky6Var.e = elapsedRealtime;
+                iy6 iy6Var2 = ky6Var.c;
+                iy6Var2.a();
+                iy6Var.a();
+                if (!iy6Var2.b.containsAll(iy6Var.b)) {
+                    iy6 iy6Var3 = ky6Var.c;
+                    ?? obj = new Object();
+                    if (iy6Var3 != null) {
+                        iy6Var3.a();
+                        if (!iy6Var3.b.isEmpty()) {
+                            obj.a = new ArrayList(iy6Var3.b);
+                        }
+                        obj.a(iy6Var.c());
+                        ky6Var.c = obj.b();
+                    } else {
+                        wd6.i("selector must not be null");
+                        return;
+                    }
+                } else {
+                    z2 = z;
+                }
+                if (z2) {
+                    c().k();
+                    return;
+                }
+                return;
+            }
+            wd6.i("callback must not be null");
+            return;
+        }
+        wd6.i("selector must not be null");
+    }
+
+    public final void h(jy6 jy6Var) {
+        if (jy6Var != null) {
+            b();
+            ArrayList arrayList = this.b;
+            int size = arrayList.size();
+            int i = 0;
+            while (true) {
+                if (i < size) {
+                    if (((ky6) arrayList.get(i)).b == jy6Var) {
+                        break;
+                    }
+                    i++;
+                } else {
+                    i = -1;
+                    break;
+                }
+            }
+            if (i >= 0) {
+                arrayList.remove(i);
+                c().k();
+                return;
+            }
+            return;
+        }
+        wd6.i("callback must not be null");
     }
 }

@@ -1,39 +1,33 @@
 package defpackage;
 
-import org.telegram.ui.PrivacySettingsActivity;
-public final class tp8 implements Runnable {
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.ImageView;
+public final class tp8 extends ImageView {
     public final byte a;
-    public final PrivacySettingsActivity b;
+    public final vp8 b;
 
-    public tp8(PrivacySettingsActivity privacySettingsActivity, byte b) {
-        this.a = b;
-        this.b = privacySettingsActivity;
+    public tp8(vp8 vp8Var, Context context, int i, int i2) {
+        super(context);
+        this.b = vp8Var;
+        this.a = i;
+        setBackground(xrb.f0(1090519039, 1, -1));
+        setScaleType(ImageView.ScaleType.CENTER);
+        setImageResource(i2);
+        setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
+        setOnClickListener(new ib(this, i, (byte) 5));
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        PrivacySettingsActivity privacySettingsActivity = this.b;
-        switch (b) {
-            case 0:
-                privacySettingsActivity.a.f();
-                privacySettingsActivity.S = true;
-                return;
-            case 1:
-                privacySettingsActivity.c.dismiss();
-                return;
-            default:
-                privacySettingsActivity.getClass();
-                d21 d21Var = new d21(privacySettingsActivity.getParentActivity(), null);
-                d21Var.h(2131624009, new String[0]);
-                d21Var.b.setText(sc6.M0(2131742434, null));
-                w21.g(privacySettingsActivity, d21Var, 1500).j();
-                try {
-                    privacySettingsActivity.fragmentView.performHapticFeedback(3, 2);
-                } catch (Exception unused) {
-                }
-                privacySettingsActivity.D0();
-                return;
-        }
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Button");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(hl.M(40.0f), hl.M(40.0f));
     }
 }

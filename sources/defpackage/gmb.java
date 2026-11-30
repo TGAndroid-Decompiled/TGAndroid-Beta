@@ -1,58 +1,56 @@
 package defpackage;
+public final class gmb {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public float[] f;
+    public boolean g;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-public final class gmb extends jpa {
-    public final zm3 g0;
-    public final kqb h0;
-    public final emb i0;
-
-    public gmb(Context context, kqb kqbVar, emb embVar) {
-        super(context, null);
-        this.h0 = kqbVar;
-        this.i0 = embVar;
-        this.g0 = new zm3((byte) 7);
-    }
-
-    @Override
-    public final boolean O() {
-        return false;
-    }
-
-    @Override
-    public final boolean P() {
-        return false;
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.i0) {
-            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.save();
-            RectF rectF = gl.P;
-            rectF.set(0.0f, 0.0f, gl.M(45.0f), getHeight());
-            this.g0.r(canvas, rectF, 0, 1.0f);
-            canvas.restore();
-            canvas.restore();
-            return drawChild;
+    public final int a(int i) {
+        float f;
+        if (i <= 0) {
+            return Integer.MAX_VALUE;
         }
-        return super.drawChild(canvas, view, j);
+        int i2 = 0;
+        for (float f2 : this.f) {
+            if (f2 <= i) {
+                i2++;
+            } else {
+                i2 += (int) Math.ceil((f2 * 1.12f) / f);
+            }
+        }
+        return Math.max(1, i2);
     }
 
-    @Override
-    public final kqb getResourceProvider() {
-        return this.h0;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(gl.q.x, 1073741824);
-        emb embVar = this.i0;
-        embVar.measure(makeMeasureSpec, i2);
-        setMeasuredDimension(View.MeasureSpec.getSize(i), embVar.getMeasuredHeight() + gl.M(24.0f));
+    public final int b(int i) {
+        int i2;
+        int i3;
+        if (!this.g && i > 1 && this.f != null) {
+            int i4 = this.d;
+            int i5 = this.e;
+            if (i4 < i5) {
+                if (a(i5) > i) {
+                    i2 = this.c;
+                    i3 = this.e;
+                    return i2 + i3;
+                }
+                int i6 = this.d;
+                int i7 = this.e;
+                while (i6 < i7) {
+                    int i8 = (i6 + i7) >>> 1;
+                    if (a(i8) <= i) {
+                        i7 = i8;
+                    } else {
+                        i6 = i8 + 1;
+                    }
+                }
+                return this.c + i6;
+            }
+        }
+        i2 = this.c;
+        i3 = this.e;
+        return i2 + i3;
     }
 }

@@ -1,17 +1,18 @@
 package defpackage;
-public final class aze implements us7 {
-    public static final aze a = new Object();
+public final class aze {
+    public final Long a;
+    public final Long b;
+    public final Long c;
+    public final Long d;
+    public final Long e;
+    public final Long f;
 
-    static {
-        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public aze(oye oyeVar) {
+        this.a = oyeVar.a;
+        this.b = oyeVar.b;
+        this.c = oyeVar.c;
+        this.d = oyeVar.d;
+        this.e = oyeVar.e;
+        this.f = oyeVar.f;
     }
 }

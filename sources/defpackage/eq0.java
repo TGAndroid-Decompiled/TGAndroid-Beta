@@ -25,27 +25,27 @@ public abstract class eq0 extends View {
     public int f;
     public int h;
     public int n;
-    public t76 r;
-    public final p76 s;
+    public w86 r;
+    public final s86 s;
     public cq0 w;
     public final int x;
-    public final kqb y;
+    public final trb y;
 
-    public eq0(int i, kqb kqbVar, Context context) {
+    public eq0(int i, trb trbVar, Context context) {
         super(context);
-        this.s = new p76(this);
-        this.I = gl.M(4.0f);
+        this.s = new s86(this);
+        this.I = hl.M(4.0f);
         this.x = i;
-        this.y = kqbVar;
+        this.y = trbVar;
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.F = imageReceiver;
         imageReceiver.K0 = true;
         imageReceiver.B0 = true;
         imageReceiver.t1 = (short) 300;
-        int v0 = pqb.v0(pqb.i6, kqbVar);
-        int i2 = kha.U0;
+        int v0 = xrb.v0(xrb.i6, trbVar);
+        int i2 = qia.U0;
         this.L = i2;
-        hf0 Y = pqb.Y(v0, i2, i2);
+        hf0 Y = xrb.Y(v0, i2, i2);
         this.K = Y;
         Y.setCallback(this);
     }
@@ -93,13 +93,13 @@ public abstract class eq0 extends View {
         canvas.save();
         canvas.translate(getSideMenuWidth() / 2.0f, 0.0f);
         int width = (getWidth() - this.e) / 2;
-        int M = gl.M(2.0f) + this.E;
-        Drawable k = pqb.q3.k();
+        int M = hl.M(2.0f) + this.E;
+        Drawable k = xrb.q3.k();
         if (k != null) {
             k.setBounds(width, M, this.e + width, this.f + M);
             k.draw(canvas);
         }
-        Point point = gl.q;
+        Point point = hl.q;
         int i = point.x;
         int i2 = point.y;
         if (getParent() instanceof View) {
@@ -107,28 +107,28 @@ public abstract class eq0 extends View {
             i = view.getMeasuredWidth();
             i2 = view.getMeasuredHeight();
         }
-        kqb kqbVar = this.y;
-        if (kqbVar != null) {
-            drawable = kqbVar.getDrawable("drawableMsgInMedia");
+        trb trbVar = this.y;
+        if (trbVar != null) {
+            drawable = trbVar.getDrawable("drawableMsgInMedia");
         } else {
             drawable = null;
         }
         if (drawable == null) {
-            drawable = pqb.P0("drawableMsgInMedia");
+            drawable = xrb.P0("drawableMsgInMedia");
         }
-        y47 y47Var = (y47) drawable;
-        y47Var.o((int) getY(), i, i2);
-        y47Var.setBounds(width, 0, this.e + width, this.f);
-        y47Var.draw(canvas);
+        a67 a67Var = (a67) drawable;
+        a67Var.o((int) getY(), i, i2);
+        a67Var.setBounds(width, 0, this.e + width, this.f);
+        a67Var.draw(canvas);
         hf0 hf0Var = this.K;
         if (hf0Var != null) {
             int i3 = this.L;
-            int i4 = kha.U0;
+            int i4 = qia.U0;
             if (i3 != i4) {
                 this.L = i4;
-                pqb.E1(hf0Var, i4, i4);
+                xrb.E1(hf0Var, i4, i4);
             }
-            hf0Var.setBounds(gl.M(2.0f) + width, gl.M(2.0f), (this.e + width) - gl.M(2.0f), this.f - gl.M(2.0f));
+            hf0Var.setBounds(hl.M(2.0f) + width, hl.M(2.0f), (this.e + width) - hl.M(2.0f), this.f - hl.M(2.0f));
             hf0Var.draw(canvas);
         }
         int i5 = this.I;
@@ -136,18 +136,18 @@ public abstract class eq0 extends View {
         ImageReceiver imageReceiver = this.F;
         imageReceiver.i0(width + i5, i5, this.e - (i5 << 1), f2);
         imageReceiver.h(canvas, null);
-        pqb.o2.setColor(pqb.v0(pqb.Vc, kqbVar));
-        pqb.o2.linkColor = pqb.v0(pqb.Xc, kqbVar);
+        xrb.o2.setColor(xrb.v0(xrb.Vc, trbVar));
+        xrb.o2.linkColor = xrb.v0(xrb.Xc, trbVar);
         canvas.save();
         if (this.G) {
             f = 14.0f;
         } else {
             f = 11.0f;
         }
-        int M2 = gl.M(f) + width;
+        int M2 = hl.M(f) + width;
         this.h = M2;
         float f3 = M2;
-        int M3 = gl.M(11.0f) + M;
+        int M3 = hl.M(11.0f) + M;
         this.n = M3;
         canvas.translate(f3, M3);
         if (this.s.g(canvas)) {
@@ -172,7 +172,7 @@ public abstract class eq0 extends View {
 
     @Override
     public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), gl.M(8.0f) + this.f);
+        setMeasuredDimension(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), hl.M(8.0f) + this.f);
     }
 
     @Override

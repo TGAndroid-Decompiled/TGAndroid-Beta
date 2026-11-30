@@ -9,7 +9,7 @@ public final class ik1 implements Iterator {
     public ik1(char c, char c2) {
         boolean z;
         this.a = c2;
-        if (us5.b(c, c2) <= 0) {
+        if (xt5.b(c, c2) <= 0) {
             z = true;
         } else {
             z = false;
@@ -30,7 +30,7 @@ public final class ik1 implements Iterator {
             if (this.b) {
                 this.b = false;
             } else {
-                kr5.n();
+                d85.m();
                 return null;
             }
         } else {

@@ -1,67 +1,58 @@
 package defpackage;
 
 import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class ig2 implements Runnable {
-    public final byte a;
-    public final jg2 b;
-    public final String c;
+public final class ig2 implements tl6, iz9 {
+    public final kg2 a;
 
-    public ig2(jg2 jg2Var, String str, byte b) {
-        this.a = b;
-        this.b = jg2Var;
-        this.c = str;
+    public ig2(kg2 kg2Var) {
+        this.a = kg2Var;
     }
 
     @Override
-    public final void run() {
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        co1 co1Var;
-        boolean z;
-        long j;
-        switch (this.a) {
-            case 0:
-                jg2 jg2Var = this.b;
-                jg2Var.getClass();
-                gl.d3(new ig2(jg2Var, this.c, (byte) 1));
-                return;
-            default:
-                jg2 jg2Var2 = this.b;
-                jg2Var2.n = null;
-                kg2 kg2Var = jg2Var2.E;
-                TLRPC.Chat chat = kg2Var.n;
-                int i = kg2Var.e1;
-                if (!fd2.T(chat) && kg2Var.r != null) {
-                    arrayList = new ArrayList(kg2Var.r.participants.participants);
-                } else {
-                    arrayList = null;
-                }
-                if (i == 1) {
-                    arrayList2 = new ArrayList(kg2Var.getContactsController().f0);
-                } else {
-                    arrayList2 = null;
-                }
-                String str = this.c;
-                if (arrayList == null && arrayList2 == null) {
-                    jg2Var2.s = false;
-                    co1Var = null;
-                } else {
-                    co1Var = new co1(jg2Var2, str, arrayList, arrayList2, (byte) 11);
-                }
-                cy9 cy9Var = jg2Var2.h;
-                if (i != 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (fd2.T(kg2Var.n)) {
-                    j = kg2Var.N;
-                } else {
-                    j = 0;
-                }
-                cy9Var.h(str, z, false, true, false, false, j, false, kg2Var.O, 1, 0L, co1Var);
-                return;
+    public final boolean C1(int i) {
+        return true;
+    }
+
+    @Override
+    public final ik6 D0() {
+        return null;
+    }
+
+    @Override
+    public final ik6 Z0() {
+        return null;
+    }
+
+    @Override
+    public final boolean a(ul6 ul6Var, boolean z) {
+        int intValue = ((Integer) ul6Var.getTag()).intValue();
+        kg2 kg2Var = this.a;
+        TLObject E = kg2Var.E(intValue);
+        if (E instanceof TLRPC.ChannelParticipant) {
+            return kg2Var.E.h0((TLRPC.ChannelParticipant) E, !z, ul6Var);
         }
+        return false;
+    }
+
+    @Override
+    public final void p(int i) {
+        kg2 kg2Var = this.a;
+        lg2 lg2Var = kg2Var.E;
+        if (!kg2Var.h.e()) {
+            int i2 = kg2Var.r;
+            kg2Var.f();
+            if (kg2Var.r > i2) {
+                lg2Var.B0(i2);
+            }
+            if (!kg2Var.s && kg2Var.r == 0 && i != 0) {
+                lg2Var.b.e(false, true);
+            }
+        }
+    }
+
+    @Override
+    public final void X1(ArrayList arrayList) {
     }
 }

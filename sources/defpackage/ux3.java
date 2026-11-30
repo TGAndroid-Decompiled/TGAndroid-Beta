@@ -1,61 +1,32 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.text.Editable;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-import android.view.inputmethod.InputConnectionWrapper;
-import android.widget.EditText;
-public final class ux3 extends InputConnectionWrapper {
-    public final EditText a;
-    public final og5 b;
+import java.util.concurrent.ThreadPoolExecutor;
+public final class ux3 extends qoe {
+    public final qoe a;
+    public final ThreadPoolExecutor b;
 
-    public ux3(EditText editText, InputConnection inputConnection, EditorInfo editorInfo) {
-        super(inputConnection, false);
-        int i;
-        og5 og5Var = new og5((byte) 19);
-        this.a = editText;
-        this.b = og5Var;
-        if (px3.j != null) {
-            px3 a = px3.a();
-            if (a.b() != 1 || editorInfo == null) {
-                return;
-            }
-            if (editorInfo.extras == null) {
-                editorInfo.extras = new Bundle();
-            }
-            sj sjVar = a.e;
-            sjVar.getClass();
-            Bundle bundle = editorInfo.extras;
-            gh7 gh7Var = (gh7) ((hba) sjVar.c).a;
-            int a2 = gh7Var.a(4);
-            if (a2 != 0) {
-                i = gh7Var.b.getInt(a2 + gh7Var.a);
-            } else {
-                i = 0;
-            }
-            bundle.putInt("android.support.text.emoji.emojiCompat_metadataVersion", i);
-            editorInfo.extras.putBoolean("android.support.text.emoji.emojiCompat_replaceAll", false);
+    public ux3(qoe qoeVar, ThreadPoolExecutor threadPoolExecutor) {
+        this.a = qoeVar;
+        this.b = threadPoolExecutor;
+    }
+
+    @Override
+    public final void a(Throwable th) {
+        ThreadPoolExecutor threadPoolExecutor = this.b;
+        try {
+            this.a.a(th);
+        } finally {
+            threadPoolExecutor.shutdown();
         }
     }
 
     @Override
-    public final boolean deleteSurroundingText(int i, int i2) {
-        Editable editableText = this.a.getEditableText();
-        this.b.getClass();
-        if (!uy6.v(this, editableText, i, i2, false) && !super.deleteSurroundingText(i, i2)) {
-            return false;
+    public final void b(nca ncaVar) {
+        ThreadPoolExecutor threadPoolExecutor = this.b;
+        try {
+            this.a.b(ncaVar);
+        } finally {
+            threadPoolExecutor.shutdown();
         }
-        return true;
-    }
-
-    @Override
-    public final boolean deleteSurroundingTextInCodePoints(int i, int i2) {
-        Editable editableText = this.a.getEditableText();
-        this.b.getClass();
-        if (uy6.v(this, editableText, i, i2, true) || super.deleteSurroundingTextInCodePoints(i, i2)) {
-            return true;
-        }
-        return false;
     }
 }

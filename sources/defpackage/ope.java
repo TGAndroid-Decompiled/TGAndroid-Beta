@@ -1,17 +1,6 @@
 package defpackage;
-public final class ope implements us7 {
-    public static final ope a = new Object();
-
-    static {
-        mqb.y(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, new qqd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class ope {
+    public static float a(float f) {
+        return 1.0f - xxe.a(f, 0.0f, 1.0f);
     }
 }

@@ -18,13 +18,13 @@ public final class pw implements ValueAnimator.AnimatorUpdateListener {
             case 0:
                 swVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 swVar.c.invalidate();
-                swVar.t();
+                swVar.u();
                 swVar.r();
                 return;
             case 1:
                 swVar.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 swVar.A();
-                swVar.t();
+                swVar.u();
                 swVar.r();
                 return;
             default:
@@ -32,7 +32,7 @@ public final class pw implements ValueAnimator.AnimatorUpdateListener {
                 if (!swVar.n) {
                     swVar.A();
                 }
-                swVar.t();
+                swVar.u();
                 swVar.r();
                 return;
         }

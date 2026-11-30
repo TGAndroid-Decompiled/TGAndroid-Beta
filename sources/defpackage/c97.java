@@ -5,51 +5,83 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 public final class c97 implements RequestDelegate {
     public final byte a;
-    public final ce7 b;
-    public final long c;
-    public final long d;
+    public final i97 b;
 
-    public c97(ce7 ce7Var, long j, long j2, byte b) {
+    public c97(i97 i97Var, byte b) {
         this.a = b;
-        this.b = ce7Var;
-        this.c = j;
-        this.d = j2;
+        this.b = i97Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
         byte b = this.a;
-        long j = this.d;
-        long j2 = this.c;
+        final i97 i97Var = this.b;
         switch (b) {
             case 0:
-                ce7 ce7Var = this.b;
-                if (tL_error == null) {
-                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages = (TLRPC.TL_messages_affectedMessages) tLObject;
-                    ce7Var.V3(tL_messages_affectedMessages.pts, tL_messages_affectedMessages.pts_count, j2);
-                }
-                if (j != 0) {
-                    ce7Var.getMessagesStorage().r1(j);
-                    return;
-                }
+                hl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        i97 i97Var2 = i97Var;
+                        switch (b2) {
+                            case 0:
+                                i97Var2.f0(tLObject2, tL_error2);
+                                return;
+                            case 1:
+                                i97Var2.d0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                i97Var2.e0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 1:
+                hl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        i97 i97Var2 = i97Var;
+                        switch (b2) {
+                            case 0:
+                                i97Var2.f0(tLObject2, tL_error2);
+                                return;
+                            case 1:
+                                i97Var2.d0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                i97Var2.e0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
                 return;
             default:
-                ce7 ce7Var2 = this.b;
-                if (tLObject != null) {
-                    TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs = (TLRPC.TL_messages_peerDialogs) tLObject;
-                    if (!tL_messages_peerDialogs.dialogs.isEmpty()) {
-                        TLRPC.TL_messages_dialogs tL_messages_dialogs = new TLRPC.TL_messages_dialogs();
-                        tL_messages_dialogs.dialogs.addAll(tL_messages_peerDialogs.dialogs);
-                        tL_messages_dialogs.messages.addAll(tL_messages_peerDialogs.messages);
-                        tL_messages_dialogs.users.addAll(tL_messages_peerDialogs.users);
-                        tL_messages_dialogs.chats.addAll(tL_messages_peerDialogs.chats);
-                        ce7Var2.T3(tL_messages_dialogs, null, null, ((TLRPC.TL_dialog) tL_messages_peerDialogs.dialogs.get(0)).folder_id, 0, 1, ce7Var2.F4, false, false, false);
+                hl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        i97 i97Var2 = i97Var;
+                        switch (b2) {
+                            case 0:
+                                i97Var2.f0(tLObject2, tL_error2);
+                                return;
+                            case 1:
+                                i97Var2.d0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                i97Var2.e0(tLObject2, tL_error2);
+                                return;
+                        }
                     }
-                }
-                if (j2 != 0) {
-                    ce7Var2.getMessagesStorage().r1(j2);
-                }
-                ce7Var2.T0.e(j);
+                });
                 return;
         }
     }

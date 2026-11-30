@@ -1,16 +1,17 @@
 package defpackage;
+public final class twe implements cu7 {
+    public static final twe a = new Object();
 
-import java.io.IOException;
-public class twe extends IOException {
-    public static twe a() {
-        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+    static {
+        irb.z(irb.q(mrd.class, new hpd(1)));
     }
 
-    public static twe b() {
-        return new IOException("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-    }
-
-    public static twe c() {
-        return new IOException("Protocol message had invalid UTF-8.");
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -17,26 +17,26 @@ public final class dv implements View.OnScrollChangeListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                qob qobVar = ((o) ((wj5) obj)).Q0;
-                if (qobVar != null && qobVar.w()) {
-                    qobVar.v();
+                ypb ypbVar = ((o) ((al5) obj)).Q0;
+                if (ypbVar != null && ypbVar.w()) {
+                    ypbVar.v();
                     return;
                 }
                 return;
             default:
-                la4 la4Var = (la4) obj;
-                float f = la4Var.S;
+                ra4 ra4Var = (ra4) obj;
+                float f = ra4Var.S;
                 if (f <= 0.0f || f >= 1.0f) {
                     if (f >= 1.0f) {
-                        for (int i5 = 0; i5 < la4Var.P; i5++) {
-                            if (la4Var.j(i5)) {
+                        for (int i5 = 0; i5 < ra4Var.P; i5++) {
+                            if (ra4Var.j(i5)) {
                             }
                         }
                         return;
                     }
                     return;
                 }
-                la4Var.requestLayout();
+                ra4Var.requestLayout();
                 return;
         }
     }

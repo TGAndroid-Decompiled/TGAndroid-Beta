@@ -3,7 +3,7 @@ package defpackage;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class wn0 implements gfc {
+public final class wn0 implements ngc {
     public final ao0 a;
     public final TL_stories.TL_prepaidStarsGiveaway b;
     public final long c;
@@ -26,13 +26,13 @@ public final class wn0 implements gfc {
         if (this.b != null) {
             e S = LaunchActivity.S();
             if (S != null) {
-                cv1 ga = cv1.ga(this.c);
-                ga.whenFullyVisible(new xn0(ga, this.d, (byte) 0));
-                S.presentFragment(ga);
+                cv1 fa = cv1.fa(this.c);
+                fa.whenFullyVisible(new xn0(fa, this.d, (byte) 0));
+                S.presentFragment(fa);
                 return;
             }
             return;
         }
-        gl.e3(new z20(ao0Var, this.e, (byte) 13), 220L);
+        hl.e3(new z20(ao0Var, this.e, (byte) 13), 220L);
     }
 }

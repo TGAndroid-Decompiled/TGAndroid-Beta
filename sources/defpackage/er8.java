@@ -1,32 +1,23 @@
 package defpackage;
-public enum er8 {
-    d(2131231159, 2131232513, "MESSAGE"),
-    e(2131231160, 2131232514, "NOTIFICATION_MUTE"),
-    f(2131231166, 2131232519, "NOTIFICATION_UNMUTE"),
-    h(2131231159, 2131232513, "DISCUSS"),
-    n(2131231222, 2131231510, "GIFT"),
-    r(2131230863, 2131232371, "SHARE"),
-    s(2131231156, 2131232510, "CALL"),
-    w(2131231167, 2131232520, "VIDEO"),
-    x(2131231158, 2131232512, "JOIN"),
-    y(2131232694, 2131232341, "REPORT"),
-    E(2131231627, 2131231627, "LEAVE"),
-    F(2131231640, 2131231640, "VOICE_CHAT"),
-    G(2131231640, 2131231640, "STREAM"),
-    H(2131231165, 2131232518, "STORY"),
-    I(2131231164, 2131232517, "STOP"),
-    J(2131231161, 2131232515, "SET_PHOTO"),
-    EF16(2131231157, 2131232511, "EDIT_USERNAME"),
-    K(2131231157, 2131232511, "EDIT_INFO"),
-    L(2131231163, 2131232516, "SETTINGS");
-    
-    public final int a;
-    public final int b;
-    public final int c;
+public final class er8 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    er8(int i, int i2, String str) {
-        this.a = r2;
-        this.b = i;
-        this.c = i2;
+    public er8(dia diaVar, ik6 ik6Var, int i, byte b) {
+        this.a = b;
+        this.b = diaVar;
+        this.c = ik6Var;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.er8.run():void");
+    }
+
+    public er8(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 }

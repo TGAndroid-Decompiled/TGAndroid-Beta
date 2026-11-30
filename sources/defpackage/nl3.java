@@ -1,29 +1,31 @@
 package defpackage;
-public final class nl3 implements Runnable {
-    public final byte a;
-    public final sz9 b;
-    public final int c;
-    public final String d;
-    public final String e;
 
-    public nl3(sz9 sz9Var, int i, String str, String str2) {
-        this.a = (byte) 1;
-        this.b = sz9Var;
-        this.c = i;
-        this.d = str;
-        this.e = str2;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.LinearLayout;
+public final class nl3 extends LinearLayout {
+    Path a;
+    public Paint b;
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int w0 = xrb.w0(null, xrb.d6, false);
+        Paint paint = this.b;
+        if (paint.getColor() != w0) {
+            paint.setColor(w0);
+        }
+        canvas.drawPath(this.a, paint);
+        super.onDraw(canvas);
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nl3.run():void");
-    }
-
-    public nl3(sz9 sz9Var, String str, int i, String str2, byte b) {
-        this.a = b;
-        this.b = sz9Var;
-        this.d = str;
-        this.c = i;
-        this.e = str2;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.rewind();
+        RectF rectF = hl.P;
+        rectF.set(hl.M(12.0f), hl.M(6.0f), getMeasuredWidth() - hl.M(12.0f), getMeasuredHeight() - hl.M(12.0f));
+        this.a.addRoundRect(rectF, hl.M(10.0f), hl.M(10.0f), Path.Direction.CW);
     }
 }

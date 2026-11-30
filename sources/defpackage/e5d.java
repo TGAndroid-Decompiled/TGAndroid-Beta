@@ -1,31 +1,34 @@
 package defpackage;
 
-import android.view.WindowInsets;
-public final class e5d extends d5d {
-    public static final i5d s;
+import org.telegram.utils.twidget.z;
+public final class e5d implements Runnable {
+    public final byte a;
+    public final f5d b;
 
-    static {
-        WindowInsets windowInsets;
-        windowInsets = WindowInsets.CONSUMED;
-        s = i5d.h(null, windowInsets);
-    }
-
-    public e5d(i5d i5dVar, WindowInsets windowInsets) {
-        super(i5dVar, windowInsets);
+    public e5d(f5d f5dVar, byte b) {
+        this.a = b;
+        this.b = f5dVar;
     }
 
     @Override
-    public lr5 f(int i) {
-        return lr5.c(this.c.getInsets(h5d.a(i)));
-    }
-
-    @Override
-    public lr5 g(int i) {
-        return lr5.c(this.c.getInsetsIgnoringVisibility(h5d.a(i)));
-    }
-
-    @Override
-    public boolean p(int i) {
-        return this.c.isVisible(h5d.a(i));
+    public final void run() {
+        byte b = this.a;
+        f5d f5dVar = this.b;
+        switch (b) {
+            case 0:
+                z zVar = f5dVar.e;
+                if (zVar != null) {
+                    zVar.f(f5dVar.w);
+                    return;
+                }
+                return;
+            default:
+                z zVar2 = f5dVar.e;
+                if (zVar2 != null) {
+                    zVar2.f(f5dVar.w);
+                    return;
+                }
+                return;
+        }
     }
 }

@@ -1,20 +1,20 @@
 package defpackage;
+public final class r85 extends yo {
+    public final lb5 c;
 
-import android.graphics.Paint;
-import android.view.ViewGroup;
-public final class r85 extends Paint {
-    public final ha5 a;
-
-    public r85(ha5 ha5Var) {
-        this.a = ha5Var;
+    public r85(lb5 lb5Var) {
+        this.c = lb5Var;
     }
 
     @Override
-    public final void setAlpha(int i) {
-        super.setAlpha(i);
-        ViewGroup viewGroup = this.a.b;
-        if (viewGroup != null) {
-            viewGroup.invalidate();
+    public final int i(int i) {
+        int size = this.c.g4.e.size();
+        if (size > 1 && size != 2) {
+            if (size != 3 || i == 0 || i == 1) {
+                return 3;
+            }
+            return 6;
         }
+        return 6;
     }
 }

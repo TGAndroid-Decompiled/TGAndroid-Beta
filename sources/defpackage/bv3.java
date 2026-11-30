@@ -1,139 +1,167 @@
 package defpackage;
 
-import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.concurrent.ExecutorsRegistrar;
-import com.google.firebase.installations.FirebaseInstallationsRegistrar;
-import java.io.IOException;
-import java.util.concurrent.ScheduledExecutorService;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.webrtc.EglThread;
-public final class bv3 implements EglThread.ReleaseMonitor, ot4, kv4, Vector.TLDeserializer, p5c, cr2, e96, f96, ed, Continuation, OnFailureListener {
-    public final byte a;
+public final class bv3 extends qa9 {
+    public final Context c;
+    public Drawable d;
+    public Drawable e;
+    public final ev3 f;
 
-    public bv3(byte b) {
-        this.a = b;
-    }
-
-    public static void d(Object obj, String str) {
-        throw new IOException(str + obj);
-    }
-
-    public static void e(String str) {
-        throw new IOException(str);
-    }
-
-    public static void f(String str, Throwable th) {
-        throw new IllegalStateException(str, th);
-    }
-
-    public static void g(String str) {
-        throw new IndexOutOfBoundsException(str);
+    public bv3(ev3 ev3Var, Context context) {
+        this.f = ev3Var;
+        this.c = context;
     }
 
     @Override
-    public final w21 a(e31 e31Var) {
-        return e31Var.k(false);
-    }
-
-    @Override
-    public final Object apply(Object obj) {
-        hca hcaVar = (hca) obj;
-        String O = ica.b.O(hcaVar);
-        O.getClass();
-        hcaVar.getClass();
-        Log.d("FirebaseSessions", "Session Event Type: SESSION_START");
-        byte[] bytes = O.getBytes(mk1.a);
-        bytes.getClass();
-        return bytes;
-    }
-
-    @Override
-    public final void b(Object obj, hl4 hl4Var) {
-        ((di8) obj).c(new ci8(hl4Var));
-    }
-
-    @Override
-    public final Object b0(jm2 jm2Var) {
-        oj4 lambda$getComponents$0;
-        switch (this.a) {
-            case 10:
-                return (ScheduledExecutorService) ExecutorsRegistrar.a.get();
-            case 11:
-                return (ScheduledExecutorService) ExecutorsRegistrar.c.get();
-            case 12:
-                return (ScheduledExecutorService) ExecutorsRegistrar.b.get();
-            case 13:
-                k36 k36Var = ExecutorsRegistrar.a;
-                return dbc.a;
-            default:
-                lambda$getComponents$0 = FirebaseInstallationsRegistrar.lambda$getComponents$0(jm2Var);
-                return lambda$getComponents$0;
+    public final boolean D(ub9 ub9Var) {
+        int i = ub9Var.f;
+        if (i == 1 || i == 3) {
+            return true;
         }
+        return false;
     }
 
     @Override
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.MessageReplyHeader.TLdeserialize(inputSerializedData, i, z);
+    public final int b() {
+        return this.f.w;
     }
 
     @Override
-    public final void invoke(Object obj) {
-        di8 di8Var = (di8) obj;
-        switch (this.a) {
-            case 15:
-                di8Var.F(new n64(2, new RuntimeException("Player release timed out."), 1003));
+    public final int d(int i) {
+        if (i == 0) {
+            return 2;
+        }
+        ev3 ev3Var = this.f;
+        if (i == ev3Var.h) {
+            return 1;
+        }
+        if (i == ev3Var.s) {
+            return 0;
+        }
+        return 3;
+    }
+
+    @Override
+    public final void t(ub9 ub9Var, int i) {
+        int i2 = ub9Var.f;
+        View view = ub9Var.a;
+        ev3 ev3Var = this.f;
+        boolean z = true;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 == 3) {
+                    df5 df5Var = (df5) view;
+                    Long l = (Long) ev3Var.e.get(i - ev3Var.n);
+                    long longValue = l.longValue();
+                    if (ig3.D(longValue)) {
+                        TLRPC.User X1 = ev3Var.getMessagesController().X1(l);
+                        if (i == ev3Var.r - 1) {
+                            z = false;
+                        }
+                        df5Var.e(X1, null, null, z);
+                        return;
+                    }
+                    TLRPC.Chat M0 = ev3Var.getMessagesController().M0(Long.valueOf(-longValue));
+                    if (i == ev3Var.r - 1) {
+                        z = false;
+                    }
+                    df5Var.e(M0, null, null, z);
+                    return;
+                }
                 return;
-            default:
-                di8Var.onRenderedFirstFrame();
-                return;
+            }
+            pob pobVar = (pob) view;
+            pobVar.g(-1, xrb.q6);
+            if (this.d == null) {
+                Context context = this.c;
+                this.d = context.getResources().getDrawable(2131232578);
+                this.e = context.getResources().getDrawable(2131232579);
+            }
+            Drawable drawable = this.d;
+            Drawable drawable2 = this.e;
+            int i3 = xrb.N6;
+            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+            vsb.x(pobVar, drawable, i3, null, mode);
+            vsb.x(pobVar, drawable2, xrb.k7, null, mode);
+            jn2 jn2Var = new jn2(drawable, drawable2);
+            String M02 = xd6.M0(2131745388, null);
+            if (ev3Var.n == -1) {
+                z = false;
+            }
+            pobVar.p(M02, jn2Var, z);
+            pobVar.getImageView().setPadding(0, hl.M(7.0f), 0, 0);
+            return;
+        }
+        fpb fpbVar = (fpb) view;
+        if (i == ev3Var.s) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            int i4 = ev3Var.x;
+            if (i4 == 0) {
+                spannableStringBuilder.append((CharSequence) xd6.M0(2131751169, null));
+            } else if (i4 == 1) {
+                spannableStringBuilder.append((CharSequence) xd6.M0(2131751168, null));
+            }
+            if (qia.r.length() > 0) {
+                spannableStringBuilder.append((CharSequence) "\n\n").append((CharSequence) hl.T2(xd6.M0(2131742421, null)));
+            }
+            fpbVar.setText(spannableStringBuilder);
         }
     }
 
     @Override
-    public final Object j(Object obj) {
-        Integer num = (Integer) obj;
-        int i = x24.U2;
-        return 0;
-    }
-
-    @Override
-    public final void onFailure(Exception exc) {
-        Log.e("FirebaseCrashlytics", "Error fetching settings.", exc);
-    }
-
-    @Override
-    public final boolean onRelease(EglThread eglThread) {
-        boolean lambda$create$1;
-        lambda$create$1 = EglThread.lambda$create$1(eglThread);
-        return lambda$create$1;
-    }
-
-    @Override
-    public final Object then(Task task) {
-        int i;
-        switch (this.a) {
-            case 19:
-                i = 403;
-                break;
-            default:
-                i = -1;
-                break;
+    public final ub9 x(ViewGroup viewGroup, int i) {
+        dv3 dv3Var;
+        int i2;
+        Context context = this.c;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    FrameLayout df5Var = new df5(context, 0, 0, false);
+                    ImageView k = se4.k(context, 2131231634);
+                    k.setScaleType(ImageView.ScaleType.CENTER);
+                    df5Var.setTag(2131296587, k);
+                    if (xd6.a0) {
+                        i2 = 3;
+                    } else {
+                        i2 = 5;
+                    }
+                    df5Var.addView(k, rwe.d(40, -1.0f, i2 | 16, 10.0f, 0.0f, 10.0f, 0.0f));
+                    k.setOnTouchListener(new f8(this, df5Var, (byte) 2));
+                    vsb.s(k, xrb.b9, null, PorterDuff.Mode.MULTIPLY);
+                    dv3Var = df5Var;
+                } else {
+                    ev3 ev3Var = this.f;
+                    dv3 dv3Var2 = new dv3(ev3Var, context);
+                    ev3Var.f = dv3Var2;
+                    dv3Var = dv3Var2;
+                }
+            } else {
+                FrameLayout pobVar = new pob(context);
+                vsb.h(xrb.d6, null, pobVar);
+                dv3Var = pobVar;
+            }
+        } else {
+            FrameLayout fpbVar = new fpb(context);
+            vsb.Z(fpbVar, context, 2131231236, xrb.b7);
+            dv3Var = fpbVar;
         }
-        return Integer.valueOf(i);
+        return new ub9(dv3Var);
     }
 
     @Override
-    public final void w(hd hdVar, int i) {
-        hdVar.dismiss();
-    }
-
-    public bv3(Object obj, byte b) {
-        this.a = b;
+    public final void y(ub9 ub9Var) {
+        int i = ub9Var.f;
+        if (i != 3 && i != 1) {
+            return;
+        }
+        vsb.h(xrb.d6, null, ub9Var.a);
     }
 }

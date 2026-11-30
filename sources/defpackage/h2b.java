@@ -1,42 +1,34 @@
 package defpackage;
 
 import android.content.Context;
-public final class h2b extends p2b {
-    public final boolean n0;
-    public final int o0;
-    public final s2b p0;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class h2b extends ClickableSpan {
+    public final nx0[] a;
+    public final Context b;
+    public final boolean c;
 
-    public h2b(s2b s2bVar, Context context, kqb kqbVar, boolean z, int i) {
-        super(context, kqbVar);
-        this.p0 = s2bVar;
-        this.n0 = z;
-        this.o0 = i;
+    public h2b(nx0[] nx0VarArr, Context context, boolean z) {
+        this.a = nx0VarArr;
+        this.b = context;
+        this.c = z;
     }
 
     @Override
-    public final void e(int i) {
-        long j = i;
-        s2b s2bVar = this.p0;
-        s2bVar.J0(j);
-        d51 d51Var = s2bVar.w1;
-        if (d51Var != null) {
-            d51Var.i(b2b.Y0(false, sc6.a0(null, null, 2131744696, sc6.E(j, ',')), s2bVar.M1), true, true);
+    public final void onClick(View view) {
+        int i;
+        this.a[0].dismiss();
+        if (this.c) {
+            i = 2131744576;
+        } else {
+            i = 2131744573;
         }
-        if (this.n0) {
-            qa6 qa6Var = s2bVar.A1;
-            qa6Var.g = j;
-            s2bVar.B1.set(qa6Var);
-            int i2 = this.o0;
-            f(ch5.b(i2, i, 3), ch5.b(i2, i, 4), true);
-        }
+        n01.u(this.b, xd6.M0(i, null));
     }
 
     @Override
-    public final void setValue(int i) {
-        super.setValue(i);
-        if (this.n0) {
-            int i2 = this.o0;
-            f(ch5.b(i2, i, 3), ch5.b(i2, i, 4), true);
-        }
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

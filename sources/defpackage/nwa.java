@@ -1,40 +1,26 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class nwa {
-    public final oj a;
-    public final TLRPC.TL_payments_paymentFormStarGift b;
-    public final nj c;
+import android.content.DialogInterface;
+public final class nwa implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final sya b;
 
-    public nwa(oj ojVar, TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift) {
-        long j;
-        this.a = ojVar;
-        this.b = tL_payments_paymentFormStarGift;
-        wza[][] wzaVarArr = wza.S;
-        if (tL_payments_paymentFormStarGift != null) {
-            ArrayList<TLRPC.TL_labeledPrice> arrayList = tL_payments_paymentFormStarGift.invoice.prices;
-            int size = arrayList.size();
-            int i = 0;
-            j = 0;
-            while (i < size) {
-                TLRPC.TL_labeledPrice tL_labeledPrice = arrayList.get(i);
-                i++;
-                j += tL_labeledPrice.amount;
-            }
-        } else {
-            j = 0;
-        }
-        oj ojVar2 = oj.a;
-        if (ojVar == ojVar2) {
-            this.c = nj.h(j, ojVar2);
-            return;
-        }
-        oj ojVar3 = oj.b;
-        if (ojVar == ojVar3) {
-            this.c = nj.j(j, ojVar3);
-        } else {
-            this.c = nj.j(0L, ojVar2);
+    public nwa(sya syaVar, byte b) {
+        this.a = b;
+        this.b = syaVar;
+    }
+
+    @Override
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        sya syaVar = this.b;
+        switch (b) {
+            case 0:
+                syaVar.f2.setLoading(false);
+                return;
+            default:
+                syaVar.f2.setLoading(false);
+                return;
         }
     }
 }

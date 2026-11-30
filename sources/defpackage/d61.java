@@ -1,5 +1,5 @@
 package defpackage;
-public final class d61 extends ja {
+public final class d61 extends ka {
     public final v51 c;
 
     public d61(int i, v51 v51Var) {

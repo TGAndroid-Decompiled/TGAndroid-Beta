@@ -22,39 +22,39 @@ public final class uo implements OnBackInvokedCallback {
                 ((bp) obj).r();
                 return;
             case 1:
-                ((ps4) obj).invoke();
+                ((us4) obj).invoke();
                 return;
             case 2:
                 PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.d9;
+                Drawable[] drawableArr = PhotoViewer.e9;
                 Activity activity = photoViewer.E;
                 if (activity instanceof LaunchActivity) {
                     ((LaunchActivity) activity).onBackPressed();
                     return;
                 } else if (photoViewer.V0()) {
-                    photoViewer.A(true, false);
+                    photoViewer.z(true, false);
                     return;
                 } else {
                     return;
                 }
             case 3:
-                ((jeb) obj).L();
+                ((qfb) obj).L();
                 return;
             case 4:
-                cfb cfbVar = (cfb) obj;
+                jgb jgbVar = (jgb) obj;
                 LaunchActivity launchActivity = LaunchActivity.H1;
                 if (launchActivity != null) {
                     launchActivity.onBackPressed();
                     return;
                 } else {
-                    cfbVar.p();
+                    jgbVar.p();
                     return;
                 }
             case 5:
                 ((Runnable) obj).run();
                 return;
             default:
-                ((pmc) obj).run();
+                ((ync) obj).run();
                 return;
         }
     }

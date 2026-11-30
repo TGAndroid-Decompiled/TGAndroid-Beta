@@ -21,14 +21,14 @@ public final class ri0 implements Runnable {
         switch (b) {
             case 0:
                 mj0 mj0Var = bj0Var.m0;
-                ovd ovdVar = mj0Var.c;
-                ovd ovdVar2 = ovdVar;
-                if (ovdVar == null) {
+                mxd mxdVar = mj0Var.c;
+                mxd mxdVar2 = mxdVar;
+                if (mxdVar == null) {
                     ?? obj = new Object();
                     mj0Var.c = obj;
-                    ovdVar2 = obj;
+                    mxdVar2 = obj;
                 }
-                ovdVar2.a(i, charSequence);
+                mxdVar2.a(i, charSequence);
                 return;
             default:
                 bj0Var.U(i, charSequence);

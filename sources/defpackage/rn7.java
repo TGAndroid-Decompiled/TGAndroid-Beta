@@ -1,55 +1,76 @@
 package defpackage;
 
-import android.text.TextUtils;
-import androidx.recyclerview.widget.RecyclerView;
-public final class rn7 extends da9 {
-    public final int a;
-    public final vn7 b;
-    public final wn7 c;
-    public final zn7 d;
+import android.util.SparseArray;
+public enum rn7 {
+    UNKNOWN_MOBILE_SUBTYPE(0),
+    GPRS(1),
+    EDGE(2),
+    UMTS(3),
+    CDMA(4),
+    EVDO_0(5),
+    EVDO_A(6),
+    RTT(7),
+    HSDPA(8),
+    HSUPA(9),
+    HSPA(10),
+    IDEN(11),
+    EVDO_B(12),
+    LTE_CA(13),
+    TD_SCDMA(14),
+    IWLAN(15),
+    LTE_CA(16),
+    TD_SCDMA(17),
+    IWLAN(18),
+    LTE_CA(19),
+    COMBINED(100);
+    
+    public static final SparseArray a;
 
-    public rn7(zn7 zn7Var, int i, vn7 vn7Var, wn7 wn7Var) {
-        this.d = zn7Var;
-        this.a = i;
-        this.b = vn7Var;
-        this.c = wn7Var;
+    static {
+        rn7 rn7Var;
+        rn7 rn7Var2;
+        rn7 rn7Var3;
+        rn7 rn7Var4;
+        rn7 rn7Var5;
+        rn7 rn7Var6;
+        rn7 rn7Var7;
+        rn7 rn7Var8;
+        rn7 rn7Var9;
+        rn7 rn7Var10;
+        rn7 rn7Var11;
+        rn7 rn7Var12;
+        rn7 rn7Var13;
+        rn7 rn7Var14;
+        rn7 rn7Var15;
+        rn7 rn7Var16;
+        rn7 rn7Var17;
+        rn7 rn7Var18;
+        rn7 rn7Var19;
+        rn7 rn7Var20;
+        SparseArray sparseArray = new SparseArray();
+        a = sparseArray;
+        sparseArray.put(0, rn7Var);
+        sparseArray.put(1, rn7Var2);
+        sparseArray.put(2, rn7Var3);
+        sparseArray.put(3, rn7Var4);
+        sparseArray.put(4, rn7Var5);
+        sparseArray.put(5, rn7Var6);
+        sparseArray.put(6, rn7Var7);
+        sparseArray.put(7, rn7Var8);
+        sparseArray.put(8, rn7Var9);
+        sparseArray.put(9, rn7Var10);
+        sparseArray.put(10, rn7Var11);
+        sparseArray.put(11, rn7Var12);
+        sparseArray.put(12, rn7Var13);
+        sparseArray.put(13, rn7Var14);
+        sparseArray.put(14, rn7Var15);
+        sparseArray.put(15, rn7Var16);
+        sparseArray.put(16, rn7Var17);
+        sparseArray.put(17, rn7Var18);
+        sparseArray.put(18, rn7Var19);
+        sparseArray.put(19, rn7Var20);
     }
 
-    @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i == 1) {
-            zn7 zn7Var = this.d;
-            tn7[] tn7VarArr = zn7Var.X;
-            int i2 = this.a;
-            tn7VarArr[i2] = null;
-            if (i2 != 2) {
-                if (zn7Var.M && TextUtils.isEmpty(zn7Var.Q)) {
-                    zn7Var.i0();
-                }
-            } else if (zn7Var.getParentActivity() != null) {
-                gl.u1(zn7Var.getParentActivity().getCurrentFocus());
-            }
-        }
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        zn7 zn7Var = this.d;
-        int i3 = this.a;
-        if (i3 != 2) {
-            zn7Var.T0();
-        }
-        wn7 wn7Var = this.c;
-        if (i2 >= 0) {
-            vn7 vn7Var = this.b;
-            if (vn7Var.f3.M0() >= vn7Var.g3.E.size() - 5 && !wn7Var.n) {
-                zn7Var.B0(i3, false);
-            }
-        }
-        if (i3 == 1) {
-            zn7Var.C0(wn7Var);
-        }
-        zn7Var.S0(i3);
-        zn7Var.F0(i3);
+    rn7(int i) {
     }
 }

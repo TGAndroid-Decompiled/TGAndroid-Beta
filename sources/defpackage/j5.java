@@ -8,7 +8,7 @@ public final class j5 {
         this.a = b;
         switch (b) {
             case 2:
-                vye.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
+                r0f.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
                 this.b = str;
                 this.c = (str2 == null || str2.length() <= 0) ? null : str2;
                 return;
@@ -18,7 +18,7 @@ public final class j5 {
                 if (str.length() > 0) {
                     return;
                 }
-                kr5.i("userId should not be empty");
+                wd6.i("userId should not be empty");
                 throw null;
         }
     }

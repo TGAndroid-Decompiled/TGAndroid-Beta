@@ -13,9 +13,9 @@ import android.text.Layout;
 public final class po0 extends Drawable {
     public final RectF a = new RectF();
     public final int b;
-    public final kqb c;
-    public final enb d;
-    public final enb e;
+    public final trb c;
+    public final mob d;
+    public final mob e;
     public final Drawable f;
     public final Drawable g;
     public int h;
@@ -23,19 +23,19 @@ public final class po0 extends Drawable {
     public final Paint j;
     public int k;
 
-    public po0(int i, kqb kqbVar, Context context) {
+    public po0(int i, trb trbVar, Context context) {
         Paint paint = new Paint(1);
         this.j = paint;
         this.b = i;
-        this.c = kqbVar;
-        enb enbVar = new enb(sc6.M0(2131753053, null), 14.0f, gl.o());
-        this.d = enbVar;
+        this.c = trbVar;
+        mob mobVar = new mob(xd6.M0(2131753053, null), 14.0f, hl.o());
+        this.d = mobVar;
         Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-        enbVar.a();
-        enb enbVar2 = new enb("", 13.0f, null);
-        this.e = enbVar2;
-        enbVar2.l(4);
-        enbVar2.a();
+        mobVar.a();
+        mob mobVar2 = new mob("", 13.0f, null);
+        this.e = mobVar2;
+        mobVar2.l(4);
+        mobVar2.a();
         this.f = context.getResources().getDrawable(2131231182).mutate();
         Drawable e = b00.e(context, 2131230874);
         this.g = e;
@@ -49,10 +49,10 @@ public final class po0 extends Drawable {
         int i;
         int i2;
         boolean b1;
-        kqb kqbVar = this.c;
-        if (pqb.g1(kqbVar)) {
-            int v0 = pqb.v0(pqb.Fa, kqbVar);
-            i = pqb.v0(pqb.Ga, kqbVar);
+        trb trbVar = this.c;
+        if (xrb.g1(trbVar)) {
+            int v0 = xrb.v0(xrb.Fa, trbVar);
+            i = xrb.v0(xrb.Ga, trbVar);
             i2 = v0;
         } else {
             i = -1;
@@ -68,37 +68,37 @@ public final class po0 extends Drawable {
             drawable2.setColorFilter(new PorterDuffColorFilter(i4, mode));
             drawable.setColorFilter(new PorterDuffColorFilter(this.k, mode));
         }
-        Paint U0 = pqb.U0("paintChatActionBackground", kqbVar);
+        Paint U0 = xrb.U0("paintChatActionBackground", trbVar);
         RectF rectF = this.a;
-        canvas.drawRoundRect(rectF, gl.M(16.0f), gl.M(16.0f), U0);
-        if (kqbVar != null) {
-            b1 = kqbVar.g();
+        canvas.drawRoundRect(rectF, hl.M(16.0f), hl.M(16.0f), U0);
+        if (trbVar != null) {
+            b1 = trbVar.g();
         } else {
-            b1 = pqb.b1();
+            b1 = xrb.b1();
         }
         if (b1) {
-            canvas.drawRoundRect(rectF, gl.M(16.0f), gl.M(16.0f), pqb.U0("paintChatActionBackgroundDarken", kqbVar));
+            canvas.drawRoundRect(rectF, hl.M(16.0f), hl.M(16.0f), xrb.U0("paintChatActionBackgroundDarken", trbVar));
         }
         canvas.save();
-        canvas.translate(0.0f, rectF.top + gl.M(17.0f));
-        canvas.drawCircle(rectF.centerX(), gl.M(35.0f), gl.M(35.0f), this.j);
-        int centerX = (int) (rectF.centerX() - gl.M(20.0f));
-        int M = gl.M(15.0f);
-        drawable2.setBounds(centerX, M, gl.M(40.0f) + centerX, gl.M(40.0f) + M);
+        canvas.translate(0.0f, rectF.top + hl.M(17.0f));
+        canvas.drawCircle(rectF.centerX(), hl.M(35.0f), hl.M(35.0f), this.j);
+        int centerX = (int) (rectF.centerX() - hl.M(20.0f));
+        int M = hl.M(15.0f);
+        drawable2.setBounds(centerX, M, hl.M(40.0f) + centerX, hl.M(40.0f) + M);
         drawable2.draw(canvas);
-        canvas.translate(0.0f, gl.M(70.0f));
-        canvas.translate(0.0f, gl.M(14.0f));
+        canvas.translate(0.0f, hl.M(70.0f));
+        canvas.translate(0.0f, hl.M(14.0f));
         float centerX2 = rectF.centerX();
-        enb enbVar = this.d;
-        this.d.c(centerX2 - (enbVar.j() / 2.0f), enbVar.h() / 2.0f, 1.0f, i2, canvas);
-        canvas.translate(0.0f, enbVar.h());
-        canvas.translate(0.0f, gl.M(4.0f));
+        mob mobVar = this.d;
+        this.d.c(centerX2 - (mobVar.j() / 2.0f), mobVar.h() / 2.0f, 1.0f, i2, canvas);
+        canvas.translate(0.0f, mobVar.h());
+        canvas.translate(0.0f, hl.M(4.0f));
         float centerX3 = rectF.centerX();
-        enb enbVar2 = this.e;
-        this.e.c(centerX3 - (enbVar2.j() / 2.0f), 0.0f, 1.0f, i2, canvas);
-        canvas.translate(0.0f, enbVar2.h());
-        canvas.translate(0.0f, gl.M(2.0f));
-        drawable.setBounds((int) (rectF.centerX() - gl.M(10.0f)), 0, (int) (rectF.centerX() + gl.M(10.0f)), gl.M(20.0f));
+        mob mobVar2 = this.e;
+        this.e.c(centerX3 - (mobVar2.j() / 2.0f), 0.0f, 1.0f, i2, canvas);
+        canvas.translate(0.0f, mobVar2.h());
+        canvas.translate(0.0f, hl.M(2.0f));
+        drawable.setBounds((int) (rectF.centerX() - hl.M(10.0f)), 0, (int) (rectF.centerX() + hl.M(10.0f)), hl.M(20.0f));
         drawable.draw(canvas);
         canvas.restore();
     }

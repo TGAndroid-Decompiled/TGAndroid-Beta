@@ -1,106 +1,30 @@
 package defpackage;
 
-import com.google.android.gms.tasks.CancellationToken;
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.android.gms.tasks.Tasks;
-import java.util.concurrent.Callable;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
-public abstract class ai7 {
-    public final AtomicInteger b = new AtomicInteger(0);
-    public final AtomicBoolean c = new AtomicBoolean(false);
-    public final si4 a = new si4((byte) 13);
-
-    public final Task a(final Executor executor, final Callable callable, final CancellationToken cancellationToken) {
-        boolean z;
-        if (this.b.get() > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        vye.k(z);
-        if (cancellationToken.isCancellationRequested()) {
-            return Tasks.forCanceled();
-        }
-        final CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-        final TaskCompletionSource taskCompletionSource = new TaskCompletionSource(cancellationTokenSource.getToken());
-        Executor executor2 = new Executor() {
-            @Override
-            public final void execute(Runnable runnable) {
-                try {
-                    executor.execute(runnable);
-                } catch (RuntimeException e) {
-                    if (cancellationToken.isCancellationRequested()) {
-                        cancellationTokenSource.cancel();
-                    } else {
-                        taskCompletionSource.setException(e);
-                    }
-                    throw e;
+import org.json.JSONObject;
+import org.telegram.ui.p;
+public final class ai7 extends JSONObject {
+    public ai7(p pVar, byte b) {
+        switch (b) {
+            case 4:
+                put("type", "PAYMENT_GATEWAY");
+                Object obj = pVar.N0;
+                if (obj != null) {
+                    put("parameters", obj);
+                    return;
                 }
-            }
-        };
-        this.a.L(new Runnable() {
-            @Override
-            public final void run() {
-                Callable callable2 = callable;
-                TaskCompletionSource taskCompletionSource2 = taskCompletionSource;
-                ai7 ai7Var = ai7.this;
-                AtomicBoolean atomicBoolean = ai7Var.c;
-                CancellationToken cancellationToken2 = cancellationToken;
-                boolean isCancellationRequested = cancellationToken2.isCancellationRequested();
-                CancellationTokenSource cancellationTokenSource2 = cancellationTokenSource;
-                try {
-                    if (isCancellationRequested) {
-                        cancellationTokenSource2.cancel();
-                        return;
-                    }
-                    try {
-                        if (!atomicBoolean.get()) {
-                            ai7Var.b();
-                            atomicBoolean.set(true);
-                        }
-                        if (cancellationToken2.isCancellationRequested()) {
-                            cancellationTokenSource2.cancel();
-                            return;
-                        }
-                        Object call = callable2.call();
-                        if (cancellationToken2.isCancellationRequested()) {
-                            cancellationTokenSource2.cancel();
-                        } else {
-                            taskCompletionSource2.setResult(call);
-                        }
-                    } catch (RuntimeException e) {
-                        throw new sh7("Internal error has occurred when executing ML Kit tasks", e);
-                    }
-                } catch (Exception e2) {
-                    if (cancellationToken2.isCancellationRequested()) {
-                        cancellationTokenSource2.cancel();
-                    } else {
-                        taskCompletionSource2.setException(e2);
-                    }
-                }
-            }
-        }, executor2);
-        return taskCompletionSource.getTask();
-    }
-
-    public abstract void b();
-
-    public abstract void c();
-
-    public final void d(Executor executor) {
-        boolean z;
-        if (this.b.get() > 0) {
-            z = true;
-        } else {
-            z = false;
+                JSONObject jSONObject = new JSONObject();
+                jSONObject.put("gateway", "stripe");
+                jSONObject.put("stripe:publishableKey", pVar.k0);
+                jSONObject.put("stripe:version", "3.5.0");
+                put("parameters", jSONObject);
+                return;
+            default:
+                put("type", "DIRECT");
+                JSONObject jSONObject2 = new JSONObject();
+                jSONObject2.put("protocolVersion", "ECv2");
+                jSONObject2.put("publicKey", pVar.L0);
+                put("parameters", jSONObject2);
+                return;
         }
-        vye.k(z);
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        this.a.L(new ftd(this, taskCompletionSource, (byte) 19), executor);
-        taskCompletionSource.getTask();
     }
 }

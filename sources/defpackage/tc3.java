@@ -1,36 +1,33 @@
 package defpackage;
+public final class tc3 implements jjb {
+    public final byte a;
+    public final Object b;
 
-import java.math.BigInteger;
-public final class tc3 implements k1a {
-    public final uc3 a;
-
-    public tc3(uc3 uc3Var) {
-        this.a = uc3Var;
+    public tc3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final boolean c() {
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
-        return false;
-    }
-
-    @Override
-    public final j1a e(long j) {
-        uc3 uc3Var = this.a;
-        long j2 = uc3Var.b;
-        BigInteger valueOf = BigInteger.valueOf((uc3Var.d.i * j) / 1000000);
-        long j3 = uc3Var.c;
-        m1a m1aVar = new m1a(j, xec.j((valueOf.multiply(BigInteger.valueOf(j3 - j2)).divide(BigInteger.valueOf(uc3Var.f)).longValue() + j2) - 30000, uc3Var.b, j3 - 1));
-        return new j1a(m1aVar, m1aVar);
-    }
-
-    @Override
-    public final long h() {
-        uc3 uc3Var = this.a;
-        return (uc3Var.f * 1000000) / uc3Var.d.i;
+    public final Object get() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    return (z17) ((Class) obj).getConstructor(null).newInstance(null);
+                } catch (Exception e) {
+                    qja.k(e);
+                    return null;
+                }
+            case 1:
+                return (qc3) obj;
+            case 2:
+                return (xd3) obj;
+            case 3:
+                return (ad3) obj;
+            default:
+                return (gv9) obj;
+        }
     }
 }

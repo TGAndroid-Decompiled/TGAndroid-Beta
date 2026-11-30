@@ -1,20 +1,22 @@
 package defpackage;
-public final class epa implements Runnable {
-    public final byte a;
-    public final Object b;
+public final class epa {
+    public static final epa a;
+    public static final epa b;
+    public static final epa[] c;
 
-    public epa(ax3 ax3Var, int i) {
-        this.a = (byte) 18;
-        this.b = ax3Var;
+    static {
+        ?? r0 = new Enum("GLASS", 0);
+        a = r0;
+        ?? r1 = new Enum("ACCENT", 1);
+        b = r1;
+        c = new epa[]{r0, r1};
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.epa.run():void");
+    public static epa valueOf(String str) {
+        return (epa) Enum.valueOf(epa.class, str);
     }
 
-    public epa(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public static epa[] values() {
+        return (epa[]) c.clone();
     }
 }

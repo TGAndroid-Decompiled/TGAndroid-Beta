@@ -1,101 +1,109 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.telegram.ui.Wallet.c;
-public final class f35 implements Runnable {
-    public final byte a;
-    public final c b;
-    public final boolean[] c;
-    public final zec d;
-    public final w55 e;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.view.animation.PathInterpolator;
+public final class f35 extends Drawable {
+    public static final PathInterpolator i = new PathInterpolator(0.42f, 0.0f, 0.58f, 1.0f);
+    public final PathInterpolator a;
+    public final GradientDrawable b;
+    public final byte e;
+    public final int[] f;
+    public int g;
+    public final Paint c = new Paint(1);
+    public final Rect d = new Rect();
+    public int h = 255;
 
-    public f35(c cVar, boolean[] zArr, zec zecVar, w55 w55Var, byte b) {
-        this.a = b;
-        this.b = cVar;
-        this.c = zArr;
-        this.d = zecVar;
-        this.e = w55Var;
+    public f35(int i2) {
+        GradientDrawable gradientDrawable = new GradientDrawable();
+        this.b = gradientDrawable;
+        this.a = i;
+        this.f = new int[8];
+        this.e = i2;
+        if (i2 != 1) {
+            if (i2 != 2) {
+                if (i2 != 4) {
+                    if (i2 == 8) {
+                        gradientDrawable.setOrientation(GradientDrawable.Orientation.BOTTOM_TOP);
+                    }
+                } else {
+                    gradientDrawable.setOrientation(GradientDrawable.Orientation.RIGHT_LEFT);
+                }
+            } else {
+                gradientDrawable.setOrientation(GradientDrawable.Orientation.TOP_BOTTOM);
+            }
+        } else {
+            gradientDrawable.setOrientation(GradientDrawable.Orientation.LEFT_RIGHT);
+        }
+        b(0);
+    }
+
+    public static void a(PathInterpolator pathInterpolator, int i2, int[] iArr) {
+        int length = iArr.length - 1;
+        int alpha = Color.alpha(i2);
+        for (int i3 = length; i3 >= 0; i3--) {
+            iArr[i3] = fn2.o(i2, (int) (pathInterpolator.getInterpolation((length - i3) / length) * alpha));
+        }
+    }
+
+    public final void b(int i2) {
+        if (this.g == i2) {
+            return;
+        }
+        this.g = i2;
+        PathInterpolator pathInterpolator = this.a;
+        int[] iArr = this.f;
+        a(pathInterpolator, i2, iArr);
+        this.b.setColors(iArr);
+        this.c.setColor(xrb.p1(this.h / 255.0f, this.g));
+    }
+
+    public final void c(int i2, int i3) {
+        Rect rect = this.d;
+        if (rect.left == 0 && rect.top == i2 && rect.right == 0 && rect.bottom == i3) {
+            return;
+        }
+        rect.set(0, i2, 0, i3);
+        onBoundsChange(getBounds());
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        w55 w55Var = this.e;
-        final zec zecVar = this.d;
-        final boolean[] zArr = this.c;
-        c cVar = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0]) {
-                    WalletEngine2 walletEngine2 = cVar.b;
-                    if (walletEngine2 == null) {
-                        zecVar.a(null, "NULL_ENGINE");
-                        return;
-                    } else {
-                        walletEngine2.previewTonConnect(w55Var, new zec() {
-                            @Override
-                            public final void a(Object obj, Object obj2) {
-                                byte b2 = r1;
-                                zec zecVar2 = zecVar;
-                                boolean[] zArr2 = zArr;
-                                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                                String str = (String) obj2;
-                                switch (b2) {
-                                    case 0:
-                                        if (!zArr2[0]) {
-                                            zecVar2.a(wallettransaction, str);
-                                            return;
-                                        }
-                                        return;
-                                    default:
-                                        if (!zArr2[0]) {
-                                            zecVar2.a(wallettransaction, str);
-                                            return;
-                                        }
-                                        return;
-                                }
-                            }
-                        });
-                        return;
-                    }
-                }
-                return;
-            default:
-                if (!zArr[0]) {
-                    WalletEngine2 walletEngine22 = cVar.b;
-                    if (walletEngine22 == null) {
-                        zecVar.a(null, "NULL_ENGINE");
-                        return;
-                    } else {
-                        walletEngine22.previewTonConnect(w55Var, new zec() {
-                            @Override
-                            public final void a(Object obj, Object obj2) {
-                                byte b2 = r1;
-                                zec zecVar2 = zecVar;
-                                boolean[] zArr2 = zArr;
-                                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                                String str = (String) obj2;
-                                switch (b2) {
-                                    case 0:
-                                        if (!zArr2[0]) {
-                                            zecVar2.a(wallettransaction, str);
-                                            return;
-                                        }
-                                        return;
-                                    default:
-                                        if (!zArr2[0]) {
-                                            zecVar2.a(wallettransaction, str);
-                                            return;
-                                        }
-                                        return;
-                                }
-                            }
-                        });
-                        return;
-                    }
-                }
-                return;
-        }
+    public final void draw(android.graphics.Canvas r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f35.draw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final int getAlpha() {
+        return this.h;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        int i2 = rect.left;
+        Rect rect2 = this.d;
+        this.b.setBounds(i2 + rect2.left, rect.top + rect2.top, rect.right - rect2.right, rect.bottom - rect2.bottom);
+    }
+
+    @Override
+    public final void setAlpha(int i2) {
+        this.h = i2;
+        this.b.setAlpha(i2);
+        this.c.setColor(xrb.p1(this.h / 255.0f, this.g));
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
+        this.c.setColorFilter(colorFilter);
     }
 }

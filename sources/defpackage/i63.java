@@ -1,139 +1,54 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedList;
-import java.util.List;
-public final class i63 implements dh4 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public final boolean d;
-    public final long e;
-    public final long f;
-    public final long g;
-    public final long h;
-    public final j5 i;
-    public final cu6 j;
-    public final zx8 k;
-    public final List l;
-    public final op5 m;
+import android.util.SparseIntArray;
+public final class i63 extends j63 {
+    public final byte g;
 
-    public i63(long j, long j2, long j3, boolean z, long j4, long j5, long j6, long j7, zx8 zx8Var, j5 j5Var, cu6 cu6Var, ArrayList arrayList, List list) {
-        op5 q;
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.d = z;
-        this.e = j4;
-        this.f = j5;
-        this.g = j6;
-        this.h = j7;
-        this.k = zx8Var;
-        this.i = j5Var;
-        this.j = cu6Var;
-        this.l = arrayList;
-        if (list == null) {
-            mp5 mp5Var = op5.b;
-            q = rb9.e;
-        } else {
-            q = op5.q(list);
-        }
-        this.m = q;
-        if (list != null && !list.isEmpty()) {
-            Uri uri = ((ad6) ate.b(list)).a;
-        }
+    public i63() {
+        this.g = (byte) 0;
+        this.b.put(xrb.d6, -14537933);
+        this.b.put(xrb.h5, -14537933);
+        this.b.put(xrb.a7, -13616313);
+        this.b.put(xrb.e7, -14142917);
+        this.b.put(xrb.f7, -8090220);
+        this.b.put(xrb.Ti, -14142917);
+        this.b.put(xrb.G8, -13616313);
+        this.b.put(xrb.H8, -14733761);
+        this.b.put(xrb.F8, -1);
+        this.b.put(xrb.E8, -1);
+        this.b.put(xrb.wj, -231982259);
+        this.b.put(xrb.v6, -11683585);
+        this.b.put(xrb.u6, -10637330);
+        this.b.put(xrb.W6, -12692893);
+        this.b.put(xrb.i7, -15033089);
     }
 
     @Override
-    public final Object a(List list) {
-        long j;
-        int i;
-        long j2;
-        LinkedList linkedList = new LinkedList(list);
-        Collections.sort(linkedList);
-        linkedList.add(new jfb(-1, -1, -1));
-        ArrayList arrayList = new ArrayList();
-        long j3 = 0;
-        int i2 = 0;
-        while (true) {
-            j = -9223372036854775807L;
-            if (i2 >= this.l.size()) {
-                break;
-            }
-            jfb jfbVar = (jfb) linkedList.peek();
-            jfbVar.getClass();
-            if (jfbVar.a != i2) {
-                long c = c(i2);
-                if (c != -9223372036854775807L) {
-                    j3 += c;
-                }
-            } else {
-                t88 b = b(i2);
-                List list2 = b.c;
-                jfb jfbVar2 = (jfb) linkedList.poll();
-                jfbVar2.getClass();
-                int i3 = jfbVar2.a;
-                ArrayList arrayList2 = new ArrayList();
-                while (true) {
-                    int i4 = jfbVar2.b;
-                    ea eaVar = (ea) list2.get(i4);
-                    List list3 = eaVar.c;
-                    ArrayList arrayList3 = new ArrayList();
-                    while (true) {
-                        arrayList3.add((ee9) list3.get(jfbVar2.c));
-                        jfbVar2 = (jfb) linkedList.poll();
-                        jfbVar2.getClass();
-                        i = jfbVar2.a;
-                        j2 = j3;
-                        if (i != i3 || jfbVar2.b != i4) {
-                            break;
-                        }
-                        j3 = j2;
-                    }
-                    arrayList2.add(new ea(eaVar.a, eaVar.b, arrayList3, eaVar.d, eaVar.e, eaVar.f));
-                    if (i != i3) {
-                        break;
-                    }
-                    j3 = j2;
-                }
-                linkedList.addFirst(jfbVar2);
-                arrayList.add(new t88(b.a, b.b - j2, arrayList2, b.d));
-                j3 = j2;
-            }
-            i2++;
+    public final void k() {
+        byte b = this.g;
+        SparseIntArray sparseIntArray = this.b;
+        switch (b) {
+            case 1:
+                sparseIntArray.put(xrb.d7, 352321535);
+                return;
+            case 2:
+                sparseIntArray.append(xrb.h5, -14671840);
+                return;
+            case 3:
+                int i = xrb.a7;
+                int i2 = xrb.h5;
+                sparseIntArray.put(i, h(i2));
+                sparseIntArray.put(xrb.d7, -15264235);
+                sparseIntArray.put(xrb.Oe, xrb.p1(0.45f, -1));
+                sparseIntArray.put(xrb.i5, 352321535);
+                sparseIntArray.put(xrb.zf, h(i2));
+                return;
+            default:
+                return;
         }
-        long j4 = j3;
-        long j5 = this.b;
-        if (j5 != -9223372036854775807L) {
-            j = j5 - j4;
-        }
-        return new i63(this.a, j, this.c, this.d, this.e, this.f, this.g, this.h, this.k, this.i, this.j, arrayList, this.m);
     }
 
-    public final t88 b(int i) {
-        return (t88) this.l.get(i);
-    }
-
-    public final long c(int i) {
-        long j;
-        long j2;
-        List list = this.l;
-        if (i == list.size() - 1) {
-            j = this.b;
-            if (j == -9223372036854775807L) {
-                return -9223372036854775807L;
-            }
-            j2 = ((t88) list.get(i)).b;
-        } else {
-            j = ((t88) list.get(i + 1)).b;
-            j2 = ((t88) list.get(i)).b;
-        }
-        return j - j2;
-    }
-
-    public final long d(int i) {
-        return xec.T(c(i));
+    public i63(byte b) {
+        this.g = b;
     }
 }

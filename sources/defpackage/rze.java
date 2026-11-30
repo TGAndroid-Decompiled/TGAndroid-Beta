@@ -1,16 +1,17 @@
 package defpackage;
+public final class rze implements cu7 {
+    public static final rze a = new Object();
 
-import java.util.Arrays;
-public final class rze extends kue {
-    public final byte[] c;
-
-    public rze(byte[] bArr) {
-        super(Arrays.copyOfRange(bArr, 0, 25));
-        this.c = bArr;
+    static {
+        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final byte[] T() {
-        return this.c;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

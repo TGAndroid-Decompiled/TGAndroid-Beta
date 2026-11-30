@@ -1,28 +1,127 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stories;
-public final class ydc implements Runnable {
-    public final zdc a;
+import sun.misc.Unsafe;
+public final class ydc extends aec {
+    public final byte b;
 
-    public ydc(zdc zdcVar) {
-        this.a = zdcVar;
+    public ydc(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
     }
 
     @Override
-    public final void run() {
-        zdc zdcVar = this.a;
-        int i = zdcVar.a;
-        ArrayList arrayList = zdcVar.d;
-        if (!arrayList.isEmpty()) {
-            ArrayList arrayList2 = new ArrayList(arrayList);
-            arrayList.clear();
-            TL_stories.TL_stories_getPeerMaxIDs tL_stories_getPeerMaxIDs = new TL_stories.TL_stories_getPeerMaxIDs();
-            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                tL_stories_getPeerMaxIDs.id.add(ce7.s1(i).j1(((Long) arrayList2.get(i2)).longValue()));
-            }
-            ConnectionsManager.getInstance(i).sendRequestTyped(tL_stories_getPeerMaxIDs, new hc((byte) 0), new qb7(this, arrayList2, (byte) 17));
+    public final boolean a(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                if (bec.g) {
+                    return bec.e(j, obj);
+                }
+                if (((byte) ((bec.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
+                    return true;
+                }
+                return false;
+            default:
+                if (bec.g) {
+                    return bec.e(j, obj);
+                }
+                if (((byte) ((bec.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
+                    return true;
+                }
+                return false;
         }
+    }
+
+    @Override
+    public final double b(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                return Double.longBitsToDouble(this.a.getLong(obj, j));
+            default:
+                return Double.longBitsToDouble(this.a.getLong(obj, j));
+        }
+    }
+
+    @Override
+    public final float c(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                return Float.intBitsToFloat(this.a.getInt(obj, j));
+            default:
+                return Float.intBitsToFloat(this.a.getInt(obj, j));
+        }
+    }
+
+    @Override
+    public final void d(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (bec.g) {
+                    bec.k(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    bec.l(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+            default:
+                if (bec.g) {
+                    bec.k(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    bec.l(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void e(long j, Object obj, byte b) {
+        switch (this.b) {
+            case 0:
+                if (bec.g) {
+                    bec.k(j, obj, b);
+                    return;
+                } else {
+                    bec.l(j, obj, b);
+                    return;
+                }
+            default:
+                if (bec.g) {
+                    bec.k(j, obj, b);
+                    return;
+                } else {
+                    bec.l(j, obj, b);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void f(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+        }
+    }
+
+    @Override
+    public final void g(Object obj, long j, float f) {
+        switch (this.b) {
+            case 0:
+                this.a.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+            default:
+                this.a.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+        }
+    }
+
+    @Override
+    public final boolean i() {
+        byte b = this.b;
+        return false;
     }
 }

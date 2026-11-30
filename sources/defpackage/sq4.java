@@ -1,201 +1,242 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-import org.telegram.messenger.voip.VoIPService;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 import org.telegram.ui.Components.FragmentContextView;
-public final class sq4 extends m49 {
-    public boolean r;
-    public boolean s;
-    public final rq4 w;
-    public final rq4 x;
-    public final FragmentContextView y;
+public final class sq4 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final FragmentContextView b;
 
-    public sq4(FragmentContextView fragmentContextView, Context context) {
-        super(context);
-        this.y = fragmentContextView;
-        this.w = new Runnable(this) {
-            public final sq4 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void run() {
-                int i;
-                byte b = r2;
-                sq4 sq4Var = this.b;
-                switch (b) {
-                    case 0:
-                        FragmentContextView fragmentContextView2 = sq4Var.y;
-                        if (VoIPService.getSharedInstance() != null) {
-                            VoIPService.getSharedInstance().setMicMute(false, true, false);
-                            j49 j49Var = fragmentContextView2.E;
-                            if (fragmentContextView2.P) {
-                                i = 15;
-                            } else {
-                                i = 29;
-                            }
-                            if (j49Var.K(i)) {
-                                boolean z = fragmentContextView2.P;
-                                j49 j49Var2 = fragmentContextView2.E;
-                                if (z) {
-                                    j49Var2.H(0);
-                                } else {
-                                    j49Var2.H(14);
-                                }
-                            }
-                            fragmentContextView2.y.d();
-                            pqb.E0().c(true);
-                            fragmentContextView2.a.h(true);
-                            return;
-                        }
-                        return;
-                    default:
-                        FragmentContextView fragmentContextView3 = sq4Var.y;
-                        if (sq4Var.r && VoIPService.getSharedInstance() != null) {
-                            sq4Var.r = false;
-                            sq4Var.s = true;
-                            fragmentContextView3.P = false;
-                            gl.e3(sq4Var.w, 90L);
-                            try {
-                                fragmentContextView3.y.performHapticFeedback(3, 2);
-                                return;
-                            } catch (Exception unused) {
-                                return;
-                            }
-                        }
-                        return;
-                }
-            }
-        };
-        this.x = new Runnable(this) {
-            public final sq4 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void run() {
-                int i;
-                byte b = r2;
-                sq4 sq4Var = this.b;
-                switch (b) {
-                    case 0:
-                        FragmentContextView fragmentContextView2 = sq4Var.y;
-                        if (VoIPService.getSharedInstance() != null) {
-                            VoIPService.getSharedInstance().setMicMute(false, true, false);
-                            j49 j49Var = fragmentContextView2.E;
-                            if (fragmentContextView2.P) {
-                                i = 15;
-                            } else {
-                                i = 29;
-                            }
-                            if (j49Var.K(i)) {
-                                boolean z = fragmentContextView2.P;
-                                j49 j49Var2 = fragmentContextView2.E;
-                                if (z) {
-                                    j49Var2.H(0);
-                                } else {
-                                    j49Var2.H(14);
-                                }
-                            }
-                            fragmentContextView2.y.d();
-                            pqb.E0().c(true);
-                            fragmentContextView2.a.h(true);
-                            return;
-                        }
-                        return;
-                    default:
-                        FragmentContextView fragmentContextView3 = sq4Var.y;
-                        if (sq4Var.r && VoIPService.getSharedInstance() != null) {
-                            sq4Var.r = false;
-                            sq4Var.s = true;
-                            fragmentContextView3.P = false;
-                            gl.e3(sq4Var.w, 90L);
-                            try {
-                                fragmentContextView3.y.performHapticFeedback(3, 2);
-                                return;
-                            } catch (Exception unused) {
-                                return;
-                            }
-                        }
-                        return;
-                }
-            }
-        };
+    public sq4(FragmentContextView fragmentContextView, byte b) {
+        this.a = b;
+        this.b = fragmentContextView;
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        int i;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName(Button.class.getName());
-        if (this.y.P) {
-            i = 2131742874;
-        } else {
-            i = 2131742937;
-        }
-        accessibilityNodeInfo.setText(sc6.M0(i, null));
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        FragmentContextView fragmentContextView = this.y;
-        int i = fragmentContextView.U;
-        if (i != 3 && i != 1) {
-            return super.onTouchEvent(motionEvent);
-        }
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        rq4 rq4Var = this.w;
-        rq4 rq4Var2 = this.x;
-        if (sharedInstance == null) {
-            gl.r(rq4Var2);
-            gl.r(rq4Var);
-            this.r = false;
-            this.s = false;
-            return true;
-        }
-        if (motionEvent.getAction() == 0 && sharedInstance.isMicMute()) {
-            gl.e3(rq4Var2, 300L);
-            this.r = true;
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            gl.r(rq4Var);
-            if (this.r) {
-                gl.r(rq4Var2);
-                this.r = false;
-            } else if (this.s) {
-                fragmentContextView.P = true;
-                if (fragmentContextView.E.K(15)) {
-                    boolean z = fragmentContextView.P;
-                    j49 j49Var = fragmentContextView.E;
-                    if (z) {
-                        j49Var.H(0);
-                    } else {
-                        j49Var.H(14);
-                    }
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        FragmentContextView fragmentContextView = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = fragmentContextView.f;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    fragmentContextView.f = null;
+                    return;
                 }
-                fragmentContextView.y.d();
-                if (VoIPService.getSharedInstance() != null) {
-                    VoIPService.getSharedInstance().setMicMute(true, true, false);
-                    try {
-                        fragmentContextView.y.performHapticFeedback(3, 2);
-                    } catch (Exception unused) {
+                return;
+            case 1:
+                fragmentContextView.u0.e();
+                AnimatorSet animatorSet2 = fragmentContextView.f;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    fragmentContextView.setVisibility(8);
+                    zq4 zq4Var = fragmentContextView.p0;
+                    if (zq4Var != null) {
+                        ((zia) zq4Var).b(false);
                     }
+                    fragmentContextView.f = null;
+                    if (fragmentContextView.x0) {
+                        fragmentContextView.e(false);
+                    } else if (fragmentContextView.w0) {
+                        fragmentContextView.a(false);
+                    } else if (fragmentContextView.y0) {
+                        fragmentContextView.g(false);
+                    } else if (fragmentContextView.z0) {
+                        fragmentContextView.c(false);
+                    }
+                    fragmentContextView.x0 = false;
+                    fragmentContextView.w0 = false;
+                    fragmentContextView.y0 = false;
+                    fragmentContextView.z0 = false;
+                    return;
                 }
-                this.s = false;
-                pqb.E0().c(true);
-                fragmentContextView.a.h(true);
-                MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-                super.onTouchEvent(obtain);
-                obtain.recycle();
-                return true;
-            }
+                return;
+            case 2:
+                fragmentContextView.u0.e();
+                AnimatorSet animatorSet3 = fragmentContextView.f;
+                if (animatorSet3 != null && animatorSet3.equals(animator)) {
+                    zq4 zq4Var2 = fragmentContextView.p0;
+                    if (zq4Var2 != null) {
+                        ((zia) zq4Var2).b(false);
+                    }
+                    fragmentContextView.f = null;
+                    if (fragmentContextView.x0) {
+                        fragmentContextView.e(false);
+                    } else if (fragmentContextView.w0) {
+                        fragmentContextView.a(false);
+                    } else if (fragmentContextView.y0) {
+                        fragmentContextView.g(false);
+                    } else if (fragmentContextView.z0) {
+                        fragmentContextView.c(false);
+                    }
+                    fragmentContextView.x0 = false;
+                    fragmentContextView.w0 = false;
+                    fragmentContextView.y0 = false;
+                    fragmentContextView.z0 = false;
+                    return;
+                }
+                return;
+            case 3:
+                fragmentContextView.u0.e();
+                AnimatorSet animatorSet4 = fragmentContextView.f;
+                if (animatorSet4 != null && animatorSet4.equals(animator)) {
+                    fragmentContextView.setVisibility(8);
+                    fragmentContextView.f = null;
+                    if (fragmentContextView.x0) {
+                        fragmentContextView.e(false);
+                    } else if (fragmentContextView.w0) {
+                        fragmentContextView.a(false);
+                    } else if (fragmentContextView.y0) {
+                        fragmentContextView.g(false);
+                    } else if (fragmentContextView.z0) {
+                        fragmentContextView.c(false);
+                    }
+                    fragmentContextView.x0 = false;
+                    fragmentContextView.w0 = false;
+                    fragmentContextView.y0 = false;
+                    fragmentContextView.z0 = false;
+                    return;
+                }
+                return;
+            case 4:
+                fragmentContextView.u0.e();
+                AnimatorSet animatorSet5 = fragmentContextView.f;
+                if (animatorSet5 != null && animatorSet5.equals(animator)) {
+                    zq4 zq4Var3 = fragmentContextView.p0;
+                    if (zq4Var3 != null) {
+                        ((zia) zq4Var3).b(false);
+                    }
+                    fragmentContextView.f = null;
+                    if (fragmentContextView.x0) {
+                        fragmentContextView.e(false);
+                    } else if (fragmentContextView.w0) {
+                        fragmentContextView.a(false);
+                    } else if (fragmentContextView.y0) {
+                        fragmentContextView.g(false);
+                    } else if (fragmentContextView.z0) {
+                        fragmentContextView.c(false);
+                    }
+                    fragmentContextView.x0 = false;
+                    fragmentContextView.w0 = false;
+                    fragmentContextView.y0 = false;
+                    fragmentContextView.z0 = false;
+                    return;
+                }
+                return;
+            case 5:
+                fragmentContextView.u0.e();
+                AnimatorSet animatorSet6 = fragmentContextView.f;
+                if (animatorSet6 != null && animatorSet6.equals(animator)) {
+                    fragmentContextView.setVisibility(8);
+                    fragmentContextView.f = null;
+                    if (fragmentContextView.x0) {
+                        fragmentContextView.e(false);
+                    } else if (fragmentContextView.w0) {
+                        fragmentContextView.a(false);
+                    } else if (fragmentContextView.y0) {
+                        fragmentContextView.g(false);
+                    } else if (fragmentContextView.z0) {
+                        fragmentContextView.c(false);
+                    }
+                    fragmentContextView.x0 = false;
+                    fragmentContextView.w0 = false;
+                    fragmentContextView.y0 = false;
+                    fragmentContextView.z0 = false;
+                    return;
+                }
+                return;
+            case 6:
+                fragmentContextView.u0.e();
+                AnimatorSet animatorSet7 = fragmentContextView.f;
+                if (animatorSet7 != null && animatorSet7.equals(animator)) {
+                    fragmentContextView.T = false;
+                    fragmentContextView.f = null;
+                    fragmentContextView.e(false);
+                    return;
+                }
+                return;
+            case 7:
+                fragmentContextView.v0.e();
+                AnimatorSet animatorSet8 = fragmentContextView.f;
+                if (animatorSet8 != null && animatorSet8.equals(animator)) {
+                    fragmentContextView.f = null;
+                }
+                if (fragmentContextView.x0) {
+                    fragmentContextView.e(false);
+                } else if (fragmentContextView.w0) {
+                    fragmentContextView.a(false);
+                } else if (fragmentContextView.y0) {
+                    fragmentContextView.g(false);
+                } else if (fragmentContextView.z0) {
+                    fragmentContextView.c(false);
+                }
+                fragmentContextView.x0 = false;
+                fragmentContextView.w0 = false;
+                fragmentContextView.y0 = false;
+                fragmentContextView.z0 = false;
+                fragmentContextView.n();
+                return;
+            case 8:
+                fragmentContextView.u0.e();
+                AnimatorSet animatorSet9 = fragmentContextView.f;
+                if (animatorSet9 != null && animatorSet9.equals(animator)) {
+                    fragmentContextView.setVisibility(8);
+                    fragmentContextView.f = null;
+                    if (fragmentContextView.x0) {
+                        fragmentContextView.e(false);
+                    } else if (fragmentContextView.w0) {
+                        fragmentContextView.a(false);
+                    } else if (fragmentContextView.y0) {
+                        fragmentContextView.g(false);
+                    } else if (fragmentContextView.z0) {
+                        fragmentContextView.c(false);
+                    }
+                    fragmentContextView.x0 = false;
+                    fragmentContextView.w0 = false;
+                    fragmentContextView.y0 = false;
+                    fragmentContextView.z0 = false;
+                    return;
+                }
+                return;
+            case 9:
+                fragmentContextView.u0.e();
+                AnimatorSet animatorSet10 = fragmentContextView.f;
+                if (animatorSet10 != null && animatorSet10.equals(animator)) {
+                    fragmentContextView.T = false;
+                    fragmentContextView.f = null;
+                    fragmentContextView.a(false);
+                    return;
+                }
+                return;
+            case 10:
+                fragmentContextView.v0.e();
+                AnimatorSet animatorSet11 = fragmentContextView.f;
+                if (animatorSet11 != null && animatorSet11.equals(animator)) {
+                    fragmentContextView.f = null;
+                }
+                if (fragmentContextView.x0) {
+                    fragmentContextView.e(false);
+                } else if (fragmentContextView.w0) {
+                    fragmentContextView.a(false);
+                } else if (fragmentContextView.y0) {
+                    fragmentContextView.g(false);
+                } else if (fragmentContextView.z0) {
+                    fragmentContextView.c(false);
+                }
+                fragmentContextView.x0 = false;
+                fragmentContextView.w0 = false;
+                fragmentContextView.y0 = false;
+                fragmentContextView.z0 = false;
+                fragmentContextView.n();
+                return;
+            default:
+                AnimatorSet animatorSet12 = fragmentContextView.f;
+                if (animatorSet12 != null && animatorSet12.equals(animator)) {
+                    fragmentContextView.setVisibility(8);
+                    fragmentContextView.f = null;
+                    return;
+                }
+                return;
         }
-        return super.onTouchEvent(motionEvent);
     }
 }

@@ -1,27 +1,55 @@
 package defpackage;
 
-import java.io.Serializable;
-public abstract class ine {
-    public static String a(byte[] bArr) {
-        StringBuilder sb = new StringBuilder(bArr.length << 1);
-        for (int i = 0; i < bArr.length; i++) {
-            sb.append(String.format("%02x", Byte.valueOf(bArr[i])));
-        }
-        return sb.toString();
+import java.util.Arrays;
+public final class ine extends yoe {
+    public final boolean a;
+
+    public ine(boolean z) {
+        this.a = z;
     }
 
-    public static long[] b(Serializable serializable) {
-        if (serializable instanceof int[]) {
-            int[] iArr = (int[]) serializable;
-            long[] jArr = new long[iArr.length];
-            for (int i = 0; i < iArr.length; i++) {
-                jArr[i] = iArr[i];
-            }
-            return jArr;
-        } else if (serializable instanceof long[]) {
-            return (long[]) serializable;
-        } else {
-            return null;
+    @Override
+    public final int compareTo(Object obj) {
+        int i;
+        yoe yoeVar = (yoe) obj;
+        int zza = yoeVar.zza();
+        int c = yoe.c((byte) -32);
+        if (c != zza) {
+            return c - yoeVar.zza();
         }
+        ine ineVar = (ine) yoeVar;
+        int i2 = 21;
+        if (true != this.a) {
+            i = 20;
+        } else {
+            i = 21;
+        }
+        if (true != ineVar.a) {
+            i2 = 20;
+        }
+        return i - i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ine.class == obj.getClass() && this.a == ((ine) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(yoe.c((byte) -32)), Boolean.valueOf(this.a)});
+    }
+
+    public final String toString() {
+        return Boolean.toString(this.a);
+    }
+
+    @Override
+    public final int zza() {
+        return yoe.c((byte) -32);
     }
 }

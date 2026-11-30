@@ -8,11 +8,11 @@ public final class hd0 {
     public final int d;
 
     public hd0(BackEvent backEvent) {
-        xn xnVar = xn.a;
-        float d = xnVar.d(backEvent);
-        float e = xnVar.e(backEvent);
-        float b = xnVar.b(backEvent);
-        int c = xnVar.c(backEvent);
+        yn ynVar = yn.a;
+        float d = ynVar.d(backEvent);
+        float e = ynVar.e(backEvent);
+        float b = ynVar.b(backEvent);
+        int c = ynVar.c(backEvent);
         this.a = d;
         this.b = e;
         this.c = b;

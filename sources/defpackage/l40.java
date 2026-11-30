@@ -7,7 +7,7 @@ import j$.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
-public final class l40 implements cib {
+public final class l40 implements jjb {
     public final byte a;
 
     public l40(byte b) {
@@ -17,10 +17,10 @@ public final class l40 implements cib {
     @Override
     public final Object get() {
         boolean z;
-        Object ii7Var;
+        Object lj7Var;
         switch (this.a) {
             case 0:
-                if (Build.VERSION.SDK_INT > 37 && Objects.equals(xec.J("persist.audio.compressed_offload_implicit_aac"), "false")) {
+                if (Build.VERSION.SDK_INT > 37 && Objects.equals(egc.J("persist.audio.compressed_offload_implicit_aac"), "false")) {
                     z = true;
                 } else {
                     z = false;
@@ -28,27 +28,27 @@ public final class l40 implements cib {
                 return Boolean.valueOf(z);
             case 1:
                 ExecutorService newSingleThreadExecutor = Executors.newSingleThreadExecutor();
-                if (newSingleThreadExecutor instanceof ii7) {
-                    return (ii7) newSingleThreadExecutor;
+                if (newSingleThreadExecutor instanceof lj7) {
+                    return (lj7) newSingleThreadExecutor;
                 }
                 if (newSingleThreadExecutor instanceof ScheduledExecutorService) {
-                    ii7Var = new li7((ScheduledExecutorService) newSingleThreadExecutor);
+                    lj7Var = new oj7((ScheduledExecutorService) newSingleThreadExecutor);
                 } else {
-                    ii7Var = new ii7(newSingleThreadExecutor);
+                    lj7Var = new lj7(newSingleThreadExecutor);
                 }
-                return ii7Var;
+                return lj7Var;
             case 2:
                 byte[] bArr = new byte[12];
-                wc3.i.nextBytes(bArr);
+                zc3.i.nextBytes(bArr);
                 return Base64.encodeToString(bArr, 10);
             case 3:
-                return new nc3(new cf0(), 50000, 1000, 50000, 50000, 1000, 1000, 2000, 1000, true, wb9.h);
+                return new qc3(new cf0(), 50000, 1000, 50000, 50000, 1000, 1000, 2000, 1000, true, dd9.h);
             case 4:
-                String J = xec.J("ro.vendor.api_level");
+                String J = egc.J("ro.vendor.api_level");
                 if (J == null) {
                     J = "";
                 }
-                return vse.f(J);
+                return que.f(J);
             case 5:
                 Resources system = Resources.getSystem();
                 int i = system.getDisplayMetrics().widthPixels;
@@ -61,7 +61,7 @@ public final class l40 implements cib {
                 try {
                     return Class.forName("androidx.media3.effect.DefaultVideoFrameProcessor$Factory$Builder");
                 } catch (Exception e) {
-                    eu9.l(e);
+                    qja.k(e);
                     return null;
                 }
             default:

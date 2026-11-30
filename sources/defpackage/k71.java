@@ -12,7 +12,7 @@ public abstract class k71 extends j71 {
     }
 
     @Override
-    public final boolean D(na9 na9Var) {
+    public final boolean D(ub9 ub9Var) {
         return !(this instanceof s71);
     }
 
@@ -42,9 +42,9 @@ public abstract class k71 extends j71 {
             }
             if (arrayList != null) {
                 for (int i = 0; i < arrayList.size(); i++) {
-                    ?? jaVar = new ja(2, true);
-                    jaVar.d = (d71) arrayList.get(i);
-                    arrayList3.add(jaVar);
+                    ?? kaVar = new ka(2, true);
+                    kaVar.d = (d71) arrayList.get(i);
+                    arrayList3.add(kaVar);
                 }
             }
         }

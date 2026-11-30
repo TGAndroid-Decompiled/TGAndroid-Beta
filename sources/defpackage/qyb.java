@@ -1,40 +1,22 @@
 package defpackage;
-public enum qyb extends izb {
+public enum qyb extends p0c {
     public qyb() {
-        super("AfterDoctypePublicKeyword", 54);
+        super("ScriptDataEscapedLessthanSign", 24);
     }
 
     @Override
-    public final void c(swb swbVar, kk1 kk1Var) {
-        char d = kk1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    dxb dxbVar = izb.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            swbVar.m(this);
-                            swbVar.c = izb.D0;
-                            return;
-                        }
-                        swbVar.l(this);
-                        swbVar.j();
-                        swbVar.c = dxbVar;
-                        return;
-                    }
-                    swbVar.m(this);
-                    swbVar.j();
-                    swbVar.c = dxbVar;
-                    return;
-                }
-                swbVar.m(this);
-                swbVar.c = izb.v0;
-                return;
-            }
-            swbVar.m(this);
-            swbVar.c = izb.u0;
-            return;
+    public final void c(zxb zxbVar, kk1 kk1Var) {
+        if (kk1Var.o()) {
+            zxbVar.e();
+            zxbVar.h.append(kk1Var.i());
+            zxbVar.h("<" + kk1Var.i());
+            zxbVar.a(p0c.R);
+        } else if (kk1Var.m('/')) {
+            zxbVar.e();
+            zxbVar.a(p0c.P);
+        } else {
+            zxbVar.f('<');
+            zxbVar.c = p0c.L;
         }
-        swbVar.c = izb.t0;
     }
 }

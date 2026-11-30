@@ -1,17 +1,16 @@
 package defpackage;
-public final class lwd implements us7 {
-    public static final lwd a = new Object();
+
+import android.os.Build;
+public abstract class lwd {
+    public static final int a;
 
     static {
-        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
+        int i;
+        if (Build.VERSION.SDK_INT >= 31) {
+            i = 33554432;
+        } else {
+            i = 0;
         }
-        throw new ClassCastException();
+        a = i;
     }
 }

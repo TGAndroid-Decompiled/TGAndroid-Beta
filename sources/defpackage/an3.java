@@ -1,45 +1,71 @@
 package defpackage;
 
 import java.util.ArrayList;
+import org.telegram.ui.Dictation.DictationAsr;
 public final class an3 {
-    public final cn3 a;
-    public final xm3 b;
-    public final String c;
-    public final af d;
-    public volatile int[] g;
-    public int i;
+    public final String a;
+    public final String[] b;
+    public volatile String[] c;
+    public volatile String[] d;
+    public volatile long e;
+    public volatile long f;
+    public int g;
+    public boolean i;
     public boolean j;
-    public volatile boolean k;
-    public volatile boolean l;
-    public volatile String n;
-    public do3 o;
-    public final StringBuilder e = new StringBuilder();
-    public final ArrayList f = new ArrayList();
-    public String h = "";
-    public volatile int m = -1;
+    public volatile float k;
+    public final ArrayList h = new ArrayList();
+    public final ArrayList l = new ArrayList();
 
-    public an3(cn3 cn3Var, zm3 zm3Var, af afVar) {
-        this.a = cn3Var;
-        this.b = (xm3) zm3Var.b;
-        this.c = (String) zm3Var.c;
-        this.d = afVar;
+    public an3(String str, String[] strArr, String[] strArr2, long j) {
+        this.a = str;
+        this.b = strArr;
+        this.c = strArr2;
+        this.e = j;
     }
 
-    public final void a(java.lang.String r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.an3.a(java.lang.String):void");
-    }
-
-    public final void b(Runnable runnable) {
-        String sb = this.e.toString();
-        String str = this.h;
-        boolean z = this.j;
-        int i = this.i;
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        int[] iArr = new int[size];
-        for (int i2 = 0; i2 < size; i2++) {
-            iArr[i2] = ((Integer) arrayList.get(i2)).intValue();
+    public final String a(String str) {
+        String[] split;
+        StringBuilder sb = new StringBuilder();
+        for (String str2 : str.split(",")) {
+            if (sb.length() > 0) {
+                sb.append(',');
+            }
+            sb.append(DictationAsr.j0(this, str2));
         }
-        gl.d3(new dt(this, iArr, sb, str, z, i, runnable));
+        return sb.toString();
+    }
+
+    public final String b() {
+        return b00.k(new StringBuilder(), this.a, ".tzf");
+    }
+
+    public final boolean c(String str) {
+        for (String str2 : this.b) {
+            if (str2.equals(str)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final String[] d(String str) {
+        String[] strArr;
+        if (this.d != null) {
+            strArr = this.d;
+        } else {
+            strArr = this.c;
+        }
+        ArrayList arrayList = new ArrayList();
+        for (String str2 : strArr) {
+            if (DictationAsr.n(str2).equals(str)) {
+                arrayList.add(str2);
+            }
+        }
+        String i0 = DictationAsr.i0(arrayList);
+        if (i0 != null) {
+            arrayList.remove(i0);
+            arrayList.add(0, i0);
+        }
+        return (String[]) arrayList.toArray(new String[0]);
     }
 }

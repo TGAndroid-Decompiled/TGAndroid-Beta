@@ -4,7 +4,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Wallet.c;
-public final class ew1 implements bfc {
+public final class ew1 implements igc {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -30,7 +30,7 @@ public final class ew1 implements bfc {
             case 0:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj7;
                 boolean[] zArr = (boolean[]) obj6;
-                fqc fqcVar = (fqc) obj5;
+                prc prcVar = (prc) obj5;
                 String str = (String) obj4;
                 Boolean bool = (Boolean) obj;
                 Integer num = (Integer) obj2;
@@ -41,22 +41,22 @@ public final class ew1 implements bfc {
                 if (!zArr[0]) {
                     zArr[0] = true;
                     chatActivityEnterView.N0 = System.currentTimeMillis();
-                    fqcVar.run();
+                    prcVar.run();
                     long N2 = chatActivityEnterView.N2(str, new co1(chatActivityEnterView, bool, num, num2, (byte) 4));
                     if (num.intValue() == 0) {
                         z = true;
                     }
                     chatActivityEnterView.o6 = z;
-                    gl.r(pv1Var);
-                    gl.e3(pv1Var, N2 + 500);
+                    hl.r(pv1Var);
+                    hl.e3(pv1Var, N2 + 500);
                     return;
                 }
                 return;
             case 1:
                 c cVar = (c) obj7;
-                gfc gfcVar = (gfc) obj6;
+                ngc ngcVar = (ngc) obj6;
                 byte[] bArr = (byte[]) obj5;
-                z35 z35Var = (z35) obj4;
+                u45 u45Var = (u45) obj4;
                 TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
                 TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP = (TLRPC.InputCheckPasswordSRP) obj3;
@@ -67,28 +67,28 @@ public final class ew1 implements bfc {
                         if (str2 == null) {
                             str2 = "NULL_ERROR";
                         }
-                        gfcVar.a(str2);
+                        ngcVar.a(str2);
                         return;
                     }
                     return;
                 }
-                cVar.z0(walletState);
-                new h45(i2, c.B(), cVar.x()).q(pdc.h(i2).e(), bArr, z35Var, gfcVar);
-                cVar.Z();
+                cVar.C0(walletState);
+                new l55(i2, c.C(), cVar.y()).q(wec.h(i2).e(), bArr, u45Var, ngcVar);
+                cVar.c0();
                 return;
             default:
-                hxc hxcVar = (hxc) obj7;
+                syc sycVar = (syc) obj7;
                 c cVar2 = (c) obj6;
                 TLRPC.User user = (TLRPC.User) obj5;
                 String str3 = (String) obj4;
                 String str4 = (String) obj;
                 Boolean bool2 = (Boolean) obj2;
-                gfc gfcVar2 = (gfc) obj3;
-                if (!c.b(hxcVar.f, cVar2.x())) {
-                    gfcVar2.a("WALLET_CHANGED");
+                ngc ngcVar2 = (ngc) obj3;
+                if (!c.b(sycVar.f, cVar2.y())) {
+                    ngcVar2.a("WALLET_CHANGED");
                     return;
                 } else {
-                    cVar2.n0(user, str3, 0L, str4, null, hxcVar.e, null, new tw9(hxcVar, gfcVar2, (byte) 23), null);
+                    cVar2.q0(user, str3, 0L, str4, null, sycVar.e, null, new wu9(sycVar, ngcVar2, (byte) 24), null);
                     return;
                 }
         }

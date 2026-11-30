@@ -1,66 +1,92 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.widget.FrameLayout;
-public abstract class be2 extends FrameLayout {
-    public llc a;
-    public float b;
-    public boolean c;
-    public float d;
-    public ValueAnimator e;
+import android.widget.LinearLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public abstract class be2 extends LinearLayout {
+    public w79 a;
+    public ActionBarPopupWindow$ActionBarPopupWindowLayout b;
+    public FrameLayout c;
+    public int d;
+    public float e;
+    public float f;
+    public float h;
+    public float n;
+    public float r;
 
-    public abstract void a(boolean z);
-
-    public final void b(boolean z) {
-        float f;
-        this.c = z;
-        ValueAnimator valueAnimator = this.e;
-        if (valueAnimator != null) {
-            this.e = null;
-            valueAnimator.cancel();
+    public final void a() {
+        FrameLayout frameLayout = this.c;
+        if (frameLayout != null) {
+            frameLayout.setTranslationY(this.h + this.n + this.r);
         }
-        if (z) {
-            setVisibility(0);
-        }
-        float f2 = this.d;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-        this.e = ofFloat;
-        ofFloat.addUpdateListener(new dz1(this, (byte) 8));
-        this.e.setInterpolator(t43.h);
-        this.e.setDuration(320L);
-        this.e.addListener(new y7((byte) 19, this, z));
-        this.e.start();
     }
 
-    public int getCurrentHeight() {
-        return (int) (getMeasuredHeight() * this.b);
+    public final void b() {
+        float f = (1.0f - this.f) * this.e;
+        this.b.setTranslationX(f);
+        FrameLayout frameLayout = this.c;
+        if (frameLayout != null) {
+            frameLayout.setTranslationX(f);
+        }
     }
 
     @Override
-    public final boolean isShown() {
-        return this.c;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
     }
 
-    public void setShown(float f) {
-        this.b = f;
-        llc llcVar = this.a;
-        if (llcVar != null) {
-            llcVar.setPivotX(llcVar.getWidth() / 2.0f);
-            this.a.setPivotY(0.0f);
-            this.a.setScaleX(gl.S1(0.8f, 1.0f, f));
-            this.a.setScaleY(gl.S1(0.8f, 1.0f, f));
+    @Override
+    public final void onMeasure(int r23, int r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.be2.onMeasure(int, int):void");
+    }
+
+    public void setExpandSize(float f) {
+        this.b.setTranslationY(f);
+        this.n = f;
+        a();
+    }
+
+    public void setMaxHeight(int i) {
+        this.d = i;
+    }
+
+    public void setPopupAlpha(float f) {
+        this.b.setAlpha(f);
+        FrameLayout frameLayout = this.c;
+        if (frameLayout != null) {
+            frameLayout.setAlpha(f);
         }
-        setAlpha(f);
-        invalidate();
     }
 
-    public void setTabs(llc llcVar) {
-        this.a = llcVar;
-        addView(llcVar, que.c(-1.0f, -1));
+    public void setPopupWindowLayout(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setOnSizeChangedListener(new x72(this, actionBarPopupWindow$ActionBarPopupWindowLayout, (byte) 6));
+        if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
+            rm8 swipeBack = actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack();
+            swipeBack.y.add(new ae2(this, (byte) 0));
+        }
+    }
+
+    public void setReactionsLayout(w79 w79Var) {
+        this.a = w79Var;
+        if (w79Var != null) {
+            w79Var.setChatScrimView(this);
+        }
+    }
+
+    public void setReactionsTransitionProgress(float f) {
+        this.b.setReactionsTransitionProgress(f);
+        FrameLayout frameLayout = this.c;
+        if (frameLayout != null) {
+            frameLayout.setAlpha(f);
+            float f2 = (f * 0.5f) + 0.5f;
+            FrameLayout frameLayout2 = this.c;
+            frameLayout2.setPivotX(frameLayout2.getMeasuredWidth());
+            this.c.setPivotY(0.0f);
+            this.r = (1.0f - f) * (-this.b.getMeasuredHeight());
+            a();
+            this.c.setScaleX(f2);
+            this.c.setScaleY(f2);
+        }
     }
 }

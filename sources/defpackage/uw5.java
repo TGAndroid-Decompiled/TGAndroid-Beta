@@ -1,27 +1,25 @@
 package defpackage;
+public final class uw5 extends tdc {
+    public final Object b;
+    public boolean c;
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
-public final class uw5 implements DialogInterface.OnCancelListener {
-    public final byte a;
-    public final k5 b;
-    public final int c;
-
-    public uw5(k5 k5Var, int i, byte b) {
-        this.a = b;
-        this.b = k5Var;
-        this.c = i;
+    public uw5(Object obj) {
+        super((byte) 0);
+        this.b = obj;
     }
 
     @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        switch (this.a) {
-            case 0:
-                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
-                return;
-            default:
-                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
-                return;
+    public final boolean hasNext() {
+        return !this.c;
+    }
+
+    @Override
+    public final Object next() {
+        if (!this.c) {
+            this.c = true;
+            return this.b;
         }
+        d85.m();
+        return null;
     }
 }

@@ -1,40 +1,90 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.text.StaticLayout;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-public final class gg3 implements xj3, uu2 {
-    public final kg3 a;
+public final class gg3 extends jf0 {
+    public StaticLayout E;
+    public boolean F;
+    public int G;
+    public boolean H;
+    public int I;
+    public TLRPC.RecentMeUrl f;
+    public ImageReceiver h;
+    public rb0 n;
+    public int r;
+    public StaticLayout s;
+    public int w;
+    public int x;
+    public int y;
 
-    public gg3(kg3 kg3Var) {
-        this.a = kg3Var;
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.h.I();
     }
 
     @Override
-    public final boolean E() {
-        return false;
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.h.K();
     }
 
     @Override
-    public final void b(TLRPC.User user) {
-        this.a.o0(user);
-    }
-
-    @Override
-    public final boolean q(dk3 dk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, k2c k2cVar) {
-        if (!arrayList.isEmpty()) {
-            long j = ((qg7) arrayList.get(0)).a;
-            if (fg3.D(j)) {
-                kg3 kg3Var = this.a;
-                kg3Var.o0(kg3Var.getMessagesController().X1(Long.valueOf(j)));
-                return true;
-            }
-            return true;
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        if (this.H) {
+            canvas2 = canvas;
+            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), xrb.t0);
+        } else {
+            canvas2 = canvas;
         }
-        return true;
+        if (this.s != null) {
+            canvas2.save();
+            canvas2.translate(this.r, hl.M(13.0f));
+            this.s.draw(canvas2);
+            canvas2.restore();
+        }
+        if (this.E != null) {
+            canvas2.save();
+            canvas2.translate(this.y, this.x);
+            try {
+                this.E.draw(canvas2);
+            } catch (Exception e) {
+                ed4.g(e, true);
+            }
+            canvas2.restore();
+        }
+        if (this.F) {
+            jf0.s(this.w, hl.M(16.5f), xrb.e1);
+            jf0.s(this.w, hl.M(16.5f), xrb.i1);
+            xrb.e1.draw(canvas2);
+            xrb.i1.draw(canvas2);
+        }
+        this.h.h(canvas2, null);
     }
 
     @Override
-    public final boolean s(dk3 dk3Var) {
-        return false;
+    public final void onLayout(boolean r24, int r25, int r26, int r27, int r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gg3.onLayout(boolean, int, int, int, int):void");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), hl.M(72.0f));
+    }
+
+    public void setDialogSelected(boolean z) {
+        if (this.H != z) {
+            invalidate();
+        }
+        this.H = z;
+    }
+
+    public void setRecentMeUrl(TLRPC.RecentMeUrl recentMeUrl) {
+        this.f = recentMeUrl;
+        requestLayout();
     }
 }

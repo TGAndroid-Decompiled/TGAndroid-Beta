@@ -1,22 +1,13 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
-import android.content.res.Configuration;
-import android.content.res.Resources;
-public final class gg9 {
-    public final ColorStateList a;
-    public final Configuration b;
-    public final int c;
-
-    public gg9(ColorStateList colorStateList, Configuration configuration, Resources.Theme theme) {
-        int hashCode;
-        this.a = colorStateList;
-        this.b = configuration;
-        if (theme == null) {
-            hashCode = 0;
-        } else {
-            hashCode = theme.hashCode();
+import android.view.View;
+public final class gg9 extends a8 {
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = hl.M(250.0f);
         }
-        this.c = hashCode;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
     }
 }

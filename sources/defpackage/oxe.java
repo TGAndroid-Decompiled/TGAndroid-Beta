@@ -1,13 +1,12 @@
 package defpackage;
+public final class oxe {
+    public final poe a;
+    public final spe b;
+    public final owe c;
 
-import java.io.DataInputStream;
-public abstract class oxe {
-    public static float[] a(DataInputStream dataInputStream) {
-        int readInt = dataInputStream.readInt();
-        float[] fArr = new float[readInt];
-        for (int i = 0; i < readInt; i++) {
-            fArr[i] = dataInputStream.readFloat();
-        }
-        return fArr;
+    public oxe(jwd jwdVar) {
+        this.a = (poe) jwdVar.b;
+        this.b = (spe) jwdVar.c;
+        this.c = (owe) jwdVar.d;
     }
 }

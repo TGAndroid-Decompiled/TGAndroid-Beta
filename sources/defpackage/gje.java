@@ -1,17 +1,30 @@
 package defpackage;
-public final class gje implements us7 {
-    public static final gje a = new Object();
+public abstract class gje {
+    public static rna a;
 
-    static {
-        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)), 13)), 14)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
+    public static final void a() {
+        try {
+            rna rnaVar = a;
+            if (rnaVar == null) {
+                rnaVar = (rna) ((e63) ((mk4) mj4.c().b(mk4.class))).o.mo8get();
+                rnaVar.getClass();
+                a = rnaVar;
+            }
+            if (rnaVar != null) {
+                if (rnaVar.i) {
+                    if (rnaVar != null) {
+                        rnaVar.a();
+                        return;
+                    } else {
+                        xt5.e("sharedSessionRepository");
+                        throw null;
+                    }
+                }
+                return;
+            }
+            xt5.e("sharedSessionRepository");
             throw null;
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
     }
 }

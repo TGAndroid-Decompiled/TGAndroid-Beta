@@ -1,30 +1,21 @@
 package defpackage;
+public final class g64 {
+    public final char a;
+    public final String b;
+    public final byte c;
+    public final int d;
 
-import java.io.InputStream;
-public final class g64 extends c64 {
-    public g64(InputStream inputStream) {
-        super(inputStream);
-        if (inputStream.markSupported()) {
-            this.a.mark(Integer.MAX_VALUE);
-        } else {
-            kr5.i("Cannot create SeekableByteOrderedDataInputStream with stream that does not support mark/reset");
-            throw null;
-        }
+    public g64(String str, int i, int i2) {
+        this.b = str;
+        this.a = i;
+        this.c = i2;
+        this.d = -1;
     }
 
-    public final void b(long j) {
-        int i = this.c;
-        if (i > j) {
-            this.c = 0;
-            this.a.reset();
-        } else {
-            j -= i;
-        }
-        a((int) j);
-    }
-
-    public g64(byte[] bArr) {
-        super(bArr);
-        this.a.mark(Integer.MAX_VALUE);
+    public g64(int i, int i2, int i3, String str) {
+        this.b = str;
+        this.a = i;
+        this.c = i2;
+        this.d = i3;
     }
 }

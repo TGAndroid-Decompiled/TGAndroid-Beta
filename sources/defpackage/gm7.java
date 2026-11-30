@@ -1,51 +1,97 @@
 package defpackage;
 
-import android.view.View;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.ScrollView;
-import androidx.core.widget.NestedScrollView;
-public final class gm7 extends r4 {
-    @Override
-    public final void b(View view, AccessibilityEvent accessibilityEvent) {
-        boolean z;
-        super.b(view, accessibilityEvent);
-        NestedScrollView nestedScrollView = (NestedScrollView) view;
-        accessibilityEvent.setClassName(ScrollView.class.getName());
-        if (nestedScrollView.getScrollRange() > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        accessibilityEvent.setScrollable(z);
-        accessibilityEvent.setScrollX(nestedScrollView.getScrollX());
-        accessibilityEvent.setScrollY(nestedScrollView.getScrollY());
-        accessibilityEvent.setMaxScrollX(nestedScrollView.getScrollX());
-        accessibilityEvent.setMaxScrollY(nestedScrollView.getScrollRange());
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class gm7 extends Drawable {
+    public final Drawable a;
+    public final Paint b;
+    public final Paint c;
+    public final mm d;
+    public boolean e;
+
+    public gm7(Context context) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        this.d = new mm(new qg7(this, (byte) 4), 200L, v43.g, 0);
+        this.a = b00.e(context, 2131231176);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setStrokeWidth(hl.O(1.566f));
+        paint.setColor(-1);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint.setStrokeCap(cap);
+        Paint.Join join = Paint.Join.ROUND;
+        paint.setStrokeJoin(join);
+        paint2.setStyle(style);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        paint2.setStrokeWidth(hl.O(4.5f));
+        paint2.setColor(-65536);
+        paint2.setStrokeCap(cap);
+        paint2.setStrokeJoin(join);
     }
 
     @Override
-    public final void c(View view, v4 v4Var) {
-        int scrollRange;
-        AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
-        this.a.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
-        NestedScrollView nestedScrollView = (NestedScrollView) view;
-        v4Var.i("android.widget.ScrollView");
-        if (nestedScrollView.isEnabled() && (scrollRange = nestedScrollView.getScrollRange()) > 0) {
-            accessibilityNodeInfo.setScrollable(true);
-            if (nestedScrollView.getScrollY() > 0) {
-                v4Var.b(s4.g);
-                v4Var.b(s4.h);
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, 255, 31);
+        Drawable drawable = this.a;
+        drawable.setBounds(bounds);
+        drawable.draw(canvas);
+        float d = this.d.d(this.e);
+        if (d > 0.0f) {
+            float O = hl.O(0.783f);
+            float centerX = (bounds.centerX() - hl.M(9.0f)) + O;
+            float centerY = (bounds.centerY() - hl.M(9.0f)) + O;
+            float M = (hl.M(9.0f) + bounds.centerX()) - O;
+            float M2 = (hl.M(9.0f) + bounds.centerY()) - O;
+            if (this.e) {
+                centerX = hl.S1(M, centerX, d);
+                centerY = hl.S1(M2, centerY, d);
+            } else {
+                M = hl.S1(centerX, M, d);
+                M2 = hl.S1(centerY, M2, d);
             }
-            if (nestedScrollView.getScrollY() < scrollRange) {
-                v4Var.b(s4.f);
-                v4Var.b(s4.i);
-            }
+            float f = M2;
+            float f2 = centerX;
+            float f3 = centerY;
+            float f4 = M;
+            canvas.drawLine(f2, f3, f4, f, this.c);
+            Paint paint = this.b;
+            paint.setAlpha((int) (Math.min(1.0f, d * 10.0f) * 255.0f));
+            canvas.drawLine(f2, f3, f4, f, paint);
         }
+        canvas.restore();
     }
 
     @Override
-    public final boolean d(android.view.View r4, int r5, android.os.Bundle r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gm7.d(android.view.View, int, android.os.Bundle):boolean");
+    public final int getIntrinsicHeight() {
+        return hl.M(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return hl.M(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

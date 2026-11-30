@@ -7,26 +7,26 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 public final class nx implements Runnable {
     public static Handler f;
-    public final jbd e;
+    public final cdd e;
     public volatile int b = 1;
     public final AtomicBoolean c = new AtomicBoolean();
     public final AtomicBoolean d = new AtomicBoolean();
-    public final ci7 a = new ci7(this, new bi7(this, (byte) 0));
+    public final fj7 a = new fj7(this, new ej7(this, (byte) 0));
 
-    public nx(jbd jbdVar) {
-        this.e = jbdVar;
+    public nx(cdd cddVar) {
+        this.e = cddVar;
     }
 
     public final void a() {
-        jbd jbdVar = this.e;
+        cdd cddVar = this.e;
         int i = 0;
-        for (j15 j15Var : jbdVar.j) {
-            if (j15Var.a(jbdVar)) {
+        for (d25 d25Var : cddVar.j) {
+            if (d25Var.a(cddVar)) {
                 i++;
             }
         }
         try {
-            jbdVar.i.tryAcquire(i, 5L, TimeUnit.SECONDS);
+            cddVar.i.tryAcquire(i, 5L, TimeUnit.SECONDS);
         } catch (InterruptedException e) {
             Log.i("GACSignInLoader", "Unexpected InterruptedException", e);
             Thread.currentThread().interrupt();
@@ -42,7 +42,7 @@ public final class nx implements Runnable {
                 f = handler;
             }
         }
-        handler.post(new ftd((Object) this, obj, false, (byte) 7));
+        handler.post(new avd((Object) this, obj, false, (byte) 7));
     }
 
     @Override

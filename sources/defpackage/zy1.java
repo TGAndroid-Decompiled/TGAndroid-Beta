@@ -18,12 +18,12 @@ import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.PhotoViewer;
-public abstract class zy1 extends hu3 {
+public abstract class zy1 extends lu3 {
     public bb1 f2;
     public final ChatActivityEnterView g2;
 
-    public zy1(ChatActivityEnterView chatActivityEnterView, Context context, kqb kqbVar) {
-        super(context, kqbVar);
+    public zy1(ChatActivityEnterView chatActivityEnterView, Context context, trb trbVar) {
+        super(context, trbVar);
         this.g2 = chatActivityEnterView;
     }
 
@@ -46,38 +46,38 @@ public abstract class zy1 extends hu3 {
     public final void J(Uri uri, String str) {
         boolean z;
         cv1 cv1Var = this.g2.E3;
-        if (cv1Var != null && cv1Var.y()) {
+        if (cv1Var != null && cv1Var.x()) {
             z = true;
         } else {
             z = false;
         }
-        Utilities.e.c(new qn1(this, uri, gl.r0(MimeTypeMap.getSingleton().getExtensionFromMimeType(str), z), (byte) 12));
+        Utilities.e.c(new qn1(this, uri, hl.r0(MimeTypeMap.getSingleton().getExtensionFromMimeType(str), z), (byte) 12));
     }
 
     public final void K(File file, ArrayList arrayList) {
         ChatActivityEnterView chatActivityEnterView = this.g2;
         cv1 cv1Var = chatActivityEnterView.E3;
         if (cv1Var != null && cv1Var.getParentActivity() != null) {
-            rp6 rp6Var = (rp6) arrayList.get(0);
+            uq6 uq6Var = (uq6) arrayList.get(0);
             if (chatActivityEnterView.o3) {
-                gl.u1(this);
-                gl.e3(new xy1(this, arrayList, file, (byte) 0), 100L);
+                hl.u1(this);
+                hl.e3(new xy1(this, arrayList, file, (byte) 0), 100L);
                 return;
             }
-            PhotoViewer.q0().T1(null, cv1Var, chatActivityEnterView.K4);
-            PhotoViewer.q0().o1(arrayList, 0, 2, false, new yy1(this, rp6Var, file), chatActivityEnterView.E3);
+            PhotoViewer.r0().T1(null, cv1Var, chatActivityEnterView.K4);
+            PhotoViewer.r0().o1(arrayList, 0, 2, false, new yy1(this, uq6Var, file), chatActivityEnterView.E3);
         }
     }
 
-    public final void L(hk4 hk4Var, boolean z, int i, int i2) {
-        y57 threadMessage;
-        y57 threadMessage2;
+    public final void L(bj4 bj4Var, boolean z, int i, int i2) {
+        a77 threadMessage;
+        a77 threadMessage2;
         ChatActivityEnterView chatActivityEnterView = this.g2;
         cv1 cv1Var = chatActivityEnterView.E3;
-        x77 x77Var = chatActivityEnterView.M0;
-        n7a n7aVar = null;
-        if (x77Var != null) {
-            x77Var.f(true);
+        z87 z87Var = chatActivityEnterView.M0;
+        u8a u8aVar = null;
+        if (z87Var != null) {
+            z87Var.f(true);
             chatActivityEnterView.M0 = null;
         }
         ru1 ru1Var = chatActivityEnterView.K3;
@@ -85,28 +85,28 @@ public abstract class zy1 extends hu3 {
             cv1Var.tc();
             return;
         }
-        hr5 hr5Var = (hr5) hk4Var.b;
-        boolean hasMimeType = hr5Var.getDescription().hasMimeType("image/gif");
+        ls5 ls5Var = (ls5) bj4Var.b;
+        boolean hasMimeType = ls5Var.getDescription().hasMimeType("image/gif");
         k5 k5Var = chatActivityEnterView.S;
         if (hasMimeType) {
-            Uri e = hr5Var.e();
+            Uri e = ls5Var.e();
             long j = chatActivityEnterView.F3;
-            y57 y57Var = chatActivityEnterView.I3;
+            a77 a77Var = chatActivityEnterView.I3;
             threadMessage2 = chatActivityEnterView.getThreadMessage();
             ru1 ru1Var2 = chatActivityEnterView.K3;
             if (cv1Var != null) {
-                n7aVar = cv1Var.W6();
+                u8aVar = cv1Var.W6();
             }
-            eaa.S(k5Var, null, null, e, null, "image/gif", j, y57Var, threadMessage2, null, ru1Var2, z, hk4Var, n7aVar);
+            kba.S(k5Var, null, null, e, null, "image/gif", j, a77Var, threadMessage2, null, ru1Var2, z, bj4Var, u8aVar);
         } else {
-            Uri e2 = hr5Var.e();
+            Uri e2 = ls5Var.e();
             long j2 = chatActivityEnterView.F3;
-            y57 y57Var2 = chatActivityEnterView.I3;
+            a77 a77Var2 = chatActivityEnterView.I3;
             threadMessage = chatActivityEnterView.getThreadMessage();
             if (cv1Var != null) {
-                n7aVar = cv1Var.W6();
+                u8aVar = cv1Var.W6();
             }
-            eaa.X(k5Var, e2, j2, y57Var2, threadMessage, hk4Var, null, z, 0, n7aVar);
+            kba.X(k5Var, e2, j2, a77Var2, threadMessage, bj4Var, null, z, 0, u8aVar);
         }
         az1 az1Var = chatActivityEnterView.O3;
         if (az1Var != null) {
@@ -120,7 +120,7 @@ public abstract class zy1 extends hu3 {
     }
 
     @Override
-    public final kqb getResourcesProvider() {
+    public final trb getResourcesProvider() {
         return this.g2.K4;
     }
 
@@ -151,13 +151,13 @@ public abstract class zy1 extends hu3 {
                 z = false;
             }
             if (!z && !chatActivityEnterView.T7) {
-                cv3.b(editorInfo, new String[]{"image/gif", "image/*", "image/jpg", "image/png", "image/webp"});
+                fv3.b(editorInfo, new String[]{"image/gif", "image/*", "image/jpg", "image/png", "image/webp"});
             } else {
-                cv3.b(editorInfo, null);
+                fv3.b(editorInfo, null);
             }
-            return qse.a(onCreateInputConnection, editorInfo, new td1(this, (byte) 14));
+            return nue.a(onCreateInputConnection, editorInfo, new ce1(this, (byte) 13));
         } catch (Throwable th) {
-            yc4.g(th, true);
+            ed4.g(th, true);
             return onCreateInputConnection;
         }
     }
@@ -204,7 +204,7 @@ public abstract class zy1 extends hu3 {
     @Override
     public final void onSelectionChanged(int i, int i2) {
         boolean z;
-        gv5 gv5Var;
+        jw5 jw5Var;
         wx1 wx1Var;
         super.onSelectionChanged(i, i2);
         ChatActivityEnterView chatActivityEnterView = this.g2;
@@ -223,8 +223,8 @@ public abstract class zy1 extends hu3 {
                 ww1Var.x = z;
                 ww1Var.invalidate();
             }
-            if (!z && (gv5Var = chatActivityEnterView.x7) != null) {
-                gv5Var.v();
+            if (!z && (jw5Var = chatActivityEnterView.x7) != null) {
+                jw5Var.v();
                 chatActivityEnterView.x7 = null;
             }
         }
@@ -281,7 +281,7 @@ public abstract class zy1 extends hu3 {
                 }
                 int measuredWidth = getMeasuredWidth();
                 int measuredHeight = getMeasuredHeight();
-                RectF rectF = gl.P;
+                RectF rectF = hl.P;
                 rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
                 bb1Var.i = false;
                 bb1Var.c = 0;
@@ -293,7 +293,7 @@ public abstract class zy1 extends hu3 {
                     chatActivityEnterView.V0.r(false);
                     requestFocus();
                 }
-                if (gl.D) {
+                if (hl.D) {
                     i = 0;
                 } else {
                     i = 2;
@@ -302,7 +302,7 @@ public abstract class zy1 extends hu3 {
                 if (chatActivityEnterView.o4) {
                     chatActivityEnterView.a2(false, true, false, true);
                     chatActivityEnterView.a4 = true;
-                    gl.e3(new Runnable(this) {
+                    hl.e3(new Runnable(this) {
                         public final zy1 b;
 
                         {
@@ -335,7 +335,7 @@ public abstract class zy1 extends hu3 {
                 try {
                     return super.onTouchEvent(motionEvent);
                 } catch (Exception e) {
-                    yc4.g(e, true);
+                    ed4.g(e, true);
                 }
             }
         }
@@ -353,16 +353,16 @@ public abstract class zy1 extends hu3 {
 
     @Override
     public final boolean requestRectangleOnScreen(Rect rect) {
-        rect.bottom = gl.M(1000.0f) + rect.bottom;
+        rect.bottom = hl.M(1000.0f) + rect.bottom;
         return super.requestRectangleOnScreen(rect);
     }
 
     @Override
     public void setOffsetY(float f) {
         super.setOffsetY(f);
-        jpa jpaVar = this.g2.b2;
-        if (jpaVar.getForeground() != null) {
-            jpaVar.invalidateDrawable(jpaVar.getForeground());
+        rqa rqaVar = this.g2.b2;
+        if (rqaVar.getForeground() != null) {
+            rqaVar.invalidateDrawable(rqaVar.getForeground());
         }
     }
 }

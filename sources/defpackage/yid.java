@@ -1,5 +1,4 @@
 package defpackage;
-public final class yid {
-    public final Object a = new Object();
-    public long b = Long.MIN_VALUE;
+public abstract class yid {
+    public static final hof a = new hof((byte) 19);
 }

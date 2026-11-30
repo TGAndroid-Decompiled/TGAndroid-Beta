@@ -27,7 +27,7 @@ public final class tv1 implements ValueAnimator.AnimatorUpdateListener {
                 int i2 = ChatActivityEnterView.X7;
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 chatActivityEnterView.O1 = floatValue;
-                ga2 G0 = chatActivityEnterView.G0();
+                ha2 G0 = chatActivityEnterView.G0();
                 if (G0 != null) {
                     G0.setInputBubbleExtraAlpha(1.0f - floatValue);
                 }
@@ -58,7 +58,7 @@ public final class tv1 implements ValueAnimator.AnimatorUpdateListener {
                 chatActivityEnterView.x0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 py1 py1Var = chatActivityEnterView.V0;
                 if (py1Var != null) {
-                    py1Var.Y();
+                    py1Var.Z();
                     return;
                 }
                 return;
@@ -91,11 +91,11 @@ public final class tv1 implements ValueAnimator.AnimatorUpdateListener {
                 int i10 = ChatActivityEnterView.X7;
                 chatActivityEnterView.C2.setTransformToSeekbar(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 if (!chatActivityEnterView.d1) {
-                    f89 f89Var = chatActivityEnterView.i1;
+                    l99 l99Var = chatActivityEnterView.i1;
                     if (!chatActivityEnterView.J1) {
                         f = chatActivityEnterView.C2.getTransformToSeekbarProgressStep3();
                     }
-                    f89Var.setAlpha(f);
+                    l99Var.setAlpha(f);
                     chatActivityEnterView.i1.invalidate();
                 }
                 chatActivityEnterView.Y0();
@@ -104,13 +104,13 @@ public final class tv1 implements ValueAnimator.AnimatorUpdateListener {
                 int i11 = ChatActivityEnterView.X7;
                 chatActivityEnterView.getClass();
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                chatActivityEnterView.l2.setScaleX(gl.S1(0.6f, 1.0f, floatValue2));
-                chatActivityEnterView.l2.setScaleY(gl.S1(0.6f, 1.0f, floatValue2));
+                chatActivityEnterView.l2.setScaleX(hl.S1(0.6f, 1.0f, floatValue2));
+                chatActivityEnterView.l2.setScaleY(hl.S1(0.6f, 1.0f, floatValue2));
                 chatActivityEnterView.l2.setAlpha(floatValue2);
                 return;
             case 11:
                 int i12 = ChatActivityEnterView.X7;
-                chatActivityEnterView.v(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                chatActivityEnterView.u(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
             default:
                 int i13 = ChatActivityEnterView.X7;

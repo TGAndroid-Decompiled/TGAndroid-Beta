@@ -1,17 +1,12 @@
 package defpackage;
-public final class uyd implements us7 {
-    public static final uyd a = new Object();
+public final class uyd {
+    public final iyd a;
+    public final Integer b;
+    public final aze c;
 
-    static {
-        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public uyd(jwd jwdVar) {
+        this.a = (iyd) jwdVar.b;
+        this.b = (Integer) jwdVar.c;
+        this.c = (aze) jwdVar.d;
     }
 }

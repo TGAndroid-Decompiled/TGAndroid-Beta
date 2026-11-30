@@ -1,5 +1,5 @@
 package defpackage;
-public final class xo1 implements yec {
+public final class xo1 implements fgc {
     public final byte a;
     public final Object b;
     public final Object c;

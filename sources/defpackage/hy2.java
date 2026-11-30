@@ -1,3 +1,4 @@
 package defpackage;
-public final class hy2 extends Error {
+public interface hy2 {
+    hy2 getCallerFrame();
 }

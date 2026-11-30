@@ -1,83 +1,46 @@
 package defpackage;
+public final class haf {
+    public final byte a;
 
-import java.util.ListIterator;
-public final class haf extends mcc implements ListIterator {
-    public final int b;
-    public int c;
-    public final tef d;
-
-    public haf(tef tefVar, int i) {
-        super((byte) 3);
-        int size = tefVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = tefVar;
-            return;
+    public static int a(long j, byte[] bArr, int i, int i2) {
+        int i3;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 == 2) {
+                    byte a = p9f.a(j, bArr);
+                    byte a2 = p9f.a(j + 1, bArr);
+                    haf hafVar = w9f.a;
+                    if (i > -12 || a > -65 || a2 > -65) {
+                        return -1;
+                    }
+                    i ^= a << 8;
+                    i3 = a2 << 16;
+                } else {
+                    d85.g();
+                    return 0;
+                }
+            } else {
+                byte a3 = p9f.a(j, bArr);
+                haf hafVar2 = w9f.a;
+                if (i > -12 || a3 > -65) {
+                    return -1;
+                }
+                i3 = a3 << 8;
+            }
+            return i ^ i3;
         }
-        bv3.g(g9f.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
+        haf hafVar3 = w9f.a;
+        if (i > -12) {
+            return -1;
         }
-        return false;
+        return i;
     }
 
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
+    public final int b(java.lang.String r26, byte[] r27, int r28, int r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.haf.b(java.lang.String, byte[], int, int):int");
     }
 
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        kr5.n();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        kr5.n();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public final boolean c(int r23, int r24, byte[] r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.haf.c(int, int, byte[]):boolean");
     }
 }

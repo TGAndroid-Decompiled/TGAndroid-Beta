@@ -1,107 +1,174 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.Bundle;
-import android.text.TextUtils;
+import android.os.Looper;
+import android.util.SparseIntArray;
+import com.google.android.gms.cast.MediaInfo;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import j$.util.DesugarCollections;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
 public final class iw6 {
-    public final Bundle a;
+    public long b;
+    public final kd9 c;
+    public final ikf f;
+    public BasePendingResult k;
+    public BasePendingResult l;
+    public final Set m = DesugarCollections.synchronizedSet(new HashSet());
+    public final rg6 a = new rg6("MediaQueue", null);
+    public ArrayList d = new ArrayList();
+    public final SparseIntArray e = new SparseIntArray();
+    public final ArrayList g = new ArrayList();
+    public final ArrayDeque h = new ArrayDeque(20);
+    public final qc9 i = new qc9(Looper.getMainLooper(), (byte) 3);
+    public final hx3 j = new hx3(this, (byte) 4);
 
-    public iw6(Bundle bundle) {
-        this.a = bundle;
+    public iw6(kd9 kd9Var) {
+        this.c = kd9Var;
+        kd9Var.p(new hkf(this, (byte) 1));
+        this.f = new ikf(this);
+        this.b = d();
+        c();
     }
 
-    public final HashSet a() {
-        Bundle bundle = this.a;
-        if (!bundle.containsKey("allowedPackages")) {
-            return new HashSet();
+    public static void a(iw6 iw6Var) {
+        SparseIntArray sparseIntArray = iw6Var.e;
+        sparseIntArray.clear();
+        for (int i = 0; i < iw6Var.d.size(); i++) {
+            sparseIntArray.put(((Integer) iw6Var.d.get(i)).intValue(), i);
         }
-        return new HashSet(bundle.getStringArrayList("allowedPackages"));
     }
 
-    public final ArrayList b() {
-        Bundle bundle = this.a;
-        if (!bundle.containsKey("controlFilters")) {
-            return new ArrayList();
+    public final void b() {
+        h();
+        this.d.clear();
+        this.e.clear();
+        this.f.evictAll();
+        this.g.clear();
+        this.i.removeCallbacks(this.j);
+        this.h.clear();
+        BasePendingResult basePendingResult = this.l;
+        if (basePendingResult != null) {
+            basePendingResult.c();
+            this.l = null;
         }
-        return new ArrayList(bundle.getParcelableArrayList("controlFilters"));
-    }
-
-    public final ArrayList c() {
-        Bundle bundle = this.a;
-        if (!bundle.containsKey("groupMemberIds")) {
-            return new ArrayList();
+        BasePendingResult basePendingResult2 = this.k;
+        if (basePendingResult2 != null) {
+            basePendingResult2.c();
+            this.k = null;
         }
-        return new ArrayList(bundle.getStringArrayList("groupMemberIds"));
+        f();
+        e();
     }
 
-    public final String d() {
-        return this.a.getString("id");
-    }
-
-    public final boolean e() {
-        if (!TextUtils.isEmpty(d()) && !TextUtils.isEmpty(this.a.getString("name")) && !b().contains(null)) {
-            return true;
+    public final void c() {
+        BasePendingResult basePendingResult;
+        BasePendingResult basePendingResult2;
+        r0f.e("Must be called from the main thread.");
+        if (this.b != 0 && (basePendingResult = this.l) == null) {
+            if (basePendingResult != null) {
+                basePendingResult.c();
+                this.l = null;
+            }
+            BasePendingResult basePendingResult3 = this.k;
+            if (basePendingResult3 != null) {
+                basePendingResult3.c();
+                this.k = null;
+            }
+            kd9 kd9Var = this.c;
+            kd9Var.getClass();
+            r0f.e("Must be called from the main thread.");
+            if (!kd9Var.w()) {
+                basePendingResult2 = kd9.t();
+            } else {
+                ffd ffdVar = new ffd(kd9Var);
+                kd9.x(ffdVar);
+                basePendingResult2 = ffdVar;
+            }
+            this.l = basePendingResult2;
+            basePendingResult2.i(new qef(this, (byte) 0));
         }
-        return false;
     }
 
-    public final String toString() {
-        Uri parse;
-        StringBuilder sb = new StringBuilder("MediaRouteDescriptor{ id=");
-        sb.append(d());
-        sb.append(", groupMemberIds=");
-        sb.append(c());
-        sb.append(", name=");
-        Bundle bundle = this.a;
-        sb.append(bundle.getString("name"));
-        sb.append(", description=");
-        sb.append(bundle.getString("status"));
-        sb.append(", iconUri=");
-        String string = bundle.getString("iconUri");
-        if (string == null) {
-            parse = null;
-        } else {
-            parse = Uri.parse(string);
+    public final long d() {
+        int i;
+        o27 e = this.c.e();
+        if (e != null) {
+            MediaInfo mediaInfo = e.a;
+            if (mediaInfo == null) {
+                i = -1;
+            } else {
+                i = mediaInfo.b;
+            }
+            int i2 = e.e;
+            int i3 = e.f;
+            int i4 = e.x;
+            if (i2 == 1) {
+                if (i3 != 1) {
+                    if (i3 != 2) {
+                        if (i3 != 3) {
+                            return 0L;
+                        }
+                    } else if (i != 2) {
+                        return 0L;
+                    }
+                }
+                if (i4 == 0) {
+                    return 0L;
+                }
+            }
+            return e.b;
         }
-        sb.append(parse);
-        sb.append(", isEnabled=");
-        sb.append(bundle.getBoolean("enabled", true));
-        sb.append(", isSystemRoute=");
-        sb.append(bundle.getBoolean("isSystemRoute", false));
-        sb.append(", connectionState=");
-        sb.append(bundle.getInt("connectionState", 0));
-        sb.append(", controlFilters=");
-        sb.append(Arrays.toString(b().toArray()));
-        sb.append(", playbackType=");
-        sb.append(bundle.getInt("playbackType", 1));
-        sb.append(", playbackStream=");
-        sb.append(bundle.getInt("playbackStream", -1));
-        sb.append(", deviceType=");
-        sb.append(bundle.getInt("deviceType"));
-        sb.append(", volume=");
-        sb.append(bundle.getInt("volume"));
-        sb.append(", volumeMax=");
-        sb.append(bundle.getInt("volumeMax"));
-        sb.append(", volumeHandling=");
-        sb.append(bundle.getInt("volumeHandling", 0));
-        sb.append(", presentationDisplayId=");
-        sb.append(bundle.getInt("presentationDisplayId", -1));
-        sb.append(", extras=");
-        sb.append(bundle.getBundle("extras"));
-        sb.append(", isValid=");
-        sb.append(e());
-        sb.append(", minClientVersion=");
-        sb.append(bundle.getInt("minClientVersion", 1));
-        sb.append(", maxClientVersion=");
-        sb.append(bundle.getInt("maxClientVersion", Integer.MAX_VALUE));
-        sb.append(", isVisibilityPublic=");
-        sb.append(bundle.getBoolean("isVisibilityPublic", true));
-        sb.append(", allowedPackages=");
-        sb.append(Arrays.toString(a().toArray()));
-        sb.append(" }");
-        return sb.toString();
+        return 0L;
+    }
+
+    public final void e() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() == null) {
+                    throw null;
+                }
+                throw new ClassCastException();
+            }
+        }
+    }
+
+    public final void f() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() == null) {
+                    throw null;
+                }
+                throw new ClassCastException();
+            }
+        }
+    }
+
+    public final void g() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() == null) {
+                    throw null;
+                }
+                throw new ClassCastException();
+            }
+        }
+    }
+
+    public final void h() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() == null) {
+                    throw null;
+                }
+                throw new ClassCastException();
+            }
+        }
     }
 }

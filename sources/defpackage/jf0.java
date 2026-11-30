@@ -4,7 +4,7 @@ import android.content.Context;
 import android.graphics.drawable.Drawable;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
-public abstract class jf0 extends ViewGroup implements gpa {
+public abstract class jf0 extends ViewGroup implements oqa {
     public boolean a;
     public gf0 b;
     public int c;
@@ -22,7 +22,7 @@ public abstract class jf0 extends ViewGroup implements gpa {
         setHapticFeedbackEnabled(true);
     }
 
-    public static float s(Drawable drawable, float f, float f2, float f3) {
+    public static float r(Drawable drawable, float f, float f2, float f3) {
         float intrinsicWidth = (drawable.getIntrinsicWidth() * f3) / drawable.getIntrinsicHeight();
         int i = (int) f;
         int i2 = (int) f2;
@@ -30,11 +30,11 @@ public abstract class jf0 extends ViewGroup implements gpa {
         return intrinsicWidth;
     }
 
-    public static void u(int i, int i2, Drawable drawable) {
+    public static void s(int i, int i2, Drawable drawable) {
         drawable.setBounds(i, i2, drawable.getIntrinsicWidth() + i, drawable.getIntrinsicHeight() + i2);
     }
 
-    public static void w(Drawable drawable, float f, float f2) {
+    public static void u(Drawable drawable, float f, float f2) {
         int i = (int) f;
         int i2 = (int) f2;
         drawable.setBounds(i, i2, drawable.getIntrinsicWidth() + i, drawable.getIntrinsicHeight() + i2);
@@ -87,7 +87,7 @@ public abstract class jf0 extends ViewGroup implements gpa {
         return true;
     }
 
-    public final void x() {
+    public final void v() {
         if (this.a) {
             return;
         }

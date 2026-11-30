@@ -1,27 +1,55 @@
 package defpackage;
 
-import org.json.JSONObject;
-public abstract class jp9 {
-    public static final hk4 a;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
+public final class jp9 implements iqb {
+    public final Layout a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final TL_iv.pageTableCell e;
 
-    static {
-        wx5 wx5Var = new wx5();
-        o70 o70Var = o70.a;
-        wx5Var.a(jp9.class, o70Var);
-        wx5Var.a(ka0.class, o70Var);
-        a = new hk4(wx5Var, (byte) 10);
+    public jp9(Layout layout, int i, int i2, int i3, TL_iv.pageTableCell pagetablecell) {
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = pagetablecell;
     }
 
-    public static ka0 a(String str) {
-        JSONObject jSONObject = new JSONObject(str);
-        String string = jSONObject.getString("rolloutId");
-        String string2 = jSONObject.getString("parameterKey");
-        String string3 = jSONObject.getString("parameterValue");
-        String string4 = jSONObject.getString("variantId");
-        long j = jSONObject.getLong("templateVersion");
-        if (string3.length() > 256) {
-            string3 = string3.substring(0, 256);
-        }
-        return new ka0(string, string2, string3, string4, j);
+    @Override
+    public final Layout a() {
+        return this.a;
+    }
+
+    @Override
+    public final Rect c() {
+        return null;
+    }
+
+    @Override
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override
+    public final int getRow() {
+        return this.d;
+    }
+
+    @Override
+    public final CharSequence getText() {
+        return xmb.h(this.e);
+    }
+
+    @Override
+    public final int getX() {
+        return this.b;
+    }
+
+    @Override
+    public final int getY() {
+        return this.c;
     }
 }

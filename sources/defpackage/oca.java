@@ -3,66 +3,135 @@ package defpackage;
 import android.content.Context;
 import android.os.Parcel;
 import android.os.RemoteException;
-import android.util.Log;
-public final class oca {
-    public static final mf6 c = new mf6("SessionManager", null);
-    public final did a;
-    public final Context b;
+public abstract class oca {
+    public static final rg6 b = new rg6("Session", null);
+    public final ojd a;
 
-    public oca(did didVar, Context context) {
-        this.a = didVar;
-        this.b = context;
-    }
-
-    public final void a(pca pcaVar) {
-        vye.e("Must be called from the main thread.");
+    public oca(Context context, String str, String str2) {
+        ojd ojdVar;
         try {
-            did didVar = this.a;
-            xkd xkdVar = new xkd(pcaVar);
-            Parcel R = didVar.R();
-            xnd.d(R, xkdVar);
-            didVar.V(R, 2);
-        } catch (RemoteException e) {
-            c.a(e, "Unable to call %s on %s.", "addSessionManagerListener", did.class.getSimpleName());
+            ojdVar = bgd.b(context).b0(str, str2, new zed(this));
+        } catch (RemoteException | kj7 e) {
+            bgd.a.a(e, "Unable to call %s on %s.", "newSessionImpl", wgd.class.getSimpleName());
+            ojdVar = null;
         }
+        this.a = ojdVar;
     }
 
-    public final void b(boolean z) {
-        mf6 mf6Var = c;
-        vye.e("Must be called from the main thread.");
-        try {
-            Log.i(mf6Var.a, mf6Var.d("End session for %s", this.b.getPackageName()));
-            did didVar = this.a;
-            Parcel R = didVar.R();
-            int i = xnd.a;
-            R.writeInt(1);
-            R.writeInt(z ? 1 : 0);
-            didVar.V(R, 6);
-        } catch (RemoteException e) {
-            mf6Var.a(e, "Unable to call %s on %s.", "endCurrentSession", did.class.getSimpleName());
-        }
-    }
-
-    public final od1 c() {
-        vye.e("Must be called from the main thread.");
-        iba d = d();
-        if (d != null && (d instanceof od1)) {
-            return (od1) d;
+    public final String a() {
+        r0f.e("Must be called from the main thread.");
+        ojd ojdVar = this.a;
+        if (ojdVar != null) {
+            try {
+                bjd bjdVar = (bjd) ojdVar;
+                Parcel T = bjdVar.T(bjdVar.R(), 3);
+                String readString = T.readString();
+                T.recycle();
+                return readString;
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "getSessionId", ojd.class.getSimpleName());
+            }
         }
         return null;
     }
 
-    public final iba d() {
-        vye.e("Must be called from the main thread.");
-        try {
-            did didVar = this.a;
-            Parcel T = didVar.T(didVar.R(), 1);
-            zl5 T2 = ws7.T(T.readStrongBinder());
-            T.recycle();
-            return (iba) ws7.U(T2);
-        } catch (RemoteException e) {
-            c.a(e, "Unable to call %s on %s.", "getWrappedCurrentSession", did.class.getSimpleName());
-            return null;
+    public final boolean b() {
+        boolean z;
+        r0f.e("Must be called from the main thread.");
+        ojd ojdVar = this.a;
+        if (ojdVar != null) {
+            try {
+                bjd bjdVar = (bjd) ojdVar;
+                Parcel T = bjdVar.T(bjdVar.R(), 5);
+                int i = ppd.a;
+                if (T.readInt() != 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                T.recycle();
+                return z;
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "isConnected", ojd.class.getSimpleName());
+            }
         }
+        return false;
+    }
+
+    public final boolean c() {
+        boolean z;
+        r0f.e("Must be called from the main thread.");
+        ojd ojdVar = this.a;
+        if (ojdVar != null) {
+            try {
+                bjd bjdVar = (bjd) ojdVar;
+                Parcel T = bjdVar.T(bjdVar.R(), 6);
+                int i = ppd.a;
+                if (T.readInt() != 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                T.recycle();
+                return z;
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "isConnecting", ojd.class.getSimpleName());
+            }
+        }
+        return false;
+    }
+
+    public final void d(int i) {
+        ojd ojdVar = this.a;
+        if (ojdVar == null) {
+            return;
+        }
+        try {
+            bjd bjdVar = (bjd) ojdVar;
+            Parcel R = bjdVar.R();
+            R.writeInt(i);
+            bjdVar.V(R, 13);
+        } catch (RemoteException e) {
+            b.a(e, "Unable to call %s on %s.", "notifySessionEnded", ojd.class.getSimpleName());
+        }
+    }
+
+    public final int e() {
+        r0f.e("Must be called from the main thread.");
+        ojd ojdVar = this.a;
+        if (ojdVar != null) {
+            try {
+                bjd bjdVar = (bjd) ojdVar;
+                Parcel T = bjdVar.T(bjdVar.R(), 17);
+                int readInt = T.readInt();
+                T.recycle();
+                if (readInt >= 211100000) {
+                    bjd bjdVar2 = (bjd) ojdVar;
+                    Parcel T2 = bjdVar2.T(bjdVar2.R(), 18);
+                    int readInt2 = T2.readInt();
+                    T2.recycle();
+                    return readInt2;
+                }
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "getSessionStartType", ojd.class.getSimpleName());
+            }
+        }
+        return 0;
+    }
+
+    public final dn5 f() {
+        ojd ojdVar = this.a;
+        if (ojdVar != null) {
+            try {
+                bjd bjdVar = (bjd) ojdVar;
+                Parcel T = bjdVar.T(bjdVar.R(), 1);
+                dn5 T2 = eu7.T(T.readStrongBinder());
+                T.recycle();
+                return T2;
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "getWrappedObject", ojd.class.getSimpleName());
+            }
+        }
+        return null;
     }
 }

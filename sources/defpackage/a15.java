@@ -1,10 +1,17 @@
 package defpackage;
 
-import java.util.Set;
-public abstract class a15 extends hg0 {
-    public final Set E;
+import android.graphics.Bitmap;
+import android.graphics.NinePatch;
+public final class a15 {
+    public final NinePatch a;
+    public final Bitmap b;
+    public final int c;
+    public final int d;
 
-    public a15(int r11, defpackage.h15 r12, defpackage.i15 r13, defpackage.f0c r14, android.content.Context r15, android.os.Looper r16) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a15.<init>(int, h15, i15, f0c, android.content.Context, android.os.Looper):void");
+    public a15(NinePatch ninePatch, Bitmap bitmap, int i, int i2) {
+        this.a = ninePatch;
+        this.b = bitmap;
+        this.c = i;
+        this.d = i2;
     }
 }

@@ -1,44 +1,53 @@
 package defpackage;
 
-import android.view.WindowInsetsAnimation;
-import android.widget.FrameLayout;
+import android.graphics.Canvas;
+import android.graphics.Picture;
 public final class r4d extends s4d {
-    public final WindowInsetsAnimation e;
+    public final Picture e;
+    public boolean f;
 
-    public r4d(WindowInsetsAnimation windowInsetsAnimation) {
-        super(0, null, 0L);
-        this.e = windowInsetsAnimation;
-    }
-
-    public static lr5 e(WindowInsetsAnimation.Bounds bounds) {
-        return lr5.c(bounds.getUpperBound());
-    }
-
-    public static lr5 f(WindowInsetsAnimation.Bounds bounds) {
-        return lr5.c(bounds.getLowerBound());
-    }
-
-    public static void g(FrameLayout frameLayout, g4d g4dVar) {
-        frameLayout.setWindowInsetsAnimationCallback(new q4d(g4dVar));
+    public r4d(int i, int i2, int i3, int i4) {
+        super(i, i2, i3, i4);
+        this.e = new Picture();
     }
 
     @Override
-    public final long a() {
-        return this.e.getDurationMillis();
+    public final Canvas a() {
+        this.f = true;
+        return this.e.beginRecording(Math.max(1, this.c - this.a), Math.max(1, this.d - this.b));
     }
 
     @Override
-    public final float b() {
-        return this.e.getInterpolatedFraction();
+    public final void b() {
+        if (this.f) {
+            d();
+        }
     }
 
     @Override
-    public final int c() {
-        return this.e.getTypeMask();
+    public final void c(Canvas canvas, float f) {
+        Canvas canvas2;
+        int save;
+        if (!this.f && f > 0.0f) {
+            int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+            int i2 = this.b;
+            int i3 = this.a;
+            if (i < 0) {
+                canvas2 = canvas;
+                save = canvas2.saveLayerAlpha(i3, i2, this.c, this.d, Math.round(f * 255.0f));
+            } else {
+                canvas2 = canvas;
+                save = canvas2.save();
+            }
+            canvas2.translate(i3, i2);
+            canvas2.drawPicture(this.e);
+            canvas2.restoreToCount(save);
+        }
     }
 
     @Override
-    public final void d(float f) {
-        this.e.setFraction(f);
+    public final void d() {
+        this.e.endRecording();
+        this.f = false;
     }
 }

@@ -7,8 +7,8 @@ import android.text.TextUtils;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
-public final class dy0 extends v74 {
-    public final byte o = 1;
+public final class dy0 extends x74 {
+    public final byte o = 0;
     public final Rect p;
     public final View q;
 
@@ -37,7 +37,7 @@ public final class dy0 extends v74 {
                         RectF rectF = gy0Var.a;
                         if (Math.abs(f3) < 0.4f && rectF.contains(f, f2)) {
                             Rect bounds = gy0Var.d.l.getBounds();
-                            if (!bounds.isEmpty() && bounds.contains((int) (f - rectF.left), (int) ((f2 - rectF.top) - gl.M(24.0f)))) {
+                            if (!bounds.isEmpty() && bounds.contains((int) (f - rectF.left), (int) ((f2 - rectF.top) - hl.M(24.0f)))) {
                                 return size + 2000;
                             }
                             return size + 1000;
@@ -46,14 +46,14 @@ public final class dy0 extends v74 {
                 }
                 return -1;
             default:
-                c89 c89Var = (c89) view;
-                if (Math.abs(f - c89Var.l0) <= gl.M(30.0f) && Math.abs(f2 - c89Var.k0) <= gl.M(30.0f) && !c89Var.b() && !c89Var.v0) {
+                i99 i99Var = (i99) view;
+                if (Math.abs(f - i99Var.l0) <= hl.M(30.0f) && Math.abs(f2 - i99Var.k0) <= hl.M(30.0f) && !i99Var.b() && !i99Var.v0) {
                     return 0;
                 }
-                if (Math.abs(f - c89Var.m0) <= gl.M(30.0f) && Math.abs(f2 - c89Var.k0) <= gl.M(30.0f) && !c89Var.b() && !c89Var.v0) {
+                if (Math.abs(f - i99Var.m0) <= hl.M(30.0f) && Math.abs(f2 - i99Var.k0) <= hl.M(30.0f) && !i99Var.b() && !i99Var.v0) {
                     return 2;
                 }
-                if (Math.abs(f - c89Var.j0) <= gl.M(60.0f) && Math.abs(f2 - c89Var.k0) <= gl.M(60.0f)) {
+                if (Math.abs(f - i99Var.j0) <= hl.M(60.0f) && Math.abs(f2 - i99Var.k0) <= hl.M(60.0f)) {
                     return 1;
                 }
                 return Integer.MIN_VALUE;
@@ -86,12 +86,12 @@ public final class dy0 extends v74 {
                 }
                 return;
             default:
-                c89 c89Var = (c89) view;
-                if (!c89Var.b() && !c89Var.v0) {
+                i99 i99Var = (i99) view;
+                if (!i99Var.b() && !i99Var.v0) {
                     arrayList.add(0);
                 }
                 arrayList.add(1);
-                if (!c89Var.b() && !c89Var.v0) {
+                if (!i99Var.b() && !i99Var.v0) {
                     arrayList.add(2);
                     return;
                 }
@@ -145,52 +145,52 @@ public final class dy0 extends v74 {
                 }
                 return true;
             default:
-                c89 c89Var = (c89) view;
-                if (c89Var.a == null || c89Var.v0 || i2 != 16) {
+                i99 i99Var = (i99) view;
+                if (i99Var.a == null || i99Var.v0 || i2 != 16) {
                     return false;
                 }
                 if (i != 0) {
                     if (i != 1) {
-                        if (i != 2 || c89Var.b()) {
+                        if (i != 2 || i99Var.b()) {
                             return false;
                         }
-                        c89Var.d(180.0f);
-                        ((jdb) c89Var.a).b();
-                    } else if (c89Var.b()) {
-                        ((jdb) c89Var.a).a();
-                    } else if (c89Var.s0) {
-                        c89Var.s0 = false;
-                        c89Var.A0 = false;
-                        c89Var.w0 = SystemClock.elapsedRealtime();
-                        c89Var.v0 = true;
-                        ((jdb) c89Var.a).e(false);
-                        c89Var.invalidate();
+                        i99Var.d(180.0f);
+                        ((qeb) i99Var.a).b();
+                    } else if (i99Var.b()) {
+                        ((qeb) i99Var.a).a();
+                    } else if (i99Var.s0) {
+                        i99Var.s0 = false;
+                        i99Var.A0 = false;
+                        i99Var.w0 = SystemClock.elapsedRealtime();
+                        i99Var.v0 = true;
+                        ((qeb) i99Var.a).e(false);
+                        i99Var.invalidate();
                     } else {
-                        boolean z2 = c89Var.p0;
-                        b89 b89Var = c89Var.a;
+                        boolean z2 = i99Var.p0;
+                        h99 h99Var = i99Var.a;
                         if (z2) {
-                            if (((jdb) b89Var).a.Z()) {
-                                c89Var.S = 0L;
-                                c89Var.R = System.currentTimeMillis();
-                                c89Var.B0 = false;
-                                ((jdb) c89Var.a).f(new om8(this, (byte) 29), false);
+                            if (((qeb) h99Var).a.Z()) {
+                                i99Var.S = 0L;
+                                i99Var.R = System.currentTimeMillis();
+                                i99Var.B0 = false;
+                                ((qeb) i99Var.a).f(new hk8(this, (byte) 29), false);
                             }
                         } else {
-                            ((jdb) b89Var).d();
+                            ((qeb) h99Var).d();
                         }
                     }
-                } else if (c89Var.b()) {
+                } else if (i99Var.b()) {
                     return false;
                 } else {
-                    if (c89Var.s0 && c89Var.B0) {
-                        c89Var.A0 = false;
-                        c89Var.H0.e(true, 1.0f);
-                        fh5 fh5Var = ((jdb) c89Var.a).a.U0;
-                        fh5Var.a.t(sc6.M0(2131744307, null), true, true);
-                        fh5Var.invalidate();
-                        c89Var.invalidate();
+                    if (i99Var.s0 && i99Var.B0) {
+                        i99Var.A0 = false;
+                        i99Var.H0.e(true, 1.0f);
+                        ji5 ji5Var = ((qeb) i99Var.a).a.U0;
+                        ji5Var.a.t(xd6.M0(2131744307, null), true, true);
+                        ji5Var.invalidate();
+                        i99Var.invalidate();
                     } else {
-                        ((jdb) c89Var.a).c();
+                        ((qeb) i99Var.a).c();
                     }
                 }
                 return true;
@@ -225,7 +225,7 @@ public final class dy0 extends v74 {
                         v4Var.p(false);
                     }
                     v4Var.h(rect);
-                    v4Var.j(sc6.M0(2131753084, null));
+                    v4Var.j(xd6.M0(2131753084, null));
                     return;
                 }
                 if (i >= 2000) {
@@ -249,12 +249,12 @@ public final class dy0 extends v74 {
                     }
                     if (z) {
                         Rect bounds = gy0Var.d.l.getBounds();
-                        rect.set((int) (rectF.left + bounds.left), (int) (rectF.top + gl.M(24.0f) + bounds.top), (int) (rectF.left + bounds.right), (int) (rectF.top + gl.M(24.0f) + bounds.bottom));
+                        rect.set((int) (rectF.left + bounds.left), (int) (rectF.top + hl.M(24.0f) + bounds.top), (int) (rectF.left + bounds.right), (int) (rectF.top + hl.M(24.0f) + bounds.bottom));
                         v4Var.h(rect);
                         if (TextUtils.isEmpty(str)) {
-                            k2 = sc6.M0(2131751998, null);
+                            k2 = xd6.M0(2131751998, null);
                         } else {
-                            k2 = b00.k(new StringBuilder(sc6.M0(2131751998, null)), ", ", str);
+                            k2 = b00.k(new StringBuilder(xd6.M0(2131751998, null)), ", ", str);
                         }
                         v4Var.j(k2);
                         return;
@@ -262,9 +262,9 @@ public final class dy0 extends v74 {
                     rect.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
                     v4Var.h(rect);
                     if (TextUtils.isEmpty(str)) {
-                        k = sc6.M0(2131747536, null);
+                        k = xd6.M0(2131747536, null);
                     } else {
-                        k = b00.k(new StringBuilder(sc6.M0(2131747536, null)), ", ", str);
+                        k = b00.k(new StringBuilder(xd6.M0(2131747536, null)), ", ", str);
                     }
                     v4Var.j(k);
                     return;
@@ -275,7 +275,7 @@ public final class dy0 extends v74 {
                 return;
             default:
                 AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
-                c89 c89Var = (c89) view;
+                i99 i99Var = (i99) view;
                 v4Var.i("android.widget.Button");
                 if (i != 0) {
                     if (i != 1) {
@@ -286,14 +286,14 @@ public final class dy0 extends v74 {
                             v4Var.j("");
                             return;
                         }
-                        int M = gl.M(22.0f);
-                        float f = c89Var.m0;
+                        int M = hl.M(22.0f);
+                        float f = i99Var.m0;
                         float f2 = M;
-                        float f3 = c89Var.k0;
+                        float f3 = i99Var.k0;
                         rect.set((int) (f - f2), (int) (f3 - f2), (int) (f + f2), (int) (f3 + f2));
                         v4Var.h(rect);
-                        v4Var.j(sc6.M0(2131754747, null));
-                        if (c89Var.v0 || c89Var.b()) {
+                        v4Var.j(xd6.M0(2131754747, null));
+                        if (i99Var.v0 || i99Var.b()) {
                             z2 = false;
                         }
                         accessibilityNodeInfo.setEnabled(z2);
@@ -303,42 +303,42 @@ public final class dy0 extends v74 {
                         }
                         return;
                     }
-                    int M2 = gl.M(40.0f);
-                    float f4 = c89Var.j0;
+                    int M2 = hl.M(40.0f);
+                    float f4 = i99Var.j0;
                     float f5 = M2;
-                    float f6 = c89Var.k0;
+                    float f6 = i99Var.k0;
                     rect.set((int) (f4 - f5), (int) (f6 - f5), (int) (f4 + f5), (int) (f6 + f5));
                     v4Var.h(rect);
-                    if (c89Var.b()) {
-                        M02 = sc6.M0(2131745360, null);
-                    } else if (c89Var.s0) {
-                        M02 = sc6.M0(2131754749, null);
-                    } else if (c89Var.p0) {
-                        M02 = sc6.M0(2131754753, null);
+                    if (i99Var.b()) {
+                        M02 = xd6.M0(2131745360, null);
+                    } else if (i99Var.s0) {
+                        M02 = xd6.M0(2131754749, null);
+                    } else if (i99Var.p0) {
+                        M02 = xd6.M0(2131754753, null);
                     } else {
-                        M02 = sc6.M0(2131754742, null);
+                        M02 = xd6.M0(2131754742, null);
                     }
                     v4Var.j(M02);
-                    accessibilityNodeInfo.setEnabled(!c89Var.v0);
-                    if (!c89Var.v0) {
+                    accessibilityNodeInfo.setEnabled(!i99Var.v0);
+                    if (!i99Var.v0) {
                         v4Var.b(s4.e);
                         return;
                     }
                     return;
                 }
-                int M3 = gl.M(22.0f);
-                float f7 = c89Var.l0;
+                int M3 = hl.M(22.0f);
+                float f7 = i99Var.l0;
                 float f8 = M3;
-                float f9 = c89Var.k0;
+                float f9 = i99Var.k0;
                 rect.set((int) (f7 - f8), (int) (f9 - f8), (int) (f7 + f8), (int) (f9 + f8));
                 v4Var.h(rect);
-                if (c89Var.s0 && c89Var.B0) {
-                    M0 = sc6.M0(2131754841, null);
+                if (i99Var.s0 && i99Var.B0) {
+                    M0 = xd6.M0(2131754841, null);
                 } else {
-                    M0 = sc6.M0(2131754908, null);
+                    M0 = xd6.M0(2131754908, null);
                 }
                 v4Var.j(M0);
-                if (c89Var.v0 || c89Var.b()) {
+                if (i99Var.v0 || i99Var.b()) {
                     z2 = false;
                 }
                 accessibilityNodeInfo.setEnabled(z2);
@@ -350,9 +350,9 @@ public final class dy0 extends v74 {
         }
     }
 
-    public dy0(c89 c89Var, c89 c89Var2) {
-        super(c89Var2);
-        this.q = c89Var;
+    public dy0(i99 i99Var, i99 i99Var2) {
+        super(i99Var2);
+        this.q = i99Var;
         this.p = new Rect();
     }
 }

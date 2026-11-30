@@ -1,127 +1,121 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class e4b extends LinearLayout implements hqb {
-    public final TextView[] a;
-    public final TextView[] b;
-    public final TextView[] c;
+import java.util.concurrent.atomic.AtomicReference;
+import sun.misc.Unsafe;
+public final class e4b implements on4, xt4, pn4 {
+    public static final long e = ex.a.objectFieldOffset(e4b.class.getDeclaredField("_state$volatile"));
+    private volatile Object _state$volatile;
+    public f4b[] a;
+    public int b;
+    public int c;
+    public int d;
 
-    public e4b(Context context, int i) {
-        super(context);
-        int i2 = i << 1;
-        this.a = new TextView[i2];
-        this.b = new TextView[i2];
-        this.c = new TextView[i2];
-        setOrientation(1);
-        setPadding(gl.M(16.0f), 0, gl.M(16.0f), 0);
-        for (int i3 = 0; i3 < i; i3++) {
-            LinearLayout j = ck9.j(context, 0);
-            for (int i4 = 0; i4 < 2; i4++) {
-                LinearLayout j2 = ck9.j(context, 1);
-                LinearLayout j3 = ck9.j(context, 0);
-                int i5 = (i3 << 1) + i4;
-                this.a[i5] = new TextView(context);
-                this.b[i5] = new TextView(context);
-                this.c[i5] = new TextView(context);
-                this.a[i5].setTypeface(gl.o());
-                this.a[i5].setTextSize(1, 17.0f);
-                this.c[i5].setTextSize(1, 13.0f);
-                this.c[i5].setGravity(3);
-                this.b[i5].setTextSize(1, 13.0f);
-                this.b[i5].setPadding(gl.M(4.0f), 0, 0, 0);
-                j3.addView(this.a[i5]);
-                j3.addView(this.b[i5]);
-                j2.addView(j3);
-                j2.addView(this.c[i5]);
-                j.addView(j2, que.l(1.0f, -1, -2));
+    public e4b(Object obj) {
+        this._state$volatile = obj;
+    }
+
+    @Override
+    public final on4 D(int i, y01 y01Var) {
+        if ((((i >= 0 && i < 2) || i == -2) && y01Var == y01.b) || ((i == 0 || i == -3) && y01Var == y01.a)) {
+            return this;
+        }
+        return new li1(this, g34.a, i, y01Var, (byte) 1);
+    }
+
+    public final void a(f4b f4bVar) {
+        synchronized (this) {
+            int i = this.b - 1;
+            this.b = i;
+            if (i == 0) {
+                this.c = 0;
             }
-            addView(j, que.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, 16.0f));
+            f4bVar.getClass();
+            f4bVar.a.set(null);
         }
     }
 
-    public final void a(String str, int i, String str2, String str3) {
-        this.a[i].setText(str);
-        this.b[i].setText(str2);
-        this.c[i].setText(str3);
-        updateColors();
+    public final void b(Object obj) {
+        if (obj == null) {
+            obj = zkd.a;
+        }
+        d(null, obj);
     }
 
-    public void setData(g4b g4bVar) {
+    @Override
+    public final Object c(Object obj, kx2 kx2Var) {
+        b(obj);
+        return edc.a;
+    }
+
+    public final boolean d(Object obj, Object obj2) {
         int i;
-        int i2;
-        int i3;
-        int i4;
-        TextView[] textViewArr = this.a;
-        textViewArr[0].setText(g4bVar.b);
-        textViewArr[1].setText(g4bVar.f);
-        textViewArr[2].setText(g4bVar.j);
-        textViewArr[3].setText(g4bVar.n);
-        TextView[] textViewArr2 = this.b;
-        textViewArr2[0].setText(g4bVar.c);
-        TextView textView = textViewArr2[0];
-        if (g4bVar.d) {
-            i = pqb.x6;
-        } else {
-            i = pqb.p7;
-        }
-        textView.setTag(Integer.valueOf(i));
-        textViewArr2[1].setText(g4bVar.g);
-        TextView textView2 = textViewArr2[1];
-        if (g4bVar.h) {
-            i2 = pqb.x6;
-        } else {
-            i2 = pqb.p7;
-        }
-        textView2.setTag(Integer.valueOf(i2));
-        textViewArr2[2].setText(g4bVar.k);
-        TextView textView3 = textViewArr2[2];
-        if (g4bVar.l) {
-            i3 = pqb.x6;
-        } else {
-            i3 = pqb.p7;
-        }
-        textView3.setTag(Integer.valueOf(i3));
-        textViewArr2[3].setText(g4bVar.o);
-        TextView textView4 = textViewArr2[3];
-        if (g4bVar.p) {
-            i4 = pqb.x6;
-        } else {
-            i4 = pqb.p7;
-        }
-        textView4.setTag(Integer.valueOf(i4));
-        TextView[] textViewArr3 = this.c;
-        textViewArr3[0].setText(g4bVar.a);
-        textViewArr3[1].setText(g4bVar.e);
-        textViewArr3[2].setText(g4bVar.i);
-        textViewArr3[3].setText(g4bVar.m);
-        updateColors();
-    }
-
-    @Override
-    public final void updateColors() {
-        TextView[] textViewArr;
-        TextView[] textViewArr2;
-        TextView[] textViewArr3 = this.a;
-        if (textViewArr3 != null && (textViewArr = this.b) != null && (textViewArr2 = this.c) != null) {
-            for (int i = 0; i < textViewArr3.length; i++) {
-                TextView textView = textViewArr3[i];
-                int i2 = pqb.G6;
-                textView.setTextColor(pqb.w0(null, i2, false));
-                textViewArr2[i].setTextColor(pqb.w0(null, pqb.z6, false));
-                Integer num = (Integer) textViewArr[i].getTag();
-                if (num != null) {
-                    textViewArr[i].setTextColor(pqb.w0(null, num.intValue(), false));
-                } else {
-                    textViewArr[i].setTextColor(pqb.w0(null, i2, false));
+        f4b[] f4bVarArr;
+        sy5 sy5Var;
+        synchronized (this) {
+            Unsafe unsafe = ex.a;
+            long j = e;
+            Object objectVolatile = unsafe.getObjectVolatile(this, j);
+            if (obj != null && !xt5.a(objectVolatile, obj)) {
+                return false;
+            }
+            if (xt5.a(objectVolatile, obj2)) {
+                return true;
+            }
+            unsafe.putObjectVolatile(this, j, obj2);
+            int i2 = this.d;
+            if ((i2 & 1) == 0) {
+                int i3 = i2 + 1;
+                this.d = i3;
+                f4b[] f4bVarArr2 = this.a;
+                while (true) {
+                    if (f4bVarArr2 != null) {
+                        for (f4b f4bVar : f4bVarArr2) {
+                            if (f4bVar != null) {
+                                AtomicReference atomicReference = f4bVar.a;
+                                while (true) {
+                                    Object obj3 = atomicReference.get();
+                                    if (obj3 != null && obj3 != (sy5Var = rmd.b)) {
+                                        sy5 sy5Var2 = rmd.a;
+                                        if (obj3 == sy5Var2) {
+                                            while (!atomicReference.compareAndSet(obj3, sy5Var)) {
+                                                if (atomicReference.get() != obj3) {
+                                                    break;
+                                                }
+                                            }
+                                        } else {
+                                            while (!atomicReference.compareAndSet(obj3, sy5Var2)) {
+                                                if (atomicReference.get() != obj3) {
+                                                    break;
+                                                }
+                                            }
+                                            ((xa1) obj3).resumeWith(edc.a);
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    synchronized (this) {
+                        i = this.d;
+                        if (i == i3) {
+                            this.d = i3 + 1;
+                            return true;
+                        }
+                        f4bVarArr = this.a;
+                    }
+                    f4bVarArr2 = f4bVarArr;
+                    i3 = i;
                 }
+            } else {
+                this.d = i2 + 2;
+                return true;
             }
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final java.lang.Object j(defpackage.pn4 r14, defpackage.kx2 r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e4b.j(pn4, kx2):java.lang.Object");
     }
 }

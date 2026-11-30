@@ -1,47 +1,25 @@
 package defpackage;
 
-import java.util.concurrent.CopyOnWriteArraySet;
-public final class bx2 implements e7e {
-    public final byte a;
-    public Object b;
-    public volatile Object c;
+import android.content.Context;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLRPC;
+public final class bx2 extends LinearLayout {
+    public final de0 a;
+    public final xpa b;
+    public final trb c;
+    public TLRPC.StickerSetCovered d;
 
-    public bx2() {
-        this.a = (byte) 0;
-        this.b = new CopyOnWriteArraySet();
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 2:
-                Object obj = (e7e) this.c;
-                if (obj == zj2.f) {
-                    obj = me4.y("<supplier that returned ", String.valueOf(this.b), ">");
-                }
-                return me4.y("Suppliers.memoize(", String.valueOf(obj), ")");
-            default:
-                return super.toString();
-        }
-    }
-
-    @Override
-    public final Object zza() {
-        e7e e7eVar = (e7e) this.c;
-        zj2 zj2Var = zj2.f;
-        if (e7eVar != zj2Var) {
-            synchronized (this) {
-                if (((e7e) this.c) != zj2Var) {
-                    Object zza = ((e7e) this.c).zza();
-                    this.b = zza;
-                    this.c = zj2Var;
-                    return zza;
-                }
-            }
-        }
-        return this.b;
-    }
-
-    public bx2(byte b) {
-        this.a = b;
+    public bx2(Context context, trb trbVar) {
+        super(context);
+        this.c = trbVar;
+        de0 de0Var = new de0(context);
+        this.a = de0Var;
+        xpa xpaVar = new xpa(context);
+        this.b = xpaVar;
+        xpaVar.setTextSize(16);
+        xpaVar.setTextColor(-1);
+        setOrientation(0);
+        addView(de0Var, rwe.t(24, 24, 17, 17, 0, 17, 0));
+        addView(xpaVar, rwe.t(-2, -2, 17, 0, 0, 12, 0));
     }
 }

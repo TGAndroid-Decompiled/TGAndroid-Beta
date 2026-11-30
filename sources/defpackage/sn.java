@@ -1,43 +1,23 @@
 package defpackage;
 
-import android.animation.TypeEvaluator;
-public final class sn implements TypeEvaluator {
-    public o38[] a;
+import android.view.animation.OvershootInterpolator;
+public abstract class sn {
+    public static final OvershootInterpolator a = new OvershootInterpolator(1.9f);
+    public static final qn b = new qn("alpha", (byte) 0);
+    public static final qm c;
+    public static final qn d;
+    public static final qn e;
+    public static final qm f;
+    public static final qm g;
+    public static final qm h;
 
-    @Override
-    public final Object evaluate(float f, Object obj, Object obj2) {
-        o38[] o38VarArr = (o38[]) obj;
-        o38[] o38VarArr2 = (o38[]) obj2;
-        if (fye.a(o38VarArr, o38VarArr2)) {
-            if (!fye.a(this.a, o38VarArr)) {
-                this.a = fye.e(o38VarArr);
-            }
-            int i = 0;
-            while (true) {
-                int length = o38VarArr.length;
-                o38[] o38VarArr3 = this.a;
-                if (i < length) {
-                    o38 o38Var = o38VarArr3[i];
-                    o38 o38Var2 = o38VarArr[i];
-                    o38 o38Var3 = o38VarArr2[i];
-                    o38Var.getClass();
-                    o38Var.a = o38Var2.a;
-                    int i2 = 0;
-                    while (true) {
-                        float[] fArr = o38Var2.b;
-                        if (i2 < fArr.length) {
-                            o38Var.b[i2] = (o38Var3.b[i2] * f) + ((1.0f - f) * fArr[i2]);
-                            i2++;
-                        }
-                    }
-                    i++;
-                } else {
-                    return o38VarArr3;
-                }
-            }
-        } else {
-            kr5.i("Can't interpolate between two incompatible pathData");
-            return null;
-        }
+    static {
+        new qn("color", (byte) 1);
+        c = new qm("currentAlpha", (byte) 1);
+        d = new qn("alpha", (byte) 2);
+        e = new qn("alpha", (byte) 3);
+        f = new qm("animationProgress", (byte) 2);
+        g = new qm("animationValue", (byte) 3);
+        h = new qm("clipProgress", (byte) 4);
     }
 }

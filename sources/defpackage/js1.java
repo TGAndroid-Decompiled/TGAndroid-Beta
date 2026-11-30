@@ -2,7 +2,7 @@ package defpackage;
 
 import android.graphics.Canvas;
 import android.graphics.RectF;
-public final class js1 implements p69 {
+public final class js1 implements v79 {
     public final cv1 a;
 
     public js1(cv1 cv1Var) {
@@ -10,8 +10,8 @@ public final class js1 implements p69 {
     }
 
     @Override
-    public final void a(android.view.View r23, defpackage.e79 r24, boolean r25, boolean r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.js1.a(android.view.View, e79, boolean, boolean):void");
+    public final void a(android.view.View r23, defpackage.k89 r24, boolean r25, boolean r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.js1.a(android.view.View, k89, boolean, boolean):void");
     }
 
     @Override
@@ -25,12 +25,12 @@ public final class js1 implements p69 {
     }
 
     @Override
-    public final boolean n() {
+    public final boolean q() {
         return false;
     }
 
     @Override
-    public final void k() {
+    public final void n() {
     }
 
     @Override

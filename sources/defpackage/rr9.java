@@ -1,11 +1,15 @@
 package defpackage;
-public enum rr9 {
-    P480(480),
-    P360(360);
-    
-    public final short a;
 
-    rr9(int i) {
-        this.a = i;
+import android.media.MediaCodec;
+import java.nio.ByteBuffer;
+public final class rr9 {
+    public final boolean a;
+    public final ByteBuffer b;
+    public final MediaCodec.BufferInfo c;
+
+    public rr9(boolean z, ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
+        this.a = z;
+        this.b = byteBuffer;
+        this.c = bufferInfo;
     }
 }

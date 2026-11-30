@@ -1,26 +1,26 @@
 package defpackage;
 public interface u30 {
-    void C0(long j, int i, long j2);
+    void A0(long j, int i, long j2);
 
-    void D();
+    void C();
 
-    void M(og5 og5Var);
+    void L(sh5 sh5Var);
 
-    void Z();
+    void Y();
 
     void d(int i);
 
+    void g0(Exception exc);
+
     void h(boolean z);
 
-    void h0(Exception exc);
-
-    void l0();
+    void j0();
 
     void n(long j);
 
-    void u(og5 og5Var);
+    void s0();
 
-    void w0();
+    void u(sh5 sh5Var);
 
     void z();
 }

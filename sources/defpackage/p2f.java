@@ -1,16 +1,45 @@
 package defpackage;
-public abstract class p2f {
-    public static final long a(java.lang.String r21, long r22, long r24, long r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p2f.a(java.lang.String, long, long, long):long");
+
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+public final class p2f {
+    public static h2f a(Object obj, Object obj2) {
+        h2f h2fVar = (h2f) obj;
+        h2f h2fVar2 = (h2f) obj2;
+        if (!h2fVar2.isEmpty()) {
+            if (!h2fVar.a) {
+                if (h2fVar.isEmpty()) {
+                    h2fVar = new h2f();
+                } else {
+                    ?? linkedHashMap = new LinkedHashMap(h2fVar);
+                    linkedHashMap.a = true;
+                    h2fVar = linkedHashMap;
+                }
+            }
+            h2fVar.c();
+            if (!h2fVar2.isEmpty()) {
+                h2fVar.putAll(h2fVar2);
+            }
+        }
+        return h2fVar;
     }
 
-    public static int b(int i, int i2, String str) {
-        int i3;
-        if ((i2 & 8) != 0) {
-            i3 = Integer.MAX_VALUE;
-        } else {
-            i3 = 2097150;
+    public static void b(Object obj, Object obj2) {
+        h2f h2fVar = (h2f) obj;
+        if (obj2 == null) {
+            if (!h2fVar.isEmpty()) {
+                Iterator it = h2fVar.entrySet().iterator();
+                if (!it.hasNext()) {
+                    return;
+                }
+                Map.Entry entry = (Map.Entry) it.next();
+                entry.getKey();
+                entry.getValue();
+                throw new NoSuchMethodError();
+            }
+            return;
         }
-        return (int) a(str, i, 1L, i3);
+        fhc.d();
     }
 }

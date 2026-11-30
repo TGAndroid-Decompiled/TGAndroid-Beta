@@ -19,7 +19,7 @@ public final class yv {
                 if (Build.VERSION.SDK_INT >= 24) {
                     Surface surface = new Surface(textureView2.getSurfaceTexture());
                     Bitmap createBitmap = Bitmap.createBitmap(textureView2.getMeasuredWidth(), textureView2.getMeasuredHeight(), Bitmap.Config.ARGB_8888);
-                    gl.y0(surface, createBitmap);
+                    hl.y0(surface, createBitmap);
                     surface.release();
                     obj.b = createBitmap;
                     return obj;

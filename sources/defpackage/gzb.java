@@ -1,31 +1,31 @@
 package defpackage;
-public enum gzb extends izb {
+public enum gzb extends p0c {
     public gzb() {
-        super("TagOpen", 7);
+        super("Rcdata", 2);
     }
 
     @Override
-    public final void c(swb swbVar, kk1 kk1Var) {
+    public final void c(zxb zxbVar, kk1 kk1Var) {
         char i = kk1Var.i();
-        if (i != '!') {
-            if (i != '/') {
-                if (i != '?') {
-                    if (kk1Var.o()) {
-                        swbVar.d(true);
-                        swbVar.c = izb.r;
+        if (i != 0) {
+            if (i != '&') {
+                if (i != '<') {
+                    if (i != 65535) {
+                        zxbVar.h(kk1Var.g('&', '<', 0));
+                        return;
+                    } else {
+                        zxbVar.g(new rxb());
                         return;
                     }
-                    swbVar.m(this);
-                    swbVar.f('<');
-                    swbVar.c = izb.a;
-                    return;
                 }
-                swbVar.a(izb.g0);
+                zxbVar.a(p0c.s);
                 return;
             }
-            swbVar.a(izb.n);
+            zxbVar.a(p0c.d);
             return;
         }
-        swbVar.a(izb.h0);
+        zxbVar.m(this);
+        kk1Var.a();
+        zxbVar.f((char) 65533);
     }
 }

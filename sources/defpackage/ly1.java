@@ -28,16 +28,16 @@ public final class ly1 extends AnimatorListenerAdapter {
         boolean z = this.a;
         if (z) {
             int i2 = ChatActivityEnterView.X7;
-            chatActivityEnterView.h0();
+            chatActivityEnterView.i0();
         }
-        paa paaVar = chatActivityEnterView.q0;
-        if (paaVar != null) {
+        vba vbaVar = chatActivityEnterView.q0;
+        if (vbaVar != null) {
             if (z) {
                 i = 0;
             } else {
                 i = 8;
             }
-            paaVar.setVisibility(i);
+            vbaVar.setVisibility(i);
             chatActivityEnterView.q0.setAlpha(this.d);
             chatActivityEnterView.q0.setTranslationX(this.e);
             f = chatActivityEnterView.q0.getTranslationX();
@@ -54,9 +54,9 @@ public final class ly1 extends AnimatorListenerAdapter {
     public final void onAnimationEnd(Animator animator) {
         if (!this.a) {
             ChatActivityEnterView chatActivityEnterView = this.f;
-            paa paaVar = chatActivityEnterView.q0;
-            if (paaVar != null) {
-                paaVar.setVisibility(8);
+            vba vbaVar = chatActivityEnterView.q0;
+            if (vbaVar != null) {
+                vbaVar.setVisibility(8);
             }
             chatActivityEnterView.R0.setTranslationX(0.0f);
             chatActivityEnterView.H = 0.0f;
@@ -71,12 +71,12 @@ public final class ly1 extends AnimatorListenerAdapter {
         ChatActivityEnterView chatActivityEnterView = this.f;
         if (z) {
             int i = ChatActivityEnterView.X7;
-            chatActivityEnterView.h0();
+            chatActivityEnterView.i0();
             chatActivityEnterView.q0.setVisibility(0);
         }
-        paa paaVar = chatActivityEnterView.q0;
-        if (paaVar != null) {
-            paaVar.setAlpha(this.b);
+        vba vbaVar = chatActivityEnterView.q0;
+        if (vbaVar != null) {
+            vbaVar.setAlpha(this.b);
             chatActivityEnterView.q0.setTranslationX(this.c);
             f = chatActivityEnterView.q0.getTranslationX();
         } else {

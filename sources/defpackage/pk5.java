@@ -1,3 +1,3 @@
 package defpackage;
-public interface pk5 {
+public abstract class pk5 extends ok5 {
 }

@@ -1,68 +1,16 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class efa extends View {
-    public int a;
-    public final int b;
-    public boolean c;
-    public boolean d;
+public final class efa extends uv8 {
+    public final mfa H;
 
-    public efa(Context context, ck9 ck9Var) {
-        super(context);
-        this.c = true;
-        this.d = true;
-        this.a = 12;
-        int i = this.b;
-        if (i == 0) {
-            setBackground(null);
-        } else {
-            setBackgroundColor(i);
-        }
-    }
-
-    private int getBackgroundResId() {
-        boolean z = this.c;
-        boolean z2 = this.d;
-        if (z) {
-            if (z2) {
-                return 2131231235;
-            }
-            return 2131231236;
-        } else if (z2) {
-            return 2131231237;
-        } else {
-            return 2131232815;
-        }
+    public efa(mfa mfaVar, mfa mfaVar2, Context context) {
+        super(mfaVar2, context);
+        this.H = mfaVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(this.a), 1073741824));
-    }
-
-    public void setSize(int i) {
-        this.a = i;
-    }
-
-    public efa(Context context, Object obj) {
-        this(context, (ck9) null);
-    }
-
-    public efa(Context context) {
-        this(context, (ck9) null);
-    }
-
-    public efa(Context context, int i, int i2) {
-        super(context);
-        this.c = true;
-        this.d = true;
-        this.b = i;
-        this.a = 12;
-        if (i == 0) {
-            setBackground(null);
-        } else {
-            setBackgroundColor(i);
-        }
+    public final void f() {
+        this.H.c.g3.O(true);
     }
 }

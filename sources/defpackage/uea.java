@@ -1,30 +1,34 @@
 package defpackage;
+public final class uea {
+    public final tfa a;
+    public final tfa b;
 
-import org.telegram.tgnet.TLRPC;
-public final class uea implements gfc {
-    public final byte a;
-    public final yt0 b;
-    public final TLRPC.Document c;
-
-    public uea(yt0 yt0Var, TLRPC.Document document, byte b) {
-        this.a = b;
-        this.b = yt0Var;
-        this.c = document;
+    public uea(tfa tfaVar, tfa tfaVar2) {
+        tfaVar.getClass();
+        tfaVar2.getClass();
+        this.a = tfaVar;
+        this.b = tfaVar2;
     }
 
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        TLRPC.Document document = this.c;
-        yt0 yt0Var = this.b;
-        String str = (String) obj;
-        switch (b) {
-            case 0:
-                yt0Var.a(str, document);
-                return;
-            default:
-                yt0Var.a(str, document);
-                return;
+    public final double a() {
+        Double d = this.a.d();
+        if (d != null) {
+            double doubleValue = d.doubleValue();
+            if (0.0d <= doubleValue && doubleValue <= 1.0d) {
+                return doubleValue;
+            }
         }
+        Double d2 = this.b.d();
+        if (d2 != null) {
+            double doubleValue2 = d2.doubleValue();
+            if (0.0d <= doubleValue2 && doubleValue2 <= 1.0d) {
+                return doubleValue2;
+            }
+        }
+        return 1.0d;
+    }
+
+    public final java.lang.Object b(defpackage.lx2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uea.b(lx2):java.lang.Object");
     }
 }

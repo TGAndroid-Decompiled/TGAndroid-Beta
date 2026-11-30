@@ -1,99 +1,87 @@
 package defpackage;
 
+import android.graphics.Rect;
 import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import com.google.android.recaptcha.internal.zzdm;
-import com.google.android.recaptcha.internal.zzsw;
-import com.google.android.recaptcha.internal.zzsx;
-import java.io.IOException;
-public final class m6d implements Continuation {
-    public static void a() {
-        throw new UnsupportedOperationException();
+import android.view.WindowInsets;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
+public final class m6d extends q6d {
+    public static Field e = null;
+    public static boolean f = false;
+    public static Constructor g = null;
+    public static boolean h = false;
+    public WindowInsets c;
+    public os5 d;
+
+    public m6d() {
+        this.c = j();
     }
 
-    public static void b(int i, int i2) {
-        throw new IllegalArgumentException("Length too large: " + i + i2);
-    }
-
-    public static void c(int i, int i2, Object obj) {
-        StringBuilder sb = new StringBuilder(i);
-        sb.append(obj);
-        sb.append(i2);
-        throw new IllegalArgumentException(sb.toString());
-    }
-
-    public static void d(int i, int i2, Throwable th) {
-        throw new zzdm(i, i2, th);
-    }
-
-    public static void e(int i, String str) {
-        throw new IllegalStateException(str + i);
-    }
-
-    public static void f(int i, StringBuilder sb) {
-        sb.append(i);
-        throw new IllegalArgumentException(sb.toString());
-    }
-
-    public static void g(long j) {
-        throw new IllegalArgumentException("UTF-8 length does not fit in int: " + j);
-    }
-
-    public static void h(String str) {
-        throw new NullPointerException(str);
-    }
-
-    public static void i(Throwable th) {
-        throw new RuntimeException(th);
-    }
-
-    public static void j() {
-        throw new zzsw("Protocol message tag had invalid wire type.");
-    }
-
-    public static void k(int i, int i2) {
-        throw new ArrayIndexOutOfBoundsException("Failed writing " + ((char) i) + ((Object) " at index ") + i2);
-    }
-
-    public static void l(String str) {
-        throw new IOException(str);
-    }
-
-    public static void m(String str) {
-        throw new zzsx(str);
+    private static WindowInsets j() {
+        if (!f) {
+            try {
+                e = WindowInsets.class.getDeclaredField("CONSUMED");
+            } catch (ReflectiveOperationException e2) {
+                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets.CONSUMED field", e2);
+            }
+            f = true;
+        }
+        Field field = e;
+        if (field != null) {
+            try {
+                WindowInsets windowInsets = (WindowInsets) field.get(null);
+                if (windowInsets != null) {
+                    return new WindowInsets(windowInsets);
+                }
+            } catch (ReflectiveOperationException e3) {
+                Log.i("WindowInsetsCompat", "Could not get value from WindowInsets.CONSUMED field", e3);
+            }
+        }
+        if (!h) {
+            try {
+                g = WindowInsets.class.getConstructor(Rect.class);
+            } catch (ReflectiveOperationException e4) {
+                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets(Rect) constructor", e4);
+            }
+            h = true;
+        }
+        Constructor constructor = g;
+        if (constructor != null) {
+            try {
+                return (WindowInsets) constructor.newInstance(new Rect());
+            } catch (ReflectiveOperationException e5) {
+                Log.i("WindowInsetsCompat", "Could not invoke WindowInsets(Rect) constructor", e5);
+            }
+        }
+        return null;
     }
 
     @Override
-    public final Object then(Task task) {
-        int i;
-        Task forException;
-        String message;
-        task.getClass();
-        vd4 vd4Var = vd4.e;
-        boolean isSuccessful = task.isSuccessful();
-        mh0 mh0Var = v7d.b;
-        if (isSuccessful) {
-            mh0Var.a("Successfully completed the operation", new Object[0]);
-            Task forResult = Tasks.forResult(vd4Var.invoke(task.getResult()));
-            forResult.getClass();
-            return forResult;
+    public a7d b() {
+        a();
+        a7d h2 = a7d.h(null, this.c);
+        os5[] os5VarArr = this.b;
+        x6d x6dVar = h2.a;
+        x6dVar.q(os5VarArr);
+        x6dVar.s(this.d);
+        return h2;
+    }
+
+    @Override
+    public void e(os5 os5Var) {
+        this.d = os5Var;
+    }
+
+    @Override
+    public void g(os5 os5Var) {
+        WindowInsets windowInsets = this.c;
+        if (windowInsets != null) {
+            this.c = windowInsets.replaceSystemWindowInsets(os5Var.a, os5Var.b, os5Var.c, os5Var.d);
         }
-        Log.e(mh0Var.b, mh0Var.b("Failed to fetch the Verification Support Info: " + task.getException(), new Object[0]));
-        Exception exception = task.getException();
-        if (exception != null && (message = exception.getMessage()) != null && ufb.f(0, 2, message, "test_number_token is invalid") >= 0) {
-            mh0Var.a("Backend rejected the test number token.", new Object[0]);
-            forException = Tasks.forException(new cj4(55507, "Invalid test number ID(s) - might be empty, expired or duplicated."));
-        } else {
-            if (exception instanceof zn) {
-                i = ((zn) exception).getStatus().a;
-            } else {
-                i = 55501;
-            }
-            forException = Tasks.forException(new cj4(i, "Failed to fetch the Verification Support Info"));
-        }
-        forException.getClass();
-        return forException;
+    }
+
+    public m6d(a7d a7dVar) {
+        super(a7dVar);
+        this.c = a7dVar.g();
     }
 }

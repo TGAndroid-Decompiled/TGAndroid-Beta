@@ -1,26 +1,42 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.tgnet.tl.TL_stars;
-public final class ve9 implements wva, efc {
-    public final xf9 a;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+public final class ve9 implements Runnable {
+    public final byte a;
+    public final e b;
+    public final Context c;
+    public final trb d;
+    public final fp9 e;
 
-    public ve9(xf9 xf9Var) {
-        this.a = xf9Var;
+    public ve9(e eVar, Context context, trb trbVar, fp9 fp9Var, byte b) {
+        this.a = b;
+        this.b = eVar;
+        this.c = context;
+        this.d = trbVar;
+        this.e = fp9Var;
     }
 
     @Override
-    public final void a(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z) {
-        this.a.i0(tL_starGiftUnique, j, z);
-    }
-
-    @Override
-    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.k0((tac) obj);
+    public final void run() {
+        byte b = this.a;
+        fp9 fp9Var = this.e;
+        trb trbVar = this.d;
+        Context context = this.c;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                e31.b0(eVar).c(hl.O2(xd6.M0(2131754480, null), -1, 2, new zf1(context, (byte) 11), trbVar)).j();
+                hl.d3(fp9Var);
+                return;
+            case 1:
+                e31.b0(eVar).c(hl.O2(xd6.M0(2131754480, null), -1, 2, new zf1(context, (byte) 9), trbVar)).j();
+                hl.d3(fp9Var);
+                return;
+            default:
+                e31.b0(eVar).c(hl.O2(xd6.M0(2131754480, null), -1, 2, new zf1(context, (byte) 14), trbVar)).j();
+                hl.d3(fp9Var);
+                return;
+        }
     }
 }

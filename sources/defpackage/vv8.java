@@ -1,64 +1,94 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-public final class vv8 extends hu3 {
-    public final kl f2;
-    public int g2;
-    public final gn h2;
-    public final kw8 i2;
+public final class vv8 extends Drawable {
+    public final hn a;
+    public final Paint b;
+    public int c;
+    public float d;
+    public float e;
+    public final mj1 f;
+    public fl1 g;
 
-    public vv8(kw8 kw8Var, Context context, kqb kqbVar) {
-        super(context, kqbVar);
-        this.i2 = kw8Var;
-        this.f2 = new kl(this);
-        gn gnVar = new gn(false, true, true);
-        this.h2 = gnVar;
-        gnVar.n(0.2f, 160L, t43.h);
-        gnVar.w(gl.M(15.33f));
-        gnVar.setCallback(this);
-        gnVar.b = 5;
+    public vv8(String str) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.d = 1.0f;
+        this.e = 1.0f;
+        this.f = new mj1(this);
+        hn hnVar = new hn(false, false, false);
+        this.a = hnVar;
+        hnVar.setCallback(new jn(this, (byte) 7));
+        hnVar.t(str, true, true);
+        hnVar.w(hl.M(11.0f));
+        hnVar.b = 17;
+        paint.setColor(520093696);
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        super.dispatchDraw(canvas);
-        if (this.g2 < 0) {
-            i = pqb.p7;
-        } else {
-            i = pqb.P5;
-        }
-        int a = this.f2.a(pqb.v0(i, this.i2.f), false);
-        gn gnVar = this.h2;
-        gnVar.u(a);
-        gnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        gnVar.draw(canvas);
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        String valueOf;
-        super.onTextChanged(charSequence, i, i2, i3);
-        gn gnVar = this.h2;
-        if (gnVar != null) {
-            this.g2 = 12 - charSequence.length();
-            gnVar.a();
-            if (this.g2 > 4) {
-                valueOf = "";
-            } else {
-                valueOf = String.valueOf(this.g2);
-            }
-            gnVar.t(valueOf, true, true);
+    public final void a(int i) {
+        Paint paint = this.b;
+        if (paint.getColor() != i) {
+            paint.setColor(i);
+            invalidateSelf();
         }
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.h2 && !super.verifyDrawable(drawable)) {
-            return false;
+    public final void draw(Canvas canvas) {
+        float f = this.d * this.e;
+        if (f <= 0.0f) {
+            return;
         }
-        return true;
+        RectF rectF = hl.P;
+        rectF.set(getBounds());
+        canvas.save();
+        float a = this.f.a(0.1f);
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        Paint paint = this.b;
+        int alpha = paint.getAlpha();
+        paint.setAlpha((int) (alpha * f));
+        canvas.drawRoundRect(rectF, hl.M(20.0f), hl.M(20.0f), paint);
+        paint.setAlpha(alpha);
+        int i = this.c;
+        hn hnVar = this.a;
+        hnVar.u(i);
+        hnVar.C = (int) (f * 255.0f);
+        hnVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+        hnVar.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final int getAlpha() {
+        return (int) (this.d * 255.0f);
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return hl.M(17.33f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return (int) (this.a.d + hl.M(11.0f));
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.d = i / 255.0f;
+        invalidateSelf();
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

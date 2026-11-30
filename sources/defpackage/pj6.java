@@ -1,40 +1,54 @@
 package defpackage;
-public abstract class pj6 {
-    public final int a;
-    public final int b;
+public final class pj6 implements Runnable {
+    public final byte a;
+    public final zj6 b;
 
-    public pj6(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public pj6(zj6 zj6Var, byte b) {
+        this.a = b;
+        this.b = zj6Var;
     }
 
-    public abstract byte[] a();
-
-    public abstract byte[] b(int i, byte[] bArr);
-
-    public final String toString() {
-        char c;
-        int i = this.a;
-        byte[] bArr = new byte[i];
-        int i2 = this.b;
-        StringBuilder sb = new StringBuilder((i + 1) * i2);
-        for (int i3 = 0; i3 < i2; i3++) {
-            bArr = b(i3, bArr);
-            for (int i4 = 0; i4 < i; i4++) {
-                int i5 = bArr[i4] & 255;
-                if (i5 < 64) {
-                    c = '#';
-                } else if (i5 < 128) {
-                    c = '+';
-                } else if (i5 < 192) {
-                    c = '.';
-                } else {
-                    c = ' ';
+    @Override
+    public final void run() {
+        byte b = this.a;
+        zj6 zj6Var = this.b;
+        switch (b) {
+            case 0:
+                wj6 wj6Var = zj6Var.a;
+                ak6 ak6Var = zj6Var.h0;
+                wj6 wj6Var2 = zj6Var.b;
+                if (wj6Var2 != null) {
+                    if (ak6Var.d0) {
+                        wj6Var.clearFocus();
+                        wj6Var2.clearFocus();
+                    } else if (wj6Var.length() != 0) {
+                        wj6Var2.requestFocus();
+                        if (!zj6Var.U) {
+                            wj6Var2.setSelection(wj6Var2.length());
+                        }
+                        ak6Var.L1(wj6Var2);
+                    } else {
+                        wj6Var.requestFocus();
+                        ak6Var.L1(wj6Var);
+                    }
                 }
-                sb.append(c);
-            }
-            sb.append('\n');
+                if (ak6Var.G == 0) {
+                    zj6Var.s();
+                    return;
+                }
+                return;
+            case 1:
+                zj6Var.postDelayed(new pj6(zj6Var, (byte) 2), 200L);
+                return;
+            case 2:
+                zj6Var.h(null);
+                return;
+            case 3:
+                zj6Var.t(true);
+                return;
+            default:
+                zj6Var.h0.L1(zj6Var.b);
+                return;
         }
-        return sb.toString();
     }
 }

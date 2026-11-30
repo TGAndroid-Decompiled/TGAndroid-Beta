@@ -1,103 +1,99 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.Components.Crop.CropAreaView;
-import org.telegram.ui.PhotoViewer;
-public final class wb8 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final PhotoViewer b;
+import android.graphics.Bitmap;
+import android.graphics.PointF;
+public final class wb8 {
+    public final float a;
+    public final float b;
+    public final PointF c;
+    public final PointF d;
+    public final float e;
+    public final PointF f;
+    public final PointF g;
 
-    public wb8(PhotoViewer photoViewer, byte b) {
-        this.a = b;
-        this.b = photoViewer;
+    public wb8(t84 t84Var, Bitmap bitmap, jqa jqaVar, boolean z) {
+        float degrees;
+        PointF pointF = null;
+        PointF pointF2 = null;
+        PointF pointF3 = null;
+        PointF pointF4 = null;
+        for (g16 g16Var : t84Var.b) {
+            PointF pointF5 = g16Var.a;
+            int i = g16Var.b;
+            if (i != 4) {
+                if (i != 5) {
+                    if (i != 10) {
+                        if (i == 11) {
+                            pointF4 = b(pointF5, bitmap, jqaVar, z);
+                        }
+                    } else {
+                        pointF2 = b(pointF5, bitmap, jqaVar, z);
+                    }
+                } else {
+                    pointF3 = b(pointF5, bitmap, jqaVar, z);
+                }
+            } else {
+                pointF = b(pointF5, bitmap, jqaVar, z);
+            }
+        }
+        if (pointF != null && pointF2 != null) {
+            if (pointF.x < pointF2.x) {
+                PointF pointF6 = pointF2;
+                pointF2 = pointF;
+                pointF = pointF6;
+            }
+            PointF pointF7 = new PointF((pointF2.x * 0.5f) + (pointF.x * 0.5f), (pointF2.y * 0.5f) + (pointF.y * 0.5f));
+            this.d = pointF7;
+            float hypot = (float) Math.hypot(pointF2.x - pointF.x, pointF2.y - pointF.y);
+            this.e = hypot;
+            this.b = (float) Math.toDegrees(Math.atan2(pointF2.y - pointF.y, pointF2.x - pointF.x) + 3.141592653589793d);
+            this.a = 2.35f * hypot;
+            float f = hypot * 0.8f;
+            float f2 = pointF7.x;
+            double radians = (float) Math.toRadians(degrees - 90.0f);
+            this.c = new PointF((((float) Math.cos(radians)) * f) + f2, (f * ((float) Math.sin(radians))) + pointF7.y);
+        }
+        if (pointF3 != null && pointF4 != null) {
+            if (pointF3.x < pointF4.x) {
+                PointF pointF8 = pointF4;
+                pointF4 = pointF3;
+                pointF3 = pointF8;
+            }
+            PointF pointF9 = new PointF((pointF4.x * 0.5f) + (pointF3.x * 0.5f), (pointF4.y * 0.5f) + (pointF3.y * 0.5f));
+            this.f = pointF9;
+            float f3 = this.e * 0.7f;
+            float f4 = pointF9.x;
+            double radians2 = (float) Math.toRadians(this.b + 90.0f);
+            this.g = new PointF((((float) Math.cos(radians2)) * f3) + f4, (f3 * ((float) Math.sin(radians2))) + pointF9.y);
+        }
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.d9;
-                photoViewer.i3.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 1:
-                Drawable[] drawableArr2 = PhotoViewer.d9;
-                CropAreaView cropAreaView = photoViewer.D1.b.a;
-                float S1 = gl.S1(photoViewer.Z5, photoViewer.d6, photoViewer.k6);
-                float S12 = gl.S1(photoViewer.W5, photoViewer.b6, photoViewer.k6);
-                float S13 = gl.S1(photoViewer.X5, photoViewer.c6, photoViewer.k6);
-                cropAreaView.o0 = 0.0f;
-                cropAreaView.p0 = S1;
-                cropAreaView.q0 = S12;
-                cropAreaView.r0 = S13;
-                cropAreaView.invalidate();
-                return;
-            case 2:
-                Drawable[] drawableArr3 = PhotoViewer.d9;
-                photoViewer.M1.v0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 3:
-                Drawable[] drawableArr4 = PhotoViewer.d9;
-                photoViewer.M1.setOffsetTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 4:
-                Drawable[] drawableArr5 = PhotoViewer.d9;
-                photoViewer.D2();
-                return;
-            case 5:
-                Drawable[] drawableArr6 = PhotoViewer.d9;
-                photoViewer.l6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
-            case 6:
-                Drawable[] drawableArr7 = PhotoViewer.d9;
-                he8 he8Var = photoViewer.M1;
-                if (he8Var != null) {
-                    he8Var.N0.invalidate();
-                    return;
-                }
-                return;
-            case 7:
-                Drawable[] drawableArr8 = PhotoViewer.d9;
-                photoViewer.M1.v0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 8:
-                Drawable[] drawableArr9 = PhotoViewer.d9;
-                photoViewer.M1.setOffsetTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 9:
-                Drawable[] drawableArr10 = PhotoViewer.d9;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer.Y5 = floatValue;
-                he8 he8Var2 = photoViewer.M1;
-                if (he8Var2 != null && Math.abs(floatValue - he8Var2.H1) > 0.1f) {
-                    he8Var2.H1 = floatValue;
-                    he8Var2.x0(he8Var2.s0, he8Var2.t0, he8Var2.u0, he8Var2.x0, he8Var2.y0);
-                }
-                photoViewer.f0.invalidate();
-                return;
-            case 10:
-                Drawable[] drawableArr11 = PhotoViewer.d9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer.H0();
-                return;
-            case 11:
-                Drawable[] drawableArr12 = PhotoViewer.d9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
-            case 12:
-                Drawable[] drawableArr13 = PhotoViewer.d9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
-            case 13:
-                Drawable[] drawableArr14 = PhotoViewer.d9;
-                photoViewer.X0[0].e(1, ((Float) valueAnimator.getAnimatedValue()).floatValue(), false);
-                return;
-            default:
-                Drawable[] drawableArr15 = PhotoViewer.d9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
+    public static PointF b(PointF pointF, Bitmap bitmap, jqa jqaVar, boolean z) {
+        float width;
+        int height;
+        if (z) {
+            width = bitmap.getHeight();
+            height = bitmap.getWidth();
+        } else {
+            width = bitmap.getWidth();
+            height = bitmap.getHeight();
         }
+        return new PointF((jqaVar.a * pointF.x) / width, (jqaVar.b * pointF.y) / height);
+    }
+
+    public final PointF a(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        return null;
+                    }
+                    return this.g;
+                }
+                return this.f;
+            }
+            return this.d;
+        }
+        return this.c;
     }
 }

@@ -1,28 +1,20 @@
 package defpackage;
-public final class d4f {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final xmf e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
+public final class d4f implements cu7 {
+    public static final d4f a = new Object();
+    public static final ub4 b = new ub4("inferenceCommonLogEvent", b00.n(irb.q(mrd.class, new hpd(1))));
+    public static final ub4 c = new ub4("imageInfo", b00.n(irb.q(mrd.class, new hpd(2))));
+    public static final ub4 d = new ub4("subjectSegmenterOptions", b00.n(irb.q(mrd.class, new hpd(3))));
+    public static final ub4 e = new ub4("subjectInfos", b00.n(irb.q(mrd.class, new hpd(4))));
+    public static final ub4 f = new ub4("qualityScores", b00.n(irb.q(mrd.class, new hpd(5))));
 
-    public d4f(d0f d0fVar) {
-        this.a = d0fVar.a;
-        this.b = d0fVar.b;
-        this.c = d0fVar.c;
-        this.d = d0fVar.d;
-        this.e = (xmf) d0fVar.k;
-        this.f = d0fVar.e;
-        this.g = d0fVar.f;
-        this.h = d0fVar.g;
-        this.i = d0fVar.h;
-        this.j = d0fVar.i;
-        this.k = d0fVar.j;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        okf okfVar = (okf) obj;
+        du7 du7Var = (du7) obj2;
+        du7Var.a(b, okfVar.a);
+        du7Var.a(c, okfVar.b);
+        du7Var.a(d, okfVar.c);
+        du7Var.a(e, okfVar.d);
+        du7Var.a(f, okfVar.e);
     }
 }

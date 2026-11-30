@@ -1,229 +1,197 @@
 package defpackage;
 
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.Canvas;
-import android.text.SpannableString;
-import android.text.TextUtils;
-import android.text.method.LinkMovementMethod;
-import android.text.style.AbsoluteSizeSpan;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashSet;
-public class xnb extends FrameLayout implements hqb {
-    public final ve1 a;
-    public final p76 b;
-    public int c;
-    public Integer d;
-    public int e;
-    public int f;
-    public int h;
-    public boolean n;
-    public CharSequence r;
-    public final kqb s;
-    public int w;
+import android.os.Handler;
+import java.nio.ByteBuffer;
+public final class xnb extends ef0 {
+    public final bq9 i;
 
-    public xnb(int i, kqb kqbVar, Context context) {
-        super(context);
-        int i2;
-        this.c = pqb.J6;
-        this.e = 10;
-        this.f = 17;
-        this.s = kqbVar;
-        p76 p76Var = new p76(this);
-        this.b = p76Var;
-        ve1 ve1Var = new ve1(this, context, p76Var, kqbVar);
-        this.a = ve1Var;
-        ve1Var.setTextSize(1, 14.0f);
-        if (sc6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        ve1Var.setGravity(i2);
-        ve1Var.setPadding(0, gl.M(10.0f), 0, gl.M(17.0f));
-        ve1Var.setMovementMethod(LinkMovementMethod.getInstance());
-        int i3 = pqb.B6;
-        nrb.X(ve1Var, i3, kqbVar);
-        int v0 = pqb.v0(i3, kqbVar);
-        this.w = v0;
-        ve1Var.setEmojiColor(v0);
-        nrb.G(ve1Var, this.c, kqbVar);
-        ve1Var.setImportantForAccessibility(2);
-        float f = i;
-        addView(ve1Var, que.d(-1, -2.0f, (sc6.a0 ? 5 : 3) | 48, f, 0.0f, f, 0.0f));
-        this.n = sc6.a0;
-        setWillNotDraw(false);
+    public xnb(bq9 bq9Var) {
+        this.i = bq9Var;
     }
 
-    public final void c(ArrayList arrayList, boolean z) {
-        float f = 0.5f;
-        ve1 ve1Var = this.a;
-        if (arrayList != null) {
-            if (z) {
-                f = 1.0f;
-            }
-            arrayList.add(ObjectAnimator.ofFloat(ve1Var, View.ALPHA, f));
+    @Override
+    public final void d(ByteBuffer byteBuffer) {
+        float f;
+        float f2;
+        float[] fArr;
+        int remaining = byteBuffer.remaining();
+        if (remaining == 0) {
             return;
         }
-        if (z) {
-            f = 1.0f;
-        }
-        ve1Var.setAlpha(f);
-    }
-
-    public int getFixedSize() {
-        return this.h;
-    }
-
-    public CharSequence getText() {
-        return this.a.getText();
-    }
-
-    public s76 getTextView() {
-        return this.a;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        p76 p76Var = this.b;
-        if (p76Var != null) {
-            canvas.save();
-            ve1 ve1Var = this.a;
-            canvas.translate(ve1Var.getLeft(), ve1Var.getTop());
-            if (p76Var.g(canvas)) {
-                invalidate();
-            }
-            canvas.restore();
-        }
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName(TextView.class.getName());
-        accessibilityNodeInfo.setText(this.r);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3 = this.h;
-        if (i3 == -1) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), 1073741824);
-        } else if (i3 != 0) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(this.h), 1073741824));
-        } else {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), 0);
-        }
-    }
-
-    public void setBottomPadding(int i) {
-        this.f = i;
-    }
-
-    public void setFixedSize(int i) {
-        this.h = i;
-    }
-
-    public void setLinkTextColorKey(int i) {
-        this.c = i;
-    }
-
-    public void setLinkTextRippleColor(Integer num) {
-        this.d = num;
-    }
-
-    public void setText(CharSequence charSequence) {
-        if (!TextUtils.equals(charSequence, this.r)) {
-            this.r = charSequence;
-            ve1 ve1Var = this.a;
-            if (charSequence == null) {
-                ve1Var.setPadding(0, gl.M(2.0f), 0, 0);
-            } else {
-                ve1Var.setPadding(0, gl.M(this.e), 0, gl.M(this.f));
-            }
-            SpannableString spannableString = null;
-            if (charSequence != null) {
-                int length = charSequence.length();
-                for (int i = 0; i < length - 1; i++) {
-                    if (charSequence.charAt(i) == '\n') {
-                        int i2 = i + 1;
-                        if (charSequence.charAt(i2) == '\n') {
-                            if (spannableString == null) {
-                                spannableString = new SpannableString(charSequence);
+        String str = egc.a;
+        ByteBuffer order = byteBuffer.asReadOnlyBuffer().order(byteBuffer.order());
+        bq9 bq9Var = this.i;
+        float[] fArr2 = (float[]) bq9Var.d;
+        fq4 fq4Var = (fq4) bq9Var.c;
+        ByteBuffer byteBuffer2 = (ByteBuffer) bq9Var.e;
+        jjc jjcVar = (jjc) bq9Var.f;
+        djc djcVar = jjcVar.L;
+        Handler handler = jjcVar.b0;
+        if (djcVar != null) {
+            if (order != p20.a && jjcVar.J) {
+                if (djcVar.l()) {
+                    int limit = order.limit();
+                    int i = 0;
+                    if (limit > 8192) {
+                        handler.removeCallbacksAndMessages(null);
+                        jjcVar.L.y(false, null);
+                    } else {
+                        byteBuffer2.put(order);
+                        int i2 = bq9Var.a + limit;
+                        bq9Var.a = i2;
+                        if (i2 >= 1024) {
+                            byteBuffer2.position(0);
+                            for (int i3 = 0; i3 < 1024; i3++) {
+                                fArr2[i3] = byteBuffer2.getShort() / 32768.0f;
                             }
-                            spannableString.setSpan(new AbsoluteSizeSpan(10, true), i2, i + 2, 33);
+                            byteBuffer2.rewind();
+                            bq9Var.a = 0;
+                            float f3 = 0.0f;
+                            if (fArr2.length != 1024) {
+                                f = 0.0f;
+                                f2 = 1.0f;
+                            } else {
+                                for (int i4 = 0; i4 < 1024; i4++) {
+                                    fq4Var.a[i4] = fArr2[((int[]) fq4Var.h)[i4]];
+                                    ((float[]) fq4Var.c)[i4] = 0.0f;
+                                }
+                                int i5 = 1;
+                                while (i5 < fq4Var.a.length) {
+                                    float f4 = ((float[]) fq4Var.g)[i5];
+                                    float f5 = ((float[]) fq4Var.f)[i5];
+                                    float f6 = f3;
+                                    int i6 = i;
+                                    float f7 = 1.0f;
+                                    while (i6 < i5) {
+                                        float f8 = f3;
+                                        int i7 = i6;
+                                        while (true) {
+                                            float[] fArr3 = fq4Var.a;
+                                            if (i7 < fArr3.length) {
+                                                int i8 = i7 + i5;
+                                                float f9 = fArr3[i8];
+                                                float[] fArr4 = (float[]) fq4Var.c;
+                                                float f10 = fArr4[i8];
+                                                float f11 = (f7 * f9) - (f6 * f10);
+                                                float f12 = (f9 * f6) + (f10 * f7);
+                                                fArr3[i8] = fArr3[i7] - f11;
+                                                fArr4[i8] = fArr4[i7] - f12;
+                                                fArr3[i7] = fArr3[i7] + f11;
+                                                fArr4[i7] = fArr4[i7] + f12;
+                                                i7 += i5 << 1;
+                                            }
+                                        }
+                                        f6 = (f6 * f4) + (f7 * f5);
+                                        i6++;
+                                        f7 = (f7 * f4) - (f6 * f5);
+                                        f3 = f8;
+                                    }
+                                    i5 <<= 1;
+                                    i = 0;
+                                }
+                                f = f3;
+                                f2 = 1.0f;
+                                int i9 = 0;
+                                while (true) {
+                                    fArr = (float[]) fq4Var.d;
+                                    if (i9 >= fArr.length) {
+                                        break;
+                                    }
+                                    float f13 = fq4Var.a[i9];
+                                    float f14 = ((float[]) fq4Var.c)[i9];
+                                    fArr[i9] = (float) Math.sqrt((f14 * f14) + (f13 * f13));
+                                    i9++;
+                                }
+                                if (fq4Var.b == 1) {
+                                    int length = fArr.length / ((float[]) fq4Var.e).length;
+                                    for (int i10 = 0; i10 < ((float[]) fq4Var.e).length; i10++) {
+                                        float f15 = f;
+                                        int i11 = 0;
+                                        while (i11 < length) {
+                                            int i12 = (i10 * length) + i11;
+                                            float[] fArr5 = (float[]) fq4Var.d;
+                                            if (i12 < fArr5.length) {
+                                                f15 += fArr5[i12];
+                                                i11++;
+                                            }
+                                        }
+                                        ((float[]) fq4Var.e)[i10] = f15 / (i11 + 1);
+                                    }
+                                }
+                            }
+                            float f16 = f;
+                            for (int i13 = 0; i13 < 1024; i13++) {
+                                float f17 = fq4Var.a[i13];
+                                float f18 = ((float[]) fq4Var.c)[i13];
+                                float sqrt = ((float) Math.sqrt((f18 * f18) + (f17 * f17))) / 30.0f;
+                                if (sqrt > f2) {
+                                    sqrt = f2;
+                                } else if (sqrt < f) {
+                                    sqrt = f;
+                                }
+                                f16 += sqrt * sqrt;
+                            }
+                            float sqrt2 = (float) Math.sqrt(f16 / 1024.0f);
+                            float[] fArr6 = new float[7];
+                            fArr6[6] = sqrt2;
+                            int i14 = 0;
+                            if (sqrt2 < 0.4f) {
+                                while (i14 < 7) {
+                                    fArr6[i14] = f;
+                                    i14++;
+                                }
+                            } else {
+                                while (i14 < 6) {
+                                    int i15 = 170 * i14;
+                                    float f19 = fq4Var.a[i15];
+                                    float f20 = ((float[]) fq4Var.c)[i15];
+                                    float sqrt3 = (float) (Math.sqrt((f20 * f20) + (f19 * f19)) / 30.0d);
+                                    fArr6[i14] = sqrt3;
+                                    if (sqrt3 > f2) {
+                                        fArr6[i14] = f2;
+                                    } else if (sqrt3 < f) {
+                                        fArr6[i14] = f;
+                                    }
+                                    i14++;
+                                }
+                            }
+                            if (System.currentTimeMillis() - bq9Var.b >= 64) {
+                                bq9Var.b = System.currentTimeMillis();
+                                handler.postDelayed(new sac(bq9Var, fArr6, (byte) 19), 130L);
+                            }
                         }
                     }
                 }
+            } else {
+                handler.postDelayed(new y1c(bq9Var, (byte) 20), 80L);
             }
-            if (spannableString != null) {
-                charSequence = spannableString;
-            }
-            ve1Var.setText(charSequence);
         }
-    }
-
-    public void setTextColor(int i) {
-        ve1 ve1Var = this.a;
-        ColorStateList linkTextColors = ve1Var.getLinkTextColors();
-        mrb mrbVar = nrb.a;
-        ve1Var.setTag(2131296711, null);
-        nrb.G(ve1Var, this.c, this.s);
-        if (linkTextColors != null) {
-            ve1Var.setLinkTextColor(linkTextColors);
-        }
-        ve1Var.setTextColor(i);
-    }
-
-    public void setTextColorByKey(int i) {
-        kqb kqbVar = this.s;
-        ve1 ve1Var = this.a;
-        nrb.X(ve1Var, i, kqbVar);
-        ve1Var.setTag(Integer.valueOf(i));
-    }
-
-    public void setTextGravity(int i) {
-        this.a.setGravity(i);
-    }
-
-    public void setTopPadding(int i) {
-        this.e = i;
-    }
-
-    public void updateColors() {
-        try {
-            int v0 = pqb.v0(pqb.B6, this.s);
-            ve1 ve1Var = this.a;
-            if (ve1Var != null && v0 != this.w) {
-                this.w = v0;
-                ve1Var.setEmojiColor(v0);
-            }
-        } catch (Exception e) {
-            yc4.g(e, true);
-        }
-    }
-
-    public void a() {
-    }
-
-    public void b() {
+        l(remaining).put(byteBuffer).flip();
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void i() {
+        m();
     }
 
-    public xnb(Context context, kqb kqbVar) {
-        this(24, kqbVar, context);
+    @Override
+    public final void j() {
+        m();
     }
 
-    public xnb(Context context) {
-        this(24, null, context);
+    @Override
+    public final void k() {
+        m();
+    }
+
+    public final void m() {
+        if (isActive()) {
+            int i = this.b.a;
+        }
+    }
+
+    @Override
+    public final l20 h(l20 l20Var) {
+        return l20Var;
     }
 }

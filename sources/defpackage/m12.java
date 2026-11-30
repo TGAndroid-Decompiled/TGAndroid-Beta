@@ -12,26 +12,26 @@ public final class m12 extends n12 {
         setWillNotDraw(false);
         setFocusable(true);
         int i = s12.G4;
-        kqb kqbVar = s12Var.J0;
-        r05 r05Var = new r05(context);
-        r05Var.d = kqbVar;
-        r05Var.R = true;
-        TextView textView = r05Var.a;
+        trb trbVar = s12Var.J0;
+        m15 m15Var = new m15(context);
+        m15Var.d = trbVar;
+        m15Var.R = true;
+        TextView textView = m15Var.a;
         textView.setTextSize(1, 11.0f);
-        textView.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
-        r05Var.b(false);
-        r05Var.b.setLayoutParams(que.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
-        r05Var.x = pqb.v0(pqb.Tl, kqbVar);
-        r05Var.s = pqb.v0(pqb.Rl, kqbVar);
-        r05Var.w = pqb.v0(pqb.Sl, kqbVar);
-        r05Var.a();
-        this.a = r05Var;
-        addView(r05Var, que.c(-1.0f, -1));
+        textView.setPadding(hl.M(8.0f), 0, hl.M(8.0f), 0);
+        m15Var.b(false);
+        m15Var.b.setLayoutParams(rwe.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        m15Var.x = xrb.v0(xrb.Tl, trbVar);
+        m15Var.s = xrb.v0(xrb.Rl, trbVar);
+        m15Var.w = xrb.v0(xrb.Sl, trbVar);
+        m15Var.a();
+        this.a = m15Var;
+        addView(m15Var, rwe.c(-1.0f, -1));
     }
 
-    public final void a(int i, String str, q05 q05Var) {
+    public final void a(int i, String str, l15 l15Var) {
         this.a.setText(str);
-        this.a.setTabAnimation(q05Var);
+        this.a.setTabAnimation(l15Var);
         this.b = i;
     }
 

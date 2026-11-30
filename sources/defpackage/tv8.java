@@ -1,78 +1,56 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-public final class tv8 extends Drawable {
-    public final byte a;
-    public final ShapeDrawable b;
-    public final Rect c;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+public final class tv8 {
+    public final String a;
+    public final Runnable b;
+    public final String c;
+    public final String[] d;
+    public final int e;
+    public final short f;
+    public int g;
+    public String h;
 
-    public tv8(sia siaVar) {
-        this.a = (byte) 1;
-        int M = gl.M(16.0f);
-        int M2 = gl.M(16.0f);
-        int i = pqb.d6;
-        kqb kqbVar = siaVar.c;
-        this.b = pqb.c0(M, M2, pqb.v(pqb.v0(i, kqbVar), pqb.p1(0.04f, pqb.v0(pqb.G6, kqbVar))));
-        this.c = new Rect();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        ShapeDrawable shapeDrawable = this.b;
-        Rect rect = this.c;
-        switch (b) {
-            case 0:
-                rect.set(getBounds());
-                rect.inset(gl.M(2.0f), gl.M(8.0f));
-                shapeDrawable.setBounds(rect);
-                shapeDrawable.draw(canvas);
-                return;
-            default:
-                rect.set(getBounds());
-                rect.inset(gl.M(2.0f), gl.M(8.0f));
-                shapeDrawable.setBounds(rect);
-                shapeDrawable.draw(canvas);
-                return;
+    public tv8(int i, String str, String str2, String str3, String str4, int i2, Runnable runnable) {
+        this.f = i;
+        this.a = str;
+        this.c = str2;
+        this.b = runnable;
+        this.e = i2;
+        if (str3 != null) {
+            if (str4 != null) {
+                this.d = new String[]{str3, str4};
+            } else {
+                this.d = new String[]{str3};
+            }
         }
     }
 
-    @Override
-    public final int getOpacity() {
-        byte b = this.a;
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                this.b.setAlpha(i);
-                return;
-            default:
-                this.b.setAlpha(i);
-                return;
+    public final boolean equals(Object obj) {
+        if ((obj instanceof tv8) && this.f == ((tv8) obj).f) {
+            return true;
         }
+        return false;
     }
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
+    public final String toString() {
+        SerializedData serializedData = new SerializedData();
+        serializedData.writeInt32(this.g);
+        serializedData.writeInt32(1);
+        serializedData.writeInt32(this.f);
+        return Utilities.f(serializedData.toByteArray());
     }
 
-    private final void a(ColorFilter colorFilter) {
+    public tv8(int i, String str, String str2, int i2, Runnable runnable) {
+        this(i, str, null, str2, null, i2, runnable);
     }
 
-    private final void b(ColorFilter colorFilter) {
+    public tv8(int i, String str, String str2, String str3, int i2, Runnable runnable) {
+        this(i, str, str2, str3, null, i2, runnable);
     }
 
-    public tv8(pia piaVar) {
-        this.a = (byte) 0;
-        this.b = pqb.c0(gl.M(16.0f), gl.M(16.0f), 0);
-        this.c = new Rect();
+    public tv8(int i, String str, int i2, Runnable runnable) {
+        this(i, str, null, null, null, i2, runnable);
     }
 }

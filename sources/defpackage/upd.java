@@ -1,6 +1,8 @@
 package defpackage;
-public @interface upd {
-    int zza();
+public abstract class upd {
+    public static final int a = 0;
 
-    opd zzb() default opd.a;
+    static {
+        upd.class.getClassLoader();
+    }
 }

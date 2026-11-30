@@ -14,10 +14,10 @@ public final class n81 implements Runnable {
         k91 k91Var = this.b;
         switch (b) {
             case 0:
-                k91Var.j0(false);
+                k91Var.k0(false);
                 return;
             default:
-                k91Var.a0();
+                k91Var.b0();
                 return;
         }
     }

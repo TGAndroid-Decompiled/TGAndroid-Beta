@@ -1,27 +1,13 @@
 package defpackage;
-public final class pgb extends IllegalStateException {
-    public final byte a;
-    public final int b;
+public final class pgb implements pc0 {
+    public final np4 a;
 
-    public pgb(int r3, int r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pgb.<init>(int, int):void");
+    public pgb(np4 np4Var) {
+        this.a = np4Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && pgb.class == obj.getClass()) {
-                pgb pgbVar = (pgb) obj;
-                if (this.a == pgbVar.a && this.b == pgbVar.b) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return ((527 + this.a) * 31) + this.b;
+    @Override
+    public final int getType() {
+        return 1718776947;
     }
 }

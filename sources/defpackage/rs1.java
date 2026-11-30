@@ -9,12 +9,12 @@ public final class rs1 implements Runnable {
     public final Object d;
     public final Object e;
 
-    public rs1(ypa ypaVar, boolean z, int i, ec2 ec2Var) {
+    public rs1(gra graVar, boolean z, int i, fc2 fc2Var) {
         this.a = (byte) 9;
-        this.d = ypaVar;
+        this.d = graVar;
         this.c = z;
         this.b = i;
-        this.e = ec2Var;
+        this.e = fc2Var;
     }
 
     @Override
@@ -22,12 +22,12 @@ public final class rs1 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.rs1.run():void");
     }
 
-    public rs1(ot6 ot6Var, int i, boolean z, gfc gfcVar) {
+    public rs1(qu6 qu6Var, int i, boolean z, ngc ngcVar) {
         this.a = (byte) 7;
-        this.d = ot6Var;
+        this.d = qu6Var;
         this.b = i;
         this.c = z;
-        this.e = gfcVar;
+        this.e = ngcVar;
     }
 
     public rs1(ss1 ss1Var, boolean z, ArrayList arrayList, int i) {

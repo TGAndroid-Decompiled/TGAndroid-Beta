@@ -4,6 +4,6 @@ import android.graphics.Color;
 public final class yk0 extends nx0 {
     public static float m1 = 1.0f;
     public static float n1 = 1.0f;
-    public static float o1 = 1.0f - (Color.alpha(pqb.w0(null, pqb.og, false)) / 255.0f);
-    public jpa l1;
+    public static float o1 = 1.0f - (Color.alpha(xrb.w0(null, xrb.og, false)) / 255.0f);
+    public rqa l1;
 }

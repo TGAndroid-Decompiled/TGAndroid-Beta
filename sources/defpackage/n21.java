@@ -5,7 +5,7 @@ public final class n21 extends r11 {
     public float a;
     public m21 b;
     public de0 c;
-    public hn d;
+    public in d;
     public boolean e;
 
     @Override
@@ -40,7 +40,7 @@ public final class n21 extends r11 {
             if (this.e) {
                 f3 = 0.78f;
             }
-            scaleX.scaleY(f3).setDuration(320L).setInterpolator(t43.h).start();
+            scaleX.scaleY(f3).setDuration(320L).setInterpolator(v43.h).start();
         }
         this.a = f;
         this.b.invalidate();

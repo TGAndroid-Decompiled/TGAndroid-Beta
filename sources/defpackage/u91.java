@@ -4,13 +4,13 @@ import java.io.Serializable;
 import java.lang.annotation.Annotation;
 import java.util.List;
 import java.util.Map;
-public abstract class u91 implements ey5, Serializable {
+public abstract class u91 implements hz5, Serializable {
     public static final Object NO_RECEIVER = t91.a;
     private final boolean isTopLevel;
     private final String name;
     private final Class owner;
     protected final Object receiver;
-    private transient ey5 reflected;
+    private transient hz5 reflected;
     private final String signature;
 
     public u91(Object obj, Class cls, String str, String str2, boolean z) {
@@ -31,18 +31,18 @@ public abstract class u91 implements ey5, Serializable {
         return getReflected().callBy(map);
     }
 
-    public ey5 compute() {
-        ey5 ey5Var = this.reflected;
-        if (ey5Var == null) {
-            ey5 computeReflected = computeReflected();
+    public hz5 compute() {
+        hz5 hz5Var = this.reflected;
+        if (hz5Var == null) {
+            hz5 computeReflected = computeReflected();
             this.reflected = computeReflected;
             return computeReflected;
         }
-        return ey5Var;
+        return hz5Var;
     }
 
-    public ey5 computeReflected() {
-        ab9.a.getClass();
+    public hz5 computeReflected() {
+        hc9.a.getClass();
         return this;
     }
 
@@ -59,16 +59,16 @@ public abstract class u91 implements ey5, Serializable {
         return this.name;
     }
 
-    public fy5 getOwner() {
+    public iz5 getOwner() {
         Class cls = this.owner;
         if (cls == null) {
             return null;
         }
         if (this.isTopLevel) {
-            ab9.a.getClass();
-            return new lw7(cls);
+            hc9.a.getClass();
+            return new sx7(cls);
         }
-        return ab9.a(cls);
+        return hc9.a(cls);
     }
 
     @Override
@@ -76,10 +76,10 @@ public abstract class u91 implements ey5, Serializable {
         return getReflected().getParameters();
     }
 
-    public abstract ey5 getReflected();
+    public abstract hz5 getReflected();
 
     @Override
-    public jy5 getReturnType() {
+    public mz5 getReturnType() {
         getReflected().getReturnType();
         return null;
     }
@@ -94,7 +94,7 @@ public abstract class u91 implements ey5, Serializable {
     }
 
     @Override
-    public ky5 getVisibility() {
+    public nz5 getVisibility() {
         return getReflected().getVisibility();
     }
 

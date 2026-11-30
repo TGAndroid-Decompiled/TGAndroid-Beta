@@ -1,164 +1,282 @@
 package defpackage;
 
-import android.graphics.RecordingCanvas;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-public final class br3 {
-    public final RenderNode a = xk1.k();
-    public final RenderNode[] b;
-    public final RenderNode[] c;
-    public final boolean d;
-    public byte e;
-    public byte f;
-    public float g;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+public final class br3 extends View implements hq7, qrb {
+    public boolean E;
+    public int F;
+    public final Paint a;
+    public final Paint b;
+    public final int c;
+    public final ArrayList d;
+    public float e;
+    public float f;
     public float h;
-    public long i;
-    public final dr3 j;
+    public final ImageReceiver n;
+    public final ImageReceiver r;
+    public final p59 s;
+    public final p59 w;
+    public boolean x;
+    public int y;
 
-    public br3(dr3 dr3Var, String str, int i, boolean z) {
-        this.j = dr3Var;
-        int i2 = i + 1;
-        this.b = new RenderNode[i2];
-        for (int i3 = 0; i3 < i2; i3++) {
-            RenderNode[] renderNodeArr = this.b;
-            xk1.p();
-            renderNodeArr[i3] = xk1.d(str + "_down_" + i);
-        }
-        if (i <= 0 && !z) {
-            this.c = this.b;
-        } else {
-            this.c = new RenderNode[i2];
-            for (int i4 = 0; i4 < i2; i4++) {
-                this.c[i4] = xk1.k();
-            }
-        }
-        this.d = this.c == this.b;
-        this.f = (byte) 1;
-        this.e = (byte) 1;
+    public br3(Context context, int i) {
+        super(context);
+        this.a = new Paint(1);
+        this.b = new Paint(1);
+        this.d = new ArrayList();
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.n = imageReceiver;
+        ImageReceiver imageReceiver2 = new ImageReceiver(this);
+        this.r = imageReceiver2;
+        this.c = i;
+        imageReceiver.y = true;
+        imageReceiver2.y = true;
+        p59 p59Var = new p59(2131624005, hl.M(28.0f), hl.M(28.0f), true, null);
+        this.s = p59Var;
+        p59 p59Var2 = new p59(2131624004, hl.M(28.0f), hl.M(28.0f), true, null);
+        this.w = p59Var2;
+        imageReceiver.g0(p59Var);
+        imageReceiver2.g0(p59Var2);
+        imageReceiver.M(1);
+        p59Var.F(1);
+        p59Var.start();
     }
 
-    public final void a(RenderNode renderNode) {
-        boolean z;
-        RenderNode[] renderNodeArr;
-        boolean z2;
-        int i;
-        int width = renderNode.getWidth();
-        int height = renderNode.getHeight();
-        float f = width;
-        dr3 dr3Var = this.j;
-        int round = Math.round((dr3Var.d * f) / this.e);
-        float f2 = height;
-        byte b = dr3Var.d;
-        int round2 = Math.round((b * f2) / this.f);
-        float f3 = round;
-        float f4 = f3 / f;
-        float f5 = round2;
-        float f6 = f5 / f2;
-        float f7 = b;
-        float f8 = (f * f7) / f3;
-        float f9 = (f2 * f7) / f5;
-        long r = ot6.r(ot6.r(ot6.r(ot6.r(ot6.r(0L, renderNode.getUniqueId()), round), round2), width), height);
-        if (this.a.hasDisplayList() && this.b[0].hasDisplayList()) {
-            z = false;
-        } else {
-            z = true;
-        }
+    public final void a() {
+        ArrayList arrayList;
+        int i = this.c;
+        ArrayList arrayList2 = yq3.q(i).H;
+        HashMap hashMap = new HashMap();
         int i2 = 0;
         while (true) {
-            int length = this.b.length;
-            z2 = this.d;
-            if (i2 >= length) {
+            arrayList = this.d;
+            if (i2 >= arrayList.size()) {
                 break;
             }
-            z |= !renderNodeArr[i2].hasDisplayList();
-            if (!z2) {
-                z |= !this.c[i2].hasDisplayList();
-            }
+            hashMap.put(((ar3) arrayList.get(i2)).c, (ar3) arrayList.get(i2));
+            yq3.q(i).v((wq3) arrayList.get(i2));
             i2++;
         }
-        if (this.i != r || z) {
-            this.i = r;
-            int i3 = 0;
-            this.a.setPosition(0, 0, width, height);
-            this.a.beginRecording(width, height).drawRenderNode(renderNode);
-            this.a.endRecording();
-            this.b[0].setPosition(0, 0, round, round2);
-            RecordingCanvas beginRecording = this.b[0].beginRecording(round, round2);
-            beginRecording.scale(f4, f6);
-            beginRecording.drawRenderNode(this.a);
-            this.b[0].endRecording();
-            int i4 = 0;
-            while (true) {
-                RenderNode[] renderNodeArr2 = this.b;
-                if (i4 < renderNodeArr2.length) {
-                    renderNodeArr2[i4].setPosition(i3, i3, round, round2);
-                    RecordingCanvas beginRecording2 = this.b[i4].beginRecording(round, round2);
-                    if (i4 > 0) {
-                        beginRecording2.drawRenderNode(this.b[i3]);
-                    } else {
-                        beginRecording2.scale(f4, f6);
-                        beginRecording2.drawRenderNode(this.a);
-                    }
-                    this.b[i4].endRecording();
-                    if (z2) {
-                        this.b[i4].setScaleX(f8);
-                        this.b[i4].setScaleY(f9);
-                        this.b[i4].setPivotX(0.0f);
-                        this.b[i4].setPivotY(0.0f);
-                        i = 0;
-                    } else {
-                        i = 0;
-                        this.c[i4].setPosition(0, 0, width, height);
-                        RecordingCanvas beginRecording3 = this.c[i4].beginRecording(width, height);
-                        beginRecording3.scale(f8, f9);
-                        beginRecording3.drawRenderNode(this.b[i4]);
-                        this.c[i4].endRecording();
-                    }
-                    i4++;
-                    i3 = i;
+        arrayList.clear();
+        for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+            String S0 = ((a77) arrayList2.get(i3)).S0();
+            if (zc4.H(i).T(S0)) {
+                ar3 ar3Var = (ar3) hashMap.get(S0);
+                if (ar3Var == null) {
+                    ar3Var = new ar3(this, S0);
+                }
+                yq3.q(i).a(S0, null, ar3Var);
+                arrayList.add(ar3Var);
+            }
+        }
+        if (arrayList.size() == 0 && !this.E) {
+            if (yq3.q(i).J.size() > 0) {
+                this.e = 1.0f;
+                this.f = 1.0f;
+                this.x = true;
+                return;
+            }
+            this.e = 0.0f;
+            this.f = 0.0f;
+            this.x = false;
+        }
+    }
+
+    public final void b() {
+        float f;
+        uh7.a0(this.c);
+        int i = 0;
+        long j = 0;
+        long j2 = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            j += ((ar3) arrayList.get(i)).a;
+            j2 += ((ar3) arrayList.get(i)).b;
+            i++;
+        }
+        float f2 = 1.0f;
+        if (j == 0) {
+            this.e = 1.0f;
+            f = 1.0f;
+        } else {
+            f = ((float) j2) / ((float) j);
+            this.e = f;
+        }
+        if (f > 1.0f) {
+            this.e = 1.0f;
+        } else {
+            f2 = 0.0f;
+            if (f < 0.0f) {
+                this.e = 0.0f;
+            } else {
+                f2 = f;
+            }
+        }
+        this.h = ((f2 - this.f) * 16.0f) / 150.0f;
+        invalidate();
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == lq7.e5) {
+            a();
+            b();
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+        lq7.f(this.c).b(this, lq7.e5);
+        this.n.I();
+        this.r.I();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            int size = arrayList.size();
+            int i2 = this.c;
+            if (i < size) {
+                yq3.q(i2).v((wq3) arrayList.get(i));
+                i++;
+            } else {
+                arrayList.clear();
+                lq7.f(i2).n(this, lq7.e5);
+                this.n.K();
+                this.r.K();
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (getAlpha() != 0.0f) {
+            int i = this.y;
+            int i2 = xrb.v8;
+            int w0 = xrb.w0(null, i2, false);
+            ImageReceiver imageReceiver = this.r;
+            ImageReceiver imageReceiver2 = this.n;
+            Paint paint = this.a;
+            Paint paint2 = this.b;
+            if (i != w0) {
+                this.y = xrb.w0(null, i2, false);
+                paint.setColor(xrb.w0(null, i2, false));
+                paint2.setColor(xrb.w0(null, i2, false));
+                int w02 = xrb.w0(null, i2, false);
+                PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+                imageReceiver2.p1 = new PorterDuffColorFilter(w02, mode);
+                imageReceiver.p1 = new PorterDuffColorFilter(xrb.w0(null, i2, false), mode);
+                paint2.setAlpha(100);
+            }
+            float f = this.f;
+            float f2 = this.e;
+            if (f != f2) {
+                float f3 = this.h;
+                float f4 = f + f3;
+                this.f = f4;
+                if (f3 > 0.0f && f4 > f2) {
+                    this.f = f2;
+                } else if (f3 < 0.0f && f4 < f2) {
+                    this.f = f2;
                 } else {
-                    return;
+                    invalidate();
                 }
             }
-        }
-    }
-
-    public final void b(float f, float f2) {
-        float f3;
-        RenderNode[] renderNodeArr;
-        byte b = this.e;
-        float f4 = 0.0f;
-        if (b >= 2) {
-            f3 = (this.g + f) % b;
-        } else {
-            f3 = 0.0f;
-        }
-        this.g = f3;
-        byte b2 = this.f;
-        if (b2 >= 2) {
-            f4 = (this.h + f2) % b2;
-        }
-        this.h = f4;
-        if (this.j.b) {
-            this.a.setTranslationX(f3);
-            this.a.setTranslationY(this.h);
-            for (RenderNode renderNode : this.c) {
-                renderNode.setTranslationX(-this.g);
-                renderNode.setTranslationY(-this.h);
+            int M = hl.M(8.0f);
+            float M2 = hl.M(1.0f);
+            float M3 = hl.M(16.0f);
+            RectF rectF = hl.P;
+            float measuredHeight = M + (getMeasuredHeight() / 2);
+            float f5 = measuredHeight - M2;
+            float f6 = measuredHeight + M2;
+            rectF.set(M3, f5, getMeasuredWidth() - M3, f6);
+            canvas.drawRoundRect(rectF, M2, M2, paint2);
+            rectF.set(M3, f5, ((getMeasuredWidth() - (2.0f * M3)) * this.f) + M3, f6);
+            canvas.drawRoundRect(rectF, M2, M2, paint);
+            canvas.save();
+            canvas.clipRect(0.0f, 0.0f, getMeasuredWidth(), f5);
+            if (this.e != 1.0f) {
+                this.x = false;
+            }
+            if (this.x) {
+                imageReceiver.h(canvas, null);
+            } else {
+                imageReceiver2.h(canvas, null);
+            }
+            if (this.e == 1.0f && !this.x && this.s.b0 == 0) {
+                p59 p59Var = this.w;
+                p59Var.I(0, false, false);
+                p59Var.start();
+                this.x = true;
+            }
+            canvas.restore();
+            if (getAlpha() != 0.0f) {
+                this.E = true;
             }
         }
     }
 
-    public final void c(float f) {
-        this.b[0].setRenderEffect(RenderEffect.createBlurEffect(dr3.a(f, this.e), dr3.a(f, this.f), Shader.TileMode.CLAMP));
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
+        int M = hl.M(15.0f);
+        float f = M;
+        int i3 = M << 1;
+        this.n.i0(f, f, getMeasuredWidth() - i3, getMeasuredHeight() - i3);
+        this.r.i0(f, f, getMeasuredWidth() - i3, getMeasuredHeight() - i3);
     }
 
-    public final void d(float f, RenderEffect renderEffect) {
-        this.b[0].setRenderEffect(RenderEffect.createChainEffect(RenderEffect.createBlurEffect(dr3.a(f, this.e), dr3.a(f, this.f), Shader.TileMode.CLAMP), renderEffect));
+    @Override
+    public void setAlpha(float f) {
+        if (f == 0.0f) {
+            this.E = false;
+        }
+        super.setAlpha(f);
     }
 
-    public final void e(RenderEffect renderEffect) {
-        this.b[1].setRenderEffect(renderEffect);
+    @Override
+    public void setVisibility(int i) {
+        if (i != 0) {
+            this.E = false;
+        }
+        super.setVisibility(i);
+    }
+
+    @Override
+    public final void updateColors() {
+        p59 p59Var;
+        p59 p59Var2 = this.s;
+        if (p59Var2 != null && (p59Var = this.w) != null) {
+            int w0 = xrb.w0(null, xrb.v8, false);
+            if (w0 != this.F || p59Var2.getColorFilter() == null) {
+                this.F = w0;
+                p59Var2.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
+                p59Var.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC));
+                invalidate();
+            }
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

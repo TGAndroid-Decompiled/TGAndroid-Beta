@@ -7,17 +7,17 @@ import android.text.Layout;
 import android.widget.TextView;
 public final class b91 extends TextView {
     public final Paint a;
-    public final kqb b;
+    public final trb b;
 
-    public b91(Context context, kqb kqbVar) {
+    public b91(Context context, trb trbVar) {
         super(context);
-        this.b = kqbVar;
+        this.b = trbVar;
         this.a = new Paint(1);
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        int p1 = pqb.p1(0.8f, pqb.v0(pqb.z6, this.b));
+        int p1 = xrb.p1(0.8f, xrb.v0(xrb.z6, this.b));
         Paint paint = this.a;
         paint.setColor(p1);
         paint.setStyle(Paint.Style.STROKE);
@@ -29,8 +29,8 @@ public final class b91 extends TextView {
             i = Math.max(i, (int) layout.getLineWidth(i2));
         }
         float f = i / 2.0f;
-        canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - f) - gl.M(8.0f), height, paint);
-        canvas.drawLine((getWidth() / 2.0f) + f + gl.M(8.0f), height, getWidth(), height, paint);
+        canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - f) - hl.M(8.0f), height, paint);
+        canvas.drawLine((getWidth() / 2.0f) + f + hl.M(8.0f), height, getWidth(), height, paint);
         super.dispatchDraw(canvas);
     }
 }

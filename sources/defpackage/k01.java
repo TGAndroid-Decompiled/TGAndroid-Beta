@@ -19,18 +19,18 @@ public final class k01 implements DialogInterface.OnCancelListener {
         int i = this.b;
         switch (b) {
             case 0:
-                ConnectionsManager.getInstance(pdc.t0).cancelRequest(i, true);
+                ConnectionsManager.getInstance(wec.t0).cancelRequest(i, true);
                 return;
             default:
-                sc6 D0 = sc6.D0();
+                xd6 D0 = xd6.D0();
                 if (i != 0) {
                     Iterator it = D0.T.entrySet().iterator();
                     while (it.hasNext()) {
-                        pc6 pc6Var = (pc6) ((Map.Entry) it.next()).getValue();
-                        if (pc6Var.c == i) {
-                            ConnectionsManager.getInstance(pc6Var.d).cancelRequest(i, true);
+                        td6 td6Var = (td6) ((Map.Entry) it.next()).getValue();
+                        if (td6Var.c == i) {
+                            ConnectionsManager.getInstance(td6Var.d).cancelRequest(i, true);
                             it.remove();
-                            pc6Var.a();
+                            td6Var.a();
                             return;
                         }
                     }

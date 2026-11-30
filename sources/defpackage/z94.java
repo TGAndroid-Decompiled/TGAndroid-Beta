@@ -1,192 +1,21 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class z94 extends TextView implements hqb {
-    public tl a;
-    public final Paint b;
-    private final Path c;
-    public final RectF d;
-    public ValueAnimator e;
+public final class z94 {
     public float f;
-    public float h;
+    public float g;
+    public float i;
+    public float j;
+    public float k;
+    public float l;
+    public float m;
     public float n;
-    public boolean r;
-    public int s;
-    public final aa4 w;
-
-    public z94(aa4 aa4Var, Context context) {
-        super(context);
-        this.w = aa4Var;
-        this.b = new Paint(1);
-        this.c = new Path();
-        this.d = new RectF();
-        this.h = -1.0f;
-        int M = gl.M(14.0f);
-        int p1 = pqb.p1(0.25f, pqb.v0(pqb.n6, aa4Var.a));
-        setForeground(pqb.i0(M, M, M, M, 0, p1, p1));
-    }
-
-    public final void a(boolean z, boolean z2) {
-        if (z2 && isSelected() == z) {
-            return;
-        }
-        setSelected(z);
-        ValueAnimator valueAnimator = this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        float f = 0.0f;
-        if (!z2) {
-            if (z) {
-                f = 1.0f;
-            }
-            this.f = f;
-            b();
-            invalidate();
-            return;
-        }
-        float f2 = this.f;
-        if (z) {
-            f = 1.0f;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-        this.e = ofFloat;
-        ofFloat.setDuration(280L);
-        this.e.setInterpolator(t43.h);
-        this.e.addUpdateListener(new dz1(this, (byte) 26));
-        this.e.start();
-    }
-
-    public final void b() {
-        this.r = true;
-        int i = pqb.n6;
-        kqb kqbVar = this.w.a;
-        int f = en2.f(this.f, pqb.v0(i, kqbVar), pqb.v0(pqb.Ji, kqbVar));
-        if (getCurrentTextColor() != f) {
-            setTextColor(f);
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        tl tlVar = this.a;
-        if (tlVar != null) {
-            tlVar.a();
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        float f;
-        ValueAnimator valueAnimator = this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        if (isSelected()) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        this.f = f;
-        b();
-        tl tlVar = this.a;
-        if (tlVar != null) {
-            tlVar.b();
-        }
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        int i = pqb.n6;
-        kqb kqbVar = this.w.a;
-        int v0 = pqb.v0(i, kqbVar);
-        RectF rectF = this.d;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        this.c.rewind();
-        Path.Direction direction = Path.Direction.CW;
-        this.c.addRoundRect(rectF, gl.M(14.0f), gl.M(14.0f), direction);
-        canvas.save();
-        canvas.clipPath(this.c);
-        int p1 = pqb.p1(0.1f, v0);
-        Paint paint = this.b;
-        paint.setColor(p1);
-        canvas.drawRect(rectF, paint);
-        if (this.f > 0.0f) {
-            float f2 = this.h;
-            if (f2 < 0.0f) {
-                f2 = getWidth() / 2.0f;
-            }
-            if (this.h < 0.0f) {
-                f = getHeight() / 2.0f;
-            } else {
-                f = this.n;
-            }
-            this.c.rewind();
-            this.c.addCircle(f2, f, ((float) Math.hypot(Math.max(f2, getWidth() - f2), Math.max(f, getHeight() - f))) * this.f, direction);
-            canvas.clipPath(this.c);
-            paint.setColor(pqb.v0(pqb.Fi, kqbVar));
-            canvas.drawRect(rectF, paint);
-        }
-        canvas.restore();
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.CheckBox");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(isSelected());
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getActionMasked() == 0) {
-            this.h = motionEvent.getX();
-            this.n = motionEvent.getY();
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            if (this.r) {
-                b();
-            }
-            int p1 = pqb.p1(0.25f, pqb.v0(pqb.n6, this.w.a));
-            if (p1 != this.s) {
-                this.s = p1;
-                pqb.F1(getForeground(), p1, true);
-            }
-            invalidate();
-        } catch (Exception e) {
-            yc4.g(e, true);
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.a && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-    }
+    public float o;
+    public int p;
+    public final RectF a = new RectF();
+    public final RectF b = new RectF();
+    public final RectF c = new RectF();
+    public final RectF d = new RectF();
+    public RectF[] e = new RectF[0];
+    public float h = 1.0f;
 }

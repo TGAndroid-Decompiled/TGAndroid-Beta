@@ -1,61 +1,21 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.view.View;
-public final class alc implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final mlc b;
-
-    public alc(mlc mlcVar, byte b) {
-        this.a = b;
-        this.b = mlcVar;
+import android.view.WindowInsets;
+public abstract class alc {
+    public static a7d a(View view) {
+        WindowInsets rootWindowInsets = view.getRootWindowInsets();
+        if (rootWindowInsets == null) {
+            return null;
+        }
+        a7d h = a7d.h(null, rootWindowInsets);
+        x6d x6dVar = h.a;
+        x6dVar.r(h);
+        x6dVar.d(view.getRootView());
+        return h;
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        mlc mlcVar = this.b;
-        switch (b) {
-            case 0:
-                mlcVar.getClass();
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                View[] viewArr = mlcVar.e;
-                View view = viewArr[1];
-                if (view != null) {
-                    if (mlcVar.E) {
-                        mlcVar.G(view, (1.0f - floatValue) * viewArr[0].getMeasuredWidth());
-                        View view2 = viewArr[0];
-                        mlcVar.G(view2, (-view2.getMeasuredWidth()) * floatValue);
-                    } else {
-                        mlcVar.G(view, (1.0f - floatValue) * (-viewArr[0].getMeasuredWidth()));
-                        View view3 = viewArr[0];
-                        mlcVar.G(view3, view3.getMeasuredWidth() * floatValue);
-                    }
-                    mlcVar.c = floatValue;
-                    mlcVar.y(true);
-                    clc clcVar = mlcVar.N;
-                    if (clcVar != null) {
-                        clcVar.w.invalidate();
-                        mlcVar.N.w.k1();
-                        mlcVar.N.invalidate();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                mlcVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
-            case 2:
-                mlcVar.O.onAnimationUpdate(valueAnimator);
-                mlcVar.N.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mlcVar.N.w.k1();
-                mlcVar.N.invalidate();
-                return;
-            default:
-                mlcVar.getClass();
-                mlcVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
-        }
+    public static void b(View view, int i, int i2) {
+        view.setScrollIndicators(i, i2);
     }
 }

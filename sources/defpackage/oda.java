@@ -1,34 +1,51 @@
 package defpackage;
+
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.os.Build;
 public final class oda {
-    public final nea a;
-    public final nea b;
+    public static final oda a = new Object();
+    public static final bj4 b;
 
-    public oda(nea neaVar, nea neaVar2) {
-        neaVar.getClass();
-        neaVar2.getClass();
-        this.a = neaVar;
-        this.b = neaVar2;
+    static {
+        zy5 zy5Var = new zy5();
+        zy5Var.a(nda.class, u70.a);
+        zy5Var.a(tda.class, v70.a);
+        zy5Var.a(f73.class, s70.a);
+        zy5Var.a(sr.class, r70.a);
+        zy5Var.a(yj.class, q70.a);
+        zy5Var.a(as8.class, t70.a);
+        zy5Var.d = true;
+        b = new bj4(zy5Var, (byte) 10);
     }
 
-    public final double a() {
-        Double d = this.a.d();
-        if (d != null) {
-            double doubleValue = d.doubleValue();
-            if (0.0d <= doubleValue && doubleValue <= 1.0d) {
-                return doubleValue;
-            }
+    public static sr a(mj4 mj4Var) {
+        String valueOf;
+        mj4Var.a();
+        Context context = mj4Var.a;
+        context.getClass();
+        String packageName = context.getPackageName();
+        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
+        if (Build.VERSION.SDK_INT >= 28) {
+            valueOf = String.valueOf(packageInfo.getLongVersionCode());
+        } else {
+            valueOf = String.valueOf(packageInfo.versionCode);
         }
-        Double d2 = this.b.d();
-        if (d2 != null) {
-            double doubleValue2 = d2.doubleValue();
-            if (0.0d <= doubleValue2 && doubleValue2 <= 1.0d) {
-                return doubleValue2;
-            }
+        String str = valueOf;
+        mj4Var.a();
+        String str2 = mj4Var.c.b;
+        str2.getClass();
+        Build.MODEL.getClass();
+        Build.VERSION.RELEASE.getClass();
+        packageName.getClass();
+        String str3 = packageInfo.versionName;
+        if (str3 == null) {
+            str3 = str;
         }
-        return 1.0d;
-    }
-
-    public final java.lang.Object b(defpackage.jx2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oda.b(jx2):java.lang.Object");
+        Build.MANUFACTURER.getClass();
+        mj4Var.a();
+        as8 f = t4.f(context);
+        mj4Var.a();
+        return new sr(str2, new yj(packageName, str3, str, f, t4.c(context)));
     }
 }

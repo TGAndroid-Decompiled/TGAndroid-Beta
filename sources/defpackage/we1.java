@@ -8,7 +8,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 public final class we1 extends FrameLayout {
     public static final int f = 0;
-    public final s76 a;
+    public final v86 a;
     public final ve1 b;
     public Integer c;
     public ValueAnimator d;
@@ -19,49 +19,49 @@ public final class we1 extends FrameLayout {
         int i;
         this.e = xe1Var;
         xe1Var.G = this;
-        setPadding(gl.M(18.0f), gl.M(10.0f), gl.M(18.0f), gl.M(17.0f));
+        setPadding(hl.M(18.0f), hl.M(10.0f), hl.M(18.0f), hl.M(17.0f));
         setClipChildren(false);
-        s76 s76Var = new s76(activity, null);
-        this.a = s76Var;
-        s76Var.setTextSize(1, 15.0f);
-        int i2 = pqb.F6;
-        nrb.X(s76Var, i2, null);
-        if (sc6.a0) {
+        v86 v86Var = new v86(activity, null);
+        this.a = v86Var;
+        v86Var.setTextSize(1, 15.0f);
+        int i2 = xrb.F6;
+        vsb.X(v86Var, i2, null);
+        if (xd6.a0) {
             i = 5;
         } else {
             i = 3;
         }
-        s76Var.setGravity(i);
-        int i3 = pqb.J6;
-        nrb.G(s76Var, i3, null);
-        int i4 = pqb.K6;
-        nrb.C(s76Var, i4, null);
-        s76Var.setPadding(gl.M(3.0f), 0, gl.M(3.0f), 0);
+        v86Var.setGravity(i);
+        int i3 = xrb.J6;
+        vsb.G(v86Var, i3, null);
+        int i4 = xrb.K6;
+        vsb.C(v86Var, i4, null);
+        v86Var.setPadding(hl.M(3.0f), 0, hl.M(3.0f), 0);
         ve1 ve1Var = new ve1((byte) 0, activity, this);
         xe1Var.H = ve1Var;
         this.b = ve1Var;
         ve1Var.setTextSize(1, 15.0f);
-        nrb.X(ve1Var, i2, null);
-        ve1Var.setGravity(sc6.a0 ? 5 : 3);
-        nrb.G(ve1Var, i3, null);
-        nrb.C(ve1Var, i4, null);
-        ve1Var.setPadding(gl.M(3.0f), 0, gl.M(3.0f), 0);
-        addView(s76Var, que.e(-1, -2, 48));
-        addView(ve1Var, que.e(-1, -2, 48));
+        vsb.X(ve1Var, i2, null);
+        ve1Var.setGravity(xd6.a0 ? 5 : 3);
+        vsb.G(ve1Var, i3, null);
+        vsb.C(ve1Var, i4, null);
+        ve1Var.setPadding(hl.M(3.0f), 0, hl.M(3.0f), 0);
+        addView(v86Var, rwe.e(-1, -2, 48));
+        addView(ve1Var, rwe.e(-1, -2, 48));
         if (xe1Var.y != 0) {
-            String M0 = sc6.M0(2131752911, null);
+            String M0 = xd6.M0(2131752911, null);
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
             int indexOf = M0.indexOf(42);
             int lastIndexOf = M0.lastIndexOf(42);
             if (indexOf != -1 && lastIndexOf != -1 && indexOf != lastIndexOf) {
                 spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 1, (CharSequence) "");
                 spannableStringBuilder.replace(indexOf, indexOf + 1, (CharSequence) "");
-                spannableStringBuilder.setSpan(new xac("https://fragment.com", (hpb) null), indexOf, lastIndexOf - 1, 33);
+                spannableStringBuilder.setSpan(new ecc("https://fragment.com", (pqb) null), indexOf, lastIndexOf - 1, 33);
             }
-            s76Var.setText(spannableStringBuilder);
+            v86Var.setText(spannableStringBuilder);
             return;
         }
-        s76Var.setText(gl.T2(sc6.M0(2131743307, null)));
+        v86Var.setText(hl.T2(xd6.M0(2131743307, null)));
     }
 
     public final void a() {
@@ -83,18 +83,18 @@ public final class we1 extends FrameLayout {
             intValue = num.intValue();
         }
         final int i2 = intValue;
-        int M = gl.M(27.0f);
-        s76 s76Var = this.a;
-        int height = s76Var.getHeight() + M;
+        int M = hl.M(27.0f);
+        v86 v86Var = this.a;
+        int height = v86Var.getHeight() + M;
         if (ve1Var.getVisibility() == 0 && !TextUtils.isEmpty(ve1Var.getText())) {
-            i = gl.M(8.0f) + ve1Var.getMeasuredHeight();
+            i = hl.M(8.0f) + ve1Var.getMeasuredHeight();
         } else {
             i = 0;
         }
         final int i3 = height + i;
-        final float translationY = s76Var.getTranslationY();
+        final float translationY = v86Var.getTranslationY();
         if (ve1Var.getVisibility() == 0 && !TextUtils.isEmpty(ve1Var.getText())) {
-            f2 = gl.M(8.0f) + ve1Var.getMeasuredHeight();
+            f2 = hl.M(8.0f) + ve1Var.getMeasuredHeight();
         } else {
             f2 = 0.0f;
         }
@@ -106,13 +106,13 @@ public final class we1 extends FrameLayout {
             public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
                 float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
                 we1 we1Var = we1.this;
-                we1Var.a.setTranslationY(gl.S1(translationY, f3, floatValue));
-                we1Var.c = Integer.valueOf(gl.V1(floatValue, i2, i3));
+                we1Var.a.setTranslationY(hl.S1(translationY, f3, floatValue));
+                we1Var.c = Integer.valueOf(hl.V1(floatValue, i2, i3));
                 we1Var.requestLayout();
             }
         });
         this.d.setDuration(200L);
-        this.d.setInterpolator(t43.h);
+        this.d.setInterpolator(v43.h);
         this.d.start();
     }
 

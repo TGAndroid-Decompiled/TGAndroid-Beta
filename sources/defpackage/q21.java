@@ -6,40 +6,40 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 public final class q21 extends r11 {
-    public final m49 a;
-    public final hn b;
-    public final hn c;
+    public final s59 a;
+    public final in b;
+    public final in c;
 
-    public q21(Context context, kqb kqbVar) {
-        super(context, kqbVar);
-        int i = pqb.yj;
+    public q21(Context context, trb trbVar) {
+        super(context, trbVar);
+        int i = xrb.yj;
         getThemedColor(i);
-        setBackground(getThemedColor(pqb.wj));
+        setBackground(getThemedColor(xrb.wj));
         ?? imageView = new ImageView(context);
         this.a = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView((View) imageView, que.h(56.0f, 48.0f, 8388627));
+        addView((View) imageView, rwe.h(56.0f, 48.0f, 8388627));
         getThemedColor(i);
-        getThemedColor(pqb.xj);
+        getThemedColor(xrb.xj);
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        addView(linearLayout, que.i(-1.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
-        hn hnVar = new hn(context, true, true, true);
-        this.b = hnVar;
-        hnVar.setPadding(gl.M(4.0f), 0, gl.M(4.0f), 0);
-        nrb.U(hnVar, i, kqbVar);
-        hnVar.setTextSize(gl.M(14.0f));
-        hnVar.setTypeface(gl.o());
-        hnVar.setEllipsizeByGradient(true);
-        linearLayout.addView(hnVar, que.o(-1, 20));
-        hn hnVar2 = new hn(context, true, true, true);
-        this.c = hnVar2;
-        hnVar2.setPadding(gl.M(4.0f), 0, gl.M(4.0f), 0);
-        nrb.U(hnVar2, i, kqbVar);
-        hnVar2.setTypeface(Typeface.SANS_SERIF);
-        hnVar2.setTextSize(gl.M(13.0f));
-        hnVar2.setEllipsizeByGradient(true);
-        linearLayout.addView(hnVar2, que.o(-1, 18));
+        addView(linearLayout, rwe.i(-1.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
+        in inVar = new in(context, true, true, true);
+        this.b = inVar;
+        inVar.setPadding(hl.M(4.0f), 0, hl.M(4.0f), 0);
+        vsb.U(inVar, i, trbVar);
+        inVar.setTextSize(hl.M(14.0f));
+        inVar.setTypeface(hl.o());
+        inVar.setEllipsizeByGradient(true);
+        linearLayout.addView(inVar, rwe.o(-1, 20));
+        in inVar2 = new in(context, true, true, true);
+        this.c = inVar2;
+        inVar2.setPadding(hl.M(4.0f), 0, hl.M(4.0f), 0);
+        vsb.U(inVar2, i, trbVar);
+        inVar2.setTypeface(Typeface.SANS_SERIF);
+        inVar2.setTextSize(hl.M(13.0f));
+        inVar2.setEllipsizeByGradient(true);
+        linearLayout.addView(inVar2, rwe.o(-1, 18));
     }
 
     @Override

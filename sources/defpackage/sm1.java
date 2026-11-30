@@ -28,8 +28,8 @@ public final class sm1 implements ValueAnimator.AnimatorUpdateListener {
             case 0:
                 cv1 cv1Var = (cv1) obj;
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                cv1Var.Y8 = floatValue;
-                cv1Var.c9 = floatValue / f;
+                cv1Var.Z8 = floatValue;
+                cv1Var.d9 = floatValue / f;
                 View view = cv1Var.fragmentView;
                 if (view != null) {
                     view.invalidate();
@@ -45,7 +45,7 @@ public final class sm1 implements ValueAnimator.AnimatorUpdateListener {
                     wx1Var.setAlpha(1.0f - floatValue2);
                 }
                 tw1 tw1Var = chatActivityEnterView.N4;
-                float S1 = gl.S1(1.0f, 0.6f, floatValue2);
+                float S1 = hl.S1(1.0f, 0.6f, floatValue2);
                 tw1Var.getClass();
                 ChatActivityEnterView chatActivityEnterView2 = tw1Var.b;
                 chatActivityEnterView2.h = S1;
@@ -60,7 +60,7 @@ public final class sm1 implements ValueAnimator.AnimatorUpdateListener {
                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 ChatActivityEnterView chatActivityEnterView4 = (ChatActivityEnterView) ((t7) obj).c;
                 tw1 tw1Var3 = chatActivityEnterView4.N4;
-                float S12 = gl.S1(0.6f, 1.0f, floatValue3);
+                float S12 = hl.S1(0.6f, 1.0f, floatValue3);
                 tw1Var3.getClass();
                 ChatActivityEnterView chatActivityEnterView5 = tw1Var3.b;
                 chatActivityEnterView5.h = S12;
@@ -72,7 +72,7 @@ public final class sm1 implements ValueAnimator.AnimatorUpdateListener {
                 chatActivityEnterView6.x2();
                 return;
             case 3:
-                ((g72) obj).F.setTranslationY(gl.S1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                ((h72) obj).F.setTranslationY(hl.S1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
                 return;
             case 4:
                 ArrayList arrayList = (ArrayList) obj;
@@ -85,36 +85,36 @@ public final class sm1 implements ValueAnimator.AnimatorUpdateListener {
                 }
                 return;
             case 5:
-                um4 um4Var = (um4) obj;
-                WindowManager.LayoutParams layoutParams = um4Var.f;
+                zm4 zm4Var = (zm4) obj;
+                WindowManager.LayoutParams layoutParams = zm4Var.f;
                 float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                um4Var.E = floatValue5;
+                zm4Var.E = floatValue5;
                 layoutParams.x = (int) floatValue5;
-                um4Var.j.setAlpha((1.0f - valueAnimator.getAnimatedFraction()) * f);
-                um4Var.v();
+                zm4Var.j.setAlpha((1.0f - valueAnimator.getAnimatedFraction()) * f);
+                zm4Var.v();
                 return;
             case 6:
-                ((yj8) obj).S.setTranslationY(gl.S1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                ((hl8) obj).S.setTranslationY(hl.S1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
                 return;
             case 7:
-                nz8 nz8Var = (nz8) obj;
+                w09 w09Var = (w09) obj;
                 float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float S13 = gl.S1(0.0f, f, floatValue6);
-                nz8Var.a.setTranslationX(S13);
-                nz8Var.b.setTranslationX(S13);
-                ImageView imageView = nz8Var.c;
+                float S13 = hl.S1(0.0f, f, floatValue6);
+                w09Var.a.setTranslationX(S13);
+                w09Var.b.setTranslationX(S13);
+                ImageView imageView = w09Var.c;
                 imageView.setTranslationX(S13);
-                xg2 xg2Var = nz8Var.f;
-                if (sc6.a0) {
-                    i = gl.M(32.0f);
+                yg2 yg2Var = w09Var.f;
+                if (xd6.a0) {
+                    i = hl.M(32.0f);
                 } else {
-                    i = -gl.M(32.0f);
+                    i = -hl.M(32.0f);
                 }
-                xg2Var.setTranslationX(i + S13);
+                yg2Var.setTranslationX(i + S13);
                 float f2 = (floatValue6 * 0.5f) + 0.5f;
-                xg2Var.setScaleX(f2);
-                xg2Var.setScaleY(f2);
-                xg2Var.setAlpha(floatValue6);
+                yg2Var.setScaleX(f2);
+                yg2Var.setScaleY(f2);
+                yg2Var.setAlpha(floatValue6);
                 float f3 = 1.0f - floatValue6;
                 float f4 = (f3 * 0.5f) + 0.5f;
                 imageView.setScaleX(f4);
@@ -122,20 +122,20 @@ public final class sm1 implements ValueAnimator.AnimatorUpdateListener {
                 imageView.setAlpha(f3);
                 return;
             case 8:
-                trc trcVar = (trc) obj;
-                trcVar.getClass();
-                trcVar.R = ((((Float) valueAnimator.getAnimatedValue()).floatValue() * 240.0f) + f) % 360.0f;
-                trcVar.a.invalidate();
+                dtc dtcVar = (dtc) obj;
+                dtcVar.getClass();
+                dtcVar.R = ((((Float) valueAnimator.getAnimatedValue()).floatValue() * 240.0f) + f) % 360.0f;
+                dtcVar.a.invalidate();
                 return;
             default:
-                ewc ewcVar = (ewc) obj;
+                pxc pxcVar = (pxc) obj;
                 float floatValue7 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ewcVar.c = ewcVar.c();
-                ewcVar.d = f * floatValue7;
+                pxcVar.c = pxcVar.c();
+                pxcVar.d = f * floatValue7;
                 if (floatValue7 > 0.0f) {
                     z = true;
                 }
-                ewcVar.s = z;
+                pxcVar.s = z;
                 return;
         }
     }

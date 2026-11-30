@@ -1,93 +1,55 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class ted extends c4 {
-    public static final Parcelable.Creator<ted> CREATOR = new jcd((byte) 19);
-    public final die a;
-    public final die b;
-    public final die c;
-    public final int d;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class ted extends j8d {
+    public final byte b;
+    public final TaskCompletionSource c;
 
-    public ted(die dieVar, die dieVar2, die dieVar3, int i) {
-        this.a = dieVar;
-        this.b = dieVar2;
-        this.c = dieVar3;
-        this.d = i;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof ted) {
-            ted tedVar = (ted) obj;
-            if (txe.a(this.a, tedVar.a) && txe.a(this.b, tedVar.b) && txe.a(this.c, tedVar.c) && this.d == tedVar.d) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, Integer.valueOf(this.d)});
-    }
-
-    public final String toString() {
-        byte[] p;
-        byte[] p2;
-        byte[] bArr = null;
-        die dieVar = this.a;
-        if (dieVar == null) {
-            p = null;
-        } else {
-            p = dieVar.p();
-        }
-        String b = ivd.b(p);
-        die dieVar2 = this.b;
-        if (dieVar2 == null) {
-            p2 = null;
-        } else {
-            p2 = dieVar2.p();
-        }
-        String b2 = ivd.b(p2);
-        die dieVar3 = this.c;
-        if (dieVar3 != null) {
-            bArr = dieVar3.p();
-        }
-        String b3 = ivd.b(bArr);
-        StringBuilder l = mqb.l("HmacSecretExtension{coseKeyAgreement=", b, ", saltEnc=", b2, ", saltAuth=");
-        l.append(b3);
-        l.append(", getPinUvAuthProtocol=");
-        return ck9.l(l, this.d, "}");
+    public ted(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 14);
+        this.b = b;
+        this.c = taskCompletionSource;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        byte[] p;
-        byte[] p2;
-        int r = a1f.r(parcel, 20293);
-        byte[] bArr = null;
-        die dieVar = this.a;
-        if (dieVar == null) {
-            p = null;
-        } else {
-            p = dieVar.p();
+    public final void Q(Status status, boolean z) {
+        switch (this.b) {
+            case 1:
+                n4f.a(status, Boolean.valueOf(z), this.c);
+                return;
+            default:
+                return;
         }
-        a1f.c(parcel, 1, p);
-        die dieVar2 = this.b;
-        if (dieVar2 == null) {
-            p2 = null;
-        } else {
-            p2 = dieVar2.p();
+    }
+
+    @Override
+    public final void R(Status status, z48 z48Var) {
+        switch (this.b) {
+            case 0:
+                int i = n70.b;
+                boolean b = status.b();
+                TaskCompletionSource taskCompletionSource = this.c;
+                if (b) {
+                    taskCompletionSource.setResult(z48Var);
+                    return;
+                } else {
+                    taskCompletionSource.setException(nvd.a(status));
+                    return;
+                }
+            default:
+                return;
         }
-        a1f.c(parcel, 2, p2);
-        die dieVar3 = this.c;
-        if (dieVar3 != null) {
-            bArr = dieVar3.p();
+    }
+
+    @Override
+    public final void S(int i, boolean z) {
+        switch (this.b) {
+            case 1:
+                n4f.a(new Status(i, null, null, null), Boolean.valueOf(z), this.c);
+                return;
+            default:
+                return;
         }
-        a1f.c(parcel, 3, bArr);
-        a1f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        a1f.s(parcel, r);
     }
 }

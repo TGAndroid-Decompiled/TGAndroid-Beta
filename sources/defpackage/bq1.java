@@ -28,8 +28,8 @@ public final class bq1 extends AnimatorListenerAdapter {
                 }
                 return;
             case 1:
-                cv1Var.Y9 = gl.M(30.0f);
-                cv1Var.N7();
+                cv1Var.Z9 = hl.M(30.0f);
+                cv1Var.M7();
                 return;
             case 2:
                 if (cv1Var.fragmentView != null && (yq1Var = cv1Var.A0) != null) {
@@ -73,14 +73,14 @@ public final class bq1 extends AnimatorListenerAdapter {
                 cv1Var.h5 = null;
                 return;
             case 9:
-                cv1Var.cb = 1.0f;
+                cv1Var.db = 1.0f;
                 cv1Var.a0.setVisibility(4);
                 cv1Var.d1.setVisibility(4);
-                cv1Var.N7();
+                cv1Var.M7();
                 return;
             default:
-                cv1Var.cb = 0.0f;
-                cv1Var.N7();
+                cv1Var.db = 0.0f;
+                cv1Var.M7();
                 return;
         }
     }

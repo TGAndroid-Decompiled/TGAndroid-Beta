@@ -1,165 +1,145 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.RadialProgressView;
-public final class k34 extends FrameLayout {
-    public final kqb a;
-    public final TextView b;
-    public final RadialProgressView c;
-    public final m49 d;
-    public boolean e;
-    public int f;
+import j$.util.Map;
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+public final class k34 implements Map, Serializable, j$.util.Map {
+    public static final k34 a = new Object();
 
-    public k34(Context context, kqb kqbVar) {
-        super(context);
-        this.a = kqbVar;
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        addView(radialProgressView, que.c(-2.0f, -2));
-        this.c = radialProgressView;
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setPadding(gl.M(20.0f), 0, gl.M(20.0f), 0);
-        linearLayout.setGravity(1);
-        linearLayout.setClipChildren(false);
-        linearLayout.setClipToPadding(false);
-        linearLayout.setOrientation(1);
-        ?? imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_XY);
-        imageView.setImportantForAccessibility(2);
-        imageView.setVisibility(8);
-        linearLayout.addView((View) imageView, que.t(150, 150, 17, 0, 0, 0, 20));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 20.0f);
-        nrb.X(textView, pqb.c7, kqbVar);
-        ck9.q(textView, 1, null, 2131747890);
-        linearLayout.addView(textView, que.r(-2, -2, 17));
-        addView(linearLayout, que.c(-2.0f, -2));
-        gl.U3(textView, false, 2.0f, true, false);
-        gl.U3(radialProgressView, false, 1.0f, true, false);
-        setOnTouchListener(new e02((byte) 9));
-    }
-
-    public final void a(int i, int i2, int i3) {
-        int i4;
-        if (i != 0) {
-            i4 = 0;
-        } else {
-            i4 = 8;
-        }
-        m49 m49Var = this.d;
-        m49Var.setVisibility(i4);
-        if (i != 0) {
-            m49Var.f(i, i2, i3, null);
-            m49Var.d();
-        }
-    }
-
-    public final void b() {
-        gl.U3(this.b, false, 0.9f, true, true);
-        gl.U3(this.c, true, 1.0f, true, true);
-    }
-
-    public final void c() {
-        gl.U3(this.b, true, 0.9f, true, true);
-        gl.U3(this.c, false, 1.0f, true, true);
+    @Override
+    public final void clear() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
     @Override
-    public final boolean hasOverlappingRendering() {
+    public final Object compute(Object obj, BiFunction biFunction) {
+        return Map.CC.$default$compute(this, obj, biFunction);
+    }
+
+    @Override
+    public final Object computeIfAbsent(Object obj, Function function) {
+        return Map.CC.$default$computeIfAbsent(this, obj, function);
+    }
+
+    @Override
+    public final Object computeIfPresent(Object obj, BiFunction biFunction) {
+        return Map.CC.$default$computeIfPresent(this, obj, biFunction);
+    }
+
+    @Override
+    public final boolean containsKey(Object obj) {
         return false;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int measuredHeight;
-        int paddingTop;
-        this.e = true;
-        int i5 = i3 - i;
-        int i6 = i4 - i2;
-        int childCount = getChildCount();
-        for (int i7 = 0; i7 < childCount; i7++) {
-            View childAt = getChildAt(i7);
-            if (childAt.getVisibility() != 8) {
-                int measuredWidth = (i5 - childAt.getMeasuredWidth()) / 2;
-                int i8 = this.f;
-                if (i8 == 2) {
-                    measuredHeight = (gl.M(100.0f) - childAt.getMeasuredHeight()) / 2;
-                    paddingTop = getPaddingTop();
-                } else if (i8 == 1) {
-                    measuredHeight = ((i6 / 2) - childAt.getMeasuredHeight()) / 2;
-                    paddingTop = getPaddingTop();
-                } else {
-                    measuredHeight = (i6 - childAt.getMeasuredHeight()) / 2;
-                    paddingTop = getPaddingTop();
-                }
-                int i9 = paddingTop + measuredHeight;
-                childAt.layout(measuredWidth, i9, childAt.getMeasuredWidth() + measuredWidth, childAt.getMeasuredHeight() + i9);
-            }
-        }
-        this.e = false;
+    public final boolean containsValue(Object obj) {
+        return false;
     }
 
     @Override
-    public final void requestLayout() {
-        if (!this.e) {
-            super.requestLayout();
+    public final Set entrySet() {
+        return m34.a;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if ((obj instanceof java.util.Map) && ((java.util.Map) obj).isEmpty()) {
+            return true;
         }
+        return false;
     }
 
-    public void setProgressBarColor(int i) {
-        RadialProgressView radialProgressView = this.c;
-        if (km8.A(radialProgressView)) {
-            radialProgressView.setProgressColor(i);
-        }
+    @Override
+    public final void forEach(BiConsumer biConsumer) {
+        Map.CC.$default$forEach(this, biConsumer);
     }
 
-    public void setShowAtCenter(boolean z) {
-        this.f = z ? 1 : 0;
+    @Override
+    public final Object get(Object obj) {
+        return null;
     }
 
-    public void setShowAtTop(boolean z) {
-        int i;
-        if (z) {
-            i = 2;
-        } else {
-            i = 0;
-        }
-        this.f = i;
+    @Override
+    public final Object getOrDefault(Object obj, Object obj2) {
+        return Map.CC.$default$getOrDefault(this, obj, obj2);
     }
 
-    public void setText(String str) {
-        this.b.setText(str);
+    @Override
+    public final int hashCode() {
+        return 0;
     }
 
-    public void setTextColor(int i) {
-        TextView textView = this.b;
-        nrb.q(textView);
-        textView.setTextColor(i);
+    @Override
+    public final boolean isEmpty() {
+        return true;
     }
 
-    public void setTextSize(int i) {
-        this.b.setTextSize(1, i);
+    @Override
+    public final Set keySet() {
+        return m34.a;
     }
 
-    public void setTopImage(int i) {
-        TextView textView = this.b;
-        if (i == 0) {
-            textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, (Drawable) null, (Drawable) null, (Drawable) null);
-            return;
-        }
-        Drawable mutate = getContext().getResources().getDrawable(i).mutate();
-        if (mutate != null) {
-            nrb.x(this, mutate, pqb.c7, this.a, PorterDuff.Mode.MULTIPLY);
-        }
-        textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, mutate, (Drawable) null, (Drawable) null);
-        textView.setCompoundDrawablePadding(gl.M(1.0f));
+    @Override
+    public final Object merge(Object obj, Object obj2, BiFunction biFunction) {
+        return Map.CC.$default$merge(this, obj, obj2, biFunction);
+    }
+
+    @Override
+    public final Object put(Object obj, Object obj2) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final void putAll(java.util.Map map) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final Object putIfAbsent(Object obj, Object obj2) {
+        return Map.CC.$default$putIfAbsent(this, obj, obj2);
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final Object replace(Object obj, Object obj2) {
+        return Map.CC.$default$replace(this, obj, obj2);
+    }
+
+    @Override
+    public final void replaceAll(BiFunction biFunction) {
+        Map.CC.$default$replaceAll(this, biFunction);
+    }
+
+    @Override
+    public final int size() {
+        return 0;
+    }
+
+    public final String toString() {
+        return "{}";
+    }
+
+    @Override
+    public final Collection values() {
+        return j34.a;
+    }
+
+    @Override
+    public final boolean replace(Object obj, Object obj2, Object obj3) {
+        return Map.CC.$default$replace(this, obj, obj2, obj3);
+    }
+
+    @Override
+    public final boolean remove(Object obj, Object obj2) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

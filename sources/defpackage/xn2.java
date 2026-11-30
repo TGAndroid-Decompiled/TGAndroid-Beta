@@ -1,45 +1,23 @@
 package defpackage;
-public final class xn2 implements mg7 {
-    public final byte a;
-    public final hd b;
-    public final long c;
-    public final boolean d;
-    public final ap7 e;
 
-    public xn2(ap7 ap7Var, hd hdVar, long j, boolean z, byte b) {
-        this.a = b;
-        this.e = ap7Var;
-        this.b = hdVar;
-        this.c = j;
-        this.d = z;
+import android.view.View;
+import java.io.Serializable;
+public final class xn2 implements lgc, sh7 {
+    public final ao2 a;
+
+    @Override
+    public final void a(String str) {
+        ao2 ao2Var = this.a;
+        ao2Var.getMessagesController().M0(Long.valueOf(-ao2Var.b));
+        ao2Var.showDialog(new un2(ao2Var.getParentActivity(), null, ao2Var.b, new ux1(ao2Var, str, (byte) 9)));
     }
 
     @Override
-    public final void run(long j) {
-        byte b = this.a;
-        boolean z = this.d;
-        long j2 = this.c;
-        hd hdVar = this.b;
-        ap7 ap7Var = this.e;
-        switch (b) {
-            case 0:
-                zn2 zn2Var = (zn2) ap7Var;
-                hdVar.dismiss();
-                if (j != 0) {
-                    zn2Var.b = -j;
-                    zn2Var.c = zn2Var.getMessagesController().M0(Long.valueOf(j));
-                    zn2Var.Y(j2, z);
-                    return;
-                }
-                return;
-            default:
-                gp2 gp2Var = (gp2) ap7Var;
-                hdVar.dismiss();
-                if (j != 0) {
-                    gp2Var.G0(ce7.s1(gp2Var.a).M0(Long.valueOf(j)), j2, z);
-                    return;
-                }
-                return;
-        }
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.a0((acc) obj);
     }
 }

@@ -1,7 +1,15 @@
 package defpackage;
-public final class evb extends fvb {
-    @Override
-    public final String toString() {
-        return this.c;
+
+import android.os.Handler;
+import android.os.Looper;
+public abstract class evb {
+    public static final Handler a = new Handler(Looper.getMainLooper());
+
+    public static void a(Runnable runnable) {
+        if (Looper.getMainLooper() == Looper.myLooper()) {
+            runnable.run();
+        } else {
+            a.post(runnable);
+        }
     }
 }

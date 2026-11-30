@@ -1,21 +1,31 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class b3a extends FrameLayout {
-    public FrameLayout a;
-    public ri b;
-    public rm8 c;
-    public String d;
-    public ValueAnimator e;
-    public float f;
-    public Boolean h;
-    public ValueAnimator n;
+import java.util.ArrayList;
+public final class b3a extends a3a {
+    public final ArrayList j;
+
+    public b3a(b69 b69Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, ArrayList arrayList2, long j6, long j7) {
+        super(b69Var, j, j2, j3, j4, arrayList, j5, j6, j7);
+        this.j = arrayList2;
+    }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        setPadding(gl.M(5.0f), gl.M(8.0f), gl.M(5.0f), gl.M(8.0f));
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + gl.M(44.0f), 1073741824));
+    public final f3a a() {
+        return new b3a(this.a, this.b, 0L, this.d, this.e, this.f, this.i, this.j, this.g, this.h);
+    }
+
+    @Override
+    public final long e(long j) {
+        return this.j.size();
+    }
+
+    @Override
+    public final b69 i(jf9 jf9Var, long j) {
+        return (b69) this.j.get((int) (j - this.d));
+    }
+
+    @Override
+    public final boolean j() {
+        return true;
     }
 }

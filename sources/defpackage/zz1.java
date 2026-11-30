@@ -8,7 +8,7 @@ import android.graphics.drawable.Drawable;
 import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.ui.Components.FragmentContextView;
-public final class zz1 extends om {
+public final class zz1 extends pm {
     public jl0 s;
     private final Path w;
     public final RectF x;
@@ -23,7 +23,7 @@ public final class zz1 extends om {
         if (jl0Var != null) {
             jl0Var.updateColors();
         }
-        pqb.w0(null, pqb.d6, false);
+        xrb.w0(null, xrb.d6, false);
         invalidate();
     }
 
@@ -42,20 +42,20 @@ public final class zz1 extends om {
             jl0Var.draw(canvas2);
         }
         FragmentContextView fragmentContextView3 = this.y;
-        e86 e86Var = this.c;
+        h96 h96Var = this.c;
         if (fragmentContextView3 != null && ((currentStyle = fragmentContextView3.getCurrentStyle()) == 3 || currentStyle == 1)) {
             int entriesCount = getEntriesCount();
             boolean z2 = false;
             for (int i = 0; i < entriesCount; i++) {
-                b86 i2 = e86Var.i(i);
+                e96 i2 = h96Var.i(i);
                 float paddingTop = getPaddingTop() + i2.b().top;
-                View view = ((nm) i2.a).a;
+                View view = ((om) i2.a).a;
                 float c = i2.c();
                 if (c > 0.0f && ((fragmentContextView2 = this.y) == view || fragmentContextView2.getParent() == view)) {
                     eb1 capsuleBlobDrawable = this.y.getCapsuleBlobDrawable();
-                    int M = gl.M(1.0f) + ((int) capsuleBlobDrawable.d());
+                    int M = hl.M(1.0f) + ((int) capsuleBlobDrawable.d());
                     int i3 = -M;
-                    capsuleBlobDrawable.setBounds(getPaddingLeft() - M, i3, (getMeasuredWidth() - getPaddingRight()) + M, gl.M(36.0f) + (M << 1) + i3);
+                    capsuleBlobDrawable.setBounds(getPaddingLeft() - M, i3, (getMeasuredWidth() - getPaddingRight()) + M, hl.M(36.0f) + (M << 1) + i3);
                     capsuleBlobDrawable.setAlpha((int) (c * 255.0f));
                     canvas2.save();
                     canvas2.translate(0.0f, paddingTop);
@@ -73,16 +73,16 @@ public final class zz1 extends om {
         int entriesCount2 = getEntriesCount();
         int i4 = 0;
         while (i4 < entriesCount2) {
-            b86 i5 = e86Var.i(i4);
+            e96 i5 = h96Var.i(i4);
             float paddingTop2 = getPaddingTop() + i5.b().top;
-            View view2 = ((nm) i5.a).a;
+            View view2 = ((om) i5.a).a;
             float min = Math.min(1.0f, i5.c.a) * i5.c();
             if (min > 0.0f && (!z || (fragmentContextView = this.y) == null || (fragmentContextView != view2 && fragmentContextView.getParent() != view2))) {
-                int alpha = pqb.j0.getAlpha();
-                pqb.j0.setAlpha((int) (alpha * min));
+                int alpha = xrb.j0.getAlpha();
+                xrb.j0.setAlpha((int) (alpha * min));
                 float f = 1.0f - min;
-                canvas2.drawLine(getPaddingLeft() + (gl.M(16.0f) * f), paddingTop2, getWidth() - ((gl.M(16.0f) * f) + getPaddingRight()), paddingTop2, pqb.j0);
-                pqb.j0.setAlpha(alpha);
+                canvas2.drawLine(getPaddingLeft() + (hl.M(16.0f) * f), paddingTop2, getWidth() - ((hl.M(16.0f) * f) + getPaddingRight()), paddingTop2, xrb.j0);
+                xrb.j0.setAlpha(alpha);
             }
             i4++;
             canvas2 = canvas;
@@ -114,14 +114,14 @@ public final class zz1 extends om {
         float f2 = getMetadata().c.a;
         RectF rectF = this.x;
         rectF.set(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getPaddingTop() + f);
-        float min = Math.min(gl.M(18.0f), Math.min(rectF.width(), rectF.height()) / 2.0f);
+        float min = Math.min(hl.M(18.0f), Math.min(rectF.width(), rectF.height()) / 2.0f);
         this.w.rewind();
         this.w.addRoundRect(rectF, min, min, Path.Direction.CW);
         jl0 jl0Var = this.s;
         if (jl0Var != null) {
             jl0Var.setAlpha((int) (f2 * 255.0f));
-            this.s.setBounds(getPaddingLeft() - gl.M(7.0f), 0, gl.M(7.0f) + (getMeasuredWidth() - getPaddingRight()), getPaddingBottom() + getPaddingTop() + ((int) f));
-            this.s.s(Math.min(gl.M(18.0f), f / 2.0f));
+            this.s.setBounds(getPaddingLeft() - hl.M(7.0f), 0, hl.M(7.0f) + (getMeasuredWidth() - getPaddingRight()), getPaddingBottom() + getPaddingTop() + ((int) f));
+            this.s.s(Math.min(hl.M(18.0f), f / 2.0f));
         }
     }
 

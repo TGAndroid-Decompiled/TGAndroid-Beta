@@ -1,54 +1,37 @@
 package defpackage;
+public final class rb9 {
+    public int a;
+    public int b;
+    public int c;
+    public byte d;
+    public int e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public int l;
+    public long m;
+    public int n;
 
-import j$.util.Objects;
-public final class rb9 extends op5 {
-    public static final rb9 e = new rb9(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
-
-    public rb9(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    public final void a(int i) {
+        if ((this.d & i) != 0) {
+            return;
+        }
+        String binaryString = Integer.toBinaryString(i);
+        String binaryString2 = Integer.toBinaryString(this.d);
+        throw new IllegalStateException("Layout state should be one of " + binaryString + " but it is " + binaryString2);
     }
 
-    @Override
-    public final Object get(int i) {
-        yye.j(i, this.d);
-        Object obj = this.c[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    public final int b() {
+        if (this.g) {
+            return this.b - this.c;
+        }
+        return this.e;
     }
 
-    @Override
-    public final int i(int i, Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i2 = this.d;
-        System.arraycopy(objArr2, 0, objArr, i, i2);
-        return i + i2;
-    }
-
-    @Override
-    public final Object[] j() {
-        return this.c;
-    }
-
-    @Override
-    public final int k() {
-        return this.d;
-    }
-
-    @Override
-    public final int l() {
-        return 0;
-    }
-
-    @Override
-    public final boolean m() {
-        return false;
-    }
-
-    @Override
-    public final int size() {
-        return this.d;
+    public final String toString() {
+        return "State{mTargetPosition=" + this.a + ", mData=null, mItemCount=" + this.e + ", mIsMeasuring=" + this.i + ", mPreviousLayoutItemCount=" + this.b + ", mDeletedInvisibleItemCountSincePreviousLayout=" + this.c + ", mStructureChanged=" + this.f + ", mInPreLayout=" + this.g + ", mRunSimpleAnimations=" + this.j + ", mRunPredictiveAnimations=" + this.k + '}';
     }
 }

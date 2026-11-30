@@ -1,30 +1,15 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.NotificationsSettingsActivity;
-public final class or7 implements a99, ed {
-    public final NotificationsSettingsActivity a;
+import android.content.ComponentName;
+import java.util.ArrayDeque;
+public final class or7 {
+    public final ComponentName a;
+    public cn5 c;
+    public boolean b = false;
+    public final ArrayDeque d = new ArrayDeque();
+    public int e = 0;
 
-    public or7(NotificationsSettingsActivity notificationsSettingsActivity) {
-        this.a = notificationsSettingsActivity;
-    }
-
-    @Override
-    public final boolean C(View view) {
-        return false;
-    }
-
-    @Override
-    public final void d(float f, float f2, int i, View view) {
-        this.a.y0(f, i, view);
-    }
-
-    @Override
-    public final void w(hd hdVar, int i) {
-        this.a.A0();
-    }
-
-    @Override
-    public final void u(View view, float f, float f2) {
+    public or7(ComponentName componentName) {
+        this.a = componentName;
     }
 }

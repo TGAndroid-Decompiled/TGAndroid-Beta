@@ -1,45 +1,64 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.content.Context;
 import android.graphics.ColorFilter;
-import android.graphics.Rect;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 public final class n43 extends Drawable {
     public final Drawable a;
-    public final Drawable b;
-    public float c;
-    public float d = 255.0f;
+    public final RectF b = new RectF();
+    public final Paint c;
+    public final Paint d;
+    public int e;
+    public final int f;
+    public float g;
+    public boolean h;
+    public float i;
+    public float j;
+    public float k;
 
-    public n43(Drawable drawable, Drawable drawable2) {
-        this.a = drawable;
-        this.b = drawable2;
-        if (drawable != null) {
-            drawable.setCallback(new m43(this, (byte) 0));
-        }
-        if (drawable2 != null) {
-            drawable2.setCallback(new m43(this, (byte) 1));
-        }
+    public n43(Context context, int i, int i2) {
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.a = context.getDrawable(i);
+        this.f = i2;
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setStrokeWidth(hl.O(1.7f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint2.setColor(-16777216);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        paint2.setStyle(style);
+        paint2.setStrokeWidth(hl.O(2.5f));
     }
 
-    public final void a(float f) {
-        this.c = f;
-        invalidateSelf();
+    public final void a(boolean z, boolean z2) {
+        if (this.h != z) {
+            this.h = z;
+            float f = 0.0f;
+            if (!z2) {
+                if (z) {
+                    f = 1.0f;
+                }
+                this.g = f;
+            } else {
+                if (!z) {
+                    f = 1.0f;
+                }
+                this.g = f;
+            }
+            invalidateSelf();
+        }
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        int i = (int) ((1.0f - this.c) * this.d);
-        Drawable drawable = this.a;
-        drawable.setAlpha(i);
-        int i2 = (int) (this.d * this.c);
-        Drawable drawable2 = this.b;
-        drawable2.setAlpha(i2);
-        if (i > 0) {
-            drawable.draw(canvas);
-        }
-        if (i2 > 0) {
-            drawable2.draw(canvas);
-        }
+    public final void draw(android.graphics.Canvas r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n43.draw(android.graphics.Canvas):void");
     }
 
     @Override
@@ -54,22 +73,20 @@ public final class n43 extends Drawable {
 
     @Override
     public final int getOpacity() {
-        return -3;
+        return -2;
     }
 
     @Override
-    public final void onBoundsChange(Rect rect) {
-        this.a.setBounds(rect);
-        this.b.setBounds(rect);
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        this.a.setBounds(i, i2, i3, i4);
     }
 
     @Override
     public final void setAlpha(int i) {
-        this.d = i;
     }
 
     @Override
     public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
     }
 }

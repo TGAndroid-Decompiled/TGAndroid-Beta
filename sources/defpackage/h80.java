@@ -1,5 +1,5 @@
 package defpackage;
-public final class h80 extends mz2 {
+public final class h80 extends nz2 {
     public final String a;
     public final String b;
 
@@ -10,8 +10,8 @@ public final class h80 extends mz2 {
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof mz2) {
-                h80 h80Var = (h80) ((mz2) obj);
+            if (obj instanceof nz2) {
+                h80 h80Var = (h80) ((nz2) obj);
                 if (this.a.equals(h80Var.a) && this.b.equals(h80Var.b)) {
                     return true;
                 }

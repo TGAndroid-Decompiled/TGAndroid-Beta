@@ -16,24 +16,24 @@ public final class zq1 implements Runnable {
             case 0:
                 ar1Var.W = null;
                 cv1 cv1Var = ar1Var.X;
-                if (cv1Var.fa != -1) {
-                    cv1Var.getNotificationCenter().j(cv1Var.fa);
-                    cv1Var.fa = -1;
+                if (cv1Var.ga != -1) {
+                    cv1Var.getNotificationCenter().j(cv1Var.ga);
+                    cv1Var.ga = -1;
                 }
                 if (g11.a) {
-                    yc4.b("chatItemAnimator enable notifications");
+                    ed4.b("chatItemAnimator enable notifications");
                     return;
                 }
                 return;
             default:
                 ar1Var.W = null;
                 cv1 cv1Var2 = ar1Var.X;
-                if (cv1Var2.fa != -1) {
-                    cv1Var2.getNotificationCenter().j(cv1Var2.fa);
-                    cv1Var2.fa = -1;
+                if (cv1Var2.ga != -1) {
+                    cv1Var2.getNotificationCenter().j(cv1Var2.ga);
+                    cv1Var2.ga = -1;
                 }
                 if (g11.a) {
-                    yc4.b("chatItemAnimator enable notifications");
+                    ed4.b("chatItemAnimator enable notifications");
                     return;
                 }
                 return;

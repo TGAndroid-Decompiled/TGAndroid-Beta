@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class do0 extends nk6 {
+public final class do0 extends rl6 {
     public final byte h;
 
     public do0(Context context, byte b) {
@@ -13,9 +13,9 @@ public final class do0 extends nk6 {
     public final int getFullHeight() {
         switch (this.h) {
             case 0:
-                return gl.M(50.0f);
+                return hl.M(50.0f);
             default:
-                return gl.M(50.0f);
+                return hl.M(50.0f);
         }
     }
 }

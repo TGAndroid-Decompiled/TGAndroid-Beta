@@ -1,15 +1,12 @@
 package defpackage;
-public final class m2d implements Comparable {
+
+import java.util.HashMap;
+public final class m2d {
     public final int a;
-    public final i2d b;
+    public final HashMap b = new HashMap();
+    public final HashMap c = new HashMap();
 
-    public m2d(int i, i2d i2dVar) {
+    public m2d(int i) {
         this.a = i;
-        this.b = i2dVar;
-    }
-
-    @Override
-    public final int compareTo(Object obj) {
-        return Integer.compare(this.a, ((m2d) obj).a);
     }
 }

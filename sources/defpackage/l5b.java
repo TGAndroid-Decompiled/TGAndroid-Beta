@@ -1,36 +1,88 @@
 package defpackage;
 
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
-import org.telegram.messenger.ImageReceiver;
-public final class l5b extends ImageReceiver {
-    public final kqb K1;
-    public final m5b L1;
+import java.util.Locale;
+import org.telegram.tgnet.tl.TL_stats;
+public final class l5b {
+    public String A;
+    public boolean B;
+    public boolean C;
+    public String D;
+    public String E;
+    public String F;
+    public boolean G;
+    public boolean H;
+    public String a;
+    public String b;
+    public String c;
+    public boolean d;
+    public String e;
+    public String f;
+    public String g;
+    public boolean h;
+    public String i;
+    public String j;
+    public String k;
+    public boolean l;
+    public String m;
+    public String n;
+    public String o;
+    public String p;
+    public String q;
+    public boolean r;
+    public boolean s;
+    public String t;
+    public String u;
+    public String v;
+    public boolean w;
+    public boolean x;
+    public String y;
+    public String z;
 
-    public l5b(m5b m5bVar, kqb kqbVar) {
-        super(null);
-        this.L1 = m5bVar;
-        this.K1 = kqbVar;
-    }
-
-    @Override
-    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
-        m5b m5bVar = this.L1;
-        ImageView imageView = m5bVar.K;
-        if ((drawable instanceof BitmapDrawable) && m5bVar.L == 0) {
-            int J0 = gl.J0(((BitmapDrawable) drawable).getBitmap());
-            m5bVar.L = J0;
-            if (J0 != -1 && J0 != 0) {
-                imageView.setBackground(pqb.b0(gl.M(12.0f), m5bVar.L));
-            } else {
-                int i3 = pqb.q5;
-                kqb kqbVar = this.K1;
-                m5bVar.L = pqb.v0(i3, kqbVar);
-                nrb.B(imageView, pqb.b0(gl.M(12.0f), m5bVar.L), nrb.M(i3), kqbVar);
-            }
-            invalidate();
+    public static a3d a(TL_stats.TL_statsAbsValueAndPrev tL_statsAbsValueAndPrev) {
+        float abs;
+        boolean z;
+        double d = tL_statsAbsValueAndPrev.current;
+        double d2 = tL_statsAbsValueAndPrev.previous;
+        int i = (int) (d - d2);
+        if (d2 == 0.0d) {
+            abs = 0.0f;
+        } else {
+            abs = Math.abs((i / ((float) d2)) * 100.0f);
         }
-        return super.h0(drawable, str, i, z, i2);
+        String p0 = hl.p0((int) tL_statsAbsValueAndPrev.current, 0);
+        boolean z2 = true;
+        String str = "";
+        if (i != 0 && abs != 0.0f) {
+            int i2 = (int) abs;
+            if (abs == i2) {
+                Locale locale = Locale.ENGLISH;
+                if (i > 0) {
+                    str = "+";
+                }
+                str = (str + hl.p0(i, 0)) + " (" + i2 + "%)";
+            } else {
+                Locale locale2 = Locale.ENGLISH;
+                if (i > 0) {
+                    str = "+";
+                }
+                str = String.format(locale2, "%s (%.1f%s)", str + hl.p0(i, 0), Float.valueOf(abs), "%");
+            }
+        }
+        if (i >= 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (i == 0 && tL_statsAbsValueAndPrev.current == 0.0d) {
+            z2 = false;
+        }
+        Boolean valueOf = Boolean.valueOf(z);
+        Boolean valueOf2 = Boolean.valueOf(z2);
+        a3d a3dVar = new a3d((byte) 15, false);
+        a3dVar.b = p0;
+        a3dVar.c = str;
+        a3dVar.d = valueOf;
+        a3dVar.e = valueOf2;
+        return a3dVar;
     }
 }

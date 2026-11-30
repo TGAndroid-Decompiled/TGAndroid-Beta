@@ -1,48 +1,35 @@
 package defpackage;
-public final class red implements yfd {
-    public final byte a;
 
-    public red(int i) {
-        this.a = i;
+import android.os.Parcel;
+import android.os.RemoteException;
+public final class red {
+    public final od1 a;
+
+    public red(od1 od1Var) {
+        this.a = od1Var;
     }
 
-    @Override
-    public final Class annotationType() {
-        return yfd.class;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof yfd) {
-                yfd yfdVar = (yfd) obj;
-                if (this.a == yfdVar.zza() && sfd.a.equals(yfdVar.zzb())) {
-                    return true;
+    public final void a() {
+        od1 od1Var = this.a;
+        nhd nhdVar = od1Var.e;
+        if (nhdVar != null) {
+            try {
+                kd9 kd9Var = od1Var.j;
+                if (kd9Var != null) {
+                    kd9Var.u();
                 }
-                return false;
+                chd chdVar = (chd) nhdVar;
+                Parcel R = chdVar.R();
+                int i = ppd.a;
+                R.writeInt(0);
+                chdVar.V(R, 1);
+            } catch (RemoteException e) {
+                od1.m.a(e, "Unable to call %s on %s.", "onConnected", nhd.class.getSimpleName());
             }
-            return false;
+            a8e a8eVar = od1Var.l;
+            if (a8eVar != null) {
+                km2.K((km2) a8eVar.b, new crf(new zh8(3)));
+            }
         }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (sfd.a.hashCode() ^ 2041407134);
-    }
-
-    @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + sfd.a + ')';
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override
-    public final sfd zzb() {
-        return sfd.a;
     }
 }

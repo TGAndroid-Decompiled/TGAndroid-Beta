@@ -14,7 +14,7 @@ public final class tx1 extends ap0 {
         Paint paint = new Paint(1);
         this.d = paint;
         this.f = true;
-        this.b = new u29((byte) 3);
+        this.b = new a49((byte) 3);
         fu fuVar = new fu((byte) 1, context, this);
         this.c = fuVar;
         fuVar.setOverScrollMode(2);
@@ -22,7 +22,7 @@ public final class tx1 extends ap0 {
         fuVar.setClipToOutline(true);
         fuVar.j(new y(this, (byte) 7));
         addView(fuVar);
-        paint.setColor(pqb.w0(null, pqb.zj, false));
+        paint.setColor(xrb.w0(null, xrb.zj, false));
         jl0 jl0Var = this.r;
         if (jl0Var != null) {
             jl0Var.updateColors();

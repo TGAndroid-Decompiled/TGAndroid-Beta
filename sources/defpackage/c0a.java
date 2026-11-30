@@ -1,32 +1,33 @@
 package defpackage;
+public final class c0a extends lne {
+    public final g0a a;
 
-import org.telegram.tgnet.TLRPC;
-public final class c0a implements Runnable {
-    public final byte a;
-    public final h0a b;
-    public final TLRPC.TL_encryptedChatDiscarded c;
-
-    public c0a(h0a h0aVar, TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded, byte b) {
-        this.a = b;
-        this.b = h0aVar;
-        this.c = tL_encryptedChatDiscarded;
+    public c0a(g0a g0aVar) {
+        this.a = g0aVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded = this.c;
-        h0a h0aVar = this.b;
-        switch (b) {
-            case 0:
-                h0aVar.getMessagesController().f4(tL_encryptedChatDiscarded, false);
-                h0aVar.getNotificationCenter().k(36, tL_encryptedChatDiscarded);
-                return;
-            default:
-                h0aVar.getMessagesController().f4(tL_encryptedChatDiscarded, false);
-                h0aVar.getMessagesStorage().X1(tL_encryptedChatDiscarded);
-                h0aVar.getNotificationCenter().k(36, tL_encryptedChatDiscarded);
-                return;
+    public final boolean a(int i, int i2) {
+        g0a g0aVar = this.a;
+        return ((d0a) g0aVar.n.get(i)).equals(g0aVar.r.get(i2));
+    }
+
+    @Override
+    public final boolean b(int i, int i2) {
+        g0a g0aVar = this.a;
+        if (((d0a) g0aVar.n.get(i)).a.h == ((d0a) g0aVar.r.get(i2)).a.h) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final int c() {
+        return this.a.r.size();
+    }
+
+    @Override
+    public final int d() {
+        return this.a.n.size();
     }
 }

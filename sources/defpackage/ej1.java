@@ -3,34 +3,34 @@ package defpackage;
 import android.app.Activity;
 import android.widget.FrameLayout;
 public final class ej1 extends FrameLayout {
-    public final hcc a;
-    public final kqb b;
+    public final odc a;
+    public final trb b;
     public final int c;
     public final int d;
-    public final yd e;
+    public final zd e;
     public final gj1 f;
 
-    public ej1(gj1 gj1Var, Activity activity, int i, int i2, int i3, yd ydVar, kqb kqbVar) {
+    public ej1(gj1 gj1Var, Activity activity, int i, int i2, int i3, zd zdVar, trb trbVar) {
         super(activity);
         this.f = gj1Var;
         this.d = i;
         this.c = i2;
-        this.b = kqbVar;
-        this.e = ydVar;
-        hcc hccVar = new hcc(activity, i2, i3, true, new c(this, (byte) 25), new td1(this, (byte) 3), null, kqbVar);
-        this.a = hccVar;
+        this.b = trbVar;
+        this.e = zdVar;
+        odc odcVar = new odc(activity, i2, i3, true, new c(this, (byte) 25), new ce1(this, (byte) 2), null, trbVar);
+        this.a = odcVar;
         setClipChildren(false);
         setClipToPadding(false);
-        hccVar.setClipToPadding(false);
-        hccVar.v1(gl.M(12.0f), gl.M(16.0f), false);
-        hccVar.g3.r = false;
-        hccVar.setCaptureSectionsDecoratorAllowed(true);
-        hccVar.setOverScrollMode(0);
-        addView(hccVar, que.c(-1.0f, -1));
-        hccVar.setOnScrollListener(new dj1(this, ydVar, (byte) 0));
-        sz4 sz4Var = gj1Var.x.d1;
-        if (sz4Var != null) {
-            sz4Var.b(hccVar);
+        odcVar.setClipToPadding(false);
+        odcVar.v1(hl.M(12.0f), hl.M(16.0f), false);
+        odcVar.g3.r = false;
+        odcVar.setCaptureSectionsDecoratorAllowed(true);
+        odcVar.setOverScrollMode(0);
+        addView(odcVar, rwe.c(-1.0f, -1));
+        odcVar.setOnScrollListener(new dj1(this, zdVar, (byte) 0));
+        n05 n05Var = gj1Var.x.d1;
+        if (n05Var != null) {
+            n05Var.b(odcVar);
         }
     }
 

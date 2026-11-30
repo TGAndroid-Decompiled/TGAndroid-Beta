@@ -1,22 +1,22 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
-public final class s47 extends gm {
-    public final u47 a;
+import android.view.MenuItem;
+public final class s47 implements MenuItem.OnActionExpandListener {
+    public final MenuItem.OnActionExpandListener a;
+    public final t47 b;
 
-    public s47(u47 u47Var, TLRPC.Document document, Paint.FontMetricsInt fontMetricsInt) {
-        super(document, fontMetricsInt);
-        this.a = u47Var;
+    public s47(t47 t47Var, MenuItem.OnActionExpandListener onActionExpandListener) {
+        this.b = t47Var;
+        this.a = onActionExpandListener;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        u47 u47Var = this.a;
-        int i6 = u47Var.E;
-        int i7 = i5 + i3;
-        int i8 = this.measuredSize;
-        u47Var.c.set((int) f, km8.g(i7, i8, 2, i6), (int) (f + i8), ((i7 + i8) / 2) + i6);
+    public final boolean onMenuItemActionCollapse(MenuItem menuItem) {
+        return this.a.onMenuItemActionCollapse(this.b.f(menuItem));
+    }
+
+    @Override
+    public final boolean onMenuItemActionExpand(MenuItem menuItem) {
+        return this.a.onMenuItemActionExpand(this.b.f(menuItem));
     }
 }

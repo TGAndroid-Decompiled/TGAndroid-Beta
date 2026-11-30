@@ -1,59 +1,70 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 public final class ag5 {
-    public final int c;
-    public i59 e;
-    public boolean f;
-    public int g;
-    public int h;
-    public TLRPC.Peer i;
-    public String k;
-    public int l;
-    public int m;
-    public boolean n;
-    public final ArrayList a = new ArrayList();
-    public final HashMap b = new HashMap();
-    public int d = -1;
-    public int j = Integer.MAX_VALUE;
+    public static final byte[] e = {0, 0, 1};
+    public byte[] a;
+    public int b;
+    public int c;
+    public boolean d;
 
-    public ag5(int i) {
-        this.c = i;
-    }
-
-    public final void a() {
-        if (this.d >= 0) {
-            ConnectionsManager.getInstance(this.c).cancelRequest(this.d, true);
-            this.d = -1;
+    public final void a(int i, int i2, byte[] bArr) {
+        if (!this.d) {
+            return;
         }
-        i59 i59Var = this.e;
-        if (i59Var != null) {
-            i59Var.run();
-            this.e = null;
+        int i3 = i2 - i;
+        byte[] bArr2 = this.a;
+        int length = bArr2.length;
+        int i4 = this.b + i3;
+        if (length < i4) {
+            bArr2 = Arrays.copyOf(bArr2, i4 << 1);
+            this.a = bArr2;
         }
-        this.a.clear();
-        this.b.clear();
-        this.g = 0;
-        this.h = 0;
-        this.i = null;
-        this.j = 2147483637;
-        this.k = null;
-        this.l = 0;
-        this.m = 0;
-        this.n = false;
+        System.arraycopy(bArr, i, bArr2, this.b, i3);
+        this.b += i3;
     }
 
     public final int b() {
-        int i = 1;
-        if (this.l >= this.a.size() - 1) {
-            i = 0;
+        int i;
+        int i2;
+        if (!this.d && (i2 = (i = this.c) + 4) <= this.b) {
+            byte[] bArr = this.a;
+            int i3 = (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+            this.c = i2;
+            return i3;
         }
-        if (this.l > 0) {
-            return i | 2;
+        this.d = true;
+        return 0;
+    }
+
+    public final String c() {
+        int i;
+        int i2;
+        int i3;
+        if (!this.d && (i = this.c) < (i2 = this.b)) {
+            byte[] bArr = this.a;
+            int i4 = bArr[i] & 255;
+            if (i4 == 254) {
+                if (i + 4 > i2) {
+                    this.d = true;
+                    return null;
+                }
+                i4 = (bArr[i + 1] & 255) | ((bArr[i + 2] & 255) << 8) | ((bArr[i + 3] & 255) << 16);
+                i3 = 4;
+            } else {
+                i3 = 1;
+            }
+            int i5 = (i3 + i4 + 3) & (-4);
+            if (i + i5 > i2) {
+                this.d = true;
+                return null;
+            }
+            String str = new String(bArr, i + i3, i4, StandardCharsets.UTF_8);
+            this.c += i5;
+            return str;
         }
-        return i;
+        this.d = true;
+        return null;
     }
 }

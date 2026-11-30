@@ -14,11 +14,11 @@ public final class zh1 implements Runnable {
         ii1 ii1Var = this.b;
         switch (b) {
             case 0:
-                ii1Var.k0(true);
+                ii1Var.l0(true);
                 return;
             case 1:
                 ii1Var.l0 = true;
-                ii1Var.l0();
+                ii1Var.m0();
                 return;
             case 2:
                 ii1Var.E = null;
@@ -28,7 +28,7 @@ public final class zh1 implements Runnable {
                 ii1Var.q0 = null;
                 ii1Var.p0 = null;
                 ii1Var.r0 = 0.0d;
-                ii1Var.h0(false, true);
+                ii1Var.i0(false, true);
                 ii1Var.f.n(null, null, ii1Var.w, null);
                 ii1Var.n.setAnimation(ii1Var.L);
                 ii1Var.L.H(0);
@@ -36,9 +36,9 @@ public final class zh1 implements Runnable {
             default:
                 ii1Var.l0 = true;
                 if (ii1Var.y.length() > 0) {
-                    ii1Var.c0(ii1Var.y.getText().toString());
+                    ii1Var.d0(ii1Var.y.getText().toString());
                 }
-                ii1Var.l0();
+                ii1Var.m0();
                 return;
         }
     }

@@ -2,22 +2,22 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class y8 extends w37 {
+public final class y8 extends y47 {
     public final byte l = 1;
     public final b9 m;
 
-    public y8(b9 b9Var, Context context, qgb qgbVar, View view) {
-        super(context, qgbVar, view, false, 2130968608, 0);
+    public y8(b9 b9Var, Context context, xhb xhbVar, View view) {
+        super(context, xhbVar, view, false, 2130968608, 0);
         this.m = b9Var;
-        if ((qgbVar.A.x & 32) != 32) {
+        if ((xhbVar.A.x & 32) != 32) {
             View view2 = b9Var.r;
             this.e = view2 == null ? (View) b9Var.n : view2;
         }
-        kp9 kp9Var = b9Var.N;
-        this.h = kp9Var;
-        t37 t37Var = this.i;
-        if (t37Var != null) {
-            t37Var.h(kp9Var);
+        rq9 rq9Var = b9Var.N;
+        this.h = rq9Var;
+        v47 v47Var = this.i;
+        if (v47Var != null) {
+            v47Var.h(rq9Var);
         }
     }
 
@@ -31,9 +31,9 @@ public final class y8 extends w37 {
                 super.c();
                 return;
             default:
-                j37 j37Var = b9Var.c;
-                if (j37Var != null) {
-                    j37Var.c(true);
+                l47 l47Var = b9Var.c;
+                if (l47Var != null) {
+                    l47Var.c(true);
                 }
                 b9Var.J = null;
                 super.c();
@@ -41,15 +41,15 @@ public final class y8 extends w37 {
         }
     }
 
-    public y8(b9 b9Var, Context context, j37 j37Var, View view) {
-        super(context, j37Var, view, true, 2130968608, 0);
+    public y8(b9 b9Var, Context context, l47 l47Var, View view) {
+        super(context, l47Var, view, true, 2130968608, 0);
         this.m = b9Var;
         this.f = 8388613;
-        kp9 kp9Var = b9Var.N;
-        this.h = kp9Var;
-        t37 t37Var = this.i;
-        if (t37Var != null) {
-            t37Var.h(kp9Var);
+        rq9 rq9Var = b9Var.N;
+        this.h = rq9Var;
+        v47 v47Var = this.i;
+        if (v47Var != null) {
+            v47Var.h(rq9Var);
         }
     }
 }

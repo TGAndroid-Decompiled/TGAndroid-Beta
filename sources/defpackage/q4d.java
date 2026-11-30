@@ -1,83 +1,58 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.WindowInsets;
-import android.view.WindowInsetsAnimation;
-import android.view.WindowInsetsAnimation$Callback;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-public final class q4d extends WindowInsetsAnimation$Callback {
-    public final g4d a;
-    public List b;
-    public ArrayList c;
-    public final HashMap d;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RenderNode;
+public final class q4d extends s4d {
+    public final RenderNode e;
+    public Bitmap f;
+    public Paint g;
+    public Rect h;
 
-    public q4d(g4d g4dVar) {
-        super(0);
-        this.d = new HashMap();
-        this.a = g4dVar;
+    public q4d(int i, int i2, int i3, int i4, String str) {
+        super(i, i2, i3, i4);
+        RenderNode renderNode = new RenderNode(str);
+        this.e = renderNode;
+        renderNode.setPosition(i, i2, i3, i4);
     }
 
-    public final t4d a(WindowInsetsAnimation windowInsetsAnimation) {
-        HashMap hashMap = this.d;
-        t4d t4dVar = (t4d) hashMap.get(windowInsetsAnimation);
-        if (t4dVar == null) {
-            t4dVar = new t4d(0, null, 0L);
-            if (Build.VERSION.SDK_INT >= 30) {
-                t4dVar.a = new r4d(windowInsetsAnimation);
-            }
-            hashMap.put(windowInsetsAnimation, t4dVar);
-        }
-        return t4dVar;
+    @Override
+    public final Canvas a() {
+        return this.e.beginRecording(this.c - this.a, this.d - this.b);
     }
 
-    public final void onEnd(WindowInsetsAnimation windowInsetsAnimation) {
-        a(windowInsetsAnimation);
-        this.a.b();
-        this.d.remove(windowInsetsAnimation);
+    @Override
+    public final void b() {
+        this.e.discardDisplayList();
     }
 
-    public final void onPrepare(WindowInsetsAnimation windowInsetsAnimation) {
-        a(windowInsetsAnimation);
-        this.a.getClass();
+    @Override
+    public final void c(android.graphics.Canvas r28, float r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q4d.c(android.graphics.Canvas, float):void");
     }
 
-    public final WindowInsets onProgress(WindowInsets windowInsets, List list) {
-        ArrayList arrayList = this.c;
-        if (arrayList == null) {
-            ArrayList arrayList2 = new ArrayList(list.size());
-            this.c = arrayList2;
-            this.b = DesugarCollections.unmodifiableList(arrayList2);
+    @Override
+    public final void d() {
+        this.e.endRecording();
+    }
+
+    @Override
+    public final boolean e() {
+        return this.e.hasDisplayList();
+    }
+
+    @Override
+    public final void f() {
+        boolean z;
+        long j = this.c - this.a;
+        long j2 = this.d - this.b;
+        if (j > 0 && j2 > 0 && j <= 4096 && j2 <= 4096 && j * j2 <= 8388608) {
+            z = true;
         } else {
-            arrayList.clear();
+            z = false;
         }
-        for (int size = list.size() - 1; size >= 0; size--) {
-            WindowInsetsAnimation windowInsetsAnimation = (WindowInsetsAnimation) list.get(size);
-            t4d a = a(windowInsetsAnimation);
-            a.a.d(windowInsetsAnimation.getFraction());
-            this.c.add(a);
-        }
-        i5d h = i5d.h(null, windowInsets);
-        this.a.c(h, this.b);
-        return h.g();
-    }
-
-    public final WindowInsetsAnimation.Bounds onStart(WindowInsetsAnimation windowInsetsAnimation, WindowInsetsAnimation.Bounds bounds) {
-        a(windowInsetsAnimation);
-        lr5 f = r4d.f(bounds);
-        lr5 e = r4d.e(bounds);
-        g4d g4dVar = this.a;
-        if (g4dVar.c == 0) {
-            Iterator it = g4dVar.d.iterator();
-            while (it.hasNext()) {
-                ((f4d) it.next()).w();
-            }
-        }
-        g4dVar.c++;
-        dd3.d();
-        return dd3.a(f.d(), e.d());
+        this.e.setUseCompositingLayer(z, null);
     }
 }

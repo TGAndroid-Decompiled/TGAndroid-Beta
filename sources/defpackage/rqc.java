@@ -1,32 +1,23 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class rqc extends AnimatorListenerAdapter {
-    public final ec2 a;
-    public final r12 b;
-    public final sqc c;
+import org.webrtc.RendererCommon;
+public abstract class rqc {
+    public static final int[] a;
 
-    public rqc(sqc sqcVar, ec2 ec2Var, r12 r12Var) {
-        this.c = sqcVar;
-        this.a = ec2Var;
-        this.b = r12Var;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        this.a.setEnterTransitionInProgress(false);
-        r12 r12Var = this.b;
-        sqc sqcVar = this.c;
-        ((ArrayList) r12Var.c).remove(sqcVar);
-        r12Var.a();
-        ((ViewGroup) r12Var.d).invalidate();
-        ChatActivityEnterView.RecordCircle recordCircle = sqcVar.g;
-        if (recordCircle != null) {
-            recordCircle.O = false;
+    static {
+        int[] iArr = new int[RendererCommon.ScalingType.values().length];
+        a = iArr;
+        try {
+            iArr[RendererCommon.ScalingType.SCALE_ASPECT_FIT.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            a[RendererCommon.ScalingType.SCALE_ASPECT_FILL.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[RendererCommon.ScalingType.SCALE_ASPECT_BALANCED.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
         }
     }
 }

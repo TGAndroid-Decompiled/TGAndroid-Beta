@@ -49,9 +49,9 @@ public final class xt extends Drawable {
     public final int getIntrinsicHeight() {
         switch (this.a) {
             case 0:
-                return gl.M(24.0f);
+                return hl.M(24.0f);
             default:
-                return gl.M(24.0f);
+                return hl.M(24.0f);
         }
     }
 
@@ -59,9 +59,9 @@ public final class xt extends Drawable {
     public final int getIntrinsicWidth() {
         switch (this.a) {
             case 0:
-                return gl.M(24.0f);
+                return hl.M(24.0f);
             default:
-                return gl.M(24.0f);
+                return hl.M(24.0f);
         }
     }
 

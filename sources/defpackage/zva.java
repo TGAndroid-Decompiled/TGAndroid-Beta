@@ -1,95 +1,144 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
-import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.OvalShape;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.tl.TL_stars;
-public final class zva extends FrameLayout {
-    public final de0 a;
-    public final ewa b;
-    public final hn c;
-    public TL_stars.starGiftAttributeBackdrop d;
-    public TL_stars.starGiftAttributePattern e;
-    public float f;
+import android.os.Bundle;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class zva implements Runnable {
+    public final byte a = 0;
+    public final sya b;
+    public final TLObject c;
+    public final long d;
+    public final long e;
+    public final TLRPC.TL_error f;
+    public final long h;
+    public final Object n;
 
-    public zva(Context context) {
-        super(context);
-        de0 de0Var = new de0(context);
-        this.a = de0Var;
-        de0Var.setRoundRadius(gl.M(13.0f));
-        addView(de0Var, que.d(26, 26.0f, 49, 0.0f, 11.33f, 0.0f, 0.0f));
-        ewa ewaVar = new ewa(context);
-        this.b = ewaVar;
-        ewaVar.e = gl.M(18.0f);
-        ewaVar.a.setStrokeWidth(gl.M(3.0f));
-        addView(ewaVar, que.d(48, 48.0f, 49, 0.0f, 0.66f, 0.0f, 0.0f));
-        hn hnVar = new hn(context, false, false, false);
-        this.c = hnVar;
-        hnVar.setTypeface(gl.o());
-        hnVar.setGravity(17);
-        hnVar.setTextSize(gl.M(12.0f));
-        hnVar.setTextColor(-1);
-        addView(hnVar, que.d(-1, 14.0f, 48, 0.0f, 39.0f, 0.0f, 0.0f));
-        c(false, 0.0f);
-        g1f.a(this);
+    public zva(sya syaVar, id idVar, TLObject tLObject, long j, long j2, long j3, TLRPC.TL_error tL_error) {
+        this.b = syaVar;
+        this.n = idVar;
+        this.c = tLObject;
+        this.d = j;
+        this.e = j2;
+        this.h = j3;
+        this.f = tL_error;
     }
 
-    public final void a(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop) {
-        this.d = stargiftattributebackdrop;
-        this.e = null;
-        de0 de0Var = this.a;
-        de0Var.setScaleX(1.0f);
-        de0Var.setScaleY(1.0f);
-        if (stargiftattributebackdrop != null) {
-            de0Var.setAlpha(1.0f);
-            OvalShape ovalShape = new OvalShape();
-            ovalShape.resize(gl.M(26.0f), gl.M(26.0f));
-            ShapeDrawable shapeDrawable = new ShapeDrawable(ovalShape);
-            shapeDrawable.setIntrinsicWidth(gl.M(26.0f));
-            shapeDrawable.setIntrinsicHeight(gl.M(26.0f));
-            shapeDrawable.getPaint().setShader(new RadialGradient(gl.M(13.0f), gl.M(13.0f), gl.M(13.0f), new int[]{stargiftattributebackdrop.center_color | (-16777216), stargiftattributebackdrop.edge_color | (-16777216)}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-            de0Var.setImageDrawable(shapeDrawable);
-            return;
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                sya syaVar = this.b;
+                TLObject tLObject = this.c;
+                long j = this.d;
+                long j2 = this.e;
+                long j3 = this.h;
+                TLRPC.TL_error tL_error = this.f;
+                syaVar.getClass();
+                ((id) this.n).b(400L);
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    if (tLObject instanceof TLRPC.TL_boolTrue) {
+                        syaVar.dismiss();
+                        e1b.v(syaVar.a, false).M(j);
+                        if (j >= 0) {
+                            TLRPC.UserFull Y1 = ef7.s1(syaVar.a).Y1(j2);
+                            if (Y1 != null) {
+                                int max = Math.max(0, Y1.stargifts_count - 1);
+                                Y1.stargifts_count = max;
+                                if (max <= 0) {
+                                    Y1.flags2 &= -257;
+                                }
+                            }
+                            e1b.v(syaVar.a, false).L();
+                            e1b.v(syaVar.a, false).Q(true);
+                            if (!(S instanceof h3b)) {
+                                h3b h3bVar = new h3b();
+                                h3bVar.whenFullyVisible(new jua(h3bVar, j3, (byte) 1));
+                                S.presentFragment(h3bVar);
+                                return;
+                            }
+                            e31.b0(S).I(2131624223, xd6.M0(2131750172, null), xd6.H(',', "Gift2Converted", (int) j3)).k(true);
+                            return;
+                        }
+                        Bundle bundle = new Bundle();
+                        bundle.putLong("chat_id", -j);
+                        bundle.putBoolean("start_from_monetization", true);
+                        q5b q5bVar = new q5b(bundle);
+                        kt0.g(syaVar.a).h(j, true);
+                        kt0.g(syaVar.a).l(j);
+                        q5bVar.whenFullyVisible(new jua(q5bVar, j3, (byte) 2));
+                        S.presentFragment(q5bVar);
+                        return;
+                    } else if (tL_error != null) {
+                        syaVar.j().t(e31.W(tL_error.text), null).k(false);
+                        return;
+                    } else {
+                        syaVar.j().t(xd6.M0(2131743526, null), null).k(false);
+                        return;
+                    }
+                }
+                return;
+            default:
+                sya syaVar2 = this.b;
+                TLObject tLObject2 = this.c;
+                long j4 = this.d;
+                long j5 = this.e;
+                ngc ngcVar = (ngc) this.n;
+                TLRPC.TL_error tL_error2 = this.f;
+                long j6 = this.h;
+                if (tLObject2 instanceof TLRPC.TL_payments_paymentResult) {
+                    TLRPC.TL_payments_paymentResult tL_payments_paymentResult = (TLRPC.TL_payments_paymentResult) tLObject2;
+                    ef7.s1(syaVar2.a).j4(tL_payments_paymentResult.updates.users, false);
+                    ef7.s1(syaVar2.a).c4(tL_payments_paymentResult.updates.chats, false);
+                    e1b.v(syaVar2.a, false).Q(false);
+                    e1b.v(syaVar2.a, false).M(j4);
+                    e1b.v(syaVar2.a, false).M(j5);
+                    e1b.v(syaVar2.a, false).L();
+                    ngcVar.a(null);
+                    e S2 = LaunchActivity.S();
+                    if (S2 != null) {
+                        if (j4 >= 0 && j5 >= 0) {
+                            cv1 fa = cv1.fa(j4);
+                            fa.whenFullyVisible(new fwa(syaVar2, fa, j4, (byte) 1));
+                            S2.presentFragment(fa);
+                        } else {
+                            w21 I = e31.b0(S2).I(2131624029, xd6.M0(2131749835, null), hl.T2(xd6.a0(null, null, 2131749836, syaVar2.t1(), ig3.s(j4))));
+                            I.u = true;
+                            I.j();
+                        }
+                    }
+                    Utilities.d.c(new kwa(syaVar2, tL_payments_paymentResult, (byte) 1));
+                    return;
+                } else if (tL_error2 != null && "BALANCE_TOO_LOW".equals(tL_error2.text)) {
+                    if (!ef7.s1(syaVar2.a).i5()) {
+                        syaVar2.f2.setLoading(false);
+                        e1b.d0(syaVar2.getContext(), syaVar2.J0);
+                        return;
+                    }
+                    e1b v = e1b.v(syaVar2.a, false);
+                    n30 n30Var = new n30(syaVar2, j6, j4, ngcVar, (byte) 15);
+                    v.e = false;
+                    v.n(n30Var, false, true);
+                    v.e = true;
+                    return;
+                } else {
+                    ngcVar.a(tL_error2);
+                    syaVar2.j().g0(tL_error2, false);
+                    return;
+                }
         }
-        de0Var.setAlpha(1.0f);
-        de0Var.setImageDrawable(pqb.K(gl.M(26.0f), pqb.p1(0.25f, -1)));
     }
 
-    public final void b(TL_stars.starGiftAttributePattern stargiftattributepattern) {
-        this.d = null;
-        this.e = stargiftattributepattern;
-        de0 de0Var = this.a;
-        if (stargiftattributepattern == null) {
-            de0Var.setAlpha(0.25f);
-            de0Var.setScaleX(0.75f);
-            de0Var.setScaleY(0.75f);
-            de0Var.setTranslationY(0.0f);
-            de0Var.setAnimatedEmojiDrawable(null);
-            de0Var.setImageResource(2131231979);
-            return;
-        }
-        de0Var.setAlpha(1.0f);
-        de0Var.setScaleX(0.95f);
-        de0Var.setScaleY(0.95f);
-        de0Var.setTranslationY(gl.M(2.0f));
-        vl l = vl.l(pdc.t0, 9, stargiftattributepattern.document);
-        l.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        de0Var.setAnimatedEmojiDrawable(l);
-    }
-
-    public final void c(boolean z, float f) {
-        this.f = f;
-        ewa ewaVar = this.b;
-        ewaVar.d = f;
-        if (!z) {
-            ewaVar.b.e(true, f);
-        }
-        ewaVar.invalidate();
-        this.c.c(Math.round(f * 100.0f) + "%", z, true);
+    public zva(sya syaVar, TLObject tLObject, long j, long j2, ngc ngcVar, TLRPC.TL_error tL_error, long j3) {
+        this.b = syaVar;
+        this.c = tLObject;
+        this.d = j;
+        this.e = j2;
+        this.n = ngcVar;
+        this.f = tL_error;
+        this.h = j3;
     }
 }

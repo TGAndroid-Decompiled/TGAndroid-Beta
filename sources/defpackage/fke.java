@@ -1,28 +1,17 @@
 package defpackage;
-public enum fke implements pve {
-    UNKNOWN_FORMAT(0),
-    CONTACT_INFO(1),
-    EMAIL(2),
-    ISBN(3),
-    PHONE(4),
-    PRODUCT(5),
-    SMS(6),
-    TEXT(7),
-    URL(8),
-    WIFI(9),
-    GEO(10),
-    CALENDAR_EVENT(11),
-    DRIVER_LICENSE(12),
-    BOARDING_PASS(13);
-    
-    public final byte a;
+public final class fke implements cu7 {
+    public static final fke a = new Object();
 
-    fke(int i) {
-        this.a = i;
+    static {
+        irb.z(irb.r(qtd.class, irb.v(irb.r(qtd.class, new isd(1)), 2)));
     }
 
     @Override
-    public final String toString() {
-        return "<" + fke.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

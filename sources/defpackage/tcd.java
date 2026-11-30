@@ -1,82 +1,47 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Iterator;
-public final class tcd extends sda {
-    public final up2 b;
-    public final zed c;
-
-    public tcd(zed zedVar, up2 up2Var) {
-        super((byte) 2);
-        this.c = zedVar;
-        up2Var.getClass();
-        this.b = up2Var;
-    }
-
+import android.os.IBinder;
+import android.os.IInterface;
+public final class tcd extends v15 {
     @Override
-    public final void clear() {
-        Iterator it = iterator();
-        while (true) {
-            d3 d3Var = (d3) it;
-            if (d3Var.hasNext()) {
-                d3Var.next();
-                d3Var.remove();
-            } else {
-                return;
-            }
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        return this.b.containsKey(obj);
-    }
-
-    @Override
-    public final boolean containsAll(Collection collection) {
-        return this.b.keySet().containsAll(collection);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj && !this.b.keySet().equals(obj)) {
-            return false;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.moduleinstall.internal.IModuleInstallService");
+        if (queryLocalInterface instanceof wbd) {
+            return (wbd) queryLocalInterface;
         }
+        return new k8d(iBinder, "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService", (byte) 1);
+    }
+
+    @Override
+    public final l94[] f() {
+        return hnd.b;
+    }
+
+    @Override
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START";
+    }
+
+    @Override
+    public final boolean p() {
         return true;
     }
 
     @Override
-    public final int hashCode() {
-        return this.b.keySet().hashCode();
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        return this.b.isEmpty();
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new d3(this, this.b.entrySet().iterator(), (byte) 7);
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        Collection collection = (Collection) this.b.remove(obj);
-        if (collection != null) {
-            int size = collection.size();
-            collection.clear();
-            this.c.d -= size;
-            if (size > 0) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final int size() {
-        return this.b.size();
+    public final boolean x() {
+        return true;
     }
 }

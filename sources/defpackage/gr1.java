@@ -8,8 +8,8 @@ import org.telegram.ui.ActionBar.e;
 public final class gr1 extends fl1 {
     public final cv1 z2;
 
-    public gr1(cv1 cv1Var, kqb kqbVar, Context context) {
-        super(kqbVar, context, false);
+    public gr1(cv1 cv1Var, trb trbVar, Context context) {
+        super(trbVar, context, false);
         this.z2 = cv1Var;
     }
 
@@ -17,10 +17,10 @@ public final class gr1 extends fl1 {
     public final void onDraw(Canvas canvas) {
         a aVar;
         cv1 cv1Var = this.z2;
-        if (cv1Var.S8 == null) {
-            float y = ((cv1Var.A0.getY() + cv1Var.Q9) - getY()) - gl.M(4.0f);
+        if (cv1Var.T8 == null) {
+            float y = ((cv1Var.A0.getY() + cv1Var.R9) - getY()) - hl.M(4.0f);
             aVar = ((e) cv1Var).actionBar;
-            if (aVar.getVisibility() == 0 || cv1Var.Ba != null) {
+            if (aVar.getVisibility() == 0 || cv1Var.Ca != null) {
                 y -= a.getCurrentActionBarHeight() / 2.0f;
             }
             if (y > 0.0f) {
@@ -43,7 +43,7 @@ public final class gr1 extends fl1 {
         if (getAlpha() != 0.0f) {
             cv1 cv1Var = this.z2;
             aVar = ((e) cv1Var).actionBar;
-            if (!aVar.z() && !cv1Var.b8()) {
+            if (!aVar.y() && !cv1Var.a8()) {
                 return super.onInterceptTouchEvent(motionEvent);
             }
             return false;
@@ -57,7 +57,7 @@ public final class gr1 extends fl1 {
         if (getAlpha() != 0.0f) {
             cv1 cv1Var = this.z2;
             aVar = ((e) cv1Var).actionBar;
-            if (!aVar.z() && !cv1Var.b8()) {
+            if (!aVar.y() && !cv1Var.a8()) {
                 return super.onTouchEvent(motionEvent);
             }
             return false;

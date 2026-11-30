@@ -1,7 +1,7 @@
 package defpackage;
-public final class li extends cs7 {
+public final class li extends kt7 {
     @Override
     public final CharSequence d(int i) {
-        return sc6.G(i, "Minutes", new Object[0]);
+        return xd6.G(i, "Hours", new Object[0]);
     }
 }

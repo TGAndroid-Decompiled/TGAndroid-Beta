@@ -27,9 +27,9 @@ public final class po1 implements Runnable {
         switch (b) {
             case 0:
                 cv1 cv1Var = (cv1) obj;
-                ce7 messagesController = cv1Var.getMessagesController();
+                ef7 messagesController = cv1Var.getMessagesController();
                 long j2 = cv1Var.l6;
-                if (fd2.T(cv1Var.e)) {
+                if (gd2.T(cv1Var.e)) {
                     j = cv1Var.l6;
                 } else {
                     j = 0;
@@ -47,7 +47,7 @@ public final class po1 implements Runnable {
                 connectionsManager.sendRequest(getuniquestargift, new RequestDelegate() {
                     @Override
                     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                        gl.d3(new f21(tLObject, i, z, i2, str));
+                        hl.d3(new f21(tLObject, i, z, i2, str));
                     }
                 });
                 return;

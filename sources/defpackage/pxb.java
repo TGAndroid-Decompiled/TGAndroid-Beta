@@ -1,35 +1,20 @@
 package defpackage;
-public enum pxb extends izb {
+public final class pxb extends mw5 {
+    public final StringBuilder e;
+
     public pxb() {
-        super("ScriptDataDoubleEscapedDash", 29);
+        super(4, (byte) 2);
+        this.e = new StringBuilder();
     }
 
     @Override
-    public final void c(swb swbVar, kk1 kk1Var) {
-        char d = kk1Var.d();
-        nxb nxbVar = izb.S;
-        if (d != 0) {
-            if (d != '-') {
-                if (d != '<') {
-                    if (d != 65535) {
-                        swbVar.f(d);
-                        swbVar.c = nxbVar;
-                        return;
-                    }
-                    swbVar.l(this);
-                    swbVar.c = izb.a;
-                    return;
-                }
-                swbVar.f(d);
-                swbVar.c = izb.V;
-                return;
-            }
-            swbVar.f(d);
-            swbVar.c = izb.U;
-            return;
-        }
-        swbVar.m(this);
-        swbVar.f((char) 65533);
-        swbVar.c = nxbVar;
+    public final mw5 s() {
+        mw5.t(this.e);
+        return this;
+    }
+
+    @Override
+    public final String toString() {
+        return "<!--" + this.e.toString() + "-->";
     }
 }

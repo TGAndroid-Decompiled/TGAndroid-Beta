@@ -24,13 +24,13 @@ public final class qa0 {
                 if (str3 != null) {
                     return;
                 }
-                m6d.h("Null modelClass");
+                p4d.j("Null modelClass");
                 throw null;
             }
-            m6d.h("Null manufacturer");
+            p4d.j("Null manufacturer");
             throw null;
         }
-        m6d.h("Null model");
+        p4d.j("Null model");
         throw null;
     }
 

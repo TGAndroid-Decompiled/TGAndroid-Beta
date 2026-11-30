@@ -1,47 +1,126 @@
 package defpackage;
 
 import j$.util.DesugarCollections;
+import java.nio.charset.Charset;
+import java.util.AbstractList;
 import java.util.ArrayList;
-import java.util.Collections;
+import java.util.Collection;
 import java.util.List;
-public final class jvd extends hud {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+import java.util.RandomAccess;
+public final class jvd extends ljd implements uvd, RandomAccess {
+    public final ArrayList b;
+
+    static {
+        new jvd(10).a = false;
+    }
+
+    public jvd(int i) {
+        this(new ArrayList(i));
+    }
 
     @Override
-    public final void b(jqd jqdVar, jqd jqdVar2, long j) {
-        ArrayList arrayList;
-        List list = (List) h7e.l(j, jqdVar2);
-        int size = list.size();
-        List list2 = (List) h7e.l(j, jqdVar);
-        if (list2.isEmpty()) {
-            if (list2 instanceof cud) {
-                list2 = new qtd(size);
-            } else {
-                list2 = new ArrayList(size);
+    public final void add(int i, Object obj) {
+        h();
+        this.b.add(i, (String) obj);
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override
+    public final boolean addAll(int i, Collection collection) {
+        h();
+        if (collection instanceof uvd) {
+            collection = ((uvd) collection).c();
+        }
+        boolean addAll = this.b.addAll(i, collection);
+        ((AbstractList) this).modCount++;
+        return addAll;
+    }
+
+    @Override
+    public final List c() {
+        return DesugarCollections.unmodifiableList(this.b);
+    }
+
+    @Override
+    public final void clear() {
+        h();
+        this.b.clear();
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override
+    public final std f(int i) {
+        ArrayList arrayList = this.b;
+        if (i >= arrayList.size()) {
+            ArrayList arrayList2 = new ArrayList(i);
+            arrayList2.addAll(arrayList);
+            return new jvd(arrayList2);
+        }
+        vd8.d();
+        return null;
+    }
+
+    @Override
+    public final uvd g() {
+        if (this.a) {
+            return new l8e(this);
+        }
+        return this;
+    }
+
+    @Override
+    public final java.lang.Object get(int r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jvd.get(int):java.lang.Object");
+    }
+
+    @Override
+    public final Object remove(int i) {
+        h();
+        Object remove = this.b.remove(i);
+        ((AbstractList) this).modCount++;
+        if (remove instanceof String) {
+            return (String) remove;
+        }
+        if (remove instanceof kmd) {
+            kmd kmdVar = (kmd) remove;
+            Charset charset = ksd.a;
+            if (kmdVar.size() == 0) {
+                return "";
             }
-            h7e.d(j, jqdVar, list2);
-        } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof r6e) {
-                r6e r6eVar = (r6e) list2;
-                List qtdVar = new qtd(r6eVar.a.size() + size);
-                qtdVar.addAll(r6eVar);
-                arrayList = qtdVar;
+            return new String(kmdVar.b, kmdVar.h(), kmdVar.size(), charset);
+        }
+        return new String((byte[]) remove, ksd.a);
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        h();
+        Object obj2 = this.b.set(i, (String) obj);
+        if (obj2 instanceof String) {
+            return (String) obj2;
+        }
+        if (obj2 instanceof kmd) {
+            kmd kmdVar = (kmd) obj2;
+            Charset charset = ksd.a;
+            if (kmdVar.size() == 0) {
+                return "";
             }
-            h7e.d(j, jqdVar, arrayList);
-            list2 = arrayList;
+            return new String(kmdVar.b, kmdVar.h(), kmdVar.size(), charset);
         }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
-        }
-        if (size2 > 0) {
-            list = list2;
-        }
-        h7e.d(j, jqdVar, list);
+        return new String((byte[]) obj2, ksd.a);
+    }
+
+    @Override
+    public final int size() {
+        return this.b.size();
+    }
+
+    public jvd(ArrayList arrayList) {
+        this.b = arrayList;
+    }
+
+    @Override
+    public final boolean addAll(Collection collection) {
+        return addAll(this.b.size(), collection);
     }
 }

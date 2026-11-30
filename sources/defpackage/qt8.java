@@ -1,39 +1,30 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ProfileActivity;
-public final class qt8 implements View.OnClickListener {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class qt8 implements RequestDelegate {
     public final byte a;
-    public final cu8 b;
+    public final st8 b;
 
-    public qt8(cu8 cu8Var, byte b) {
+    public qt8(st8 st8Var, byte b) {
         this.a = b;
-        this.b = cu8Var;
+        this.b = st8Var;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        cu8 cu8Var = this.b;
+        st8 st8Var = this.b;
         switch (b) {
             case 0:
-                ProfileActivity profileActivity = cu8Var.e;
-                profileActivity.getMessagesController().G3(profileActivity, profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1)), null, profileActivity.getClassGuid(), null, false, false);
+                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
+                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
+                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
+                st8Var.c.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new qt8(st8Var, (byte) 1));
                 return;
             default:
-                ProfileActivity profileActivity2 = cu8Var.e;
-                profileActivity2.S4 = !profileActivity2.S4;
-                if (!profileActivity2.R4) {
-                    profileActivity2.R4 = true;
-                }
-                profileActivity2.i3();
-                view.requestLayout();
-                profileActivity2.d.g(profileActivity2.P3);
-                int i = profileActivity2.r6;
-                if (i >= 0) {
-                    profileActivity2.c.g1(i, profileActivity2.s6 - profileActivity2.a.getPaddingTop());
-                    return;
-                }
+                st8Var.c.getMessagesController().a3(true);
                 return;
         }
     }

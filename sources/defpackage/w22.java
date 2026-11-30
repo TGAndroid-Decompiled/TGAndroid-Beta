@@ -12,8 +12,8 @@ public final class w22 {
     }
 
     public static w22 a(Object obj) {
-        if (obj instanceof rv2) {
-            return new w22(2, ((rv2) obj).a);
+        if (obj instanceof tv2) {
+            return new w22(2, ((tv2) obj).a);
         }
         if (obj instanceof TLRPC.User) {
             return new w22(1, ((TLRPC.User) obj).id);
@@ -36,6 +36,6 @@ public final class w22 {
     }
 
     public final int hashCode() {
-        return Objects.hash(km8.b(this.a), Long.valueOf(this.b));
+        return Objects.hash(tn8.b(this.a), Long.valueOf(this.b));
     }
 }

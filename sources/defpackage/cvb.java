@@ -1,11 +1,10 @@
 package defpackage;
+public final class cvb {
+    public final Object[] a;
+    public final tx2[] b;
 
-import java.util.concurrent.CancellationException;
-public final class cvb extends CancellationException {
-    public final transient dvb a;
-
-    public cvb(String str, dvb dvbVar) {
-        super(str);
-        this.a = dvbVar;
+    public cvb(int i, xx2 xx2Var) {
+        this.a = new Object[i];
+        this.b = new tx2[i];
     }
 }

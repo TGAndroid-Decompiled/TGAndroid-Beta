@@ -1,68 +1,68 @@
 package defpackage;
-public final class xta implements Runnable {
-    public final byte a;
-    public final kxa b;
-    public final long c;
 
-    public xta(kxa kxaVar, long j, byte b) {
-        this.a = b;
-        this.b = kxaVar;
-        this.c = j;
+import android.animation.TimeAnimator;
+import android.animation.ValueAnimator;
+public final class xta extends TimeAnimator {
+    public int a;
+    public int b;
+    public ValueAnimator.AnimatorUpdateListener c;
+    public Float d;
+    public float[] e;
+
+    @Override
+    public final void addUpdateListener(ValueAnimator.AnimatorUpdateListener animatorUpdateListener) {
+        this.c = animatorUpdateListener;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        kxa kxaVar = this.b;
-        switch (b) {
-            case 0:
-                kxaVar.Z1(j);
-                return;
-            case 1:
-                kxaVar.Z1(j);
-                return;
-            case 2:
-                vta vtaVar = kxaVar.s3;
-                kxaVar.A2(1, true, null);
-                if (j > 0) {
-                    gl.r(vtaVar);
-                    gl.d3(vtaVar);
+    public final void end() {
+        this.c = null;
+        super.end();
+    }
+
+    @Override
+    public final Object getAnimatedValue() {
+        return this.d;
+    }
+
+    @Override
+    public final void setFloatValues(float[] fArr) {
+        super.setFloatValues(fArr);
+        this.e = fArr;
+    }
+
+    @Override
+    public final void start() {
+        setTimeListener(new TimeAnimator.TimeListener() {
+            @Override
+            public final void onTimeUpdate(TimeAnimator timeAnimator, long j, long j2) {
+                int i;
+                xta xtaVar = xta.this;
+                int i2 = xtaVar.a;
+                if (i2 > 0 && (i = xtaVar.b) > 0) {
+                    int i3 = i2 - 1;
+                    xtaVar.a = i3;
+                    if (xtaVar.c != null) {
+                        float[] fArr = xtaVar.e;
+                        if (fArr != null && fArr.length == 2) {
+                            float interpolation = xtaVar.getInterpolator().getInterpolation(1.0f - (i3 / i));
+                            float[] fArr2 = xtaVar.e;
+                            float f = fArr2[0];
+                            xtaVar.d = Float.valueOf(((fArr2[1] - f) * interpolation) + f);
+                            xtaVar.c.onAnimationUpdate(xtaVar);
+                            return;
+                        }
+                        xtaVar.end();
+                        return;
+                    }
                     return;
                 }
-                return;
-            case 3:
-                kxaVar.Z1(j);
-                return;
-            case 4:
-                kxaVar.Z1(j);
-                return;
-            case 5:
-                r1b r1bVar = new r1b(kxaVar.getContext(), kxaVar.J0, this.c, 10, null, new x9a(kxaVar, new boolean[]{false}, (byte) 21), 0L);
-                r1bVar.setOnDismissListener(new fva(kxaVar, (byte) 0));
-                r1bVar.show();
-                return;
-            case 6:
-                kxaVar.V1(j);
-                return;
-            case 7:
-                kxaVar.Z1(j);
-                return;
-            case 8:
-                kxaVar.V1(j);
-                return;
-            case 9:
-                kxaVar.Z1(j);
-                return;
-            case 10:
-                kxaVar.V1(j);
-                return;
-            case 11:
-                kxaVar.Z1(j);
-                return;
-            default:
-                kxaVar.V1(j);
-                return;
-        }
+                xtaVar.end();
+            }
+        });
+        int duration = (int) (((float) getDuration()) / hl.t);
+        this.a = duration;
+        this.b = duration;
+        super.start();
     }
 }

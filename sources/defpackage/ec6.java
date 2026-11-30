@@ -1,45 +1,19 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-public final class ec6 implements nea {
-    public final Bundle a;
+import org.telegram.tgnet.RequestDelegate;
+public final class ec6 implements RequestDelegate {
+    public final byte a;
+    public final fc6 b;
+    public final int c;
 
-    public ec6(Context context) {
-        context.getClass();
-        Bundle bundle = context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData;
-        this.a = bundle == null ? Bundle.EMPTY : bundle;
+    public ec6(fc6 fc6Var, int i, byte b) {
+        this.a = b;
+        this.b = fc6Var;
+        this.c = i;
     }
 
     @Override
-    public final Object a(ix2 ix2Var) {
-        return xbc.a;
-    }
-
-    @Override
-    public final Boolean b() {
-        Bundle bundle = this.a;
-        if (bundle.containsKey("firebase_sessions_enabled")) {
-            return Boolean.valueOf(bundle.getBoolean("firebase_sessions_enabled"));
-        }
-        return null;
-    }
-
-    @Override
-    public final ls3 c() {
-        Bundle bundle = this.a;
-        if (bundle.containsKey("firebase_sessions_sessions_restart_timeout")) {
-            return new ls3(jme.c(bundle.getInt("firebase_sessions_sessions_restart_timeout"), ps3.SECONDS));
-        }
-        return null;
-    }
-
-    @Override
-    public final Double d() {
-        Bundle bundle = this.a;
-        if (bundle.containsKey("firebase_sessions_sampling_rate")) {
-            return Double.valueOf(bundle.getDouble("firebase_sessions_sampling_rate"));
-        }
-        return null;
+    public final void run(org.telegram.tgnet.TLObject r13, org.telegram.tgnet.TLRPC.TL_error r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ec6.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
     }
 }

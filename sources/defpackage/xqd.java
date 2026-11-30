@@ -1,20 +1,17 @@
 package defpackage;
-public final class xqd implements Runnable {
-    public final gwd a;
-    public final mud b;
+public final class xqd implements cu7 {
+    public static final xqd a = new Object();
 
-    public xqd(gwd gwdVar, mud mudVar) {
-        this.a = gwdVar;
-        this.b = mudVar;
+    static {
+        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)));
     }
 
     @Override
-    public final void run() {
-        if (this.a.a == this) {
-            mud mudVar = this.b;
-            if (ord.h.f(this.a, this, gwd.h(mudVar))) {
-                gwd.j(this.a);
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

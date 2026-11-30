@@ -1,8 +1,43 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class e28 {
-    public TLRPC.TL_secureValue a;
-    public boolean b;
-    public boolean c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+public final class e28 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final f28 b;
+
+    public e28(f28 f28Var, byte b) {
+        this.a = b;
+        this.b = f28Var;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        f28 f28Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = (AnimatorSet) f28Var.e;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    f28Var.e = null;
+                    return;
+                }
+                return;
+            case 1:
+                AnimatorSet animatorSet2 = (AnimatorSet) f28Var.e;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    f28Var.e = null;
+                    return;
+                }
+                return;
+            default:
+                AnimatorSet animatorSet3 = (AnimatorSet) f28Var.e;
+                if (animatorSet3 != null && animatorSet3.equals(animator)) {
+                    f28Var.e = null;
+                    return;
+                }
+                return;
+        }
+    }
 }

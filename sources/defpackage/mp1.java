@@ -5,7 +5,7 @@ import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class mp1 implements ukc {
+public final class mp1 implements cmc {
     public final AtomicBoolean a;
     public final LinearLayout b;
     public final int c;
@@ -45,7 +45,7 @@ public final class mp1 implements ukc {
                 if (i3 >= childCount) {
                     break;
                 }
-                y59 y59Var = (y59) linearLayout.getChildAt(i3);
+                e79 e79Var = (e79) linearLayout.getChildAt(i3);
                 if (i3 == i) {
                     f2 = 1.0f - f;
                 } else if (i3 == (i + 1) % this.c) {
@@ -53,17 +53,17 @@ public final class mp1 implements ukc {
                 } else {
                     f2 = 0.0f;
                 }
-                y59Var.setOutlineProgress(f2);
+                e79Var.setOutlineProgress(f2);
                 if (i3 == i) {
-                    f3 = y59Var.getX() - ((horizontalScrollView.getWidth() - y59Var.getWidth()) / 2.0f);
+                    f3 = e79Var.getX() - ((horizontalScrollView.getWidth() - e79Var.getWidth()) / 2.0f);
                 }
                 if (i3 == i + 1) {
-                    f4 = y59Var.getX() - ((horizontalScrollView.getWidth() - y59Var.getWidth()) / 2.0f);
+                    f4 = e79Var.getX() - ((horizontalScrollView.getWidth() - e79Var.getWidth()) / 2.0f);
                 }
                 i3++;
             }
             if (f3 != -1.0f && f4 != -1.0f) {
-                horizontalScrollView.setScrollX((int) me4.A(f4, f3, f, f3));
+                horizontalScrollView.setScrollX((int) se4.A(f4, f3, f, f3));
             }
             int i4 = this.e.get(i, 0);
             this.f.getSwipeBack().f(this.g[0], (int) ((sparseIntArray.get(i + 1, 0) * f) + ((1.0f - f) * i4)), false);

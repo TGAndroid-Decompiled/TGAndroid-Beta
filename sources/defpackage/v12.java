@@ -3,16 +3,16 @@ package defpackage;
 import android.text.TextUtils;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class v12 implements zec {
+public final class v12 implements ggc {
     public final byte a;
     public final c22 b;
-    public final ce7 c;
+    public final ef7 c;
     public final int d;
 
-    public v12(c22 c22Var, ce7 ce7Var, int i, byte b) {
+    public v12(c22 c22Var, ef7 ef7Var, int i, byte b) {
         this.a = b;
         this.b = c22Var;
-        this.c = ce7Var;
+        this.c = ef7Var;
         this.d = i;
     }
 
@@ -24,7 +24,7 @@ public final class v12 implements zec {
         byte b = this.a;
         boolean z = false;
         int i = this.d;
-        ce7 ce7Var = this.c;
+        ef7 ef7Var = this.c;
         c22 c22Var = this.b;
         switch (b) {
             case 0:
@@ -33,7 +33,7 @@ public final class v12 implements zec {
                 c22Var.e0 = -1;
                 c22Var.n0 = false;
                 if (messages_botresults != null) {
-                    ce7Var.j4(messages_botresults.users, false);
+                    ef7Var.j4(messages_botresults.users, false);
                     ArrayList<TLRPC.BotInlineResult> arrayList = messages_botresults.results;
                     int size = arrayList.size();
                     int i2 = 0;
@@ -53,7 +53,7 @@ public final class v12 implements zec {
                                 TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
                                 tL_message.from_id = tL_peerUser;
                                 TLRPC.Peer peer = tL_message.peer_id;
-                                long e = pdc.h(i).e();
+                                long e = wec.h(i).e();
                                 tL_peerUser.user_id = e;
                                 peer.user_id = e;
                                 tL_message.date = (int) (System.currentTimeMillis() / 1000);
@@ -64,9 +64,9 @@ public final class v12 implements zec {
                                 tL_messageMediaDocument.document = tL_botInlineMediaResult.document;
                                 tL_message.flags |= 768;
                                 ?? obj3 = new Object();
-                                y57 y57Var = new y57(i, tL_message, false, true);
-                                obj3.e = y57Var;
-                                TLRPC.Document F0 = y57Var.F0();
+                                a77 a77Var = new a77(i, tL_message, false, true);
+                                obj3.e = a77Var;
+                                TLRPC.Document F0 = a77Var.F0();
                                 if (F0 != null) {
                                     int i4 = 0;
                                     while (true) {
@@ -103,8 +103,8 @@ public final class v12 implements zec {
                 c22Var.V = -1;
                 c22Var.a0 = false;
                 if (messages_messages != null) {
-                    ce7Var.j4(messages_messages.users, false);
-                    ce7Var.c4(messages_messages.chats, false);
+                    ef7Var.j4(messages_messages.users, false);
+                    ef7Var.c4(messages_messages.chats, false);
                     ArrayList<TLRPC.Message> arrayList3 = messages_messages.messages;
                     int size2 = arrayList3.size();
                     int i5 = 0;
@@ -112,9 +112,9 @@ public final class v12 implements zec {
                         TLRPC.Message message = arrayList3.get(i5);
                         i5++;
                         ?? obj4 = new Object();
-                        y57 y57Var2 = new y57(i, message, false, true);
-                        obj4.e = y57Var2;
-                        TLRPC.Document F02 = y57Var2.F0();
+                        a77 a77Var2 = new a77(i, message, false, true);
+                        obj4.e = a77Var2;
+                        TLRPC.Document F02 = a77Var2.F0();
                         if (F02 != null) {
                             int i6 = 0;
                             while (true) {

@@ -1,31 +1,31 @@
 package defpackage;
-public final class yb1 implements gfc {
+public final class yb1 implements ngc {
     public final byte a;
-    public final zdb b;
+    public final gfb b;
 
-    public yb1(zdb zdbVar, byte b) {
+    public yb1(gfb gfbVar, byte b) {
         this.a = b;
-        this.b = zdbVar;
+        this.b = gfbVar;
     }
 
     @Override
     public final void a(Object obj) {
         byte b = this.a;
-        zdb zdbVar = this.b;
+        gfb gfbVar = this.b;
         Integer num = (Integer) obj;
         switch (b) {
             case 0:
-                zdbVar.setPeriod(num.intValue());
-                gfc gfcVar = zdbVar.B1;
-                if (gfcVar != null) {
-                    gfcVar.a(num);
+                gfbVar.setPeriod(num.intValue());
+                ngc ngcVar = gfbVar.B1;
+                if (ngcVar != null) {
+                    ngcVar.a(num);
                     return;
                 }
                 return;
             default:
-                gfc gfcVar2 = zdbVar.C1;
-                if (gfcVar2 != null) {
-                    gfcVar2.a(num);
+                ngc ngcVar2 = gfbVar.C1;
+                if (ngcVar2 != null) {
+                    ngcVar2.a(num);
                     return;
                 }
                 return;

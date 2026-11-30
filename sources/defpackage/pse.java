@@ -1,40 +1,17 @@
 package defpackage;
-public abstract class pse {
-    public static void a(fnb fnbVar, fnb fnbVar2, int i) {
-        if (fnbVar != null && fnbVar2 != null && fnbVar != fnbVar2) {
-            StringBuilder sb = new StringBuilder(i);
-            sb.append(fnbVar.g);
-            dk6 dk6Var = (dk6) fnbVar2.f;
-            for (dk6 dk6Var2 = (dk6) fnbVar.f; dk6Var2 != dk6Var; dk6Var2 = (dk6) dk6Var2.f) {
-                sb.append(((fnb) dk6Var2).g);
-                dk6Var2.g();
-            }
-            fnbVar.g = sb.toString();
-        }
+public final class pse implements cu7 {
+    public static final pse a = new Object();
+
+    static {
+        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)));
     }
 
-    public static void b(dk6 dk6Var, dk6 dk6Var2) {
-        fnb fnbVar = null;
-        fnb fnbVar2 = null;
-        int i = 0;
-        while (dk6Var != null) {
-            if (dk6Var instanceof fnb) {
-                fnbVar2 = (fnb) dk6Var;
-                if (fnbVar == null) {
-                    fnbVar = fnbVar2;
-                }
-                i = fnbVar2.g.length() + i;
-            } else {
-                a(fnbVar, fnbVar2, i);
-                fnbVar = null;
-                fnbVar2 = null;
-                i = 0;
-            }
-            if (dk6Var == dk6Var2) {
-                break;
-            }
-            dk6Var = (dk6) dk6Var.f;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
-        a(fnbVar, fnbVar2, i);
+        throw new ClassCastException();
     }
 }

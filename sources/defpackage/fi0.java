@@ -16,18 +16,18 @@ public final class fi0 {
     public Object e;
     public Object f;
 
-    public fi0(Context context, di0 di0Var, qkc qkcVar) {
+    public fi0(Context context, di0 di0Var, ylc ylcVar) {
         this.a = context;
         this.c = di0Var;
-        this.d = qkcVar;
-        this.e = new uif(this, true);
-        this.f = new uif(this, false);
+        this.d = ylcVar;
+        this.e = new mkf(this, true);
+        this.f = new mkf(this, false);
     }
 
     public final void a() {
         this.a = null;
-        if (((w7a) this.f) != null) {
-            Utilities.e.a((w7a) this.f);
+        if (((d9a) this.f) != null) {
+            Utilities.e.a((d9a) this.f);
         }
         Bitmap bitmap = (Bitmap) this.c;
         if (bitmap != null && !bitmap.isRecycled()) {
@@ -36,11 +36,11 @@ public final class fi0 {
         this.c = null;
     }
 
-    public final Bitmap b(lo5 lo5Var) {
-        if (lo5Var == null) {
+    public final Bitmap b(pp5 pp5Var) {
+        if (pp5Var == null) {
             return null;
         }
-        return c(lo5Var.c, lo5Var.a, lo5Var.e, 0, false);
+        return c(pp5Var.c, pp5Var.a, pp5Var.e, 0, false);
     }
 
     public final Bitmap c(Bitmap bitmap, String str, int i, int i2, boolean z) {
@@ -50,18 +50,18 @@ public final class fi0 {
                 if (bitmap2 != null) {
                     return bitmap2;
                 }
-                if (((w7a) this.f) != null) {
+                if (((d9a) this.f) != null) {
                     return null;
                 }
             }
-            if (((w7a) this.f) != null) {
-                Utilities.e.a((w7a) this.f);
+            if (((d9a) this.f) != null) {
+                Utilities.e.a((d9a) this.f);
             }
             this.a = str;
-            dp3 dp3Var = Utilities.e;
-            w7a w7aVar = new w7a(this, bitmap, i, i2, str, z);
-            this.f = w7aVar;
-            dp3Var.c(w7aVar);
+            gp3 gp3Var = Utilities.e;
+            d9a d9aVar = new d9a(this, bitmap, i, i2, str, z);
+            this.f = d9aVar;
+            gp3Var.c(d9aVar);
             return (Bitmap) this.c;
         }
         return null;

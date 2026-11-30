@@ -18,14 +18,14 @@ public final class se1 implements ValueAnimator.AnimatorUpdateListener {
             case 0:
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 te1Var.n = floatValue;
-                te1Var.f.setTranslationX(floatValue * gl.M(16.0f));
+                te1Var.f.setTranslationX(floatValue * hl.M(16.0f));
                 te1Var.d.setAlpha(te1Var.n);
                 return;
             default:
                 te1Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int i = pqb.z6;
-                kqb kqbVar = te1Var.b;
-                int f = en2.f(te1Var.F, pqb.v0(i, kqbVar), pqb.v0(pqb.n6, kqbVar));
+                int i = xrb.z6;
+                trb trbVar = te1Var.b;
+                int f = fn2.f(te1Var.F, xrb.v0(i, trbVar), xrb.v0(xrb.n6, trbVar));
                 te1Var.e.b(f);
                 te1Var.f.setTextColor(f);
                 return;

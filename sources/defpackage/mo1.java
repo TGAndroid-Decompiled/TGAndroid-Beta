@@ -24,10 +24,10 @@ public final class mo1 implements RequestDelegate {
         cv1 cv1Var = this.b;
         switch (b) {
             case 0:
-                gl.d3(new to1(cv1Var, tL_error, tL_attachMenuBot, user));
+                hl.d3(new to1(cv1Var, tL_error, tL_attachMenuBot, user));
                 return;
             default:
-                gl.d3(new to1(cv1Var, tL_attachMenuBot, tL_error, user));
+                hl.d3(new to1(cv1Var, tL_attachMenuBot, tL_error, user));
                 return;
         }
     }

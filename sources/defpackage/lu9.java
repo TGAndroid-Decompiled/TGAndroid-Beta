@@ -1,10 +1,17 @@
 package defpackage;
-public final class lu9 {
-    public final String a;
-    public final String b;
 
-    public lu9(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class lu9 extends ViewOutlineProvider {
+    public final vu9 a;
+
+    public lu9(vu9 vu9Var) {
+        this.a = vu9Var;
+    }
+
+    @Override
+    public final void getOutline(View view, Outline outline) {
+        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), (1.0f - this.a.U) * hl.M(12.0f));
     }
 }

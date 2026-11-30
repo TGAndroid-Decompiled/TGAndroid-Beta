@@ -32,23 +32,23 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
-public final class x42 extends k12 implements hqb, ap7 {
+public final class x42 extends k12 implements qrb, hq7 {
     public float A0;
     public final gs1 B0;
     public int C0;
     public int D0;
-    public u15 E;
+    public p25 E;
     public int E0;
-    public wk5 F;
+    public am5 F;
     public int F0;
-    public rk5 G;
+    public vl5 G;
     public float H;
     public boolean I;
     public final View J;
-    public final yc K;
-    public final zd6 L;
+    public final zc K;
+    public final ef6 L;
     public final fu M;
-    public final l99 N;
+    public final ra9 N;
     public final v42 O;
     public final ImageView P;
     public final v22 Q;
@@ -91,8 +91,8 @@ public final class x42 extends k12 implements hqb, ap7 {
     public int y0;
     public int z0;
 
-    public x42(s12 s12Var, Context context, final kqb kqbVar, boolean z) {
-        super(s12Var, kqbVar, context);
+    public x42(s12 s12Var, Context context, final trb trbVar, boolean z) {
+        super(s12Var, trbVar, context);
         final cv1 cv1Var;
         int i;
         boolean z2;
@@ -103,7 +103,7 @@ public final class x42 extends k12 implements hqb, ap7 {
         this.V = true;
         this.a0 = new Paint();
         this.c0 = true;
-        int currentActionBarHeight = (gl.q.x - a.getCurrentActionBarHeight()) - gl.M(66.0f);
+        int currentActionBarHeight = (hl.q.x - a.getCurrentActionBarHeight()) - hl.M(66.0f);
         this.q0 = currentActionBarHeight;
         this.r0 = currentActionBarHeight;
         this.s0 = -1;
@@ -116,7 +116,7 @@ public final class x42 extends k12 implements hqb, ap7 {
         this.B0 = new gs1(this, (byte) 1);
         this.E0 = -1;
         this.F0 = -1;
-        gl.b0();
+        hl.b0();
         s12 s12Var2 = this.b;
         e eVar = s12Var2.Z1;
         if (eVar instanceof cv1) {
@@ -129,21 +129,21 @@ public final class x42 extends k12 implements hqb, ap7 {
         if (this.b.I1) {
             this.p0 = (byte) 7;
             i = 7;
-        } else if (z && cv1Var != null && cv1Var.h == null && !cv1Var.W7() && !cec.D(cv1Var.h())) {
+        } else if (z && cv1Var != null && cv1Var.h == null && !cv1Var.V7() && !jfc.D(cv1Var.i())) {
             this.p0 = (byte) 1;
             i = 1;
         } else {
             this.p0 = (byte) 0;
             i = 0;
         }
-        ep7.e().b(this, ep7.y4);
-        ep7.e().b(this, ep7.z4);
+        lq7.e().b(this, lq7.y4);
+        lq7.e().b(this, lq7.z4);
         this.e0 = false;
         this.d0 = false;
         this.f0 = false;
-        zd6 zd6Var = this.L;
-        if (zd6Var != null) {
-            zd6Var.F();
+        ef6 ef6Var = this.L;
+        if (ef6Var != null) {
+            ef6Var.F();
         }
         v42 v42Var = this.O;
         if (v42Var != null) {
@@ -155,123 +155,123 @@ public final class x42 extends k12 implements hqb, ap7 {
             z2 = false;
         }
         this.U = z2;
-        r7 a = this.b.U2.u().a(0, 2131232505);
+        r7 a = this.b.U2.t().a(0, 2131232505);
         a.N();
         a.I = new q10(this, (byte) 3);
         this.x = a;
         this.b.getClass();
         a.setVisibility(0);
-        a.setSearchFieldHint(sc6.M0(2131745556, null));
-        a.setContentDescription(sc6.M0(2131745556, null));
+        a.setSearchFieldHint(xd6.M0(2131745556, null));
+        a.setContentDescription(xd6.M0(2131745556, null));
         EditTextBoldCursor searchField = a.getSearchField();
-        int i2 = pqb.j5;
-        nrb.X(searchField, i2, kqbVar);
-        nrb.v(searchField, i2, kqbVar);
-        nrb.D(searchField, pqb.Me, kqbVar);
-        new FrameLayout.LayoutParams(-1, gl.M(21.0f)).gravity = 83;
-        yc ycVar = new yc((byte) 10, context, this);
-        this.K = ycVar;
-        ycVar.setWillNotDraw(false);
+        int i2 = xrb.j5;
+        vsb.X(searchField, i2, trbVar);
+        vsb.v(searchField, i2, trbVar);
+        vsb.D(searchField, xrb.Me, trbVar);
+        new FrameLayout.LayoutParams(-1, hl.M(21.0f)).gravity = 83;
+        zc zcVar = new zc((byte) 10, context, this);
+        this.K = zcVar;
+        zcVar.setWillNotDraw(false);
         View view = new View(context);
         this.J = view;
-        view.setBackgroundDrawable(new ab1(pqb.B0().o()));
-        r7 r7Var = new r7(context, null, 0, pqb.v0(pqb.lj, this.a), false, kqbVar);
+        view.setBackgroundDrawable(new ab1(xrb.B0().o()));
+        r7 r7Var = new r7(context, null, 0, xrb.v0(xrb.lj, this.a), false, trbVar);
         this.r = r7Var;
         r7Var.setClickable(true);
         r7Var.setSubMenuOpenSide(2);
-        r7Var.setAdditionalXOffset(gl.M(10.0f));
-        r7Var.setAdditionalYOffset(-gl.M(10.0f));
-        r7Var.d(2, 2131232221, null, sc6.M0(2131748436, null), true, false, kqbVar);
-        r7Var.d(3, 2131232357, null, sc6.M0(2131745668, null), true, false, kqbVar);
-        r7Var.d(4, 2131232192, null, sc6.M0(2131749021, null), true, false, kqbVar);
-        r7Var.setContentDescription(sc6.M0(2131754834, null));
-        int M = gl.M(40.0f);
-        int i3 = pqb.nj;
-        int v0 = pqb.v0(i3, this.a);
-        int i4 = pqb.oj;
-        hf0 h0 = pqb.h0(M, v0, pqb.v0(i4, this.a));
-        g1f.a(r7Var);
-        r7Var.setTranslationZ(gl.M(2.0f));
-        xi xiVar = pkc.a;
-        r7Var.setOutlineProvider(xiVar);
-        jrb M2 = nrb.M(i3);
-        jrb M3 = nrb.M(i4);
+        r7Var.setAdditionalXOffset(hl.M(10.0f));
+        r7Var.setAdditionalYOffset(-hl.M(10.0f));
+        r7Var.d(2, 2131232221, null, xd6.M0(2131748436, null), true, false, trbVar);
+        r7Var.d(3, 2131232357, null, xd6.M0(2131745668, null), true, false, trbVar);
+        r7Var.d(4, 2131232192, null, xd6.M0(2131749021, null), true, false, trbVar);
+        r7Var.setContentDescription(xd6.M0(2131754834, null));
+        int M = hl.M(40.0f);
+        int i3 = xrb.nj;
+        int v0 = xrb.v0(i3, this.a);
+        int i4 = xrb.oj;
+        hf0 h0 = xrb.h0(M, v0, xrb.v0(i4, this.a));
+        c3f.a(r7Var);
+        r7Var.setTranslationZ(hl.M(2.0f));
+        yi yiVar = xlc.a;
+        r7Var.setOutlineProvider(yiVar);
+        rsb M2 = vsb.M(i3);
+        rsb M3 = vsb.M(i4);
         r7Var.setBackground(h0);
-        nrb.j(r7Var, h0, M2, M3, kqbVar);
+        vsb.j(r7Var, h0, M2, M3, trbVar);
         r7Var.setIcon(2131232222);
-        ycVar.addView(r7Var, que.d(40, 40.0f, 53, 0.0f, 12.0f, 12.0f, 0.0f));
+        zcVar.addView(r7Var, rwe.d(40, 40.0f, 53, 0.0f, 12.0f, 12.0f, 0.0f));
         r7Var.setOnClickListener(new t81(this, (byte) 11));
         r7Var.setDelegate(new o42(this));
         ImageView imageView = new ImageView(context);
         this.n = imageView;
-        hf0 h02 = pqb.h0(gl.M(40.0f), pqb.v0(i3, this.a), pqb.v0(i4, this.a));
-        g1f.a(imageView);
-        imageView.setTranslationZ(gl.M(2.0f));
-        imageView.setOutlineProvider(xiVar);
-        jrb M4 = nrb.M(i3);
-        jrb M5 = nrb.M(i4);
+        hf0 h02 = xrb.h0(hl.M(40.0f), xrb.v0(i3, this.a), xrb.v0(i4, this.a));
+        c3f.a(imageView);
+        imageView.setTranslationZ(hl.M(2.0f));
+        imageView.setOutlineProvider(yiVar);
+        rsb M4 = vsb.M(i3);
+        rsb M5 = vsb.M(i4);
         imageView.setBackground(h02);
-        nrb.j(imageView, h02, M4, M5, kqbVar);
+        vsb.j(imageView, h02, M4, M5, trbVar);
         imageView.setImageResource(2131232113);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        int i5 = pqb.mj;
+        int i5 = xrb.mj;
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        nrb.s(imageView, i5, kqbVar, mode);
+        vsb.s(imageView, i5, trbVar, mode);
         imageView.setTag(Integer.valueOf(i5));
-        imageView.setContentDescription(sc6.M0(2131754826, null));
-        ycVar.addView(imageView, que.d(40, 40.0f, 85, 0.0f, 0.0f, 12.0f, 12.0f));
-        imageView.setOnClickListener(new ub1(this, kqbVar, (byte) 11));
+        imageView.setContentDescription(xd6.M0(2131754826, null));
+        zcVar.addView(imageView, rwe.d(40, 40.0f, 85, 0.0f, 0.0f, 12.0f, 12.0f));
+        imageView.setOnClickListener(new ub1(this, trbVar, (byte) 11));
         LinearLayout linearLayout = new LinearLayout(context);
         this.s = linearLayout;
         linearLayout.setOrientation(1);
         linearLayout.setGravity(1);
-        linearLayout.setPadding(0, gl.M(160.0f), 0, 0);
+        linearLayout.setPadding(0, hl.M(160.0f), 0, 0);
         linearLayout.setVisibility(8);
-        addView(linearLayout, que.c(-1.0f, -1));
+        addView(linearLayout, rwe.c(-1.0f, -1));
         linearLayout.setOnTouchListener(new e02((byte) 2));
         ImageView imageView2 = new ImageView(context);
         imageView2.setImageResource(2131231647);
-        nrb.s(imageView2, pqb.W5, kqbVar, mode);
-        linearLayout.addView(imageView2, que.o(-2, -2));
+        vsb.s(imageView2, xrb.W5, trbVar, mode);
+        linearLayout.addView(imageView2, rwe.o(-2, -2));
         TextView textView = new TextView(context);
-        int i6 = pqb.X5;
-        nrb.X(textView, i6, kqbVar);
+        int i6 = xrb.X5;
+        vsb.X(textView, i6, trbVar);
         textView.setGravity(17);
-        textView.setTypeface(gl.o());
-        ks2.r(17.0f, 1, 2131747902, textView, null);
-        TextView m = km8.m(linearLayout, textView, que.t(-2, -2, 17, 0, 11, 0, 0), context);
+        textView.setTypeface(hl.o());
+        ls2.q(17.0f, 1, 2131747902, textView, null);
+        TextView m = tn8.m(linearLayout, textView, rwe.t(-2, -2, 17, 0, 11, 0, 0), context);
         this.w = m;
-        nrb.X(m, i6, kqbVar);
+        vsb.X(m, i6, trbVar);
         m.setGravity(17);
         m.setTextSize(1, 15.0f);
-        m.setPadding(gl.M(40.0f), 0, gl.M(40.0f), 0);
-        linearLayout.addView(m, que.t(-2, -2, 17, 0, 6, 0, 0));
-        fu fuVar = new fu(this, context, kqbVar, (byte) 9);
+        m.setPadding(hl.M(40.0f), 0, hl.M(40.0f), 0);
+        linearLayout.addView(m, rwe.t(-2, -2, 17, 0, 6, 0, 0));
+        fu fuVar = new fu(this, context, trbVar, (byte) 9);
         this.M = fuVar;
         setBlur3Capture(fuVar);
         this.d = fuVar;
         this.f = true;
         fuVar.setClipToPadding(false);
-        zd6 zd6Var2 = new zd6(context, i, W0, true, kqbVar, this.b.I1, false, false);
-        this.L = zd6Var2;
-        fuVar.setAdapter(zd6Var2);
+        ef6 ef6Var2 = new ef6(context, i, W0, true, trbVar, this.b.I1, false, false);
+        this.L = ef6Var2;
+        fuVar.setAdapter(ef6Var2);
         s12 s12Var3 = this.b;
         if (s12Var3 != null && (s12Var3.B1 || s12Var3.J1)) {
             z3 = true;
         } else {
             z3 = false;
         }
-        zd6Var2.X = z3;
+        ef6Var2.X = z3;
         fuVar.setItemAnimator(null);
-        zd6Var2.O(this.U, this.T);
+        ef6Var2.O(this.U, this.T);
         fuVar.setVerticalScrollBarEnabled(false);
         fuVar.u1();
         v22 v22Var = new v22(this, fuVar);
         this.Q = v22Var;
         fuVar.setLayoutManager(v22Var);
-        addView(fuVar, que.e(-1, -1, 51));
+        addView(fuVar, rwe.e(-1, -1, 51));
         fuVar.setOnScrollListener(new u42(this, (byte) 0));
-        fuVar.setOnItemClickListener(new z89(this) {
+        fuVar.setOnItemClickListener(new fa9(this) {
             public final x42 b;
 
             {
@@ -279,46 +279,46 @@ public final class x42 extends k12 implements hqb, ap7 {
             }
 
             @Override
-            public final void e(int i7, View view2) {
+            public final void d(int i7, View view2) {
                 byte b = r4;
-                kqb kqbVar2 = kqbVar;
+                trb trbVar2 = trbVar;
                 cv1 cv1Var2 = cv1Var;
                 x42 x42Var = this.b;
                 switch (b) {
                     case 0:
-                        x42Var.Y(cv1Var2, kqbVar2, i7);
+                        x42Var.Z(cv1Var2, trbVar2, i7);
                         return;
                     default:
-                        x42Var.U(cv1Var2, kqbVar2, i7);
+                        x42Var.U(cv1Var2, trbVar2, i7);
                         return;
                 }
             }
         });
-        zd6Var2.P(this.q0);
-        addView(ycVar, indexOfChild(fuVar), que.e(-1, -1, 51));
-        wk5 onCreateMapView = ((w6f) org.telegram.messenger.a.j()).onCreateMapView(context);
+        ef6Var2.P(this.q0);
+        addView(zcVar, indexOfChild(fuVar), rwe.e(-1, -1, 51));
+        am5 onCreateMapView = ((o8f) org.telegram.messenger.a.j()).onCreateMapView(context);
         this.F = onCreateMapView;
-        jm2 jm2Var = (jm2) onCreateMapView;
-        jm2Var.c = new o42(this);
-        jm2Var.d = new i01(this, kqbVar, (byte) 24);
+        km2 km2Var = (km2) onCreateMapView;
+        km2Var.c = new o42(this);
+        km2Var.d = new i01(this, trbVar, (byte) 24);
         new Thread(new q42(this, onCreateMapView, (byte) 0)).start();
         ImageView imageView3 = new ImageView(context);
         this.P = imageView3;
         imageView3.setImageResource(2131231654);
-        ycVar.addView(imageView3, que.e(28, 48, 49));
-        l99 l99Var = new l99(context, kqbVar);
-        this.N = l99Var;
-        l99Var.setSections(true);
-        l99Var.setClipToPadding(false);
-        l99Var.setVisibility(8);
-        l99Var.setLayoutManager(new a66(1, false));
-        v42 v42Var2 = new v42(this, context, kqbVar, this.b.I1);
+        zcVar.addView(imageView3, rwe.e(28, 48, 49));
+        ra9 ra9Var = new ra9(context, trbVar);
+        this.N = ra9Var;
+        ra9Var.setSections(true);
+        ra9Var.setClipToPadding(false);
+        ra9Var.setVisibility(8);
+        ra9Var.setLayoutManager(new e76(1, false));
+        v42 v42Var2 = new v42(this, context, trbVar, this.b.I1);
         this.O = v42Var2;
         v42Var2.n = new o42(this);
-        l99Var.setItemAnimator(null);
-        addView(l99Var, que.e(-1, -1, 51));
-        l99Var.setOnScrollListener(new u42(this, (byte) 1));
-        l99Var.setOnItemClickListener(new z89(this) {
+        ra9Var.setItemAnimator(null);
+        addView(ra9Var, rwe.e(-1, -1, 51));
+        ra9Var.setOnScrollListener(new u42(this, (byte) 1));
+        ra9Var.setOnItemClickListener(new fa9(this) {
             public final x42 b;
 
             {
@@ -326,32 +326,32 @@ public final class x42 extends k12 implements hqb, ap7 {
             }
 
             @Override
-            public final void e(int i7, View view2) {
+            public final void d(int i7, View view2) {
                 byte b = r4;
-                kqb kqbVar2 = kqbVar;
+                trb trbVar2 = trbVar;
                 cv1 cv1Var2 = cv1Var;
                 x42 x42Var = this.b;
                 switch (b) {
                     case 0:
-                        x42Var.Y(cv1Var2, kqbVar2, i7);
+                        x42Var.Z(cv1Var2, trbVar2, i7);
                         return;
                     default:
-                        x42Var.U(cv1Var2, kqbVar2, i7);
+                        x42Var.U(cv1Var2, trbVar2, i7);
                         return;
                 }
             }
         });
-        h0();
+        i0();
     }
 
     private int getBottomInset() {
         R();
-        return gl.V1(0.0f, getDefaultBottomInset(), getMinBottomInset());
+        return hl.V1(0.0f, getDefaultBottomInset(), getMinBottomInset());
     }
 
     private int getDefaultBottomInset() {
         if (R()) {
-            return gl.M(8.0f) + this.e;
+            return hl.M(8.0f) + this.e;
         }
         return getMinBottomInset();
     }
@@ -369,31 +369,31 @@ public final class x42 extends k12 implements hqb, ap7 {
         return location;
     }
 
-    private me6 getLocationController() {
+    private rf6 getLocationController() {
         return this.b.Z1.getLocationController();
     }
 
     private int getMapContentHeight() {
-        return gl.M(10.0f) + this.r0 + this.D0;
+        return hl.M(10.0f) + this.r0 + this.D0;
     }
 
     private int getMapExtraTop() {
-        return gl.M(8.0f) + gl.m;
+        return hl.M(8.0f) + hl.m;
     }
 
-    private zk5 getMapTarget() {
+    private dm5 getMapTarget() {
         Location location;
         if (this.m0 && (location = this.j0) != null) {
-            return new zk5(location.getLatitude(), this.j0.getLongitude());
+            return new dm5(location.getLatitude(), this.j0.getLongitude());
         }
         Location location2 = this.i0;
         if (location2 != null) {
-            return new zk5(location2.getLatitude(), this.i0.getLongitude());
+            return new dm5(location2.getLatitude(), this.i0.getLongitude());
         }
         return null;
     }
 
-    private ce7 getMessagesController() {
+    private ef7 getMessagesController() {
         return this.b.Z1.getMessagesController();
     }
 
@@ -401,7 +401,7 @@ public final class x42 extends k12 implements hqb, ap7 {
         if (R()) {
             return getDefaultBottomInset();
         }
-        return Math.min(this.e, gl.n);
+        return Math.min(this.e, hl.n);
     }
 
     private Activity getParentActivity() {
@@ -413,25 +413,18 @@ public final class x42 extends k12 implements hqb, ap7 {
         return null;
     }
 
-    private pdc getUserConfig() {
+    private wec getUserConfig() {
         return this.b.Z1.getUserConfig();
     }
 
     @Override
-    public final void A(int i, boolean z) {
-        if (z) {
-            this.L.U = false;
-        }
-    }
-
-    @Override
-    public final void B() {
-        wk5 wk5Var = this.F;
-        if (wk5Var != null && this.g0) {
+    public final void A() {
+        am5 am5Var = this.F;
+        if (am5Var != null && this.g0) {
             try {
-                ((jm2) wk5Var).A();
+                ((km2) am5Var).z();
             } catch (Exception e) {
-                yc4.g(e, true);
+                ed4.g(e, true);
             }
         }
         this.h0 = false;
@@ -444,12 +437,12 @@ public final class x42 extends k12 implements hqb, ap7 {
 
     @Override
     public final void D() {
-        wk5 wk5Var = this.F;
-        if (wk5Var != null && this.g0) {
+        am5 am5Var = this.F;
+        if (am5Var != null && this.g0) {
             try {
-                ((jm2) wk5Var).B();
+                ((km2) am5Var).A();
             } catch (Throwable th) {
-                yc4.g(th, true);
+                ed4.g(th, true);
             }
         }
         this.h0 = true;
@@ -462,49 +455,49 @@ public final class x42 extends k12 implements hqb, ap7 {
         }
         this.u0 = f;
         this.v0 = f2;
-        c0();
+        d0();
     }
 
     @Override
     public final void H(k12 k12Var) {
         long j;
         s12 s12Var = this.b;
-        s12Var.U2.setTitle(sc6.M0(2131745176, null));
-        if (((st) ((jm2) this.F).b).getParent() == null) {
-            FrameLayout.LayoutParams e = que.e(-1, gl.M(10.0f) + this.q0, 51);
-            yc ycVar = this.K;
-            ycVar.addView((st) ((jm2) this.F).b, 0, e);
-            ycVar.addView(this.J, 1, que.c(-1.0f, -1));
+        s12Var.U2.setTitle(xd6.M0(2131745176, null));
+        if (((st) ((km2) this.F).b).getParent() == null) {
+            FrameLayout.LayoutParams e = rwe.e(-1, hl.M(10.0f) + this.q0, 51);
+            zc zcVar = this.K;
+            zcVar.addView((st) ((km2) this.F).b, 0, e);
+            zcVar.addView(this.J, 1, rwe.c(-1.0f, -1));
         }
         this.x.setVisibility(0);
-        wk5 wk5Var = this.F;
-        if (wk5Var != null && this.g0) {
+        am5 am5Var = this.F;
+        if (am5Var != null && this.g0) {
             try {
-                ((jm2) wk5Var).B();
+                ((km2) am5Var).A();
             } catch (Throwable th) {
-                yc4.g(th, true);
+                ed4.g(th, true);
             }
         }
         this.h0 = true;
-        u15 u15Var = this.E;
-        if (u15Var != null) {
+        p25 p25Var = this.E;
+        if (p25Var != null) {
             try {
-                u15Var.k(true);
+                p25Var.k(true);
             } catch (Exception e2) {
-                yc4.g(e2, true);
+                ed4.g(e2, true);
             }
         }
         Q();
-        boolean o = s12Var.W3.o();
+        boolean J = s12Var.W3.J();
         n42 n42Var = new n42(this, (byte) 1);
-        if (o) {
+        if (J) {
             j = 200;
         } else {
             j = 0;
         }
-        gl.e3(n42Var, j);
+        hl.e3(n42Var, j);
         this.Q.g1(0, 0);
-        g0();
+        h0();
     }
 
     @Override
@@ -513,25 +506,25 @@ public final class x42 extends k12 implements hqb, ap7 {
     }
 
     public final void O() {
-        yc ycVar;
-        if (this.F != null && (ycVar = this.K) != null) {
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) ycVar.getLayoutParams();
+        zc zcVar;
+        if (this.F != null && (zcVar = this.K) != null) {
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) zcVar.getLayoutParams();
             if (layoutParams != null) {
                 int i = layoutParams.height;
                 int i2 = this.r0;
                 if (i != i2) {
                     layoutParams.height = i2;
-                    ycVar.setLayoutParams(layoutParams);
+                    zcVar.setLayoutParams(layoutParams);
                 }
             }
-            FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) ((st) ((jm2) this.F).b).getLayoutParams();
+            FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) ((st) ((km2) this.F).b).getLayoutParams();
             if (layoutParams2 != null && layoutParams2.height != getMapContentHeight()) {
                 layoutParams2.height = getMapContentHeight();
-                ((st) ((jm2) this.F).b).setLayoutParams(layoutParams2);
+                ((st) ((km2) this.F).b).setLayoutParams(layoutParams2);
             }
             this.L.P(this.q0);
             fu fuVar = this.M;
-            na9 L = fuVar.L(0);
+            ub9 L = fuVar.L(0);
             if (L != null) {
                 View view = L.a;
                 if (view.getLayoutParams() != null && view.getLayoutParams().height != this.q0) {
@@ -543,7 +536,7 @@ public final class x42 extends k12 implements hqb, ap7 {
             v22Var.M = 0;
             v22Var.o1();
             fuVar.requestLayout();
-            g0();
+            h0();
         }
     }
 
@@ -551,13 +544,13 @@ public final class x42 extends k12 implements hqb, ap7 {
         boolean z;
         r7 r7Var = this.r;
         if (r7Var != null) {
-            r7Var.setIconColor(pqb.v0(pqb.lj, this.a));
-            this.r.I(pqb.v0(pqb.G8, this.a));
-            this.r.O(pqb.v0(pqb.F8, this.a), true);
-            this.r.O(pqb.v0(pqb.E8, this.a), false);
+            r7Var.setIconColor(xrb.v0(xrb.lj, this.a));
+            this.r.I(xrb.v0(xrb.G8, this.a));
+            this.r.O(xrb.v0(xrb.F8, this.a), true);
+            this.r.O(xrb.v0(xrb.E8, this.a), false);
         }
         if (this.E != null) {
-            if (pqb.I.o() || gl.B(pqb.v0(pqb.d6, this.a)) < 0.721f) {
+            if (xrb.I.o() || hl.B(xrb.v0(xrb.d6, this.a)) < 0.721f) {
                 z = true;
             } else {
                 z = false;
@@ -566,7 +559,7 @@ public final class x42 extends k12 implements hqb, ap7 {
             if (z) {
                 if (!z2) {
                     this.R = true;
-                    this.E.i(((w6f) org.telegram.messenger.a.j()).loadRawResourceStyle(org.telegram.messenger.a.b, 2131624086));
+                    this.E.i(((o8f) org.telegram.messenger.a.j()).loadRawResourceStyle(org.telegram.messenger.a.b, 2131624086));
                 }
             } else if (z2) {
                 this.R = false;
@@ -582,25 +575,25 @@ public final class x42 extends k12 implements hqb, ap7 {
             FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) fuVar.getLayoutParams();
             layoutParams.topMargin = currentActionBarHeight;
             fuVar.setLayoutParams(layoutParams);
-            yc ycVar = this.K;
-            FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) ycVar.getLayoutParams();
+            zc zcVar = this.K;
+            FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) zcVar.getLayoutParams();
             layoutParams2.topMargin = 0;
             layoutParams2.height = this.r0;
-            ycVar.setLayoutParams(layoutParams2);
-            l99 l99Var = this.N;
-            FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) l99Var.getLayoutParams();
+            zcVar.setLayoutParams(layoutParams2);
+            ra9 ra9Var = this.N;
+            FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) ra9Var.getLayoutParams();
             layoutParams3.topMargin = currentActionBarHeight;
-            l99Var.setLayoutParams(layoutParams3);
+            ra9Var.setLayoutParams(layoutParams3);
             int i = this.q0;
-            zd6 zd6Var = this.L;
-            zd6Var.P(i);
-            FrameLayout.LayoutParams layoutParams4 = (FrameLayout.LayoutParams) ((st) ((jm2) this.F).b).getLayoutParams();
+            ef6 ef6Var = this.L;
+            ef6Var.P(i);
+            FrameLayout.LayoutParams layoutParams4 = (FrameLayout.LayoutParams) ((st) ((km2) this.F).b).getLayoutParams();
             if (layoutParams4 != null) {
-                layoutParams4.height = gl.M(10.0f) + this.r0;
-                ((st) ((jm2) this.F).b).setLayoutParams(layoutParams4);
+                layoutParams4.height = hl.M(10.0f) + this.r0;
+                ((st) ((km2) this.F).b).setLayoutParams(layoutParams4);
             }
-            zd6Var.f();
-            g0();
+            ef6Var.f();
+            h0();
         }
     }
 
@@ -612,22 +605,22 @@ public final class x42 extends k12 implements hqb, ap7 {
         return false;
     }
 
-    public final void S(u15 u15Var) {
+    public final void S(p25 p25Var) {
         PackageManager packageManager;
-        this.E = u15Var;
+        this.E = p25Var;
         n42 n42Var = new n42(this, (byte) 4);
-        rn4 rn4Var = u15Var.a;
-        b15 b15Var = new b15(n42Var, (byte) 5);
-        rn4Var.getClass();
+        wn4 wn4Var = p25Var.a;
+        n25 n25Var = new n25(n42Var, (byte) 4);
+        wn4Var.getClass();
         try {
-            nde ndeVar = (nde) rn4Var.b;
-            hcd hcdVar = new hcd(b15Var, (char) 0);
-            Parcel R = ndeVar.R();
-            god.c(R, hcdVar);
-            ndeVar.V(R, 42);
-            if (pqb.I.o() || gl.B(pqb.v0(pqb.d6, this.a)) < 0.721f) {
+            hfe hfeVar = (hfe) wn4Var.b;
+            zdd zddVar = new zdd(n25Var, (char) 0);
+            Parcel R = hfeVar.R();
+            ypd.c(R, zddVar);
+            hfeVar.V(R, 42);
+            if (xrb.I.o() || hl.B(xrb.v0(xrb.d6, this.a)) < 0.721f) {
                 this.R = true;
-                this.E.i(((w6f) org.telegram.messenger.a.j()).loadRawResourceStyle(org.telegram.messenger.a.b, 2131624086));
+                this.E.i(((o8f) org.telegram.messenger.a.j()).loadRawResourceStyle(org.telegram.messenger.a.b, 2131624086));
             }
             if (this.E != null) {
                 Location location = new Location("network");
@@ -637,37 +630,37 @@ public final class x42 extends k12 implements hqb, ap7 {
                 try {
                     this.E.k(true);
                 } catch (Exception e) {
-                    yc4.g(e, true);
+                    ed4.g(e, true);
                 }
-                this.E.g().g0();
-                this.E.g().h0();
-                this.E.g().f0();
+                this.E.g().Z();
+                this.E.g().a0();
+                this.E.g().Y();
                 this.E.l(new o42(this));
-                u15 u15Var2 = this.E;
+                p25 p25Var2 = this.E;
                 n42 n42Var2 = new n42(this, (byte) 5);
-                rn4 rn4Var2 = u15Var2.a;
-                b15 b15Var2 = new b15(n42Var2, (byte) 3);
-                rn4Var2.getClass();
+                wn4 wn4Var2 = p25Var2.a;
+                n25 n25Var2 = new n25(n42Var2, (byte) 2);
+                wn4Var2.getClass();
                 try {
-                    nde ndeVar2 = (nde) rn4Var2.b;
-                    hcd hcdVar2 = new hcd(b15Var2, (byte) 0, false);
-                    Parcel R2 = ndeVar2.R();
-                    god.c(R2, hcdVar2);
-                    ndeVar2.V(R2, 99);
-                    u15 u15Var3 = this.E;
+                    hfe hfeVar2 = (hfe) wn4Var2.b;
+                    zdd zddVar2 = new zdd(n25Var2, (byte) 0, false);
+                    Parcel R2 = hfeVar2.R();
+                    ypd.c(R2, zddVar2);
+                    hfeVar2.V(R2, 99);
+                    p25 p25Var3 = this.E;
                     s42 s42Var = new s42(this, (byte) 1);
-                    rn4 rn4Var3 = u15Var3.a;
-                    b15 b15Var3 = new b15(s42Var, (byte) 1);
-                    rn4Var3.getClass();
+                    wn4 wn4Var3 = p25Var3.a;
+                    n25 n25Var3 = new n25(s42Var, (byte) 0);
+                    wn4Var3.getClass();
                     try {
-                        nde ndeVar3 = (nde) rn4Var3.b;
-                        hcd hcdVar3 = new hcd(b15Var3, (byte) 0);
-                        Parcel R3 = ndeVar3.R();
-                        god.c(R3, hcdVar3);
-                        ndeVar3.V(R3, 36);
-                        this.E.m(new h22((byte) 6));
-                        d0();
-                        gl.e3(new n42(this, (byte) 6), 200L);
+                        hfe hfeVar3 = (hfe) wn4Var3.b;
+                        zdd zddVar3 = new zdd(n25Var3);
+                        Parcel R3 = hfeVar3.R();
+                        ypd.c(R3, zddVar3);
+                        hfeVar3.V(R3, 36);
+                        this.E.m(new h22((byte) 7));
+                        e0();
+                        hl.e3(new n42(this, (byte) 6), 200L);
                         if (this.S && getParentActivity() != null) {
                             this.S = false;
                             Activity parentActivity = getParentActivity();
@@ -675,51 +668,51 @@ public final class x42 extends k12 implements hqb, ap7 {
                                 try {
                                     if (!((LocationManager) org.telegram.messenger.a.b.getSystemService("location")).isProviderEnabled("gps")) {
                                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.a, getParentActivity());
-                                        int i = pqb.L5;
-                                        alertDialog$Builder.l(2131624122, 72, pqb.v0(i, this.a), null);
+                                        int i = xrb.L5;
+                                        alertDialog$Builder.l(2131624122, 72, xrb.v0(i, this.a), null);
                                         alertDialog$Builder.m(i, this.a);
-                                        alertDialog$Builder.a.U = sc6.M0(2131749293, null);
-                                        alertDialog$Builder.j(sc6.M0(2131751763, null), new o42(this));
-                                        alertDialog$Builder.g(sc6.M0(2131752562, null), null);
+                                        alertDialog$Builder.a.U = xd6.M0(2131749293, null);
+                                        alertDialog$Builder.j(xd6.M0(2131751763, null), new o42(this));
+                                        alertDialog$Builder.g(xd6.M0(2131752562, null), null);
                                         alertDialog$Builder.o();
                                     }
                                 } catch (Exception e2) {
-                                    yc4.g(e2, true);
+                                    ed4.g(e2, true);
                                 }
                             } else {
                                 return;
                             }
                         }
-                        g0();
+                        h0();
                     } catch (RemoteException e3) {
-                        m6d.i(e3);
+                        p4d.k(e3);
                     }
                 } catch (RemoteException e4) {
-                    m6d.i(e4);
+                    p4d.k(e4);
                 }
             }
         } catch (RemoteException e5) {
-            m6d.i(e5);
+            p4d.k(e5);
         }
     }
 
-    public final void T(wk5 wk5Var) {
+    public final void T(am5 am5Var) {
         if (this.F != null && getParentActivity() != null) {
             try {
-                ((jm2) wk5Var).y();
-                ((w6f) org.telegram.messenger.a.j()).initializeMaps(org.telegram.messenger.a.b);
-                ((jm2) this.F).n(new s42(this, (byte) 0));
+                ((km2) am5Var).w();
+                ((o8f) org.telegram.messenger.a.j()).initializeMaps(org.telegram.messenger.a.b);
+                ((km2) this.F).n(new s42(this, (byte) 0));
                 this.g0 = true;
                 if (this.h0) {
-                    ((jm2) this.F).B();
+                    ((km2) this.F).A();
                 }
             } catch (Exception e) {
-                yc4.g(e, true);
+                ed4.g(e, true);
             }
         }
     }
 
-    public final void U(cv1 cv1Var, kqb kqbVar, int i) {
+    public final void U(cv1 cv1Var, trb trbVar, int i) {
         TLRPC.TL_messageMediaVenue H = this.O.H(i);
         if (H != null) {
             byte b = this.p0;
@@ -727,10 +720,10 @@ public final class x42 extends k12 implements hqb, ap7 {
             if (b != 7) {
                 s12Var.U2.o(true);
                 TLRPC.GeoPoint geoPoint = H.geo;
-                f0(geoPoint.lat, geoPoint._long);
+                g0(geoPoint.lat, geoPoint._long);
             } else if (this.o0 != null) {
-                if (cv1Var != null && cv1Var.W7()) {
-                    ij.J(getParentActivity(), cv1Var.a(), new r42(this, H, (byte) 0), kqbVar);
+                if (cv1Var != null && cv1Var.V7()) {
+                    jj.J(getParentActivity(), cv1Var.a(), new r42(this, H, (byte) 0), trbVar);
                     return;
                 }
                 this.o0.b(H, this.p0, true, 0, 0L);
@@ -739,75 +732,75 @@ public final class x42 extends k12 implements hqb, ap7 {
         }
     }
 
-    public final void V(kqb kqbVar) {
+    public final void V(trb trbVar) {
         Activity parentActivity = getParentActivity();
         if (parentActivity != null && parentActivity.checkSelfPermission("android.permission.ACCESS_COARSE_LOCATION") != 0) {
-            ij.A(getParentActivity()).show();
+            jj.A(getParentActivity()).show();
         } else if (this.i0 != null && this.E != null) {
-            int i = pqb.mj;
+            int i = xrb.mj;
             PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
             ImageView imageView = this.n;
-            nrb.s(imageView, i, kqbVar, mode);
+            vsb.s(imageView, i, trbVar, mode);
             imageView.setTag(Integer.valueOf(i));
             this.L.L(null);
             this.m0 = false;
-            this.E.b(((w6f) org.telegram.messenger.a.j()).newCameraUpdateLatLng(new zk5(this.i0.getLatitude(), this.i0.getLongitude())));
+            this.E.b(((o8f) org.telegram.messenger.a.j()).newCameraUpdateLatLng(new dm5(this.i0.getLatitude(), this.i0.getLongitude())));
         }
     }
 
-    public final void W(cv1 cv1Var, TLRPC.TL_messageMediaGeo tL_messageMediaGeo, kqb kqbVar, Long l) {
-        if (cv1Var != null && cv1Var.W7()) {
-            ij.J(getParentActivity(), cv1Var.a(), new he(this, tL_messageMediaGeo, l, (byte) 23), kqbVar);
+    public final void W(cv1 cv1Var, TLRPC.TL_messageMediaGeo tL_messageMediaGeo, trb trbVar, Long l) {
+        if (cv1Var != null && cv1Var.V7()) {
+            jj.J(getParentActivity(), cv1Var.a(), new ie(this, tL_messageMediaGeo, l, (byte) 23), trbVar);
             return;
         }
         this.o0.b(tL_messageMediaGeo, this.p0, true, 0, l.longValue());
         this.b.a(true);
     }
 
-    public final void X(cv1 cv1Var, TLRPC.TL_messageMediaVenue tL_messageMediaVenue, kqb kqbVar) {
-        if (cv1Var != null && cv1Var.W7()) {
-            ij.J(getParentActivity(), cv1Var.a(), new r42(this, tL_messageMediaVenue, (byte) 1), kqbVar);
+    public final void Y(cv1 cv1Var, TLRPC.TL_messageMediaVenue tL_messageMediaVenue, trb trbVar) {
+        if (cv1Var != null && cv1Var.V7()) {
+            jj.J(getParentActivity(), cv1Var.a(), new r42(this, tL_messageMediaVenue, (byte) 1), trbVar);
             return;
         }
         this.o0.b(tL_messageMediaVenue, this.p0, true, 0, 0L);
         this.b.a(true);
     }
 
-    public final void Y(cv1 cv1Var, kqb kqbVar, int i) {
+    public final void Z(cv1 cv1Var, trb trbVar, int i) {
         x42 x42Var;
         cv1 cv1Var2;
-        kqb kqbVar2;
+        trb trbVar2;
         TLRPC.User user;
         TLRPC.TL_messageMediaVenue tL_messageMediaVenue;
         TLRPC.TL_messageMediaVenue tL_messageMediaVenue2;
-        zd6 zd6Var = this.L;
+        ef6 ef6Var = this.L;
         s12 s12Var = this.b;
         byte b = this.p0;
         if (b == 7) {
-            if (i == 1 && (tL_messageMediaVenue2 = zd6Var.V) != null) {
+            if (i == 1 && (tL_messageMediaVenue2 = ef6Var.V) != null) {
                 this.o0.b(tL_messageMediaVenue2, b, true, 0, 0L);
                 s12Var.a(true);
                 return;
-            } else if (i == 2 && (tL_messageMediaVenue = zd6Var.W) != null) {
+            } else if (i == 2 && (tL_messageMediaVenue = ef6Var.W) != null) {
                 this.o0.b(tL_messageMediaVenue, b, true, 0, 0L);
                 s12Var.a(true);
                 return;
             } else {
                 x42Var = this;
                 cv1Var2 = cv1Var;
-                kqbVar2 = kqbVar;
+                trbVar2 = trbVar;
             }
         } else if (i == 1) {
             if (this.o0 != null && this.j0 != null) {
                 TLRPC.TL_messageMediaGeo tL_messageMediaGeo = new TLRPC.TL_messageMediaGeo();
                 TLRPC.TL_geoPoint tL_geoPoint = new TLRPC.TL_geoPoint();
                 tL_messageMediaGeo.geo = tL_geoPoint;
-                tL_geoPoint.lat = gl.c0(this.j0.getLatitude());
-                tL_messageMediaGeo.geo._long = gl.c0(this.j0.getLongitude());
-                ij.X(s12Var.G3, s12Var.W0(), s12Var.S0() + 1, new ku0(this, cv1Var, tL_messageMediaGeo, kqbVar, (byte) 4));
+                tL_geoPoint.lat = hl.c0(this.j0.getLatitude());
+                tL_messageMediaGeo.geo._long = hl.c0(this.j0.getLongitude());
+                jj.X(s12Var.G3, s12Var.W0(), s12Var.S0() + 1, new ku0(this, cv1Var, tL_messageMediaGeo, trbVar, (byte) 4));
                 return;
             } else if (this.U) {
-                ij.A(getParentActivity()).show();
+                jj.A(getParentActivity()).show();
                 return;
             } else {
                 return;
@@ -815,51 +808,74 @@ public final class x42 extends k12 implements hqb, ap7 {
         } else {
             x42Var = this;
             cv1Var2 = cv1Var;
-            kqbVar2 = kqbVar;
+            trbVar2 = trbVar;
             if (i == 2 && b == 1) {
-                me6 locationController = x42Var.getLocationController();
+                rf6 locationController = x42Var.getLocationController();
                 long j = x42Var.W;
                 if (locationController.i(j)) {
                     x42Var.getLocationController().k(j);
                     s12Var.a(true);
                     return;
                 } else if (x42Var.i0 == null && x42Var.U) {
-                    ij.A(x42Var.getParentActivity()).show();
+                    jj.A(x42Var.getParentActivity()).show();
                     return;
                 } else if (x42Var.o0 != null && x42Var.getParentActivity() != null && x42Var.i0 != null) {
-                    if (fg3.D(j)) {
+                    if (ig3.D(j)) {
                         user = s12Var.Z1.getMessagesController().X1(Long.valueOf(j));
                     } else {
                         user = null;
                     }
-                    ij.B(x42Var.getParentActivity(), false, user, new bf1(x42Var, (byte) 1), x42Var.a).show();
+                    jj.B(x42Var.getParentActivity(), false, user, new bf1(x42Var, (byte) 1), x42Var.a).show();
                     return;
                 } else {
                     return;
                 }
             }
         }
-        Object I = zd6Var.I(i);
+        Object I = ef6Var.I(i);
         if (I instanceof TLRPC.TL_messageMediaVenue) {
-            ij.X(s12Var.G3, s12Var.W0(), s12Var.S0() + 1, new ku0(x42Var, cv1Var2, (TLRPC.TL_messageMediaVenue) I, kqbVar2, (byte) 5));
+            jj.X(s12Var.G3, s12Var.W0(), s12Var.S0() + 1, new ku0(x42Var, cv1Var2, (TLRPC.TL_messageMediaVenue) I, trbVar2, (byte) 5));
         }
     }
 
-    public final void Z(Location location) {
+    public final void a0(Location location) {
         byte b;
         s12 s12Var = this.b;
         if (s12Var != null && s12Var.Z1 != null) {
-            e0(location);
-            zd6 zd6Var = this.L;
-            if (zd6Var != null && (((b = this.p0) == 7 || b == 8) && !this.m0)) {
-                zd6Var.L(this.j0);
+            f0(location);
+            ef6 ef6Var = this.L;
+            if (ef6Var != null && (((b = this.p0) == 7 || b == 8) && !this.m0)) {
+                ef6Var.L(this.j0);
             }
             getLocationController().n(location, this.V);
             this.V = false;
         }
     }
 
-    public final void a0() {
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(xrb.A6));
+        hashSet.add(Integer.valueOf(xrb.G6));
+        hashSet.add(Integer.valueOf(xrb.n5));
+        hashSet.add(Integer.valueOf(xrb.a7));
+        hashSet.add(Integer.valueOf(xrb.b7));
+        hashSet.add(Integer.valueOf(xrb.Fi));
+        hashSet.add(Integer.valueOf(xrb.Ji));
+        hashSet.add(Integer.valueOf(xrb.fj));
+        hashSet.add(Integer.valueOf(xrb.ij));
+        hashSet.add(Integer.valueOf(xrb.U7));
+        hashSet.add(Integer.valueOf(xrb.T7));
+        hashSet.add(Integer.valueOf(xrb.S7));
+        hashSet.add(Integer.valueOf(xrb.R7));
+        hashSet.add(Integer.valueOf(xrb.Q7));
+        hashSet.add(Integer.valueOf(xrb.P7));
+        hashSet.add(Integer.valueOf(xrb.O7));
+        hashSet.add(Integer.valueOf(xrb.J7));
+        hashSet.add(Integer.valueOf(xrb.d7));
+        hashSet.add(Integer.valueOf(xrb.i6));
+    }
+
+    public final void b0() {
         if (getParentActivity() != null) {
             try {
                 getParentActivity().startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
@@ -868,87 +884,64 @@ public final class x42 extends k12 implements hqb, ap7 {
         }
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(pqb.A6));
-        hashSet.add(Integer.valueOf(pqb.G6));
-        hashSet.add(Integer.valueOf(pqb.n5));
-        hashSet.add(Integer.valueOf(pqb.a7));
-        hashSet.add(Integer.valueOf(pqb.b7));
-        hashSet.add(Integer.valueOf(pqb.Fi));
-        hashSet.add(Integer.valueOf(pqb.Ji));
-        hashSet.add(Integer.valueOf(pqb.fj));
-        hashSet.add(Integer.valueOf(pqb.ij));
-        hashSet.add(Integer.valueOf(pqb.U7));
-        hashSet.add(Integer.valueOf(pqb.T7));
-        hashSet.add(Integer.valueOf(pqb.S7));
-        hashSet.add(Integer.valueOf(pqb.R7));
-        hashSet.add(Integer.valueOf(pqb.Q7));
-        hashSet.add(Integer.valueOf(pqb.P7));
-        hashSet.add(Integer.valueOf(pqb.O7));
-        hashSet.add(Integer.valueOf(pqb.J7));
-        hashSet.add(Integer.valueOf(pqb.d7));
-        hashSet.add(Integer.valueOf(pqb.i6));
-    }
-
-    public final void b0() {
+    public final void c0() {
         Activity parentActivity;
         if (this.c0 && (parentActivity = getParentActivity()) != null) {
             this.c0 = false;
             int checkSelfPermission = parentActivity.checkSelfPermission("android.permission.ACCESS_COARSE_LOCATION");
-            zd6 zd6Var = this.L;
+            ef6 ef6Var = this.L;
             s12 s12Var = this.b;
             if (checkSelfPermission != 0) {
                 String[] strArr = (!s12Var.I1 || s12Var.w4 == null || Build.VERSION.SDK_INT < 29) ? new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"} : new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION", "android.permission.ACCESS_MEDIA_LOCATION"};
                 this.T = true;
-                if (zd6Var != null) {
-                    zd6Var.O(this.U, true);
+                if (ef6Var != null) {
+                    ef6Var.O(this.U, true);
                 }
                 parentActivity.requestPermissions(strArr, 2);
             } else if (Build.VERSION.SDK_INT >= 29 && s12Var.I1 && s12Var.w4 != null && parentActivity.checkSelfPermission("android.permission.ACCESS_MEDIA_LOCATION") != 0) {
                 this.T = true;
-                if (zd6Var != null) {
-                    zd6Var.O(this.U, true);
+                if (ef6Var != null) {
+                    ef6Var.O(this.U, true);
                 }
                 parentActivity.requestPermissions(new String[]{"android.permission.ACCESS_MEDIA_LOCATION"}, 211);
             }
         }
     }
 
-    public final void c0() {
-        yc ycVar;
+    public final void d0() {
+        zc zcVar;
         fu fuVar;
         int i;
         int mapContentHeight;
-        zk5 zk5Var;
-        if (this.F != null && (ycVar = this.K) != null && (fuVar = this.M) != null) {
-            na9 L = fuVar.L(0);
+        dm5 dm5Var;
+        if (this.F != null && (zcVar = this.K) != null && (fuVar = this.M) != null) {
+            ub9 L = fuVar.L(0);
             if (L != null) {
                 i = L.a.getTop() + fuVar.getTop();
             } else {
                 i = Integer.MAX_VALUE;
             }
             if (L != null && i < getMeasuredHeight()) {
-                if (((st) ((jm2) this.F).b).getVisibility() == 4) {
-                    ((st) ((jm2) this.F).b).setVisibility(0);
-                    ycVar.setVisibility(0);
+                if (((st) ((km2) this.F).b).getVisibility() == 4) {
+                    ((st) ((km2) this.F).b).setVisibility(0);
+                    zcVar.setVisibility(0);
                 }
                 float f = i;
                 boolean z = true;
                 if (this.v0 < 1.0f) {
                     int[] iArr = this.w0;
                     getLocationInWindow(iArr);
-                    f = Math.min(i, gl.V1(this.v0, -iArr[1], i));
+                    f = Math.min(i, hl.V1(this.v0, -iArr[1], i));
                 }
                 int max = (int) Math.max(f, -getMapExtraTop());
                 int max2 = (Math.max(0, L.a.getTop()) + fuVar.getTop()) - max;
                 int min = (Math.min(this.t0, fuVar.getMeasuredHeight()) + fuVar.getTop()) - max;
-                this.x0 = gl.M(32.0f) + max2;
+                this.x0 = hl.M(32.0f) + max2;
                 this.y0 = min;
                 this.z0 = Math.max(0, this.r0 - (getMeasuredHeight() - max));
                 float f2 = max;
-                ycVar.setTranslationY(f2);
-                ycVar.invalidate();
+                zcVar.setTranslationY(f2);
+                zcVar.invalidate();
                 this.r.setTranslationY(max2);
                 this.n.setTranslationY(-Math.max(0, this.r0 - min));
                 int top = fuVar.getTop();
@@ -958,61 +951,97 @@ public final class x42 extends k12 implements hqb, ap7 {
                 int ceil = (int) Math.ceil(max3 - f3);
                 if (ceil != this.D0) {
                     this.D0 = ceil;
-                    gl.d3(new n42(this, (byte) 0));
+                    hl.d3(new n42(this, (byte) 0));
                 }
-                float w = uv6.w(max + max2 + i2, 2.0f, max3, f3);
+                float x = uv6.x(max + max2 + i2, 2.0f, max3, f3);
                 int ceil2 = ((int) Math.ceil(max3)) + getMapExtraTop();
-                float f4 = w - ceil2;
-                ((st) ((jm2) this.F).b).setTranslationY(f4 - f2);
-                int M = ((int) (w - f2)) - gl.M(48.0f);
+                float f4 = x - ceil2;
+                ((st) ((km2) this.F).b).setTranslationY(f4 - f2);
+                int M = ((int) (x - f2)) - hl.M(48.0f);
                 if (M != this.k0) {
                     this.k0 = M;
                     this.P.setTranslationY(M);
                 }
-                if (((st) ((jm2) this.F).b).getMeasuredHeight() > 0) {
-                    mapContentHeight = ((st) ((jm2) this.F).b).getMeasuredHeight();
+                if (((st) ((km2) this.F).b).getMeasuredHeight() > 0) {
+                    mapContentHeight = ((st) ((km2) this.F).b).getMeasuredHeight();
                 } else {
                     mapContentHeight = getMapContentHeight();
                 }
                 int max4 = Math.max(0, (int) (mapContentHeight - (i2 - f4)));
                 int i3 = ((ceil2 << 1) - mapContentHeight) + max4;
-                u15 u15Var = this.E;
-                if (u15Var != null) {
+                p25 p25Var = this.E;
+                if (p25Var != null) {
                     int i4 = this.E0;
                     if (i3 != i4 || max4 != this.F0) {
                         if (i4 >= 0) {
                             z = false;
                         }
                         if (z) {
-                            zk5Var = getMapTarget();
+                            dm5Var = getMapTarget();
                         } else if (ceil2 != this.C0) {
-                            u15Var.d();
-                            zk5Var = (zk5) this.E.d().b;
+                            p25Var.d();
+                            dm5Var = (dm5) this.E.d().b;
                         } else {
-                            zk5Var = null;
+                            dm5Var = null;
                         }
                         this.C0 = ceil2;
                         this.E0 = i3;
                         this.F0 = max4;
-                        this.E.n(0, gl.M(6.0f) + i3, 0, gl.M(6.0f) + max4);
-                        if (zk5Var != null) {
-                            this.E.h(((w6f) org.telegram.messenger.a.j()).newCameraUpdateLatLng(zk5Var));
+                        this.E.n(0, hl.M(6.0f) + i3, 0, hl.M(6.0f) + max4);
+                        if (dm5Var != null) {
+                            this.E.h(((o8f) org.telegram.messenger.a.j()).newCameraUpdateLatLng(dm5Var));
                         }
                     }
                 }
-            } else if (((st) ((jm2) this.F).b).getVisibility() == 0) {
-                ((st) ((jm2) this.F).b).setVisibility(4);
-                ycVar.setVisibility(4);
+            } else if (((st) ((km2) this.F).b).getVisibility() == 0) {
+                ((st) ((km2) this.F).b).setVisibility(4);
+                zcVar.setVisibility(4);
             }
         }
     }
 
-    public final void d0() {
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = lq7.y4;
+        ef6 ef6Var = this.L;
+        if (i == i3) {
+            this.U = false;
+            this.T = false;
+            e0();
+            if (ef6Var != null) {
+                ef6Var.O(this.U, this.T);
+            }
+            p25 p25Var = this.E;
+            if (p25Var != null) {
+                try {
+                    p25Var.k(true);
+                } catch (Exception e) {
+                    ed4.g(e, true);
+                }
+            }
+        } else if (i == lq7.z4) {
+            this.U = true;
+            this.T = false;
+            if (ef6Var != null) {
+                ef6Var.O(true, false);
+            }
+        }
+        Q();
+        this.b.getClass();
+        this.x.setVisibility(0);
+    }
+
+    @Override
+    public final boolean e() {
+        return !R();
+    }
+
+    public final void e0() {
         x42 x42Var;
         s12 s12Var = this.b;
         if (s12Var.I1) {
             if (s12Var.x4 != null) {
-                gl.d3(new n42(this, (byte) 2));
+                hl.d3(new n42(this, (byte) 2));
                 return;
             } else if (!this.U) {
                 File file = s12Var.w4;
@@ -1026,7 +1055,7 @@ public final class x42 extends k12 implements hqb, ap7 {
                             if (extractMetadata != null) {
                                 Matcher matcher = Pattern.compile("([+\\-][0-9.]+)([+\\-][0-9.]+)").matcher(extractMetadata);
                                 if (matcher.find() && matcher.groupCount() == 2) {
-                                    gl.d3(new lma(this, Double.parseDouble(matcher.group(1)), Double.parseDouble(matcher.group(2)), (byte) 2));
+                                    hl.d3(new sna(this, Double.parseDouble(matcher.group(1)), Double.parseDouble(matcher.group(2)), (byte) 2));
                                     return;
                                 }
                             }
@@ -1036,91 +1065,28 @@ public final class x42 extends k12 implements hqb, ap7 {
                         x42Var = this;
                         float[] fArr = new float[2];
                         if (new ExifInterface(file.getAbsolutePath()).getLatLong(fArr)) {
-                            gl.d3(new gy1(x42Var, fArr, (byte) 18));
+                            hl.d3(new gy1(x42Var, fArr, (byte) 18));
                             return;
                         }
                         Location lastLocation = x42Var.getLastLocation();
                         x42Var.i0 = lastLocation;
-                        x42Var.e0(lastLocation);
+                        x42Var.f0(lastLocation);
                         return;
                     }
                 }
                 x42Var = this;
                 Location lastLocation2 = x42Var.getLastLocation();
                 x42Var.i0 = lastLocation2;
-                x42Var.e0(lastLocation2);
+                x42Var.f0(lastLocation2);
                 return;
             } else {
-                gl.d3(new n42(this, (byte) 8));
+                hl.d3(new n42(this, (byte) 8));
                 return;
             }
         }
         Location lastLocation3 = getLastLocation();
         this.i0 = lastLocation3;
-        e0(lastLocation3);
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = ep7.y4;
-        zd6 zd6Var = this.L;
-        if (i == i3) {
-            this.U = false;
-            this.T = false;
-            d0();
-            if (zd6Var != null) {
-                zd6Var.O(this.U, this.T);
-            }
-            u15 u15Var = this.E;
-            if (u15Var != null) {
-                try {
-                    u15Var.k(true);
-                } catch (Exception e) {
-                    yc4.g(e, true);
-                }
-            }
-        } else if (i == ep7.z4) {
-            this.U = true;
-            this.T = false;
-            if (zd6Var != null) {
-                zd6Var.O(true, false);
-            }
-        }
-        Q();
-        this.b.getClass();
-        this.x.setVisibility(0);
-    }
-
-    @Override
-    public final boolean e() {
-        return !R();
-    }
-
-    public final void e0(Location location) {
-        if (location != null) {
-            Location location2 = new Location(location);
-            this.i0 = location2;
-            u15 u15Var = this.E;
-            zd6 zd6Var = this.L;
-            if (u15Var != null) {
-                zk5 zk5Var = new zk5(location.getLatitude(), location.getLongitude());
-                if (zd6Var != null) {
-                    zd6Var.M(this.i0);
-                }
-                if (!this.m0) {
-                    this.j0 = new Location(location);
-                    if (this.n0) {
-                        this.E.b(((w6f) org.telegram.messenger.a.j()).newCameraUpdateLatLng(zk5Var));
-                        return;
-                    }
-                    this.n0 = true;
-                    this.E.h(((w6f) org.telegram.messenger.a.j()).newCameraUpdateLatLngZoom(zk5Var, this.E.e() - 4.0f));
-                    return;
-                }
-                return;
-            }
-            zd6Var.M(location2);
-        }
+        f0(lastLocation3);
     }
 
     @Override
@@ -1128,8 +1094,35 @@ public final class x42 extends k12 implements hqb, ap7 {
         return true;
     }
 
-    public final void f0(double d, double d2) {
-        rk5 newCameraUpdateLatLngZoom;
+    public final void f0(Location location) {
+        if (location != null) {
+            Location location2 = new Location(location);
+            this.i0 = location2;
+            p25 p25Var = this.E;
+            ef6 ef6Var = this.L;
+            if (p25Var != null) {
+                dm5 dm5Var = new dm5(location.getLatitude(), location.getLongitude());
+                if (ef6Var != null) {
+                    ef6Var.M(this.i0);
+                }
+                if (!this.m0) {
+                    this.j0 = new Location(location);
+                    if (this.n0) {
+                        this.E.b(((o8f) org.telegram.messenger.a.j()).newCameraUpdateLatLng(dm5Var));
+                        return;
+                    }
+                    this.n0 = true;
+                    this.E.h(((o8f) org.telegram.messenger.a.j()).newCameraUpdateLatLngZoom(dm5Var, this.E.e() - 4.0f));
+                    return;
+                }
+                return;
+            }
+            ef6Var.M(location2);
+        }
+    }
+
+    public final void g0(double d, double d2) {
+        vl5 newCameraUpdateLatLngZoom;
         if (this.E != null) {
             int i = (d > 0.0d ? 1 : (d == 0.0d ? 0 : -1));
             if (i != 0 && d2 != 0.0d) {
@@ -1145,21 +1138,21 @@ public final class x42 extends k12 implements hqb, ap7 {
                 this.i0.setLatitude(d);
                 this.i0.setLongitude(d2);
             }
-            zk5 zk5Var = new zk5(d, d2);
+            dm5 dm5Var = new dm5(d, d2);
             if (i != 0 && d2 != 0.0d) {
-                newCameraUpdateLatLngZoom = ((w6f) org.telegram.messenger.a.j()).newCameraUpdateLatLngZoom(zk5Var, this.E.e() - 4.0f);
+                newCameraUpdateLatLngZoom = ((o8f) org.telegram.messenger.a.j()).newCameraUpdateLatLngZoom(dm5Var, this.E.e() - 4.0f);
             } else {
-                newCameraUpdateLatLngZoom = ((w6f) org.telegram.messenger.a.j()).newCameraUpdateLatLngZoom(zk5Var, this.E.f());
+                newCameraUpdateLatLngZoom = ((o8f) org.telegram.messenger.a.j()).newCameraUpdateLatLngZoom(dm5Var, this.E.f());
             }
             this.G = newCameraUpdateLatLngZoom;
             this.E.h(newCameraUpdateLatLngZoom);
-            zd6 zd6Var = this.L;
+            ef6 ef6Var = this.L;
             if (i != 0 && d2 != 0.0d) {
-                zd6Var.L(this.j0);
+                ef6Var.L(this.j0);
             } else {
-                zd6Var.M(this.i0);
+                ef6Var.M(this.i0);
             }
-            zd6Var.H();
+            ef6Var.H();
             this.M.z0(0, 1, null);
             this.l0 = true;
             if (i != 0 && d2 != 0.0d) {
@@ -1168,24 +1161,90 @@ public final class x42 extends k12 implements hqb, ap7 {
         }
     }
 
-    public final void g0() {
-        yc ycVar;
-        if (this.F != null && (ycVar = this.K) != null) {
+    @Override
+    public int getButtonsHideOffset() {
+        return hl.M(56.0f);
+    }
+
+    @Override
+    public int getCurrentItemTop() {
+        fu fuVar = this.M;
+        if (fuVar.getChildCount() <= 0) {
+            return Integer.MAX_VALUE;
+        }
+        int i = 0;
+        ba9 ba9Var = (ba9) fuVar.L(0);
+        if (ba9Var != null) {
+            i = Math.max((int) ba9Var.a.getY(), 0);
+        }
+        return hl.M(56.0f) + i;
+    }
+
+    @Override
+    public int getFirstOffset() {
+        return hl.M(56.0f) + getListTopPadding();
+    }
+
+    @Override
+    public int getListTopPadding() {
+        return this.M.getPaddingTop();
+    }
+
+    @Override
+    public ArrayList<xsb> getThemeDescriptions() {
+        EditTextBoldCursor editTextBoldCursor;
+        ArrayList<xsb> arrayList = new ArrayList<>();
+        t00 t00Var = new t00(this, (byte) 3);
+        arrayList.add(new xsb(this.K, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (wsb) null, xrb.h5));
+        int i = xrb.A5;
+        fu fuVar = this.M;
+        arrayList.add(new xsb(fuVar, 32768, (Class[]) null, (Paint) null, (Drawable[]) null, (wsb) null, i));
+        r7 r7Var = this.x;
+        if (r7Var != null) {
+            editTextBoldCursor = r7Var.getSearchField();
+        } else {
+            editTextBoldCursor = null;
+        }
+        arrayList.add(new xsb(editTextBoldCursor, 16777216, (Class[]) null, (Paint) null, (Drawable[]) null, (wsb) null, xrb.j5));
+        int i2 = xrb.nj;
+        ImageView imageView = this.n;
+        arrayList.add(new xsb(imageView, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (wsb) null, i2));
+        int i3 = xrb.oj;
+        arrayList.add(new xsb(imageView, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (wsb) null, i3));
+        int i4 = xrb.lj;
+        r7 r7Var2 = this.r;
+        arrayList.add(new xsb(r7Var2, 0, (Class[]) null, (Paint) null, (Drawable[]) null, t00Var, i4));
+        arrayList.add(new xsb(r7Var2, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (wsb) null, i2));
+        arrayList.add(new xsb(r7Var2, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (wsb) null, i3));
+        arrayList.add(new xsb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (wsb) null, xrb.jj));
+        arrayList.add(new xsb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (wsb) null, xrb.kj));
+        arrayList.add(new xsb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (wsb) null, xrb.pj));
+        arrayList.add(new xsb(fuVar, 393216, new Class[]{t8a.class}, new String[]{"imageView"}, (Drawable[]) null, (wsb) null, xrb.ej));
+        arrayList.add(new xsb(fuVar, 393216, new Class[]{t8a.class}, new String[]{"imageView"}, (Drawable[]) null, (wsb) null, xrb.hj));
+        arrayList.add(new xsb(fuVar, 393248, new Class[]{t8a.class}, new String[]{"imageView"}, (Drawable[]) null, (wsb) null, xrb.dj));
+        arrayList.add(new xsb(fuVar, 393248, new Class[]{t8a.class}, new String[]{"imageView"}, (Drawable[]) null, (wsb) null, xrb.gj));
+        arrayList.add(new xsb(fuVar, 196608, new Class[]{sf6.class}, new String[]{"frameLayout"}, (Drawable[]) null, (wsb) null, xrb.Hi));
+        return arrayList;
+    }
+
+    public final void h0() {
+        zc zcVar;
+        if (this.F != null && (zcVar = this.K) != null) {
             fu fuVar = this.M;
-            na9 L = fuVar.L(0);
+            ub9 L = fuVar.L(0);
             if (L != null) {
                 L.a.getTop();
             } else {
-                ycVar.getMeasuredHeight();
+                zcVar.getMeasuredHeight();
             }
             int i = this.s0;
             if (i < 0) {
-                int M = gl.M(66.0f);
+                int M = hl.M(66.0f);
                 byte b = this.p0;
                 if (b != 1 && b != 7 && b != 8) {
                     i = M;
                 } else {
-                    i = gl.M(66.0f) + M;
+                    i = hl.M(66.0f) + M;
                 }
             }
             int measuredHeight = (fuVar.getMeasuredHeight() - getBottomInset()) - i;
@@ -1200,107 +1259,46 @@ public final class x42 extends k12 implements hqb, ap7 {
                     }
                 }
             }
-            c0();
+            d0();
         }
     }
 
-    @Override
-    public int getButtonsHideOffset() {
-        return gl.M(56.0f);
-    }
-
-    @Override
-    public int getCurrentItemTop() {
-        fu fuVar = this.M;
-        if (fuVar.getChildCount() <= 0) {
-            return Integer.MAX_VALUE;
-        }
-        int i = 0;
-        v89 v89Var = (v89) fuVar.L(0);
-        if (v89Var != null) {
-            i = Math.max((int) v89Var.a.getY(), 0);
-        }
-        return gl.M(56.0f) + i;
-    }
-
-    @Override
-    public int getFirstOffset() {
-        return gl.M(56.0f) + getListTopPadding();
-    }
-
-    @Override
-    public int getListTopPadding() {
-        return this.M.getPaddingTop();
-    }
-
-    @Override
-    public ArrayList<prb> getThemeDescriptions() {
-        EditTextBoldCursor editTextBoldCursor;
-        ArrayList<prb> arrayList = new ArrayList<>();
-        t00 t00Var = new t00(this, (byte) 3);
-        arrayList.add(new prb(this.K, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (orb) null, pqb.h5));
-        int i = pqb.A5;
-        fu fuVar = this.M;
-        arrayList.add(new prb(fuVar, 32768, (Class[]) null, (Paint) null, (Drawable[]) null, (orb) null, i));
-        r7 r7Var = this.x;
-        if (r7Var != null) {
-            editTextBoldCursor = r7Var.getSearchField();
-        } else {
-            editTextBoldCursor = null;
-        }
-        arrayList.add(new prb(editTextBoldCursor, 16777216, (Class[]) null, (Paint) null, (Drawable[]) null, (orb) null, pqb.j5));
-        int i2 = pqb.nj;
-        ImageView imageView = this.n;
-        arrayList.add(new prb(imageView, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (orb) null, i2));
-        int i3 = pqb.oj;
-        arrayList.add(new prb(imageView, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (orb) null, i3));
-        int i4 = pqb.lj;
-        r7 r7Var2 = this.r;
-        arrayList.add(new prb(r7Var2, 0, (Class[]) null, (Paint) null, (Drawable[]) null, t00Var, i4));
-        arrayList.add(new prb(r7Var2, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (orb) null, i2));
-        arrayList.add(new prb(r7Var2, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (orb) null, i3));
-        arrayList.add(new prb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (orb) null, pqb.jj));
-        arrayList.add(new prb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (orb) null, pqb.kj));
-        arrayList.add(new prb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (orb) null, pqb.pj));
-        arrayList.add(new prb(fuVar, 393216, new Class[]{m7a.class}, new String[]{"imageView"}, (Drawable[]) null, (orb) null, pqb.ej));
-        arrayList.add(new prb(fuVar, 393216, new Class[]{m7a.class}, new String[]{"imageView"}, (Drawable[]) null, (orb) null, pqb.hj));
-        arrayList.add(new prb(fuVar, 393248, new Class[]{m7a.class}, new String[]{"imageView"}, (Drawable[]) null, (orb) null, pqb.dj));
-        arrayList.add(new prb(fuVar, 393248, new Class[]{m7a.class}, new String[]{"imageView"}, (Drawable[]) null, (orb) null, pqb.gj));
-        arrayList.add(new prb(fuVar, 196608, new Class[]{ne6.class}, new String[]{"frameLayout"}, (Drawable[]) null, (orb) null, pqb.Hi));
-        return arrayList;
-    }
-
-    public final void h0() {
+    public final void i0() {
         boolean z = this.d0;
         LinearLayout linearLayout = this.s;
         if (z) {
             boolean z2 = this.f0;
-            l99 l99Var = this.N;
+            ra9 ra9Var = this.N;
             if (z2) {
-                l99Var.setEmptyView(null);
+                ra9Var.setEmptyView(null);
                 linearLayout.setVisibility(8);
                 return;
             }
-            l99Var.setEmptyView(linearLayout);
+            ra9Var.setEmptyView(linearLayout);
             return;
         }
         linearLayout.setVisibility(8);
     }
 
-    public final void i0() {
+    @Override
+    public final int j() {
+        return 1;
+    }
+
+    public final void j0() {
         if (this.F != null && this.K != null && getMeasuredHeight() != 0) {
             fu fuVar = this.M;
-            na9 L = fuVar.L(0);
+            ub9 L = fuVar.L(0);
             if (L != null) {
                 View view = L.a;
                 int bottom = view.getBottom();
-                zd6 zd6Var = this.L;
-                int b = zd6Var.b();
+                ef6 ef6Var = this.L;
+                int b = ef6Var.b();
                 int i = 1;
                 while (true) {
                     if (i < b) {
-                        if (zd6Var.d(i) != 11) {
-                            na9 L2 = fuVar.L(i);
+                        if (ef6Var.d(i) != 11) {
+                            ub9 L2 = fuVar.L(i);
                             if (L2 == null) {
                                 break;
                             }
@@ -1315,28 +1313,23 @@ public final class x42 extends k12 implements hqb, ap7 {
             }
             int i2 = this.s0;
             if (i2 < 0) {
-                int M = gl.M(66.0f);
+                int M = hl.M(66.0f);
                 byte b2 = this.p0;
                 if (b2 != 1 && b2 != 7 && b2 != 8) {
                     i2 = M;
                 } else {
-                    i2 = gl.M(66.0f) + M;
+                    i2 = hl.M(66.0f) + M;
                 }
             }
             int measuredHeight = (fuVar.getMeasuredHeight() - getDefaultBottomInset()) - i2;
             int measuredHeight2 = getMeasuredHeight() + getMapExtraTop();
-            int max = Math.max(gl.M(120.0f), measuredHeight - fuVar.getPaddingTop());
+            int max = Math.max(hl.M(120.0f), measuredHeight - fuVar.getPaddingTop());
             if (measuredHeight2 != this.r0 || max != this.q0) {
                 this.r0 = measuredHeight2;
                 this.q0 = max;
-                gl.d3(new n42(this, (byte) 3));
+                hl.d3(new n42(this, (byte) 3));
             }
         }
-    }
-
-    @Override
-    public final int j() {
-        return 1;
     }
 
     @Override
@@ -1361,43 +1354,43 @@ public final class x42 extends k12 implements hqb, ap7 {
 
     @Override
     public final void p() {
-        ep7.e().n(this, ep7.y4);
-        ep7.e().n(this, ep7.z4);
+        lq7.e().n(this, lq7.y4);
+        lq7.e().n(this, lq7.z4);
         this.y = true;
-        yc ycVar = this.K;
-        if (ycVar != null) {
-            ycVar.invalidate();
+        zc zcVar = this.K;
+        if (zcVar != null) {
+            zcVar.invalidate();
         }
         try {
-            u15 u15Var = this.E;
-            if (u15Var != null) {
-                u15Var.k(false);
+            p25 p25Var = this.E;
+            if (p25Var != null) {
+                p25Var.k(false);
             }
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
-        wk5 wk5Var = this.F;
-        if (wk5Var != null) {
-            ((st) ((jm2) wk5Var).b).setTranslationY((-gl.q.y) * 3);
+        am5 am5Var = this.F;
+        if (am5Var != null) {
+            ((st) ((km2) am5Var).b).setTranslationY((-hl.q.y) * 3);
         }
         try {
-            wk5 wk5Var2 = this.F;
-            if (wk5Var2 != null) {
-                ((jm2) wk5Var2).A();
+            am5 am5Var2 = this.F;
+            if (am5Var2 != null) {
+                ((km2) am5Var2).z();
             }
         } catch (Exception unused) {
         }
         try {
-            wk5 wk5Var3 = this.F;
-            if (wk5Var3 != null) {
-                ((jm2) wk5Var3).z();
+            am5 am5Var3 = this.F;
+            if (am5Var3 != null) {
+                ((km2) am5Var3).y();
                 this.F = null;
             }
         } catch (Exception unused2) {
         }
-        zd6 zd6Var = this.L;
-        if (zd6Var != null) {
-            zd6Var.F();
+        ef6 ef6Var = this.L;
+        if (ef6Var != null) {
+            ef6Var.F();
         }
         v42 v42Var = this.O;
         if (v42Var != null) {
@@ -1405,7 +1398,7 @@ public final class x42 extends k12 implements hqb, ap7 {
         }
         s12 s12Var = this.b;
         s12Var.U2.o(true);
-        s12Var.U2.u().removeView(this.x);
+        s12Var.U2.t().removeView(this.x);
     }
 
     @Override
@@ -1422,7 +1415,12 @@ public final class x42 extends k12 implements hqb, ap7 {
     public void setTranslationY(float f) {
         super.setTranslationY(f);
         this.b.b.invalidate();
-        g0();
+        h0();
+    }
+
+    @Override
+    public final void u() {
+        this.x.setVisibility(8);
     }
 
     @Override
@@ -1430,27 +1428,22 @@ public final class x42 extends k12 implements hqb, ap7 {
         try {
             P();
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
         r7 r7Var = this.x;
         if (r7Var != null) {
             try {
                 if (r7Var.getSearchField() != null) {
-                    r7Var.getSearchField().setCursorColor(pqb.v0(pqb.j5, this.a));
+                    r7Var.getSearchField().setCursorColor(xrb.v0(xrb.j5, this.a));
                 }
             } catch (Exception e2) {
-                yc4.g(e2, true);
+                ed4.g(e2, true);
             }
         }
     }
 
     @Override
-    public final void v() {
-        this.x.setVisibility(8);
-    }
-
-    @Override
-    public final void z() {
+    public final void y() {
         boolean z;
         s12 s12Var = this.b;
         if (s12Var != null && !s12Var.d) {
@@ -1459,5 +1452,12 @@ public final class x42 extends k12 implements hqb, ap7 {
             z = false;
         }
         this.L.U = z;
+    }
+
+    @Override
+    public final void z(int i, boolean z) {
+        if (z) {
+            this.L.U = false;
+        }
     }
 }

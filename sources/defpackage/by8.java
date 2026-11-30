@@ -1,20 +1,8 @@
 package defpackage;
 
-import android.graphics.Paint;
-public final class by8 {
-    public Paint a;
-    public Paint b;
-    public float c;
-    public int d;
-    public int e;
-    public float f;
+import java.io.Serializable;
+public interface by8 {
+    void I();
 
-    public final void a(float f) {
-        this.c = f;
-        if (f < 0.0f) {
-            this.c = 0.0f;
-        } else if (f > 1.0f) {
-            this.c = 1.0f;
-        }
-    }
+    void f(int i, Serializable serializable);
 }

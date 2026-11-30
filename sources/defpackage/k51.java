@@ -47,7 +47,7 @@ public abstract class k51 {
             } else {
                 i = 2;
             }
-            i2 = vse.d(i2 * i);
+            i2 = que.d(i2 * i);
         }
         if (inputStream.read() == -1) {
             return a(arrayDeque, 2147483639);

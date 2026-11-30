@@ -1,32 +1,35 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class mt6 {
-    public final boolean a;
-    public final String b;
-    public final String c;
+import java.util.ArrayList;
+public final class mt6 implements Runnable {
+    public final byte a;
+    public final nu6 b;
+    public final ArrayList c;
+    public final String d;
 
-    public mt6(String str, String str2, boolean z) {
-        this.a = z;
-        this.b = str;
-        this.c = str2;
+    public mt6(nu6 nu6Var, ArrayList arrayList, String str, byte b) {
+        this.a = b;
+        this.b = nu6Var;
+        this.c = arrayList;
+        this.d = str;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && mt6.class == obj.getClass()) {
-                mt6 mt6Var = (mt6) obj;
-                if (this.a == mt6Var.a && Objects.equals(this.b, mt6Var.b) && Objects.equals(this.c, mt6Var.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        ArrayList arrayList = this.c;
+        nu6 nu6Var = this.b;
+        switch (b) {
+            case 0:
+                hl.d3(new mt6(nu6Var, arrayList, str, (byte) 2));
+                return;
+            case 1:
+                nu6Var.b(str, arrayList);
+                return;
+            default:
+                nu6Var.b(str, arrayList);
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.a), this.b, this.c);
     }
 }

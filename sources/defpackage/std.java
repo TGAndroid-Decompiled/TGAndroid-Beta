@@ -1,17 +1,7 @@
 package defpackage;
-public final class std implements us7 {
-    public static final std a = new Object();
 
-    static {
-        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+import java.util.List;
+import java.util.RandomAccess;
+public interface std extends List, RandomAccess {
+    std f(int i);
 }

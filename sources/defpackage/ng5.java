@@ -1,114 +1,124 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-public final class ng5 extends y1 {
-    public final byte a;
-    public final hk0 b;
-    public final Serializable c;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.CancellationException;
+public final class ng5 extends ay2 implements he3 {
+    public final Handler c;
+    public final boolean d;
+    public final ng5 e;
 
-    public ng5() {
-        this.a = (byte) 1;
-        this.b = new dk6();
-        this.c = new ArrayList();
+    public ng5(Handler handler, boolean z) {
+        ng5 ng5Var;
+        this.c = handler;
+        this.d = z;
+        if (z) {
+            ng5Var = this;
+        } else {
+            ng5Var = new ng5(handler, true);
+        }
+        this.e = ng5Var;
     }
 
     @Override
-    public final void a(CharSequence charSequence) {
-        switch (this.a) {
-            case 1:
-                ((ArrayList) this.c).add(charSequence);
-                return;
-            default:
-                return;
+    public final rp3 a(long j, kwb kwbVar, xx2 xx2Var) {
+        if (j > 4611686018427387903L) {
+            j = 4611686018427387903L;
+        }
+        if (this.c.postDelayed(kwbVar, j)) {
+            return new mg5(this, kwbVar, (byte) 0);
+        }
+        f(xx2Var, kwbVar);
+        return tp7.a;
+    }
+
+    @Override
+    public final void b(long j, xa1 xa1Var) {
+        avd avdVar = new avd(xa1Var, this, (byte) 5);
+        if (j > 4611686018427387903L) {
+            j = 4611686018427387903L;
+        }
+        if (this.c.postDelayed(avdVar, j)) {
+            xa1Var.u(new x23(this, avdVar, (byte) 3));
+        } else {
+            f(xa1Var.e, avdVar);
         }
     }
 
     @Override
-    public final void d() {
+    public final void c(xx2 xx2Var, Runnable runnable) {
+        if (!this.c.post(runnable)) {
+            f(xx2Var, runnable);
+        }
+    }
+
+    @Override
+    public final boolean d(xx2 xx2Var) {
+        if (this.d && xt5.a(Looper.myLooper(), this.c.getLooper())) {
+            return false;
+        }
+        return true;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof ng5) {
+            ng5 ng5Var = (ng5) obj;
+            if (ng5Var.c == this.c && ng5Var.d == this.d) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final void f(xx2 xx2Var, Runnable runnable) {
+        CancellationException cancellationException = new CancellationException("The task was rejected, the handler underlying the dispatcher '" + this + "' was closed");
+        ix5 ix5Var = (ix5) xx2Var.get(sh5.c);
+        if (ix5Var != null) {
+            ix5Var.cancel(cancellationException);
+        }
+        cd3 cd3Var = op3.a;
+        cc3.c.c(xx2Var, runnable);
+    }
+
+    public final int hashCode() {
         int i;
-        switch (this.a) {
-            case 1:
-                ArrayList arrayList = (ArrayList) this.c;
-                int size = arrayList.size();
-                while (true) {
-                    size--;
-                    if (size >= 0) {
-                        CharSequence charSequence = (CharSequence) arrayList.get(size);
-                        int length = charSequence.length();
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 < length) {
-                                char charAt = charSequence.charAt(i2);
-                                if (charAt != ' ') {
-                                    switch (charAt) {
-                                    }
-                                }
-                                i2++;
-                            } else {
-                                i2 = -1;
-                            }
-                        }
-                        if (i2 == -1) {
-                        }
-                    }
-                }
-                StringBuilder sb = new StringBuilder();
-                for (i = 0; i < size + 1; i++) {
-                    sb.append((CharSequence) arrayList.get(i));
-                    sb.append('\n');
-                }
-                ((jq5) this.b).g = sb.toString();
-                return;
-            default:
-                return;
+        int identityHashCode = System.identityHashCode(this.c);
+        if (this.d) {
+            i = 1231;
+        } else {
+            i = 1237;
         }
+        return identityHashCode ^ i;
     }
 
     @Override
-    public final hk0 e() {
-        byte b = this.a;
-        hk0 hk0Var = this.b;
-        switch (b) {
-            case 0:
-                return (mg5) hk0Var;
-            default:
-                return (jq5) hk0Var;
+    public final String toString() {
+        ng5 ng5Var;
+        String str;
+        cd3 cd3Var = op3.a;
+        ng5 ng5Var2 = il6.a;
+        if (this == ng5Var2) {
+            str = "Dispatchers.Main";
+        } else {
+            try {
+                ng5Var = ng5Var2.e;
+            } catch (UnsupportedOperationException unused) {
+                ng5Var = null;
+            }
+            if (this == ng5Var) {
+                str = "Dispatchers.Main.immediate";
+            } else {
+                str = null;
+            }
         }
-    }
-
-    @Override
-    public final void g(sq5 sq5Var) {
-        switch (this.a) {
-            case 0:
-                sq5Var.a((String) this.c, (mg5) this.b);
-                return;
-            default:
-                return;
+        if (str == null) {
+            String handler = this.c.toString();
+            if (this.d) {
+                return se4.p(handler, ".immediate");
+            }
+            return handler;
         }
-    }
-
-    @Override
-    public final zk2 h(wp3 wp3Var) {
-        switch (this.a) {
-            case 0:
-                return null;
-            default:
-                if (wp3Var.g >= 4) {
-                    return new zk2(-1, wp3Var.c + 4, false);
-                }
-                if (!wp3Var.h) {
-                    return null;
-                }
-                return zk2.a(wp3Var.e);
-        }
-    }
-
-    public ng5(int i, String str) {
-        this.a = (byte) 0;
-        ?? dk6Var = new dk6();
-        this.b = dk6Var;
-        dk6Var.g = i;
-        this.c = str;
+        return str;
     }
 }

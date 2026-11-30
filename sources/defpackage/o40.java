@@ -7,7 +7,7 @@ public final class o40 {
     public float f;
     public boolean g;
     public final Paint h;
-    public ec2 i;
+    public fc2 i;
     public int p;
     public int q;
     public float r;
@@ -16,26 +16,26 @@ public final class o40 {
     public final float[] d = new float[8];
     public final float[] e = new float[8];
     public final Random j = new Random();
-    public final float k = gl.M(6.0f) * 0.33f;
-    public final float l = gl.M(12.0f) * 0.36f;
+    public final float k = hl.M(6.0f) * 0.33f;
+    public final float l = hl.M(12.0f) * 0.36f;
     public final float m = 120.0f;
     public final byte n = 61;
     public final float[] o = new float[6];
-    public final gi2[] a = new gi2[2];
+    public final hi2[] a = new hi2[2];
 
     public o40() {
         for (int i = 0; i < 2; i++) {
-            gi2[] gi2VarArr = this.a;
-            gi2 gi2Var = new gi2();
-            gi2VarArr[i] = gi2Var;
-            gi2Var.g = gl.M(24.0f);
-            gi2Var.j = 1.0f;
+            hi2[] hi2VarArr = this.a;
+            hi2 hi2Var = new hi2();
+            hi2VarArr[i] = hi2Var;
+            hi2Var.g = hl.M(24.0f);
+            hi2Var.j = 1.0f;
         }
         this.h = new Paint(1);
     }
 
     public final void a(float f, float f2, float f3, int i, Canvas canvas) {
-        if (!l96.e(32)) {
+        if (!oa6.e(32)) {
             return;
         }
         Paint paint = this.h;
@@ -48,7 +48,7 @@ public final class o40 {
         float[] fArr;
         float f3;
         int[] iArr;
-        if (l96.e(32)) {
+        if (oa6.e(32)) {
             int i = 0;
             int i2 = 0;
             while (true) {
@@ -104,10 +104,10 @@ public final class o40 {
                 iArr[i3] = (int) (fArr[i3] * f3);
                 i3++;
             }
-            gi2[] gi2VarArr = this.a;
-            gi2 gi2Var = gi2VarArr[0];
-            while (i < gi2Var.f) {
-                float[] fArr4 = gi2Var.i;
+            hi2[] hi2VarArr = this.a;
+            hi2 hi2Var = hi2VarArr[0];
+            while (i < hi2Var.f) {
+                float[] fArr4 = hi2Var.i;
                 fArr4[i] = iArr[i / 2];
                 fArr4[i + 1] = 0.0f;
                 i += 2;
@@ -117,19 +117,19 @@ public final class o40 {
             for (int i4 = 0; i4 < 3; i4++) {
                 iArr[i4] = (int) (fArr[i4 + 3] * f3);
             }
-            gi2 gi2Var2 = gi2VarArr[c2];
-            for (int i5 = 0; i5 < gi2Var2.f; i5 += 2) {
-                float[] fArr5 = gi2Var2.i;
+            hi2 hi2Var2 = hi2VarArr[c2];
+            for (int i5 = 0; i5 < hi2Var2.f; i5 += 2) {
+                float[] fArr5 = hi2Var2.i;
                 fArr5[i5] = iArr[i5 / 2];
                 fArr5[i5 + 1] = 0.0f;
             }
-            float M = (this.k * f11) + (gl.M(4.0f) * f12) + gl.M(22.0f);
-            if (M > gl.M(26.0f)) {
-                M = gl.M(26.0f);
+            float M = (this.k * f11) + (hl.M(4.0f) * f12) + hl.M(22.0f);
+            if (M > hl.M(26.0f)) {
+                M = hl.M(26.0f);
             }
-            gi2 gi2Var3 = gi2VarArr[0];
-            gi2VarArr[c2].g = M;
-            gi2Var3.g = M;
+            hi2 hi2Var3 = hi2VarArr[0];
+            hi2VarArr[c2].g = M;
+            hi2Var3.g = M;
             canvas.save();
             float f13 = (float) (this.r + 0.6d);
             this.r = f13;
@@ -137,29 +137,29 @@ public final class o40 {
             canvas.save();
             float f14 = (this.f * 0.04f) + 1.0f;
             canvas.scale(f14, f14, f, f2);
-            gi2 gi2Var4 = gi2VarArr[0];
+            hi2 hi2Var4 = hi2VarArr[0];
             Paint paint = this.h;
-            gi2Var4.a(f, f2, canvas, paint);
+            hi2Var4.a(f, f2, canvas, paint);
             canvas.restore();
             canvas.rotate(60.0f, f, f2);
-            float A = me4.A(1.0f, this.f, 0.04f, 1.0f);
+            float A = se4.A(1.0f, this.f, 0.04f, 1.0f);
             canvas.scale(A, A, f, f2);
-            gi2VarArr[c2].a(f, f2, canvas, paint);
+            hi2VarArr[c2].a(f, f2, canvas, paint);
             canvas.restore();
         }
     }
 
-    public final void c(Canvas canvas, float f, float f2, boolean z, float f3, kqb kqbVar) {
-        if (!l96.e(32)) {
+    public final void c(Canvas canvas, float f, float f2, boolean z, float f3, trb trbVar) {
+        if (!oa6.e(32)) {
             return;
         }
         byte b = this.n;
         Paint paint = this.h;
         if (z) {
-            paint.setColor(pqb.v0(pqb.Ec, kqbVar));
+            paint.setColor(xrb.v0(xrb.Ec, trbVar));
             paint.setAlpha((int) (b * f3));
         } else {
-            paint.setColor(pqb.v0(pqb.Ze, kqbVar));
+            paint.setColor(xrb.v0(xrb.Ze, trbVar));
             paint.setAlpha((int) (b * f3));
         }
         b(canvas, f, f2);
@@ -172,7 +172,7 @@ public final class o40 {
         float[] fArr2;
         float[] fArr3;
         float[] fArr4;
-        if (!l96.e(32)) {
+        if (!oa6.e(32)) {
             return;
         }
         float f3 = 0.0f;

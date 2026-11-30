@@ -1,57 +1,63 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-import sun.misc.Unsafe;
-public abstract class s1a extends wr2 implements no7 {
-    public static final AtomicIntegerFieldUpdater e = AtomicIntegerFieldUpdater.newUpdater(s1a.class, "cleanedAndPointers$volatile");
-    public static final long f = ex.a.objectFieldOffset(s1a.class.getDeclaredField("cleanedAndPointers$volatile"));
-    private volatile int cleanedAndPointers$volatile;
-    public final long d;
+import android.animation.Animator;
+import android.animation.ObjectAnimator;
+import android.transition.Fade;
+import android.transition.TransitionValues;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.SecretMediaViewer;
+public final class s1a extends Fade {
+    public final byte a;
+    public final boolean b;
+    public final boolean c;
+    public final SecretMediaViewer d;
 
-    public s1a(long j, s1a s1aVar, int i) {
-        super(s1aVar);
-        this.d = j;
-        this.cleanedAndPointers$volatile = i << 16;
+    public s1a(SecretMediaViewer secretMediaViewer, boolean z, boolean z2, byte b) {
+        super(1);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.d = secretMediaViewer;
+                this.b = z;
+                this.c = z2;
+                super(2);
+                return;
+            default:
+                this.d = secretMediaViewer;
+                this.b = z;
+                this.c = z2;
+                return;
+        }
     }
 
     @Override
-    public final boolean d() {
-        if (ex.a.getIntVolatile(this, f) == g() && c() != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean f() {
-        if (e.addAndGet(this, -65536) == g() && c() != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public abstract int g();
-
-    public abstract void h(int i, vx2 vx2Var);
-
-    public final void i() {
-        if (e.incrementAndGet(this) == g()) {
-            e();
+    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 0:
+                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+                if (this.b && !this.c && view == this.d.Y) {
+                    onAppear.addListener(new gs9(this, (byte) 4));
+                    ((ObjectAnimator) onAppear).addUpdateListener(new q79(this, (byte) 13));
+                }
+                return onAppear;
+            default:
+                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
         }
     }
 
-    public final boolean j() {
-        while (true) {
-            Unsafe unsafe = ex.a;
-            long j = f;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile == this.g() && this.c() != null) {
-                return false;
-            }
-            s1a s1aVar = this;
-            if (unsafe.compareAndSwapInt(s1aVar, j, intVolatile, intVolatile + 65536)) {
-                return true;
-            }
-            this = s1aVar;
+    @Override
+    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 1:
+                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+                if (!this.b && this.c && view == this.d.Y) {
+                    onDisappear.addListener(new gs9(this, (byte) 5));
+                    ((ObjectAnimator) onDisappear).addUpdateListener(new q79(this, (byte) 14));
+                }
+                return onDisappear;
+            default:
+                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
         }
     }
 }

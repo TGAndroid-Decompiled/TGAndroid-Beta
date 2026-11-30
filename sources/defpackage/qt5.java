@@ -1,32 +1,12 @@
 package defpackage;
+public interface qt5 {
+    Object a(z83 z83Var);
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
-public final class qt5 extends ClickableSpan {
-    public final nx0[] a;
-    public final TLRPC.TL_chatInviteImporter b;
+    Object b(kx2 kx2Var);
 
-    public qt5(nx0[] nx0VarArr, TLRPC.TL_chatInviteImporter tL_chatInviteImporter) {
-        this.a = nx0VarArr;
-        this.b = tL_chatInviteImporter;
-    }
+    Object c(ws4 ws4Var, kx2 kx2Var);
 
-    @Override
-    public final void onClick(View view) {
-        this.a[0].dismiss();
-        e S = LaunchActivity.S();
-        if (S != null) {
-            S.presentFragment(ProfileActivity.P2(this.b.user_id));
-        }
-    }
+    on4 d();
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
-    }
+    Object e(kt4 kt4Var, kx2 kx2Var);
 }

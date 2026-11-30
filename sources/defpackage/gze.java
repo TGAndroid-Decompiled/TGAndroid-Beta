@@ -1,43 +1,48 @@
 package defpackage;
-public abstract class gze {
-    public static final int a(int i, int i2, int i3) {
-        if (i3 > 0) {
-            if (i < i2) {
-                int i4 = i2 % i3;
-                if (i4 < 0) {
-                    i4 += i3;
+public final class gze extends jbe {
+    private static final gze zzb;
+    private int zzd;
+    private lse zze;
+    private long zzf;
+
+    static {
+        ?? jbeVar = new jbe();
+        zzb = jbeVar;
+        jbe.k(gze.class, jbeVar);
+    }
+
+    public static void n(gze gzeVar, lse lseVar) {
+        gzeVar.zze = lseVar;
+        gzeVar.zzd |= 1;
+    }
+
+    public static void o(gze gzeVar, long j) {
+        gzeVar.zzd |= 2;
+        gzeVar.zzf = j;
+    }
+
+    public static vye p() {
+        return (vye) zzb.f();
+    }
+
+    @Override
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new l9e(zzb);
                 }
-                int i5 = i % i3;
-                if (i5 < 0) {
-                    i5 += i3;
-                }
-                int i6 = (i4 - i5) % i3;
-                if (i6 < 0) {
-                    i6 += i3;
-                }
-                return i2 - i6;
+                return new jbe();
             }
-        } else if (i3 < 0) {
-            if (i > i2) {
-                int i7 = -i3;
-                int i8 = i % i7;
-                if (i8 < 0) {
-                    i8 += i7;
-                }
-                int i9 = i2 % i7;
-                if (i9 < 0) {
-                    i9 += i7;
-                }
-                int i10 = (i8 - i9) % i7;
-                if (i10 < 0) {
-                    i10 += i7;
-                }
-                return i10 + i2;
-            }
-        } else {
-            kr5.i("Step is zero.");
-            return 0;
+            return new bke(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
-        return i2;
+        return (byte) 1;
     }
 }

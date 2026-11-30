@@ -51,26 +51,26 @@ public final class x51 {
         if (i == 3) {
             return 6;
         }
-        return kha.F;
+        return qia.F;
     }
 
     public static String f(int i) {
         if (i == 5) {
-            return sc6.G(1, "Minutes", new Object[0]);
+            return xd6.G(1, "Minutes", new Object[0]);
         }
         if (i == 3) {
-            return sc6.G(1, "Days", new Object[0]);
+            return xd6.G(1, "Days", new Object[0]);
         }
         if (i == 6) {
-            return sc6.G(2, "Days", new Object[0]);
+            return xd6.G(2, "Days", new Object[0]);
         }
         if (i == 0) {
-            return sc6.G(1, "Weeks", new Object[0]);
+            return xd6.G(1, "Weeks", new Object[0]);
         }
         if (i == 1) {
-            return sc6.G(1, "Months", new Object[0]);
+            return xd6.G(1, "Months", new Object[0]);
         }
-        return sc6.M0(2131753836, null);
+        return xd6.M0(2131753836, null);
     }
 
     public final int c(int i) {
@@ -79,12 +79,12 @@ public final class x51 {
         if (!z) {
             this.b = true;
             for (int i2 = 0; i2 < 4; i2++) {
-                iArr[i2] = kha.q().getInt(ck9.k(i2, "keep_media_type_"), b(i2));
+                iArr[i2] = qia.q().getInt(jl9.j(i2, "keep_media_type_"), b(i2));
             }
         }
         int i3 = iArr[i];
         if (i3 == -1) {
-            return kha.F;
+            return qia.F;
         }
         return i3;
     }
@@ -92,7 +92,7 @@ public final class x51 {
     public final ArrayList d(int i) {
         ArrayList arrayList = new ArrayList();
         HashSet hashSet = new HashSet();
-        SharedPreferences j = pdc.h(this.a).j();
+        SharedPreferences j = wec.h(this.a).j();
         String string = j.getString("keep_media_exceptions_" + i, "");
         if (TextUtils.isEmpty(string)) {
             return arrayList;
@@ -125,15 +125,15 @@ public final class x51 {
     public final void g(ArrayList arrayList) {
         int i;
         int i2 = this.a;
-        ed4 ed4Var = tc4.H(i2).d;
-        ed4Var.getClass();
+        kd4 kd4Var = zc4.H(i2).d;
+        kd4Var.getClass();
         CountDownLatch countDownLatch = new CountDownLatch(1);
         LongSparseArray longSparseArray = new LongSparseArray();
-        ed4Var.h(new co1(ed4Var, arrayList, longSparseArray, countDownLatch, (byte) 18));
+        kd4Var.h(new co1(kd4Var, arrayList, longSparseArray, countDownLatch, (byte) 18));
         try {
             countDownLatch.await();
         } catch (InterruptedException e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
         LongSparseArray e2 = e();
         for (int i3 = 0; i3 < longSparseArray.size(); i3++) {
@@ -143,13 +143,13 @@ public final class x51 {
                 i = 0;
             } else {
                 long j = -keyAt;
-                TLRPC.Chat M0 = ce7.s1(i2).M0(Long.valueOf(j));
+                TLRPC.Chat M0 = ef7.s1(i2).M0(Long.valueOf(j));
                 if (M0 == null) {
-                    M0 = rg7.a0(i2).Q(j);
+                    M0 = uh7.a0(i2).Q(j);
                 }
                 if (M0 == null) {
                     i = -1;
-                } else if (fd2.T(M0)) {
+                } else if (gd2.T(M0)) {
                     i = 2;
                 } else {
                     i = 1;
@@ -169,11 +169,11 @@ public final class x51 {
     }
 
     public final void h(int i, ArrayList arrayList) {
-        String k = ck9.k(i, "keep_media_exceptions_");
+        String j = jl9.j(i, "keep_media_exceptions_");
         boolean isEmpty = arrayList.isEmpty();
         int i2 = this.a;
         if (isEmpty) {
-            pdc.h(i2).j().edit().remove(k).apply();
+            wec.h(i2).j().edit().remove(j).apply();
             return;
         }
         int size = arrayList.size();
@@ -183,7 +183,7 @@ public final class x51 {
             allocate.putLong(((v51) arrayList.get(i3)).a);
             allocate.putInt(((v51) arrayList.get(i3)).b);
         }
-        pdc.h(i2).j().edit().putString(k, Utilities.f(allocate.array())).apply();
+        wec.h(i2).j().edit().putString(j, Utilities.f(allocate.array())).apply();
         allocate.clear();
     }
 }

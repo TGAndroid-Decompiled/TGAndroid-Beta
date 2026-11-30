@@ -1,25 +1,46 @@
 package defpackage;
 
+import android.view.ViewGroup;
 import java.util.ArrayList;
-public final class x0c implements Runnable {
-    public final byte a;
-    public final h1c b;
-    public final long c;
-    public final ArrayList d;
-    public final boolean e;
-    public final long f;
+import org.telegram.tgnet.TLRPC;
+public final class x0c extends qa9 {
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public w0c e;
+    public int f;
+    public final y0c h;
 
-    public x0c(h1c h1cVar, long j, ArrayList arrayList, boolean z, long j2, byte b) {
-        this.a = b;
-        this.b = h1cVar;
-        this.c = j;
-        this.d = arrayList;
-        this.e = z;
-        this.f = j2;
+    public x0c(y0c y0cVar) {
+        this.h = y0cVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.x0c.run():void");
+    public final boolean D(ub9 ub9Var) {
+        return true;
+    }
+
+    @Override
+    public final int b() {
+        return this.c.size();
+    }
+
+    @Override
+    public final void t(ub9 ub9Var, int i) {
+        ArrayList arrayList = this.c;
+        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i);
+        String str = (String) this.d.get(i);
+        df5 df5Var = (df5) ub9Var.a;
+        String str2 = chat.title;
+        boolean z = true;
+        if (i == arrayList.size() - 1) {
+            z = false;
+        }
+        df5Var.e(chat, str2, str, z);
+        df5Var.c(this.h.x.contains(Long.valueOf(chat.id)), false);
+    }
+
+    @Override
+    public final ub9 x(ViewGroup viewGroup, int i) {
+        return new ub9(new df5(viewGroup.getContext(), 1, 0, false));
     }
 }

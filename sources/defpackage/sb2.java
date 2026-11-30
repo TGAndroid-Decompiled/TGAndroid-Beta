@@ -1,55 +1,120 @@
 package defpackage;
 
+import android.graphics.Path;
+import android.util.StateSet;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
+import android.widget.Toast;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class sb2 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final long c;
-    public final Object d;
+import java.util.HashMap;
+import org.telegram.tgnet.tl.TL_keyboard;
+public final class sb2 {
+    public final fc2 a;
+    private Path b = new Path();
+    public final HashMap c = new HashMap();
+    public final HashMap d = new HashMap();
+    public String e;
 
-    public sb2(Object obj, int i, long j, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = j;
+    public sb2(fc2 fc2Var) {
+        this.a = fc2Var;
     }
 
-    private final void a() {
+    public final boolean a(MotionEvent motionEvent) {
         int i;
-        k5 k5Var = (k5) this.d;
-        eaa B = eaa.B(k5Var.a);
-        ArrayList arrayList = (ArrayList) B.a.get("group_" + this.c);
-        if (arrayList != null && !arrayList.isEmpty()) {
-            p9a p9aVar = (p9a) arrayList.get(0);
-            y57 y57Var = (y57) b00.g(1, p9aVar.x);
-            p9aVar.G = y57Var.e1();
-            y57Var.k.params.put("final", "1");
-            TLRPC.TL_messages_messages tL_messages_messages = new TLRPC.TL_messages_messages();
-            tL_messages_messages.messages.add(y57Var.k);
-            if (!p9aVar.I && !p9aVar.J) {
-                rg7 a0 = rg7.a0(k5Var.a);
-                long j = p9aVar.a;
-                if (this.b != 0) {
-                    i = 1;
+        float f;
+        int M;
+        fc2 fc2Var = this.a;
+        ArrayList arrayList = fc2Var.I5;
+        if (!arrayList.isEmpty()) {
+            int x = (int) motionEvent.getX();
+            int P1 = (int) fc2Var.P1(motionEvent);
+            if (motionEvent.getAction() == 0) {
+                int widthForButtons = fc2Var.getWidthForButtons();
+                if (fc2Var.Q5.O3()) {
+                    M = (fc2Var.getMeasuredWidth() - widthForButtons) - hl.M(10.0f);
+                } else if (fc2Var.v2()) {
+                    M = fc2Var.getCompactLeft();
                 } else {
-                    i = 0;
+                    int i2 = fc2Var.N6;
+                    if (fc2Var.C6) {
+                        f = 1.0f;
+                    } else {
+                        f = 7.0f;
+                    }
+                    M = i2 + hl.M(f);
                 }
-                a0.i1(-2, 0, i, j, 0L, tL_messages_messages, false);
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    wo0 wo0Var = (wo0) arrayList.get(i3);
+                    int M2 = (wo0Var.d + fc2Var.e7) - hl.M(2.0f);
+                    float f2 = x;
+                    float f3 = widthForButtons;
+                    float f4 = (wo0Var.c * f3) + M;
+                    if (f2 >= f4 && f2 <= (wo0Var.e * f3) + f4 && P1 >= M2 && P1 <= wo0Var.f + M2) {
+                        fc2Var.N5 = i3;
+                        fc2Var.r2();
+                        if (wo0Var.s == null) {
+                            hf0 Y = xrb.Y(xrb.v0(xrb.ed, fc2Var.dc), 6, 6);
+                            wo0Var.s = Y;
+                            Y.setCallback(fc2Var);
+                            hf0 hf0Var = wo0Var.s;
+                            int i4 = ((int) (wo0Var.c * f3)) + M;
+                            hf0Var.setBounds(i4, M2, ((int) (wo0Var.e * f3)) + i4, wo0Var.f + M2);
+                        }
+                        wo0Var.s.setHotspot(f2, P1);
+                        wo0Var.s.setState(fc2Var.N2);
+                        wo0Var.c(!wo0Var.m);
+                        fc2Var.postDelayed(new zd(this, fc2Var.N5, (byte) 27), ViewConfiguration.getLongPressTimeout() - 1);
+                        return true;
+                    }
+                }
+            } else if (motionEvent.getAction() == 1) {
+                if (fc2Var.N5 != -1) {
+                    fc2Var.playSoundEffect(0);
+                    wo0 wo0Var2 = (wo0) arrayList.get(fc2Var.N5);
+                    hf0 hf0Var2 = wo0Var2.s;
+                    if (hf0Var2 != null) {
+                        hf0Var2.setState(StateSet.NOTHING);
+                    }
+                    wo0Var2.c(false);
+                    if (fc2Var.Q5.r1) {
+                        Toast.makeText(fc2Var.getContext(), xd6.M0(2131748276, null), 1).show();
+                    } else {
+                        zb2 zb2Var = fc2Var.fb;
+                        if (zb2Var != null && !wo0Var2.m) {
+                            iq0 iq0Var = wo0Var2.j;
+                            if (iq0Var != null) {
+                                zb2Var.y1(fc2Var, iq0Var);
+                            } else {
+                                TL_keyboard.KeyboardInlineButton keyboardInlineButton = wo0Var2.i;
+                                if (keyboardInlineButton != null) {
+                                    zb2Var.I0(fc2Var, keyboardInlineButton);
+                                }
+                            }
+                        }
+                    }
+                    fc2Var.N5 = -1;
+                    fc2Var.r2();
+                    return false;
+                }
+            } else if (motionEvent.getAction() == 3 && (i = fc2Var.N5) != -1) {
+                wo0 wo0Var3 = (wo0) arrayList.get(i);
+                hf0 hf0Var3 = wo0Var3.s;
+                if (hf0Var3 != null) {
+                    hf0Var3.setState(StateSet.NOTHING);
+                }
+                wo0Var3.c(false);
+                fc2Var.N5 = -1;
+                fc2Var.r2();
             }
-            B.s0(p9aVar, true);
         }
+        return false;
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sb2.run():void");
+    public final void b(android.graphics.Canvas r22, java.util.ArrayList r23, int r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sb2.b(android.graphics.Canvas, java.util.ArrayList, int):void");
     }
 
-    public sb2(Object obj, long j, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = j;
-        this.b = i;
+    public final void c(defpackage.a77 r32, defpackage.ed r33, int r34, boolean r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sb2.c(a77, ed, int, boolean):void");
     }
 }

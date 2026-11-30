@@ -64,7 +64,7 @@ public final class q51 {
             }
             return j;
         }
-        kr5.i("Can not readByte more then 64 bit");
+        wd6.i("Can not readByte more then 64 bit");
         return 0L;
     }
 

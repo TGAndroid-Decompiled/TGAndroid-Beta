@@ -1,57 +1,63 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class e0a implements Runnable {
-    public final byte a;
-    public final h0a b;
-    public final Activity c;
-    public final hd d;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class e0a extends i89 {
+    public final f0a g0;
 
-    public e0a(h0a h0aVar, Activity activity, hd hdVar, byte b) {
-        this.a = b;
-        this.b = h0aVar;
-        this.c = activity;
-        this.d = hdVar;
+    public e0a(f0a f0aVar, int i, View view, TLRPC.TL_reactionCount tL_reactionCount, trb trbVar) {
+        super(null, i, view, tL_reactionCount, true, trbVar);
+        this.g0 = f0aVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        hd hdVar = this.d;
-        Activity activity = this.c;
-        h0a h0aVar = this.b;
-        switch (b) {
-            case 0:
-                h0aVar.n = false;
-                if (!activity.isFinishing()) {
-                    try {
-                        hdVar.dismiss();
-                        return;
-                    } catch (Exception e) {
-                        yc4.g(e, true);
-                        return;
-                    }
-                }
-                return;
-            default:
-                if (!activity.isFinishing()) {
-                    h0aVar.n = false;
-                    try {
-                        hdVar.dismiss();
-                    } catch (Exception e2) {
-                        yc4.g(e2, true);
-                    }
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-                    String M0 = sc6.M0(2131689472, null);
-                    hd hdVar2 = alertDialog$Builder.a;
-                    hdVar2.S = M0;
-                    hdVar2.U = sc6.M0(2131751707, null);
-                    alertDialog$Builder.j(sc6.M0(2131747550, null), null);
-                    alertDialog$Builder.o().setCanceledOnTouchOutside(true);
-                    return;
-                }
-                return;
+    public final boolean e() {
+        if (this.v <= 0 && !this.t && this.E.l == 1.0f) {
+            return false;
         }
+        return true;
+    }
+
+    @Override
+    public final boolean h() {
+        return !e();
+    }
+
+    @Override
+    public final int i() {
+        return 18;
+    }
+
+    @Override
+    public final void r(float f) {
+        int i;
+        int i2;
+        int v0;
+        int i3 = this.h;
+        f0a f0aVar = this.g0;
+        boolean z = f0aVar.e;
+        g0a g0aVar = f0aVar.s;
+        if (z) {
+            i = xrb.wk;
+        } else {
+            i = xrb.mb;
+        }
+        this.M = fn2.f(f, i3, xrb.v0(i, g0aVar.c));
+        int i4 = this.f;
+        if (f0aVar.e) {
+            i2 = xrb.v0(xrb.tk, g0aVar.c);
+        } else {
+            i2 = 0;
+        }
+        int f2 = fn2.f(f, i4, i2);
+        this.N = f2;
+        this.M = xrb.v(f2, this.M);
+        int i5 = this.g;
+        if (f0aVar.e) {
+            v0 = 1526726655;
+        } else {
+            v0 = xrb.v0(xrb.nb, g0aVar.c);
+        }
+        this.O = fn2.f(f, i5, v0);
     }
 }

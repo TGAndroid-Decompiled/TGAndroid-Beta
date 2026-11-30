@@ -1,31 +1,27 @@
 package defpackage;
-public final class nx5 implements Runnable {
-    public final byte a;
-    public final ox5 b;
-    public final boolean c;
-    public final boolean d;
+public final class nx5 extends xa1 {
+    public final wx5 r;
 
-    public nx5(ox5 ox5Var, boolean z, boolean z2, byte b) {
-        this.a = b;
-        this.b = ox5Var;
-        this.c = z;
-        this.d = z2;
+    public nx5(kx2 kx2Var, wx5 wx5Var) {
+        super(1, kx2Var);
+        this.r = wx5Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        boolean z2 = this.c;
-        ox5 ox5Var = this.b;
-        switch (b) {
-            case 0:
-                gl.d3(new nx5(ox5Var, z2, z, (byte) 1));
-                return;
-            default:
-                ox5Var.setJoinRequest(z2);
-                ox5Var.setJoinToSend(z);
-                return;
+    public final Throwable p(wx5 wx5Var) {
+        Throwable c;
+        Object v = this.r.v();
+        if ((v instanceof px5) && (c = ((px5) v).c()) != null) {
+            return c;
         }
+        if (v instanceof iq2) {
+            return ((iq2) v).a;
+        }
+        return wx5Var.getCancellationException();
+    }
+
+    @Override
+    public final String y() {
+        return "AwaitContinuation";
     }
 }

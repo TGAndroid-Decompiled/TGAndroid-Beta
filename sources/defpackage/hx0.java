@@ -10,72 +10,72 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 public final class hx0 extends FrameLayout {
-    public final fm a;
+    public final gm a;
     public final ImageView b;
     public final ImageView c;
     public final byte d;
     public boolean e;
     public boolean f;
 
-    public hx0(int i, kqb kqbVar, Context context) {
+    public hx0(int i, trb trbVar, Context context) {
         super(context);
         int i2;
         int i3;
         this.f = false;
         this.d = i;
         if (i != 4) {
-            setBackgroundDrawable(pqb.K0(kqbVar, false));
+            setBackgroundDrawable(xrb.K0(trbVar, false));
         }
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
-        nrb.s(imageView, pqb.J5, kqbVar, PorterDuff.Mode.MULTIPLY);
-        if (sc6.a0) {
+        vsb.s(imageView, xrb.J5, trbVar, PorterDuff.Mode.MULTIPLY);
+        if (xd6.a0) {
             i2 = 5;
         } else {
             i2 = 3;
         }
-        addView(imageView, que.e(56, 48, i2 | 16));
+        addView(imageView, rwe.e(56, 48, i2 | 16));
         ImageView imageView2 = new ImageView(context);
         this.c = imageView2;
         imageView2.setScaleType(scaleType);
-        nrb.s(imageView2, pqb.h7, kqbVar, PorterDuff.Mode.SRC_IN);
-        if (sc6.a0) {
+        vsb.s(imageView2, xrb.h7, trbVar, PorterDuff.Mode.SRC_IN);
+        if (xd6.a0) {
             i3 = 3;
         } else {
             i3 = 5;
         }
-        addView(imageView2, que.e(56, 48, i3 | 16));
-        fm fmVar = new fm(context);
-        this.a = fmVar;
-        fmVar.setLines(1);
-        fmVar.setSingleLine(true);
-        fmVar.setGravity(1);
-        fmVar.setEllipsize(TextUtils.TruncateAt.END);
+        addView(imageView2, rwe.e(56, 48, i3 | 16));
+        gm gmVar = new gm(context);
+        this.a = gmVar;
+        gmVar.setLines(1);
+        gmVar.setSingleLine(true);
+        gmVar.setGravity(1);
+        gmVar.setEllipsize(TextUtils.TruncateAt.END);
         if (i != 0 && i != 4) {
             if (i == 1) {
-                fmVar.setGravity(17);
-                nrb.X(fmVar, pqb.j5, kqbVar);
-                fmVar.setTextSize(1, 14.0f);
-                fmVar.setTypeface(gl.o());
-                addView(fmVar, que.c(-1.0f, -1));
+                gmVar.setGravity(17);
+                vsb.X(gmVar, xrb.j5, trbVar);
+                gmVar.setTextSize(1, 14.0f);
+                gmVar.setTypeface(hl.o());
+                addView(gmVar, rwe.c(-1.0f, -1));
                 return;
             } else if (i == 2) {
-                fmVar.setGravity(17);
-                nrb.X(fmVar, pqb.Ji, kqbVar);
-                fmVar.setTextSize(1, 14.0f);
-                fmVar.setTypeface(gl.o());
-                fmVar.setBackground(gqb.e(pqb.v0(pqb.Fi, kqbVar), 6.0f));
-                addView(fmVar, que.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+                gmVar.setGravity(17);
+                vsb.X(gmVar, xrb.Ji, trbVar);
+                gmVar.setTextSize(1, 14.0f);
+                gmVar.setTypeface(hl.o());
+                gmVar.setBackground(prb.e(xrb.v0(xrb.Fi, trbVar), 6.0f));
+                addView(gmVar, rwe.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
                 return;
             } else {
                 return;
             }
         }
-        nrb.X(fmVar, pqb.j5, kqbVar);
-        fmVar.setTextSize(1, 16.0f);
-        addView(fmVar, que.e(-2, -2, (sc6.a0 ? 5 : 3) | 16));
+        vsb.X(gmVar, xrb.j5, trbVar);
+        gmVar.setTextSize(1, 16.0f);
+        addView(gmVar, rwe.e(-2, -2, (xd6.a0 ? 5 : 3) | 16));
     }
 
     public final void a(CharSequence charSequence, int i, Drawable drawable, boolean z) {
@@ -84,8 +84,8 @@ public final class hx0 extends FrameLayout {
         int M;
         int i2;
         float f3;
-        fm fmVar = this.a;
-        fmVar.setText(charSequence);
+        gm gmVar = this.a;
+        gmVar.setText(charSequence);
         float f4 = 16.0f;
         float f5 = 21.0f;
         ImageView imageView = this.b;
@@ -96,11 +96,11 @@ public final class hx0 extends FrameLayout {
             } else {
                 f3 = 16.0f;
             }
-            int M2 = gl.M(f3);
+            int M2 = hl.M(f3);
             if (z) {
                 f4 = 21.0f;
             }
-            fmVar.setPadding(M2, 0, gl.M(f4), 0);
+            gmVar.setPadding(M2, 0, hl.M(f4), 0);
             return;
         }
         if (drawable != null) {
@@ -109,25 +109,25 @@ public final class hx0 extends FrameLayout {
             imageView.setImageResource(i);
         }
         imageView.setVisibility(0);
-        boolean z2 = sc6.a0;
+        boolean z2 = xd6.a0;
         if (z) {
             if (z2) {
                 f2 = 21.0f;
             } else {
                 f2 = 72.0f;
             }
-            int M3 = gl.M(f2);
-            if (sc6.a0) {
+            int M3 = hl.M(f2);
+            if (xd6.a0) {
                 f5 = 72.0f;
             }
-            fmVar.setPadding(M3, 0, gl.M(f5), 0);
-            if (sc6.a0) {
+            gmVar.setPadding(M3, 0, hl.M(f5), 0);
+            if (xd6.a0) {
                 M = 0;
             } else {
-                M = gl.M(5.0f);
+                M = hl.M(5.0f);
             }
-            if (sc6.a0) {
-                i2 = gl.M(5.0f);
+            if (xd6.a0) {
+                i2 = hl.M(5.0f);
             } else {
                 i2 = 5;
             }
@@ -139,11 +139,11 @@ public final class hx0 extends FrameLayout {
         } else {
             f = 72.0f;
         }
-        int M4 = gl.M(f);
-        if (sc6.a0) {
+        int M4 = hl.M(f);
+        if (xd6.a0) {
             f4 = 72.0f;
         }
-        fmVar.setPadding(M4, 0, gl.M(f4), 0);
+        gmVar.setPadding(M4, 0, hl.M(f4), 0);
         imageView.setPadding(0, 0, 0, 0);
     }
 
@@ -151,7 +151,7 @@ public final class hx0 extends FrameLayout {
         return this.b;
     }
 
-    public fm getTextView() {
+    public gm getTextView() {
         return this.a;
     }
 
@@ -175,7 +175,7 @@ public final class hx0 extends FrameLayout {
         if (b == 0) {
             i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
         }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(i3), 1073741824));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(i3), 1073741824));
     }
 
     public void setChecked(boolean z) {

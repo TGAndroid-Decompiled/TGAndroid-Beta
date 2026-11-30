@@ -1,17 +1,4 @@
 package defpackage;
-public final class j2e implements us7 {
-    public static final j2e a = new Object();
-
-    static {
-        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class j2e {
+    public static final zn a = new zn("AppDataSearch.LIGHTWEIGHT_API", new ut5((byte) 15), new Object());
 }

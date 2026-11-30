@@ -1,41 +1,86 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
-public final class th8 implements Parcelable {
-    public static final Parcelable.Creator<th8> CREATOR = new qy6((byte) 11);
-    public final String a;
-    public final CharSequence b;
-    public final int c;
-    public final Bundle d;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.SurfaceTexture;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.LaunchActivity;
+public interface th8 {
+    void B0(int i);
 
-    public th8(Parcel parcel) {
-        String readString = parcel.readString();
-        readString.getClass();
-        this.a = readString;
-        CharSequence charSequence = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel);
-        charSequence.getClass();
-        this.b = charSequence;
-        this.c = parcel.readInt();
-        this.d = parcel.readBundle(uy6.class.getClassLoader());
-    }
+    boolean D();
 
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
+    boolean F(boolean z, float f, u2a u2aVar);
 
-    public final String toString() {
-        return "Action:mName='" + ((Object) this.b) + ", mIcon=" + this.c + ", mExtras=" + this.d;
-    }
+    boolean G();
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
-        TextUtils.writeToParcel(this.b, parcel, i);
-        parcel.writeInt(this.c);
-        parcel.writeBundle(this.d);
-    }
+    void I(Rect rect);
+
+    View J(LaunchActivity launchActivity);
+
+    void K(View view);
+
+    void M(View view);
+
+    View O();
+
+    boolean P();
+
+    void Q(xh8 xh8Var);
+
+    int R();
+
+    void S();
+
+    int T();
+
+    void U(float f);
+
+    boolean W();
+
+    boolean X();
+
+    nj8 Z();
+
+    void b();
+
+    boolean b0();
+
+    void e0();
+
+    void g(long j);
+
+    long getDuration();
+
+    boolean i();
+
+    void j();
+
+    long k();
+
+    void l(View view);
+
+    void m0(View view);
+
+    void n0();
+
+    int o0();
+
+    float p0();
+
+    int q();
+
+    void r(SurfaceTexture surfaceTexture, Bitmap bitmap);
+
+    void r0(int i, ArrayList arrayList);
+
+    boolean v();
+
+    void v0(Canvas canvas, int i, int i2);
+
+    boolean y0();
+
+    boolean z0();
 }

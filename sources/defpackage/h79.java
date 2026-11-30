@@ -1,105 +1,44 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public abstract class h79 {
-    public static void a(TLRPC.TL_availableReaction tL_availableReaction, LinkedHashMap linkedHashMap, ArrayList arrayList, SpannableStringBuilder spannableStringBuilder, x82 x82Var, Paint.FontMetricsInt fontMetricsInt) {
-        TLRPC.Document document = tL_availableReaction.activate_animation;
-        long j = document.id;
-        gm e = e(document, Long.valueOf(j), fontMetricsInt);
-        linkedHashMap.put(Long.valueOf(j), e);
-        arrayList.add(Long.valueOf(j));
-        SpannableString spannableString = new SpannableString(tL_availableReaction.reaction);
-        spannableString.setSpan(e, 0, spannableString.length(), 33);
-        spannableStringBuilder.append((CharSequence) spannableString);
-        if (x82Var != null) {
-            x82Var.x(Long.valueOf(j), false);
-        }
+public final class h79 implements fa9 {
+    public final byte a;
+    public final Object b;
+
+    public h79(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static void b(TLRPC.Reaction reaction, TLRPC.Reaction reaction2, TL_stories.StoryViews storyViews) {
-        if (storyViews != null) {
-            int i = 0;
-            boolean z = false;
-            while (i < storyViews.reactions.size()) {
-                TLRPC.ReactionCount reactionCount = storyViews.reactions.get(i);
-                if (reaction != null && d(reactionCount.reaction, reaction)) {
-                    int i2 = reactionCount.count - 1;
-                    reactionCount.count = i2;
-                    if (i2 <= 0) {
-                        storyViews.reactions.remove(i);
-                        i--;
-                        i++;
-                    }
+    private final void a(int i, View view) {
+        Boolean bool;
+        l4c l4cVar = (l4c) this.b;
+        ArrayList arrayList = l4cVar.U;
+        if (i >= 0 && i < arrayList.size()) {
+            i4c i4cVar = (i4c) arrayList.get(i);
+            long j = i4cVar.a;
+            if (j != 0) {
+                if (l4cVar.V == j) {
+                    j = 0;
                 }
-                if (reaction2 != null && d(reactionCount.reaction, reaction2)) {
-                    reactionCount.count++;
-                    z = true;
+                l4cVar.V = j;
+            } else {
+                if (i4cVar.b.equals(l4cVar.W)) {
+                    bool = null;
+                } else {
+                    bool = i4cVar.b;
                 }
-                i++;
+                l4cVar.W = bool;
             }
-            if (!z) {
-                TLRPC.TL_reactionCount tL_reactionCount = new TLRPC.TL_reactionCount();
-                tL_reactionCount.count = 1;
-                tL_reactionCount.reaction = reaction2;
-                storyViews.reactions.add(tL_reactionCount);
-            }
+            hl.e0(l4cVar.S, new z3c((byte) 0));
+            l4cVar.l(false);
+            l4cVar.n();
         }
     }
 
-    public static boolean c(TLRPC.Reaction reaction, e79 e79Var) {
-        if ((reaction instanceof TLRPC.TL_reactionEmoji) && e79Var.g == 0 && TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, e79Var.f)) {
-            return true;
-        }
-        if (reaction instanceof TLRPC.TL_reactionCustomEmoji) {
-            long j = e79Var.g;
-            if (j != 0 && ((TLRPC.TL_reactionCustomEmoji) reaction).document_id == j) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public static boolean d(TLRPC.Reaction reaction, TLRPC.Reaction reaction2) {
-        if ((reaction instanceof TLRPC.TL_reactionEmoji) && (reaction2 instanceof TLRPC.TL_reactionEmoji) && TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, ((TLRPC.TL_reactionEmoji) reaction2).emoticon)) {
-            return true;
-        }
-        if ((reaction instanceof TLRPC.TL_reactionCustomEmoji) && (reaction2 instanceof TLRPC.TL_reactionCustomEmoji) && ((TLRPC.TL_reactionCustomEmoji) reaction).document_id == ((TLRPC.TL_reactionCustomEmoji) reaction2).document_id) {
-            return true;
-        }
-        return false;
-    }
-
-    public static gm e(TLRPC.Document document, Long l, Paint.FontMetricsInt fontMetricsInt) {
-        gm gmVar;
-        if (document != null) {
-            gmVar = new gm(document.id, 1.0f, fontMetricsInt);
-            gmVar.document = document;
-        } else {
-            gmVar = new gm(l.longValue(), 1.0f, fontMetricsInt);
-        }
-        gmVar.cacheType = vl.f();
-        return gmVar;
-    }
-
-    public static void f(long j, int i, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
-        e Q = LaunchActivity.Q();
-        if (Q != null && tL_premium_boostsStatus != null) {
-            o56 o56Var = new o56(21, pdc.t0, Q.getResourceProvider(), Q.getContext(), Q);
-            o56Var.M2 = i;
-            o56Var.r1(tL_premium_boostsStatus, true);
-            o56Var.t1(j);
-            o56Var.L2 = new g79(Q, j);
-            o56Var.show();
-        }
+    @Override
+    public final void d(int r26, android.view.View r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h79.d(int, android.view.View):void");
     }
 }

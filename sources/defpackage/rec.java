@@ -1,21 +1,12 @@
 package defpackage;
-public final class rec implements Runnable {
-    public final byte a;
-    public final sec b;
-    public final String c;
-    public final boolean d;
-    public final boolean e;
 
-    public rec(sec secVar, String str, boolean z, boolean z2, byte b) {
-        this.a = b;
-        this.b = secVar;
-        this.c = str;
-        this.d = z;
-        this.e = z2;
-    }
-
+import android.graphics.Canvas;
+public final class rec extends vl {
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rec.run():void");
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(0.0f, hl.M(1.0f));
+        super.draw(canvas);
+        canvas.restore();
     }
 }

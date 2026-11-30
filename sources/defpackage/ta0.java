@@ -5,29 +5,29 @@ import java.util.Arrays;
 public final class ta0 {
     public final String a;
     public final byte[] b;
-    public final uo8 c;
+    public final cq8 c;
 
-    public ta0(String str, byte[] bArr, uo8 uo8Var) {
+    public ta0(String str, byte[] bArr, cq8 cq8Var) {
         this.a = str;
         this.b = bArr;
-        this.c = uo8Var;
+        this.c = cq8Var;
     }
 
-    public static vy6 a() {
-        vy6 vy6Var = new vy6((byte) 8);
-        vy6Var.d = uo8.a;
-        return vy6Var;
+    public static wz6 a() {
+        wz6 wz6Var = new wz6((byte) 8);
+        wz6Var.d = cq8.a;
+        return wz6Var;
     }
 
-    public final ta0 b(uo8 uo8Var) {
-        vy6 a = a();
-        a.o0(this.a);
-        if (uo8Var != null) {
-            a.d = uo8Var;
+    public final ta0 b(cq8 cq8Var) {
+        wz6 a = a();
+        a.k0(this.a);
+        if (cq8Var != null) {
+            a.d = cq8Var;
             a.c = this.b;
-            return a.t();
+            return a.u();
         }
-        m6d.h("Null priority");
+        p4d.j("Null priority");
         return null;
     }
 

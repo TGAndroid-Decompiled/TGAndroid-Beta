@@ -1,13 +1,49 @@
 package defpackage;
-public final class kb4 extends hk0 {
-    public char g;
-    public int h;
-    public int i;
-    public String j;
-    public String k;
+public final class kb4 {
+    public long a;
+    public int b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final hb4 j;
+    public final String k;
+    public int l;
 
-    @Override
-    public final void a(wsd wsdVar) {
-        wsdVar.f(this);
+    public kb4(long j, int i, long j2, int i2, int i3, int i4, int i5, hb4 hb4Var, String str) {
+        this.c = j;
+        this.e = i;
+        this.d = j2;
+        this.f = i2;
+        this.g = i3;
+        this.h = i4;
+        this.i = i5;
+        this.j = hb4Var;
+        this.k = str;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.e);
+        sb.append(" ");
+        sb.append(this.f);
+        sb.append("/");
+        sb.append(this.g);
+        sb.append("ms ");
+        sb.append(this.h);
+        sb.append("/");
+        sb.append(this.i);
+        sb.append("‰ ");
+        sb.append(this.k);
+        sb.append(" ");
+        Object obj = this.j;
+        if (obj == null) {
+            obj = "-#0 -";
+        }
+        sb.append(obj);
+        return sb.toString();
     }
 }

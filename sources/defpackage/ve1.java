@@ -5,7 +5,7 @@ import android.graphics.Canvas;
 import android.widget.TextView;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.UndoView;
-public final class ve1 extends s76 {
+public final class ve1 extends v86 {
     public final byte M;
     public final Object N;
 
@@ -29,7 +29,7 @@ public final class ve1 extends s76 {
     public final int c() {
         switch (this.M) {
             case 3:
-                Integer num = ((xnb) this.N).d;
+                Integer num = ((fpb) this.N).d;
                 if (num != null) {
                     return num.intValue();
                 }
@@ -46,13 +46,13 @@ public final class ve1 extends s76 {
         switch (b) {
             case 2:
                 super.onDraw(canvas);
-                ((bh2) obj).f();
+                ((ch2) obj).f();
                 return;
             case 3:
-                xnb xnbVar = (xnb) obj;
-                xnbVar.b();
+                fpb fpbVar = (fpb) obj;
+                fpbVar.b();
                 super.onDraw(canvas);
-                xnbVar.a();
+                fpbVar.a();
                 return;
             default:
                 super.onDraw(canvas);
@@ -69,16 +69,16 @@ public final class ve1 extends s76 {
         switch (b) {
             case 0:
                 if (charSequence != 0) {
-                    charSequence = gl.T2(charSequence.toString());
+                    charSequence = hl.T2(charSequence.toString());
                     int indexOf = charSequence.toString().indexOf(10);
                     if (indexOf >= 0) {
                         charSequence.replace(indexOf, indexOf + 1, " ");
-                        charSequence.setSpan(new fp4(pqb.p7, ((we1) obj).e.getResourceProvider()), 0, indexOf, 33);
+                        charSequence.setSpan(new kp4(xrb.p7, ((we1) obj).e.getResourceProvider()), 0, indexOf, 33);
                     }
-                    qac[] qacVarArr = (qac[]) charSequence.getSpans(0, charSequence.length(), qac.class);
-                    while (i < qacVarArr.length) {
-                        charSequence.setSpan(new b31(this, (byte) 1), charSequence.getSpanStart(qacVarArr[i]), charSequence.getSpanEnd(qacVarArr[i]), 33);
-                        charSequence.removeSpan(qacVarArr[i]);
+                    xbc[] xbcVarArr = (xbc[]) charSequence.getSpans(0, charSequence.length(), xbc.class);
+                    while (i < xbcVarArr.length) {
+                        charSequence.setSpan(new b31(this, (byte) 1), charSequence.getSpanStart(xbcVarArr[i]), charSequence.getSpanEnd(xbcVarArr[i]), 33);
+                        charSequence.removeSpan(xbcVarArr[i]);
                         i++;
                     }
                 }
@@ -87,29 +87,29 @@ public final class ve1 extends s76 {
             case 1:
                 ii1 ii1Var = (ii1) obj;
                 if (charSequence != 0) {
-                    charSequence = gl.T2(charSequence.toString());
+                    charSequence = hl.T2(charSequence.toString());
                     int indexOf2 = charSequence.toString().indexOf(10);
                     if (indexOf2 >= 0) {
                         charSequence.replace(indexOf2, indexOf2 + 1, " ");
-                        charSequence.setSpan(new fp4(pqb.p7, ii1Var.getResourceProvider()), 0, indexOf2, 33);
+                        charSequence.setSpan(new kp4(xrb.p7, ii1Var.getResourceProvider()), 0, indexOf2, 33);
                     }
-                    qac[] qacVarArr2 = (qac[]) charSequence.getSpans(0, charSequence.length(), qac.class);
+                    xbc[] xbcVarArr2 = (xbc[]) charSequence.getSpans(0, charSequence.length(), xbc.class);
                     EditTextBoldCursor editTextBoldCursor = ii1Var.y;
                     if (editTextBoldCursor != null && editTextBoldCursor.getText() != null) {
                         str = ii1Var.y.getText().toString();
                     } else {
                         str = "";
                     }
-                    while (i < qacVarArr2.length) {
-                        charSequence.setSpan(new r1((Object) this, str, (byte) 2), charSequence.getSpanStart(qacVarArr2[i]), charSequence.getSpanEnd(qacVarArr2[i]), 33);
-                        charSequence.removeSpan(qacVarArr2[i]);
+                    while (i < xbcVarArr2.length) {
+                        charSequence.setSpan(new r1((Object) this, str, (byte) 2), charSequence.getSpanStart(xbcVarArr2[i]), charSequence.getSpanEnd(xbcVarArr2[i]), 33);
+                        charSequence.removeSpan(xbcVarArr2[i]);
                         i++;
                     }
                 }
                 super.setText(charSequence, bufferType);
                 return;
             case 2:
-                super.setText(yv3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(bw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 return;
             default:
                 super.setText(charSequence, bufferType);
@@ -117,14 +117,14 @@ public final class ve1 extends s76 {
         }
     }
 
-    public ve1(xnb xnbVar, Context context, p76 p76Var, kqb kqbVar) {
-        super(context, p76Var, kqbVar);
+    public ve1(fpb fpbVar, Context context, s86 s86Var, trb trbVar) {
+        super(context, s86Var, trbVar);
         this.M = (byte) 3;
-        this.N = xnbVar;
+        this.N = fpbVar;
     }
 
-    public ve1(UndoView undoView, Context context, kqb kqbVar) {
-        super(context, kqbVar);
+    public ve1(UndoView undoView, Context context, trb trbVar) {
+        super(context, trbVar);
         this.M = (byte) 4;
         this.N = undoView;
     }

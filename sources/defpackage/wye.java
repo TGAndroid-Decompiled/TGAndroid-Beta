@@ -1,17 +1,21 @@
 package defpackage;
-public final class wye implements us7 {
-    public static final wye a = new Object();
 
-    static {
-        mqb.y(mqb.p(upd.class, new pnd(1)));
-    }
+import java.io.Serializable;
+public enum wye {
+    VOID(Void.class, null),
+    INT(Integer.class, 0),
+    LONG(Long.class, 0L),
+    FLOAT(Float.class, Float.valueOf(0.0f)),
+    DOUBLE(Double.class, Double.valueOf(0.0d)),
+    BOOLEAN(Boolean.class, Boolean.FALSE),
+    STRING(String.class, ""),
+    BYTE_STRING(yre.class, yre.c),
+    ENUM(Integer.class, null),
+    MESSAGE(Object.class, null);
+    
+    public final Class a;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    wye(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

@@ -1,36 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import org.telegram.tgnet.tl.TL_stories;
-public final class ok6 extends de0 {
-    public final kqb H;
-    public final qk6 I;
+import android.media.LoudnessCodecController;
+import android.media.LoudnessCodecController$OnLoudnessCodecUpdateListener;
+import android.media.MediaCodec;
+import java.util.HashSet;
+import java.util.Iterator;
+public final class ok6 {
+    public final HashSet a = new HashSet();
+    public LoudnessCodecController b;
 
-    public ok6(qk6 qk6Var, Context context, kqb kqbVar) {
-        super(context);
-        this.I = qk6Var;
-        this.H = kqbVar;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int M;
-        qk6 qk6Var = this.I;
-        f9b f9bVar = qk6Var.O;
-        if (qk6Var.r != null) {
-            float M2 = gl.M(1.0f);
-            f9bVar.F.set(M2, M2, getMeasuredWidth() - M, getMeasuredHeight() - M);
-            f9bVar.a = false;
-            f9bVar.b = false;
-            f9bVar.v = true;
-            f9bVar.o = false;
-            f9bVar.J = this.H;
-            TL_stories.StoryItem storyItem = qk6Var.r;
-            f9bVar.d = storyItem;
-            i9b.h(storyItem.dialogId, canvas, this.a, f9bVar);
+    public final void a(MediaCodec mediaCodec) {
+        LoudnessCodecController loudnessCodecController = this.b;
+        if (loudnessCodecController != null && !loudnessCodecController.addMediaCodec(mediaCodec)) {
             return;
         }
-        super.onDraw(canvas);
+        u0f.p(this.a.add(mediaCodec));
+    }
+
+    public final void b() {
+        this.a.clear();
+        LoudnessCodecController loudnessCodecController = this.b;
+        if (loudnessCodecController != null) {
+            loudnessCodecController.close();
+        }
+    }
+
+    public final void c(MediaCodec mediaCodec) {
+        LoudnessCodecController loudnessCodecController;
+        if (this.a.remove(mediaCodec) && (loudnessCodecController = this.b) != null) {
+            loudnessCodecController.removeMediaCodec(mediaCodec);
+        }
+    }
+
+    public final void d(int i) {
+        LoudnessCodecController loudnessCodecController = this.b;
+        if (loudnessCodecController != null) {
+            loudnessCodecController.close();
+            this.b = null;
+        }
+        LoudnessCodecController create = LoudnessCodecController.create(i, zo3.a, (LoudnessCodecController$OnLoudnessCodecUpdateListener) new Object());
+        this.b = create;
+        Iterator it = this.a.iterator();
+        while (it.hasNext()) {
+            if (!create.addMediaCodec((MediaCodec) it.next())) {
+                it.remove();
+            }
+        }
     }
 }

@@ -57,7 +57,7 @@ public final class fs0 implements cl1 {
     }
 
     @Override
-    public final void k(fl1 fl1Var, String str) {
+    public final void l(fl1 fl1Var, String str) {
     }
 
     @Override
@@ -69,7 +69,7 @@ public final class fs0 implements cl1 {
     }
 
     @Override
-    public final void q(fl1 fl1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    public final void r(fl1 fl1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
     }
 
     @Override

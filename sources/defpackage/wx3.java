@@ -1,17 +1,17 @@
 package defpackage;
 
-import android.text.InputFilter;
-import android.widget.TextView;
-public final class wx3 implements InputFilter {
-    public final TextView a;
-    public vx3 b;
-
-    public wx3(TextView textView) {
-        this.a = textView;
-    }
+import android.text.Editable;
+public final class wx3 extends Editable.Factory {
+    public static final Object a = new Object();
+    public static volatile wx3 b;
+    public static Class c;
 
     @Override
-    public final java.lang.CharSequence filter(java.lang.CharSequence r4, int r5, int r6, android.text.Spanned r7, int r8, int r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wx3.filter(java.lang.CharSequence, int, int, android.text.Spanned, int, int):java.lang.CharSequence");
+    public final Editable newEditable(CharSequence charSequence) {
+        Class cls = c;
+        if (cls != null) {
+            return new esa(cls, charSequence);
+        }
+        return super.newEditable(charSequence);
     }
 }

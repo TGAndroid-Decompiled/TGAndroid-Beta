@@ -1,185 +1,96 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
-import org.telegram.tgnet.TLRPC;
+import android.text.TextUtils;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_keyboard;
-public abstract class bm9 {
-    public static ArrayList a(int i, ArrayList arrayList) {
-        LinkedHashSet linkedHashSet = new LinkedHashSet();
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            b((TL_iv.PageBlock) obj, linkedHashSet);
-        }
-        ArrayList arrayList2 = new ArrayList(linkedHashSet.size());
-        ce7 s1 = ce7.s1(i);
-        Iterator it = linkedHashSet.iterator();
-        while (it.hasNext()) {
-            Long l = (Long) it.next();
-            l.getClass();
-            TLRPC.User X1 = s1.X1(l);
-            if (X1 != null) {
-                TLRPC.InputUser q1 = s1.q1(X1);
-                if (!(q1 instanceof TLRPC.TL_inputUserEmpty)) {
-                    arrayList2.add(q1);
-                }
-            }
-        }
-        return arrayList2;
+public final class bm9 {
+    public final mk0 a;
+    public final int b;
+    public final em9 c;
+
+    public bm9(em9 em9Var, mk0 mk0Var, int i) {
+        this.c = em9Var;
+        this.a = mk0Var;
+        this.b = i;
     }
 
-    public static void b(TL_iv.PageBlock pageBlock, LinkedHashSet linkedHashSet) {
-        ArrayList<TL_iv.pageTableCell> arrayList;
-        if (pageBlock != null) {
-            d(pageBlock.text, linkedHashSet);
-            TL_iv.PageCaption pageCaption = pageBlock.caption;
-            if (pageCaption != null) {
-                d(pageCaption.text, linkedHashSet);
-                d(pageCaption.credit, linkedHashSet);
+    public final void a(String str, TL_keyboard.InlineButtonType inlineButtonType) {
+        TL_iv.pageBlockButtonRow d;
+        boolean z;
+        TL_keyboard.PageButton pageButton;
+        if (!TextUtils.isEmpty(str) && sm9.c(inlineButtonType) && (d = d()) != null) {
+            int i = this.b;
+            if (i >= 0 && i < d.buttons.size()) {
+                z = true;
+            } else {
+                z = false;
             }
-            int i = 0;
+            if (z || d.buttons.size() < 8) {
+                em9 em9Var = this.c;
+                rk9 rk9Var = em9Var.R3;
+                if (rk9Var != null) {
+                    rk9Var.d();
+                }
+                if (z) {
+                    pageButton = d.buttons.get(i);
+                } else {
+                    pageButton = new TL_keyboard.PageButton();
+                }
+                pageButton.text = cq9.f(str);
+                pageButton.type = inlineButtonType;
+                if (pageButton.style == null) {
+                    pageButton.style = new TL_keyboard.RichButtonStyle();
+                }
+                if (!z) {
+                    d.buttons.add(pageButton);
+                }
+                em9Var.g3.O(false);
+                rk9 rk9Var2 = em9Var.R3;
+                if (rk9Var2 != null) {
+                    rk9Var2.h();
+                }
+                em9Var.p3.onContentChanged();
+            }
+        }
+    }
+
+    public final void b() {
+        int i;
+        TL_iv.pageBlockButtonRow d = d();
+        if (d != null && (i = this.b) >= 0 && i < d.buttons.size()) {
+            em9 em9Var = this.c;
+            rk9 rk9Var = em9Var.R3;
+            if (rk9Var != null) {
+                rk9Var.d();
+            }
+            d.buttons.remove(i);
+            em9Var.g3.O(false);
+            rk9 rk9Var2 = em9Var.R3;
+            if (rk9Var2 != null) {
+                rk9Var2.h();
+            }
+            em9Var.p3.onContentChanged();
+        }
+    }
+
+    public final boolean c() {
+        int i;
+        TL_iv.pageBlockButtonRow d = d();
+        if (d != null && (i = this.b) >= 0 && i < d.buttons.size()) {
+            return true;
+        }
+        return false;
+    }
+
+    public final TL_iv.pageBlockButtonRow d() {
+        mk0 mk0Var = this.a;
+        if (mk0Var != null) {
+            TL_iv.PageBlock pageBlock = mk0Var.b;
             if (pageBlock instanceof TL_iv.pageBlockButtonRow) {
-                ArrayList<TL_keyboard.PageButton> arrayList2 = ((TL_iv.pageBlockButtonRow) pageBlock).buttons;
-                if (arrayList2 != null) {
-                    int size = arrayList2.size();
-                    while (i < size) {
-                        TL_keyboard.PageButton pageButton = arrayList2.get(i);
-                        i++;
-                        TL_keyboard.PageButton pageButton2 = pageButton;
-                        if (pageButton2 != null) {
-                            TL_keyboard.InlineButtonType inlineButtonType = pageButton2.type;
-                            if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile) {
-                                long j = ((TL_keyboard.TL_inlineButtonTypeUserProfile) inlineButtonType).user_id;
-                                if (j != 0) {
-                                    linkedHashSet.add(Long.valueOf(j));
-                                }
-                            }
-                            d(pageButton2.text, linkedHashSet);
-                        }
-                    }
-                }
-            } else if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
-                d(((TL_iv.pageBlockBlockquote) pageBlock).caption, linkedHashSet);
-            } else if (pageBlock instanceof TL_iv.pageBlockPullquote) {
-                d(((TL_iv.pageBlockPullquote) pageBlock).caption, linkedHashSet);
-            } else if (pageBlock instanceof TL_iv.pageBlockBlockquoteBlocks) {
-                TL_iv.pageBlockBlockquoteBlocks pageblockblockquoteblocks = (TL_iv.pageBlockBlockquoteBlocks) pageBlock;
-                d(pageblockblockquoteblocks.caption, linkedHashSet);
-                c(pageblockblockquoteblocks.blocks, linkedHashSet);
-            } else if (pageBlock instanceof TL_iv.pageBlockDetails) {
-                TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) pageBlock;
-                d(pageblockdetails.title, linkedHashSet);
-                c(pageblockdetails.blocks, linkedHashSet);
-            } else if (pageBlock instanceof TL_iv.pageBlockList) {
-                ArrayList<TL_iv.PageListItem> arrayList3 = ((TL_iv.pageBlockList) pageBlock).items;
-                if (arrayList3 != null) {
-                    int size2 = arrayList3.size();
-                    while (i < size2) {
-                        TL_iv.PageListItem pageListItem = arrayList3.get(i);
-                        i++;
-                        TL_iv.PageListItem pageListItem2 = pageListItem;
-                        if (pageListItem2 instanceof TL_iv.TL_pageListItemText) {
-                            d(((TL_iv.TL_pageListItemText) pageListItem2).text, linkedHashSet);
-                        } else if (pageListItem2 instanceof TL_iv.TL_pageListItemBlocks) {
-                            c(((TL_iv.TL_pageListItemBlocks) pageListItem2).blocks, linkedHashSet);
-                        }
-                    }
-                }
-            } else if (pageBlock instanceof TL_iv.pageBlockOrderedList) {
-                ArrayList<TL_iv.PageListOrderedItem> arrayList4 = ((TL_iv.pageBlockOrderedList) pageBlock).items;
-                if (arrayList4 != null) {
-                    int size3 = arrayList4.size();
-                    while (i < size3) {
-                        TL_iv.PageListOrderedItem pageListOrderedItem = arrayList4.get(i);
-                        i++;
-                        TL_iv.PageListOrderedItem pageListOrderedItem2 = pageListOrderedItem;
-                        if (pageListOrderedItem2 instanceof TL_iv.TL_pageListOrderedItemText) {
-                            d(((TL_iv.TL_pageListOrderedItemText) pageListOrderedItem2).text, linkedHashSet);
-                        } else if (pageListOrderedItem2 instanceof TL_iv.TL_pageListOrderedItemBlocks) {
-                            c(((TL_iv.TL_pageListOrderedItemBlocks) pageListOrderedItem2).blocks, linkedHashSet);
-                        }
-                    }
-                }
-            } else if (pageBlock instanceof TL_iv.pageBlockTable) {
-                TL_iv.pageBlockTable pageblocktable = (TL_iv.pageBlockTable) pageBlock;
-                d(pageblocktable.title, linkedHashSet);
-                ArrayList<TL_iv.pageTableRow> arrayList5 = pageblocktable.rows;
-                if (arrayList5 != null) {
-                    int size4 = arrayList5.size();
-                    int i2 = 0;
-                    while (i2 < size4) {
-                        TL_iv.pageTableRow pagetablerow = arrayList5.get(i2);
-                        i2++;
-                        TL_iv.pageTableRow pagetablerow2 = pagetablerow;
-                        if (pagetablerow2 != null && (arrayList = pagetablerow2.cells) != null) {
-                            int size5 = arrayList.size();
-                            int i3 = 0;
-                            while (i3 < size5) {
-                                TL_iv.pageTableCell pagetablecell = arrayList.get(i3);
-                                i3++;
-                                TL_iv.pageTableCell pagetablecell2 = pagetablecell;
-                                if (pagetablecell2 != null) {
-                                    d(pagetablecell2.text, linkedHashSet);
-                                }
-                            }
-                        }
-                    }
-                }
-            } else if (pageBlock instanceof TL_iv.pageBlockCollage) {
-                c(((TL_iv.pageBlockCollage) pageBlock).items, linkedHashSet);
-            } else if (pageBlock instanceof TL_iv.pageBlockSlideshow) {
-                c(((TL_iv.pageBlockSlideshow) pageBlock).items, linkedHashSet);
-            } else if (pageBlock instanceof TL_iv.pageBlockEmbedPost) {
-                c(((TL_iv.pageBlockEmbedPost) pageBlock).blocks, linkedHashSet);
-            } else if (pageBlock instanceof TL_iv.pageBlockCover) {
-                b(((TL_iv.pageBlockCover) pageBlock).cover, linkedHashSet);
-            } else if (pageBlock instanceof TL_iv.pageBlockRelatedArticles) {
-                d(((TL_iv.pageBlockRelatedArticles) pageBlock).title, linkedHashSet);
+                return (TL_iv.pageBlockButtonRow) pageBlock;
             }
+            return null;
         }
-    }
-
-    public static void c(ArrayList arrayList, LinkedHashSet linkedHashSet) {
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                b((TL_iv.PageBlock) obj, linkedHashSet);
-            }
-        }
-    }
-
-    public static void d(TL_iv.RichText richText, LinkedHashSet linkedHashSet) {
-        if (richText != null) {
-            if (richText instanceof TL_iv.textButton) {
-                TL_keyboard.InlineButtonType inlineButtonType = ((TL_iv.textButton) richText).type;
-                if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile) {
-                    long j = ((TL_keyboard.TL_inlineButtonTypeUserProfile) inlineButtonType).user_id;
-                    if (j != 0) {
-                        linkedHashSet.add(Long.valueOf(j));
-                    }
-                }
-            } else if (richText instanceof TL_iv.textDiff) {
-                d(((TL_iv.textDiff) richText).old_text, linkedHashSet);
-            }
-            d(richText.text, linkedHashSet);
-            ArrayList<TL_iv.RichText> arrayList = richText.texts;
-            if (arrayList != null) {
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    TL_iv.RichText richText2 = arrayList.get(i);
-                    i++;
-                    d(richText2, linkedHashSet);
-                }
-            }
-        }
+        return null;
     }
 }

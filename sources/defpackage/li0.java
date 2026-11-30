@@ -22,7 +22,7 @@ public final class li0 {
     public static long a(long j, long j2, long j3, long j4, long j5, long j6) {
         if (j4 + 1 < j5 && j2 + 1 < j3) {
             long j7 = ((float) (j - j2)) * (((float) (j5 - j4)) / ((float) (j3 - j2)));
-            return xec.j(((j7 + j4) - j6) - (j7 / 20), j4, j5 - 1);
+            return egc.j(((j7 + j4) - j6) - (j7 / 20), j4, j5 - 1);
         }
         return j4;
     }

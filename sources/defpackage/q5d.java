@@ -1,30 +1,20 @@
 package defpackage;
-public final class q5d implements gfc {
-    public final byte a;
-    public final Object b;
+public final class q5d {
+    public final s4d a;
+    public final float[] b;
+    public final float[] c;
+    public final double d;
+    public final double e;
+    public final boolean f;
+    public final float[] g;
 
-    public q5d(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override
-    public final void a(Object obj) {
-        byte b;
-        byte b2 = this.a;
-        Object obj2 = this.b;
-        switch (b2) {
-            case 0:
-                s5d s5dVar = (s5d) obj2;
-                if (((ty5) obj) == ty5.d && ((b = s5dVar.s) == 2 || b == 3)) {
-                    s5dVar.s = (byte) 1;
-                }
-                s5dVar.h.run();
-                return;
-            default:
-                Object[] objArr = (Object[]) obj;
-                ((xf3) obj2).l0(true);
-                return;
-        }
+    public q5d(s4d s4dVar, float[] fArr, float[] fArr2, double d, double d2, boolean z, float[] fArr3) {
+        this.a = s4dVar;
+        this.b = fArr;
+        this.c = fArr2;
+        this.d = d;
+        this.e = d2;
+        this.f = z;
+        this.g = fArr3;
     }
 }

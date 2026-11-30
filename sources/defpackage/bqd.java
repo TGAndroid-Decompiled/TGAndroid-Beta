@@ -1,17 +1,8 @@
 package defpackage;
-public final class bqd implements us7 {
-    public static final bqd a = new Object();
+public abstract class bqd {
+    public static final int a = 0;
 
     static {
-        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        bqd.class.getClassLoader();
     }
 }

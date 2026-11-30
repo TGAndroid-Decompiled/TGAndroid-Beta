@@ -16,13 +16,13 @@ public final class sx1 extends Property {
             case 0:
                 return Integer.valueOf(Math.round(((View) obj).getTranslationY()));
             case 1:
-                return Float.valueOf(((ec2) obj).xd);
+                return Float.valueOf(((fc2) obj).xd);
             case 2:
-                return Float.valueOf(((kf8) obj).a);
+                return Float.valueOf(((sg8) obj).a);
             case 3:
-                return Float.valueOf(((q69) obj).w);
+                return Float.valueOf(((w79) obj).w);
             default:
-                return Float.valueOf(((jtb) obj).h);
+                return Float.valueOf(((rub) obj).h);
         }
     }
 
@@ -33,18 +33,18 @@ public final class sx1 extends Property {
                 ((View) obj).setTranslationY(((Integer) obj2).intValue());
                 return;
             case 1:
-                ((ec2) obj).setAnimationOffsetX(((Float) obj2).floatValue());
+                ((fc2) obj).setAnimationOffsetX(((Float) obj2).floatValue());
                 return;
             case 2:
-                ((kf8) obj).b(((Float) obj2).floatValue());
+                ((sg8) obj).b(((Float) obj2).floatValue());
                 return;
             case 3:
-                ((q69) obj).setTransitionProgress(((Float) obj2).floatValue());
+                ((w79) obj).setTransitionProgress(((Float) obj2).floatValue());
                 return;
             default:
-                jtb jtbVar = (jtb) obj;
-                jtbVar.h = ((Float) obj2).floatValue();
-                jtbVar.invalidate();
+                rub rubVar = (rub) obj;
+                rubVar.h = ((Float) obj2).floatValue();
+                rubVar.invalidate();
                 return;
         }
     }

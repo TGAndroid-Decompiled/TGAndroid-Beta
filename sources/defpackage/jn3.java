@@ -1,43 +1,31 @@
 package defpackage;
+public final class jn3 implements Runnable {
+    public final byte a;
+    public final on3 b;
+    public final String c;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.style.ReplacementSpan;
-public final class jn3 extends ReplacementSpan {
-    public final Paint a;
-    private final Path b;
-    public final float c;
-
-    public jn3() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Path();
-        this.c = 3.25f;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(gl.O(1.25f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
+    public jn3(on3 on3Var, String str, byte b) {
+        this.a = b;
+        this.b = on3Var;
+        this.c = str;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float M = f + gl.M(3.0f);
-        float textSize = i4 - (paint.getTextSize() * 0.36f);
-        int color = paint.getColor();
-        Paint paint2 = this.a;
-        paint2.setColor(color);
-        this.b.rewind();
-        Path path = this.b;
-        float f2 = this.c;
-        path.moveTo(M, textSize - gl.M(f2));
-        this.b.lineTo(gl.M(f2) + M, textSize);
-        this.b.lineTo(M, textSize + gl.M(f2));
-        canvas.drawPath(this.b, paint2);
-    }
-
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return gl.M(this.c + 3.0f + 1.0f);
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        on3 on3Var = this.b;
+        switch (b) {
+            case 0:
+                on3Var.D(str);
+                return;
+            default:
+                on3Var.L = str;
+                om3 om3Var = new om3(p7c.F0(p7c.K0(str, null, null)), 0L, null, false);
+                om3Var.e = str;
+                om3Var.f = 2131232495;
+                on3Var.c(om3Var);
+                return;
+        }
     }
 }

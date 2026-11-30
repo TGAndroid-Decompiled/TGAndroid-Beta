@@ -1,23 +1,29 @@
 package defpackage;
-public abstract class oib extends jx2 implements pt4 {
-    private final int arity;
+public final class oib {
+    public static final oib c = new oib(-9223372036854775807L, false);
+    public long a;
+    public boolean b;
 
-    public oib(int i, ix2 ix2Var) {
-        super(ix2Var);
-        this.arity = i;
+    public oib(long j, boolean z) {
+        this.a = j;
+        this.b = z;
     }
 
-    @Override
-    public int getArity() {
-        return this.arity;
+    public final void a(long j) {
+        this.a = qu6.r(this.a, j);
     }
 
-    @Override
-    public String toString() {
-        if (getCompletion() == null) {
-            ab9.a.getClass();
-            return bb9.a(this);
+    public final void b(boolean z) {
+        long j;
+        if (z) {
+            j = 1;
+        } else {
+            j = 0;
         }
-        return super.toString();
+        a(j);
+    }
+
+    public final void c(float f) {
+        a(Float.floatToIntBits(f));
     }
 }

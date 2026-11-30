@@ -1,15 +1,11 @@
 package defpackage;
 
-import android.webkit.JavascriptInterface;
-public final class f2d {
-    public final g2d a;
-
-    public f2d(g2d g2dVar) {
-        this.a = g2dVar;
-    }
-
-    @JavascriptInterface
-    public void postEvent(String str, String str2) {
-        gl.d3(new ryc(this, str, (byte) 13));
-    }
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public final class f2d extends TLRPC.Photo {
+    public g2d a;
+    public String b;
+    public final HashSet c = new HashSet();
+    public int d;
+    public int e;
 }

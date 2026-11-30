@@ -7,16 +7,16 @@ public final class o01 extends TLObject {
     public long a;
     public long b;
     public String c;
-    public t0d d;
+    public l2d d;
 
     @Override
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         this.a = inputSerializedData.readInt64(z);
         this.b = inputSerializedData.readInt64(z);
         this.c = inputSerializedData.readString(z);
-        t0d t0dVar = new t0d();
-        this.d = t0dVar;
-        t0dVar.readParams(inputSerializedData, z);
+        l2d l2dVar = new l2d();
+        this.d = l2dVar;
+        l2dVar.readParams(inputSerializedData, z);
     }
 
     @Override

@@ -1,36 +1,67 @@
 package defpackage;
 
-import android.content.ComponentName;
-import java.util.ArrayList;
+import android.os.Bundle;
 public final class mx6 {
-    public final fx6 a;
-    public final ArrayList b = new ArrayList();
-    public final boolean c;
-    public final ui4 d;
-    public dp4 e;
+    public final Bundle a;
+    public iy6 b;
 
-    public mx6(fx6 fx6Var, boolean z) {
-        this.a = fx6Var;
-        this.d = (ui4) fx6Var.d;
-        this.c = z;
+    public mx6(iy6 iy6Var, boolean z) {
+        if (iy6Var != null) {
+            Bundle bundle = new Bundle();
+            this.a = bundle;
+            this.b = iy6Var;
+            bundle.putBundle("selector", iy6Var.a);
+            bundle.putBoolean("activeScan", z);
+            return;
+        }
+        wd6.i("selector must not be null");
+        throw null;
     }
 
-    public final nx6 a(String str) {
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            nx6 nx6Var = (nx6) obj;
-            if (nx6Var.b.equals(str)) {
-                return nx6Var;
+    public final void a() {
+        if (this.b == null) {
+            iy6 b = iy6.b(this.a.getBundle("selector"));
+            this.b = b;
+            if (b == null) {
+                this.b = iy6.c;
             }
         }
-        return null;
+    }
+
+    public final boolean b() {
+        return this.a.getBoolean("activeScan");
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof mx6) {
+            mx6 mx6Var = (mx6) obj;
+            a();
+            iy6 iy6Var = this.b;
+            mx6Var.a();
+            if (iy6Var.equals(mx6Var.b) && b() == mx6Var.b()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        a();
+        return this.b.hashCode() ^ b();
     }
 
     public final String toString() {
-        return "MediaRouter.RouteProviderInfo{ packageName=" + ((ComponentName) this.d.b).getPackageName() + " }";
+        StringBuilder sb = new StringBuilder("DiscoveryRequest{ selector=");
+        a();
+        sb.append(this.b);
+        sb.append(", activeScan=");
+        sb.append(b());
+        sb.append(", isValid=");
+        a();
+        iy6 iy6Var = this.b;
+        iy6Var.a();
+        sb.append(!iy6Var.b.contains(null));
+        sb.append(" }");
+        return sb.toString();
     }
 }

@@ -3,26 +3,26 @@ package defpackage;
 import android.view.View;
 public final class hp1 implements View.OnAttachStateChangeListener {
     public final byte a;
-    public final tl b;
+    public final ul b;
 
-    public hp1(tl tlVar, byte b) {
+    public hp1(ul ulVar, byte b) {
         this.a = b;
-        this.b = tlVar;
+        this.b = ulVar;
     }
 
     @Override
     public final void onViewAttachedToWindow(View view) {
         byte b = this.a;
-        tl tlVar = this.b;
+        ul ulVar = this.b;
         switch (b) {
             case 0:
-                tlVar.a();
+                ulVar.a();
                 return;
             case 1:
-                tlVar.a();
+                ulVar.a();
                 return;
             default:
-                tlVar.a();
+                ulVar.a();
                 return;
         }
     }
@@ -30,16 +30,16 @@ public final class hp1 implements View.OnAttachStateChangeListener {
     @Override
     public final void onViewDetachedFromWindow(View view) {
         byte b = this.a;
-        tl tlVar = this.b;
+        ul ulVar = this.b;
         switch (b) {
             case 0:
-                tlVar.b();
+                ulVar.b();
                 return;
             case 1:
-                tlVar.b();
+                ulVar.b();
                 return;
             default:
-                tlVar.b();
+                ulVar.b();
                 return;
         }
     }

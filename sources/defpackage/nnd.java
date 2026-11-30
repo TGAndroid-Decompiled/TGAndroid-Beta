@@ -1,17 +1,13 @@
 package defpackage;
-public final class nnd implements us7 {
-    public static final nnd a = new Object();
+public abstract class nnd {
+    public static final l94 a;
+    public static final l94[] b;
 
     static {
-        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        l94 l94Var = new l94("sms_code_autofill", 2L);
+        l94 l94Var2 = new l94("sms_code_browser", 2L);
+        l94 l94Var3 = new l94("sms_retrieve", 1L);
+        a = l94Var3;
+        b = new l94[]{l94Var, l94Var2, l94Var3, new l94("user_consent", 3L)};
     }
 }

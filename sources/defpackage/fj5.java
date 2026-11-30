@@ -1,22 +1,18 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-public final class fj5 extends vq5 {
-    public static final Pattern e = Pattern.compile("^(?:<[A-Za-z][A-Za-z0-9-]*(?:\\s+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:\\s*=\\s*(?:[^\"'=<>`\\x00-\\x20]+|'[^']*'|\"[^\"]*\"))?)*\\s*/?>|</[A-Za-z][A-Za-z0-9-]*\\s*[>]|<!---->|<!--(?:-?[^>-])(?:-?[^-])*-->|[<][?].*?[?][>]|<![A-Z]+\\s+[^>]*>|<!\\[CDATA\\[[\\s\\S]*?\\]\\]>)", 2);
+import java.util.List;
+public final class fj5 extends gj5 {
+    public final String x;
+    public final sq5 y;
 
-    @Override
-    public final dk6 b() {
-        String a = a(e);
-        if (a != null) {
-            gk2 gk2Var = new gk2((byte) 1);
-            gk2Var.h = a;
-            return gk2Var;
-        }
-        return null;
+    public fj5(String str, fj5 fj5Var, String str2, long j, int i, long j2, ur3 ur3Var, String str3, String str4, long j3, long j4, boolean z, List list) {
+        super(str, fj5Var, j, i, j2, ur3Var, str3, str4, j3, j4, z);
+        this.x = str2;
+        this.y = sq5.q(list);
     }
 
-    @Override
-    public final char c() {
-        return '<';
+    public fj5(String str, long j, long j2, String str2, String str3) {
+        this(str, null, "", 0L, -1, -9223372036854775807L, null, str2, str3, j, j2, false, yc9.e);
+        qq5 qq5Var = sq5.b;
     }
 }

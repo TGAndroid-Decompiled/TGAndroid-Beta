@@ -41,7 +41,7 @@ public abstract class Box {
         if (i <= 100000) {
             return;
         }
-        rm0.i("Formula is too large to lay out!");
+        rm0.j("Formula is too large to lay out!");
     }
 
     public static void resetBoxBudget() {

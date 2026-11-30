@@ -1,3 +1,6 @@
 package defpackage;
-public interface omf extends qmf {
+public abstract class omf {
+    protected int zza;
+
+    public abstract int a(ypf ypfVar);
 }

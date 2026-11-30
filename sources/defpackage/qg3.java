@@ -1,46 +1,33 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-public final class qg3 extends in2 {
-    public int E;
-    public final Drawable F;
-    public final Drawable G;
-    public final ri3 H;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class qg3 implements Runnable {
+    public final byte a;
+    public final bh3 b;
 
-    public qg3(ri3 ri3Var, Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super(drawable, drawable2);
-        this.H = ri3Var;
-        this.F = drawable3;
-        this.G = drawable4;
+    public qg3(bh3 bh3Var, byte b) {
+        this.a = b;
+        this.b = bh3Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        int i;
-        int i2;
-        ri3 ri3Var = this.H;
-        int i3 = ri3Var.b;
-        if (i3 == 0) {
-            i = pqb.s8;
-        } else {
-            i = pqb.M8;
+    public final void run() {
+        byte b = this.a;
+        bh3 bh3Var = this.b;
+        switch (b) {
+            case 0:
+                bh3Var.p(true, false);
+                return;
+            case 1:
+                ni5 ni5Var = bh3Var.K;
+                if (ni5Var != null) {
+                    ni5Var.f(true);
+                }
+                bh3Var.f0.presentFragment(new PremiumPreviewFragment(0, "stories"));
+                return;
+            default:
+                bh3Var.c();
+                return;
         }
-        int f = ri3Var.f(i);
-        if (this.E != f) {
-            this.E = f;
-            if (i3 == 0) {
-                i2 = pqb.A8;
-            } else {
-                i2 = pqb.P8;
-            }
-            int f2 = en2.f(0.1f, ri3Var.f(i2), f);
-            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-            this.F.setColorFilter(new PorterDuffColorFilter(f2, mode));
-            this.G.setColorFilter(new PorterDuffColorFilter(f, mode));
-        }
-        super.draw(canvas);
     }
 }

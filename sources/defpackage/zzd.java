@@ -1,17 +1,10 @@
 package defpackage;
-public final class zzd implements us7 {
-    public static final zzd a = new Object();
-
-    static {
-        mqb.y(mqb.n(wed.class, new tdd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
+public abstract class zzd {
+    public static int a(long j) {
+        if (j <= 2147483647L && j >= -2147483648L) {
+            return (int) j;
         }
-        throw new ClassCastException();
+        oj4.i(tn8.n(j, "A cast to int has gone wrong. Please contact the mp4parser discussion group (", ")"));
+        return 0;
     }
 }

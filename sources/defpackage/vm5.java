@@ -1,26 +1,19 @@
 package defpackage;
-public abstract class vm5 implements ah7 {
-    public final String a;
 
-    public vm5(String str) {
-        this.a = str;
-    }
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+public interface vm5 {
+    void a(float f);
 
-    @Override
-    public final ip4 a() {
-        return null;
-    }
+    void b(ActionBarLayout actionBarLayout, boolean z);
 
-    @Override
-    public final byte[] c() {
-        return null;
-    }
+    void e(int[] iArr);
 
-    public String toString() {
-        return this.a;
-    }
+    boolean h(e eVar, ActionBarLayout actionBarLayout);
 
-    @Override
-    public void b(pu6 pu6Var) {
-    }
+    boolean j();
+
+    boolean k(ActionBarLayout actionBarLayout);
+
+    boolean l(ActionBarLayout actionBarLayout, wm5 wm5Var);
 }

@@ -1,19 +1,27 @@
 package defpackage;
-public final class sy8 {
-    public static final sy8 a;
-    public static final sy8[] b;
+public final class sy8 implements Runnable {
+    public final byte a;
+    public final vy8 b;
+    public final int c;
 
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new sy8[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
+    public sy8(vy8 vy8Var, int i, byte b) {
+        this.a = b;
+        this.b = vy8Var;
+        this.c = i;
     }
 
-    public static sy8 valueOf(String str) {
-        return (sy8) Enum.valueOf(sy8.class, str);
-    }
-
-    public static sy8[] values() {
-        return (sy8[]) b.clone();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        vy8 vy8Var = this.b;
+        switch (b) {
+            case 0:
+                vy8Var.b.e(i, vy8Var.d.i(i));
+                return;
+            default:
+                vy8Var.b.e(i, vy8Var.d.i(i));
+                return;
+        }
     }
 }

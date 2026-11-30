@@ -3,8 +3,8 @@ package defpackage;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
-public class lz1 extends m49 {
-    public final lm E;
+public class lz1 extends s59 {
+    public final mm E;
     public final iz1 F;
     public jz1 r;
     public kz1 s;
@@ -14,7 +14,7 @@ public class lz1 extends m49 {
 
     public lz1(Context context, int i) {
         super(context);
-        this.E = new lm(this, 0L, 320L, t43.h);
+        this.E = new mm(this, 0L, 320L, v43.h);
         this.F = new iz1(this, (byte) 0);
         this.w = i;
     }
@@ -41,7 +41,7 @@ public class lz1 extends m49 {
                 canvas2 = canvas;
                 canvas2.save();
             }
-            float A = me4.A(1.0f, d, 0.6f, 0.4f);
+            float A = se4.A(1.0f, d, 0.6f, 0.4f);
             canvas2.scale(A, A, width, height);
             super.onDraw(canvas);
             canvas2.restore();

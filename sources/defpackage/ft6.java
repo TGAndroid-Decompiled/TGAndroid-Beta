@@ -1,32 +1,46 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class ft6 implements RequestDelegate {
+public final class ft6 implements Runnable {
     public final byte a;
-    public final boolean b;
-    public final long c;
-    public final rf0 d;
+    public final qu6 b;
+    public final ArrayList c;
 
-    public ft6(rf0 rf0Var, boolean z, long j, byte b) {
+    public ft6(qu6 qu6Var, ArrayList arrayList, byte b) {
         this.a = b;
-        this.d = rf0Var;
-        this.b = z;
-        this.c = j;
+        this.b = qu6Var;
+        this.c = arrayList;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        rf0 rf0Var = this.d;
+        ArrayList arrayList = this.c;
+        qu6 qu6Var = this.b;
         switch (b) {
             case 0:
-                gl.d3(new k61((ot6) rf0Var, tLObject, this.b, this.c, (byte) 4));
+                qu6Var.getNotificationCenter().k(57, Long.valueOf(a77.B0(((a77) arrayList.get(0)).k)), null, Boolean.TRUE, arrayList, null, 0, -1, Boolean.FALSE);
                 return;
             default:
-                gl.d3(new k61((ce7) rf0Var, tLObject, this.b, this.c, (byte) 5));
-                return;
+                try {
+                    ArrayList arrayList2 = new ArrayList();
+                    ArrayList arrayList3 = new ArrayList();
+                    ik6 ik6Var = new ik6();
+                    ik6 ik6Var2 = new ik6();
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        try {
+                            uh7.c((TLRPC.Message) arrayList.get(i), ik6Var, ik6Var2);
+                        } catch (Exception e) {
+                            qu6Var.getMessagesStorage().p(e, true);
+                        }
+                    }
+                    qu6Var.getMessagesStorage().K0(ik6Var, ik6Var2, arrayList2, arrayList3, 0);
+                    return;
+                } catch (Exception e2) {
+                    ed4.g(e2, true);
+                    return;
+                }
         }
     }
 }

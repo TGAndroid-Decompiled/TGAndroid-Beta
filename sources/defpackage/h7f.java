@@ -1,21 +1,11 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
+import org.telegram.ui.Dictation.DictationAsr;
 public abstract class h7f {
-    public static final void a(StringBuilder sb, Iterator it, xjd xjdVar) {
-        if (it.hasNext()) {
-            Map.Entry entry = (Map.Entry) it.next();
-            sb.append(xjd.a(entry.getKey()));
-            sb.append(" : ");
-            sb.append(xjd.a(entry.getValue()));
-            while (it.hasNext()) {
-                sb.append(",\n  ");
-                Map.Entry entry2 = (Map.Entry) it.next();
-                sb.append(xjd.a(entry2.getKey()));
-                sb.append(" : ");
-                sb.append(xjd.a(entry2.getValue()));
-            }
+    public static boolean a() {
+        if (ef7.e1().getBoolean("asr_live_text", true) && DictationAsr.G()) {
+            return true;
         }
+        return false;
     }
 }

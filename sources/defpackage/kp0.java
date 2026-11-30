@@ -10,7 +10,7 @@ import java.io.File;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.LaunchActivity;
 public final class kp0 extends r11 {
-    public final kqb a;
+    public final trb a;
     public final ip0 b;
     public final jp0 c;
     public final TextView d;
@@ -18,12 +18,12 @@ public final class kp0 extends r11 {
     public lp0 f;
     public int h;
 
-    public kp0(Context context, kqb kqbVar) {
-        super(context, kqbVar);
+    public kp0(Context context, trb trbVar) {
+        super(context, trbVar);
         this.h = 0;
-        this.a = kqbVar;
-        ip0 ip0Var = new ip0(gl.M(10.0f));
-        ip0Var.a.setColor(pqb.v0(pqb.wj, kqbVar));
+        this.a = trbVar;
+        ip0 ip0Var = new ip0(hl.M(10.0f));
+        ip0Var.a.setColor(xrb.v0(xrb.wj, trbVar));
         this.b = ip0Var;
         setBackground(ip0Var);
         ImageView imageView = new ImageView(context);
@@ -31,21 +31,21 @@ public final class kp0 extends r11 {
         jp0 jp0Var = new jp0(context, imageView);
         this.c = jp0Var;
         imageView.setImageDrawable(jp0Var);
-        addView(imageView, que.d(40, 40.0f, 23, 7.0f, 0.0f, 0.0f, 0.0f));
+        addView(imageView, rwe.d(40, 40.0f, 23, 7.0f, 0.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        addView(linearLayout, que.d(-1, -2.0f, 23, 54.0f, 0.0f, 0.0f, 0.0f));
+        addView(linearLayout, rwe.d(-1, -2.0f, 23, 54.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         this.d = textView;
         textView.setTextSize(1, 14.0f);
-        int i = pqb.yj;
-        nrb.X(textView, i, kqbVar);
-        textView.setTypeface(gl.o());
-        TextView m = km8.m(linearLayout, textView, que.t(-1, -2, 55, 0, 0, 0, 2), context);
+        int i = xrb.yj;
+        vsb.X(textView, i, trbVar);
+        textView.setTypeface(hl.o());
+        TextView m = tn8.m(linearLayout, textView, rwe.t(-1, -2, 55, 0, 0, 0, 2), context);
         this.e = m;
         m.setTextSize(1, 13.0f);
-        nrb.X(m, i, kqbVar);
-        linearLayout.addView(m, que.t(-1, -2, 55, 0, 0, 0, 0));
+        vsb.X(m, i, trbVar);
+        linearLayout.addView(m, rwe.t(-1, -2, 55, 0, 0, 0, 0));
     }
 
     private void setButton(int i) {
@@ -55,10 +55,10 @@ public final class kp0 extends r11 {
                 setButton((q11) null);
                 return;
             }
-            kqb kqbVar = this.a;
+            trb trbVar = this.a;
             if (i == 1) {
-                u21 u21Var = new u21(kqbVar, getContext(), true);
-                u21Var.e(sc6.M0(2131753059, null));
+                u21 u21Var = new u21(trbVar, getContext(), true);
+                u21Var.e(xd6.M0(2131753059, null));
                 u21Var.b = new Runnable(this) {
                     public final kp0 b;
 
@@ -92,7 +92,7 @@ public final class kp0 extends r11 {
                                 lp0 lp0Var2 = kp0Var.f;
                                 if (lp0Var2 != null && (file = lp0Var2.d) != null && file.exists()) {
                                     File file2 = lp0Var2.d;
-                                    gl.t2(file2, file2.getName(), null, LaunchActivity.H1, null, true);
+                                    hl.t2(file2, file2.getName(), null, LaunchActivity.H1, null, true);
                                     return;
                                 }
                                 return;
@@ -104,8 +104,8 @@ public final class kp0 extends r11 {
                 }
                 setButton(u21Var);
             } else if (i == 2) {
-                u21 u21Var2 = new u21(kqbVar, getContext(), true);
-                u21Var2.e(sc6.M0(2131753058, null));
+                u21 u21Var2 = new u21(trbVar, getContext(), true);
+                u21Var2.e(xd6.M0(2131753058, null));
                 u21Var2.b = new Runnable(this) {
                     public final kp0 b;
 
@@ -139,7 +139,7 @@ public final class kp0 extends r11 {
                                 lp0 lp0Var2 = kp0Var.f;
                                 if (lp0Var2 != null && (file = lp0Var2.d) != null && file.exists()) {
                                     File file2 = lp0Var2.d;
-                                    gl.t2(file2, file2.getName(), null, LaunchActivity.H1, null, true);
+                                    hl.t2(file2, file2.getName(), null, LaunchActivity.H1, null, true);
                                     return;
                                 }
                                 return;
@@ -159,19 +159,19 @@ public final class kp0 extends r11 {
         lp0 lp0Var2 = this.f;
         jp0 jp0Var = this.c;
         if (lp0Var2 != lp0Var) {
-            lm lmVar = jp0Var.k;
+            mm mmVar = jp0Var.k;
             jp0Var.h = false;
-            lmVar.getClass();
-            lmVar.e(true, 0.0f);
-            j49 j49Var = jp0Var.l;
-            if (j49Var != null) {
-                j49Var.x(true);
+            mmVar.getClass();
+            mmVar.e(true, 0.0f);
+            p59 p59Var = jp0Var.l;
+            if (p59Var != null) {
+                p59Var.x(true);
                 jp0Var.l = null;
             }
-            lm lmVar2 = jp0Var.i;
+            mm mmVar2 = jp0Var.i;
             jp0Var.f = false;
-            lmVar2.getClass();
-            lmVar2.e(true, 0.0f);
+            mmVar2.getClass();
+            mmVar2.e(true, 0.0f);
         }
         this.f = lp0Var;
         this.d.setText(lp0Var.c);
@@ -191,14 +191,14 @@ public final class kp0 extends r11 {
             }
             jp0Var.invalidateSelf();
             if (((Long) b.first).longValue() <= 0) {
-                textView.setText(sc6.M0(2131753056, null));
+                textView.setText(xd6.M0(2131753056, null));
             } else {
                 int i = (((Long) b.second).longValue() > 0L ? 1 : (((Long) b.second).longValue() == 0L ? 0 : -1));
                 Object obj = b.first;
                 if (i <= 0) {
-                    textView.setText(gl.j0(((Long) obj).longValue(), false, false));
+                    textView.setText(hl.j0(((Long) obj).longValue(), false, false));
                 } else {
-                    textView.setText(gl.j0(((Long) obj).longValue(), false, false) + " / " + gl.j0(((Long) b.second).longValue(), false, false));
+                    textView.setText(hl.j0(((Long) obj).longValue(), false, false) + " / " + hl.j0(((Long) b.second).longValue(), false, false));
                 }
             }
             setButton(1);
@@ -211,13 +211,13 @@ public final class kp0 extends r11 {
             return true;
         } else {
             if (lp0Var.h) {
-                textView.setText(sc6.M0(2131753057, null));
+                textView.setText(xd6.M0(2131753057, null));
                 setButton(2);
                 if (!jp0Var.h) {
                     jp0Var.h = true;
-                    j49 j49Var2 = new j49(2131623990, gl.M(40.0f), gl.M(40.0f));
-                    jp0Var.l = j49Var2;
-                    j49Var2.M(jp0Var.a);
+                    p59 p59Var2 = new p59(2131623990, hl.M(40.0f), hl.M(40.0f));
+                    jp0Var.l = p59Var2;
+                    p59Var2.M(jp0Var.a);
                     jp0Var.l.E(true);
                     jp0Var.l.start();
                     jp0Var.g = 1.0f;
@@ -235,7 +235,7 @@ public final class kp0 extends r11 {
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(68.0f), 1073741824));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(68.0f), 1073741824));
     }
 
     public void setArrow(int i) {
@@ -260,10 +260,10 @@ public final class kp0 extends r11 {
         ip0 ip0Var = this.b;
         if (ip0Var != null) {
             try {
-                ip0Var.a.setColor(pqb.v0(pqb.wj, this.a));
+                ip0Var.a.setColor(xrb.v0(xrb.wj, this.a));
                 ip0Var.invalidateSelf();
             } catch (Exception e) {
-                yc4.g(e, true);
+                ed4.g(e, true);
             }
         }
     }

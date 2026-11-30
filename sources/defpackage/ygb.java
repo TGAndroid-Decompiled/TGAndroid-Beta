@@ -1,12 +1,22 @@
 package defpackage;
+public final class ygb implements lz5 {
+    public static final ygb a = new Object();
+    public static final bq8 b = new bq8("kotlin.String", aq8.f);
 
-import java.util.List;
-public interface ygb {
-    int b(long j);
+    @Override
+    public final void b(c30 c30Var, Object obj) {
+        String str = (String) obj;
+        str.getClass();
+        c30Var.k(str);
+    }
 
-    long i(int i);
+    @Override
+    public final Object c(npf npfVar) {
+        return npfVar.m();
+    }
 
-    List l(long j);
-
-    int q();
+    @Override
+    public final hca d() {
+        return b;
+    }
 }

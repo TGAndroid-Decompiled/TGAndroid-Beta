@@ -1,81 +1,72 @@
 package defpackage;
 
-import android.app.AppOpsManager;
-import android.app.Notification;
-import android.app.NotificationManager;
-import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.os.Build;
-import android.os.Bundle;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashSet;
-public final class jq7 {
-    public static String d;
-    public static iq7 g;
-    public final Context a;
-    public final NotificationManager b;
-    public static final Object c = new Object();
-    public static HashSet e = new HashSet();
-    public static final Object f = new Object();
+public final class jq7 extends ArrayList {
+    public HashSet a;
 
-    public jq7(Context context) {
-        this.a = context;
-        this.b = (NotificationManager) context.getSystemService("notification");
-    }
-
-    public static jq7 c(Context context) {
-        return new jq7(context);
-    }
-
-    public final boolean a() {
-        Method method;
-        Integer num;
-        if (Build.VERSION.SDK_INT >= 24) {
-            return lh0.a(this.b);
-        }
-        Context context = this.a;
-        AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService("appops");
-        ApplicationInfo applicationInfo = context.getApplicationInfo();
-        String packageName = context.getApplicationContext().getPackageName();
-        int i = applicationInfo.uid;
-        try {
-            Class<?> cls = Class.forName(AppOpsManager.class.getName());
-            Class<?> cls2 = Integer.TYPE;
-            method = cls.getMethod("checkOpNoThrow", cls2, cls2, String.class);
-            num = (Integer) cls.getDeclaredField("OP_POST_NOTIFICATION").get(Integer.class);
-            num.getClass();
-        } catch (ClassNotFoundException | IllegalAccessException | NoSuchFieldException | NoSuchMethodException | RuntimeException | InvocationTargetException unused) {
-        }
-        if (((Integer) method.invoke(appOpsManager, num, Integer.valueOf(i), packageName)).intValue() == 0) {
-            return true;
+    @Override
+    public final boolean add(Object obj) {
+        if (this.a.add(obj)) {
+            return super.add(obj);
         }
         return false;
     }
 
-    public final void b(int i, String str) {
-        this.b.cancel(str, i);
-    }
-
-    public final void d(int i, Notification notification) {
-        e(null, i, notification);
-    }
-
-    public final void e(String str, int i, Notification notification) {
-        Bundle bundle = notification.extras;
-        if (bundle != null && bundle.getBoolean("android.support.useSideChannel")) {
-            fq7 fq7Var = new fq7(this.a.getPackageName(), i, str, notification);
-            synchronized (f) {
-                iq7 iq7Var = g;
-                if (iq7Var == null) {
-                    iq7Var = new iq7(this.a.getApplicationContext());
-                    g = iq7Var;
-                }
-                iq7Var.b.obtainMessage(0, fq7Var).sendToTarget();
+    @Override
+    public final boolean addAll(Collection collection) {
+        boolean z = false;
+        for (Object obj : collection) {
+            if (add(obj)) {
+                z = true;
             }
-            this.b.cancel(str, i);
-            return;
         }
-        this.b.notify(str, i, notification);
+        return z;
+    }
+
+    @Override
+    public final void clear() {
+        this.a.clear();
+        super.clear();
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        return this.a.contains(obj);
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        if (this.a.remove(obj)) {
+            return super.remove(obj);
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void add(int i, Object obj) {
+        if (this.a.add(obj)) {
+            super.add(i, obj);
+        }
+    }
+
+    @Override
+    public final Object remove(int i) {
+        Object remove = super.remove(i);
+        if (remove != null) {
+            this.a.remove(remove);
+        }
+        return remove;
+    }
+
+    @Override
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
     }
 }

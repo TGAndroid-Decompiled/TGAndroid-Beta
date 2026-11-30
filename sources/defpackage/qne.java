@@ -1,97 +1,41 @@
 package defpackage;
 public abstract class qne {
-    public static final int a = 0;
-
-    static {
-        if (bne.e && bne.d) {
-            int i = rzd.a;
-        }
-    }
-
-    public static int a(byte[] bArr, int i, int i2) {
-        int i3;
-        int i4 = i2 - i;
-        int i5 = bArr[i - 1];
-        if (i4 != 0) {
-            if (i4 != 1) {
-                if (i4 == 2) {
-                    int i6 = bArr[i];
-                    int i7 = bArr[i + 1];
-                    if (i5 <= -12 && i6 <= -65 && i7 <= -65) {
-                        i3 = i7 << 16;
-                        i5 ^= i6 << 8;
-                    } else {
-                        return -1;
-                    }
-                } else {
-                    kr5.f();
-                    return 0;
-                }
-            } else {
-                int i8 = bArr[i];
-                if (i5 <= -12 && i8 <= -65) {
-                    i3 = i8 << 8;
-                } else {
-                    return -1;
-                }
-            }
-            return i5 ^ i3;
-        } else if (i5 <= -12) {
-            return i5;
+    public static final void a(xa1 xa1Var, kx2 kx2Var, boolean z) {
+        Object g;
+        wcc wccVar;
+        Object r = xa1Var.r();
+        Throwable f = xa1Var.f(r);
+        if (f != null) {
+            g = new xh9(f);
         } else {
-            return -1;
+            g = xa1Var.g(r);
         }
-    }
-
-    public static int b(java.lang.String r9, byte[] r10, int r11, int r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qne.b(java.lang.String, byte[], int, int):int");
-    }
-
-    public static int c(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length && str.charAt(i) < 128) {
-            i++;
-        }
-        int i2 = length;
-        while (true) {
-            if (i >= length) {
-                break;
-            }
-            char charAt = str.charAt(i);
-            if (charAt < 2048) {
-                i2 += (127 - charAt) >>> 31;
-                i++;
+        if (z) {
+            kx2Var.getClass();
+            lp3 lp3Var = (lp3) kx2Var;
+            lx2 lx2Var = lp3Var.e;
+            Object obj = lp3Var.h;
+            xx2 context = lx2Var.getContext();
+            Object c = smd.c(context, obj);
+            if (c != smd.a) {
+                wccVar = iie.c(lx2Var, context, c);
             } else {
-                int length2 = str.length();
-                int i3 = 0;
-                while (i < length2) {
-                    char charAt2 = str.charAt(i);
-                    if (charAt2 < 2048) {
-                        i3 += (127 - charAt2) >>> 31;
-                    } else {
-                        i3 += 2;
-                        if (charAt2 >= 55296 && charAt2 <= 57343) {
-                            if (Character.codePointAt(str, i) >= 65536) {
-                                i++;
-                            } else {
-                                throw new lne(i, length2);
-                            }
-                        }
-                    }
-                    i++;
+                wccVar = null;
+            }
+            try {
+                lx2Var.resumeWith(g);
+                if (wccVar != null && !wccVar.S()) {
+                    return;
                 }
-                i2 += i3;
+                smd.a(context, c);
+                return;
+            } catch (Throwable th) {
+                if (wccVar == null || wccVar.S()) {
+                    smd.a(context, c);
+                }
+                throw th;
             }
         }
-        if (i2 >= length) {
-            return i2;
-        }
-        m6d.g(i2 + 4294967296L);
-        return 0;
-    }
-
-    public static boolean d(int r6, int r7, byte[] r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qne.d(int, int, byte[]):boolean");
+        kx2Var.resumeWith(g);
     }
 }

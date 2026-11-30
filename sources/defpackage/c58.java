@@ -1,36 +1,50 @@
 package defpackage;
-public final class c58 implements gfc {
-    public final byte a;
-    public final g68 b;
 
-    public c58(g68 g68Var, byte b) {
+import org.telegram.ui.p;
+public final class c58 implements Runnable {
+    public final byte a;
+    public final p b;
+
+    public c58(p pVar, byte b) {
         this.a = b;
-        this.b = g68Var;
+        this.b = pVar;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        g68 g68Var = this.b;
+        p pVar = this.b;
         switch (b) {
             case 0:
-                Integer num = (Integer) obj;
-                kr1 kr1Var = g68Var.J;
-                if (kr1Var != null) {
-                    kr1Var.F(num.intValue());
+                pVar.f[0].requestFocus();
+                hl.F3(pVar.f[0]);
+                return;
+            case 1:
+                if (pVar.e0 != null) {
+                    pVar.z0();
+                    pVar.e0 = null;
                     return;
                 }
+                return;
+            case 2:
+                pVar.h0();
                 return;
             default:
-                g68Var.r = false;
-                g68Var.R.setLoading(false);
-                if (((Boolean) obj).booleanValue()) {
-                    g68Var.z0();
-                    g68Var.finishFragment();
-                    g68Var.H0();
+                pVar.getMessagesController().c4 = null;
+                if (pVar.g1 == 3 && !pVar.isFinishing()) {
+                    pVar.g1 = 4;
+                    g68 g68Var = pVar.a1;
+                    if (g68Var != null) {
+                        g68Var.c(4);
+                    }
+                    pVar.finishFragment();
+                    return;
+                } else if (pVar.g1 == 1 && !pVar.isFinishing()) {
+                    pVar.finishFragment();
+                    return;
+                } else {
                     return;
                 }
-                return;
         }
     }
 }

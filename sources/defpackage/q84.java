@@ -1,7 +1,22 @@
 package defpackage;
+public interface q84 extends l73 {
+    void b(int i, int i2, byte[] bArr);
 
-import android.net.Uri;
-import java.util.Map;
-public interface q84 {
-    n84[] f(Uri uri, Map map);
+    boolean c(byte[] bArr, int i, int i2, boolean z);
+
+    boolean d(byte[] bArr, int i, int i2, boolean z);
+
+    long e();
+
+    void g(int i);
+
+    long getLength();
+
+    long getPosition();
+
+    void h();
+
+    void i(int i);
+
+    void readFully(byte[] bArr, int i, int i2);
 }

@@ -1,38 +1,28 @@
 package defpackage;
-public final class gmf implements qnf {
-    public static final gmf b = new gmf((byte) 0);
-    public final byte a;
+public final class gmf {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final and e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
 
-    public gmf(byte b2) {
-        this.a = b2;
-    }
-
-    @Override
-    public final fof zzb(Class cls) {
-        switch (this.a) {
-            case 0:
-                if (imf.class.isAssignableFrom(cls)) {
-                    try {
-                        return (fof) imf.k(cls.asSubclass(imf.class)).h(3, null);
-                    } catch (Exception e) {
-                        wtb.j("Unable to get message info for ".concat(cls.getName()), e);
-                        return null;
-                    }
-                }
-                kr5.i("Unsupported message type: ".concat(cls.getName()));
-                return null;
-            default:
-                throw new IllegalStateException("This should never be called.");
-        }
-    }
-
-    @Override
-    public final boolean zzc(Class cls) {
-        switch (this.a) {
-            case 0:
-                return imf.class.isAssignableFrom(cls);
-            default:
-                return false;
-        }
+    public gmf(w1f w1fVar) {
+        this.a = w1fVar.a;
+        this.b = w1fVar.b;
+        this.c = w1fVar.c;
+        this.d = w1fVar.d;
+        this.e = (and) w1fVar.k;
+        this.f = w1fVar.e;
+        this.g = w1fVar.f;
+        this.h = w1fVar.g;
+        this.i = w1fVar.h;
+        this.j = w1fVar.i;
+        this.k = w1fVar.j;
     }
 }

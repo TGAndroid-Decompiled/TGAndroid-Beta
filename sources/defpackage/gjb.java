@@ -1,78 +1,13 @@
 package defpackage;
+public final class gjb {
+    public final float a;
+    public final float b;
+    public final float c;
+    public float d;
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.net.Uri;
-import android.os.Build;
-import android.util.Log;
-import com.google.firebase.messaging.FirebaseMessaging;
-public final class gjb extends BroadcastReceiver {
-    public final byte a = 0;
-    public Context b;
-    public Object c;
-
-    public gjb(n6f n6fVar) {
-        this.c = n6fVar;
-    }
-
-    public final void a() {
-        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-            Log.d("FirebaseMessaging", "Connectivity change received registered");
-        }
-        IntentFilter intentFilter = new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE");
-        pr0 pr0Var = (pr0) this.c;
-        if (pr0Var != null) {
-            Context context = ((FirebaseMessaging) pr0Var.d).b;
-            this.b = context;
-            context.registerReceiver(this, intentFilter);
-        }
-    }
-
-    public final synchronized void b() {
-        Context context = this.b;
-        if (context != null) {
-            context.unregisterReceiver(this);
-        }
-        this.b = null;
-    }
-
-    @Override
-    public final void onReceive(Context context, Intent intent) {
-        String str = null;
-        switch (this.a) {
-            case 0:
-                pr0 pr0Var = (pr0) this.c;
-                if (pr0Var != null && pr0Var.a()) {
-                    if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-                        Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
-                    }
-                    pr0 pr0Var2 = (pr0) this.c;
-                    Object obj = pr0Var2.d;
-                    FirebaseMessaging.b(pr0Var2, 0L);
-                    Context context2 = this.b;
-                    if (context2 != null) {
-                        context2.unregisterReceiver(this);
-                    }
-                    this.c = null;
-                    return;
-                }
-                return;
-            default:
-                Uri data = intent.getData();
-                if (data != null) {
-                    str = data.getSchemeSpecificPart();
-                }
-                if ("com.google.android.gms".equals(str)) {
-                    ((n6f) this.c).a();
-                    b();
-                    return;
-                }
-                return;
-        }
-    }
-
-    public gjb() {
+    public gjb(float f, float f2, float f3) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
     }
 }

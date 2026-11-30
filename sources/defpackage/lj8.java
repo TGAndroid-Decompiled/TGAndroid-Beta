@@ -1,40 +1,66 @@
 package defpackage;
+public interface lj8 {
+    void A(int i, mj8 mj8Var, mj8 mj8Var2);
 
-import android.graphics.Canvas;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class lj8 extends bj8 {
-    public final TLRPC.Document b;
-    public final Object c;
+    void B(tv6 tv6Var);
 
-    public lj8(Object obj, TLRPC.Document document) {
-        boolean z;
-        String str;
-        this.b = document;
-        this.c = obj;
-        y57.H2(document);
-        ImageReceiver imageReceiver = this.a;
-        if (!y57.t4(document) && !y57.M4(document)) {
-            z = false;
-        } else {
-            z = true;
-        }
-        y57.K2(document, true);
-        wib f = vp3.f(document, pqb.cd, 1.0f, null);
-        io5 b = io5.b(document);
-        long j = document.size;
-        if (z) {
-            str = "webp";
-        } else {
-            str = null;
-        }
-        imageReceiver.c0(b, "38_38", f, j, str, obj, 0);
-    }
+    void C(tv6 tv6Var);
 
-    @Override
-    public final void c(Canvas canvas, int i, int i2) {
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(0.0f, 0.0f, i, i2);
-        imageReceiver.h(canvas, null);
-    }
+    void D(xvb xvbVar, int i);
+
+    void E(p64 p64Var);
+
+    void F(p64 p64Var);
+
+    void G(yc9 yc9Var);
+
+    void H(int i, boolean z);
+
+    void J(yi8 yi8Var);
+
+    void K(jj8 jj8Var);
+
+    void L(fi7 fi7Var);
+
+    void M(int i, int i2);
+
+    void P(boolean z);
+
+    void a(fkc fkcVar);
+
+    void b(int i);
+
+    void c(kj8 kj8Var);
+
+    void d(int i);
+
+    void e(boolean z);
+
+    void f(int i);
+
+    void g(int i);
+
+    void h(boolean z);
+
+    void l(nz nzVar);
+
+    void m(a6c a6cVar);
+
+    void o(boolean z);
+
+    void onRenderedFirstFrame();
+
+    void p(int i, boolean z);
+
+    void q(float f);
+
+    void r(int i, lv6 lv6Var);
+
+    void t(int i);
+
+    void v(boolean z);
+
+    void x(y43 y43Var);
+
+    void z(d6c d6cVar);
 }

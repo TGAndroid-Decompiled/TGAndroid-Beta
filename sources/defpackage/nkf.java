@@ -1,44 +1,39 @@
 package defpackage;
+public final class nkf extends aof {
+    private static final eof zzb = new Object();
+    private static final nkf zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzi;
+    private long zzk;
+    private dof zzh = bof.d;
+    private iof zzj = wpf.d;
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class nkf extends akf implements ScheduledExecutorService {
-    public final ScheduledExecutorService b;
-
-    public nkf(ScheduledExecutorService scheduledExecutorService) {
-        super(scheduledExecutorService);
-        this.b = scheduledExecutorService;
+    static {
+        nkf nkfVar = new nkf();
+        zzd = nkfVar;
+        aof.e(nkf.class, nkfVar);
     }
 
     @Override
-    public final void close() {
-        a3.j(this);
-    }
-
-    @Override
-    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
-        rkf rkfVar = new rkf(Executors.callable(runnable, null));
-        return new ckf(rkfVar, this.b.schedule(rkfVar, j, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        mkf mkfVar = new mkf(runnable);
-        return new ckf(mkfVar, this.b.scheduleAtFixedRate(mkfVar, j, j2, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        mkf mkfVar = new mkf(runnable);
-        return new ckf(mkfVar, this.b.scheduleWithFixedDelay(mkfVar, j, j2, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
-        rkf rkfVar = new rkf(callable);
-        return new ckf(rkfVar, this.b.schedule(rkfVar, j, timeUnit));
+    public final Object h(int i, aof aofVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzd;
+                    }
+                    return new znf(zzd);
+                }
+                return new nkf();
+            }
+            return new xpf(zzd, "\u0001\u0006\u0000\u0001\u0001\u0007\u0006\u0000\u0002\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003ࠞ\u0005᠌\u0002\u0006\u001b\u0007ဂ\u0003", new Object[]{"zze", "zzf", jfe.x, "zzg", ak2.r, "zzh", cj7.y, "zzi", cj7.n, "zzj", ckf.class, "zzk"});
+        }
+        return (byte) 1;
     }
 }

@@ -1,38 +1,32 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-public final class pcd implements cr2, OnSuccessListener, OnFailureListener {
-    public final byte a;
+import android.accounts.Account;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+public final class pcd extends c4 {
+    public static final Parcelable.Creator<pcd> CREATOR = new had((byte) 14);
+    public final int a;
+    public final Account b;
+    public final int c;
+    public final GoogleSignInAccount d;
 
-    public pcd(kd1 kd1Var) {
-        this.a = (byte) 3;
+    public pcd(int i, Account account, int i2, GoogleSignInAccount googleSignInAccount) {
+        this.a = i;
+        this.b = account;
+        this.c = i2;
+        this.d = googleSignInAccount;
     }
 
     @Override
-    public final Object b0(jm2 jm2Var) {
-        switch (this.a) {
-            case 0:
-                rh7 rh7Var = (rh7) jm2Var.a(rh7.class);
-                return new zh7((byte) 0);
-            default:
-                return new gc9(jm2Var.G(fc9.class));
-        }
-    }
-
-    @Override
-    public final void onFailure(Exception exc) {
-        Log.e("OptionalModuleUtils", "Failed to request modules install request", exc);
-    }
-
-    @Override
-    public final void onSuccess(Object obj) {
-        t6f.a("com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES", (Bundle) obj);
-    }
-
-    public pcd(byte b) {
-        this.a = b;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        u2f.k(parcel, 2, this.b, i);
+        u2f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        u2f.k(parcel, 4, this.d, i);
+        u2f.s(parcel, r);
     }
 }

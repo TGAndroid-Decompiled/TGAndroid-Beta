@@ -1,13 +1,15 @@
 package defpackage;
 
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-public final class hy9 extends FrameLayout {
-    public mha a;
+import android.os.Build;
+import androidx.core.widget.NestedScrollView;
+public final class hy9 {
+    public final gy9 a;
 
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        this.a.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+    public hy9(NestedScrollView nestedScrollView) {
+        if (Build.VERSION.SDK_INT >= 35) {
+            this.a = new fy9(nestedScrollView);
+        } else {
+            this.a = new uef((byte) 25);
+        }
     }
 }

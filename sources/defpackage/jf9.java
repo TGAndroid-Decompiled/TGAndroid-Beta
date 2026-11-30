@@ -1,32 +1,71 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class jf9 extends a8 {
-    public final int W;
-    public long a0;
-    public hf9 b0;
+import java.util.ArrayList;
+public final class jf9 extends lf9 implements v63 {
+    public final a3a f;
 
-    public jf9(int i, kqb kqbVar, Context context) {
-        super(0, kqbVar, context, false, false);
-        this.W = i;
-        setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
-        c(pqb.E8, pqb.F8);
-        setIconColor(-1);
-        this.c.setTranslationX(gl.M(2.0f));
-        this.c.setScaleX(1.2f);
-        this.c.setScaleY(1.2f);
-        a(2);
-        setBackground(null);
-        this.c.addOnAttachStateChangeListener(new wc(this, (byte) 15));
+    public jf9(np4 np4Var, sq5 sq5Var, a3a a3aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        super(np4Var, sq5Var, a3aVar, arrayList, arrayList2, arrayList3);
+        this.f = a3aVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = gl.M(250.0f);
+    public final long G(long j, long j2) {
+        return this.f.g(j, j2);
+    }
+
+    @Override
+    public final boolean N() {
+        return this.f.j();
+    }
+
+    @Override
+    public final long T() {
+        return this.f.d;
+    }
+
+    @Override
+    public final long W(long j) {
+        return this.f.e(j);
+    }
+
+    @Override
+    public final long Z(long j, long j2) {
+        return this.f.c(j, j2);
+    }
+
+    @Override
+    public final long f(long j) {
+        return this.f.h(j);
+    }
+
+    @Override
+    public final long k(long j, long j2) {
+        return this.f.f(j, j2);
+    }
+
+    @Override
+    public final long p(long j, long j2) {
+        return this.f.d(j, j2);
+    }
+
+    @Override
+    public final long s(long j, long j2) {
+        a3a a3aVar = this.f;
+        if (a3aVar.f != null) {
+            return -9223372036854775807L;
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
+        long c = a3aVar.c(j, j2) + a3aVar.d(j, j2);
+        return (a3aVar.f(c, j) + a3aVar.h(c)) - a3aVar.i;
+    }
+
+    @Override
+    public final b69 w(long j) {
+        return this.f.i(this, j);
+    }
+
+    @Override
+    public final v63 b() {
+        return this;
     }
 }

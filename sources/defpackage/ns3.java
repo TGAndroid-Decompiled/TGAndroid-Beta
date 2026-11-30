@@ -1,9 +1,32 @@
 package defpackage;
-public abstract class ns3 {
-    public static final int a = 0;
+public final class ns3 implements Runnable {
+    public final byte a;
+    public final os3 b;
 
-    static {
-        for (int i = 0; i < 4; i++) {
+    public ns3(os3 os3Var, byte b) {
+        this.a = b;
+        this.b = os3Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        os3 os3Var = this.b;
+        switch (b) {
+            case 0:
+                if (os3Var.L > 0) {
+                    os3Var.dualToggleShape();
+                    try {
+                        os3Var.performHapticFeedback(0, 1);
+                        return;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                return;
+            default:
+                os3Var.focusToPoint((int) os3Var.J, (int) os3Var.K);
+                return;
         }
     }
 }

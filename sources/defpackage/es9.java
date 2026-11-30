@@ -1,131 +1,41 @@
 package defpackage;
 
-import android.app.BroadcastOptions;
-import android.app.PendingIntent;
-import android.content.Context;
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Looper;
-import android.os.Message;
-import android.os.Messenger;
-import android.os.RemoteException;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-import java.util.regex.Pattern;
-public final class es9 {
-    public static int h;
-    public static PendingIntent i;
-    public static final Pattern j = Pattern.compile("\\|ID\\|([^|]+)\\|:?+(.*)");
-    public final Context b;
-    public final mof c;
-    public final ScheduledThreadPoolExecutor d;
-    public Messenger f;
-    public vud g;
-    public final goa a = new goa(0);
-    public final Messenger e = new Messenger(new cpf(this, Looper.getMainLooper()));
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.camera.CameraView;
+public final class es9 implements CameraView.CameraViewDelegate, CameraController.VideoTakeCallback {
+    public final hs9 a;
 
-    public es9(Context context) {
-        this.b = context;
-        this.c = new mof(context);
-        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new fs7("fcm-rpc-timeout-executor"));
-        scheduledThreadPoolExecutor.setKeepAliveTime(60L, TimeUnit.SECONDS);
-        scheduledThreadPoolExecutor.allowCoreThreadTimeOut(true);
-        this.d = scheduledThreadPoolExecutor;
+    public es9(hs9 hs9Var) {
+        this.a = hs9Var;
     }
 
-    public static synchronized void a(Context context, Intent intent) {
-        synchronized (es9.class) {
-            PendingIntent pendingIntent = i;
-            if (pendingIntent == null) {
-                Intent intent2 = new Intent();
-                intent2.setPackage("com.google.example.invalidpackage");
-                pendingIntent = PendingIntent.getBroadcast(context, 0, intent2, tif.a);
-                i = pendingIntent;
-            }
-            intent.putExtra("app", pendingIntent);
+    @Override
+    public final void onCameraInit() {
+        hs9 hs9Var = this.a;
+        fs9 fs9Var = hs9Var.a;
+        if (hs9Var.c > 0) {
+            return;
         }
+        CameraController.getInstance().recordVideo(fs9Var.getCameraSessionObject(), hs9Var.b, false, new es9(hs9Var), new ds9(hs9Var, (byte) 1), fs9Var, true);
     }
 
-    public static synchronized String c() {
-        String num;
-        synchronized (es9.class) {
-            int i2 = h;
-            h = i2 + 1;
-            num = Integer.toString(i2);
-        }
-        return num;
-    }
-
-    public final void b(String str, Bundle bundle) {
-        goa goaVar = this.a;
-        synchronized (goaVar) {
-            TaskCompletionSource taskCompletionSource = (TaskCompletionSource) goaVar.remove(str);
-            if (taskCompletionSource == null) {
-                StringBuilder sb = new StringBuilder(String.valueOf(str).length() + 21);
-                sb.append("Missing callback for ");
-                sb.append(str);
-                Log.w("Rpc", sb.toString());
+    @Override
+    public final void onFinishVideoRecording(String str, long j) {
+        long currentTimeMillis = System.currentTimeMillis();
+        hs9 hs9Var = this.a;
+        hs9Var.d = currentTimeMillis;
+        hl.r(hs9Var.h);
+        if (!hs9Var.y) {
+            if (j > 1000) {
+                hs9Var.a.destroy(true, null);
+                qo0 qo0Var = hs9Var.n;
+                if (qo0Var != null) {
+                    qo0Var.a(hs9Var.b, str, Long.valueOf(j));
+                    return;
+                }
                 return;
             }
-            taskCompletionSource.setResult(bundle);
+            hs9Var.a(false);
         }
-    }
-
-    public final Task d(Bundle bundle) {
-        String c = c();
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        goa goaVar = this.a;
-        synchronized (goaVar) {
-            goaVar.put(c, taskCompletionSource);
-        }
-        Intent intent = new Intent();
-        intent.setPackage("com.google.android.gms");
-        if (this.c.a() == 2) {
-            intent.setAction("com.google.iid.TOKEN_REQUEST");
-        } else {
-            intent.setAction("com.google.android.c2dm.intent.REGISTER");
-        }
-        intent.putExtras(bundle);
-        a(this.b, intent);
-        intent.putExtra("kid", uv6.o("|ID|", c, "|", new StringBuilder(String.valueOf(c).length() + 5)));
-        if (Log.isLoggable("Rpc", 3)) {
-            Log.d("Rpc", "Sending ".concat(String.valueOf(intent.getExtras())));
-        }
-        intent.putExtra("google.messenger", this.e);
-        if (this.f != null || this.g != null) {
-            Message obtain = Message.obtain();
-            obtain.obj = intent;
-            try {
-                Messenger messenger = this.f;
-                if (messenger != null) {
-                    messenger.send(obtain);
-                } else {
-                    this.g.a.send(obtain);
-                }
-            } catch (RemoteException unused) {
-                if (Log.isLoggable("Rpc", 3)) {
-                    Log.d("Rpc", "Messenger failed, fallback to startService");
-                }
-            }
-            taskCompletionSource.getTask().addOnCompleteListener(xo3.d, new uq9(this, c, this.d.schedule(new pxa(taskCompletionSource, (byte) 25), 30L, TimeUnit.SECONDS), (byte) 18));
-            return taskCompletionSource.getTask();
-        }
-        int a = this.c.a();
-        Context context = this.b;
-        if (a == 2) {
-            if (Build.VERSION.SDK_INT < 34) {
-                context.sendBroadcast(intent);
-            } else {
-                context.sendBroadcast(intent, null, BroadcastOptions.makeBasic().setShareIdentityEnabled(true).toBundle());
-            }
-        } else {
-            context.startService(intent);
-        }
-        taskCompletionSource.getTask().addOnCompleteListener(xo3.d, new uq9(this, c, this.d.schedule(new pxa(taskCompletionSource, (byte) 25), 30L, TimeUnit.SECONDS), (byte) 18));
-        return taskCompletionSource.getTask();
     }
 }

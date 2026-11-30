@@ -1,89 +1,54 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.WeakHashMap;
-public final class cdc extends ViewGroup {
-    public final Paint a;
-    public View b;
-    public boolean c;
+import android.text.TextUtils;
+import org.json.JSONObject;
+public final class cdc {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final int d;
 
-    public cdc(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        setClipToPadding(false);
+    public cdc(String str) {
+        int i;
+        this.a = str;
+        JSONObject jSONObject = new JSONObject(str);
+        this.b = jSONObject.optString("productId");
+        String optString = jSONObject.optString("type");
+        this.c = optString;
+        if (jSONObject.has("statusCode")) {
+            i = jSONObject.optInt("statusCode");
+        } else {
+            i = 0;
+        }
+        this.d = i;
+        if (!TextUtils.isEmpty(optString)) {
+            jSONObject.optString("serializedDocid");
+        } else {
+            wd6.i("Product type cannot be empty.");
+            throw null;
+        }
     }
 
-    public final boolean a() {
-        View view = this.b;
-        if (view != null && view.getVisibility() == 0) {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
         }
-        return false;
+        if (!(obj instanceof cdc)) {
+            return false;
+        }
+        return TextUtils.equals(this.a, ((cdc) obj).a);
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int paddingBottom = getPaddingBottom();
-        float S1 = gl.S1(0.1f, 0.75f, gl.R0(paddingBottom));
-        int w0 = pqb.w0(null, pqb.Fi, false);
-        int k = en2.k(pqb.p1(S1, pqb.w0(null, pqb.d6, false)), w0);
-        Paint paint = this.a;
-        paint.setColor(w0);
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - paddingBottom, paint);
-        paint.setColor(k);
-        canvas.drawRect(0.0f, getMeasuredHeight() - paddingBottom, getMeasuredWidth(), getMeasuredHeight(), paint);
-        super.dispatchDraw(canvas);
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        boolean a = a();
-        int size = View.MeasureSpec.getSize(i);
-        if (a) {
-            i3 = getPaddingBottom() + gl.M(44.0f);
-        } else {
-            i3 = 0;
-        }
-        setMeasuredDimension(size, i3);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(i3, 1073741824);
-        int childCount = getChildCount();
-        for (int i4 = 0; i4 < childCount; i4++) {
-            getChildAt(i4).measure(makeMeasureSpec, makeMeasureSpec2);
-        }
-        if (this.c != a) {
-            this.c = a;
-            WeakHashMap weakHashMap = zjc.a;
-            pjc.c(this);
-        }
-    }
-
-    @Override
-    public final void onViewAdded(View view) {
-        super.onViewAdded(view);
-        this.b = view;
-    }
-
-    @Override
-    public final void setPadding(int i, int i2, int i3, int i4) {
-        super.setPadding(i, i2, i3, i4);
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            getChildAt(i5).setPadding(i, i2, i3, i4);
-        }
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("UnfetchedProduct{productId='");
+        sb.append(this.b);
+        sb.append("', productType='");
+        sb.append(this.c);
+        sb.append("', statusCode=");
+        return jl9.k(sb, this.d, "}");
     }
 }

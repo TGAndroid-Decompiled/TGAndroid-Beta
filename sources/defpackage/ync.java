@@ -1,123 +1,138 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import org.json.JSONObject;
-import org.telegram.messenger.voip.VoIPPreNotificationService;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.Wallet.c;
-import org.telegram.utils.twidget.z;
+import android.animation.ValueAnimator;
+import android.content.SharedPreferences;
+import android.view.animation.LinearInterpolator;
 public final class ync implements Runnable {
-    public final byte a = 0;
-    public final int b;
-    public final long c;
-    public final boolean d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
+    public final byte a;
+    public final noc b;
 
-    public ync(Intent intent, TL_phone.PhoneCall phoneCall, Context context, int i, long j, boolean z) {
-        this.e = intent;
-        this.f = phoneCall;
-        this.h = context;
-        this.b = i;
-        this.c = j;
-        this.d = z;
+    public ync(noc nocVar, byte b) {
+        this.a = b;
+        this.b = nocVar;
     }
 
     @Override
     public final void run() {
-        n3d n3dVar;
-        TLRPC.User user;
-        switch (this.a) {
+        byte b = this.a;
+        boolean z = true;
+        noc nocVar = this.b;
+        switch (b) {
             case 0:
-                VoIPPreNotificationService.lambda$show$1((Intent) this.e, (TL_phone.PhoneCall) this.f, (Context) this.h, this.b, this.c, this.d);
+                nocVar.u0.b();
+                return;
+            case 1:
+                nocVar.u0.b();
+                return;
+            case 2:
+                nocVar.u0.b();
+                return;
+            case 3:
+                vnc vncVar = nocVar.a0;
+                vncVar.d0 = false;
+                vncVar.invalidate();
+                return;
+            case 4:
+                nocVar.u0.b();
+                return;
+            case 5:
+                nocVar.q0 = nocVar.p0;
+                nocVar.y();
+                return;
+            case 6:
+                nocVar.s();
+                return;
+            case 7:
+                int[] iArr = new int[2];
+                nocVar.f0.getLocationOnScreen(iArr);
+                int i = iArr[0];
+                int i2 = iArr[1];
+                nocVar.e.getLocationOnScreen(iArr);
+                nocVar.e.setTranslationX(hl.M(42.0f) + (i - iArr[0]));
+                nocVar.e.setTranslationY(hl.M(44.0f) + (i2 - iArr[1]));
+                nocVar.h.getLocationOnScreen(iArr);
+                nocVar.h.setTranslationX(hl.M(42.0f) + (i - iArr[0]));
+                nocVar.h.setTranslationY(hl.M(44.0f) + (i2 - iArr[1]));
+                nocVar.f.getLocationOnScreen(iArr);
+                nocVar.f.setTranslationX(hl.M(42.0f) + (i - iArr[0]));
+                nocVar.f.setTranslationY(hl.M(44.0f) + (i2 - iArr[1]));
+                nocVar.n.getLocationOnScreen(iArr);
+                nocVar.n.setTranslationX((((nocVar.f0.getWidth() + i) - iArr[0]) - hl.M(49.0f)) - hl.M(60.0f));
+                nocVar.n.setTranslationY(hl.M(44.0f) + (i2 - iArr[1]));
+                nocVar.n.setAlpha(1.0f);
+                nocVar.e.setAlpha(1.0f);
+                nocVar.h.setAlpha(1.0f);
+                nocVar.f.setAlpha(1.0f);
+                nocVar.n.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
+                nocVar.e.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
+                nocVar.h.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
+                nocVar.f.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
+                return;
+            case 8:
+                nocVar.u0.b();
+                return;
+            case 9:
+                int i3 = qia.b1;
+                if (i3 < 2) {
+                    qia.b1 = i3 + 1;
+                    SharedPreferences.Editor edit = ef7.e1().edit();
+                    edit.putInt("callEncryptionHintDisplayedCount", qia.b1);
+                    edit.apply();
+                    nocVar.O0.setTranslationY(nocVar.O.getY() + hl.M(36.0f));
+                    nocVar.O0.w();
+                    return;
+                }
+                return;
+            case 10:
+                nocVar.u0.b();
+                return;
+            case 11:
+                nocVar.u0.setAlpha(1.0f);
+                nocVar.u0.invalidate();
+                ValueAnimator a = nocVar.a(true);
+                nocVar.I.setAlpha(0.0f);
+                nocVar.J.setAlpha(0.0f);
+                nocVar.O.setAlpha(0.0f);
+                nocVar.Y.setAlpha(0.0f);
+                nocVar.j0.setAlpha(0.0f);
+                nocVar.h0.setAlpha(0.0f);
+                nocVar.i0.setAlpha(0.0f);
+                nocVar.L.setAlpha(0.0f);
+                nocVar.M0.setAlpha(0.0f);
+                nocVar.Z.c0 = true;
+                hl.e3(new nnc(nocVar, a, (byte) 4), 32L);
+                return;
+            case 12:
+                nocVar.R0 = false;
+                arc arcVar = nocVar.N0;
+                if (arcVar == null || !arcVar.W) {
+                    z = false;
+                }
+                if (nocVar.z0 && nocVar.x0 && !nocVar.C0 && !z) {
+                    nocVar.K0 = System.currentTimeMillis();
+                    nocVar.r(false);
+                    nocVar.q0 = nocVar.p0;
+                    nocVar.y();
+                    return;
+                }
+                return;
+            case 13:
+                if (nocVar.p0 == 3) {
+                    nocVar.E.b(true, false);
+                    zqc zqcVar = nocVar.w;
+                    if (!zqcVar.S) {
+                        zqcVar.S = true;
+                        return;
+                    }
+                    return;
+                }
                 return;
             default:
-                z zVar = (z) this.e;
-                int i = this.b;
-                long j = this.c;
-                JSONObject jSONObject = (JSONObject) this.f;
-                String str = (String) this.h;
-                boolean z = this.d;
-                if (!zVar.A && (n3dVar = zVar.R) != null) {
-                    if (i == 19) {
-                        if (n3dVar.d != null) {
-                            e3d g = h3d.g(n3dVar);
-                            if (g != null) {
-                                long j2 = g.n;
-                                if (j2 != 0) {
-                                    user = ce7.s1(g.b).X1(Long.valueOf(j2));
-                                    e S = LaunchActivity.S();
-                                    if (g == null && h3d.G(g) && user != null && user.bot) {
-                                        if (S != null && S.getContext() != null) {
-                                            byte[] bytes = jSONObject.optString("data").getBytes(StandardCharsets.UTF_8);
-                                            Context context = S.getContext();
-                                            int i2 = g.b;
-                                            kqb resourceProvider = S.getResourceProvider();
-                                            d3d d3dVar = new d3d(g, n3dVar, j, bytes);
-                                            ArrayList arrayList = l65.a;
-                                            i65 i65Var = new i65(new boolean[]{false}, d3dVar);
-                                            c C = c.C(i2);
-                                            boolean[] zArr = {false};
-                                            rt rtVar = new rt(zArr, context, i2, user, jSONObject, resourceProvider, i65Var, (byte) 7);
-                                            if (C.M()) {
-                                                rtVar.run();
-                                                return;
-                                            }
-                                            l65.a.add(rtVar);
-                                            C.A0(rtVar);
-                                            gl.e3(new of4(rtVar, zArr, i65Var, (byte) 20), 10000L);
-                                            return;
-                                        }
-                                        n3dVar.b(3, null, j);
-                                        return;
-                                    }
-                                    n3dVar.b(5, null, j);
-                                    return;
-                                }
-                            }
-                            user = null;
-                            e S2 = LaunchActivity.S();
-                            if (g == null) {
-                            }
-                            n3dVar.b(5, null, j);
-                            return;
-                        }
-                        n3dVar.b(3, null, j);
-                        return;
-                    }
-                    w6f w6fVar = n3dVar.d;
-                    if (w6fVar != null) {
-                        w6fVar.getClass();
-                        e3d g2 = h3d.g(n3dVar);
-                        if (g2 != null && g2.i && (!z || h3d.G(g2))) {
-                            TLRPC.TL_widgetQueryTypeData tL_widgetQueryTypeData = new TLRPC.TL_widgetQueryTypeData();
-                            tL_widgetQueryTypeData.with_wallet = z;
-                            h3d.x(g2, n3dVar, j, tL_widgetQueryTypeData, str.getBytes(StandardCharsets.UTF_8));
-                            return;
-                        }
-                        n3dVar.b(3, null, j);
-                        return;
-                    }
-                    n3dVar.b(3, null, j);
+                if (!nocVar.G0 && !nocVar.E0) {
+                    nocVar.g();
                     return;
                 }
                 return;
         }
-    }
-
-    public ync(z zVar, int i, long j, JSONObject jSONObject, String str, boolean z) {
-        this.e = zVar;
-        this.b = i;
-        this.c = j;
-        this.f = jSONObject;
-        this.h = str;
-        this.d = z;
     }
 }

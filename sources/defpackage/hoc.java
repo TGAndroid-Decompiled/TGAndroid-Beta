@@ -1,44 +1,19 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class hoc implements Runnable {
-    public final byte a;
-    public final VoIPService b;
-    public final TLRPC.TL_error c;
-    public final TLObject d;
+import android.content.Context;
+public final class hoc extends tr8 {
+    public final noc W;
 
-    public hoc(VoIPService voIPService, TLObject tLObject, TLRPC.TL_error tL_error) {
-        this.a = (byte) 2;
-        this.b = voIPService;
-        this.d = tLObject;
-        this.c = tL_error;
+    public hoc(noc nocVar, Context context, float f, float f2) {
+        super(context, f, f2);
+        this.W = nocVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        TLObject tLObject = this.d;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$acceptIncomingCall$98(tL_error, tLObject);
-                return;
-            case 1:
-                voIPService.lambda$processAcceptedCall$22(tL_error, tLObject);
-                return;
-            default:
-                voIPService.lambda$startGroupCheckShortpoll$64(tLObject, tL_error);
-                return;
-        }
-    }
-
-    public hoc(VoIPService voIPService, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = tL_error;
-        this.d = tLObject;
+    public final int[] getFloatingViewLocation() {
+        int[] iArr = new int[2];
+        noc nocVar = this.W;
+        nocVar.Z.getLocationOnScreen(iArr);
+        return new int[]{iArr[0], iArr[1], nocVar.Z.getMeasuredWidth()};
     }
 }

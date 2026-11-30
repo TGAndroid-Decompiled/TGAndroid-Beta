@@ -21,22 +21,22 @@ public final class ov extends View {
             return;
         }
         int b = pvVar.c.b();
-        int M2 = gl.M(4.0f) + ck9.y(6.0f, b - 1, gl.M(7.0f) * b);
+        int M2 = hl.M(4.0f) + jl9.y(6.0f, b - 1, hl.M(7.0f) * b);
         float f = pvVar.x + pvVar.w;
         if (M2 < getMeasuredWidth()) {
             M = (getMeasuredWidth() - M2) / 2.0f;
         } else {
-            int M3 = gl.M(13.0f);
-            int measuredWidth = ((getMeasuredWidth() - gl.M(8.0f)) / 2) / M3;
-            M = gl.M(4.0f) - (Utilities.i(f - measuredWidth, Math.max(0, (b - (measuredWidth << 1)) - 1), 0.0f) * M3);
+            int M3 = hl.M(13.0f);
+            int measuredWidth = ((getMeasuredWidth() - hl.M(8.0f)) / 2) / M3;
+            M = hl.M(4.0f) - (Utilities.i(f - measuredWidth, Math.max(0, (b - (measuredWidth << 1)) - 1), 0.0f) * M3);
         }
         canvas.save();
         canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
         for (int i = 0; i < pvVar.e.items.size(); i++) {
             float max = Math.max(0.0f, 1.0f - Math.abs(i - f));
-            float M4 = (gl.M(1.0f) * max) + gl.M(2.0f);
+            float M4 = (hl.M(1.0f) * max) + hl.M(2.0f);
             o.D1.setAlpha((int) ((max * 95.0f) + 160.0f));
-            canvas.drawCircle(gl.M(4.0f) + M + (gl.M(13.0f) * i), getMeasuredHeight() / 2.0f, M4, o.D1);
+            canvas.drawCircle(hl.M(4.0f) + M + (hl.M(13.0f) * i), getMeasuredHeight() / 2.0f, M4, o.D1);
         }
         canvas.restore();
     }

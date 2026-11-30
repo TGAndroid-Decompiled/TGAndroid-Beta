@@ -1,20 +1,24 @@
 package defpackage;
+public final class xo5 implements Runnable {
+    public final byte a;
+    public final yo5 b;
 
-import org.telegram.tgnet.TLRPC;
-public interface xo5 {
-    void G(float f);
+    public xo5(yo5 yo5Var, byte b) {
+        this.a = b;
+        this.b = yo5Var;
+    }
 
-    void N(boolean z, boolean z2);
-
-    void S();
-
-    void T(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize);
-
-    boolean f();
-
-    ff8 getCloseIntoObject();
-
-    String getInitialSearchString();
-
-    boolean x();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        yo5 yo5Var = this.b;
+        switch (b) {
+            case 0:
+                yo5Var.e.P(true);
+                return;
+            default:
+                yo5Var.e.P(true);
+                return;
+        }
+    }
 }

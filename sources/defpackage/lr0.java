@@ -14,10 +14,10 @@ public final class lr0 implements Runnable {
         rr0 rr0Var = this.b;
         switch (b) {
             case 0:
-                rr0Var.j0();
+                rr0Var.k0();
                 return;
             default:
-                rr0Var.getSendMessagesHelper().q0(caa.b("/start", rr0Var.a, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                rr0Var.getSendMessagesHelper().q0(iba.b("/start", rr0Var.a, null, null, null, false, null, null, null, true, 0, 0, null, false));
                 return;
         }
     }

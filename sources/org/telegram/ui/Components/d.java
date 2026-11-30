@@ -45,9 +45,9 @@ public final class d {
             ww1Var.invalidate();
         }
         chatActivityEnterView.z2(chatActivityEnterView.l7);
-        ln3 ln3Var = chatActivityEnterView.j1;
+        on3 on3Var = chatActivityEnterView.j1;
         boolean z2 = true;
-        if (ln3Var != null && ln3Var.q()) {
+        if (on3Var != null && on3Var.q()) {
             z = true;
         } else {
             z = false;
@@ -67,9 +67,9 @@ public final class d {
         cv1 cv1Var = chatActivityEnterView.E3;
         if (cv1Var != null) {
             cv1Var.cd();
-            qhb qhbVar = cv1Var.s1;
-            if (qhbVar != null) {
-                qhbVar.e();
+            xib xibVar = cv1Var.s1;
+            if (xibVar != null) {
+                xibVar.e();
             }
         }
     }
@@ -78,7 +78,7 @@ public final class d {
         ChatActivityEnterView chatActivityEnterView = this.a;
         ww1 ww1Var = chatActivityEnterView.R0;
         SparseArray sparseArray = chatActivityEnterView.C1;
-        int i2 = pqb.Nl;
+        int i2 = xrb.Nl;
         int i3 = ChatActivityEnterView.X7;
         int J0 = chatActivityEnterView.J0(i2);
         if (f <= 0.004f) {
@@ -89,7 +89,7 @@ public final class d {
             }
             return;
         }
-        int f2 = en2.f(Math.min(1.0f, f), J0, i | (-16777216)) & (-117901064);
+        int f2 = fn2.f(Math.min(1.0f, f), J0, i | (-16777216)) & (-117901064);
         if (f2 == chatActivityEnterView.B1) {
             return;
         }
@@ -129,9 +129,9 @@ public final class d {
             chatActivityEnterView.d2(z);
         }
         chatActivityEnterView.x2();
-        drb drbVar = chatActivityEnterView.e2;
-        if (drbVar != null) {
-            drbVar.invalidate();
+        lsb lsbVar = chatActivityEnterView.e2;
+        if (lsbVar != null) {
+            lsbVar.invalidate();
         }
         yw1 yw1Var = chatActivityEnterView.g2;
         if (yw1Var != null) {

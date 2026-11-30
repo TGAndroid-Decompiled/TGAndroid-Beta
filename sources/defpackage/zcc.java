@@ -1,38 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import androidx.core.widget.NestedScrollView;
-public final class zcc extends NestedScrollView {
-    public boolean W;
-    public final adc a0;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.UUID;
+public final class zcc {
+    public ycc a;
+    public final HashMap b = new HashMap();
+    public final ArrayList c = new ArrayList();
 
-    public zcc(adc adcVar, Context context) {
-        super(context);
-        this.a0 = adcVar;
+    public final boolean a() {
+        return !this.c.isEmpty();
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.a0.F0();
+    public final void b(UUID uuid, Runnable runnable) {
+        this.b.put(uuid, runnable);
+        this.c.add(uuid);
+        hl.d3(new y1c(this, (byte) 10));
     }
 
-    @Override
-    public final void onMeasure(int r9, int r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zcc.onMeasure(int, int):void");
-    }
-
-    @Override
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        this.a0.F0();
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.W) {
+    public final void c() {
+        ArrayList arrayList = this.c;
+        if (arrayList.size() == 0) {
             return;
         }
-        super.requestLayout();
+        int size = arrayList.size() - 1;
+        UUID uuid = (UUID) arrayList.get(size);
+        HashMap hashMap = this.b;
+        hashMap.remove(uuid);
+        arrayList.remove(size);
+        ((Runnable) hashMap.get(uuid)).run();
+        hl.d3(new y1c(this, (byte) 10));
     }
 }

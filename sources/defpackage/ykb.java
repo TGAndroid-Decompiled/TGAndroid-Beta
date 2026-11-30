@@ -1,56 +1,69 @@
 package defpackage;
-public final class ykb {
-    public int a;
-    public int b;
-    public int c;
+
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.LaunchActivity;
+public final class ykb extends ViewGroup {
+    public final LaunchActivity a;
+    public final Rect b;
+    public View c;
     public int d;
     public int e;
-    public float[] f;
-    public boolean g;
+    public boolean f;
 
-    public final int a(int i) {
-        float f;
-        if (i <= 0) {
-            return Integer.MAX_VALUE;
-        }
-        int i2 = 0;
-        for (float f2 : this.f) {
-            if (f2 <= i) {
-                i2++;
-            } else {
-                i2 += (int) Math.ceil((f2 * 1.12f) / f);
-            }
-        }
-        return Math.max(1, i2);
+    public ykb(LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.b = new Rect();
+        this.a = launchActivity;
+        setWillNotDraw(false);
     }
 
-    public final int b(int i) {
-        int i2;
-        int i3;
-        if (!this.g && i > 1 && this.f != null) {
-            int i4 = this.d;
-            int i5 = this.e;
-            if (i4 < i5) {
-                if (a(i5) > i) {
-                    i2 = this.c;
-                    i3 = this.e;
-                    return i2 + i3;
-                }
-                int i6 = this.d;
-                int i7 = this.e;
-                while (i6 < i7) {
-                    int i8 = (i6 + i7) >>> 1;
-                    if (a(i8) <= i) {
-                        i7 = i8;
-                    } else {
-                        i6 = i8 + 1;
-                    }
-                }
-                return this.c + i6;
+    public final void a(View view, Rect rect) {
+        View view2 = this.c;
+        if (view2 != null && view2 != view) {
+            removeView(view2);
+        }
+        this.c = view;
+        Rect rect2 = this.b;
+        if (rect != null) {
+            rect2.set(rect);
+        } else {
+            rect2.setEmpty();
+        }
+        if (view != null && view.getParent() != this) {
+            hl.C2(view);
+            addView(view);
+        }
+        requestLayout();
+        invalidate();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        if (this.c != null && this.f) {
+            canvas.drawColor(-16777216);
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        if (this.c == null) {
+            return;
+        }
+        if (!this.f) {
+            Rect rect = this.b;
+            if (!rect.isEmpty()) {
+                this.c.layout(rect.left, rect.top, rect.right, rect.bottom);
+                return;
             }
         }
-        i2 = this.c;
-        i3 = this.e;
-        return i2 + i3;
+        this.c.layout(0, 0, i3 - i, i4 - i2);
+    }
+
+    @Override
+    public final void onMeasure(int r5, int r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ykb.onMeasure(int, int):void");
     }
 }

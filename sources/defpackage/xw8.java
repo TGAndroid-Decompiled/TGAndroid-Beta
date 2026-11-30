@@ -1,20 +1,29 @@
 package defpackage;
+public final class xw8 implements d94, hgc {
+    public final wja a;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-public final class xw8 {
-    public Canvas a;
-    public Bitmap b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
+    public xw8(wja wjaVar) {
+        this.a = wjaVar;
+    }
 
-    public final void a() {
-        this.c = true;
-        if (!this.e) {
-            this.d = true;
-            this.b.recycle();
+    @Override
+    public final void B(int i, float f, float f2, e94 e94Var) {
+        this.a.l();
+    }
+
+    @Override
+    public final Object g(Integer num, Object obj) {
+        Integer num2 = (Integer) obj;
+        wja wjaVar = this.a;
+        wjaVar.i();
+        if (num.intValue() == -1) {
+            wjaVar.h(new yw8(wjaVar, (byte) 1), null);
+            return Boolean.TRUE;
         }
+        return Boolean.FALSE;
+    }
+
+    @Override
+    public final void X(float f, int i) {
     }
 }

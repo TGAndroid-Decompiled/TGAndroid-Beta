@@ -1,5 +1,7 @@
 package defpackage;
-public final class eq9 implements Runnable {
+
+import android.animation.ValueAnimator;
+public final class eq9 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
     public final hq9 b;
 
@@ -9,18 +11,17 @@ public final class eq9 implements Runnable {
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
         hq9 hq9Var = this.b;
         switch (b) {
             case 0:
-                if (hq9Var.W != 0) {
-                    hq9Var.V = true;
-                    return;
-                }
+                hq9Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hq9Var.g();
                 return;
             default:
-                hq9Var.c();
+                hq9Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hq9Var.g();
                 return;
         }
     }

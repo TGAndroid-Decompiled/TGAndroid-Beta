@@ -1,20 +1,79 @@
 package defpackage;
 
 import android.content.Context;
+import android.credentials.CreateCredentialRequest;
+import android.credentials.CredentialManager;
+import android.credentials.CredentialOption;
+import android.credentials.GetCredentialRequest;
+import android.graphics.drawable.Icon;
+import android.os.Build;
+import android.os.Bundle;
 import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
+import android.text.TextUtils;
 import java.util.concurrent.Executor;
-public final class j33 extends z23 {
-    public final Context e;
-    public q23 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final z13 i;
+public final class j33 implements v23 {
+    public final CredentialManager a;
 
     public j33(Context context) {
         context.getClass();
-        this.e = context;
-        this.i = new z13(this, new Handler(Looper.getMainLooper()), (byte) 3);
+        this.a = (CredentialManager) context.getSystemService("credential");
+    }
+
+    @Override
+    public final boolean isAvailableOnDevice() {
+        if (Build.VERSION.SDK_INT >= 34 && this.a != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void onCreateCredential(Context context, l13 l13Var, CancellationSignal cancellationSignal, Executor executor, s23 s23Var) {
+        context.getClass();
+        r23 r23Var = (r23) s23Var;
+        CredentialManager credentialManager = this.a;
+        if (credentialManager == null) {
+            r23Var.a(new f13("Your device doesn't support credential manager", (byte) 3));
+            return;
+        }
+        i33 i33Var = new i33(r23Var, (d23) l13Var, this);
+        credentialManager.getClass();
+        Bundle bundle = l13Var.a;
+        j5 j5Var = l13Var.c;
+        Bundle bundle2 = new Bundle();
+        bundle2.putCharSequence("androidx.credentials.BUNDLE_KEY_USER_ID", j5Var.b);
+        String str = j5Var.c;
+        if (!TextUtils.isEmpty(str)) {
+            bundle2.putCharSequence("androidx.credentials.BUNDLE_KEY_USER_DISPLAY_NAME", str);
+        }
+        bundle2.putParcelable("androidx.credentials.BUNDLE_KEY_CREDENTIAL_TYPE_ICON", Icon.createWithResource(context, 2131230868));
+        bundle.putBundle("androidx.credentials.BUNDLE_KEY_REQUEST_DISPLAY_INFO", bundle2);
+        CreateCredentialRequest.Builder alwaysSendAppInfoToProvider = new CreateCredentialRequest.Builder("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle, l13Var.b).setIsSystemProviderRequired(false).setAlwaysSendAppInfoToProvider(true);
+        alwaysSendAppInfoToProvider.getClass();
+        CreateCredentialRequest build = alwaysSendAppInfoToProvider.build();
+        build.getClass();
+        credentialManager.createCredential(context, build, cancellationSignal, executor, i33Var);
+    }
+
+    @Override
+    public final void onGetCredential(Context context, sw4 sw4Var, CancellationSignal cancellationSignal, Executor executor, s23 s23Var) {
+        executor.getClass();
+        CredentialManager credentialManager = this.a;
+        if (credentialManager == null) {
+            s23Var.a(new pw4("Your device doesn't support credential manager", (byte) 3));
+            return;
+        }
+        i33 i33Var = new i33(s23Var, this);
+        credentialManager.getClass();
+        Bundle l = ls2.l("androidx.credentials.BUNDLE_KEY_PREFER_IDENTITY_DOC_UI", false);
+        l.putBoolean("androidx.credentials.BUNDLE_KEY_PREFER_IMMEDIATELY_AVAILABLE_CREDENTIALS", sw4Var.b);
+        l.putParcelable("androidx.credentials.BUNDLE_KEY_PREFER_UI_BRANDING_COMPONENT_NAME", null);
+        GetCredentialRequest.Builder builder = new GetCredentialRequest.Builder(l);
+        for (u23 u23Var : sw4Var.a) {
+            builder.addCredentialOption(new CredentialOption.Builder(u23Var.a, u23Var.b, u23Var.c).setIsSystemProviderRequired(false).setAllowedProviders(u23Var.d).build());
+        }
+        GetCredentialRequest build = builder.build();
+        build.getClass();
+        credentialManager.getCredential(context, build, cancellationSignal, executor, i33Var);
     }
 }

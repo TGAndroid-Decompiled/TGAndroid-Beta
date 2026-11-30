@@ -1,17 +1,6 @@
 package defpackage;
-public final class mre implements us7 {
-    public static final mre a = new Object();
-
-    static {
-        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)));
-    }
-
+public final class mre extends eed {
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void U() {
     }
 }

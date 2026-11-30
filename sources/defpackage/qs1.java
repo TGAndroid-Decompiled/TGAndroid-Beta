@@ -5,13 +5,13 @@ import android.graphics.Canvas;
 import android.graphics.Path;
 import android.graphics.RectF;
 public final class qs1 extends de0 {
-    public final zra H;
+    public final hta H;
     private Path I;
     public final float[] J;
 
     public qs1(Activity activity) {
         super(activity);
-        this.H = new zra();
+        this.H = new hta();
         this.I = new Path();
         this.J = new float[8];
     }
@@ -21,7 +21,7 @@ public final class qs1 extends de0 {
         super.onDraw(canvas);
         if (this.r) {
             canvas.save();
-            RectF rectF = gl.P;
+            RectF rectF = hl.P;
             rectF.set(0.0f, 0.0f, getWidth(), getHeight());
             int[] iArr = this.a.X0;
             float f = iArr[0];
@@ -40,11 +40,11 @@ public final class qs1 extends de0 {
             this.I.rewind();
             this.I.addRoundRect(rectF, fArr, Path.Direction.CW);
             canvas.clipPath(this.I);
-            int o = en2.o(-1, 82);
-            zra zraVar = this.H;
-            zraVar.i(o);
-            zraVar.setBounds(0, 0, getWidth(), getHeight());
-            zraVar.draw(canvas);
+            int o = fn2.o(-1, 82);
+            hta htaVar = this.H;
+            htaVar.i(o);
+            htaVar.setBounds(0, 0, getWidth(), getHeight());
+            htaVar.draw(canvas);
             canvas.restore();
             invalidate();
         }

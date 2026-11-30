@@ -1,6 +1,13 @@
 package defpackage;
-public interface w0a {
-    void b(b08 b08Var);
+public final class w0a extends lc3 {
+    public final mj3 F;
 
-    void c(kvb kvbVar, p84 p84Var, b9c b9cVar);
+    public w0a(mj3 mj3Var) {
+        this.F = mj3Var;
+    }
+
+    @Override
+    public final void P(ub9 ub9Var) {
+        this.F.invalidate();
+    }
 }

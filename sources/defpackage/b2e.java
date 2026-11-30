@@ -1,17 +1,15 @@
 package defpackage;
-public final class b2e implements us7 {
-    public static final b2e a = new Object();
+public abstract class b2e {
+    public static final u1e a;
+    public static final u1e b;
 
     static {
-        mqb.y(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, new qqd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
+        u1e u1eVar = null;
+        try {
+            u1eVar = (u1e) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        a = u1eVar;
+        b = new Object();
     }
 }

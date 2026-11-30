@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import org.telegram.messenger.camera.CameraController;
-public final class zb1 extends ar9 {
+public final class zb1 extends hs9 {
     public final bc1 G;
 
     public zb1(bc1 bc1Var, Context context) {
@@ -12,7 +12,7 @@ public final class zb1 extends ar9 {
 
     @Override
     public final void c() {
-        gl.r(this.h);
+        hl.r(this.h);
         if (this.c <= 0) {
             a(true);
         } else {

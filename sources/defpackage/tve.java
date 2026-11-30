@@ -1,44 +1,86 @@
 package defpackage;
-public final class tve extends p9e {
-    private static final tve zzb;
-    private int zzd;
-    private nae zze = cie.e;
-    private String zzf = "";
-    private boolean zzg;
 
-    static {
-        tve tveVar = new tve();
-        zzb = tveVar;
-        p9e.k(tve.class, tveVar);
-    }
+import java.lang.reflect.InvocationTargetException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.ServiceConfigurationError;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public abstract class tve {
+    public static final Logger a = Logger.getLogger(sse.class.getName());
+    public static final String b = "com.google.protobuf.BlazeGeneratedExtensionRegistryLiteLoader";
 
-    public static void n(tve tveVar, boolean z) {
-        tveVar.zzd |= 2;
-        tveVar.zzg = z;
-    }
-
-    public static tve o() {
-        return zzb;
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new r7e(zzb);
-                }
-                return new tve();
+    public static yte a() {
+        String str;
+        String str2;
+        ClassLoader classLoader = tve.class.getClassLoader();
+        if (!yte.class.equals(yte.class)) {
+            if (!yte.class.getPackage().equals(tve.class.getPackage())) {
+                wd6.i(yte.class.getName());
+                return null;
             }
-            return new iie(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001b\u0002ဈ\u0000\u0003ဇ\u0001", new Object[]{"zzd", "zze", jve.class, "zzf", "zzg"});
+            str = yte.class.getPackage().getName() + ".BlazeGenerated" + yte.class.getSimpleName() + "Loader";
+        } else {
+            str = b;
         }
-        return (byte) 1;
+        try {
+            try {
+                try {
+                    ls2.t(Class.forName(str, true, classLoader).getConstructor(null).newInstance(null));
+                    throw null;
+                } catch (IllegalAccessException e) {
+                    throw new IllegalStateException(e);
+                } catch (InstantiationException e2) {
+                    throw new IllegalStateException(e2);
+                }
+            } catch (NoSuchMethodException e3) {
+                throw new IllegalStateException(e3);
+            } catch (InvocationTargetException e4) {
+                throw new IllegalStateException(e4);
+            }
+        } catch (ClassNotFoundException unused) {
+            try {
+                ArrayList arrayList = new ArrayList();
+                for (Object obj : Arrays.asList(new tve[0])) {
+                    try {
+                        if (obj == null) {
+                            throw null;
+                        }
+                        throw new ClassCastException();
+                        break;
+                    } catch (ServiceConfigurationError e5) {
+                        Level level = Level.SEVERE;
+                        String simpleName = yte.class.getSimpleName();
+                        if (simpleName.length() != 0) {
+                            str2 = "Unable to load ".concat(simpleName);
+                        } else {
+                            str2 = new String("Unable to load ");
+                        }
+                        a.logp(level, "com.google.protobuf.GeneratedExtensionRegistryLoader", "load", str2, (Throwable) e5);
+                    }
+                }
+                if (arrayList.size() == 1) {
+                    return (yte) arrayList.get(0);
+                }
+                if (arrayList.size() == 0) {
+                    return null;
+                }
+                try {
+                    return (yte) yte.class.getMethod("combine", Collection.class).invoke(null, arrayList);
+                } catch (IllegalAccessException e6) {
+                    qja.k(e6);
+                    return null;
+                } catch (NoSuchMethodException e7) {
+                    qja.k(e7);
+                    return null;
+                } catch (InvocationTargetException e8) {
+                    qja.k(e8);
+                    return null;
+                }
+            } catch (Throwable th) {
+                throw new ServiceConfigurationError(th.getMessage(), th);
+            }
+        }
     }
 }

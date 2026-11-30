@@ -7,18 +7,18 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 public abstract class kv1 extends FrameLayout {
     public final jv1 a;
-    public final vl5 b;
+    public final zm5 b;
     public View c;
     public int d;
     public boolean e;
 
-    public kv1(Context context, vl5 vl5Var, Bundle bundle) {
+    public kv1(Context context, zm5 zm5Var, Bundle bundle) {
         super(context);
         this.e = true;
-        this.b = vl5Var;
+        this.b = zm5Var;
         jv1 jv1Var = new jv1(this, bundle);
         this.a = jv1Var;
-        jv1Var.nb = true;
+        jv1Var.ob = true;
     }
 
     public void a() {
@@ -41,8 +41,8 @@ public abstract class kv1 extends FrameLayout {
             if (yq1Var != null && (i = this.d) != 0) {
                 yq1Var.setPadding(0, i, 0, 0);
             }
-            jv1Var.Ga();
-            addView(this.c, que.c(-1.0f, -1));
+            jv1Var.Fa();
+            addView(this.c, rwe.c(-1.0f, -1));
             if (this.e) {
                 jv1Var.onResume();
             }

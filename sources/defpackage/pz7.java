@@ -1,43 +1,26 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class pz7 {
-    public final Object a;
-    public final Object b;
+import android.content.DialogInterface;
+public final class pz7 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final h08 b;
 
-    public pz7(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+    public pz7(h08 h08Var, byte b) {
+        this.a = b;
+        this.b = h08Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof pz7)) {
-            return false;
+    @Override
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        h08 h08Var = this.b;
+        switch (b) {
+            case 0:
+                h08Var.y0(false);
+                return;
+            default:
+                h08Var.y0(false);
+                return;
         }
-        pz7 pz7Var = (pz7) obj;
-        if (!Objects.equals(pz7Var.a, this.a) || !Objects.equals(pz7Var.b, this.b)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        Object obj = this.a;
-        if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
-        }
-        Object obj2 = this.b;
-        if (obj2 != null) {
-            i = obj2.hashCode();
-        }
-        return hashCode ^ i;
-    }
-
-    public final String toString() {
-        return "Pair{" + this.a + " " + this.b + "}";
     }
 }

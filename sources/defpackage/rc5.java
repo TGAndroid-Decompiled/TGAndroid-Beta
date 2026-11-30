@@ -1,211 +1,62 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.animation.AnimatorSet;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.Point;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-public abstract class rc5 extends FrameLayout implements hqb {
-    public qoa a;
-    public qoa b;
-    public ImageView c;
-    public ImageView d;
-    public byte e;
-    public boolean f;
-    public int h;
-    public byte n;
-    public Paint r;
+import org.telegram.messenger.a;
+public final class rc5 extends FrameLayout {
+    public float a;
+    public float b;
+    public boolean c;
+    public AnimatorSet d;
+    public final qc5 e;
+    public final wm3 f;
+    public final float h;
+    public final tc5 n;
 
-    public final void a(int i, int i2) {
-        qoa qoaVar = this.a;
-        nrb.q(qoaVar);
-        ImageView imageView = this.c;
-        nrb.q(imageView);
-        qoaVar.setTextColor(i2);
-        qoaVar.setTag(null);
-        imageView.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
-        imageView.setTag(null);
-    }
-
-    public final void b(int i, String str, boolean z) {
-        this.a.l(str, false);
-        qoa qoaVar = this.b;
-        qoaVar.l(null, false);
-        ImageView imageView = this.c;
-        imageView.setImageResource(i);
-        imageView.setVisibility(0);
-        qoaVar.setVisibility(8);
-        this.d.setVisibility(8);
-        imageView.setPadding(0, gl.M(7.0f), 0, 0);
-        this.f = z;
-        setWillNotDraw(!z);
-    }
-
-    public qoa getTextView() {
-        return this.a;
-    }
-
-    public ImageView getValueImageView() {
-        return this.d;
-    }
-
-    public qoa getValueTextView() {
-        return this.b;
+    public rc5(tc5 tc5Var, Context context, float f) {
+        super(context);
+        this.n = tc5Var;
+        this.h = f;
+        this.e = new qc5(this);
+        this.f = new wm3((byte) 15);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float M;
-        int i;
-        ImageView imageView = this.c;
-        if (this.f) {
-            float f2 = 20.0f;
-            if (sc6.a0) {
-                M = 0.0f;
-            } else {
-                if (imageView.getVisibility() == 0) {
-                    f = 68.0f;
-                } else {
-                    f = 20.0f;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        Point point = hl.q;
+        int i3 = point.x;
+        tc5 tc5Var = this.n;
+        if (i3 != tc5Var.K || tc5Var.L != point.y) {
+            tc5Var.K = i3;
+            tc5Var.L = point.y;
+            if (tc5Var.M < 0.0f) {
+                SharedPreferences sharedPreferences = a.b.getSharedPreferences("groupcallpipconfig", 0);
+                this.n.M = sharedPreferences.getFloat("relativeX", 1.0f);
+                this.n.N = sharedPreferences.getFloat("relativeY", 0.4f);
+            }
+            tc5 tc5Var2 = tc5.f0;
+            if (tc5Var2 != null) {
+                tc5 tc5Var3 = this.n;
+                float f = tc5Var3.M;
+                float f2 = tc5Var3.N;
+                float f3 = -hl.M(36.0f);
+                tc5Var2.s.x = (int) se4.A(point.x - (2.0f * f3), hl.M(105.0f), f, f3);
+                tc5Var2.s.y = (int) ((point.y - hl.M(105.0f)) * f2);
+                tc5Var2.i();
+                rc5 rc5Var = tc5Var2.a;
+                if (rc5Var.getParent() != null) {
+                    tc5Var2.n.updateViewLayout(rc5Var, tc5Var2.s);
                 }
-                M = gl.M(f);
             }
-            float f3 = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (sc6.a0) {
-                if (imageView.getVisibility() == 0) {
-                    f2 = 68.0f;
-                }
-                i = gl.M(f2);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f3, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, this.r);
         }
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        CharSequence text = this.a.getText();
-        if (!TextUtils.isEmpty(text)) {
-            CharSequence text2 = this.b.getText();
-            if (!TextUtils.isEmpty(text2)) {
-                accessibilityNodeInfo.setText(((Object) text) + ": " + ((Object) text2));
-                return;
-            }
-            accessibilityNodeInfo.setText(text);
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        float f;
-        int M;
-        int measuredWidth;
-        int measuredWidth2;
-        float f2;
-        byte b = this.n;
-        byte b2 = this.e;
-        qoa qoaVar = this.a;
-        ImageView imageView = this.d;
-        ImageView imageView2 = this.c;
-        int i6 = i4 - i2;
-        int i7 = i3 - i;
-        qoa qoaVar2 = this.b;
-        int textHeight = (i6 - qoaVar2.getTextHeight()) / 2;
-        if (sc6.a0) {
-            i5 = gl.M(b2);
-        } else {
-            i5 = 0;
-        }
-        qoaVar2.layout(i5, textHeight, qoaVar2.getMeasuredWidth() + i5, qoaVar2.getMeasuredHeight() + textHeight);
-        int textHeight2 = (i6 - qoaVar.getTextHeight()) / 2;
-        if (sc6.a0) {
-            int measuredWidth3 = getMeasuredWidth() - qoaVar.getMeasuredWidth();
-            if (imageView2.getVisibility() == 0) {
-                f2 = this.h;
-            } else {
-                f2 = b2;
-            }
-            M = measuredWidth3 - gl.M(f2);
-        } else {
-            if (imageView2.getVisibility() == 0) {
-                f = this.h;
-            } else {
-                f = b2;
-            }
-            M = gl.M(f);
-        }
-        qoaVar.layout(M, textHeight2, qoaVar.getMeasuredWidth() + M, qoaVar.getMeasuredHeight() + textHeight2);
-        if (imageView2.getVisibility() == 0) {
-            int M2 = gl.M(5.0f);
-            if (!sc6.a0) {
-                measuredWidth2 = gl.M(b);
-            } else {
-                measuredWidth2 = (i7 - imageView2.getMeasuredWidth()) - gl.M(b);
-            }
-            imageView2.layout(measuredWidth2, M2, imageView2.getMeasuredWidth() + measuredWidth2, imageView2.getMeasuredHeight() + M2);
-        }
-        if (imageView.getVisibility() == 0) {
-            int measuredHeight = (i6 - imageView.getMeasuredHeight()) / 2;
-            if (sc6.a0) {
-                measuredWidth = gl.M(23.0f);
-            } else {
-                measuredWidth = (i7 - imageView.getMeasuredWidth()) - gl.M(23.0f);
-            }
-            imageView.layout(measuredWidth, measuredHeight, imageView.getMeasuredWidth() + measuredWidth, imageView.getMeasuredHeight() + measuredHeight);
-        }
-    }
-
-    @Override
-    public void onMeasure(int i, int i2) {
-        ImageView imageView = this.d;
-        int size = View.MeasureSpec.getSize(i);
-        int M = gl.M(48.0f);
-        qoa qoaVar = this.b;
-        byte b = this.e;
-        qoaVar.measure(km8.f(b, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(gl.M(20.0f), 1073741824));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec((size - gl.M(b + 71)) - qoaVar.getTextWidth(), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(gl.M(20.0f), 1073741824));
-        ImageView imageView2 = this.c;
-        if (imageView2.getVisibility() == 0) {
-            imageView2.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE));
-        }
-        if (imageView.getVisibility() == 0) {
-            imageView.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE));
-        }
-        setMeasuredDimension(size, gl.M(50.0f) + (this.f ? 1 : 0));
-    }
-
-    public void setOffsetFromImage(int i) {
-        this.h = i;
-    }
-
-    public void setTextColor(int i) {
-        qoa qoaVar = this.a;
-        nrb.q(qoaVar);
-        qoaVar.setTextColor(i);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.r.setColor(pqb.w0(null, pqb.Xg, false));
-            invalidate();
-        } catch (Exception e) {
-            yc4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final boolean onTouchEvent(android.view.MotionEvent r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rc5.onTouchEvent(android.view.MotionEvent):boolean");
     }
 }

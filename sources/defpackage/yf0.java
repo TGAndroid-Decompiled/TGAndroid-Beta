@@ -3,7 +3,7 @@ package defpackage;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.ProfileActivity;
-public final class yf0 implements yec {
+public final class yf0 implements fgc {
     public final byte a;
     public final Object b;
 
@@ -22,15 +22,15 @@ public final class yf0 implements yec {
             case 1:
                 return Boolean.valueOf(((EditTextBoldCursor) obj).w());
             case 2:
-                return ((xo5) obj).getCloseIntoObject();
+                return ((bq5) obj).getCloseIntoObject();
             case 3:
-                return Boolean.valueOf(((hu3) obj).w());
+                return Boolean.valueOf(((lu3) obj).w());
             case 4:
                 return ((ProfileActivity) obj).getSimpleMenuOverlay();
             case 5:
-                return ((ot9) obj).K;
+                return ((vu9) obj).K;
             default:
-                return ((kxa) obj).j();
+                return ((sya) obj).j();
         }
     }
 }

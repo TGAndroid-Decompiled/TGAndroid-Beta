@@ -1,57 +1,37 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class d6b extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final f6b c;
+import android.net.Uri;
+import j$.util.Objects;
+public final class d6b {
+    public final int a;
+    public final long b;
+    public final Uri c;
+    public final sq5 d;
+    public final sq5 e;
 
-    public d6b(f6b f6bVar, boolean z, byte b) {
-        this.a = b;
-        this.c = f6bVar;
-        this.b = z;
+    public d6b(int i, long j, Uri uri, yc9 yc9Var, yc9 yc9Var2) {
+        this.a = i;
+        this.b = j;
+        this.c = uri;
+        this.d = sq5.q(yc9Var);
+        this.e = sq5.q(yc9Var2);
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        f6b f6bVar = this.c;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    f6bVar.h.setVisibility(4);
-                    return;
-                }
-                return;
-            default:
-                if (!z) {
-                    f6bVar.y.setVisibility(4);
-                    return;
-                }
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof d6b)) {
+            return false;
+        }
+        d6b d6bVar = (d6b) obj;
+        if (this.a == d6bVar.a && this.b == d6bVar.b && Objects.equals(this.c, d6bVar.c) && Objects.equals(this.d, d6bVar.d) && Objects.equals(this.e, d6bVar.e)) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        byte b = this.a;
-        f6b f6bVar = this.c;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                if (z) {
-                    f6bVar.h.setVisibility(0);
-                    return;
-                }
-                return;
-            default:
-                if (z) {
-                    f6bVar.y.setVisibility(0);
-                    return;
-                }
-                return;
-        }
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), Long.valueOf(this.b), this.c, this.d, this.e);
     }
 }

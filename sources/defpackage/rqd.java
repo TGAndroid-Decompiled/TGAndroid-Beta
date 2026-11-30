@@ -1,8 +1,17 @@
 package defpackage;
-public interface rqd {
-    public static final int D = 0;
+public final class rqd implements cu7 {
+    public static final rqd a = new Object();
 
     static {
-        eqd.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", rre.PURCHASES_UPDATED_ACTION, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", rre.LOCAL_PURCHASES_UPDATED_ACTION, "com.android.vending.billing.ALTERNATIVE_BILLING", rre.ALTERNATIVE_BILLING_ACTION}, null);
+        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

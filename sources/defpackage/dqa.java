@@ -1,65 +1,36 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class dqa implements Iterator {
-    public int a = -1;
-    public boolean b;
-    public Iterator c;
-    public final bqa d;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class dqa implements qt5 {
+    public final jm7 a = new jm7();
+    public final pdd b = new pdd((byte) 7);
+    public final d39 c = new d39(new vjb(2, null), (byte) 7);
 
-    public dqa(bqa bqaVar) {
-        this.d = bqaVar;
-    }
-
-    public final Iterator a() {
-        Iterator it = this.c;
-        if (it == null) {
-            Iterator it2 = this.d.b.entrySet().iterator();
-            this.c = it2;
-            return it2;
-        }
-        return it;
+    public dqa(String str) {
     }
 
     @Override
-    public final boolean hasNext() {
-        int i = this.a + 1;
-        bqa bqaVar = this.d;
-        if (i < bqaVar.a.size() || (!bqaVar.b.isEmpty() && a().hasNext())) {
-            return true;
-        }
-        return false;
+    public final Object a(z83 z83Var) {
+        return new Integer(((AtomicInteger) this.b.b).incrementAndGet());
     }
 
     @Override
-    public final Object next() {
-        this.b = true;
-        int i = this.a + 1;
-        this.a = i;
-        bqa bqaVar = this.d;
-        if (i < bqaVar.a.size()) {
-            return (Map.Entry) bqaVar.a.get(this.a);
-        }
-        return (Map.Entry) a().next();
+    public final Object b(kx2 kx2Var) {
+        return new Integer(((AtomicInteger) this.b.b).get());
     }
 
     @Override
-    public final void remove() {
-        if (this.b) {
-            this.b = false;
-            int i = bqa.f;
-            bqa bqaVar = this.d;
-            bqaVar.c();
-            if (this.a < bqaVar.a.size()) {
-                int i2 = this.a;
-                this.a = i2 - 1;
-                bqaVar.i(i2);
-                return;
-            }
-            a().remove();
-            return;
-        }
-        wtb.i("remove() was called before next()");
+    public final java.lang.Object c(defpackage.ws4 r7, defpackage.kx2 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dqa.c(ws4, kx2):java.lang.Object");
+    }
+
+    @Override
+    public final on4 d() {
+        return this.c;
+    }
+
+    @Override
+    public final java.lang.Object e(defpackage.kt4 r6, defpackage.kx2 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dqa.e(kt4, kx2):java.lang.Object");
     }
 }

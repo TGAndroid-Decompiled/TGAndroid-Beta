@@ -1,31 +1,23 @@
 package defpackage;
 
-import android.database.ContentObserver;
-import org.telegram.messenger.Utilities;
-public final class sv2 extends ContentObserver {
-    public final jc a;
-    public final uv2 b;
-
-    public sv2(uv2 uv2Var) {
-        super(null);
-        this.b = uv2Var;
-        this.a = new jc((byte) 26);
-    }
-
+import java.text.CollationKey;
+import java.text.Collator;
+public final class sv2 extends Collator {
     @Override
-    public final boolean deliverSelfNotifications() {
-        return false;
-    }
-
-    @Override
-    public final void onChange(boolean z) {
-        super.onChange(z);
-        synchronized (this.b.f) {
-            if (this.b.d) {
-                return;
-            }
-            Utilities.e.a(this.a);
-            Utilities.e.d(this.a, 500L);
+    public final int compare(String str, String str2) {
+        if (str != null && str2 != null) {
+            return str.compareTo(str2);
         }
+        return 0;
+    }
+
+    @Override
+    public final CollationKey getCollationKey(String str) {
+        return null;
+    }
+
+    @Override
+    public final int hashCode() {
+        return 0;
     }
 }

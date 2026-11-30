@@ -1,70 +1,78 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-public final class bp2 extends FrameLayout {
-    public final lm a;
-    public float b;
-    private final Path c;
-    public final gp2 d;
+import android.text.SpannableStringBuilder;
+import org.telegram.ui.ActionBar.a;
+public final class bp2 extends fp2 {
+    public final de0 h;
+    public final rb0 n;
+    public final hp2 r;
 
-    public bp2(gp2 gp2Var, Context context) {
-        super(context);
-        this.d = gp2Var;
-        this.a = new lm(250L, this, t43.h);
-        this.c = new Path();
+    public bp2(hp2 hp2Var, Context context) {
+        super(hp2Var, context);
+        this.r = hp2Var;
+        odc odcVar = new odc(context, hp2Var.a, 0, false, new vo2(hp2Var, (byte) 4), new wo2(hp2Var, (byte) 3), new wo2(hp2Var, (byte) 4), hp2Var.J0);
+        this.d = odcVar;
+        odcVar.u1();
+        odc odcVar2 = this.d;
+        odcVar2.g3.r = false;
+        odcVar2.setClipToPadding(false);
+        this.d.setPadding(0, 0, 0, hl.M(60.0f) + hl.n);
+        hl.C2(this.b);
+        this.c.addView(hp2Var.z1, rwe.g());
+        this.c.addView(this.d, rwe.g());
+        this.c.addView(hp2Var.B1, rwe.g());
+        a aVar = new a(context, hp2Var.J0);
+        this.a = aVar;
+        aVar.setOccupyStatusBar(false);
+        vsb.l(this.a, 5, xrb.G6, hp2Var.J0);
+        vsb.l(this.a, 3, xrb.z8, hp2Var.J0);
+        this.a.setBackButtonImage(2131231246);
+        vsb.l(this.a, 1, xrb.y8, hp2Var.J0);
+        this.a.setTitle(ig3.l(hp2Var.p1));
+        this.a.getTitleTextView().setTranslationX(-hl.M(18.0f));
+        this.a.setActionBarMenuOnItemClick(new ug2(this, (byte) 5));
+        rb0 rb0Var = new rb0(hp2Var.p1);
+        this.n = rb0Var;
+        de0 de0Var = new de0(getContext());
+        this.h = de0Var;
+        de0Var.setRoundRadius(hl.M(9.0f));
+        de0Var.g(hp2Var.p1, rb0Var);
+        this.a.addView(de0Var, rwe.b(27.33f, 27.33f, 83, 14.33f, 0.0f, 0.0f, 14.33f));
+        this.c.addView(this.a, rwe.e(-1, 56, 48));
+        this.c.addView(hp2Var.x1, rwe.d(-1, 40.0f, 48, 11.0f, 0.0f, 11.0f, 0.0f));
+        r6 t = this.a.t();
+        t.setGlassMode(true);
+        t.setTranslationX(-hl.M(7.0f));
+        t.a(3, 2131232505);
+        if (gd2.N(hp2Var.p1)) {
+            t.a(2, 2131232123);
+        }
+        d51 d51Var = new d51(hp2Var.J0, getContext(), true);
+        d51Var.f();
+        if (gd2.w(27, hp2Var.p1)) {
+            gn2 gn2Var = new gn2(2131231083, 0);
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("+ ");
+            spannableStringBuilder.append((CharSequence) xd6.M0(2131751946, null));
+            spannableStringBuilder.setSpan(gn2Var, 0, 1, 33);
+            d51Var.setText(spannableStringBuilder);
+        } else {
+            d51Var.setText(xd6.M0(2131747550, null));
+        }
+        hp2Var.r1 = d51Var;
+        d51Var.setOnClickListener(new t81(this, (byte) 20));
+        this.c.addView(d51Var, rwe.f(48.0f, -1, 80, hl.M(12.0f), 0, hl.M(12.0f), hl.M(12.0f) + hl.n));
+        a();
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        gp2 gp2Var = this.d;
-        View[] viewPages = gp2Var.n1.getViewPages();
-        float f = 0.0f;
-        this.b = 0.0f;
-        for (View view : viewPages) {
-            if (view != null) {
-                ep2 ep2Var = (ep2) view;
-                this.b = (ep2Var.b() * Utilities.i(1.0f - Math.abs(ep2Var.getTranslationX() / ep2Var.getMeasuredWidth()), 1.0f, 0.0f)) + this.b;
-                if (ep2Var.getVisibility() == 0) {
-                    ep2Var.c();
-                }
-            }
-        }
-        if (this.b <= gl.m) {
-            f = 1.0f;
-        }
-        float e = this.a.e(false, f);
-        float max = (Math.max(gl.m, this.b) - (gl.m * e)) - (gl.M(10.0f) * Math.max(gp2Var.l1.e, gp2Var.m1.e));
-        this.b = max;
-        RectF rectF = gl.P;
-        rectF.set(gp2Var.u0, max, getWidth() - gp2Var.u0, gl.M(8.0f) + getHeight());
-        float V1 = gl.V1(e, gl.M(14.0f), 0);
-        canvas.drawRoundRect(rectF, V1, V1, gp2Var.J1);
-        canvas.save();
-        this.c.rewind();
-        this.c.addRoundRect(rectF, V1, V1, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    public final float b() {
+        return ope.a(this.r.l1.e) * super.b();
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.b) {
-            this.d.dismiss();
-            return true;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
+    public final void c() {
+        super.c();
+        this.r.x1.setTranslationY(Math.max(hl.M(8.0f) + hl.m, b() + hl.M(4.0f)));
     }
 }

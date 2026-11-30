@@ -1,84 +1,43 @@
 package defpackage;
+public final class akf extends aof {
+    private static final akf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private iof zzg;
+    private iof zzh;
+    private int zzi;
 
-import java.util.List;
-import java.util.concurrent.AbstractExecutorService;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.RunnableFuture;
-import java.util.concurrent.TimeUnit;
-public class akf extends AbstractExecutorService implements AutoCloseable, ExecutorService {
-    public final ExecutorService a;
+    static {
+        akf akfVar = new akf();
+        zzb = akfVar;
+        aof.e(akf.class, akfVar);
+    }
 
-    public akf(ExecutorService executorService) {
-        executorService.getClass();
-        this.a = executorService;
+    public akf() {
+        wpf wpfVar = wpf.d;
+        this.zzg = wpfVar;
+        this.zzh = wpfVar;
     }
 
     @Override
-    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
-        return this.a.awaitTermination(j, timeUnit);
-    }
-
-    @Override
-    public void close() {
-        a3.i(this);
-    }
-
-    @Override
-    public final void execute(Runnable runnable) {
-        this.a.execute(runnable);
-    }
-
-    @Override
-    public final boolean isShutdown() {
-        return this.a.isShutdown();
-    }
-
-    @Override
-    public final boolean isTerminated() {
-        return this.a.isTerminated();
-    }
-
-    @Override
-    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
-        return new rkf(Executors.callable(runnable, obj));
-    }
-
-    @Override
-    public final void shutdown() {
-        this.a.shutdown();
-    }
-
-    @Override
-    public final List shutdownNow() {
-        return this.a.shutdownNow();
-    }
-
-    @Override
-    public final Future submit(Runnable runnable) {
-        return (a96) super.submit(runnable);
-    }
-
-    public final String toString() {
-        String obj = super.toString();
-        String valueOf = String.valueOf(this.a);
-        return obj + "[" + valueOf + "]";
-    }
-
-    @Override
-    public final Future submit(Runnable runnable, Object obj) {
-        return (a96) super.submit(runnable, obj);
-    }
-
-    @Override
-    public final Future submit(Callable callable) {
-        return (a96) super.submit(callable);
-    }
-
-    @Override
-    public final RunnableFuture newTaskFor(Callable callable) {
-        return new rkf(callable);
+    public final Object h(int i, aof aofVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new znf(zzb);
+                }
+                return new akf();
+            }
+            return new xpf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0002\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003\u001b\u0004\u001b\u0005᠌\u0002", new Object[]{"zzd", "zze", ak2.y, "zzf", sh5.y, "zzg", nff.class, "zzh", nff.class, "zzi", ak2.r});
+        }
+        return (byte) 1;
     }
 }

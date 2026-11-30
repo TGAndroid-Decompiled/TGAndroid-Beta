@@ -1,5 +1,5 @@
 package defpackage;
-public final class ti0 implements xs7 {
+public final class ti0 implements fu7 {
     public final byte a;
     public final bj0 b;
 
@@ -9,7 +9,7 @@ public final class ti0 implements xs7 {
     }
 
     @Override
-    public final void S0(Object obj) {
+    public final void d1(Object obj) {
         byte b = this.a;
         String str = null;
         bj0 bj0Var = this.b;
@@ -19,12 +19,12 @@ public final class ti0 implements xs7 {
                 if (gj0Var != null) {
                     bj0Var.W(gj0Var);
                     mj0 mj0Var = bj0Var.m0;
-                    al7 al7Var = mj0Var.p;
-                    if (al7Var == null) {
-                        al7Var = new al7();
-                        mj0Var.p = al7Var;
+                    cm7 cm7Var = mj0Var.p;
+                    if (cm7Var == null) {
+                        cm7Var = new cm7();
+                        mj0Var.p = cm7Var;
                     }
-                    mj0.f(al7Var, null);
+                    mj0.f(cm7Var, null);
                     return;
                 }
                 return;

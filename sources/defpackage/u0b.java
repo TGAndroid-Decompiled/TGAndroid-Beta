@@ -1,32 +1,26 @@
 package defpackage;
+
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 public final class u0b implements Runnable {
     public final byte a;
-    public final Runnable b;
-    public final Runnable c;
+    public final Object b;
+    public final Object c;
 
-    public u0b(Runnable runnable, Runnable runnable2, byte b) {
-        this.a = b;
-        this.b = runnable;
-        this.c = runnable2;
+    public u0b(TLObject tLObject, TLRPC.Document document) {
+        this.a = (byte) 7;
+        this.c = tLObject;
+        this.b = document;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        Runnable runnable2 = this.b;
-        switch (b) {
-            case 0:
-                runnable2.run();
-                runnable.run();
-                return;
-            default:
-                xpb.b(runnable2);
-                if (runnable != null) {
-                    gl.d3(runnable);
-                    return;
-                }
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u0b.run():void");
+    }
+
+    public u0b(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 }

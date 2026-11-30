@@ -1,24 +1,10 @@
 package defpackage;
-public final class r25 implements Runnable {
-    public final byte a;
-    public final v25 b;
+public final class r25 {
+    public final km2 a;
+    public final yt2 b;
 
-    public r25(v25 v25Var, byte b) {
-        this.a = b;
-        this.b = v25Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        v25 v25Var = this.b;
-        switch (b) {
-            case 0:
-                w25.d(v25Var);
-                return;
-            default:
-                w25.d(v25Var);
-                return;
-        }
+    public r25(km2 km2Var, yt2 yt2Var) {
+        this.a = km2Var;
+        this.b = yt2Var;
     }
 }

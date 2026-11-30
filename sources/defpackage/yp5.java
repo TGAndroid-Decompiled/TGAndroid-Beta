@@ -1,80 +1,134 @@
 package defpackage;
 
-import j$.util.Collection;
-import java.util.Arrays;
-public abstract class yp5 extends ip5 implements Collection, java.util.Collection {
-    public static final int d = 0;
-    public transient rb9 b;
-    public transient aq5 c;
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class yp5 implements q12 {
+    public final cq5 a;
+
+    public yp5(cq5 cq5Var) {
+        this.a = cq5Var;
+    }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof yp5) {
-                yp5 yp5Var = (yp5) obj;
-                xb9 xb9Var = (xb9) this;
-                if (xb9Var.size() == yp5Var.size() && o().size() == yp5Var.o().size()) {
-                    for (qs7 qs7Var : yp5Var.o()) {
-                        if (xb9Var.e.b(qs7Var.a) != qs7Var.a()) {
-                            return false;
-                        }
-                    }
-                    return true;
+    public final void H0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        s12 s12Var;
+        cq5 cq5Var = this.a;
+        e eVar = cq5Var.a;
+        if (eVar != null && eVar.getParentActivity() != null && (s12Var = cq5Var.c) != null) {
+            if (i != 8 && i != 7) {
+                s12Var.I(i);
+                if (i == 0) {
+                    cq5Var.l();
+                    return;
                 }
-                return false;
+                return;
             }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final op5 h() {
-        rb9 rb9Var = this.b;
-        if (rb9Var == null) {
-            op5 h = super.h();
-            this.b = (rb9) h;
-            return h;
-        }
-        return rb9Var;
-    }
-
-    @Override
-    public final int hashCode() {
-        return o1f.c(o());
-    }
-
-    @Override
-    public final int i(int i, Object[] objArr) {
-        mcc n = o().n();
-        while (n.hasNext()) {
-            qs7 qs7Var = (qs7) n.next();
-            Arrays.fill(objArr, i, qs7Var.a() + i, qs7Var.a);
-            i += qs7Var.a();
-        }
-        return i;
-    }
-
-    @Override
-    public final mcc iterator() {
-        return new vp5(o().n());
-    }
-
-    public final aq5 o() {
-        aq5 aq5Var = this.c;
-        if (aq5Var == null) {
-            if (isEmpty()) {
-                aq5Var = yb9.s;
-            } else {
-                aq5Var = new xp5(this, (byte) 0);
+            HashMap<Object, Object> selectedPhotos = s12Var.d2.getSelectedPhotos();
+            ArrayList<Object> selectedPhotosOrder = cq5Var.c.d2.getSelectedPhotosOrder();
+            ArrayList arrayList = new ArrayList();
+            boolean z5 = false;
+            for (int i4 = 0; i4 < selectedPhotosOrder.size(); i4++) {
+                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
+                ?? obj2 = new Object();
+                arrayList.add(obj2);
+                String str = null;
+                if (obj instanceof uq6) {
+                    uq6 uq6Var = (uq6) obj;
+                    String str2 = uq6Var.h;
+                    if (str2 != null) {
+                        obj2.c = str2;
+                    } else {
+                        obj2.c = uq6Var.I;
+                    }
+                    obj2.e = uq6Var.c;
+                    obj2.f = uq6Var.g;
+                    obj2.k = uq6Var.s;
+                    obj2.p = uq6Var.d();
+                    obj2.o = uq6Var.b;
+                    obj2.z = uq6Var.m;
+                    obj2.q = true;
+                    CharSequence charSequence = uq6Var.a;
+                    if (charSequence != null) {
+                        str = charSequence.toString();
+                    }
+                    obj2.d = str;
+                    obj2.i = uq6Var.n;
+                    obj2.j = uq6Var.r;
+                    obj2.h = uq6Var.x;
+                    TLRPC.VideoSize videoSize = uq6Var.S;
+                    obj2.v = videoSize;
+                    z5 = videoSize instanceof TLRPC.TL_videoSizeEmojiMarkup;
+                } else if (obj instanceof yq6) {
+                    yq6 yq6Var = (yq6) obj;
+                    String str3 = yq6Var.h;
+                    if (str3 != null) {
+                        obj2.c = str3;
+                    } else {
+                        obj2.l = yq6Var;
+                    }
+                    obj2.e = yq6Var.c;
+                    obj2.f = yq6Var.g;
+                    obj2.k = yq6Var.s;
+                    CharSequence charSequence2 = yq6Var.I;
+                    if (charSequence2 != null) {
+                        str = charSequence2.toString();
+                    }
+                    obj2.d = str;
+                    obj2.i = yq6Var.n;
+                    obj2.j = yq6Var.r;
+                    obj2.h = yq6Var.x;
+                    TLRPC.BotInlineResult botInlineResult = yq6Var.N;
+                    if (botInlineResult != null && yq6Var.H) {
+                        obj2.m = botInlineResult;
+                        obj2.n = yq6Var.O;
+                    }
+                    System.currentTimeMillis();
+                }
             }
-            this.c = aq5Var;
+            cq5Var.e(arrayList, z5);
+            if (i != 8) {
+                cq5Var.c.a(true);
+            }
         }
-        return aq5Var;
     }
 
     @Override
-    public final String toString() {
-        return o().toString();
+    public final boolean J() {
+        return false;
+    }
+
+    @Override
+    public final boolean O0() {
+        return false;
+    }
+
+    @Override
+    public final void b1(vq0 vq0Var) {
+        vq0Var.run();
+    }
+
+    @Override
+    public final void f0() {
+        this.a.q();
+    }
+
+    @Override
+    public final void m0() {
+        hl.u1(this.a.a.getFragmentView().findFocus());
+    }
+
+    @Override
+    public final void E0(TLRPC.User user) {
+    }
+
+    @Override
+    public final void v0(Object obj) {
+    }
+
+    @Override
+    public final void z0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

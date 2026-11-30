@@ -1,15 +1,31 @@
 package defpackage;
-public final class ax8 implements ed {
-    public final fx8 a;
-    public final String b;
+public final class ax8 implements Runnable {
+    public final byte a;
+    public final px8 b;
+    public final int c;
 
-    public ax8(fx8 fx8Var, String str) {
-        this.a = fx8Var;
-        this.b = str;
+    public ax8(px8 px8Var, int i, byte b) {
+        this.a = b;
+        this.b = px8Var;
+        this.c = i;
     }
 
     @Override
-    public final void w(hd hdVar, int i) {
-        this.a.k0(this.b);
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        px8 px8Var = this.b;
+        switch (b) {
+            case 0:
+                px8Var.f.scrollBy(0, i);
+                return;
+            default:
+                wa waVar = px8Var.f;
+                if (waVar != null) {
+                    waVar.setSpanCount(i);
+                    return;
+                }
+                return;
+        }
     }
 }

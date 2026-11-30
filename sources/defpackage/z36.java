@@ -1,37 +1,74 @@
 package defpackage;
-public abstract class z36 {
-    public static final int[] a;
 
-    static {
-        int[] iArr = new int[a46.values().length];
-        try {
-            iArr[a46.ON_CREATE.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+import android.os.Bundle;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class z36 implements te7 {
+    public final qi5 a;
+    public final String b;
+    public final e c;
+    public final long d;
+    public final Integer e;
+    public final Bundle f;
+    public final LaunchActivity h;
+
+    public z36(LaunchActivity launchActivity, qi5 qi5Var, String str, e eVar, long j, Integer num, Bundle bundle) {
+        this.h = launchActivity;
+        this.a = qi5Var;
+        this.b = str;
+        this.c = eVar;
+        this.d = j;
+        this.e = num;
+        this.f = bundle;
+    }
+
+    @Override
+    public final void a() {
+        LaunchActivity launchActivity = this.h;
+        if (!launchActivity.isFinishing()) {
+            jj.r0((e) b00.g(1, launchActivity.e0), null, xd6.M0(2131748821, null), null);
         }
         try {
-            iArr[a46.ON_STOP.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
+            this.a.run();
+        } catch (Exception e) {
+            ed4.g(e, true);
         }
+    }
+
+    @Override
+    public final void l(boolean z) {
         try {
-            iArr[a46.ON_START.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
+            this.a.run();
+        } catch (Exception e) {
+            ed4.g(e, true);
         }
-        try {
-            iArr[a46.ON_PAUSE.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
+        LaunchActivity launchActivity = this.h;
+        if (!launchActivity.isFinishing()) {
+            String str = this.b;
+            long j = this.d;
+            e eVar = this.c;
+            if (str == null || !(eVar instanceof cv1) || ((cv1) eVar).a() != j) {
+                if (eVar instanceof cv1) {
+                    cv1 cv1Var = (cv1) eVar;
+                    if (cv1Var.a() == j && this.e == null) {
+                        hl.B3(5.0f, cv1Var.A0, null);
+                        yw0.APP_ERROR.a();
+                        pr1 pr1Var = cv1Var.a0;
+                        for (int i = 0; i < pr1Var.getChildCount(); i++) {
+                            hl.B3(5.0f, pr1Var.getChildAt(i), null);
+                        }
+                        a actionBar = cv1Var.getActionBar();
+                        for (int i2 = 0; i2 < actionBar.getChildCount(); i2++) {
+                            hl.B3(5.0f, actionBar.getChildAt(i2), null);
+                        }
+                    }
+                }
+                eVar = new cv1(this.f);
+                ((ActionBarLayout) launchActivity.N()).S(eVar);
+            }
+            hl.e3(new lc7(this, this.b, this.d, eVar, (byte) 13), 150L);
         }
-        try {
-            iArr[a46.ON_RESUME.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            iArr[a46.ON_DESTROY.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            iArr[a46.ON_ANY.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        a = iArr;
     }
 }

@@ -1,50 +1,57 @@
 package defpackage;
-
-import android.os.Parcel;
-public final class aff extends s6d {
-    public final zl5 Z(ws7 ws7Var, String str, int i) {
-        Parcel R = R();
-        aod.b(R, ws7Var);
-        R.writeString(str);
-        R.writeInt(i);
-        Parcel P = P(R, 2);
-        zl5 T = ws7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
-    }
-
-    public final zl5 a0(ws7 ws7Var, String str, int i) {
-        Parcel R = R();
-        aod.b(R, ws7Var);
-        R.writeString(str);
-        R.writeInt(i);
-        Parcel P = P(R, 4);
-        zl5 T = ws7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
-    }
-
-    public final zl5 b0(ws7 ws7Var, String str, boolean z, long j) {
-        Parcel R = R();
-        aod.b(R, ws7Var);
-        R.writeString(str);
-        R.writeInt(z ? 1 : 0);
-        R.writeLong(j);
-        Parcel P = P(R, 7);
-        zl5 T = ws7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
-    }
-
-    public final zl5 c0(ws7 ws7Var, String str, int i, ws7 ws7Var2) {
-        Parcel R = R();
-        aod.b(R, ws7Var);
-        R.writeString(str);
-        R.writeInt(i);
-        aod.b(R, ws7Var2);
-        Parcel P = P(R, 8);
-        zl5 T = ws7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+public abstract class aff {
+    public static String a(cnf cnfVar) {
+        StringBuilder sb = new StringBuilder(cnfVar.j());
+        for (int i = 0; i < cnfVar.j(); i++) {
+            byte h = cnfVar.h(i);
+            if (h != 34) {
+                if (h != 39) {
+                    if (h != 92) {
+                        switch (h) {
+                            case 7:
+                                sb.append("\\a");
+                                continue;
+                            case 8:
+                                sb.append("\\b");
+                                continue;
+                            case 9:
+                                sb.append("\\t");
+                                continue;
+                            case 10:
+                                sb.append("\\n");
+                                continue;
+                            case 11:
+                                sb.append("\\v");
+                                continue;
+                            case 12:
+                                sb.append("\\f");
+                                continue;
+                            case 13:
+                                sb.append("\\r");
+                                continue;
+                            default:
+                                if (h >= 32 && h <= 126) {
+                                    sb.append((char) h);
+                                    continue;
+                                } else {
+                                    sb.append('\\');
+                                    sb.append((char) (((h >>> 6) & 3) + 48));
+                                    sb.append((char) (((h >>> 3) & 7) + 48));
+                                    sb.append((char) ((h & 7) + 48));
+                                    break;
+                                }
+                                break;
+                        }
+                    } else {
+                        sb.append("\\\\");
+                    }
+                } else {
+                    sb.append("\\'");
+                }
+            } else {
+                sb.append("\\\"");
+            }
+        }
+        return sb.toString();
     }
 }

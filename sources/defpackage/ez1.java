@@ -14,9 +14,9 @@ import android.view.View;
 import android.view.animation.OvershootInterpolator;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public abstract class ez1 extends View implements fv5 {
-    public final gn E;
-    public final lm F;
+public abstract class ez1 extends View implements iw5 {
+    public final hn E;
+    public final mm F;
     public final Paint G;
     public boolean H;
     public boolean I;
@@ -28,37 +28,37 @@ public abstract class ez1 extends View implements fv5 {
     public final Paint O;
     public float P;
     public float Q;
-    public final fn2[] R;
-    public final lm S;
+    public final gn2[] R;
+    public final mm S;
     public final w41 T;
     public boolean U;
-    public final g94 V;
+    public final i94 V;
     public boolean W;
     public boolean a;
     public float a0;
-    public final lm b;
-    public final lm b0;
-    public final kqb c;
-    public final lm c0;
+    public final mm b;
+    public final mm b0;
+    public final trb c;
+    public final mm c0;
     public int d;
     private final Path d0;
     public Drawable e;
     public final Paint e0;
     public Drawable f;
-    public final gn f0;
+    public final hn f0;
     public float g0;
     public Drawable h;
-    public cc h0;
+    public dc h0;
     public final RectF i0;
     public ChatActivityEnterView j0;
     public float k0;
     public float l0;
     public float m0;
-    public final tl n;
+    public final ul n;
     public int n0;
     public int o0;
     public boolean p0;
-    public final lm q0;
+    public final mm q0;
     public float r;
     public Drawable r0;
     public float s;
@@ -73,54 +73,54 @@ public abstract class ez1 extends View implements fv5 {
     public boolean y;
     public final RectF y0;
 
-    public ez1(int i, kqb kqbVar, Context context, boolean z) {
+    public ez1(int i, trb trbVar, Context context, boolean z) {
         super(context);
-        t43 t43Var = t43.h;
-        this.b = new lm(this, 0L, 260L, t43Var);
-        this.F = new lm(this, 0L, 320L, t43Var);
+        v43 v43Var = v43.h;
+        this.b = new mm(this, 0L, 260L, v43Var);
+        this.F = new mm(this, 0L, 320L, v43Var);
         this.G = new Paint(1);
         this.L = -1;
         this.M = -1;
         this.O = new Paint(1);
-        this.R = new fn2[1];
-        this.S = new lm(this, 0L, 420L, t43Var);
+        this.R = new gn2[1];
+        this.S = new mm(this, 0L, 420L, v43Var);
         this.T = new w41(this);
-        this.V = new g94();
-        this.b0 = new lm(this, 0L, 420L, t43Var);
-        this.c0 = new lm(this, 0L, 500L, t43Var);
+        this.V = new i94();
+        this.b0 = new mm(this, 0L, 420L, v43Var);
+        this.c0 = new mm(this, 0L, 500L, v43Var);
         this.d0 = new Path();
         Paint paint = new Paint(1);
         this.e0 = paint;
-        gn gnVar = new gn(true, true, true);
-        this.f0 = gnVar;
+        hn hnVar = new hn(true, true, true);
+        this.f0 = hnVar;
         this.g0 = 1.0f;
         this.i0 = new RectF();
-        this.q0 = new lm(1.0f, this, 0L, 320L, t43Var);
+        this.q0 = new mm(1.0f, this, 0L, 320L, v43Var);
         this.y0 = new RectF();
         this.d = i;
-        this.c = kqbVar;
+        this.c = trbVar;
         this.H = z;
-        gn gnVar2 = new gn(false, false, false);
-        this.E = gnVar2;
-        gnVar2.w(gl.M(15.0f));
-        gnVar2.x(gl.o());
-        gnVar2.u(-1);
-        gnVar2.b = 3;
-        gnVar2.setCallback(this);
-        gnVar2.N = gl.q.x;
+        hn hnVar2 = new hn(false, false, false);
+        this.E = hnVar2;
+        hnVar2.w(hl.M(15.0f));
+        hnVar2.x(hl.o());
+        hnVar2.u(-1);
+        hnVar2.b = 3;
+        hnVar2.setCallback(this);
+        hnVar2.N = hl.q.x;
         this.e = b00.e(context, i);
         this.f = b00.e(context, i);
         this.h = b00.e(context, i);
-        this.n = new tl(gl.M(14.0f), this);
+        this.n = new ul(hl.M(14.0f), this);
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(gl.M(2.0f));
+        paint.setStrokeWidth(hl.M(2.0f));
         paint.setStrokeJoin(Paint.Join.ROUND);
         paint.setStrokeCap(Paint.Cap.ROUND);
-        gnVar.setCallback(this);
-        gnVar.u(-1);
-        gnVar.w(gl.M(12.0f));
-        gnVar.x(gl.o());
-        gnVar.b = 17;
+        hnVar.setCallback(this);
+        hnVar.u(-1);
+        hnVar.w(hl.M(12.0f));
+        hnVar.x(hl.o());
+        hnVar.b = 17;
     }
 
     public final void a() {
@@ -155,13 +155,13 @@ public abstract class ez1 extends View implements fv5 {
             super.draw(canvas);
             return;
         }
-        canvas.saveLayerAlpha(-gl.M(6.0f), -gl.M(6.0f), getWidth(), getHeight(), 255, 31);
+        canvas.saveLayerAlpha(-hl.M(6.0f), -hl.M(6.0f), getWidth(), getHeight(), 255, 31);
         super.draw(canvas);
         RectF rectF = this.y0;
-        float M = gl.M(18.0f) / 2.0f;
-        float M2 = (rectF.left + M) - gl.M(6.0f);
-        float M3 = (rectF.top + M) - gl.M(6.0f);
-        canvas.drawCircle(M2, M3, gl.M(2.0f) + M, pqb.Gm);
+        float M = hl.M(18.0f) / 2.0f;
+        float M2 = (rectF.left + M) - hl.M(6.0f);
+        float M3 = (rectF.top + M) - hl.M(6.0f);
+        canvas.drawCircle(M2, M3, hl.M(2.0f) + M, xrb.Gm);
         canvas.drawCircle(M2, M3, M, this.G);
         if (this.J == null) {
             Drawable mutate = getContext().getResources().getDrawable(2131231983).mutate();
@@ -176,15 +176,15 @@ public abstract class ez1 extends View implements fv5 {
             this.K = i2;
             drawable.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
         }
-        this.J.setBounds((int) (M2 - gl.M(8.0f)), (int) (M3 - gl.M(8.0f)), (int) (M2 + gl.M(8.0f)), (int) (M3 + gl.M(8.0f)));
+        this.J.setBounds((int) (M2 - hl.M(8.0f)), (int) (M3 - hl.M(8.0f)), (int) (M2 + hl.M(8.0f)), (int) (M3 + hl.M(8.0f)));
         this.J.draw(canvas);
         canvas.restore();
     }
 
     @Override
     public final void e(RectF rectF) {
-        float measuredWidth = (getMeasuredWidth() - gl.M(4.0f)) - this.P;
-        float measuredHeight = (getMeasuredHeight() - gl.M(4.0f)) - this.Q;
+        float measuredWidth = (getMeasuredWidth() - hl.M(4.0f)) - this.P;
+        float measuredHeight = (getMeasuredHeight() - hl.M(4.0f)) - this.Q;
         rectF.set(measuredWidth - getCircleWidth(), measuredHeight - getCircleHeight(), measuredWidth, measuredHeight);
     }
 
@@ -204,13 +204,13 @@ public abstract class ez1 extends View implements fv5 {
             float f5 = this.S.c;
             float f6 = this.F.c;
             if (this.t0) {
-                S1 = gl.S1(getMeasuredWidth() - (getMeasuredHeight() / 2.0f), getMeasuredWidth() - gl.M(4.0f), f5) - this.P;
+                S1 = hl.S1(getMeasuredWidth() - (getMeasuredHeight() / 2.0f), getMeasuredWidth() - hl.M(4.0f), f5) - this.P;
                 V1 = getCircleHeight() * f5;
-                S12 = ((getMeasuredHeight() - this.Q) - gl.M(4.0f)) - (V1 / 2.0f);
+                S12 = ((getMeasuredHeight() - this.Q) - hl.M(4.0f)) - (V1 / 2.0f);
             } else {
-                S1 = gl.S1(gl.S1(getMeasuredWidth() - (getMeasuredHeight() / 2.0f), getMeasuredWidth() - gl.M(4.0f), f5) - this.P, getMeasuredWidth() - gl.M(9.0f), f6);
-                S12 = gl.S1(((getMeasuredHeight() - this.Q) - gl.M(4.0f)) - (getCircleHeight() / 2.0f), getMeasuredHeight() - gl.M(24.0f), f6);
-                V1 = gl.V1(f6, getCircleHeight(), gl.M(32.0f)) * f5;
+                S1 = hl.S1(hl.S1(getMeasuredWidth() - (getMeasuredHeight() / 2.0f), getMeasuredWidth() - hl.M(4.0f), f5) - this.P, getMeasuredWidth() - hl.M(9.0f), f6);
+                S12 = hl.S1(((getMeasuredHeight() - this.Q) - hl.M(4.0f)) - (getCircleHeight() / 2.0f), getMeasuredHeight() - hl.M(24.0f), f6);
+                V1 = hl.V1(f6, getCircleHeight(), hl.M(32.0f)) * f5;
             }
             float circleWidth = getCircleWidth();
             if (this.H) {
@@ -218,21 +218,21 @@ public abstract class ez1 extends View implements fv5 {
             } else {
                 f2 = 22.0f;
             }
-            float S13 = gl.S1(circleWidth, this.E.c() + gl.M(f2), f6) * f5;
+            float S13 = hl.S1(circleWidth, this.E.c() + hl.M(f2), f6) * f5;
             if (f5 > 0.0f && S13 > 0.0f && V1 > 0.0f) {
-                RectF rectF = gl.P;
+                RectF rectF = hl.P;
                 float f7 = V1 / 2.0f;
                 rectF.set(S1 - S13, S12 - f7, S1, f7 + S12);
-                rectF.inset(-gl.M(4.0f), -gl.M(4.0f));
-                float min = (Math.min(S13, V1) / 2.0f) + gl.M(4.0f);
+                rectF.inset(-hl.M(4.0f), -hl.M(4.0f));
+                float min = (Math.min(S13, V1) / 2.0f) + hl.M(4.0f);
                 canvas.drawRoundRect(rectF, min, min, paint);
             }
-            gn gnVar = this.f0;
-            float i2 = (1.0f - f6) * gnVar.i();
+            hn hnVar = this.f0;
+            float i2 = (1.0f - f6) * hnVar.i();
             if (i2 > 0.0f) {
-                float max = Math.max(gnVar.c() + gl.M(9.0f), gl.M(18.0f));
+                float max = Math.max(hnVar.c() + hl.M(9.0f), hl.M(18.0f));
                 if (this.t0) {
-                    f3 = S1 - gl.M(50.0f);
+                    f3 = S1 - hl.M(50.0f);
                     f4 = (max / 2.0f) + (S12 - (getCircleHeight() / 2.0f));
                 } else {
                     float f8 = max / 2.0f;
@@ -241,7 +241,7 @@ public abstract class ez1 extends View implements fv5 {
                     f3 = measuredWidth;
                     f4 = measuredHeight;
                 }
-                canvas.drawCircle(f3, f4, ((max / 2.0f) + gl.M(2.0f)) * i2 * this.g0, paint);
+                canvas.drawCircle(f3, f4, ((max / 2.0f) + hl.M(2.0f)) * i2 * this.g0, paint);
             }
         }
         draw(canvas);
@@ -263,7 +263,7 @@ public abstract class ez1 extends View implements fv5 {
         if (i >= 0) {
             return i;
         }
-        return getMeasuredHeight() - gl.M(8.0f);
+        return getMeasuredHeight() - hl.M(8.0f);
     }
 
     public int getCircleWidth() {
@@ -271,11 +271,11 @@ public abstract class ez1 extends View implements fv5 {
         if (i >= 0) {
             return i;
         }
-        return getMeasuredHeight() - gl.M(8.0f);
+        return getMeasuredHeight() - hl.M(8.0f);
     }
 
     public int getFillColor() {
-        return pqb.v0(pqb.Pe, this.c);
+        return xrb.v0(xrb.Pe, this.c);
     }
 
     public final void h(boolean z) {
@@ -288,13 +288,13 @@ public abstract class ez1 extends View implements fv5 {
         if (!this.W && z) {
             this.c0.e(true, 0.0f);
         }
-        lm lmVar = this.b0;
-        if (z && lmVar.c >= 1.0f) {
+        mm mmVar = this.b0;
+        if (z && mmVar.c >= 1.0f) {
             j = 650;
         } else {
             j = 0;
         }
-        lmVar.f = (int) j;
+        mmVar.f = (int) j;
         this.W = z;
         if (!z) {
             f = 1.0f;
@@ -311,11 +311,11 @@ public abstract class ez1 extends View implements fv5 {
         this.x = i;
         int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
         boolean z2 = false;
-        gn gnVar = this.E;
+        hn hnVar = this.E;
         if (i2 > 0) {
-            gnVar.t(b2b.Y0(false, "⭐️".concat(sc6.E(j * Math.max(1, i), ',')), this.R), z, true);
+            hnVar.t(h3b.Y0(false, "⭐️".concat(xd6.E(j * Math.max(1, i), ',')), this.R), z, true);
         } else {
-            gnVar.t("", z, true);
+            hnVar.t("", z, true);
         }
         if (!z) {
             if (this.w > 0) {
@@ -334,14 +334,14 @@ public abstract class ez1 extends View implements fv5 {
     public final void k() {
         int v0;
         boolean z = this.H;
-        kqb kqbVar = this.c;
+        trb trbVar = this.c;
         if (z) {
             v0 = -1;
         } else {
-            v0 = pqb.v0(pqb.Pe, kqbVar);
+            v0 = xrb.v0(xrb.Pe, trbVar);
         }
-        int v02 = pqb.v0(pqb.Nl, kqbVar);
-        int v03 = pqb.v0(pqb.Tf, kqbVar);
+        int v02 = xrb.v0(xrb.Nl, trbVar);
+        int v03 = xrb.v0(xrb.Tf, trbVar);
         if (v0 != this.u0 || v02 != this.v0 || v03 != this.w0) {
             this.u0 = v0;
             this.v0 = v02;
@@ -355,11 +355,11 @@ public abstract class ez1 extends View implements fv5 {
         boolean z2 = this.H;
         Paint paint = this.G;
         if (z2) {
-            paint.setColor(pqb.v0(pqb.Pe, kqbVar));
+            paint.setColor(xrb.v0(xrb.Pe, trbVar));
         } else if (j()) {
             paint.setColor(getFillColor());
         } else {
-            paint.setColor(en2.o(-1, 75));
+            paint.setColor(fn2.o(-1, 75));
         }
     }
 
@@ -381,13 +381,13 @@ public abstract class ez1 extends View implements fv5 {
             f3 = 1.0f;
         }
         float circleWidth = this.P + getCircleWidth() + this.P;
-        int M = gl.M(18.0f);
+        int M = hl.M(18.0f);
         if (this.H) {
             f2 = 20.0f;
         } else {
             f2 = 22.0f;
         }
-        return (int) gl.S1(circleWidth, gl.M(f2) + M + this.E.d, f3 * f);
+        return (int) hl.S1(circleWidth, hl.M(f2) + M + this.E.d, f3 * f);
     }
 
     @Override
@@ -402,8 +402,8 @@ public abstract class ez1 extends View implements fv5 {
 
     public void setBlurredBackgroundDrawable(jl0 jl0Var) {
         this.s0 = jl0Var;
-        jl0Var.s(gl.M(22.0f));
-        this.s0.r(gl.M(4.0f));
+        jl0Var.s(hl.M(22.0f));
+        this.s0.r(hl.M(4.0f));
     }
 
     public void setCircleSize(int i) {
@@ -412,14 +412,14 @@ public abstract class ez1 extends View implements fv5 {
     }
 
     public void setEffect(long j) {
-        uv3 uv3Var;
-        TLRPC.TL_availableEffect Z0 = ce7.s1(pdc.t0).Z0(j);
+        xv3 xv3Var;
+        TLRPC.TL_availableEffect Z0 = ef7.s1(wec.t0).Z0(j);
         if (Z0 != null) {
-            uv3Var = yv3.g(Z0.emoticon);
+            xv3Var = bw3.g(Z0.emoticon);
         } else {
-            uv3Var = null;
+            xv3Var = null;
         }
-        setEmoji(uv3Var);
+        setEmoji(xv3Var);
     }
 
     public void setEmoji(Drawable drawable) {
@@ -473,7 +473,7 @@ public abstract class ez1 extends View implements fv5 {
 
     @Override
     public void setScrimHidden(boolean z) {
-        me4.a(this, z);
+        se4.a(this, z);
     }
 
     public void setScrimViewBackgroundColor(int i) {

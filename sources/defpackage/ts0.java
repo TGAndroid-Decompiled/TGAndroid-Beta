@@ -17,8 +17,8 @@ public final class ts0 implements View.OnFocusChangeListener {
 
     @Override
     public final void onFocusChange(View view, boolean z) {
-        h87 h87Var;
-        s6a s6aVar;
+        j97 j97Var;
+        z7a z7aVar;
         byte b = this.a;
         float f = 0.0f;
         Object obj = this.b;
@@ -38,160 +38,160 @@ public final class ts0 implements View.OnFocusChangeListener {
                 ws0Var2.b(f, f, true);
                 return;
             case 2:
-                EditTextBoldCursor editTextBoldCursor = ((zm2) obj).c;
+                EditTextBoldCursor editTextBoldCursor = ((an2) obj).c;
                 if (!z && TextUtils.isEmpty(editTextBoldCursor.getText())) {
                     editTextBoldCursor.setText("0");
                     return;
                 }
                 return;
             case 3:
-                EditTextBoldCursor editTextBoldCursor2 = ((an2) obj).d;
+                EditTextBoldCursor editTextBoldCursor2 = ((bn2) obj).d;
                 if (!z && TextUtils.isEmpty(editTextBoldCursor2.getText())) {
                     editTextBoldCursor2.setText("0");
                     return;
                 }
                 return;
             case 4:
-                w82 w82Var = (w82) obj;
+                x82 x82Var = (x82) obj;
                 if (z) {
-                    w82Var.K(true);
-                    Runnable runnable = w82Var.h2;
+                    x82Var.K(true);
+                    Runnable runnable = x82Var.h2;
                     if (runnable != null) {
                         runnable.run();
                         return;
                     }
                     return;
                 }
-                w82Var.J();
+                x82Var.J();
                 return;
             case 5:
-                dk3 dk3Var = (dk3) obj;
+                gk3 gk3Var = (gk3) obj;
                 if (z) {
-                    dk3Var.Z.b(true);
+                    gk3Var.Z.b(true);
                     return;
                 }
                 return;
             case 6:
-                vi6 vi6Var = ((ig6) obj).a0;
+                ak6 ak6Var = ((nh6) obj).a0;
                 if (z) {
-                    vi6Var.c.setEditText((EditText) view);
-                    vi6Var.c.setDispatchBackWhenEmpty(true);
+                    ak6Var.c.setEditText((EditText) view);
+                    ak6Var.c.setDispatchBackWhenEmpty(true);
                     return;
                 }
                 return;
             case 7:
-                hw7 hw7Var = (hw7) obj;
+                nx7 nx7Var = (nx7) obj;
                 if (z) {
                     f = 1.0f;
                 }
-                hw7Var.b(f, f, true);
+                nx7Var.b(f, f, true);
                 return;
             case 8:
-                hw7 hw7Var2 = ((qg6) obj).y;
+                nx7 nx7Var2 = ((vh6) obj).y;
                 if (z) {
                     f = 1.0f;
                 }
-                hw7Var2.b(f, f, true);
+                nx7Var2.b(f, f, true);
                 return;
             case 9:
-                hw7 hw7Var3 = ((xg6) obj).b;
+                nx7 nx7Var3 = ((ci6) obj).b;
                 if (z) {
                     f = 1.0f;
                 }
-                hw7Var3.b(f, f, true);
+                nx7Var3.b(f, f, true);
                 return;
             case 10:
-                vi6 vi6Var2 = ((ah6) obj).E;
+                ak6 ak6Var2 = ((fi6) obj).E;
                 if (z) {
-                    vi6Var2.c.setEditText((EditText) view);
-                    vi6Var2.c.setDispatchBackWhenEmpty(true);
+                    ak6Var2.c.setEditText((EditText) view);
+                    ak6Var2.c.setDispatchBackWhenEmpty(true);
                     return;
                 }
                 return;
             case 11:
-                hw7 hw7Var4 = ((kh6) obj).a;
+                nx7 nx7Var4 = ((pi6) obj).a;
                 if (z) {
                     f = 1.0f;
                 }
-                hw7Var4.b(f, f, true);
+                nx7Var4.b(f, f, true);
                 return;
             case 12:
-                vi6 vi6Var3 = ((yh6) obj).v0;
+                ak6 ak6Var3 = ((dj6) obj).v0;
                 if (z) {
-                    vi6Var3.c.setEditText((EditText) view);
-                    vi6Var3.c.setDispatchBackWhenEmpty(true);
+                    ak6Var3.c.setEditText((EditText) view);
+                    ak6Var3.c.setDispatchBackWhenEmpty(true);
                     return;
                 }
                 return;
             case 13:
-                hw7 hw7Var5 = ((ui6) obj).e;
+                nx7 nx7Var5 = ((zj6) obj).e;
                 if (z) {
                     f = 1.0f;
                 }
-                hw7Var5.b(f, f, true);
+                nx7Var5.b(f, f, true);
                 return;
             case 14:
-                ((h87) obj).o1.c(z, !TextUtils.isEmpty(h87Var.p1.getText()));
+                ((j97) obj).o1.c(z, !TextUtils.isEmpty(j97Var.p1.getText()));
                 return;
             case 15:
-                zn7 zn7Var = (zn7) obj;
-                if (z && zn7Var.y != null) {
-                    zn7Var.O0(true);
-                    zn7Var.y.setCloseButtonVisible(true);
-                    if (!zn7Var.y.r.isFocused()) {
-                        zn7Var.y.r.requestFocus();
+                ep7 ep7Var = (ep7) obj;
+                if (z && ep7Var.y != null) {
+                    ep7Var.Y0(true);
+                    ep7Var.y.setCloseButtonVisible(true);
+                    if (!ep7Var.y.r.isFocused()) {
+                        ep7Var.y.r.requestFocus();
                     }
-                    gl.F3(zn7Var.y.r);
+                    hl.F3(ep7Var.y.r);
                     return;
                 }
                 return;
             case 16:
-                hw7 hw7Var6 = ((PasscodeActivity) obj).f;
+                nx7 nx7Var6 = ((PasscodeActivity) obj).f;
                 if (z) {
                     f = 1.0f;
                 }
-                hw7Var6.b(f, f, true);
+                nx7Var6.b(f, f, true);
                 return;
             case 17:
-                ((so9) obj).o(z);
+                ((aq9) obj).o(z);
                 return;
             case 18:
-                ((s6a) obj).l1.c(z, !TextUtils.isEmpty(s6aVar.m1.getText()));
+                ((z7a) obj).l1.c(z, !TextUtils.isEmpty(z7aVar.m1.getText()));
                 return;
             case 19:
-                xnb xnbVar = ((ntb) obj).d;
+                fpb fpbVar = ((vub) obj).d;
                 if (z) {
-                    xnbVar.setText(gl.T2(sc6.M0(2131743829, null)));
+                    fpbVar.setText(hl.T2(xd6.M0(2131743829, null)));
                     return;
                 } else {
-                    xnbVar.setText(gl.T2(sc6.M0(2131743830, null)));
+                    fpbVar.setText(hl.T2(xd6.M0(2131743830, null)));
                     return;
                 }
             case 20:
-                hw7 hw7Var7 = ((TwoStepVerificationActivity) obj).w;
+                nx7 nx7Var7 = ((TwoStepVerificationActivity) obj).w;
                 if (z) {
                     f = 1.0f;
                 }
-                hw7Var7.b(f, f, true);
+                nx7Var7.b(f, f, true);
                 return;
             default:
-                uxc uxcVar = (uxc) obj;
+                mzc mzcVar = (mzc) obj;
                 if (z) {
-                    uxcVar.setError(false);
-                    uxcVar.e();
-                    String lowerCase = uxcVar.a.getText().toString().trim().toLowerCase();
+                    mzcVar.setError(false);
+                    mzcVar.e();
+                    String lowerCase = mzcVar.a.getText().toString().trim().toLowerCase();
                     if (lowerCase.isEmpty()) {
-                        uxcVar.a();
+                        mzcVar.a();
                     } else {
-                        uxcVar.f(lowerCase);
+                        mzcVar.f(lowerCase);
                     }
                 } else {
-                    uxcVar.a();
-                    if (!uxcVar.w && !uxcVar.b()) {
-                        uxcVar.setError(true);
+                    mzcVar.a();
+                    if (!mzcVar.w && !mzcVar.b()) {
+                        mzcVar.setError(true);
                     }
                 }
-                uxcVar.d();
+                mzcVar.d();
                 return;
         }
     }

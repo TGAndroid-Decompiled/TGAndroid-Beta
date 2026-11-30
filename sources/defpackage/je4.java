@@ -1,165 +1,159 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.util.SparseArray;
-import android.util.SparseIntArray;
+import android.net.Uri;
+import j$.util.concurrent.ConcurrentHashMap;
+import j$.util.concurrent.ConcurrentMap$EL;
+import java.io.File;
 import java.io.RandomAccessFile;
+import java.io.UnsupportedEncodingException;
+import java.net.URLEncoder;
 import java.util.ArrayList;
-import java.util.Set;
+import java.util.Collections;
+import java.util.Map;
+import java.util.concurrent.CountDownLatch;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-public final class je4 {
-    public byte[] A;
-    public final boolean B;
-    public int C;
-    public boolean D;
-    public boolean E;
-    public String F;
-    public long G;
-    public int H;
-    public RandomAccessFile I;
-    public boolean J;
-    public int K;
-    public SharedPreferences L;
-    public final int M;
-    public int N;
-    public long O;
-    public boolean P;
-    public long S;
-    public volatile boolean T;
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public int d;
-    public int e;
-    public boolean i;
-    public ArrayList j;
-    public int k;
-    public final String l;
-    public byte m;
-    public byte[] n;
-    public qc4 o;
-    public int r;
-    public long s;
-    public long t;
-    public int u;
-    public long v;
-    public long w;
+import org.telegram.tgnet.TLRPC;
+public final class je4 implements t73, kc4 {
+    public static final ConcurrentHashMap I = new ConcurrentHashMap();
+    public static final ConcurrentHashMap J = new ConcurrentHashMap();
+    public boolean E = true;
+    public final ArrayList F = new ArrayList(1);
+    public int G;
+    public z73 H;
+    public jc4 a;
+    public Uri b;
+    public long c;
+    public long d;
+    public long e;
+    public boolean f;
+    public long h;
+    public CountDownLatch n;
+    public RandomAccessFile r;
+    public TLRPC.TL_document s;
+    public Object w;
     public int x;
-    public byte[] y;
-    public byte[] z;
-    public byte f = 4;
-    public final int[] g = new int[8];
-    public int h = 65536;
-    public final SparseIntArray p = new SparseIntArray();
-    public final ArrayList q = new ArrayList();
-    public final SparseArray Q = new SparseArray();
-    public final boolean[] R = {false, false};
+    public File y;
 
-    public je4(int i, int i2, long j, String str, boolean z) {
-        boolean z2;
-        this.a = i;
-        this.l = str;
-        this.B = z;
-        this.G = j;
-        this.M = i2;
-        if (j != 0 && !z) {
-            z2 = true;
-        } else {
-            z2 = false;
+    public static Uri k(int i, Object obj, TLRPC.Document document) {
+        String s = zc4.s(null, document);
+        zc4.H(i);
+        File J2 = zc4.J(document);
+        if (J2 != null && J2.exists()) {
+            return Uri.fromFile(J2);
         }
-        this.P = z2;
-    }
-
-    public final void a() {
-        if (this.P) {
-            boolean z = this.D;
-            long j = this.t;
-            int i = this.h;
-            if (z) {
-                long j2 = i;
-                this.u = ((int) ((((j - j2) + j2) - 1) / j2)) + 1;
-                return;
-            }
-            long j3 = i;
-            this.u = ((int) ((((j - 1024) + j3) - 1) / j3)) + 1;
-            return;
-        }
-        long j4 = this.t;
-        long j5 = this.h;
-        this.u = (int) (((j4 + j5) - 1) / j5);
-    }
-
-    public final void b() {
-        SharedPreferences sharedPreferences = this.L;
-        if (sharedPreferences == null) {
-            sharedPreferences = a.b.getSharedPreferences("uploadinfo", 0);
-            this.L = sharedPreferences;
-        }
-        SharedPreferences.Editor edit = sharedPreferences.edit();
-        SharedPreferences.Editor remove = edit.remove(this.F + "_time");
-        SharedPreferences.Editor remove2 = remove.remove(this.F + "_size");
-        SharedPreferences.Editor remove3 = remove2.remove(this.F + "_uploaded");
-        SharedPreferences.Editor remove4 = remove3.remove(this.F + "_id");
-        SharedPreferences.Editor remove5 = remove4.remove(this.F + "_iv");
-        SharedPreferences.Editor remove6 = remove5.remove(this.F + "_key");
-        remove6.remove(this.F + "_ivc").commit();
         try {
-            RandomAccessFile randomAccessFile = this.I;
-            if (randomAccessFile != null) {
+            StringBuilder sb = new StringBuilder("?account=");
+            sb.append(i);
+            sb.append("&id=");
+            sb.append(document.id);
+            sb.append("&hash=");
+            sb.append(document.access_hash);
+            sb.append("&dc=");
+            sb.append(document.dc_id);
+            sb.append("&size=");
+            sb.append(document.size);
+            sb.append("&mime=");
+            sb.append(URLEncoder.encode(document.mime_type, "UTF-8"));
+            sb.append("&rid=");
+            sb.append(zc4.H(i).G(obj));
+            sb.append("&name=");
+            sb.append(URLEncoder.encode(zc4.C(document), "UTF-8"));
+            sb.append("&reference=");
+            byte[] bArr = document.file_reference;
+            if (bArr == null) {
+                bArr = new byte[0];
+            }
+            sb.append(Utilities.f(bArr));
+            String sb2 = sb.toString();
+            return Uri.parse("tg://" + s + sb2);
+        } catch (UnsupportedEncodingException e) {
+            ed4.g(e, true);
+            return null;
+        }
+    }
+
+    @Override
+    public final void a() {
+        CountDownLatch countDownLatch = this.n;
+        this.n = null;
+        if (countDownLatch != null) {
+            countDownLatch.countDown();
+        }
+    }
+
+    @Override
+    public final void addTransferListener(t6c t6cVar) {
+        t6cVar.getClass();
+        ArrayList arrayList = this.F;
+        if (!arrayList.contains(t6cVar)) {
+            arrayList.add(t6cVar);
+            this.G++;
+        }
+    }
+
+    @Override
+    public final void close() {
+        ed4.d("FileStreamLoadOperation " + this.s.id + " close me=" + this);
+        jc4 jc4Var = this.a;
+        if (jc4Var != null) {
+            Utilities.d.c(new ac4(jc4Var, this, (byte) 1));
+        }
+        RandomAccessFile randomAccessFile = this.r;
+        if (randomAccessFile != null) {
+            try {
                 randomAccessFile.close();
-                this.I = null;
+            } catch (Exception e) {
+                ed4.g(e, true);
             }
-        } catch (Exception e) {
-            yc4.g(e, true);
+            this.r = null;
         }
-        String str = this.l;
-        if (str == null) {
-            Set set = t60.a;
-        } else {
-            t60.a.remove(str);
-        }
-    }
-
-    public final void c() {
-        if (this.m != 0) {
-            return;
-        }
-        this.m = (byte) 1;
-        String str = this.l;
-        if (str == null) {
-            Set set = t60.a;
-        } else {
-            t60.a.add(str);
-        }
-        Utilities.d.c(new fe4(this, (byte) 0));
-    }
-
-    public final void d() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.je4.d():void");
-    }
-
-    public final void e() {
-        int i;
-        while (this.m == 1 && (i = this.K) < this.e) {
-            d();
-            if (this.K == i) {
-                return;
+        this.b = null;
+        I.remove(Long.valueOf(this.s.id));
+        if (this.f) {
+            this.f = false;
+            z73 z73Var = this.H;
+            String str = egc.a;
+            for (int i = 0; i < this.G; i++) {
+                ((xa3) ((t6c) this.F.get(i))).g(z73Var, this.E);
             }
+            this.H = null;
+        }
+        CountDownLatch countDownLatch = this.n;
+        if (countDownLatch != null) {
+            countDownLatch.countDown();
+            this.n = null;
         }
     }
 
-    public final void f() {
-        SharedPreferences.Editor edit = this.L.edit();
-        edit.putInt(b00.k(new StringBuilder(), this.F, "_time"), this.H);
-        edit.putLong(b00.k(new StringBuilder(), this.F, "_size"), this.t);
-        edit.putLong(b00.k(new StringBuilder(), this.F, "_id"), this.s);
-        edit.remove(this.F + "_uploaded");
-        if (this.B) {
-            edit.putString(b00.k(new StringBuilder(), this.F, "_iv"), Utilities.f(this.z));
-            edit.putString(b00.k(new StringBuilder(), this.F, "_ivc"), Utilities.f(this.A));
-            edit.putString(b00.k(new StringBuilder(), this.F, "_key"), Utilities.f(this.y));
+    public final void f(int r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.je4.f(int):void");
+    }
+
+    @Override
+    public final Map getResponseHeaders() {
+        return Collections.EMPTY_MAP;
+    }
+
+    @Override
+    public final Uri getUri() {
+        return this.b;
+    }
+
+    public final int j() {
+        Integer num = (Integer) ConcurrentMap$EL.getOrDefault(J, Long.valueOf(this.s.id), null);
+        if (num != null) {
+            return num.intValue();
         }
-        edit.commit();
+        return 3;
+    }
+
+    @Override
+    public final long open(defpackage.z73 r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.je4.open(z73):long");
+    }
+
+    @Override
+    public final int read(byte[] r27, int r28, int r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.je4.read(byte[], int, int):int");
     }
 }

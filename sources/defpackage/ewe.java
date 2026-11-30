@@ -1,52 +1,24 @@
 package defpackage;
-public abstract class ewe {
-    public static Integer a(String str) {
-        if (str != null) {
-            switch (str.hashCode()) {
-                case -1118317585:
-                    if (str.equals("REPEAT_ALL_AND_SHUFFLE")) {
-                        return 3;
-                    }
-                    return null;
-                case -962896020:
-                    if (str.equals("REPEAT_SINGLE")) {
-                        return 2;
-                    }
-                    return null;
-                case 1645938909:
-                    if (str.equals("REPEAT_ALL")) {
-                        return 1;
-                    }
-                    return null;
-                case 1645952171:
-                    if (str.equals("REPEAT_OFF")) {
-                        return 0;
-                    }
-                    return null;
-                default:
-                    return null;
-            }
-        }
-        return null;
-    }
 
-    public static String b(Integer num) {
-        if (num != null) {
-            int intValue = num.intValue();
-            if (intValue != 0) {
-                if (intValue != 1) {
-                    if (intValue != 2) {
-                        if (intValue != 3) {
-                            return null;
-                        }
-                        return "REPEAT_ALL_AND_SHUFFLE";
-                    }
-                    return "REPEAT_SINGLE";
-                }
-                return "REPEAT_ALL";
-            }
-            return "REPEAT_OFF";
-        }
-        return null;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ewe extends c4 {
+    public static final Parcelable.Creator<ewe> CREATOR = new xqe((byte) 17);
+    public Bundle a;
+    public l94[] b;
+    public int c;
+    public it2 d;
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.b(parcel, 1, this.a);
+        u2f.o(parcel, 2, this.b, i);
+        int i2 = this.c;
+        u2f.q(parcel, 3, 4);
+        parcel.writeInt(i2);
+        u2f.k(parcel, 4, this.d, i);
+        u2f.s(parcel, r);
     }
 }

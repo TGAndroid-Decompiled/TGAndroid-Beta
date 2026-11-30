@@ -1,12 +1,19 @@
 package defpackage;
-public final class t9d {
-    public final lad a;
-    public final int b;
-    public final e15 c;
 
-    public t9d(lad ladVar, int i, e15 e15Var) {
-        this.a = ladVar;
-        this.b = i;
-        this.c = e15Var;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class t9d extends z8d {
+    @Override
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i == 2) {
+            Parcelable.Creator creator = Bundle.CREATOR;
+            e9d.b(parcel);
+            b((Bundle) e9d.a(parcel));
+            return true;
+        }
+        return false;
     }
+
+    public abstract void b(Bundle bundle);
 }

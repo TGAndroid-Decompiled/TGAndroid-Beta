@@ -1,13 +1,10 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class l7c {
-    public z7b a;
-    public String e;
-    public int g;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public int f = 80;
-    public int h = -1;
+import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class l7c extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (hl.q.y * 0.33f), View.MeasureSpec.getSize(i2)), 1073741824));
+    }
 }

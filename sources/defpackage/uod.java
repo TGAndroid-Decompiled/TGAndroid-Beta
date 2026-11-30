@@ -1,10 +1,36 @@
 package defpackage;
-public final class uod {
-    public final y0e a;
-    public final z54 b;
 
-    public uod(y0e y0eVar, z54 z54Var) {
-        this.a = y0eVar;
-        this.b = z54Var;
+import java.io.Serializable;
+import java.util.Comparator;
+public final class uod extends qud implements Serializable {
+    public final Comparator a;
+
+    public uod(Comparator comparator) {
+        comparator.getClass();
+        this.a = comparator;
+    }
+
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj, obj2);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof uod) {
+            return this.a.equals(((uod) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

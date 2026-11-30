@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class gf5 {
+public final class gf5 {
+    public int[] a;
+    public float[] b;
 }

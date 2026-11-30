@@ -1,32 +1,39 @@
 package defpackage;
 
 import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.SuccessContinuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.Arrays;
-public final class udd implements SuccessContinuation, cpe, OnFailureListener {
-    public static final udd a = new Object();
+public abstract class udd {
+    public Boolean a;
+    public boolean b;
+    public final hg0 c;
+    public final int d;
+    public final Bundle e;
+    public final hg0 f;
 
-    @Override
-    public final byte[] a(int i, int i2, byte[] bArr) {
-        return Arrays.copyOfRange(bArr, i, i2 + i);
+    public udd(hg0 hg0Var, int i, Bundle bundle) {
+        this.f = hg0Var;
+        Boolean bool = Boolean.TRUE;
+        this.c = hg0Var;
+        this.a = bool;
+        this.b = false;
+        this.d = i;
+        this.e = bundle;
     }
 
-    @Override
-    public final void onFailure(Exception exc) {
-        Log.e("OptionalModuleUtils", "Failed to check feature availability", exc);
-    }
+    public abstract boolean a();
 
-    @Override
-    public final Task then(Object obj) {
-        Bundle bundle = (Bundle) obj;
-        int i = es9.h;
-        if (bundle != null && bundle.containsKey("google.messenger")) {
-            return Tasks.forResult(null);
+    public abstract void b(gt2 gt2Var);
+
+    public final void c() {
+        d();
+        hg0 hg0Var = this.c;
+        synchronized (hg0Var.q) {
+            hg0Var.q.remove(this);
         }
-        return Tasks.forResult(bundle);
+    }
+
+    public final void d() {
+        synchronized (this) {
+            this.a = null;
+        }
     }
 }

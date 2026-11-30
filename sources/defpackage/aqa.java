@@ -1,59 +1,20 @@
 package defpackage;
+public final class aqa extends lx2 {
+    public Object a;
+    public jm7 b;
+    public Object c;
+    public final dqa d;
+    public int e;
 
-import java.util.ArrayList;
-public final class aqa implements ah7 {
-    public final ArrayList a;
-
-    public aqa(ArrayList arrayList) {
-        this.a = arrayList;
-        boolean z = false;
-        if (!arrayList.isEmpty()) {
-            long j = ((zpa) arrayList.get(0)).b;
-            int i = 1;
-            while (true) {
-                if (i >= arrayList.size()) {
-                    break;
-                } else if (((zpa) arrayList.get(i)).a < j) {
-                    z = true;
-                    break;
-                } else {
-                    j = ((zpa) arrayList.get(i)).b;
-                    i++;
-                }
-            }
-        }
-        yye.f(!z);
+    public aqa(dqa dqaVar, kx2 kx2Var) {
+        super(kx2Var);
+        this.d = dqaVar;
     }
 
     @Override
-    public final ip4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && aqa.class == obj.getClass()) {
-            return this.a.equals(((aqa) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "SlowMotion: segments=" + this.a;
-    }
-
-    @Override
-    public final void b(pu6 pu6Var) {
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.c(null, this);
     }
 }

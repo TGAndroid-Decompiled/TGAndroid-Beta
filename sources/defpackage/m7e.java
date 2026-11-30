@@ -1,16 +1,17 @@
 package defpackage;
-public final class m7e extends k9f {
-    public final byte a;
+public final class m7e implements cu7 {
+    public static final m7e a = new Object();
+
+    static {
+        irb.z(irb.r(qtd.class, new isd(1)));
+    }
 
     @Override
-    public final void a(Exception exc) {
-        switch (this.a) {
-            case 0:
-                exc.printStackTrace();
-                return;
-            default:
-                exc.printStackTrace();
-                return;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

@@ -1,6 +1,20 @@
 package defpackage;
-
-import java.util.List;
 public interface dh4 {
-    Object a(List list);
+    void a(float f);
+
+    boolean b();
+
+    void e();
+
+    boolean f(gh4 gh4Var);
+
+    boolean i();
+
+    void j(int i);
+
+    void m(int i, int i2);
+
+    int p(int i);
+
+    void q(eh4 eh4Var, boolean z);
 }

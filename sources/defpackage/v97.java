@@ -1,36 +1,47 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_account;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
 public final class v97 implements Runnable {
     public final byte a;
-    public final ce7 b;
-    public final TL_account.TL_webBrowserSettings c;
+    public final ef7 b;
+    public final y44 c;
+    public final ConcurrentHashMap d;
+    public final ConcurrentHashMap e;
 
-    public v97(ce7 ce7Var, TL_account.TL_webBrowserSettings tL_webBrowserSettings, byte b) {
+    public v97(ef7 ef7Var, y44 y44Var, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, byte b) {
         this.a = b;
-        this.b = ce7Var;
-        this.c = tL_webBrowserSettings;
+        this.b = ef7Var;
+        this.c = y44Var;
+        this.d = concurrentHashMap;
+        this.e = concurrentHashMap2;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        TL_account.TL_webBrowserSettings tL_webBrowserSettings = this.c;
-        ce7 ce7Var = this.b;
+        ConcurrentHashMap concurrentHashMap = this.e;
+        ConcurrentHashMap concurrentHashMap2 = this.d;
+        y44 y44Var = this.c;
+        ef7 ef7Var = this.b;
         switch (b) {
             case 0:
-                s97 s97Var = ce7Var.n5;
-                if (tL_webBrowserSettings != null) {
-                    ce7Var.o5 = tL_webBrowserSettings;
-                    ce7Var.getNotificationCenter().k(350, new Object[0]);
-                }
-                gl.r(s97Var);
-                gl.e3(s97Var, 3600010L);
+                y44Var.b(ef7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
+                hl.d3(new wa7(ef7Var, y44Var, (byte) 0));
+                return;
+            case 1:
+                y44Var.b(ef7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
+                hl.d3(new wa7(ef7Var, y44Var, (byte) 2));
                 return;
             default:
-                if (tL_webBrowserSettings != null) {
-                    ce7Var.o5 = tL_webBrowserSettings;
-                    ce7Var.getNotificationCenter().k(350, new Object[0]);
+                ef7 ef7Var2 = this.b;
+                uh7 messagesStorage = ef7Var2.getMessagesStorage();
+                y44 y44Var2 = this.c;
+                ArrayList arrayList = y44Var2.a;
+                v97 v97Var = new v97(ef7Var2, y44Var2, this.d, this.e, (byte) 1);
+                messagesStorage.getClass();
+                if (!arrayList.isEmpty()) {
+                    messagesStorage.J(new ju6(messagesStorage, arrayList, v97Var, (byte) 3));
                     return;
                 }
                 return;

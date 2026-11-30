@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class m9f {
-    public static int a(int i) {
-        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
+public final class m9f extends aec {
+    @Override
+    public final void m(Object obj, long j, double d) {
+        this.a.putDouble(obj, j, d);
+    }
+
+    @Override
+    public final void n(Object obj, long j, float f) {
+        this.a.putFloat(obj, j, f);
+    }
+
+    @Override
+    public final void o(Object obj, long j, boolean z) {
+        this.a.putBoolean(obj, j, z);
     }
 }

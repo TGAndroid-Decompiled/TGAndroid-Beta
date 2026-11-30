@@ -1,26 +1,33 @@
 package defpackage;
 
 import android.text.Editable;
-public interface li9 {
-    boolean F(mi9 mi9Var);
+import android.text.TextWatcher;
+public final class li9 implements TextWatcher {
+    public final mi9 a;
 
-    void G();
+    public li9(mi9 mi9Var) {
+        this.a = mi9Var;
+    }
 
-    void M(CharSequence charSequence);
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        mi9 mi9Var = this.a;
+        if (mi9Var.d2 != null) {
+            mi9Var.d2 = null;
+            mi9Var.a2.i(xd6.M0(2131754044, null), true, true);
+            jdc jdcVar = mi9Var.U1;
+            if (jdcVar != null) {
+                jdcVar.O(true);
+            }
+        }
+        mi9Var.Z0();
+    }
 
-    void Q(Editable editable);
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
 
-    void U(mi9 mi9Var);
-
-    boolean W(boolean z);
-
-    void e(mi9 mi9Var);
-
-    boolean i();
-
-    void l(int i, int i2);
-
-    void s(mi9 mi9Var, int i, int i2);
-
-    boolean w(mi9 mi9Var);
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
 }

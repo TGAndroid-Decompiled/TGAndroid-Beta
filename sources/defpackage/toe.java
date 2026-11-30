@@ -1,109 +1,123 @@
 package defpackage;
 
-import java.io.IOException;
-public final class toe extends p9e {
-    private static final toe zzb;
-    private int zzd;
-    private int zze = 0;
-    private Object zzf;
-    private int zzg;
-    private tqe zzh;
-    private int zzi;
+import java.lang.reflect.Field;
+import java.nio.Buffer;
+import sun.misc.Unsafe;
+public abstract class toe {
+    public static final Unsafe a;
+    public static final Class b;
+    public static final aec c;
+    public static final boolean d;
+    public static final boolean e;
+    public static final long f;
+    public static final boolean g;
 
     static {
-        toe toeVar = new toe();
-        zzb = toeVar;
-        p9e.k(toe.class, toeVar);
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.toe.<clinit>():void");
     }
 
-    public static toe n(byte[] bArr, a5e a5eVar) {
-        toe toeVar = zzb;
-        int length = bArr.length;
-        if (length != 0) {
-            Object obj = (p9e) toeVar.d(4);
+    public static void a(Class cls) {
+        if (e) {
+            c.a.arrayIndexScale(cls);
+        }
+    }
+
+    public static Field b() {
+        Field field;
+        Field field2;
+        int i = k1e.a;
+        try {
+            field = Buffer.class.getDeclaredField("effectiveDirectAddress");
+        } catch (Throwable unused) {
+            field = null;
+        }
+        if (field == null) {
             try {
-                oie a = whe.c.a(obj.getClass());
-                ?? obj2 = new Object();
-                a5eVar.getClass();
-                a.a(obj, bArr, 0, length, obj2);
-                a.zzf(obj);
-                toeVar = obj;
-            } catch (gbe e) {
-                throw e;
-            } catch (IOException e2) {
-                if (e2.getCause() instanceof gbe) {
-                    throw ((gbe) e2.getCause());
-                }
-                throw new IOException(e2.getMessage(), e2);
-            } catch (IndexOutOfBoundsException unused) {
-                m6d.l("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
-                return null;
-            } catch (jle e3) {
-                m6d.l(e3.getMessage());
+                field2 = Buffer.class.getDeclaredField("address");
+            } catch (Throwable unused2) {
+                field2 = null;
+            }
+            if (field2 == null || field2.getType() != Long.TYPE) {
                 return null;
             }
+            return field2;
         }
-        if (toeVar != null && !p9e.c(toeVar, true)) {
-            m6d.l(new jle().getMessage());
-            return null;
+        return field;
+    }
+
+    public static void c(Object obj, long j, byte b2) {
+        Unsafe unsafe = c.a;
+        long j2 = (-4) & j;
+        int i = unsafe.getInt(obj, j2);
+        int i2 = ((~((int) j)) & 3) << 3;
+        unsafe.putInt(obj, j2, (i & (~(255 << i2))) | ((b2 & 255) << i2));
+    }
+
+    public static void d(Object obj, long j, byte b2) {
+        Unsafe unsafe = c.a;
+        long j2 = (-4) & j;
+        int i = (((int) j) & 3) << 3;
+        unsafe.putInt(obj, j2, (unsafe.getInt(obj, j2) & (~(255 << i))) | ((b2 & 255) << i));
+    }
+
+    public static int e(Object obj, long j) {
+        return c.a.getInt(obj, j);
+    }
+
+    public static long f(Object obj, long j) {
+        return c.a.getLong(obj, j);
+    }
+
+    public static Object g(Object obj, long j) {
+        return c.a.getObject(obj, j);
+    }
+
+    public static void h(Object obj, long j, int i) {
+        c.a.putInt(obj, j, i);
+    }
+
+    public static void i(Object obj, long j, Object obj2) {
+        c.a.putObject(obj, j, obj2);
+    }
+
+    public static boolean j(Object obj, long j) {
+        if (((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) (((~j) & 3) << 3))) & 255)) != 0) {
+            return true;
         }
-        return toeVar;
+        return false;
     }
 
-    public static void p(toe toeVar, rre rreVar) {
-        toeVar.zzi = rreVar.a;
-        toeVar.zzd |= 4;
-    }
-
-    public static void q(toe toeVar, tqe tqeVar) {
-        toeVar.zzh = tqeVar;
-        toeVar.zzd |= 2;
-    }
-
-    public static void r(toe toeVar, tve tveVar) {
-        toeVar.zzf = tveVar;
-        toeVar.zze = 7;
-    }
-
-    public static void s(toe toeVar, rye ryeVar) {
-        toeVar.zzf = ryeVar;
-        toeVar.zze = 6;
-    }
-
-    public static void t(toe toeVar, int i) {
-        toeVar.zzg = i - 1;
-        toeVar.zzd |= 1;
-    }
-
-    public static hoe u() {
-        return (hoe) zzb.f();
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new r7e(zzb);
-                }
-                return new toe();
-            }
-            return new iie(zzb, "\u0004\u0006\u0001\u0001\u0001\u0007\u0006\u0000\u0000\u0000\u0001᠌\u0000\u0002ဉ\u0001\u0004<\u0000\u0005᠌\u0002\u0006<\u0000\u0007<\u0000", new Object[]{"zzf", "zze", "zzd", "zzg", lyd.c, "zzh", zte.class, "zzi", lyd.e, rye.class, tve.class});
+    public static boolean k(Object obj, long j) {
+        if (((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
+            return true;
         }
-        return (byte) 1;
+        return false;
     }
 
-    public final tve o() {
-        if (this.zze == 7) {
-            return (tve) this.zzf;
+    public static boolean l(Class cls) {
+        int i = k1e.a;
+        try {
+            Class cls2 = b;
+            Class cls3 = Boolean.TYPE;
+            cls2.getMethod("peekLong", cls, cls3);
+            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
+            Class cls4 = Integer.TYPE;
+            cls2.getMethod("pokeInt", cls, cls4, cls3);
+            cls2.getMethod("peekInt", cls, cls3);
+            cls2.getMethod("pokeByte", cls, Byte.TYPE);
+            cls2.getMethod("peekByte", cls);
+            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
+            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
+            return true;
+        } catch (Throwable unused) {
+            return false;
         }
-        return tve.o();
+    }
+
+    public static int m(Class cls) {
+        if (e) {
+            return c.a.arrayBaseOffset(cls);
+        }
+        return -1;
     }
 }

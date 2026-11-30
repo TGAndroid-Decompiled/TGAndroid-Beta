@@ -1,8 +1,17 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-public final class zl3 {
-    public TLObject a;
-    public int b;
-    public CharSequence c;
+import android.content.Context;
+public final class zl3 extends ag3 {
+    public final byte b5;
+
+    public zl3(byte b, Context context, boolean z) {
+        super(context, z);
+        this.b5 = b;
+    }
+
+    @Override
+    public final boolean Z() {
+        byte b = this.b5;
+        return false;
+    }
 }

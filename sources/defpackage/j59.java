@@ -1,19 +1,4 @@
 package defpackage;
-
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class j59 {
-    public final TLObject a;
-    public final long b;
-    public int c;
-
-    public j59(int i, TLObject tLObject) {
-        this.a = tLObject;
-        this.c = i;
-        if (tLObject instanceof TLRPC.User) {
-            this.b = ((TLRPC.User) tLObject).id;
-        } else if (tLObject instanceof TLRPC.Chat) {
-            this.b = -((TLRPC.Chat) tLObject).id;
-        }
-    }
+public abstract class j59 {
+    public static final int[] a = {16843071, 16843072, 2130968781, 2130968782, 2130968865};
 }

@@ -1,20 +1,17 @@
 package defpackage;
-public interface l4f {
-    boolean a(Object obj);
+public final class l4f implements cu7 {
+    public static final l4f a = new Object();
 
-    void b(Object obj);
+    static {
+        irb.z(irb.q(mrd.class, new hpd(1)));
+    }
 
-    void c(Object obj, byte[] bArr, int i, int i2, iid iidVar);
-
-    void d(bve bveVar, bve bveVar2);
-
-    void e(Object obj, dcd dcdVar);
-
-    boolean f(bve bveVar, bve bveVar2);
-
-    int g(bve bveVar);
-
-    Object zza();
-
-    int zzb(Object obj);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

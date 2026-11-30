@@ -1,10 +1,11 @@
 package defpackage;
-public abstract class kmb implements Runnable {
-    public long a;
-    public boolean b;
+public final class kmb {
+    public final qmb a;
+    public final smb b;
+    public boolean c = true;
 
-    public kmb(long j, boolean z) {
-        this.a = j;
-        this.b = z;
+    public kmb(qmb qmbVar, smb smbVar) {
+        this.a = qmbVar;
+        this.b = smbVar;
     }
 }

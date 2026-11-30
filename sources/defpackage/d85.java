@@ -1,103 +1,118 @@
 package defpackage;
 
+import android.graphics.Bitmap;
+import android.graphics.BlendMode;
 import android.graphics.Canvas;
-import android.view.View;
-import java.util.ArrayList;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import java.util.NoSuchElementException;
+import java.util.concurrent.ExecutorService;
 import org.telegram.ui.LaunchActivity;
-public final class d85 extends kc5 {
-    public final ha5 R0;
+public final class d85 implements gt7, wn5, fw4, ll4, fd, xt2 {
+    public final byte a;
 
-    public d85(ha5 ha5Var, LaunchActivity launchActivity, q95 q95Var, z75 z75Var, ArrayList arrayList, dd2 dd2Var, ha5 ha5Var2) {
-        super(launchActivity, q95Var, z75Var, arrayList, dd2Var, ha5Var2);
-        this.R0 = ha5Var;
+    public d85(byte b) {
+        this.a = b;
+    }
+
+    public static BlendMode e(Object obj) {
+        return (BlendMode) obj;
+    }
+
+    public static void g() {
+        throw new AssertionError();
+    }
+
+    public static void h(Object obj, String str) {
+        throw new IllegalStateException((str + obj).toString());
+    }
+
+    public static void i(String str, int i, Object obj, int i2) {
+        throw new IndexOutOfBoundsException(str + i + obj + i2);
+    }
+
+    public static void m() {
+        throw new NoSuchElementException();
+    }
+
+    public static void n(Object obj, String str) {
+        throw new IllegalStateException(str + obj);
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.R0.O4) {
+    public final void accept(Object obj) {
+        ((ExecutorService) obj).shutdown();
+    }
+
+    @Override
+    public final boolean b(int i, int i2, int i3, int i4, int i5) {
+        switch (this.a) {
+            case 2:
+                return false;
+            default:
+                if (i != 2 ? !(i2 != 65 || i3 != 80 || i4 != 73 || i5 != 67) : !(i2 != 80 || i3 != 73 || i4 != 67)) {
+                    return false;
+                }
+                return true;
+        }
+    }
+
+    @Override
+    public final String c(int i) {
+        switch (this.a) {
+            case 0:
+                return String.format("%02d", Integer.valueOf(i));
+            default:
+                return String.format("%02d", Integer.valueOf(i));
+        }
+    }
+
+    @Override
+    public final Object k(Object obj) {
+        Void r7 = (Void) obj;
+        switch (this.a) {
+            case 13:
+                int M = hl.M(150.0f);
+                Bitmap createBitmap = Bitmap.createBitmap(hl.M(200.0f), M, Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(createBitmap);
+                canvas.drawColor(xrb.w0(null, xrb.d6, false));
+                Paint paint = new Paint(1);
+                paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+                canvas.drawCircle(createBitmap.getWidth() / 2.0f, createBitmap.getHeight() / 2.0f, M / 2.0f, paint);
+                return createBitmap;
+            case 14:
+                Paint paint2 = new Paint(1);
+                paint2.setColor(-14509328);
+                int M2 = hl.M(150.0f);
+                Bitmap createBitmap2 = Bitmap.createBitmap(M2, M2, Bitmap.Config.ARGB_8888);
+                float f = M2 / 2.0f;
+                new Canvas(createBitmap2).drawCircle(f, f, f, paint2);
+                return createBitmap2;
+            default:
+                String str = LaunchActivity.C1;
+                return new ol6();
+        }
+    }
+
+    @Override
+    public final boolean run() {
+        String str = LaunchActivity.C1;
+        if (qia.r.length() > 0 && !qia.z) {
             return true;
         }
-        return super.drawChild(canvas, view, j);
+        return false;
     }
 
     @Override
-    public final void g(boolean z) {
-        ha5 ha5Var = this.R0;
-        b95 b95Var = ha5Var.H1;
-        q95 q95Var = ha5Var.J1;
-        na5 na5Var = ha5Var.h4;
-        d85 d85Var = ha5Var.T3;
-        z75 z75Var = ha5Var.e4;
-        ha5Var.l2 = z;
-        int i = 0;
-        if (ha5.v5) {
-            if (!z && d85Var.b) {
-                ha5Var.g4.H(ha5Var.f4, false, true);
+    public final void u(id idVar, int i) {
+        switch (this.a) {
+            case 20:
+                idVar.dismiss();
                 return;
-            }
-            return;
+            default:
+                idVar.dismiss();
+                return;
         }
-        if (z) {
-            ha5Var.c2[0].d(1, false);
-            d85Var.L0[0].d(2, false);
-            if (!d85Var.b) {
-                q95Var.setVisibility(0);
-                b95Var.setVisibility(0);
-            }
-            ha5Var.M1(true, false);
-            ha5Var.o1.requestLayout();
-            if (z75Var.getVisibility() != 0) {
-                z75Var.setVisibility(0);
-                na5Var.F(z75Var, true);
-                na5Var.G(z75Var, false);
-            } else {
-                na5Var.F(z75Var, true);
-                ha5Var.E0(true);
-            }
-        } else {
-            if (!d85Var.b) {
-                z75Var.setVisibility(8);
-                na5Var.F(z75Var, false);
-            } else {
-                b95Var.setVisibility(8);
-                q95Var.setVisibility(8);
-            }
-            if (z75Var.getVisibility() == 0) {
-                for (int i2 = 0; i2 < z75Var.getChildCount(); i2++) {
-                    View childAt = z75Var.getChildAt(i2);
-                    childAt.setAlpha(1.0f);
-                    childAt.setScaleX(1.0f);
-                    childAt.setScaleY(1.0f);
-                    childAt.setTranslationX(0.0f);
-                    childAt.setTranslationY(0.0f);
-                    ((ma5) childAt).setProgressToFullscreen(d85Var.c);
-                }
-            }
-        }
-        View view = ha5Var.A4;
-        if (!z) {
-            i = 8;
-        }
-        view.setVisibility(i);
-        if (!ha5Var.l2) {
-            ha5Var.E0(true);
-        }
-    }
-
-    @Override
-    public final void j() {
-        float f;
-        invalidate();
-        ha5 ha5Var = this.R0;
-        float f2 = ha5Var.N3;
-        d85 d85Var = ha5Var.T3;
-        if (d85Var == null) {
-            f = 0.0f;
-        } else {
-            f = d85Var.c;
-        }
-        ha5Var.H0 = gl.S0(Math.max(f2, f), 1.0f, pqb.w0(null, pqb.ah, false), pqb.w0(null, pqb.Xg, false));
-        ha5Var.b.invalidate();
-        ha5Var.v1(ha5Var.N3);
     }
 }

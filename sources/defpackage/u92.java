@@ -1,33 +1,39 @@
 package defpackage;
 
 import android.content.Context;
-public final class u92 implements k66 {
-    public final Context a;
-    public final ba2 b;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+public final class u92 extends f2a {
+    public final ca2 O;
 
-    public u92(ba2 ba2Var, Context context) {
-        this.b = ba2Var;
-        this.a = context;
+    public u92(ca2 ca2Var, Context context, u1 u1Var, trb trbVar) {
+        super(context, u1Var, trbVar, false);
+        this.O = ca2Var;
     }
 
     @Override
-    public final void d() {
-        this.b.b0(true);
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (!this.O.M && super.onInterceptTouchEvent(motionEvent)) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void f() {
-        ba2 ba2Var = this.b;
-        bu5 bu5Var = new bu5(this.a, ba2Var.m0, ba2Var.Z, ba2Var.p0, ba2Var, ba2Var.a0, true, fd2.T(ba2Var.Y));
-        ba2Var.q0 = bu5Var;
-        bu5Var.show();
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0) {
+            return super.onTouchEvent(motionEvent);
+        }
+        if (!this.O.M && super.onTouchEvent(motionEvent)) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void b() {
-    }
-
-    @Override
-    public final void g() {
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
+        rect.bottom = hl.M(60.0f) + rect.bottom;
+        return super.requestChildRectangleOnScreen(view, rect, z);
     }
 }

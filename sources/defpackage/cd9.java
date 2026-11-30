@@ -1,34 +1,32 @@
 package defpackage;
 
-import android.app.Activity;
-import android.widget.ImageView;
-public final class cd9 extends o21 {
-    public final dd9 c;
+import j$.util.Objects;
+public final class cd9 extends sq5 {
+    public final transient Object[] c;
+    public final transient boolean d;
+    public final transient int e;
 
-    public cd9(Activity activity, String str) {
-        super(activity, null);
-        this.b.setText(str);
-        this.b.setTranslationY(-1.0f);
-        ImageView imageView = this.a;
-        dd9 dd9Var = new dd9();
-        this.c = dd9Var;
-        imageView.setImageDrawable(dd9Var);
+    public cd9(int i, int i2, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
+        this.e = i2;
     }
 
     @Override
-    public final void onEnterTransitionEnd() {
-        super.onEnterTransitionEnd();
-        dd9 dd9Var = this.c;
-        dd9Var.getClass();
-        dd9Var.g = System.currentTimeMillis();
-        dd9Var.invalidateSelf();
+    public final Object get(int i) {
+        u0f.j(i, this.e);
+        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
     @Override
-    public final void onExitTransitionEnd() {
-        super.onExitTransitionEnd();
-        dd9 dd9Var = this.c;
-        dd9Var.g = -1L;
-        dd9Var.invalidateSelf();
+    public final boolean m() {
+        return true;
+    }
+
+    @Override
+    public final int size() {
+        return this.e;
     }
 }

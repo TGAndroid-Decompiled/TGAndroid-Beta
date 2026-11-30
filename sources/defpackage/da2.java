@@ -1,41 +1,57 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public final class da2 implements no5 {
-    public boolean a;
-    public final a41 b;
-    public final c41 c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.TextView;
+public final class da2 extends TextView {
+    public yya a;
+    private final Path b;
 
-    public da2(c41 c41Var, a41 a41Var) {
-        this.c = c41Var;
-        this.b = a41Var;
+    public da2(Context context) {
+        super(context);
+        this.b = new Path();
     }
 
     @Override
-    public final void z(int i, Drawable drawable) {
-        j49 j49Var;
-        ek0 ek0Var;
-        if (!this.a) {
-            if ((i == 0 || i == 3) && drawable != null) {
-                this.a = true;
-                boolean z = drawable instanceof j49;
-                a41 a41Var = this.b;
-                if (z && (ek0Var = (j49Var = (j49) drawable).C0) != null && ek0Var.g()) {
-                    j49Var.B0 = new gy1(this, a41Var, (byte) 28);
-                    return;
-                }
-                this.c.d();
-                a41Var.run();
-            }
+    public final void onDraw(Canvas canvas) {
+        if (this.a != null) {
+            canvas.save();
+            canvas.clipPath(this.b);
+            this.a.d(canvas);
+            canvas.restore();
+            invalidate();
         }
+        super.onDraw(canvas);
     }
 
     @Override
-    public final void r(ImageReceiver imageReceiver) {
-    }
-
-    @Override
-    public final void v(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        yya yyaVar = new yya(10);
+        this.a = yyaVar;
+        yyaVar.N = 100;
+        yyaVar.I = false;
+        yyaVar.L = true;
+        yyaVar.G = false;
+        yyaVar.J = true;
+        yyaVar.H = true;
+        yyaVar.r = (byte) 1;
+        yyaVar.w = 0.98f;
+        yyaVar.v = 0.98f;
+        yyaVar.u = 0.98f;
+        yyaVar.g = false;
+        yyaVar.o = 0.0f;
+        yyaVar.x = (short) 750;
+        yyaVar.y = (short) 750;
+        yyaVar.c();
+        RectF rectF = hl.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        this.a.a.set(rectF);
+        this.a.b.set(rectF);
+        this.a.f();
+        this.b.reset();
+        this.b.addRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, Path.Direction.CW);
     }
 }

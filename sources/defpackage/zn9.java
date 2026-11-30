@@ -1,114 +1,67 @@
 package defpackage;
 
-import android.text.Editable;
-import org.telegram.tgnet.tl.TL_iv;
-public final class zn9 implements li9 {
-    public final io9 a;
-    public final fo9 b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+public final class zn9 extends sn9 {
+    public final Paint Z;
 
-    public zn9(fo9 fo9Var, io9 io9Var) {
-        this.b = fo9Var;
-        this.a = io9Var;
+    public zn9(wo9 wo9Var, Rect rect, int i) {
+        super(wo9Var, rect, i);
+        this.Z = new Paint(1);
     }
 
     @Override
-    public final boolean F(mi9 mi9Var) {
-        return false;
+    public final int J() {
+        Rect rect = this.b;
+        return jl9.v(6.0f, rect.top, 1) + rect.bottom;
     }
 
     @Override
-    public final void M(CharSequence charSequence) {
-        fk9 fk9Var = this.b.F;
-        if (fk9Var != null && charSequence != null && charSequence.length() > 0) {
-            fk9Var.a.x4(charSequence.toString());
+    public final int L() {
+        Rect rect = this.b;
+        return hl.M(32.0f) + rect.left + rect.right;
+    }
+
+    @Override
+    public final void X(Canvas canvas) {
+        int i;
+        int i2;
+        float f;
+        wo9 wo9Var = this.a;
+        if (wo9Var.D()) {
+            i = xrb.xl;
+        } else {
+            i = xrb.wl;
         }
-    }
-
-    @Override
-    public final void Q(Editable editable) {
-        TL_iv.pageTableCell pagetablecell = this.a.b;
-        if (pagetablecell != null) {
-            plb.d(pagetablecell, editable);
-        }
-        fo9 fo9Var = this.b;
-        fo9Var.w.requestLayout();
-        fk9 fk9Var = fo9Var.F;
-        if (fk9Var != null && fo9Var.a != null) {
-            fk9Var.a();
-        }
-    }
-
-    @Override
-    public final boolean W(boolean z) {
-        return this.b.u(this.a, z);
-    }
-
-    @Override
-    public final void e(mi9 mi9Var) {
-        fk9 fk9Var = this.b.F;
-        if (fk9Var != null) {
-            xk9 xk9Var = fk9Var.a;
-            xk9Var.l4(mi9Var);
-            xk9Var.p3.j(mi9Var, true);
-        }
-    }
-
-    @Override
-    public final boolean i() {
-        fo9 fo9Var = this.b;
-        fk9 fk9Var = fo9Var.F;
-        if (fk9Var != null && fo9Var.a != null) {
-            return fk9Var.a.Y4();
-        }
-        return false;
-    }
-
-    @Override
-    public final void l(int i, int i2) {
-        kj9 kj9Var;
-        fo9 fo9Var = this.b;
-        fk9 fk9Var = fo9Var.F;
-        if (fk9Var != null && fo9Var.a != null && (kj9Var = fk9Var.a.R3) != null) {
-            kj9Var.f(i, i2);
-        }
-    }
-
-    @Override
-    public final void s(final mi9 mi9Var, final int i, final int i2) {
-        fk9 fk9Var;
-        final qob textSelectionHelper;
-        final int m;
-        fo9 fo9Var = this.b;
-        if (!fo9Var.H && i != i2 && (fk9Var = fo9Var.F) != null && (textSelectionHelper = fk9Var.a.getTextSelectionHelper()) != null) {
-            if ((!textSelectionHelper.w() || textSelectionHelper.W != fo9Var) && (m = fo9Var.m(this.a.b)) >= 0) {
-                fo9Var.post(new Runnable() {
-                    @Override
-                    public final void run() {
-                        fo9 fo9Var2 = zn9.this.b;
-                        mi9 mi9Var2 = mi9Var;
-                        int length = mi9Var2.length();
-                        int i3 = i2;
-                        if (length >= i3 && mi9Var2.getSelectionStart() != mi9Var2.getSelectionEnd() && textSelectionHelper.i0(fo9Var2, m, i, i3)) {
-                            fo9Var2.H = true;
-                            mi9Var2.setSelection(i3);
-                            fo9Var2.H = false;
-                        }
-                    }
-                });
+        int v0 = xrb.v0(i, wo9Var.D);
+        Paint paint = this.Z;
+        paint.setColor(v0);
+        float f2 = -wo9Var.S;
+        int i3 = wo9Var.C + wo9Var.T;
+        Rect rect = this.b;
+        float f3 = (i3 - rect.left) - rect.right;
+        float f4 = 0.0f;
+        if (wo9Var.s) {
+            if (this.U) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
             }
+            if (this.T) {
+                f4 = 1.0f;
+            }
+            f4 = hl.S1(f, f4, wo9Var.t);
+        } else if (this.T) {
+            f4 = 1.0f;
         }
-    }
-
-    @Override
-    public final boolean w(mi9 mi9Var) {
-        return false;
-    }
-
-    @Override
-    public final void G() {
-    }
-
-    @Override
-    public final void U(mi9 mi9Var) {
+        yn9 yn9Var = this.O;
+        if (yn9Var != null) {
+            i2 = yn9Var.b.bottom;
+        } else {
+            i2 = 0;
+        }
+        float S1 = hl.S1((-1.0f) - i2, hl.M(6.0f), f4);
+        canvas.drawRect(f2, S1, f3, S1 + 1.0f, paint);
     }
 }

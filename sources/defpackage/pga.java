@@ -1,5 +1,8 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class pga extends TLRPC.Dialog {
+import java.util.ArrayList;
+public final class pga {
+    public int a;
+    public ArrayList b = new ArrayList();
+    public int c;
 }

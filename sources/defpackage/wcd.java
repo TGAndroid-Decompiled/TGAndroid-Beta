@@ -1,53 +1,16 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import android.os.UserManager;
-public abstract class wcd {
-    public static volatile UserManager a;
-    public static volatile boolean b;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class wcd extends jn5 {
+    public final TaskCompletionSource b;
 
-    static {
-        boolean z;
-        if (Build.VERSION.SDK_INT >= 24) {
-            z = true;
-        } else {
-            z = false;
-        }
-        b = !z;
+    public wcd(TaskCompletionSource taskCompletionSource) {
+        this.b = taskCompletionSource;
     }
 
-    public static boolean a(Context context) {
-        if (Build.VERSION.SDK_INT >= 24) {
-            boolean z = b;
-            if (!z) {
-                UserManager userManager = a;
-                if (userManager == null) {
-                    synchronized (wcd.class) {
-                        userManager = a;
-                        if (userManager == null) {
-                            UserManager userManager2 = (UserManager) context.getSystemService(UserManager.class);
-                            a = userManager2;
-                            if (userManager2 == null) {
-                                b = true;
-                                z = true;
-                            } else {
-                                userManager = userManager2;
-                            }
-                        }
-                    }
-                }
-                z = userManager.isUserUnlocked();
-                b = z;
-                if (z) {
-                    a = null;
-                }
-            }
-            if (!z) {
-                return true;
-            }
-            return false;
-        }
-        return false;
+    @Override
+    public final void T(Status status) {
+        n4f.a(status, null, this.b);
     }
 }

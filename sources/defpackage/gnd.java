@@ -1,20 +1,14 @@
 package defpackage;
+public abstract class gnd {
+    public static final l94 a;
+    public static final l94 b;
+    public static final l94[] c;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class gnd extends c4 {
-    public static final Parcelable.Creator<gnd> CREATOR = new zgd((byte) 27);
-    public final int a;
-
-    public gnd(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        a1f.s(parcel, r);
+    static {
+        l94 l94Var = new l94("CLIENT_TELEMETRY", 1L);
+        a = l94Var;
+        l94 l94Var2 = new l94("CLIENT_NOTIFICATION_TELEMETRY", 1L);
+        b = l94Var2;
+        c = new l94[]{l94Var, l94Var2};
     }
 }

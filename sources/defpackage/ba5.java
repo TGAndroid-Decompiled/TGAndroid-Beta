@@ -1,60 +1,39 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.LaunchActivity;
-public final class ba5 extends oa5 {
-    public final byte h = 0;
-    public final k99 n;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
+public final class ba5 extends nh8 {
+    public final lb5 T;
 
-    public ba5(qc5 qc5Var, Context context) {
-        super(context, true);
-        this.n = qc5Var;
+    public ba5(lb5 lb5Var, ViewGroup viewGroup, ViewGroup viewGroup2) {
+        super(viewGroup, viewGroup2);
+        this.T = lb5Var;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        byte b = this.h;
-        k99 k99Var = this.n;
-        switch (b) {
-            case 0:
-                super.onAttachedToWindow();
-                ha5 ha5Var = ((ca5) k99Var).N;
-                if (ha5Var.J1.getVisibility() == 0 && ha5Var.F4) {
-                    ha5Var.F0(this, true);
-                    return;
-                }
-                return;
-            default:
-                super.onAttachedToWindow();
-                qc5 qc5Var = (qc5) k99Var;
-                if (qc5Var.r && getParticipant() != null) {
-                    qc5Var.E(this, true);
-                    return;
-                }
-                return;
+    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
+        lb5 lb5Var = this.T;
+        j95 j95Var = lb5Var.l1;
+        l95 l95Var = lb5Var.s4;
+        if (f > 0.0f) {
+            float x = lb5Var.b.getX() + l95Var.getX();
+            float y = lb5Var.b.getY() + l95Var.getY();
+            RectF rectF = hl.P;
+            rectF.set(x, y, j95Var.getMeasuredWidth() + x, j95Var.getMeasuredHeight() + y);
+            canvas.saveLayerAlpha(rectF, (int) (f * 255.0f), 31);
+            canvas.translate(x, y);
+            l95Var.draw(canvas);
+            canvas.restore();
         }
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        byte b = this.h;
-        k99 k99Var = this.n;
-        switch (b) {
-            case 0:
-                super.onDetachedFromWindow();
-                ha5 ha5Var = ((ca5) k99Var).N;
-                ha5 ha5Var2 = ha5.s5;
-                ha5Var.F0(this, false);
-                return;
-            default:
-                super.onDetachedFromWindow();
-                ((qc5) k99Var).E(this, false);
-                return;
+    public final void f() {
+        j95 j95Var = this.T.l1;
+        super.f();
+        for (int i = 0; i < j95Var.getChildCount(); i++) {
+            j95Var.getChildAt(i).invalidate();
         }
-    }
-
-    public ba5(ca5 ca5Var, LaunchActivity launchActivity) {
-        super(launchActivity, false);
-        this.n = ca5Var;
     }
 }

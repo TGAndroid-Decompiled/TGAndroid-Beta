@@ -1,12 +1,6 @@
 package defpackage;
-
-import java.util.Locale;
 public interface wc6 {
-    String a();
+    void a();
 
-    Object b();
-
-    Locale get(int i);
-
-    int size();
+    void c();
 }

@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class oq1 implements lg7 {
+public final class oq1 implements oh7 {
     public final byte a;
     public final boolean b;
     public final Object c;
@@ -27,7 +27,7 @@ public final class oq1 implements lg7 {
                     } else {
                         d31Var = d31.J;
                     }
-                    b0.m(d31Var, i, 0, 0, cv1Var.Ca).j();
+                    b0.m(d31Var, i, 0, 0, cv1Var.Da).j();
                     return;
                 }
                 return;
@@ -38,10 +38,10 @@ public final class oq1 implements lg7 {
                     TLRPC.Chat chat = cv1Var2.e;
                     TLRPC.User user = cv1Var2.f;
                     boolean z = this.b;
-                    ij.r(cv1Var2, true, chat, user, false, false, false, z, new td1(pq1Var, z));
+                    jj.r(cv1Var2, true, chat, user, false, false, false, z, new ce1(pq1Var, z));
                     return;
                 }
-                cv1Var2.Ha(cv1Var2.s4, true);
+                cv1Var2.Ga(cv1Var2.s4, true);
                 return;
         }
     }

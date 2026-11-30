@@ -1,219 +1,105 @@
 package defpackage;
 
-import android.animation.AnimatorListenerAdapter;
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class jo4 extends FrameLayout implements hqb {
-    public float E;
-    public boolean F;
-    public ValueAnimator G;
-    public li2 H;
-    public int I;
-    public boolean J;
-    public Paint a;
-    public gn b;
-    public gn c;
-    public float d;
-    public lm e;
-    public View f;
-    public ShapeDrawable h;
-    public float n;
-    public boolean r;
-    public ValueAnimator s;
-    public float w;
-    public ValueAnimator x;
-    public int y;
+import java.util.List;
+public final class jo4 implements p84 {
+    public final i18 a = new i18(4);
+    public final i18 b = new i18(9);
+    public final i18 c = new i18(11);
+    public final i18 d = new i18();
+    public final ey9 e;
+    public r84 f;
+    public byte g;
+    public boolean h;
+    public long i;
+    public int j;
+    public short k;
+    public int l;
+    public long m;
+    public boolean n;
+    public z30 o;
+    public gkc p;
 
-    public final void a(boolean z) {
-        float f;
-        if (this.r != z) {
-            ValueAnimator valueAnimator = this.s;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.s = null;
-            }
-            float f2 = this.n;
-            this.r = z;
-            if (z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-            this.s = ofFloat;
-            ofFloat.addUpdateListener(new ho4(this, (byte) 2));
-            this.s.addListener(new dg4((byte) 2, this, z));
-            this.s.setDuration(320L);
-            this.s.setInterpolator(t43.h);
-            this.s.start();
-        }
-    }
-
-    public final void b(CharSequence charSequence, boolean z) {
-        gn gnVar = this.b;
-        if (z) {
-            gnVar.a();
-        }
-        gnVar.t(charSequence, z, true);
-        invalidate();
+    public jo4() {
+        ?? o23Var = new o23(new cp3());
+        o23Var.b = -9223372036854775807L;
+        o23Var.c = new long[0];
+        o23Var.d = new long[0];
+        this.e = o23Var;
+        this.g = (byte) 1;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
+    public final int b(defpackage.q84 r34, defpackage.w11 r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jo4.b(q84, w11):int");
+    }
+
+    @Override
+    public final boolean c(q84 q84Var) {
+        i18 i18Var = this.a;
+        ob3 ob3Var = (ob3) q84Var;
+        ob3Var.d(i18Var.a, 0, 3, false);
+        i18Var.N(0);
+        if (i18Var.D() == 4607062) {
+            ob3Var.d(i18Var.a, 0, 2, false);
+            i18Var.N(0);
+            if ((i18Var.H() & 250) == 0) {
+                ob3Var.d(i18Var.a, 0, 4, false);
+                i18Var.N(0);
+                int m = i18Var.m();
+                ob3Var.f = 0;
+                ob3Var.a(m, false);
+                ob3Var.d(i18Var.a, 0, 4, false);
+                i18Var.N(0);
+                if (i18Var.m() == 0) {
+                    return true;
+                }
+            }
+        }
         return false;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        boolean z;
-        Paint paint = this.a;
-        gn gnVar = this.c;
-        gn gnVar2 = this.b;
-        this.f.draw(canvas);
-        if (this.n > 0.0f) {
-            if (this.H == null) {
-                this.H = new li2(gnVar2.a.getColor());
-            }
-            int M = (int) ((1.0f - this.n) * gl.M(24.0f));
-            this.H.setBounds(0, M, getWidth(), getHeight() + M);
-            this.H.setAlpha((int) (this.n * 255.0f));
-            this.H.draw(canvas);
-            invalidate();
-        }
-        float f = this.n;
-        if (f < 1.0f) {
-            if (f != 0.0f) {
-                canvas.save();
-                canvas.translate(0.0f, (int) (this.n * gl.M(-24.0f)));
-                canvas.scale(1.0f, 1.0f - (this.n * 0.4f));
-                z = true;
-            } else {
-                z = false;
-            }
-            float c = gnVar2.c();
-            float e = this.e.e(false, this.d);
-            float c2 = ((gnVar.c() + gl.M(15.66f)) * e) + c;
-            Rect rect = gl.Q;
-            rect.set((int) (((getMeasuredWidth() - c2) - getWidth()) / 2.0f), (int) (((getMeasuredHeight() - gnVar2.e) / 2.0f) - gl.M(1.0f)), (int) me4.e(getMeasuredWidth() - c2, getWidth(), 2.0f, c), (int) (((getMeasuredHeight() + gnVar2.e) / 2.0f) - gl.M(1.0f)));
-            gnVar2.C = (int) (gl.S1(0.5f, 1.0f, this.E) * (1.0f - this.n) * 255.0f);
-            gnVar2.setBounds(rect);
-            gnVar2.draw(canvas);
-            rect.set((int) (dp1.z(getMeasuredWidth(), c2, 2.0f, c) + gl.M(5.0f)), (int) ((getMeasuredHeight() - gl.M(18.0f)) / 2.0f), (int) (Math.max(gl.M(9.0f), gnVar.c()) + dp1.z(getMeasuredWidth(), c2, 2.0f, c) + gl.M(13.0f)), (int) ((gl.M(18.0f) + getMeasuredHeight()) / 2.0f));
-            RectF rectF = gl.P;
-            rectF.set(rect);
-            if (this.w != 1.0f) {
-                canvas.save();
-                float f2 = this.w;
-                canvas.scale(f2, f2, rect.centerX(), rect.centerY());
-            }
-            paint.setAlpha((int) ((1.0f - this.n) * 255.0f * e * e));
-            canvas.drawRoundRect(rectF, gl.M(10.0f), gl.M(10.0f), paint);
-            rect.offset(-gl.M(0.3f), -gl.M(0.4f));
-            gnVar.C = (int) me4.z(1.0f, this.n, 255.0f, e);
-            gnVar.setBounds(rect);
-            gnVar.draw(canvas);
-            if (this.w != 1.0f) {
-                canvas.restore();
-            }
-            if (z) {
-                canvas.restore();
-            }
-        }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        String str;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Button");
-        StringBuilder sb = new StringBuilder();
-        sb.append((Object) this.b.i);
-        if (this.y > 0) {
-            str = ", ".concat(sc6.G(this.y, "Chats", new Object[0]));
+    public final void d(long j, long j2) {
+        if (j == 0) {
+            this.g = (byte) 1;
+            this.h = false;
         } else {
-            str = "";
+            this.g = (byte) 3;
         }
-        sb.append(str);
-        accessibilityNodeInfo.setContentDescription(sb.toString());
+        this.j = 0;
     }
 
     @Override
-    public final void setEnabled(boolean z) {
-        float f;
-        if (this.F != z) {
-            ValueAnimator valueAnimator = this.G;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.G = null;
-            }
-            float f2 = this.E;
-            this.F = z;
-            if (z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-            this.G = ofFloat;
-            ofFloat.addUpdateListener(new ho4(this, (byte) 0));
-            this.G.addListener(new AnimatorListenerAdapter());
-            this.G.start();
-        }
+    public final List e() {
+        qq5 qq5Var = sq5.b;
+        return yc9.e;
     }
 
     @Override
-    public final void updateColors() {
-        ShapeDrawable shapeDrawable = this.h;
-        gn gnVar = this.b;
-        Paint paint = this.a;
-        if (paint != null && gnVar != null) {
-            int i = pqb.Fi;
-            int w0 = pqb.w0(null, i, false);
-            if (w0 != this.I || this.J != pqb.I.o()) {
-                this.I = w0;
-                this.J = pqb.I.o();
-                View view = this.f;
-                if (view != null) {
-                    view.setBackground(gqb.d(0, gqb.b(w0), 8.0f));
-                }
-                if (shapeDrawable != null) {
-                    shapeDrawable.getPaint().setColor(w0);
-                    shapeDrawable.invalidateSelf();
-                }
-            }
-            int i2 = pqb.Ji;
-            paint.setColor(pqb.w0(null, i2, false));
-            gnVar.u(pqb.w0(null, i2, false));
-            try {
-                gn gnVar2 = this.c;
-                if (gnVar2 != null) {
-                    gnVar2.u(pqb.w0(null, i, false));
-                }
-            } catch (Exception e) {
-                yc4.g(e, true);
-            }
-            invalidate();
+    public final void f(r84 r84Var) {
+        this.f = r84Var;
+    }
+
+    public final i18 g(ob3 ob3Var) {
+        int i = this.l;
+        i18 i18Var = this.d;
+        byte[] bArr = i18Var.a;
+        if (i > bArr.length) {
+            i18Var.L(0, new byte[Math.max(bArr.length << 1, i)]);
+        } else {
+            i18Var.N(0);
         }
+        i18Var.M(this.l);
+        ob3Var.c(i18Var.a, 0, this.l, false);
+        return i18Var;
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (this.b != drawable && this.c != drawable && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+    public final p84 a() {
+        return this;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void release() {
     }
 }

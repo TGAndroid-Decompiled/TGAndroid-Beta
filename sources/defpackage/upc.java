@@ -1,28 +1,36 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class upc extends AnimatorListenerAdapter {
+import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+public final class upc implements RequestDelegate {
     public final byte a;
-    public final wpc b;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public upc(wpc wpcVar, byte b) {
+    public upc(Object obj, Object obj2, Object obj3, byte b) {
         this.a = b;
-        this.b = wpcVar;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        wpc wpcVar = this.b;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
         switch (b) {
             case 0:
-                wpcVar.r = 0;
-                wpcVar.invalidate();
+                VoIPService.lambda$startConferenceGroupCall$44((ArrayList) obj3, (ArrayList) obj2, (rpc) obj, tLObject, tL_error);
                 return;
             default:
-                wpcVar.s = 0;
-                wpcVar.invalidate();
+                hl.d3(new ly4((Object) ((lb5) obj3), (Object) ((id) obj2), tLObject, (TLObject) ((TL_phone.exportGroupCallInvite) obj), tL_error, (byte) 5));
                 return;
         }
     }

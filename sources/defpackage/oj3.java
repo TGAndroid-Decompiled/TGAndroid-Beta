@@ -1,165 +1,156 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Typeface;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PhotoViewer;
-public final class oj3 implements xo5 {
-    public final dk3 a;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class oj3 {
+    public final gk3 a;
 
-    public oj3(dk3 dk3Var) {
-        this.a = dk3Var;
+    public oj3(gk3 gk3Var) {
+        this.a = gk3Var;
     }
 
-    @Override
-    public final void G(float f) {
-        w21 w21Var = this.a.k4;
-        if (w21Var != null) {
-            ((n21) w21Var.e).setProgress(f * 0.9f);
+    public final long a() {
+        gk3 gk3Var = this.a;
+        xi3 xi3Var = gk3Var.H3;
+        if (xi3Var != null && (xi3Var.getFragment() instanceof r3c)) {
+            return -((r3c) gk3Var.H3.getFragment()).a;
         }
+        return 0L;
     }
 
-    @Override
-    public final void N(boolean z, boolean z2) {
-        kqb kqbVar;
-        kqb kqbVar2;
+    public final void b() {
+        ArrayList arrayList;
         int i;
-        dk3 dk3Var = this.a;
-        w21 w21Var = dk3Var.k4;
-        if (w21Var != null) {
-            w21Var.b();
-            dk3Var.k4 = null;
-        }
-        Activity parentActivity = dk3Var.getParentActivity();
-        kqbVar = ((e) dk3Var).resourceProvider;
-        ?? r11Var = new r11(parentActivity, kqbVar);
-        m21 m21Var = new m21(r11Var, parentActivity);
-        r11Var.b = m21Var;
-        m21Var.setWillNotDraw(false);
-        r11Var.addView(m21Var, que.i(32.0f, 32.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
-        de0 de0Var = new de0(parentActivity);
-        r11Var.c = de0Var;
-        de0Var.setRoundRadius(gl.M(14.0f));
-        m21Var.addView(de0Var, que.e(28, 28, 17));
-        hn hnVar = new hn(parentActivity, false, false, false);
-        r11Var.d = hnVar;
-        hnVar.setTypeface(Typeface.SANS_SERIF);
-        hnVar.setTextSize(gl.M(15.0f));
-        hnVar.setPadding(0, gl.M(8.0f), 0, gl.M(8.0f));
-        r11Var.addView(hnVar, que.i(-2.0f, 18.0f, 8388627, 56.0f, 0.0f, 8.0f, 0.0f));
-        r11Var.setTextColor(r11Var.getThemedColor(pqb.yj));
-        r11Var.setBackground(r11Var.getThemedColor(pqb.wj));
-        if (z) {
-            de0Var.setImageBitmap(dk3Var.h4.r);
-        } else {
-            de0Var.setImageBitmap(PhotoViewer.q0().B4.n());
-        }
-        Activity parentActivity2 = dk3Var.getParentActivity();
-        kqbVar2 = ((e) dk3Var).resourceProvider;
-        u21 u21Var = new u21(kqbVar2, parentActivity2, true);
-        u21Var.e(sc6.M0(2131743207, null));
-        u21Var.b = new ih3(this, (byte) 6);
-        r11Var.setButton(u21Var);
-        r11Var.getButton().setVisibility(8);
-        if (z2) {
-            i = 2131742415;
-        } else {
-            i = 2131742417;
-        }
-        hnVar.c(sc6.M0(i, null), true, true);
-        w21 b = e31.b0(dk3Var).b(r11Var, -1);
-        dk3Var.k4 = b;
-        b.s = false;
-        b.i(false);
-        w21 w21Var2 = dk3Var.k4;
-        w21Var2.t = true;
-        w21Var2.j();
-    }
-
-    @Override
-    public final void T(final TLRPC.InputFile inputFile, final TLRPC.InputFile inputFile2, final double d, final String str, final TLRPC.PhotoSize photoSize, final TLRPC.PhotoSize photoSize2, final boolean z, final TLRPC.VideoSize videoSize) {
-        gl.d3(new Runnable() {
-            @Override
-            public final void run() {
-                a aVar;
-                oj3 oj3Var = oj3.this;
-                dk3 dk3Var = oj3Var.a;
-                TLRPC.InputFile inputFile3 = inputFile;
-                TLRPC.InputFile inputFile4 = inputFile2;
-                TLRPC.VideoSize videoSize2 = videoSize;
-                if (inputFile3 == null && inputFile4 == null && videoSize2 == null) {
-                    dk3Var.i4 = photoSize2.location;
-                    dk3Var.j4 = photoSize.location;
-                } else if (dk3Var.i4 == null) {
-                    return;
-                } else {
-                    TLRPC.TL_photos_uploadProfilePhoto tL_photos_uploadProfilePhoto = new TLRPC.TL_photos_uploadProfilePhoto();
-                    if (inputFile3 != null) {
-                        tL_photos_uploadProfilePhoto.file = inputFile3;
-                        tL_photos_uploadProfilePhoto.flags |= 1;
-                    }
-                    if (inputFile4 != null) {
-                        tL_photos_uploadProfilePhoto.video = inputFile4;
-                        int i = tL_photos_uploadProfilePhoto.flags;
-                        tL_photos_uploadProfilePhoto.video_start_ts = d;
-                        tL_photos_uploadProfilePhoto.flags = i | 6;
-                    }
-                    if (videoSize2 != null) {
-                        tL_photos_uploadProfilePhoto.video_emoji_markup = videoSize2;
-                        tL_photos_uploadProfilePhoto.flags |= 16;
-                    }
-                    dk3Var.getConnectionsManager().sendRequest(tL_photos_uploadProfilePhoto, new xi1(oj3Var, str, z, (byte) 2));
-                }
-                aVar = ((e) dk3Var).actionBar;
-                aVar.u().requestLayout();
+        gk3 gk3Var = this.a;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(gk3Var.getParentActivity());
+        z0a z0aVar = gk3Var.D0.e0;
+        boolean z = z0aVar.O;
+        id idVar = alertDialog$Builder.a;
+        if (z && z0aVar.O()) {
+            idVar.S = xd6.M0(2131752016, null);
+            z0a z0aVar2 = gk3Var.D0.e0;
+            if (z0aVar2.O) {
+                arrayList = z0aVar2.w0;
+            } else {
+                arrayList = z0aVar2.v0;
             }
-        });
-    }
+            if (arrayList != null) {
+                i = arrayList.size();
+            } else {
+                i = 0;
+            }
+            idVar.U = xd6.G(i, "ClearSearchAlertPartial", new Object[0]);
+            alertDialog$Builder.j(xd6.M0(2131752058, null), new fd(this) {
+                public final oj3 b;
 
-    @Override
-    public final boolean f() {
-        return true;
-    }
+                {
+                    this.b = this;
+                }
 
-    @Override
-    public final ff8 getCloseIntoObject() {
-        dk3 dk3Var = this.a;
-        w21 w21Var = dk3Var.k4;
-        if (w21Var != null) {
-            n21 n21Var = (n21) w21Var.e;
-            ff8 ff8Var = new ff8();
-            int[] iArr = new int[2];
-            de0 de0Var = n21Var.c;
-            de0 de0Var2 = n21Var.c;
-            de0Var.getLocationInWindow(iArr);
-            ff8Var.b = iArr[0];
-            ff8Var.c = iArr[1];
-            ff8Var.d = dk3Var.fragmentView;
-            ImageReceiver imageReceiver = de0Var2.getImageReceiver();
-            ff8Var.a = imageReceiver;
-            ff8Var.e = imageReceiver.p();
-            ff8Var.i = 0;
-            ff8Var.h = ff8Var.a.X0;
-            ff8Var.k = de0Var2.getScaleX();
-            return ff8Var;
+                @Override
+                public final void u(id idVar2, int i2) {
+                    byte b = r2;
+                    oj3 oj3Var = this.b;
+                    switch (b) {
+                        case 0:
+                            oj3Var.a.D0.e0.E();
+                            return;
+                        default:
+                            gk3 gk3Var2 = oj3Var.a;
+                            boolean O = gk3Var2.D0.e0.O();
+                            mj3 mj3Var = gk3Var2.D0;
+                            if (O) {
+                                mj3Var.e0.E();
+                                return;
+                            }
+                            z0a z0aVar3 = mj3Var.e0;
+                            z0aVar3.k0.c();
+                            z0aVar3.K.clear();
+                            z0aVar3.f();
+                            return;
+                    }
+                }
+            });
+        } else {
+            idVar.S = xd6.M0(2131752013, null);
+            idVar.U = xd6.M0(2131752018, null);
+            alertDialog$Builder.j(xd6.M0(2131752056, null), new fd(this) {
+                public final oj3 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void u(id idVar2, int i2) {
+                    byte b = r2;
+                    oj3 oj3Var = this.b;
+                    switch (b) {
+                        case 0:
+                            oj3Var.a.D0.e0.E();
+                            return;
+                        default:
+                            gk3 gk3Var2 = oj3Var.a;
+                            boolean O = gk3Var2.D0.e0.O();
+                            mj3 mj3Var = gk3Var2.D0;
+                            if (O) {
+                                mj3Var.e0.E();
+                                return;
+                            }
+                            z0a z0aVar3 = mj3Var.e0;
+                            z0aVar3.k0.c();
+                            z0aVar3.K.clear();
+                            z0aVar3.f();
+                            return;
+                    }
+                }
+            });
         }
-        return null;
+        alertDialog$Builder.g(xd6.M0(2131752562, null), null);
+        gk3Var.showDialog(idVar);
+        TextView textView = (TextView) idVar.c(-1);
+        if (textView != null) {
+            vsb.X(textView, xrb.q7, gk3Var.getResourceProvider());
+        }
     }
 
-    @Override
-    public final String getInitialSearchString() {
-        return null;
+    public final void c() {
+        int i;
+        mj3 mj3Var = this.a.D0;
+        if (mj3Var != null) {
+            w99 w99Var = mj3Var.g0;
+            int i2 = mj3Var.V0;
+            if (i2 > 0) {
+                i = i2 + 1;
+            } else {
+                i = 0;
+            }
+            w99Var.b(i);
+            mj3Var.V0 = mj3Var.e0.b();
+        }
     }
 
-    @Override
-    public final boolean x() {
-        return true;
-    }
-
-    @Override
-    public final void S() {
+    public final void d(boolean z, boolean z2) {
+        gk3 gk3Var = this.a;
+        if (gk3Var.D0.c0.getVisibility() == 0) {
+            z2 = true;
+        }
+        if (gk3Var.l2 && gk3Var.m2) {
+            mj3 mj3Var = gk3Var.D0;
+            if (mj3Var.c0 != null) {
+                if (!z && mj3Var.e0.b() == 0) {
+                    gk3Var.D0.c0.e(false, z2);
+                } else {
+                    gk3Var.D0.c0.e(true, z2);
+                }
+            }
+        }
+        if (z && gk3Var.D0.e0.b() == 0) {
+            mj3 mj3Var2 = gk3Var.D0;
+            mj3Var2.g0.a();
+            mj3Var2.b0.invalidate();
+            mj3Var2.V0 = 0;
+        }
     }
 }

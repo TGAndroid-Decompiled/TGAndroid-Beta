@@ -1,24 +1,48 @@
 package defpackage;
+public final class o06 implements j08 {
+    public final byte a;
+    public final Object b;
+    public final float c;
 
-import android.view.View;
-import org.telegram.ui.LanguageSelectActivity;
-public final class o06 extends ic3 {
-    public final LanguageSelectActivity F;
-
-    public o06(LanguageSelectActivity languageSelectActivity) {
-        this.F = languageSelectActivity;
+    public o06(Object obj, float f, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = f;
     }
 
     @Override
-    public final void P(na9 na9Var) {
-        View view;
-        LanguageSelectActivity languageSelectActivity = this.F;
-        languageSelectActivity.b.invalidate();
-        l99 l99Var = languageSelectActivity.b;
-        int i = l99Var.D1;
-        if (i != -1 && (view = l99Var.E1) != null) {
-            l99Var.o1(i, view);
-            l99Var.invalidate();
+    public final void E(float f) {
+        byte b = this.a;
+        float f2 = this.c;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ppb ppbVar = (ppb) obj;
+                ppbVar.B0 = true;
+                ppbVar.setBaseFontSize((int) (f2 * f));
+                return;
+            default:
+                ppb ppbVar2 = (ppb) obj;
+                ppbVar2.B0 = true;
+                ppbVar2.setBaseFontSize((int) (f2 * f));
+                return;
         }
+    }
+
+    @Override
+    public final float get() {
+        float baseFontSize;
+        float f;
+        switch (this.a) {
+            case 0:
+                baseFontSize = ((ppb) this.b).getBaseFontSize();
+                f = this.c;
+                break;
+            default:
+                baseFontSize = ((ppb) this.b).getBaseFontSize();
+                f = this.c;
+                break;
+        }
+        return baseFontSize / f;
     }
 }

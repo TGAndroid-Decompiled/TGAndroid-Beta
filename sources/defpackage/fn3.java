@@ -1,99 +1,72 @@
 package defpackage;
 
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.d;
-public final class fn3 implements Runnable {
-    public final byte a;
-    public final ln3 b;
+import android.media.AudioRecord;
+import java.util.Arrays;
+public final class fn3 {
+    public final Object a = new Object();
+    public byte[] b = new byte[320000];
+    public int c;
+    public boolean d;
+    public AudioRecord e;
+    public Thread f;
+    public volatile ko3 g;
+    public double h;
+    public int i;
 
-    public fn3(ln3 ln3Var, byte b) {
-        this.a = b;
-        this.b = ln3Var;
+    public final void a(int i, byte[] bArr) {
+        synchronized (this.a) {
+            int i2 = this.c + i;
+            if (i2 > 19200000) {
+                return;
+            }
+            byte[] bArr2 = this.b;
+            if (i2 > bArr2.length) {
+                bArr2 = Arrays.copyOf(bArr2, Math.min(19200000, Math.max(bArr2.length << 1, i2)));
+                this.b = bArr2;
+            }
+            System.arraycopy(bArr, 0, bArr2, this.c, i);
+            this.c += i;
+            this.a.notifyAll();
+        }
     }
 
-    @Override
-    public final void run() {
-        on3 on3Var;
-        on3 on3Var2;
-        on3 on3Var3;
-        byte b = this.a;
-        ln3 ln3Var = this.b;
-        switch (b) {
-            case 0:
-                byte b2 = ln3Var.r;
-                if ((b2 == 3 || b2 == 4) && !fg3.B(ln3Var.f.a.F3)) {
-                    ln3Var.w.setIsland(true);
-                    return;
+    public final byte[] b(int i, int i2) {
+        byte[] copyOfRange;
+        synchronized (this.a) {
+            int max = Math.max(0, Math.min(i, this.c));
+            copyOfRange = Arrays.copyOfRange(this.b, max, Math.max(max, Math.min(i2, this.c)));
+        }
+        return copyOfRange;
+    }
+
+    public final int c() {
+        int i;
+        synchronized (this.a) {
+            i = this.c;
+        }
+        return i;
+    }
+
+    public final void d() {
+        synchronized (this.a) {
+            this.d = true;
+            this.a.notifyAll();
+        }
+        AudioRecord audioRecord = this.e;
+        if (audioRecord != null) {
+            try {
+                audioRecord.stop();
+            } catch (Exception unused) {
+            }
+            try {
+                Thread thread = this.f;
+                if (thread != null) {
+                    thread.join(300L);
                 }
-                return;
-            case 1:
-                wx1 wx1Var = ln3Var.f.a.F0;
-                if (wx1Var != null) {
-                    wx1Var.requestFocus();
-                    return;
-                }
-                return;
-            case 2:
-                ChatActivityEnterView chatActivityEnterView = ln3Var.f.a;
-                chatActivityEnterView.F1 = 0L;
-                chatActivityEnterView.G1 = null;
-                return;
-            case 3:
-                d dVar = ln3Var.f;
-                String B = ln3Var.B();
-                ik3 ik3Var = new ik3(ln3Var, (byte) 3);
-                ChatActivityEnterView chatActivityEnterView2 = dVar.a;
-                int i = ChatActivityEnterView.X7;
-                chatActivityEnterView2.n1(B, ik3Var);
-                return;
-            case 4:
-                wx1 wx1Var2 = ln3Var.f.a.F0;
-                if (wx1Var2 != null) {
-                    wx1Var2.requestFocus();
-                    return;
-                }
-                return;
-            case 5:
-                if (ln3Var.r == 3 && (on3Var = ln3Var.s) != null) {
-                    on3Var.e();
-                    return;
-                }
-                return;
-            case 6:
-                if (ln3Var.r == 1) {
-                    ln3Var.Q(true);
-                    return;
-                }
-                return;
-            case 7:
-                if (ln3Var.r == 1) {
-                    ln3Var.Q(false);
-                    return;
-                }
-                return;
-            case 8:
-                ln3Var.b(0.0f, 320L, t43.h);
-                gl.e3(new fn3(ln3Var, (byte) 11), 360L);
-                return;
-            case 9:
-                if (!ln3Var.s()) {
-                    ln3Var.f.d(null);
-                    ln3Var.b(0.0f, 240L, t43.g);
-                    return;
-                }
-                return;
-            case 10:
-                if (!ln3Var.s() && (on3Var2 = ln3Var.s) != null) {
-                    on3Var2.setShown(false);
-                    return;
-                }
-                return;
-            default:
-                if (!ln3Var.s() && (on3Var3 = ln3Var.s) != null) {
-                    on3Var3.e();
-                    return;
-                }
-                return;
+            } catch (InterruptedException unused2) {
+            }
+            this.e.release();
+            this.e = null;
         }
     }
 }

@@ -1,41 +1,39 @@
 package defpackage;
-
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.TextView;
-public final class b0c extends TextView {
-    public View a;
-    public ViewPropertyAnimator b;
-    public boolean c;
-    public ibb d;
-
-    public final void a() {
-        if (this.a == null) {
-            return;
-        }
-        View view = (View) getParent();
-        int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        for (View view2 = this.a; view2 != view; view2 = (View) view2.getParent()) {
-            i3 += view2.getTop();
-            i2 += view2.getLeft();
-        }
-        int width = ((this.a.getWidth() / 2) + i2) - (getMeasuredWidth() / 2);
-        if (width >= 0) {
-            if (getMeasuredWidth() + width > view.getMeasuredWidth()) {
-                i = (view.getMeasuredWidth() - getMeasuredWidth()) - gl.M(16.0f);
-            } else {
-                i = width;
-            }
-        }
-        setTranslationX(i);
-        setTranslationY(i3 - getMeasuredHeight());
+public enum b0c extends p0c {
+    public b0c() {
+        super("AfterDoctypePublicIdentifier", 58);
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        a();
+    public final void c(zxb zxbVar, kk1 kk1Var) {
+        char d = kk1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '\"') {
+                if (d != '\'') {
+                    kyb kybVar = p0c.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            zxbVar.m(this);
+                            zxbVar.c = p0c.D0;
+                            return;
+                        }
+                        zxbVar.l(this);
+                        zxbVar.j();
+                        zxbVar.c = kybVar;
+                        return;
+                    }
+                    zxbVar.j();
+                    zxbVar.c = kybVar;
+                    return;
+                }
+                zxbVar.m(this);
+                zxbVar.c = p0c.B0;
+                return;
+            }
+            zxbVar.m(this);
+            zxbVar.c = p0c.A0;
+            return;
+        }
+        zxbVar.c = p0c.x0;
     }
 }

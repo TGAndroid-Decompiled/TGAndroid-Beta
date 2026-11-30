@@ -1,3 +1,5 @@
 package defpackage;
-public interface bz9 {
+public final class bz9 {
+    public String a;
+    public tv2 b;
 }

@@ -1,36 +1,63 @@
 package defpackage;
 
-import android.util.SparseArray;
-public final class gb9 implements Runnable {
-    public final byte a;
-    public final hb9 b;
+import android.content.Context;
+import android.graphics.Rect;
+import android.util.AttributeSet;
+import android.view.ViewGroup;
+public class gb9 extends ViewGroup.MarginLayoutParams {
+    public ub9 a;
+    public final Rect b;
+    public boolean c;
+    public boolean d;
 
-    public gb9(hb9 hb9Var, byte b) {
-        this.a = b;
-        this.b = hb9Var;
+    public gb9(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet);
+        this.b = new Rect();
+        this.c = true;
+        this.d = false;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        hb9 hb9Var = this.b;
-        switch (b) {
-            case 0:
-                SparseArray sparseArray = hb9Var.n;
-                int size = sparseArray.size();
-                for (int i = 0; i < size; i++) {
-                    ((kb9) sparseArray.valueAt(i)).getClass();
-                    kb9.a(null, null);
-                }
-                sparseArray.clear();
-                return;
-            default:
-                nb9 nb9Var = hb9Var.r;
-                if (nb9Var.E == hb9Var) {
-                    nb9Var.p();
-                    return;
-                }
-                return;
+    public final int a() {
+        ub9 ub9Var = this.a;
+        if (ub9Var == null) {
+            return -1;
         }
+        return ub9Var.b();
+    }
+
+    public final int b() {
+        ub9 ub9Var = this.a;
+        if (ub9Var == null) {
+            return -1;
+        }
+        return ub9Var.c();
+    }
+
+    public gb9(int i, int i2) {
+        super(i, i2);
+        this.b = new Rect();
+        this.c = true;
+        this.d = false;
+    }
+
+    public gb9(ViewGroup.MarginLayoutParams marginLayoutParams) {
+        super(marginLayoutParams);
+        this.b = new Rect();
+        this.c = true;
+        this.d = false;
+    }
+
+    public gb9(ViewGroup.LayoutParams layoutParams) {
+        super(layoutParams);
+        this.b = new Rect();
+        this.c = true;
+        this.d = false;
+    }
+
+    public gb9(gb9 gb9Var) {
+        super((ViewGroup.LayoutParams) gb9Var);
+        this.b = new Rect();
+        this.c = true;
+        this.d = false;
     }
 }

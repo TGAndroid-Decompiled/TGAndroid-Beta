@@ -1,28 +1,35 @@
 package defpackage;
-public final class zzb extends ulc {
-    public boolean a = false;
-    public final byte b;
-    public final a0c c;
-
-    public zzb(a0c a0cVar, int i) {
-        this.c = a0cVar;
-        this.b = i;
+public enum zzb extends p0c {
+    public zzb() {
+        super("DoctypePublicIdentifier_doubleQuoted", 56);
     }
 
     @Override
-    public final void a() {
-        this.a = true;
-    }
-
-    @Override
-    public final void b() {
-        this.c.a.setVisibility(0);
-    }
-
-    @Override
-    public final void c() {
-        if (!this.a) {
-            this.c.a.setVisibility(this.b);
+    public final void c(zxb zxbVar, kk1 kk1Var) {
+        qxb qxbVar = zxbVar.m;
+        char d = kk1Var.d();
+        if (d != 0) {
+            if (d != '\"') {
+                kyb kybVar = p0c.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        qxbVar.f.append(d);
+                        return;
+                    }
+                    zxbVar.l(this);
+                    zxbVar.j();
+                    zxbVar.c = kybVar;
+                    return;
+                }
+                zxbVar.m(this);
+                zxbVar.j();
+                zxbVar.c = kybVar;
+                return;
+            }
+            zxbVar.c = p0c.w0;
+            return;
         }
+        zxbVar.m(this);
+        qxbVar.f.append((char) 65533);
     }
 }

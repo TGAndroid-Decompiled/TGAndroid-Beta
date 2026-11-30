@@ -1,169 +1,152 @@
 package defpackage;
 
-import android.accounts.Account;
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.content.SharedPreferences;
-import android.net.Uri;
 import android.text.TextUtils;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Scope;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.concurrent.locks.ReentrantLock;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class q7b {
-    public static final ReentrantLock c = new ReentrantLock();
-    public static q7b d;
-    public final ReentrantLock a = new ReentrantLock();
-    public final SharedPreferences b;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class q7b extends FrameLayout {
+    public static int H;
+    public float E;
+    public boolean F;
+    public float G;
+    public final byte a;
+    public float b;
+    public boolean c;
+    public boolean d;
+    public final de0 e;
+    public final ImageView f;
+    public final q49 h;
+    public final View n;
+    public boolean r;
+    public final int s;
+    public dkb w;
+    public boolean x;
+    public ValueAnimator y;
 
-    public q7b(Context context) {
-        this.b = context.getSharedPreferences("com.google.android.gms.signin", 0);
-    }
-
-    public static q7b a(Context context) {
-        vye.h(context);
-        ReentrantLock reentrantLock = c;
-        reentrantLock.lock();
-        try {
-            q7b q7bVar = d;
-            if (q7bVar == null) {
-                q7bVar = new q7b(context.getApplicationContext());
-                d = q7bVar;
-            }
-            return q7bVar;
-        } finally {
-            reentrantLock.unlock();
+    public q7b(Context context, int i) {
+        super(context);
+        this.a = i;
+        int i2 = H;
+        H = i2 + 1;
+        this.s = i2;
+        if (i == 2) {
+            de0 de0Var = new de0(getContext());
+            this.e = de0Var;
+            de0Var.setLayerNum(1);
+            de0Var.setAspectFit(false);
+            de0Var.setRoundRadius(hl.M(6.0f));
+            addView(de0Var, rwe.e(26, 26, 17));
+            this.n = de0Var;
+        } else if (i == 1) {
+            ImageView imageView = new ImageView(context);
+            this.f = imageView;
+            imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            addView(imageView, rwe.e(24, 24, 17));
+            this.n = imageView;
+        } else {
+            de0 de0Var2 = new de0(getContext());
+            this.e = de0Var2;
+            de0Var2.setLayerNum(1);
+            de0Var2.setAspectFit(true);
+            de0Var2.setRoundRadius(hl.M(6.0f));
+            addView(de0Var2, rwe.e(26, 26, 17));
+            this.n = de0Var2;
         }
+        q49 q49Var = new q49(context, (byte) 5);
+        this.h = q49Var;
+        q49Var.addOnLayoutChangeListener(new rk1(this, (byte) 8));
+        q49Var.setLines(1);
+        q49Var.setEllipsize(TextUtils.TruncateAt.END);
+        q49Var.setTextSize(1, 11.0f);
+        q49Var.setGravity(1);
+        vsb.X(q49Var, xrb.G6, null);
+        addView(q49Var, rwe.d(-1, -2.0f, 81, 8.0f, 0.0f, 8.0f, 10.0f));
+        q49Var.setVisibility(8);
     }
 
-    public static final String f(String str, String str2) {
-        return uv6.o(str, ":", str2, new StringBuilder(str.length() + 1 + String.valueOf(str2).length()));
-    }
-
-    public final GoogleSignInAccount b() {
-        String e;
-        String e2 = e("defaultGoogleSignInAccount");
-        if (!TextUtils.isEmpty(e2) && (e = e(f("googleSignInAccount", e2))) != null) {
-            try {
-                return GoogleSignInAccount.b(e);
-            } catch (JSONException unused) {
-            }
+    public final void a(float f) {
+        float f2;
+        float f3;
+        byte b = this.a;
+        if (b == 2) {
+            return;
         }
-        return null;
-    }
-
-    public final void c(GoogleSignInAccount googleSignInAccount, GoogleSignInOptions googleSignInOptions) {
-        vye.h(googleSignInAccount);
-        vye.h(googleSignInOptions);
-        String str = googleSignInAccount.n;
-        d("defaultGoogleSignInAccount", str);
-        String f = f("googleSignInAccount", str);
-        JSONObject jSONObject = new JSONObject();
-        try {
-            String str2 = googleSignInAccount.a;
-            if (str2 != null) {
-                jSONObject.put("id", str2);
+        boolean z = this.r;
+        View view = this.n;
+        if (z) {
+            if (b == 1) {
+                f2 = 24.0f;
+                f3 = 38.0f;
+            } else {
+                f2 = 26.0f;
+                f3 = 44.0f;
             }
-            String str3 = googleSignInAccount.b;
-            if (str3 != null) {
-                jSONObject.put("tokenId", str3);
-            }
-            String str4 = googleSignInAccount.c;
-            if (str4 != null) {
-                jSONObject.put("email", str4);
-            }
-            String str5 = googleSignInAccount.d;
-            if (str5 != null) {
-                jSONObject.put("displayName", str5);
-            }
-            String str6 = googleSignInAccount.s;
-            if (str6 != null) {
-                jSONObject.put("givenName", str6);
-            }
-            String str7 = googleSignInAccount.w;
-            if (str7 != null) {
-                jSONObject.put("familyName", str7);
-            }
-            Uri uri = googleSignInAccount.e;
-            if (uri != null) {
-                jSONObject.put("photoUrl", uri.toString());
-            }
-            String str8 = googleSignInAccount.f;
-            if (str8 != null) {
-                jSONObject.put("serverAuthCode", str8);
-            }
-            jSONObject.put("expirationTime", googleSignInAccount.h);
-            jSONObject.put("obfuscatedIdentifier", str);
-            JSONArray jSONArray = new JSONArray();
-            ArrayList arrayList = googleSignInAccount.r;
-            Scope[] scopeArr = (Scope[]) arrayList.toArray(new Scope[arrayList.size()]);
-            Arrays.sort(scopeArr, rv6.f);
-            int i = 0;
-            for (Scope scope : scopeArr) {
-                jSONArray.put(scope.b);
-            }
-            jSONObject.put("grantedScopes", jSONArray);
-            jSONObject.remove("serverAuthCode");
-            d(f, jSONObject.toString());
-            String f2 = f("googleSignInOptions", str);
-            String str9 = googleSignInOptions.n;
-            String str10 = googleSignInOptions.h;
-            JSONObject jSONObject2 = new JSONObject();
-            try {
-                JSONArray jSONArray2 = new JSONArray();
-                ArrayList arrayList2 = googleSignInOptions.b;
-                Collections.sort(arrayList2, GoogleSignInOptions.G);
-                int size = arrayList2.size();
-                while (i < size) {
-                    Object obj = arrayList2.get(i);
-                    i++;
-                    jSONArray2.put(((Scope) obj).b);
-                }
-                jSONObject2.put("scopes", jSONArray2);
-                Account account = googleSignInOptions.c;
-                if (account != null) {
-                    jSONObject2.put("accountName", account.name);
-                }
-                jSONObject2.put("idTokenRequested", googleSignInOptions.d);
-                jSONObject2.put("forceCodeForRefreshToken", googleSignInOptions.f);
-                jSONObject2.put("serverAuthRequested", googleSignInOptions.e);
-                if (!TextUtils.isEmpty(str10)) {
-                    jSONObject2.put("serverClientId", str10);
-                }
-                if (!TextUtils.isEmpty(str9)) {
-                    jSONObject2.put("hostedDomain", str9);
-                }
-                d(f2, jSONObject2.toString());
-            } catch (JSONException e) {
-                wtb.m(e);
-            }
-        } catch (JSONException e2) {
-            wtb.m(e2);
+            int i = oy9.u0;
+            float f4 = 1.0f - f;
+            view.setTranslationY((((hl.M(36.0f - f2) / 2.0f) - (hl.M(86.0f - f3) / 2.0f)) * f4) - (hl.M(8.0f) * f));
+            view.setTranslationX(((hl.M(33.0f - f2) / 2.0f) - (hl.M(64.0f - f3) / 2.0f)) * f4);
+            float max = Math.max(0.0f, (f - 0.5f) / 0.5f);
+            q49 q49Var = this.h;
+            q49Var.setAlpha(max);
+            q49Var.setTranslationY((-hl.M(40.0f)) * f4);
+            q49Var.setTranslationX((-hl.M(12.0f)) * f4);
+            view.setPivotX(0.0f);
+            view.setPivotY(0.0f);
+            float f5 = ((f2 / f3) * f4) + f;
+            view.setScaleX(f5);
+            view.setScaleY(f5);
+            return;
         }
+        view.setTranslationX(0.0f);
+        view.setTranslationY(0.0f);
+        view.setScaleX(1.0f);
+        view.setScaleY(1.0f);
     }
 
-    public final void d(String str, String str2) {
-        ReentrantLock reentrantLock = this.a;
-        reentrantLock.lock();
-        try {
-            this.b.edit().putString(str, str2).apply();
-        } finally {
-            reentrantLock.unlock();
-        }
+    public float getTextWidth() {
+        return this.G;
     }
 
-    public final String e(String str) {
-        ReentrantLock reentrantLock = this.a;
-        reentrantLock.lock();
-        try {
-            return this.b.getString(str, null);
-        } finally {
-            reentrantLock.unlock();
+    public void setExpanded(boolean z) {
+        float f;
+        float f2;
+        float f3;
+        int i;
+        byte b = this.a;
+        if (b != 2) {
+            this.r = z;
+            if (b == 1) {
+                f = 24.0f;
+                f2 = 38.0f;
+            } else {
+                f = 26.0f;
+                f2 = 44.0f;
+            }
+            View view = this.n;
+            ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+            if (z) {
+                f3 = f2;
+            } else {
+                f3 = f;
+            }
+            layoutParams.width = hl.M(f3);
+            ViewGroup.LayoutParams layoutParams2 = view.getLayoutParams();
+            if (z) {
+                f = f2;
+            }
+            layoutParams2.height = hl.M(f);
+            if (z) {
+                i = 0;
+            } else {
+                i = 8;
+            }
+            this.h.setVisibility(i);
+            if (b != 1 && this.x) {
+                this.e.setRoundRadius(hl.M(view.getLayoutParams().width / 2.0f));
+            }
         }
     }
 }

@@ -1,35 +1,35 @@
 package defpackage;
 public final class k30 implements Runnable {
     public final byte a;
-    public final th2 b;
-    public final y93 c;
+    public final uh2 b;
+    public final ba3 c;
 
-    public k30(th2 th2Var, y93 y93Var, byte b) {
+    public k30(uh2 uh2Var, ba3 ba3Var, byte b) {
         this.a = b;
-        this.b = th2Var;
-        this.c = y93Var;
+        this.b = uh2Var;
+        this.c = ba3Var;
     }
 
     @Override
     public final void run() {
         switch (this.a) {
             case 0:
-                th2 th2Var = this.b;
-                y93 y93Var = this.c;
-                synchronized (y93Var) {
+                uh2 uh2Var = this.b;
+                ba3 ba3Var = this.c;
+                synchronized (ba3Var) {
                 }
-                String str = xec.a;
-                na3 na3Var = ((w64) ((o30) th2Var.c)).a.s;
-                tj R = na3Var.R((z07) na3Var.d.e);
-                na3Var.V(R, 1013, new ja3(R, y93Var, (byte) 13));
+                String str = egc.a;
+                qa3 qa3Var = ((y64) ((o30) uh2Var.c)).a.s;
+                uj R = qa3Var.R((a27) qa3Var.d.e);
+                qa3Var.V(R, 1013, new ma3(R, ba3Var, (byte) 15));
                 return;
             default:
-                th2 th2Var2 = this.b;
-                y93 y93Var2 = this.c;
-                String str2 = xec.a;
-                na3 na3Var2 = ((w64) ((o30) th2Var2.c)).a.s;
-                tj U = na3Var2.U();
-                na3Var2.V(U, 1007, new ja3(U, y93Var2, (byte) 8));
+                uh2 uh2Var2 = this.b;
+                ba3 ba3Var2 = this.c;
+                String str2 = egc.a;
+                qa3 qa3Var2 = ((y64) ((o30) uh2Var2.c)).a.s;
+                uj U = qa3Var2.U();
+                qa3Var2.V(U, 1007, new ma3(U, ba3Var2, (byte) 10));
                 return;
         }
     }

@@ -1,30 +1,55 @@
 package defpackage;
-public final class nnf implements qnf {
-    public final qnf[] a;
 
-    public nnf(qnf... qnfVarArr) {
-        this.a = qnfVarArr;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+public final class nnf implements ewd {
+    public final WeakReference a;
+    public final zlf b = new zlf(this);
+
+    public nnf(ngf ngfVar) {
+        this.a = new WeakReference(ngfVar);
     }
 
     @Override
-    public final fof zzb(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            qnf qnfVar = this.a[i];
-            if (qnfVar.zzc(cls)) {
-                return qnfVar.zzb(cls);
-            }
-        }
-        n1d.c("No factory is available for message type: ".concat(cls.getName()));
-        return null;
+    public final void c(Runnable runnable, Executor executor) {
+        this.b.c(runnable, executor);
     }
 
     @Override
-    public final boolean zzc(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            if (this.a[i].zzc(cls)) {
-                return true;
-            }
+    public final boolean cancel(boolean z) {
+        ngf ngfVar = (ngf) this.a.get();
+        boolean cancel = this.b.cancel(z);
+        if (cancel && ngfVar != null) {
+            ngfVar.a = null;
+            ngfVar.b = null;
+            ngfVar.c.i(null);
+            return true;
         }
-        return false;
+        return cancel;
+    }
+
+    @Override
+    public final Object get() {
+        return this.b.get();
+    }
+
+    @Override
+    public final boolean isCancelled() {
+        return this.b.a instanceof n2e;
+    }
+
+    @Override
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    public final String toString() {
+        return this.b.toString();
+    }
+
+    @Override
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
     }
 }

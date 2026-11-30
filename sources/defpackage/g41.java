@@ -8,8 +8,8 @@ public final class g41 extends s12 {
     public final byte H4;
     public final Object I4;
 
-    public g41(Context context, e eVar, kqb kqbVar, io1 io1Var) {
-        super(context, eVar, false, false, true, kqbVar);
+    public g41(Context context, e eVar, trb trbVar, io1 io1Var) {
+        super(context, eVar, false, false, true, trbVar);
         this.H4 = (byte) 2;
         this.I4 = io1Var;
     }
@@ -24,7 +24,7 @@ public final class g41 extends s12 {
                 h41 h41Var = (h41) obj;
                 g41 g41Var = h41Var.M;
                 if (g41Var != null && g41Var.isShowing()) {
-                    gl.W2(h41Var.getParentActivity(), h41.b0(h41Var));
+                    hl.W2(h41Var.getParentActivity(), h41.c0(h41Var));
                 }
                 super.H();
                 return;
@@ -34,14 +34,14 @@ public final class g41 extends s12 {
                 if (g41Var2 != null && (g41Var2.isShowing() || this.r2)) {
                     Activity parentActivity = cv1Var.getParentActivity();
                     i = ((e) cv1Var).classGuid;
-                    gl.W2(parentActivity, i);
+                    hl.W2(parentActivity, i);
                 }
                 super.H();
-                cv1Var.ia(false, true);
+                cv1Var.ha(false, true);
                 qt1 qt1Var = cv1Var.m1;
                 if (qt1Var != null) {
-                    WeakHashMap weakHashMap = zjc.a;
-                    pjc.c(qt1Var);
+                    WeakHashMap weakHashMap = hlc.a;
+                    xkc.c(qt1Var);
                     return;
                 }
                 return;
@@ -60,7 +60,7 @@ public final class g41 extends s12 {
     }
 
     @Override
-    public final void k0() {
+    public final void l0() {
         int i;
         pr1 pr1Var;
         byte b = this.H4;
@@ -74,7 +74,7 @@ public final class g41 extends s12 {
                 }
                 g41 g41Var2 = h41Var.M;
                 if (g41Var2 != null && g41Var2.isShowing()) {
-                    gl.W2(h41Var.getParentActivity(), h41.c0(h41Var));
+                    hl.W2(h41Var.getParentActivity(), h41.d0(h41Var));
                     return;
                 }
                 return;
@@ -106,13 +106,13 @@ public final class g41 extends s12 {
                     if (g41Var4 != null && g41Var4.isShowing()) {
                         Activity parentActivity = cv1Var.getParentActivity();
                         i = ((e) cv1Var).classGuid;
-                        gl.W2(parentActivity, i);
+                        hl.W2(parentActivity, i);
                     }
-                    cv1Var.ia(false, false);
+                    cv1Var.ha(false, false);
                     qt1 qt1Var = cv1Var.m1;
                     if (qt1Var != null) {
-                        WeakHashMap weakHashMap = zjc.a;
-                        pjc.c(qt1Var);
+                        WeakHashMap weakHashMap = hlc.a;
+                        xkc.c(qt1Var);
                         return;
                     }
                     return;
@@ -122,29 +122,29 @@ public final class g41 extends s12 {
             default:
                 return;
             case 3:
-                m88 m88Var = (m88) obj;
-                g41 g41Var5 = m88Var.s2;
+                t98 t98Var = (t98) obj;
+                g41 g41Var5 = t98Var.y2;
                 if (g41Var5 != null) {
                     g41Var5.w0(false);
                 }
-                f78 f78Var = m88Var.L1;
-                if (f78Var != null && f78Var.getEditField() != null) {
-                    m88Var.L1.getEditField().requestFocus();
+                m88 m88Var = t98Var.R1;
+                if (m88Var != null && m88Var.getEditField() != null) {
+                    t98Var.R1.getEditField().requestFocus();
                     return;
                 }
                 return;
         }
     }
 
-    public g41(e eVar, Activity activity, e eVar2, kqb kqbVar, byte b) {
-        super(activity, eVar2, false, false, true, kqbVar);
+    public g41(e eVar, Activity activity, e eVar2, trb trbVar, byte b) {
+        super(activity, eVar2, false, false, true, trbVar);
         this.H4 = b;
         this.I4 = eVar;
     }
 
-    public g41(m88 m88Var, Context context, g63 g63Var) {
-        super(context, null, false, false, true, g63Var);
+    public g41(t98 t98Var, Context context, j63 j63Var) {
+        super(context, null, false, false, true, j63Var);
         this.H4 = (byte) 3;
-        this.I4 = m88Var;
+        this.I4 = t98Var;
     }
 }

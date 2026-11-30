@@ -1,17 +1,19 @@
 package defpackage;
-public final class d0e implements us7 {
-    public static final d0e a = new Object();
-
-    static {
-        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
+public abstract class d0e {
+    public static final Object a(xx2 xx2Var, Object obj, Object obj2, kt4 kt4Var, kx2 kx2Var) {
+        Object c = smd.c(xx2Var, obj2);
+        try {
+            bua buaVar = new bua(kx2Var, xx2Var);
+            pbc.a(2, kt4Var);
+            Object invoke = kt4Var.invoke(obj, buaVar);
+            smd.a(xx2Var, c);
+            if (invoke == gy2.a) {
+                kx2Var.getClass();
+            }
+            return invoke;
+        } catch (Throwable th) {
+            smd.a(xx2Var, c);
+            throw th;
         }
-        throw new ClassCastException();
     }
 }

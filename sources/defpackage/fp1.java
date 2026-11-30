@@ -11,18 +11,18 @@ public final class fp1 extends AnimatorListenerAdapter {
     public final boolean b;
     public final de0 c;
     public final bv1 d;
-    public final qoa e;
+    public final xpa e;
     public final boolean f;
     public final qu1 h;
     public final cv1 n;
 
-    public fp1(cv1 cv1Var, boolean z, boolean z2, de0 de0Var, bv1 bv1Var, qoa qoaVar, boolean z3, qu1 qu1Var) {
+    public fp1(cv1 cv1Var, boolean z, boolean z2, de0 de0Var, bv1 bv1Var, xpa xpaVar, boolean z3, qu1 qu1Var) {
         this.n = cv1Var;
         this.a = z;
         this.b = z2;
         this.c = de0Var;
         this.d = bv1Var;
-        this.e = qoaVar;
+        this.e = xpaVar;
         this.f = z3;
         this.h = qu1Var;
     }
@@ -46,7 +46,7 @@ public final class fp1 extends AnimatorListenerAdapter {
                 return;
             }
             objArr[1] = new AnimatorSet();
-            objArr[1].setInterpolator(t43.h);
+            objArr[1].setInterpolator(v43.h);
             objArr[1].setDuration(360L);
             ArrayList arrayList = new ArrayList();
             if (z2) {

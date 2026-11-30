@@ -23,13 +23,13 @@ public interface cl1 {
 
     void j(fl1 fl1Var);
 
-    void k(fl1 fl1Var, String str);
+    void l(fl1 fl1Var, String str);
 
     void n(fl1 fl1Var, int i, int i2);
 
     void o(fl1 fl1Var);
 
-    void q(fl1 fl1Var, TLRPC.Document document, TLRPC.VideoSize videoSize);
+    void r(fl1 fl1Var, TLRPC.Document document, TLRPC.VideoSize videoSize);
 
     e w();
 

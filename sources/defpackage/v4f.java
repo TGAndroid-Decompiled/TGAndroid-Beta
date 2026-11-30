@@ -1,17 +1,15 @@
 package defpackage;
-public final class v4f implements us7 {
-    public static final v4f a = new Object();
+public abstract class v4f {
+    public static final z4f a;
+    public static final z4f b;
 
     static {
-        mqb.y(mqb.p(upd.class, new pnd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
+        z4f z4fVar = null;
+        try {
+            z4fVar = (z4f) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        a = z4fVar;
+        b = new Object();
     }
 }

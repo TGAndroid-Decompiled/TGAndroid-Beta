@@ -1,4 +1,7 @@
 package defpackage;
-public interface ijb {
-    Object j();
+public final class ijb extends kx5 {
+    @Override
+    public final boolean m(Throwable th) {
+        return false;
+    }
 }

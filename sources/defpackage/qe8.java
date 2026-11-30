@@ -1,25 +1,23 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.text.style.LineHeightSpan;
-public final class qe8 implements LineHeightSpan {
-    public final byte a;
+import org.telegram.ui.PhotoViewer;
+public final class qe8 implements xf5 {
+    public final PhotoViewer a;
 
-    public qe8(byte b) {
-        this.a = b;
+    public qe8(PhotoViewer photoViewer) {
+        this.a = photoViewer;
     }
 
-    @Override
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                fontMetricsInt.descent = gl.M(4.0f) + fontMetricsInt.descent;
-                fontMetricsInt.ascent = fontMetricsInt.ascent;
-                return;
-            default:
-                fontMetricsInt.ascent -= gl.M(2.0f);
-                fontMetricsInt.top -= gl.M(2.0f);
-                return;
+    public final void a(int i) {
+        PhotoViewer photoViewer = this.a;
+        photoViewer.O4 = -1;
+        pp5 pp5Var = photoViewer.i5;
+        if (pp5Var != null) {
+            pp5Var.a();
+            photoViewer.i5 = null;
         }
+        photoViewer.k5 = true;
+        photoViewer.K1(i);
+        photoViewer.k5 = false;
     }
 }

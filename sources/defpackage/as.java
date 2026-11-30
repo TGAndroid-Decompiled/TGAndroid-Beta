@@ -1,5 +1,5 @@
 package defpackage;
-public final class as extends ja {
+public final class as extends ka {
     public final String c;
     public final byte d;
 

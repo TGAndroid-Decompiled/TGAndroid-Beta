@@ -1,50 +1,58 @@
 package defpackage;
 
-import android.text.TextUtils;
-public final class lz6 implements tz6 {
-    public final byte a;
-    public final uz6 b;
-    public final Object c;
+import android.content.Context;
+import android.media.session.MediaSession;
+import android.os.Bundle;
+import android.os.RemoteCallbackList;
+import java.util.ArrayList;
+public class lz6 {
+    public final MediaSession a;
+    public final kz6 b;
+    public final uz6 c;
+    public final Bundle e;
+    public cj8 g;
+    public ArrayList h;
+    public wv6 i;
+    public byte j;
+    public int k;
+    public iz6 l;
+    public w07 m;
+    public final Object d = new Object();
+    public final RemoteCallbackList f = new RemoteCallbackList();
 
-    public lz6(uz6 uz6Var, Object obj, byte b) {
-        this.a = b;
-        this.b = uz6Var;
-        this.c = obj;
+    public lz6(Context context, String str, Bundle bundle) {
+        MediaSession a = a(context, str, bundle);
+        this.a = a;
+        kz6 kz6Var = new kz6(this);
+        this.b = kz6Var;
+        this.c = new uz6(a.getSessionToken(), kz6Var);
+        this.e = bundle;
+        a.setFlags(3);
     }
 
-    @Override
-    public final void a(by6 by6Var) {
-        byte b = this.a;
-        Object obj = this.c;
-        uz6 uz6Var = this.b;
-        switch (b) {
-            case 0:
-                cz6 cz6Var = uz6Var.j;
-                cz6Var.t();
-                ((kn2) obj).e(cz6Var.t);
-                return;
-            default:
-                String str = ((rt6) obj).a;
-                if (TextUtils.isEmpty(str)) {
-                    bid.f("MediaSessionLegacyStub", "onRemoveQueueItem(): Media ID shouldn't be null");
-                    return;
-                }
-                cz6 cz6Var2 = uz6Var.j;
-                cz6Var2.t();
-                qi8 qi8Var = cz6Var2.t;
-                if (!qi8Var.m0(17)) {
-                    bid.f("MediaSessionLegacyStub", "Can't remove item by ID without COMMAND_GET_TIMELINE being available");
-                    return;
-                }
-                qub y0 = qi8Var.y0();
-                pub pubVar = new pub();
-                for (int i = 0; i < y0.o(); i++) {
-                    if (TextUtils.equals(y0.m(i, pubVar, 0L).b.a, str)) {
-                        qi8Var.O(i);
-                        return;
-                    }
-                }
-                return;
+    public MediaSession a(Context context, String str, Bundle bundle) {
+        return new MediaSession(context, str);
+    }
+
+    public final iz6 b() {
+        iz6 iz6Var;
+        synchronized (this.d) {
+            iz6Var = this.l;
+        }
+        return iz6Var;
+    }
+
+    public w07 c() {
+        w07 w07Var;
+        synchronized (this.d) {
+            w07Var = this.m;
+        }
+        return w07Var;
+    }
+
+    public void d(w07 w07Var) {
+        synchronized (this.d) {
+            this.m = w07Var;
         }
     }
 }

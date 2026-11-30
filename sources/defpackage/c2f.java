@@ -1,18 +1,32 @@
 package defpackage;
-public abstract class c2f {
-    public static String a(String str, String str2) {
-        int length = str.length() - str2.length();
-        if (length >= 0 && length <= 1) {
-            StringBuilder sb = new StringBuilder(str2.length() + str.length());
-            for (int i = 0; i < str.length(); i++) {
-                sb.append(str.charAt(i));
-                if (str2.length() > i) {
-                    sb.append(str2.charAt(i));
-                }
+public final class c2f implements k3f {
+    public k3f[] a;
+
+    @Override
+    public final boolean zza(Class cls) {
+        for (k3f k3fVar : this.a) {
+            if (k3fVar.zza(cls)) {
+                return true;
             }
-            return sb.toString();
         }
-        kr5.i("Invalid input received");
-        return null;
+        return false;
+    }
+
+    @Override
+    public final y5f zzb(Class cls) {
+        k3f[] k3fVarArr;
+        String str;
+        for (k3f k3fVar : this.a) {
+            if (k3fVar.zza(cls)) {
+                return k3fVar.zzb(cls);
+            }
+        }
+        String name = cls.getName();
+        if (name.length() != 0) {
+            str = "No factory is available for message type: ".concat(name);
+        } else {
+            str = new String("No factory is available for message type: ");
+        }
+        throw new UnsupportedOperationException(str);
     }
 }

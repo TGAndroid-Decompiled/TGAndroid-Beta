@@ -24,7 +24,7 @@ public final class ay1 implements TextWatcher {
     public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         if (!this.d) {
             ChatActivityEnterView chatActivityEnterView = this.f;
-            if (chatActivityEnterView.u3 && !chatActivityEnterView.r0()) {
+            if (chatActivityEnterView.u3 && !chatActivityEnterView.s0()) {
                 this.c = charSequence.toString();
             }
         }
@@ -44,7 +44,7 @@ public final class ay1 implements TextWatcher {
             ChatActivityEnterView chatActivityEnterView = this.f;
             py1 py1Var = chatActivityEnterView.V0;
             if (py1Var == null) {
-                currentPage = ce7.d1().getInt("selected_page", 0);
+                currentPage = ef7.d1().getInt("selected_page", 0);
             } else {
                 currentPage = py1Var.getCurrentPage();
             }
@@ -104,7 +104,7 @@ public final class ay1 implements TextWatcher {
             }
             chatActivityEnterView.M2 = false;
             chatActivityEnterView.P(true);
-            CharSequence n1 = gl.n1(charSequence.toString());
+            CharSequence n1 = hl.n1(charSequence.toString());
             if (chatActivityEnterView.O3 != null && !chatActivityEnterView.G3) {
                 int i4 = i3 + 1;
                 if (i2 > i4 || i3 - i2 > 2 || TextUtils.isEmpty(charSequence)) {
@@ -125,7 +125,7 @@ public final class ay1 implements TextWatcher {
                 chatActivityEnterView.r3 = System.currentTimeMillis();
                 az1 az1Var2 = chatActivityEnterView.O3;
                 if (az1Var2 != null) {
-                    az1Var2.p1();
+                    az1Var2.o1();
                 }
             }
             chatActivityEnterView.K2();

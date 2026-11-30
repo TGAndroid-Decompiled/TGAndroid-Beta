@@ -15,10 +15,10 @@ public abstract class n70 {
 
     public static void a(Task task, Activity activity) {
         ?? obj = new Object();
-        int incrementAndGet = sod.f.incrementAndGet();
+        int incrementAndGet = kqd.f.incrementAndGet();
         obj.a = incrementAndGet;
-        sod.e.put(incrementAndGet, obj);
-        sod.d.postDelayed(obj, 600000L);
+        kqd.e.put(incrementAndGet, obj);
+        kqd.d.postDelayed(obj, 600000L);
         task.addOnCompleteListener(obj);
         FragmentTransaction beginTransaction = activity.getFragmentManager().beginTransaction();
         int i = obj.a;

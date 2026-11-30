@@ -1,48 +1,44 @@
 package defpackage;
-public final class nxe extends p9e {
-    private static final nxe zzb;
-    private int zzd;
-    private tqe zze;
-    private long zzf;
+
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+public abstract class nxe {
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
 
     static {
-        ?? p9eVar = new p9e();
-        zzb = p9eVar;
-        p9e.k(nxe.class, p9eVar);
-    }
-
-    public static void n(nxe nxeVar, tqe tqeVar) {
-        nxeVar.zze = tqeVar;
-        nxeVar.zzd |= 1;
-    }
-
-    public static void o(nxe nxeVar, long j) {
-        nxeVar.zzd |= 2;
-        nxeVar.zzf = j;
-    }
-
-    public static cxe p() {
-        return (cxe) zzb.f();
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new r7e(zzb);
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length >= 0) {
+                if (length <= Integer.MAX_VALUE) {
+                    return;
                 }
-                return new p9e();
+                throw mye.a();
             }
-            return new iie(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
+            throw mye.b();
+        } catch (mye e) {
+            throw new IllegalArgumentException(e);
         }
-        return (byte) 1;
+    }
+
+    public static int a(long j) {
+        return (int) (j ^ (j >>> 32));
+    }
+
+    public static uwe b(Object obj, Object obj2) {
+        uwe uweVar = (uwe) ((wme) obj);
+        qwe qweVar = (qwe) uweVar.d(5);
+        qweVar.a(uweVar);
+        wme wmeVar = (wme) obj2;
+        if (qweVar.a.getClass().isInstance(wmeVar)) {
+            qweVar.a((uwe) wmeVar);
+            return qweVar.e();
+        }
+        wd6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
     }
 }

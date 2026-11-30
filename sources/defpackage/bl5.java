@@ -1,3 +1,9 @@
 package defpackage;
-public final class bl5 extends dl5 {
+
+import android.graphics.Canvas;
+import android.graphics.RectF;
+public interface bl5 {
+    void a(oib oibVar, RectF rectF);
+
+    void f(Canvas canvas, RectF rectF);
 }

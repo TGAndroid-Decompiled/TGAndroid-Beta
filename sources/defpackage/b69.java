@@ -1,44 +1,84 @@
 package defpackage;
+public final class b69 {
+    public final long a;
+    public final long b;
+    public final String c;
+    public int d;
 
-import android.view.View;
-import java.util.ArrayList;
-public final class b69 implements z89 {
-    public final byte a;
-    public final Object b;
-
-    public b69(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public b69(long j, long j2, String str) {
+        this.c = str == null ? "" : str;
+        this.a = j;
+        this.b = j2;
     }
 
-    private final void a(int i, View view) {
-        Boolean bool;
-        e3c e3cVar = (e3c) this.b;
-        ArrayList arrayList = e3cVar.U;
-        if (i >= 0 && i < arrayList.size()) {
-            b3c b3cVar = (b3c) arrayList.get(i);
-            long j = b3cVar.a;
-            if (j != 0) {
-                if (e3cVar.V == j) {
-                    j = 0;
-                }
-                e3cVar.V = j;
-            } else {
-                if (b3cVar.b.equals(e3cVar.W)) {
-                    bool = null;
+    public final b69 a(b69 b69Var, String str) {
+        b69 b69Var2;
+        long j;
+        String c = w6f.c(str, this.c);
+        if (b69Var != null) {
+            long j2 = b69Var.b;
+            if (c.equals(w6f.c(str, b69Var.c))) {
+                long j3 = this.b;
+                long j4 = -1;
+                if (j3 != -1) {
+                    j = j2;
+                    long j5 = this.a;
+                    b69Var2 = null;
+                    if (j5 + j3 == b69Var.a) {
+                        if (j != -1) {
+                            j4 = j3 + j;
+                        }
+                        return new b69(j5, j4, c);
+                    }
                 } else {
-                    bool = b3cVar.b;
+                    b69Var2 = null;
+                    j = j2;
                 }
-                e3cVar.W = bool;
+                if (j != -1) {
+                    long j6 = b69Var.a;
+                    if (j6 + j == this.a) {
+                        if (j3 != -1) {
+                            j4 = j + j3;
+                        }
+                        return new b69(j6, j4, c);
+                    }
+                }
+                return b69Var2;
             }
-            gl.e0(e3cVar.S, new s2c((byte) 0));
-            e3cVar.l(false);
-            e3cVar.n();
+            return null;
         }
+        return null;
     }
 
-    @Override
-    public final void e(int r26, android.view.View r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b69.e(int, android.view.View):void");
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && b69.class == obj.getClass()) {
+            b69 b69Var = (b69) obj;
+            if (this.a == b69Var.a && this.b == b69Var.b && this.c.equals(b69Var.c)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i = this.d;
+        if (i == 0) {
+            int hashCode = this.c.hashCode() + ((((527 + ((int) this.a)) * 31) + ((int) this.b)) * 31);
+            this.d = hashCode;
+            return hashCode;
+        }
+        return i;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("RangedUri(referenceUri=");
+        sb.append(this.c);
+        sb.append(", start=");
+        sb.append(this.a);
+        sb.append(", length=");
+        return uv6.q(sb, this.b, ")");
     }
 }

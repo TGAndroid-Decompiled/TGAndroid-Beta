@@ -1,505 +1,282 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.graphics.RenderNode;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
+import android.graphics.RectF;
 import android.view.View;
-import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.HashSet;
-public class jpa extends FrameLayout implements hqb {
-    public static boolean f0;
-    public float E;
-    public int F;
-    public boolean G;
-    public final vl5 H;
-    public gb I;
-    public int J;
-    public boolean K;
-    public jqa L;
-    public vs8 M;
-    public boolean N;
-    public final ArrayList O;
-    public final ArrayList P;
-    public final Paint Q;
-    public final Paint R;
-    public final Paint S;
-    public final Paint T;
-    public float U;
-    public float V;
-    public float W;
-    public final Rect a;
-    public RenderNode[] a0;
-    public Drawable b;
-    public final boolean[] b0;
-    public boolean c;
-    public final boolean[] c0;
-    public Drawable d;
-    public final ArrayList d0;
-    public boolean e;
-    public final ArrayList e0;
-    public int f;
-    public int h;
-    public ipa n;
-    public final ArrayList r;
-    public boolean s;
-    public kyc w;
-    public float x;
-    public float y;
+import java.util.HashMap;
+import java.util.Iterator;
+public final class jpa extends LinearLayout {
+    public final cpa a;
+    public final boolean b;
+    public final HashMap c;
+    public final ArrayList d;
+    public final h96 e;
+    public boolean f;
 
-    public jpa(Context context, vl5 vl5Var) {
+    public jpa(Context context, cpa cpaVar, boolean z) {
         super(context);
-        this.a = new Rect();
-        this.r = new ArrayList();
-        this.s = true;
-        this.E = 1.0f;
-        this.G = true;
-        this.O = new ArrayList(10);
-        this.P = new ArrayList();
-        this.Q = new Paint();
-        this.R = new Paint();
-        this.S = new Paint();
-        this.T = new Paint();
-        this.U = 1.0f;
-        this.b0 = new boolean[2];
-        this.c0 = new boolean[2];
-        this.d0 = new ArrayList();
-        this.e0 = new ArrayList();
-        setWillNotDraw(false);
-        this.H = vl5Var;
-        this.I = null;
+        this.c = new HashMap();
+        this.d = new ArrayList();
+        this.e = new h96(new gpa(this), v43.h, 380L);
+        this.f = true;
+        this.a = cpaVar;
+        this.b = z;
+        setOrientation(0);
+        setGravity(21);
     }
 
-    public static boolean E() {
-        if (Build.VERSION.SDK_INT >= 31 && kha.X) {
-            return true;
+    public static int e(View view) {
+        int measuredWidth;
+        LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) view.getLayoutParams();
+        if (view.getMeasuredWidth() > 0 || (measuredWidth = layoutParams.width) <= 0) {
+            measuredWidth = view.getMeasuredWidth();
+        }
+        return measuredWidth + layoutParams.leftMargin + layoutParams.rightMargin;
+    }
+
+    public static boolean g(View view) {
+        if (view.getVisibility() != 8) {
+            if (!(view instanceof kpa) || ((kpa) view).D0) {
+                return true;
+            }
+            return false;
         }
         return false;
     }
 
-    public static float getBlurRadius() {
-        int o = kha.o();
-        if (o != 1) {
-            if (o != 2) {
-                return 3.0f;
-            }
-            return 60.0f;
-        }
-        return 4.0f;
+    public final kpa a(int i, int i2) {
+        return b(i, i2, null, null, hl.M(48.0f), null);
     }
 
-    public static float getRenderNodeScale() {
-        int M;
-        int o = kha.o();
-        if (o != 1) {
-            if (o != 2) {
-                M = gl.M(15.0f);
-            } else {
-                return gl.p;
-            }
-        } else {
-            M = gl.M(12.0f);
-        }
-        return M;
-    }
-
-    public final void F() {
-        if (!this.e && !this.c) {
-            kyc kycVar = this.w;
-            if (kycVar != null) {
-                kycVar.b(false);
-                this.w = null;
-                this.E = 1.0f;
-                this.x = 0.0f;
-                this.y = 0.0f;
-                return;
-            }
-            return;
-        }
-        if (this.w == null) {
-            kyc kycVar2 = new kyc(getContext());
-            this.w = kycVar2;
-            kycVar2.n = new qia(this, (byte) 2);
-            if (getMeasuredWidth() != 0 && getMeasuredHeight() != 0) {
-                kyc kycVar3 = this.w;
-                int measuredWidth = getMeasuredWidth();
-                int measuredHeight = getMeasuredHeight();
-                kycVar3.getClass();
-                this.E = kyc.a(measuredWidth, measuredHeight);
-            }
-        }
-        if (!this.G) {
-            this.w.b(true);
-        }
-    }
-
-    public final void G(Canvas canvas) {
-        if (this.M != null && pqb.G1 && l96.e(32)) {
-            if (this.L == null) {
-                jqa jqaVar = new jqa(1);
-                this.L = jqaVar;
-                jqaVar.g = -1;
-                jqaVar.c();
-            }
-            this.L.b(canvas, this.M);
-        }
-    }
-
-    public void H(Canvas canvas, float f, Rect rect, Paint paint, boolean z) {
-        int i;
-        if (E() && kha.o() == 2) {
-            i = pqb.og;
-        } else {
-            i = pqb.pg;
-        }
-        I(canvas, f, rect, paint, z, Color.alpha(pqb.v0(i, getResourceProvider())));
-    }
-
-    public final void I(android.graphics.Canvas r21, float r22, android.graphics.Rect r23, android.graphics.Paint r24, boolean r25, int r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jpa.I(android.graphics.Canvas, float, android.graphics.Rect, android.graphics.Paint, boolean, int):void");
-    }
-
-    public void L() {
-        kha.f();
-    }
-
-    public final void M() {
-        boolean[] zArr = this.c0;
-        int i = 0;
-        zArr[0] = true;
-        zArr[1] = true;
-        while (true) {
-            ArrayList arrayList = this.P;
-            if (i < arrayList.size()) {
-                ((View) arrayList.get(i)).invalidate();
-                i++;
-            } else {
-                return;
-            }
-        }
-    }
-
-    public boolean N() {
-        return this instanceof qt1;
-    }
-
-    public boolean O() {
-        return !(this instanceof of1);
-    }
-
-    public boolean P() {
-        return !(this instanceof of1);
-    }
-
-    public int Q() {
-        int i;
-        View rootView = getRootView();
-        Rect rect = this.a;
-        getWindowVisibleDisplayFrame(rect);
-        if (rect.bottom == 0 && rect.top == 0) {
-            return 0;
-        }
-        int height = rootView.getHeight();
-        if (rect.top != 0) {
-            i = gl.m;
-        } else {
-            i = 0;
-        }
-        int max = Math.max(0, ((height - i) - gl.p1(rootView)) - (rect.bottom - rect.top));
-        this.f = max;
-        return max;
-    }
-
-    public void R() {
+    public final kpa b(final int i, int i2, String str, p59 p59Var, int i3, String str2) {
+        int i4;
+        int i5;
         boolean z;
-        if (this.w != null) {
-            this.E = kyc.a(getMeasuredWidth(), getMeasuredHeight());
+        LinearLayout.LayoutParams layoutParams;
+        Context context = getContext();
+        cpa cpaVar = this.a;
+        boolean z2 = this.b;
+        if (z2) {
+            i4 = cpaVar.p0;
+        } else {
+            i4 = cpaVar.o0;
         }
-        if (this.n == null && this.r.isEmpty()) {
-            return;
+        if (z2) {
+            i5 = cpaVar.n0;
+        } else {
+            i5 = cpaVar.m0;
         }
-        this.f = Q();
-        Point point = gl.q;
-        if (point.x > point.y) {
+        if (str != null) {
             z = true;
         } else {
             z = false;
         }
-        post(new q58((byte) 15, this, z));
-    }
-
-    public final void U(Drawable drawable) {
-        if (this.b == drawable) {
-            return;
-        }
-        if (this.M == null) {
-            vs8 vs8Var = new vs8((byte) 9, getContext(), this);
-            this.M = vs8Var;
-            addView(vs8Var, 0, que.c(-1.0f, -1));
-        }
-        if (drawable instanceof pi7) {
-            ((pi7) drawable).p(this.M);
-        }
-        if (this.N) {
-            Drawable drawable2 = this.b;
-            if (drawable2 instanceof m82) {
-                ((m82) drawable2).g(this.M);
+        final kpa kpaVar = new kpa(context, this, i4, i5, z, cpaVar.a);
+        kpaVar.setTag(Integer.valueOf(i));
+        if (str != null) {
+            kpaVar.F.setText(str);
+            if (i3 == 0) {
+                i3 = -2;
             }
-        }
-        this.b = drawable;
-        if (this.N && (drawable instanceof m82)) {
-            ((m82) drawable).f(this.M);
-        }
-        if (this.N) {
-            Drawable drawable3 = this.b;
-            if (drawable3 instanceof pi7) {
-                ((pi7) drawable3).l();
-            }
-        }
-        if (this.N) {
-            Drawable drawable4 = this.b;
-            if (drawable4 instanceof pi7) {
-                ((pi7) drawable4).k();
-            }
-        }
-        T(this.b);
-        F();
-        this.M.invalidate();
-    }
-
-    public void V() {
-        if (E()) {
-            M();
-        }
-    }
-
-    public boolean W() {
-        return !(this instanceof f7a);
-    }
-
-    public void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(pqb.pg));
-        hashSet.add(Integer.valueOf(pqb.og));
-    }
-
-    @Override
-    public void dispatchDraw(Canvas canvas) {
-        boolean[] zArr = this.b0;
-        zArr[0] = false;
-        zArr[1] = false;
-        super.dispatchDraw(canvas);
-    }
-
-    public Drawable getBackgroundImage() {
-        return this.b;
-    }
-
-    public int getBackgroundSizeY() {
-        int i;
-        if (this.b instanceof m82) {
-            i = this.F;
+            layoutParams = new LinearLayout.LayoutParams(i3, -1);
+            int M = hl.M(6.0f);
+            layoutParams.rightMargin = M;
+            layoutParams.leftMargin = M;
         } else {
-            i = 0;
+            boolean A = tn8.A(p59Var);
+            s59 s59Var = kpaVar.y;
+            if (A) {
+                s59Var.setAnimation(p59Var);
+            } else if (p59Var != null) {
+                s59Var.setImageDrawable(p59Var);
+            } else if (i2 != 0) {
+                s59Var.setImageResource(i2);
+            }
+            layoutParams = new LinearLayout.LayoutParams(i3, -1);
+            int i6 = -hl.M(5.0f);
+            layoutParams.rightMargin = i6;
+            layoutParams.leftMargin = i6;
         }
-        return getMeasuredHeight() - i;
-    }
-
-    public int getBackgroundTranslationY() {
-        Drawable drawable = this.b;
-        if (drawable instanceof pi7) {
-            return this.F;
-        }
-        if (drawable instanceof m82) {
-            return this.F;
-        }
-        return 0;
-    }
-
-    public float getBlurRadiusInternal() {
-        return getBlurRadius();
-    }
-
-    public float getBottomOffset() {
-        return getMeasuredHeight();
-    }
-
-    public int getBottomPadding() {
-        return 0;
-    }
-
-    public float getBottomTranslation() {
-        return 0.0f;
-    }
-
-    public int getHeightWithKeyboard() {
-        return getMeasuredHeight() + this.f;
-    }
-
-    public int getKeyboardHeight() {
-        return this.f;
-    }
-
-    public float getListTranslationY() {
-        return 0.0f;
-    }
-
-    public Drawable getNewDrawable() {
-        return pqb.s0();
-    }
-
-    public boolean getNewDrawableMotion() {
-        return pqb.h0;
-    }
-
-    public kqb getResourceProvider() {
-        return null;
-    }
-
-    public int getScrollOffset() {
-        return 0;
-    }
-
-    @Override
-    public void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.N = true;
-        Drawable drawable = this.b;
-        if (drawable instanceof m82) {
-            ((m82) drawable).f(this.M);
-        }
-        Drawable drawable2 = this.b;
-        if (drawable2 instanceof pi7) {
-            ((pi7) drawable2).k();
-        }
-        Drawable drawable3 = this.d;
-        if (drawable3 instanceof m82) {
-            ((m82) drawable3).f(this.M);
-        }
-        Drawable drawable4 = this.d;
-        if (drawable4 instanceof pi7) {
-            ((pi7) drawable4).k();
-        }
-    }
-
-    @Override
-    public void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        int i = 0;
-        this.N = false;
-        this.Q.setShader(null);
-        this.R.setShader(null);
-        this.S.setShader(null);
-        this.T.setShader(null);
-        while (true) {
-            ArrayList arrayList = this.O;
-            if (i < arrayList.size()) {
-                if (arrayList.get(i) == null) {
-                    i++;
+        addView(kpaVar, -1, layoutParams);
+        kpaVar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view) {
+                cpa cpaVar2 = jpa.this.a;
+                kpa kpaVar2 = kpaVar;
+                if (kpaVar2.t()) {
+                    d6 d6Var = cpaVar2.f0;
+                    if (d6Var == null || d6Var.a()) {
+                        kpaVar2.U(null, null);
+                    }
+                } else if (kpaVar2.B0) {
+                    cpaVar2.F(true, true);
                 } else {
-                    ((fpa) arrayList.get(i)).getClass();
-                    throw null;
+                    d6 d6Var2 = cpaVar2.f0;
+                    if (d6Var2 != null) {
+                        d6Var2.b(i);
+                    }
                 }
-            } else {
-                arrayList.clear();
-                Drawable drawable = this.b;
-                if (drawable instanceof m82) {
-                    ((m82) drawable).g(this.M);
+            }
+        });
+        if (str2 != null) {
+            kpaVar.setContentDescription(str2);
+        }
+        return kpaVar;
+    }
+
+    public final void c(int i, int i2, int i3, String str) {
+        b(i, i2, null, null, i3, str);
+    }
+
+    public final void d() {
+        int i;
+        Iterator it = this.c.values().iterator();
+        while (true) {
+            i = 0;
+            if (!it.hasNext()) {
+                break;
+            }
+            ((ipa) it.next()).b = false;
+        }
+        float width = getWidth() - getPaddingRight();
+        h96 h96Var = this.e;
+        float f = h96Var.d.f.a;
+        float min = Math.min(1.0f, getPillWidth() / hl.M(46.0f));
+        ArrayList arrayList = h96Var.b;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            e96 e96Var = (e96) obj;
+            ipa ipaVar = (ipa) e96Var.a;
+            View view = ipaVar.a;
+            RectF b = e96Var.b();
+            ipaVar.b = true;
+            view.setTranslationX((((width - Math.max(f, b.right)) + b.left) + ((LinearLayout.LayoutParams) view.getLayoutParams()).leftMargin) - view.getLeft());
+            ipaVar.c(e96Var.c(), min);
+        }
+    }
+
+    public final void f() {
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = getChildAt(i);
+            if (childAt instanceof r7) {
+                ((r7) childAt).p();
+            }
+        }
+    }
+
+    public float getPillWidth() {
+        g96 g96Var = this.e.d;
+        return (hl.M(8.0f) * g96Var.c.a) + g96Var.f.a;
+    }
+
+    public float getTargetPillWidth() {
+        View childAt;
+        int childCount = getChildCount();
+        float f = 0.0f;
+        for (int i = 0; i < childCount; i++) {
+            if (g(getChildAt(i))) {
+                f += e(childAt);
+            }
+        }
+        if (f <= 0.0f) {
+            return 0.0f;
+        }
+        return f + hl.M(8.0f);
+    }
+
+    public final void h() {
+        int i;
+        int i2;
+        int i3;
+        cpa cpaVar = this.a;
+        boolean z = this.b;
+        if (z) {
+            i = cpaVar.n0;
+        } else {
+            i = cpaVar.m0;
+        }
+        if (z) {
+            i2 = cpaVar.p0;
+        } else {
+            i2 = cpaVar.o0;
+        }
+        int childCount = getChildCount();
+        for (int i4 = 0; i4 < childCount; i4++) {
+            View childAt = getChildAt(i4);
+            if (childAt instanceof r7) {
+                r7 r7Var = (r7) childAt;
+                TextView textView = r7Var.F;
+                r7Var.setIconColor(i);
+                if (textView != null) {
+                    textView.setTextColor(i);
+                    i3 = 5;
+                } else {
+                    i3 = 1;
                 }
-                Drawable drawable2 = this.d;
-                if (drawable2 instanceof m82) {
-                    ((m82) drawable2).g(this.M);
-                }
-                Drawable drawable3 = this.b;
-                if (drawable3 instanceof pi7) {
-                    ((pi7) drawable3).l();
-                }
-                Drawable drawable4 = this.d;
-                if (drawable4 instanceof pi7) {
-                    ((pi7) drawable4).l();
-                    return;
-                }
-                return;
+                r7Var.setBackground(xrb.f0(i2, i3, -1));
             }
         }
     }
 
     @Override
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        HashMap hashMap;
+        boolean z2;
         super.onLayout(z, i, i2, i3, i4);
-        R();
-    }
-
-    public void setBackgroundTranslation(int i) {
-        if (i != this.F) {
-            this.F = i;
-            vs8 vs8Var = this.M;
-            if (vs8Var != null) {
-                vs8Var.invalidate();
+        ArrayList arrayList = this.d;
+        arrayList.clear();
+        int childCount = getChildCount();
+        int i5 = 0;
+        while (true) {
+            hashMap = this.c;
+            if (i5 >= childCount) {
+                break;
+            }
+            View childAt = getChildAt(i5);
+            ipa ipaVar = (ipa) hashMap.get(childAt);
+            if (ipaVar != null && g(childAt)) {
+                arrayList.add(ipaVar);
+            }
+            i5++;
+        }
+        if (!this.f && isLaidOut()) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.e.m(arrayList, z2);
+        this.f = false;
+        d();
+        int childCount2 = getChildCount();
+        for (int i6 = 0; i6 < childCount2; i6++) {
+            View childAt2 = getChildAt(i6);
+            ipa ipaVar2 = (ipa) hashMap.get(childAt2);
+            if (ipaVar2 != null && !ipaVar2.b && childAt2.getVisibility() != 8 && !g(childAt2)) {
+                if (childAt2 instanceof kpa) {
+                    ((kpa) childAt2).X();
+                } else {
+                    childAt2.setVisibility(8);
+                }
             }
         }
-    }
-
-    public void setBottomClip(int i) {
-        if (i != this.h) {
-            this.h = i;
-            vs8 vs8Var = this.M;
-            if (vs8Var != null) {
-                vs8Var.invalidate();
-            }
-        }
-    }
-
-    public void setDelegate(ipa ipaVar) {
-        this.n = ipaVar;
-    }
-
-    public void setEmojiKeyboardHeight(int i) {
-        if (this.J != i) {
-            this.J = i;
-            vs8 vs8Var = this.M;
-            if (vs8Var != null) {
-                vs8Var.invalidate();
-            }
-        }
-    }
-
-    public void setOccupyStatusBar(boolean z) {
-        this.s = z;
-    }
-
-    public void setSkipBackgroundDrawing(boolean z) {
-        if (this.K != z) {
-            this.K = z;
-            vs8 vs8Var = this.M;
-            if (vs8Var != null) {
-                vs8Var.invalidate();
-            }
-        }
+        this.a.invalidate();
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != getBackgroundImage() && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+    public final void onViewAdded(View view) {
+        super.onViewAdded(view);
+        this.c.put(view, new ipa(view));
     }
 
-    public void S() {
-    }
-
-    public void updateColors() {
-    }
-
-    public void T(Drawable drawable) {
-    }
-
-    public void J(Canvas canvas, ArrayList arrayList) {
+    @Override
+    public final void onViewRemoved(View view) {
+        super.onViewRemoved(view);
+        this.c.remove(view);
     }
 }

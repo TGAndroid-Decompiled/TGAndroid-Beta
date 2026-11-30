@@ -1,54 +1,6 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-import java.util.ArrayList;
-public final class h7b implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final ep b;
-    public final int c;
-
-    public h7b(ep epVar, int i, byte b) {
-        this.a = b;
-        this.b = epVar;
-        this.c = i;
-    }
-
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        int i = this.c;
-        ep epVar = this.b;
-        switch (b) {
-            case 0:
-                Float f = (Float) valueAnimator.getAnimatedValue();
-                f.getClass();
-                ((ArrayList) epVar.d).set(i, f);
-                return;
-            case 1:
-                Float f2 = (Float) valueAnimator.getAnimatedValue();
-                f2.getClass();
-                ((ArrayList) epVar.e).set(i, f2);
-                return;
-            case 2:
-                Float f3 = (Float) valueAnimator.getAnimatedValue();
-                f3.getClass();
-                ((ArrayList) epVar.f).set(i, f3);
-                return;
-            case 3:
-                Float f4 = (Float) valueAnimator.getAnimatedValue();
-                f4.getClass();
-                ((ArrayList) epVar.d).set(i, f4);
-                return;
-            case 4:
-                Float f5 = (Float) valueAnimator.getAnimatedValue();
-                f5.getClass();
-                ((ArrayList) epVar.e).set(i, f5);
-                return;
-            default:
-                Float f6 = (Float) valueAnimator.getAnimatedValue();
-                f6.getClass();
-                ((ArrayList) epVar.f).set(i, f6);
-                return;
-        }
+public final class h7b extends s21 {
+    public h7b(android.content.Context r15, org.telegram.tgnet.TLObject r16, int r17, int r18, org.telegram.tgnet.TLRPC.Document r19, defpackage.trb r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h7b.<init>(android.content.Context, org.telegram.tgnet.TLObject, int, int, org.telegram.tgnet.TLRPC$Document, trb):void");
     }
 }

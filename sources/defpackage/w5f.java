@@ -1,17 +1,12 @@
 package defpackage;
-public final class w5f implements us7 {
-    public static final w5f a = new Object();
+public final class w5f {
+    public final s0f a;
+    public final q6f b;
+    public final a0f c;
 
-    static {
-        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public w5f(jwd jwdVar) {
+        this.a = (s0f) jwdVar.b;
+        this.b = (q6f) jwdVar.c;
+        this.c = (a0f) jwdVar.d;
     }
 }

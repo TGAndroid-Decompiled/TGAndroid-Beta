@@ -6,12 +6,12 @@ import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class qz1 extends oec {
+public final class qz1 extends vfc {
     public final int N1;
-    public final x17 O1;
-    public final pl4 P1;
-    public final o5b Q1;
-    public final o5b R1;
+    public final z27 O1;
+    public final ul4 P1;
+    public final u6b Q1;
+    public final u6b R1;
     public float S1;
     public boolean T1;
     public int U1;
@@ -21,44 +21,44 @@ public final class qz1 extends oec {
         super(eVar.getCurrentAccount(), eVar.getResourceProvider(), eVar.getParentActivity());
         this.V1 = sz1Var;
         this.N1 = ViewConfiguration.get(getContext()).getScaledTouchSlop();
-        int i = pqb.a7;
-        s0(pqb.v0(i, this.J0));
+        int i = xrb.a7;
+        t0(xrb.v0(i, this.J0));
         this.F1 = i;
         this.E1 = i;
         I0(0.0f);
         L(i);
         this.A1 = false;
         this.B1 = false;
-        x17 x17Var = new x17(this, eVar, this.c, j);
-        this.O1 = x17Var;
-        x17Var.B = false;
+        z27 z27Var = new z27(this, eVar, this.c, j);
+        this.O1 = z27Var;
+        z27Var.B = false;
         this.q0 = (byte) 75;
-        this.v1.L.setHint(sc6.M0(2131745478, null));
-        b27 b27Var = x17Var.f;
-        this.p1 = b27Var;
-        this.o1 = b27Var;
-        this.n1.setAdapter(b27Var);
+        this.v1.L.setHint(xd6.M0(2131745478, null));
+        d37 d37Var = z27Var.f;
+        this.p1 = d37Var;
+        this.o1 = d37Var;
+        this.n1.setAdapter(d37Var);
         this.n1.u1();
-        ry9 ry9Var = this.n1;
-        x17Var.p = ry9Var;
-        ry9Var.setOnItemClickListener(new wh4(x17Var, (byte) 10));
-        da9 onScrollListener = ry9Var.getOnScrollListener();
+        yz9 yz9Var = this.n1;
+        z27Var.p = yz9Var;
+        yz9Var.setOnItemClickListener(new di4(z27Var, (byte) 10));
+        kb9 onScrollListener = yz9Var.getOnScrollListener();
         if (onScrollListener == null) {
-            ry9Var.setOnScrollListener(x17Var.D);
+            yz9Var.setOnScrollListener(z27Var.D);
         } else {
-            ry9Var.setOnScrollListener(new dj1(x17Var, onScrollListener, (byte) 5));
+            yz9Var.setOnScrollListener(new dj1(z27Var, onScrollListener, (byte) 5));
         }
         int indexOfChild = ((ViewGroup) this.n1.getParent()).indexOfChild(this.n1);
-        pl4 b = x17Var.b();
+        ul4 b = z27Var.b();
         this.P1 = b;
-        this.b.addView(b, indexOfChild, que.c(-1.0f, -1));
-        o5b a = x17Var.a();
+        this.b.addView(b, indexOfChild, rwe.c(-1.0f, -1));
+        u6b a = z27Var.a();
         this.Q1 = a;
-        this.b.addView(a, indexOfChild, que.c(-1.0f, -1));
-        o5b c = x17Var.c();
+        this.b.addView(a, indexOfChild, rwe.c(-1.0f, -1));
+        u6b c = z27Var.c();
         this.R1 = c;
-        this.b.addView(c, indexOfChild, que.c(-1.0f, -1));
-        x17Var.e();
+        this.b.addView(c, indexOfChild, rwe.c(-1.0f, -1));
+        z27Var.e();
     }
 
     @Override
@@ -66,12 +66,12 @@ public final class qz1 extends oec {
         e eVar;
         long j;
         int action = motionEvent.getAction();
-        x17 x17Var = this.O1;
+        z27 z27Var = this.O1;
         if (action == 0) {
             this.S1 = this.x1;
-            x17Var.i(false);
+            z27Var.i(false);
         } else if (motionEvent.getAction() == 1 && Math.abs(this.x1 - this.S1) < this.N1 && !this.T1) {
-            Activity X = gl.X(getContext());
+            Activity X = hl.X(getContext());
             if (X instanceof LaunchActivity) {
                 LaunchActivity launchActivity = (LaunchActivity) X;
                 eVar = (e) launchActivity.N().getFragmentStack().get(launchActivity.N().getFragmentStack().size() - 1);
@@ -79,26 +79,26 @@ public final class qz1 extends oec {
                 eVar = null;
             }
             if (eVar instanceof cv1) {
-                boolean ea = ((cv1) eVar).ea();
+                boolean da = ((cv1) eVar).da();
                 this.T1 = true;
-                ro6 ro6Var = new ro6(this, l7Var, (byte) 15);
-                if (ea) {
+                vp6 vp6Var = new vp6(this, l7Var, (byte) 16);
+                if (da) {
                     j = 200;
                 } else {
                     j = 0;
                 }
-                gl.e3(ro6Var, j);
+                hl.e3(vp6Var, j);
             } else {
                 this.T1 = true;
                 w0(true);
                 l7Var.requestFocus();
-                gl.d3(new cu5(l7Var, (byte) 2));
+                hl.d3(new fv5(l7Var, (byte) 2));
             }
         }
         if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
             return;
         }
-        x17Var.i(true);
+        z27Var.i(true);
     }
 
     @Override
@@ -118,10 +118,10 @@ public final class qz1 extends oec {
     @Override
     public final void M0() {
         int i;
-        ry9 ry9Var = this.n1;
-        if (ry9Var.getChildCount() <= 0) {
-            if (ry9Var.getVisibility() == 0) {
-                i = ry9Var.getPaddingTop() - gl.M(8.0f);
+        yz9 yz9Var = this.n1;
+        if (yz9Var.getChildCount() <= 0) {
+            if (yz9Var.getVisibility() == 0) {
+                i = yz9Var.getPaddingTop() - hl.M(8.0f);
             } else {
                 i = 0;
             }
@@ -147,31 +147,31 @@ public final class qz1 extends oec {
 
     @Override
     public final void onBackPressed() {
-        h27 h27Var = this.O1.s;
-        if (h27Var != null) {
-            h27Var.e(false);
+        j37 j37Var = this.O1.s;
+        if (j37Var != null) {
+            j37Var.e(false);
         } else {
             super.onBackPressed();
         }
     }
 
     @Override
-    public final void p0() {
-        super.p0();
-        int v0 = pqb.v0(pqb.a7, this.J0);
+    public final void q0() {
+        super.q0();
+        int v0 = xrb.v0(xrb.a7, this.J0);
         if (v0 != this.U1) {
             this.U1 = v0;
-            s0(v0);
+            t0(v0);
         }
     }
 
     @Override
     public final void show() {
-        x17 x17Var = this.O1;
-        if (x17Var.b && this.x1 == 0) {
-            this.x1 = gl.M(8.0f);
+        z27 z27Var = this.O1;
+        if (z27Var.b && this.x1 == 0) {
+            this.x1 = hl.M(8.0f);
         }
         super.show();
-        x17Var.b = false;
+        z27Var.b = false;
     }
 }

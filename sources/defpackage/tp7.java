@@ -1,16 +1,22 @@
 package defpackage;
+public final class tp7 implements rp3, gh2 {
+    public static final tp7 a = new Object();
 
-import android.app.Notification;
-public abstract class tp7 {
-    public static Notification.MessagingStyle a(Notification.MessagingStyle messagingStyle, Notification.MessagingStyle.Message message) {
-        return messagingStyle.addMessage(message);
+    @Override
+    public final boolean a(Throwable th) {
+        return false;
     }
 
-    public static Notification.MessagingStyle b(CharSequence charSequence) {
-        return new Notification.MessagingStyle(charSequence);
+    @Override
+    public final ix5 getParent() {
+        return null;
     }
 
-    public static Notification.MessagingStyle c(Notification.MessagingStyle messagingStyle, CharSequence charSequence) {
-        return messagingStyle.setConversationTitle(charSequence);
+    public final String toString() {
+        return "NonDisposableHandle";
+    }
+
+    @Override
+    public final void dispose() {
     }
 }

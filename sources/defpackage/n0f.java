@@ -1,17 +1,17 @@
 package defpackage;
-public final class n0f implements us7 {
-    public static final n0f a = new Object();
 
-    static {
-        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
+import java.util.ArrayList;
+public abstract class n0f {
+    public static final void a(int i, int i2, hca hcaVar) {
+        hcaVar.getClass();
+        ArrayList arrayList = new ArrayList();
+        int i3 = i2 & (~i);
+        for (int i4 = 0; i4 < 32; i4++) {
+            if ((i3 & 1) != 0) {
+                arrayList.add(hcaVar.g(i4));
+            }
+            i3 >>>= 1;
         }
-        throw new ClassCastException();
+        throw new ti7(hcaVar.a(), arrayList);
     }
 }

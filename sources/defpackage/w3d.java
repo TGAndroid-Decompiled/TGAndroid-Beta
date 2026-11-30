@@ -1,27 +1,15 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.messenger.Utilities;
-import org.telegram.utils.twidget.x;
-public final class w3d implements gp4 {
-    public final Context a;
+import android.webkit.JavascriptInterface;
+public final class w3d {
+    public final x3d a;
 
-    public w3d(Context context) {
-        this.a = context;
+    public w3d(x3d x3dVar) {
+        this.a = x3dVar;
     }
 
-    @Override
-    public final void a() {
-        x xVar = x.v;
-        synchronized (xVar.a) {
-            xVar.l = false;
-        }
-        xVar.b.removeCallbacks(xVar.u);
-        xVar.b.postDelayed(xVar.u, 30000L);
-    }
-
-    @Override
-    public final void b() {
-        Utilities.e.c(new zf1(this.a, (byte) 29));
+    @JavascriptInterface
+    public void postEvent(String str, String str2) {
+        hl.d3(new uyc(this, str, (byte) 14));
     }
 }

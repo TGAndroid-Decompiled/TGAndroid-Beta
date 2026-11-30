@@ -1,45 +1,47 @@
 package defpackage;
 
-import java.io.IOException;
-public class e08 extends IOException {
-    public final boolean a;
-    public final byte b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class e08 extends FrameLayout {
+    Path a;
+    public final f08 b;
 
-    public e08(String str, Exception exc, boolean z, int i) {
-        super(str, exc);
-        this.a = z;
-        this.b = i;
-    }
-
-    public static e08 a(String str, Exception exc) {
-        return new e08(str, exc, true, 1);
-    }
-
-    public static e08 b(String str, Exception exc) {
-        return new e08(str, exc, true, 4);
-    }
-
-    public static e08 c(String str) {
-        return new e08(str, null, true, 8);
-    }
-
-    public static e08 d(String str) {
-        return new e08(str, null, false, 1);
+    public e08(f08 f08Var, Context context) {
+        super(context);
+        this.b = f08Var;
+        this.a = new Path();
     }
 
     @Override
-    public String getMessage() {
-        String str;
-        String message = super.getMessage();
-        if (message != null) {
-            str = message.concat(" ");
-        } else {
-            str = "";
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        float f;
+        f08 f08Var = this.b;
+        if (f08Var.h != null) {
+            if (f08Var.f) {
+                if (view == f08Var.d) {
+                    f = f08Var.e;
+                    canvas.save();
+                    this.a.rewind();
+                    this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
+                    canvas.clipPath(this.a);
+                    boolean drawChild = super.drawChild(canvas, view, j);
+                    canvas.restore();
+                    return drawChild;
+                }
+            } else if (view == f08Var.c) {
+                f = 1.0f - f08Var.e;
+                canvas.save();
+                this.a.rewind();
+                this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
+                canvas.clipPath(this.a);
+                boolean drawChild2 = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild2;
+            }
         }
-        StringBuilder sb = new StringBuilder(str);
-        sb.append("{contentIsMalformed=");
-        sb.append(this.a);
-        sb.append(", dataType=");
-        return ck9.l(sb, this.b, "}");
+        return super.drawChild(canvas, view, j);
     }
 }

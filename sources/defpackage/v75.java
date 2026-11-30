@@ -1,40 +1,81 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-public final class v75 implements Runnable {
-    public final ha5 a;
+import android.graphics.Rect;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public abstract class v75 extends u75 {
+    public final ArrayList Q;
+    public boolean R;
 
-    public v75(ha5 ha5Var) {
-        this.a = ha5Var;
+    public v75(boolean z) {
+        super(1000, z);
+        this.Q = new ArrayList(4);
+        this.R = true;
+    }
+
+    public boolean A1(View view) {
+        return false;
     }
 
     @Override
-    public final void run() {
-        int i;
-        ha5 ha5Var = this.a;
-        qoa qoaVar = ha5Var.N1;
-        p95 p95Var = ha5Var.O1;
-        if (p95Var != null && !ha5Var.J) {
-            dd2 dd2Var = ha5Var.T2;
-            if (dd2Var != null) {
-                i = dd2Var.b.schedule_date;
-            } else {
-                i = ha5Var.c4;
+    public final void Y0(defpackage.xh2 r22, defpackage.rb9 r23, defpackage.c76 r24, defpackage.b76 r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v75.Y0(xh2, rb9, c76, b76):void");
+    }
+
+    @Override
+    public final void d1(xh2 xh2Var, int i, int i2) {
+        if (i >= 0) {
+            int r = r();
+            if (this.v) {
+                int i3 = r - 1;
+                for (int i4 = i3; i4 >= 0; i4--) {
+                    View q = q(i4);
+                    if (q.getBottom() + ((ViewGroup.MarginLayoutParams) ((gb9) q.getLayoutParams())).bottomMargin <= i) {
+                        if (q.getHeight() + q.getTop() <= i) {
+                        }
+                    }
+                    c1(xh2Var, i3, i4);
+                    return;
+                }
+                return;
             }
-            if (i != 0) {
-                int currentTime = i - ConnectionsManager.getInstance(ha5Var.n1.a).getCurrentTime();
-                if (currentTime >= 86400) {
-                    p95Var.l(sc6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]), false);
-                } else {
-                    p95Var.l(gl.k0(Math.abs(currentTime)), false);
-                    if (currentTime < 0 && qoaVar.getTag() == null) {
-                        qoaVar.setTag(1);
-                        qoaVar.l(sc6.M0(2131743085, null), false);
+            for (int i5 = 0; i5 < r; i5++) {
+                View q2 = q(i5);
+                if (q2.getBottom() + ((ViewGroup.MarginLayoutParams) ((gb9) q2.getLayoutParams())).bottomMargin <= i) {
+                    if (q2.getHeight() + q2.getTop() <= i) {
                     }
                 }
-                ha5Var.P1.l(sc6.W(3, i, true), false);
-                gl.e3(ha5Var.o4, 1000L);
+                c1(xh2Var, 0, i5);
+                return;
             }
         }
     }
+
+    @Override
+    public final boolean e() {
+        return this.R;
+    }
+
+    @Override
+    public final int[] p1(int i, int i2, int[] iArr) {
+        if (iArr == null || iArr.length != i + 1 || iArr[iArr.length - 1] != i2) {
+            iArr = new int[i + 1];
+        }
+        iArr[0] = 0;
+        for (int i3 = 1; i3 <= i; i3++) {
+            iArr[i3] = (int) Math.ceil((i3 / i) * i2);
+        }
+        return iArr;
+    }
+
+    @Override
+    public final void v1(int i, View view, boolean z) {
+        t75 t75Var = (t75) view.getLayoutParams();
+        Rect rect = t75Var.b;
+        int i2 = rect.top + rect.bottom + ((ViewGroup.MarginLayoutParams) t75Var).topMargin + ((ViewGroup.MarginLayoutParams) t75Var).bottomMargin;
+        w1(fb9.s(false, this.K[t75Var.f], i, rect.left + rect.right + ((ViewGroup.MarginLayoutParams) t75Var).leftMargin + ((ViewGroup.MarginLayoutParams) t75Var).rightMargin, ((ViewGroup.MarginLayoutParams) t75Var).width), fb9.s(true, this.q.k(), this.l, i2, ((ViewGroup.MarginLayoutParams) t75Var).height), view, z);
+    }
+
+    public abstract boolean z1(int i);
 }

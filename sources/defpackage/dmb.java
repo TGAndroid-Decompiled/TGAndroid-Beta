@@ -1,34 +1,25 @@
 package defpackage;
+public final class dmb {
+    public static final dmb a;
+    public static final dmb b;
+    public static final dmb c;
+    public static final dmb[] d;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-public final class dmb extends ReplacementSpan {
-    public float a;
-    public final String b;
-    public final int c;
-    public final Paint d;
-
-    public dmb(int i, Paint paint, String str) {
-        this.b = str;
-        this.c = i;
-        this.d = paint;
+    static {
+        ?? r0 = new Enum("LEFT", 0);
+        a = r0;
+        ?? r1 = new Enum("CENTER", 1);
+        b = r1;
+        ?? r3 = new Enum("RIGHT", 2);
+        c = r3;
+        d = new dmb[]{r0, r1, r3};
     }
 
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float f2 = (i3 + i5) / 2.0f;
-        paint.setColor(this.c);
-        float M = gl.M(19.0f) / 2.0f;
-        canvas.drawRoundRect(f, f2 - M, f + this.a + gl.M(11.33f), f2 + M, M, M, this.d);
-        canvas.drawText(this.b, gl.O(5.66f) + f, i5 - gl.M(6.0f), paint);
+    public static dmb valueOf(String str) {
+        return (dmb) Enum.valueOf(dmb.class, str);
     }
 
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        float O = gl.O(11.33f);
-        float measureText = paint.measureText(this.b);
-        this.a = measureText;
-        return (int) (O + measureText);
+    public static dmb[] values() {
+        return (dmb[]) d.clone();
     }
 }

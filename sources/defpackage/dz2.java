@@ -1,79 +1,40 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-import org.webrtc.JniCommon;
-import org.webrtc.NativeLifecycleLock;
-public final class dz2 implements NativeLifecycleLock.NativeDisposer, p5c, e96 {
+import j$.util.DesugarCollections;
+import j$.util.Objects;
+import java.io.File;
+import java.io.FilenameFilter;
+import java.util.ArrayList;
+public final class dz2 implements FilenameFilter {
     public final byte a;
-
-    @Override
-    public final Object apply(Object obj) {
-        y83.b.getClass();
-        return n03.a.O((l03) obj).getBytes(Charset.forName("UTF-8"));
-    }
-
-    @Override
-    public final void dispose(long j) {
-        JniCommon.nativeReleaseRef(j);
-    }
-
-    @Override
-    public final void invoke(Object obj) {
-        uj ujVar = (uj) obj;
-        switch (this.a) {
-            case 15:
-                ujVar.getClass();
-                return;
-            case 16:
-                ujVar.getClass();
-                return;
-            case 17:
-                ujVar.getClass();
-                return;
-            case 18:
-                ujVar.getClass();
-                return;
-            case 19:
-                ujVar.getClass();
-                return;
-            case 20:
-                ujVar.getClass();
-                return;
-            case 21:
-                ujVar.getClass();
-                return;
-            case 22:
-                ujVar.getClass();
-                return;
-            case 23:
-                ujVar.getClass();
-                return;
-            case 24:
-                ujVar.getClass();
-                return;
-            case 25:
-                ujVar.getClass();
-                return;
-            case 26:
-                ujVar.getClass();
-                return;
-            case 27:
-                ujVar.getClass();
-                return;
-            case 28:
-                ujVar.getClass();
-                return;
-            default:
-                ujVar.getClass();
-                return;
-        }
-    }
-
-    public dz2(tj tjVar, int i, byte b) {
-        this.a = b;
-    }
 
     public dz2(byte b) {
         this.a = b;
+    }
+
+    @Override
+    public final boolean accept(File file, String str) {
+        switch (this.a) {
+            case 0:
+                return str.startsWith("aqs.");
+            case 1:
+                return str.startsWith(".ae");
+            case 2:
+                Object[] objArr = {"trigger-type-anomaly", "trigger-type-oom"};
+                ArrayList arrayList = new ArrayList(2);
+                for (int i = 0; i < 2; i++) {
+                    Object obj = objArr[i];
+                    Objects.requireNonNull(obj);
+                    arrayList.add(obj);
+                }
+                return DesugarCollections.unmodifiableList(arrayList).contains(str);
+            case 3:
+                return str.startsWith("event");
+            default:
+                if (!str.startsWith("event") || str.endsWith("_")) {
+                    return false;
+                }
+                return true;
+        }
     }
 }

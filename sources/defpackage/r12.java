@@ -15,21 +15,21 @@ public final class r12 extends View {
     public r12(ViewGroup viewGroup, int i) {
         super(viewGroup.getContext());
         this.c = new ArrayList();
-        this.e = new gb6(this, (byte) 22);
+        this.e = new hb6(this, (byte) 23);
         this.d = viewGroup;
         this.b = i;
     }
 
     public final void a() {
-        gb6 gb6Var = (gb6) this.e;
+        hb6 hb6Var = (hb6) this.e;
         ArrayList arrayList = (ArrayList) this.c;
         boolean isEmpty = arrayList.isEmpty();
         int i = this.b;
         if (isEmpty && getVisibility() != 8) {
-            ep7.f(i).e.remove(gb6Var);
-            ep7.f(i).d(gb6Var);
+            lq7.f(i).e.remove(hb6Var);
+            lq7.f(i).d(hb6Var);
         } else if (!arrayList.isEmpty() && getVisibility() != 0) {
-            ep7.f(i).e.remove(gb6Var);
+            lq7.f(i).e.remove(hb6Var);
             setVisibility(0);
         }
     }
@@ -40,20 +40,20 @@ public final class r12 extends View {
         Object obj = this.c;
         switch (b) {
             case 0:
-                k25 k25Var = (k25) this.d;
-                kqb kqbVar = (kqb) obj;
+                f35 f35Var = (f35) this.d;
+                trb trbVar = (trb) obj;
                 int i = this.b;
-                k25Var.b(pqb.p1(0.5f, pqb.v0(i, kqbVar)));
-                k25Var.draw(canvas);
-                k25 k25Var2 = (k25) this.e;
-                k25Var2.b(pqb.p1(0.95f, pqb.v0(i, kqbVar)));
-                k25Var2.draw(canvas);
+                f35Var.b(xrb.p1(0.5f, xrb.v0(i, trbVar)));
+                f35Var.draw(canvas);
+                f35 f35Var2 = (f35) this.e;
+                f35Var2.b(xrb.p1(0.95f, xrb.v0(i, trbVar)));
+                f35Var2.draw(canvas);
                 return;
             default:
                 ArrayList arrayList = (ArrayList) obj;
                 if (!arrayList.isEmpty()) {
                     for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                        ((z47) arrayList.get(i2)).a(canvas);
+                        ((b67) arrayList.get(i2)).a(canvas);
                     }
                     return;
                 }
@@ -66,13 +66,13 @@ public final class r12 extends View {
         switch (this.a) {
             case 0:
                 super.onSizeChanged(i, i2, i3, i4);
-                int i5 = gl.m;
-                k25 k25Var = (k25) this.d;
-                k25Var.c(gl.M(12.0f) + i5, 0);
-                k25Var.setBounds(0, 0, i, gl.M(52.0f) + i5);
-                k25 k25Var2 = (k25) this.e;
-                k25Var2.c(i5 / 3, 0);
-                k25Var2.setBounds(0, 0, i, i5);
+                int i5 = hl.m;
+                f35 f35Var = (f35) this.d;
+                f35Var.c(hl.M(12.0f) + i5, 0);
+                f35Var.setBounds(0, 0, i, hl.M(52.0f) + i5);
+                f35 f35Var2 = (f35) this.e;
+                f35Var2.c(i5 / 3, 0);
+                f35Var2.setBounds(0, 0, i, i5);
                 return;
             default:
                 super.onSizeChanged(i, i2, i3, i4);
@@ -80,11 +80,11 @@ public final class r12 extends View {
         }
     }
 
-    public r12(int i, kqb kqbVar, Context context) {
+    public r12(int i, trb trbVar, Context context) {
         super(context);
-        this.d = new k25(2);
-        this.e = new k25(2);
-        this.c = kqbVar;
+        this.d = new f35(2);
+        this.e = new f35(2);
+        this.c = trbVar;
         this.b = i;
     }
 }

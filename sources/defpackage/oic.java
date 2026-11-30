@@ -1,23 +1,35 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-public final class oic extends in2 {
-    public final pic E;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.VideoEncodingService;
+public final class oic implements Runnable {
+    public final byte a;
+    public final VideoEncodingService b;
 
-    public oic(pic picVar, Drawable drawable, Drawable drawable2) {
-        super(drawable, drawable2);
-        this.E = picVar;
+    public oic(VideoEncodingService videoEncodingService, byte b) {
+        this.a = b;
+        this.b = videoEncodingService;
     }
 
     @Override
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        pic picVar = this.E;
-        boolean z = picVar.d;
-        float f = picVar.N;
-        if (z) {
-            super.setBounds(i, (int) (i2 - f), i3, i4);
-        } else {
-            super.setBounds(i, i2, i3, (int) (i4 + f));
+    public final void run() {
+        byte b = this.a;
+        VideoEncodingService videoEncodingService = this.b;
+        switch (b) {
+            case 0:
+                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
+                videoEncodingService.b();
+                return;
+            default:
+                VideoEncodingService videoEncodingService3 = VideoEncodingService.e;
+                zq6 zq6Var = MediaController.z().b0;
+                if (zq6Var != null) {
+                    videoEncodingService.a(zq6Var);
+                    return;
+                } else {
+                    videoEncodingService.stopSelf();
+                    return;
+                }
         }
     }
 }

@@ -1,9 +1,17 @@
 package defpackage;
+public final class vtd implements cu7 {
+    public static final vtd a = new Object();
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-public abstract class vtd {
-    public static Drawable a(Context context, int i) {
-        return fg9.d().g(context, i);
+    static {
+        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

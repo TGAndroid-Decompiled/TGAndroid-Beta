@@ -13,8 +13,8 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class iv extends View implements pob {
-    public final wj5 a;
+public final class iv extends View implements xpb {
+    public final al5 a;
     public final dx b;
     public bw c;
     public bw d;
@@ -27,15 +27,15 @@ public final class iv extends View implements pob {
     public final int w;
     public int x;
 
-    public iv(Activity activity, wj5 wj5Var, dx dxVar) {
+    public iv(Activity activity, al5 al5Var, dx dxVar) {
         super(activity);
-        this.s = gl.M(18.0f);
-        this.w = gl.M(10.0f);
-        this.a = wj5Var;
+        this.s = hl.M(18.0f);
+        this.w = hl.M(10.0f);
+        this.a = al5Var;
         this.b = dxVar;
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.h = imageReceiver;
-        imageReceiver.q0(gl.M(6.0f));
+        imageReceiver.q0(hl.M(6.0f));
     }
 
     @Override
@@ -55,11 +55,11 @@ public final class iv extends View implements pob {
         super.onAttachedToWindow();
         bw bwVar = this.c;
         if (bwVar != null) {
-            bwVar.i(this);
+            bwVar.k(this);
         }
         bw bwVar2 = this.d;
         if (bwVar2 != null) {
-            bwVar2.i(this);
+            bwVar2.k(this);
         }
     }
 
@@ -68,11 +68,11 @@ public final class iv extends View implements pob {
         super.onDetachedFromWindow();
         bw bwVar = this.c;
         if (bwVar != null) {
-            bwVar.f(this);
+            bwVar.h(this);
         }
         bw bwVar2 = this.d;
         if (bwVar2 != null) {
-            bwVar2.f(this);
+            bwVar2.h(this);
         }
     }
 
@@ -84,12 +84,12 @@ public final class iv extends View implements pob {
                 this.h.h(canvas, null);
             }
             canvas.save();
-            canvas.translate(this.s, gl.M(10.0f));
+            canvas.translate(this.s, hl.M(10.0f));
             bw bwVar = this.c;
-            wj5 wj5Var = this.a;
+            al5 al5Var = this.a;
             int i2 = 0;
             if (bwVar != null) {
-                o.s(wj5Var, canvas, this, 0);
+                o.s(al5Var, canvas, this, 0);
                 this.c.d(canvas, this);
                 i = 1;
             } else {
@@ -98,20 +98,20 @@ public final class iv extends View implements pob {
             float f = 0.0f;
             if (this.d != null) {
                 canvas.translate(0.0f, this.x);
-                o.s(wj5Var, canvas, this, i);
+                o.s(al5Var, canvas, this, i);
                 this.d.d(canvas, this);
             }
             canvas.restore();
             if (this.e) {
                 dx dxVar = this.b;
                 if (dxVar == null || !dxVar.H) {
-                    f = gl.M(17.0f);
+                    f = hl.M(17.0f);
                 }
                 float f2 = f;
                 float measuredHeight = getMeasuredHeight() - 1;
                 int measuredWidth = getMeasuredWidth();
                 if (dxVar != null && dxVar.H) {
-                    i2 = gl.M(17.0f);
+                    i2 = hl.M(17.0f);
                 }
                 canvas.drawLine(f2, measuredHeight, measuredWidth - i2, getMeasuredHeight() - 1, o.t1);
             }
@@ -128,12 +128,12 @@ public final class iv extends View implements pob {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         bw bwVar = this.c;
         dx dxVar = this.b;
-        wj5 wj5Var = this.a;
-        if (bwVar != null && (g2 = o.g(wj5Var, dxVar, bwVar)) != null) {
+        al5 al5Var = this.a;
+        if (bwVar != null && (g2 = o.g(al5Var, dxVar, bwVar)) != null) {
             spannableStringBuilder.append(g2);
         }
         bw bwVar2 = this.d;
-        if (bwVar2 != null && (g = o.g(wj5Var, dxVar, bwVar2)) != null) {
+        if (bwVar2 != null && (g = o.g(al5Var, dxVar, bwVar2)) != null) {
             if (spannableStringBuilder.length() > 0) {
                 spannableStringBuilder.append((CharSequence) ", ");
             }
@@ -142,7 +142,7 @@ public final class iv extends View implements pob {
         if (spannableStringBuilder.length() == 0) {
             return;
         }
-        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) sc6.M0(2131754853, null));
+        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) xd6.M0(2131754853, null));
         accessibilityNodeInfo.setText(spannableStringBuilder);
     }
 
@@ -170,7 +170,7 @@ public final class iv extends View implements pob {
         this.e = z;
         zw zwVar2 = this.n;
         TL_iv.pageRelatedArticle pagerelatedarticle = zwVar2.a.articles.get(zwVar2.b);
-        int M2 = gl.M(kha.V0 - 16);
+        int M2 = hl.M(qia.V0 - 16);
         long j = pagerelatedarticle.photo_id;
         int i8 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
         dx dxVar = this.b;
@@ -186,25 +186,25 @@ public final class iv extends View implements pob {
         ImageReceiver imageReceiver2 = this.h;
         if (photo != null) {
             this.f = true;
-            TLRPC.PhotoSize x = tc4.x(photo.sizes, gl.Z0(false), false, null, false);
-            TLRPC.PhotoSize x2 = tc4.x(photo.sizes, 80, true, null, false);
+            TLRPC.PhotoSize x = zc4.x(photo.sizes, hl.Z0(false), false, null, false);
+            TLRPC.PhotoSize x2 = zc4.x(photo.sizes, 80, true, null, false);
             if (x == x2) {
                 x2 = null;
             }
-            imageReceiver2.Z(io5.i(x, photo), "64_64", io5.i(x2, photo), "64_64_b", null, x.size, null, this.r, 1);
+            imageReceiver2.Z(mp5.i(x, photo), "64_64", mp5.i(x2, photo), "64_64_b", null, x.size, null, this.r, 1);
             imageReceiver = imageReceiver2;
         } else {
             imageReceiver = imageReceiver2;
             this.f = false;
         }
-        int M3 = gl.M(60.0f);
-        int M4 = size - gl.M(36.0f);
+        int M3 = hl.M(60.0f);
+        int M4 = size - hl.M(36.0f);
         if (this.f) {
-            float M5 = gl.M(44.0f);
-            imageReceiver.i0((size - M) - gl.M(8.0f), gl.M(8.0f), M5, M5);
-            M4 = (int) (M4 - (imageReceiver.N0 + gl.M(6.0f)));
+            float M5 = hl.M(44.0f);
+            imageReceiver.i0((size - M) - hl.M(8.0f), hl.M(8.0f), M5, M5);
+            M4 = (int) (M4 - (imageReceiver.N0 + hl.M(6.0f)));
         }
-        int M6 = gl.M(18.0f);
+        int M6 = hl.M(18.0f);
         String str2 = pagerelatedarticle.title;
         if (str2 != null) {
             i4 = M4;
@@ -224,7 +224,7 @@ public final class iv extends View implements pob {
         if (bwVar != null) {
             int lineCount = bwVar.d.getLineCount();
             i6 = 4 - lineCount;
-            this.x = ck9.w(f, this.c.d.getHeight(), M2);
+            this.x = jl9.v(f, this.c.d.getHeight(), M2);
             M6 = this.c.d.getHeight() + M6;
             int i11 = 0;
             while (true) {
@@ -249,18 +249,18 @@ public final class iv extends View implements pob {
         }
         int i12 = i6;
         if (pagerelatedarticle.published_date != 0 && !TextUtils.isEmpty(pagerelatedarticle.author)) {
-            String format = sc6.D0().h0().format(pagerelatedarticle.published_date * 1000);
+            String format = xd6.D0().h0().format(pagerelatedarticle.published_date * 1000);
             String str3 = pagerelatedarticle.author;
             Object[] objArr = new Object[2];
             objArr[0] = format;
             objArr[i5] = str3;
-            str = sc6.a0(null, null, 2131754025, objArr);
+            str = xd6.a0(null, null, 2131754025, objArr);
         } else if (!TextUtils.isEmpty(pagerelatedarticle.author)) {
             Object[] objArr2 = new Object[i5];
             objArr2[0] = pagerelatedarticle.author;
-            str = sc6.a0(null, null, 2131754041, objArr2);
+            str = xd6.a0(null, null, 2131754041, objArr2);
         } else if (pagerelatedarticle.published_date != 0) {
-            str = sc6.D0().h0().format(pagerelatedarticle.published_date * 1000);
+            str = xd6.D0().h0().format(pagerelatedarticle.published_date * 1000);
         } else if (!TextUtils.isEmpty(pagerelatedarticle.description)) {
             str = pagerelatedarticle.description;
         } else {
@@ -270,7 +270,7 @@ public final class iv extends View implements pob {
         String str4 = str;
         zw zwVar3 = this.n;
         if ((dxVar != null && dxVar.H) || i7 != 0) {
-            alignment = c3b.a();
+            alignment = i4b.a();
         } else {
             alignment = Layout.Alignment.ALIGN_NORMAL;
         }
@@ -279,7 +279,7 @@ public final class iv extends View implements pob {
         if (n != null) {
             int height = n.d.getHeight() + M6;
             if (this.c != null) {
-                height = ck9.w(f, M2, height);
+                height = jl9.v(f, M2, height);
             }
             M6 = height;
             bw bwVar3 = this.d;

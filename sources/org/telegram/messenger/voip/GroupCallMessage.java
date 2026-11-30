@@ -14,26 +14,26 @@ public class GroupCallMessage {
     public final TLRPC.TL_textWithEntities message;
     public final long randomId;
     public final long reactionAnimatedEmojiId;
-    public final e79 visibleReaction;
+    public final k89 visibleReaction;
 
     public GroupCallMessage(int r3, long r4, long r6, org.telegram.tgnet.TLRPC.TL_textWithEntities r8) {
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.voip.GroupCallMessage.<init>(int, long, long, org.telegram.tgnet.TLRPC$TL_textWithEntities):void");
     }
 
     public boolean isOut() {
-        return svd.a(this.flags, 1);
+        return uxd.a(this.flags, 1);
     }
 
     public boolean isSendConfirmed() {
-        return svd.a(this.flags, 8);
+        return uxd.a(this.flags, 8);
     }
 
     public boolean isSendDelayed() {
-        return svd.a(this.flags, 2);
+        return uxd.a(this.flags, 2);
     }
 
     public boolean isSendError() {
-        return svd.a(this.flags, 4);
+        return uxd.a(this.flags, 4);
     }
 
     public void notifyStateUpdate() {
@@ -48,19 +48,19 @@ public class GroupCallMessage {
     }
 
     public void setIsOut(boolean z) {
-        this.flags = svd.b(this.flags, 1, z);
+        this.flags = uxd.b(this.flags, 1, z);
     }
 
     public void setIsSendConfirmed(boolean z) {
-        this.flags = svd.b(this.flags, 8, z);
+        this.flags = uxd.b(this.flags, 8, z);
     }
 
     public void setIsSendDelayed(boolean z) {
-        this.flags = svd.b(this.flags, 2, z);
+        this.flags = uxd.b(this.flags, 2, z);
     }
 
     public void setIsSendError(boolean z) {
-        this.flags = svd.b(this.flags, 4, z);
+        this.flags = uxd.b(this.flags, 4, z);
     }
 
     public void subscribeToStateUpdates(Runnable runnable) {

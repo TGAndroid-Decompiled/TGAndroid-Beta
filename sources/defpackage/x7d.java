@@ -1,21 +1,29 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class x7d extends c4 {
-    public static final Parcelable.Creator<x7d> CREATOR = new qy6((byte) 25);
-    public final String a;
+import android.content.Context;
+public final class x7d {
+    public static final x7d b;
+    public vj0 a;
 
-    public x7d(String str) {
-        str.getClass();
-        this.a = str;
+    static {
+        ?? obj = new Object();
+        obj.a = null;
+        b = obj;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = a1f.r(parcel, 20293);
-        a1f.l(parcel, 1, this.a);
-        a1f.s(parcel, r);
+    public static vj0 a(Context context) {
+        vj0 vj0Var;
+        x7d x7dVar = b;
+        synchronized (x7dVar) {
+            vj0Var = x7dVar.a;
+            if (vj0Var == null) {
+                if (context.getApplicationContext() != null) {
+                    context = context.getApplicationContext();
+                }
+                vj0Var = new vj0(context, 0);
+                x7dVar.a = vj0Var;
+            }
+        }
+        return vj0Var;
     }
 }

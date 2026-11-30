@@ -1,38 +1,17 @@
 package defpackage;
-public final class sb7 implements Runnable {
-    public final byte a;
-    public final ce7 b;
-    public final long c;
-    public final Runnable d;
 
-    public sb7(ce7 ce7Var, long j, Runnable runnable, byte b) {
+import java.util.Comparator;
+public final class sb7 implements Comparator {
+    public final byte a;
+    public final ef7 b;
+
+    public sb7(ef7 ef7Var, byte b) {
         this.a = b;
-        this.b = ce7Var;
-        this.c = j;
-        this.d = runnable;
+        this.b = ef7Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.d;
-        long j = this.c;
-        ce7 ce7Var = this.b;
-        switch (b) {
-            case 0:
-                ce7Var.e3(0, j, true);
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-            default:
-                ce7Var.e3(0, j, true);
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-        }
+    public final int compare(java.lang.Object r12, java.lang.Object r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sb7.compare(java.lang.Object, java.lang.Object):int");
     }
 }

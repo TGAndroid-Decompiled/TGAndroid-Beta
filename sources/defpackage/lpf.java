@@ -1,4 +1,12 @@
 package defpackage;
-public abstract class lpf extends r6d implements ycd {
-    public static final int b = 0;
+
+import java.util.concurrent.Executor;
+public final class lpf {
+    public final Executor a;
+    public final Runnable b;
+
+    public lpf(Runnable runnable, Executor executor) {
+        this.a = executor;
+        this.b = runnable;
+    }
 }

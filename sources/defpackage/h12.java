@@ -4,7 +4,7 @@ import android.text.Editable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-public final class h12 implements hb8 {
+public final class h12 implements oc8 {
     public boolean a;
     public final HashMap b;
     public final ArrayList c;
@@ -17,7 +17,12 @@ public final class h12 implements hb8 {
     }
 
     @Override
-    public final void C(int i, boolean z, boolean z2) {
+    public final boolean f() {
+        return true;
+    }
+
+    @Override
+    public final void s(int i, boolean z, boolean z2) {
         String str;
         if (!z) {
             HashMap hashMap = this.b;
@@ -31,29 +36,29 @@ public final class h12 implements hb8 {
                         Object obj = hashMap.get(arrayList2.get(i2));
                         ?? obj2 = new Object();
                         arrayList.add(obj2);
-                        vp6 vp6Var = (vp6) obj;
-                        String str2 = vp6Var.h;
+                        yq6 yq6Var = (yq6) obj;
+                        String str2 = yq6Var.h;
                         if (str2 != null) {
                             obj2.c = str2;
                         } else {
-                            obj2.l = vp6Var;
+                            obj2.l = yq6Var;
                         }
-                        obj2.e = vp6Var.c;
-                        obj2.k = vp6Var.s;
-                        CharSequence charSequence = vp6Var.I;
+                        obj2.e = yq6Var.c;
+                        obj2.k = yq6Var.s;
+                        CharSequence charSequence = yq6Var.I;
                         if (charSequence != null) {
                             str = charSequence.toString();
                         } else {
                             str = null;
                         }
                         obj2.d = str;
-                        obj2.i = vp6Var.n;
-                        obj2.j = vp6Var.r;
-                        obj2.h = vp6Var.x;
-                        TLRPC.BotInlineResult botInlineResult = vp6Var.N;
-                        if (botInlineResult != null && vp6Var.H) {
+                        obj2.i = yq6Var.n;
+                        obj2.j = yq6Var.r;
+                        obj2.h = yq6Var.x;
+                        TLRPC.BotInlineResult botInlineResult = yq6Var.N;
+                        if (botInlineResult != null && yq6Var.H) {
                             obj2.m = botInlineResult;
-                            obj2.n = vp6Var.O;
+                            obj2.n = yq6Var.O;
                         }
                         System.currentTimeMillis();
                         i2++;
@@ -67,19 +72,14 @@ public final class h12 implements hb8 {
     }
 
     @Override
-    public final boolean f() {
-        return true;
-    }
-
-    @Override
-    public final void h() {
-    }
-
-    @Override
-    public final void y() {
+    public final void k() {
     }
 
     @Override
     public final void l(Editable editable) {
+    }
+
+    @Override
+    public final void p() {
     }
 }

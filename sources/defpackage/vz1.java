@@ -21,7 +21,7 @@ import org.telegram.ui.PhotoViewer;
 public final class vz1 extends View implements ViewTreeObserver.OnPreDrawListener, ViewTreeObserver.OnScrollChangedListener, ViewTreeObserver.OnGlobalLayoutListener {
     public ViewGroup E;
     public yq1 F;
-    public za4 G;
+    public fb4 G;
     public boolean H;
     public boolean I;
     public ViewTreeObserver J;
@@ -31,10 +31,10 @@ public final class vz1 extends View implements ViewTreeObserver.OnPreDrawListene
     public final RectF d;
     public final LongSparseArray e;
     public final io1 f;
-    public jb4 h;
-    public final hh2 n;
+    public pb4 h;
+    public final ob4 n;
     public cv1 r;
-    public y57 s;
+    public a77 s;
     public long w;
     public boolean x;
     public String y;
@@ -46,83 +46,83 @@ public final class vz1 extends View implements ViewTreeObserver.OnPreDrawListene
         this.d = new RectF();
         this.e = new LongSparseArray();
         this.f = new io1(this, (byte) 18);
-        this.n = new hh2((byte) 2);
-        this.a = kha.c1;
+        this.n = new Object();
+        this.a = qia.c1;
     }
 
-    public final void a(y57 y57Var, String str, String str2, String str3, boolean z) {
+    public final void a(a77 a77Var, String str, String str2, String str3, boolean z) {
         long[] jArr;
-        bb4 bb4Var;
-        y57 y57Var2 = y57Var;
-        if (y57Var2 != null && y57.B0(y57Var2.k) == this.w) {
-            jArr = g(y57Var);
+        hb4 hb4Var;
+        a77 a77Var2 = a77Var;
+        if (a77Var2 != null && a77.B0(a77Var2.k) == this.w) {
+            jArr = g(a77Var);
         } else {
             jArr = null;
         }
         if (jArr == null) {
             return;
         }
-        long j = y57Var2.k.grouped_id;
+        long j = a77Var2.k.grouped_id;
         boolean z2 = true;
-        ej6 ej6Var = this.r.P6;
+        ik6 ik6Var = this.r.P6;
         int i = (int) jArr[1];
-        for (int i2 = 0; j != 0 && i2 < ej6Var.m(); i2++) {
-            t57 t57Var = (t57) ej6Var.n(i2);
-            if (!t57Var.d.isEmpty() && ((y57) t57Var.d.get(0)).k.grouped_id == j) {
-                i = Math.min(i, d(t57Var));
+        for (int i2 = 0; j != 0 && i2 < ik6Var.m(); i2++) {
+            v67 v67Var = (v67) ik6Var.n(i2);
+            if (!v67Var.d.isEmpty() && ((a77) v67Var.d.get(0)).k.grouped_id == j) {
+                i = Math.min(i, d(v67Var));
             }
         }
-        TLRPC.Chat M0 = ce7.s1(this.r.getCurrentAccount()).M0(Long.valueOf(-jArr[0]));
+        TLRPC.Chat M0 = ef7.s1(this.r.getCurrentAccount()).M0(Long.valueOf(-jArr[0]));
         long j2 = 0;
         long j3 = jArr[0];
         if (M0 != null && !M0.min) {
             j2 = M0.access_hash;
         }
         String str4 = this.y;
-        uy0 uy0Var = this.r.zb;
+        uy0 uy0Var = this.r.Cb;
         if (uy0Var != null) {
-            bb4Var = uy0Var.a(i, j);
+            hb4Var = uy0Var.a(i, j);
         } else {
-            bb4Var = null;
+            hb4Var = null;
         }
-        db4 db4Var = new db4(j3, j2, i, str, str2, str4, bb4Var, ab4.g(this.r.getCurrentAccount()), Utilities.b.nextLong());
+        jb4 jb4Var = new jb4(j3, j2, i, str, str2, str4, hb4Var, gb4.g(this.r.getCurrentAccount()), Utilities.b.nextLong());
         if (!this.x) {
-            db4Var.k = this.w;
-            db4Var.l = y57Var2.e1();
+            jb4Var.k = this.w;
+            jb4Var.l = a77Var2.e1();
         }
         if (!z) {
-            y57Var2 = null;
+            a77Var2 = null;
         }
-        this.s = y57Var2;
-        jb4 jb4Var = this.h;
+        this.s = a77Var2;
+        pb4 pb4Var = this.h;
         boolean equals = str.equals("open_media");
-        if (!z && (!PhotoViewer.C0() || !PhotoViewer.q0().V0())) {
+        if (!z && (!PhotoViewer.C0() || !PhotoViewer.r0().V0())) {
             z2 = false;
         }
-        jb4Var.a(db4Var, equals, z2);
-        ab4.c(this.r.getCurrentAccount(), db4Var, str3);
+        pb4Var.a(jb4Var, equals, z2);
+        gb4.c(this.r.getCurrentAccount(), jb4Var, str3);
         h(100L);
     }
 
-    public final void b(final y57 y57Var, String str) {
+    public final void b(final a77 a77Var, String str) {
         boolean z;
         if (str != null && n01.h(str)) {
             z = true;
         } else {
             z = false;
         }
-        final String b = sne.b(str, z);
+        final String b = tpe.b(str, z);
         if (b != null) {
             long uptimeMillis = SystemClock.uptimeMillis();
-            hh2 hh2Var = this.n;
-            if (str != null && str.equals((String) hh2Var.c) && uptimeMillis - hh2Var.b < 1000) {
+            ob4 ob4Var = this.n;
+            if (str != null && str.equals(ob4Var.a) && uptimeMillis - ob4Var.b < 1000) {
                 return;
             }
-            hh2Var.c = str;
-            hh2Var.b = uptimeMillis;
+            ob4Var.a = str;
+            ob4Var.b = uptimeMillis;
             if ("iv".equals(b)) {
                 final String uri = n01.C(Uri.parse(str)).toString();
-                uy6 uy6Var = ab4.g;
+                vz6 vz6Var = gb4.g;
                 Runnable runnable = new Runnable(this) {
                     public final vz1 b;
 
@@ -134,18 +134,18 @@ public final class vz1 extends View implements ViewTreeObserver.OnPreDrawListene
                     public final void run() {
                         switch (r4) {
                             case 0:
-                                this.b.a(y57Var, "open_iv", null, uri, false);
+                                this.b.a(a77Var, "open_iv", null, uri, false);
                                 return;
                             default:
-                                this.b.a(y57Var, "open_link", uri, null, false);
+                                this.b.a(a77Var, "open_link", uri, null, false);
                                 return;
                         }
                     }
                 };
-                uy6Var.b = str;
-                uy6Var.c = runnable;
+                vz6Var.b = str;
+                vz6Var.c = runnable;
             } else if ("external".equals(b)) {
-                uy6 uy6Var2 = ab4.g;
+                vz6 vz6Var2 = gb4.g;
                 Runnable runnable2 = new Runnable(this) {
                     public final vz1 b;
 
@@ -157,18 +157,18 @@ public final class vz1 extends View implements ViewTreeObserver.OnPreDrawListene
                     public final void run() {
                         switch (r4) {
                             case 0:
-                                this.b.a(y57Var, "open_iv", null, b, false);
+                                this.b.a(a77Var, "open_iv", null, b, false);
                                 return;
                             default:
-                                this.b.a(y57Var, "open_link", b, null, false);
+                                this.b.a(a77Var, "open_link", b, null, false);
                                 return;
                         }
                     }
                 };
-                uy6Var2.b = str;
-                uy6Var2.c = runnable2;
+                vz6Var2.b = str;
+                vz6Var2.c = runnable2;
             } else {
-                a(y57Var, "open_link", b, null, false);
+                a(a77Var, "open_link", b, null, false);
             }
         }
     }
@@ -179,12 +179,12 @@ public final class vz1 extends View implements ViewTreeObserver.OnPreDrawListene
         this.w = j;
         this.E = viewGroup;
         this.F = yq1Var;
-        this.h = new jb4(new bv3((byte) 21), new ua4(ab4.i(cv1Var.getCurrentAccount()), (byte) 0));
-        boolean V = fd2.V(cv1Var.e);
+        this.h = new pb4(new js3((byte) 23), new ab4(gb4.i(cv1Var.getCurrentAccount()), (byte) 0));
+        boolean V = gd2.V(cv1Var.e);
         this.x = V;
         boolean z = cv1Var.v4;
-        boolean v = cec.v(cv1Var.h());
-        if (j == pdc.h(cv1Var.getCurrentAccount()).e()) {
+        boolean v = jfc.v(cv1Var.i());
+        if (j == wec.h(cv1Var.getCurrentAccount()).e()) {
             str = "saved";
         } else if (j > 0) {
             if (v) {
@@ -201,19 +201,19 @@ public final class vz1 extends View implements ViewTreeObserver.OnPreDrawListene
         }
         this.y = str;
         if (!str.equals("saved")) {
-            this.G = new za4(cv1Var.getCurrentAccount(), this.y);
+            this.G = new fb4(cv1Var.getCurrentAccount(), this.y);
         }
     }
 
-    public final int d(t57 t57Var) {
-        ArrayList arrayList = t57Var.d;
+    public final int d(v67 v67Var) {
+        ArrayList arrayList = v67Var.d;
         int size = arrayList.size();
         int i = Integer.MAX_VALUE;
         int i2 = 0;
         while (i2 < size) {
             Object obj = arrayList.get(i2);
             i2++;
-            long[] g = g((y57) obj);
+            long[] g = g((a77) obj);
             if (g != null) {
                 i = (int) Math.min(i, g[1]);
             }
@@ -223,10 +223,10 @@ public final class vz1 extends View implements ViewTreeObserver.OnPreDrawListene
 
     public final void e() {
         LongSparseArray longSparseArray;
-        bb4 bb4Var;
+        hb4 hb4Var;
         float f;
-        ec2 ec2Var;
-        y57 y57Var;
+        fc2 fc2Var;
+        a77 a77Var;
         long[] jArr;
         int i;
         int i2;
@@ -234,16 +234,16 @@ public final class vz1 extends View implements ViewTreeObserver.OnPreDrawListene
         View view;
         byte b;
         long e1;
-        t57 t57Var;
-        ec2 ec2Var2;
-        t57 t57Var2;
+        v67 v67Var;
+        fc2 fc2Var2;
+        v67 v67Var2;
         Integer num;
         boolean z;
         float f3;
         byte b2;
         byte b3;
         int i3;
-        t57 t57Var3;
+        v67 v67Var3;
         int i4;
         byte b4;
         float[] fArr;
@@ -252,17 +252,17 @@ public final class vz1 extends View implements ViewTreeObserver.OnPreDrawListene
         int i5;
         int i6;
         int i7;
-        ec2 ec2Var3;
+        fc2 fc2Var3;
         long e12;
         if (this.E != null && this.F != null && this.G != null) {
             cv1 cv1Var = this.r;
-            ec2 ec2Var4 = null;
-            if (cv1Var.zb != null) {
+            fc2 fc2Var4 = null;
+            if (cv1Var.Cb != null) {
                 int currentAccount = cv1Var.getCurrentAccount();
                 cv1 cv1Var2 = this.r;
-                uy0 uy0Var = cv1Var2.zb;
-                if (ab4.a.a.get(Integer.valueOf(currentAccount)) != cv1Var2 || ab4.c > uy0Var.b) {
-                    this.r.zb = null;
+                uy0 uy0Var = cv1Var2.Cb;
+                if (((HashMap) gb4.a.a).get(Integer.valueOf(currentAccount)) != cv1Var2 || gb4.c > uy0Var.b) {
+                    this.r.Cb = null;
                 }
             }
             LongSparseArray longSparseArray2 = this.e;
@@ -272,26 +272,26 @@ public final class vz1 extends View implements ViewTreeObserver.OnPreDrawListene
             int i8 = 0;
             while (i8 < childCount) {
                 View childAt = this.F.getChildAt(i8);
-                if (childAt instanceof ec2) {
-                    ec2Var = (ec2) childAt;
+                if (childAt instanceof fc2) {
+                    fc2Var = (fc2) childAt;
                 } else {
-                    ec2Var = ec2Var4;
+                    fc2Var = fc2Var4;
                 }
-                if (ec2Var != null) {
-                    y57Var = ec2Var.getMessageObject();
+                if (fc2Var != null) {
+                    a77Var = fc2Var.getMessageObject();
                 } else {
-                    y57Var = ec2Var4;
+                    a77Var = fc2Var4;
                 }
-                if (y57Var != null && y57.B0(y57Var.k) == this.w) {
-                    jArr = g(y57Var);
+                if (a77Var != null && a77.B0(a77Var.k) == this.w) {
+                    jArr = g(a77Var);
                 } else {
-                    jArr = ec2Var4;
+                    jArr = fc2Var4;
                 }
                 if (jArr != null) {
                     ViewGroup viewGroup = this.E;
                     RectF rectF = this.d;
-                    if (plc.c(childAt, viewGroup, rectF)) {
-                        long j = y57Var.k.grouped_id;
+                    if (xmc.c(childAt, viewGroup, rectF)) {
+                        long j = a77Var.k.grouped_id;
                         int i9 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
                         if (i9 != 0) {
                             view = childAt;
@@ -302,72 +302,72 @@ public final class vz1 extends View implements ViewTreeObserver.OnPreDrawListene
                             f2 = 0.0f;
                             view = childAt;
                             b = 1;
-                            e1 = y57Var.e1();
+                            e1 = a77Var.e1();
                         }
                         uz1 uz1Var = (uz1) longSparseArray2.get(e1);
                         if (uz1Var == null) {
                             if (i9 != 0) {
                                 e12 = j;
                             } else {
-                                e12 = y57Var.e1();
+                                e12 = a77Var.e1();
                             }
                             uz1 uz1Var2 = new uz1();
                             longSparseArray2.put(e12, uz1Var2);
                             uz1Var2.a.set(rectF);
                             uz1Var2.c = j;
                             uz1Var2.d = jArr[c];
-                            uz1Var2.e = y57Var.e1();
+                            uz1Var2.e = a77Var.e1();
                             uz1Var = uz1Var2;
                         }
                         HashMap hashMap = uz1Var.j;
                         uz1Var.a.union(rectF);
                         uz1Var.f = (int) Math.min(uz1Var.f, jArr[b]);
-                        t57 currentMessagesGroup = ec2Var.getCurrentMessagesGroup();
-                        q57 currentPosition = ec2Var.getCurrentPosition();
+                        v67 currentMessagesGroup = fc2Var.getCurrentMessagesGroup();
+                        s67 currentPosition = fc2Var.getCurrentPosition();
                         if (i9 != 0) {
                             if (uz1Var.i == null) {
                                 ArrayList arrayList = new ArrayList();
-                                ej6 ej6Var = this.r.P6;
+                                ik6 ik6Var = this.r.P6;
                                 int i10 = 0;
-                                while (i10 < ej6Var.m()) {
-                                    t57 t57Var4 = (t57) ej6Var.n(i10);
-                                    if (!arrayList.contains(t57Var4) && !t57Var4.d.isEmpty()) {
+                                while (i10 < ik6Var.m()) {
+                                    v67 v67Var4 = (v67) ik6Var.n(i10);
+                                    if (!arrayList.contains(v67Var4) && !v67Var4.d.isEmpty()) {
                                         i7 = childCount;
-                                        ec2Var3 = ec2Var;
-                                        if (((y57) t57Var4.d.get(0)).k.grouped_id == uz1Var.c) {
-                                            arrayList.add(t57Var4);
+                                        fc2Var3 = fc2Var;
+                                        if (((a77) v67Var4.d.get(0)).k.grouped_id == uz1Var.c) {
+                                            arrayList.add(v67Var4);
                                         }
                                     } else {
                                         i7 = childCount;
-                                        ec2Var3 = ec2Var;
+                                        fc2Var3 = fc2Var;
                                     }
                                     i10++;
                                     childCount = i7;
-                                    ec2Var = ec2Var3;
+                                    fc2Var = fc2Var3;
                                 }
                                 i = childCount;
-                                ec2Var2 = ec2Var;
+                                fc2Var2 = fc2Var;
                                 if (currentMessagesGroup != null && !currentMessagesGroup.d.isEmpty() && !arrayList.contains(currentMessagesGroup)) {
                                     arrayList.add(currentMessagesGroup);
                                 }
                                 uz1Var.i = new float[0];
                                 if (!arrayList.isEmpty()) {
                                     Collections.sort(arrayList, new kz0(this, b));
-                                    uz1Var.f = Math.min(uz1Var.f, d((t57) arrayList.get(0)));
+                                    uz1Var.f = Math.min(uz1Var.f, d((v67) arrayList.get(0)));
                                     int size = arrayList.size();
                                     int i11 = 0;
                                     float f6 = 1.0f;
                                     while (i11 < size) {
                                         Object obj = arrayList.get(i11);
                                         i11++;
-                                        ArrayList arrayList2 = ((t57) obj).e;
+                                        ArrayList arrayList2 = ((v67) obj).e;
                                         int size2 = arrayList2.size();
                                         int i12 = 0;
                                         while (i12 < size2) {
                                             Object obj2 = arrayList2.get(i12);
                                             i12++;
                                             int i13 = size;
-                                            float f7 = ((q57) obj2).s;
+                                            float f7 = ((s67) obj2).s;
                                             if (f7 > f2) {
                                                 f6 = f7;
                                             }
@@ -379,20 +379,20 @@ public final class vz1 extends View implements ViewTreeObserver.OnPreDrawListene
                                     while (i14 < size3) {
                                         Object obj3 = arrayList.get(i14);
                                         i14++;
-                                        t57 t57Var5 = (t57) obj3;
+                                        v67 v67Var5 = (v67) obj3;
                                         int length = uz1Var.i.length;
-                                        hashMap.put(t57Var5, Integer.valueOf(length));
-                                        ArrayList arrayList3 = t57Var5.e;
+                                        hashMap.put(v67Var5, Integer.valueOf(length));
+                                        ArrayList arrayList3 = v67Var5.e;
                                         if (arrayList3.isEmpty()) {
                                             i3 = size3;
-                                            t57Var3 = currentMessagesGroup;
+                                            v67Var3 = currentMessagesGroup;
                                             float[] copyOf = Arrays.copyOf(uz1Var.i, length + 1);
                                             uz1Var.i = copyOf;
-                                            y57 y57Var2 = (y57) t57Var5.d.get(0);
-                                            if (!y57Var2.U2() && !y57Var2.I3()) {
+                                            a77 a77Var2 = (a77) v67Var5.d.get(0);
+                                            if (!a77Var2.U2() && !a77Var2.I3()) {
                                                 fArr = copyOf;
                                                 i4 = i8;
-                                                TLRPC.PhotoSize x = tc4.x(y57Var2.p0, gl.Z0(false), false, null, false);
+                                                TLRPC.PhotoSize x = zc4.x(a77Var2.p0, hl.Z0(false), false, null, false);
                                                 if (x != null && (i5 = x.w) > 0 && (i6 = x.h) > 0) {
                                                     f5 = Math.min(1.0f, (i6 * 0.98280096f) / i5);
                                                 } else {
@@ -407,7 +407,7 @@ public final class vz1 extends View implements ViewTreeObserver.OnPreDrawListene
                                             fArr[length] = f4;
                                         } else {
                                             i3 = size3;
-                                            t57Var3 = currentMessagesGroup;
+                                            v67Var3 = currentMessagesGroup;
                                             i4 = i8;
                                         }
                                         int size4 = arrayList3.size();
@@ -415,7 +415,7 @@ public final class vz1 extends View implements ViewTreeObserver.OnPreDrawListene
                                         while (i15 < size4) {
                                             Object obj4 = arrayList3.get(i15);
                                             i15++;
-                                            int i16 = ((q57) obj4).d + length;
+                                            int i16 = ((s67) obj4).d + length;
                                             float[] fArr2 = uz1Var.i;
                                             int i17 = size4;
                                             if (i16 >= fArr2.length) {
@@ -428,21 +428,21 @@ public final class vz1 extends View implements ViewTreeObserver.OnPreDrawListene
                                         while (i18 < size5) {
                                             Object obj5 = arrayList3.get(i18);
                                             i18++;
-                                            q57 q57Var = (q57) obj5;
-                                            int i19 = q57Var.c;
+                                            s67 s67Var = (s67) obj5;
+                                            int i19 = s67Var.c;
                                             int i20 = size5;
                                             while (true) {
-                                                if (i19 <= q57Var.d) {
+                                                if (i19 <= s67Var.d) {
                                                     float[] fArr3 = uz1Var.i;
                                                     int i21 = length + i19;
                                                     float f8 = fArr3[i21];
                                                     int i22 = i18;
-                                                    float f9 = q57Var.f;
-                                                    float f10 = q57Var.s;
+                                                    float f9 = s67Var.f;
+                                                    float f10 = s67Var.s;
                                                     if (f10 <= f2) {
                                                         f10 = 1.0f;
                                                     }
-                                                    fArr3[i21] = Math.max(f8, (f10 * f9) / ((b4 - q57Var.c) + 1));
+                                                    fArr3[i21] = Math.max(f8, (f10 * f9) / ((b4 - s67Var.c) + 1));
                                                     i19++;
                                                     i18 = i22;
                                                 }
@@ -450,51 +450,51 @@ public final class vz1 extends View implements ViewTreeObserver.OnPreDrawListene
                                             size5 = i20;
                                         }
                                         size3 = i3;
-                                        currentMessagesGroup = t57Var3;
+                                        currentMessagesGroup = v67Var3;
                                         i8 = i4;
                                     }
                                 }
-                                t57Var = currentMessagesGroup;
+                                v67Var = currentMessagesGroup;
                                 i2 = i8;
                             } else {
                                 i = childCount;
-                                t57Var = currentMessagesGroup;
+                                v67Var = currentMessagesGroup;
                                 i2 = i8;
-                                ec2Var2 = ec2Var;
+                                fc2Var2 = fc2Var;
                             }
-                            if (t57Var != null) {
-                                t57Var2 = t57Var;
+                            if (v67Var != null) {
+                                v67Var2 = v67Var;
                             } else {
-                                int e13 = y57Var.e1();
+                                int e13 = a77Var.e1();
                                 Iterator it = hashMap.keySet().iterator();
                                 while (true) {
                                     if (it.hasNext()) {
-                                        t57 t57Var6 = (t57) it.next();
-                                        ArrayList arrayList4 = t57Var6.d;
+                                        v67 v67Var6 = (v67) it.next();
+                                        ArrayList arrayList4 = v67Var6.d;
                                         int size6 = arrayList4.size();
                                         int i23 = 0;
                                         while (i23 < size6) {
                                             Object obj6 = arrayList4.get(i23);
                                             i23++;
-                                            if (((y57) obj6).e1() == e13) {
-                                                t57Var2 = t57Var6;
+                                            if (((a77) obj6).e1() == e13) {
+                                                v67Var2 = v67Var6;
                                                 break;
                                             }
                                         }
                                     } else {
-                                        t57Var2 = null;
+                                        v67Var2 = null;
                                         break;
                                     }
                                 }
                             }
-                            if (t57Var2 != null) {
-                                num = (Integer) hashMap.get(t57Var2);
+                            if (v67Var2 != null) {
+                                num = (Integer) hashMap.get(v67Var2);
                             } else {
                                 num = null;
                             }
-                            if (num != null && (currentPosition != null || t57Var2.e.isEmpty())) {
-                                ImageReceiver photoImage = ec2Var2.getPhotoImage();
-                                if (!t57Var2.i && !y57Var.U2() && !y57Var.I3() && photoImage.O0 > f2 && photoImage.M0 >= f2 && photoImage.x() <= view.getHeight()) {
+                            if (num != null && (currentPosition != null || v67Var2.e.isEmpty())) {
+                                ImageReceiver photoImage = fc2Var2.getPhotoImage();
+                                if (!v67Var2.i && !a77Var.U2() && !a77Var.I3() && photoImage.O0 > f2 && photoImage.M0 >= f2 && photoImage.x() <= view.getHeight()) {
                                     z = true;
                                 } else {
                                     z = false;
@@ -531,7 +531,7 @@ public final class vz1 extends View implements ViewTreeObserver.OnPreDrawListene
                             }
                             i8 = i2 + 1;
                             childCount = i;
-                            ec2Var4 = null;
+                            fc2Var4 = null;
                             c = 0;
                         }
                     }
@@ -540,7 +540,7 @@ public final class vz1 extends View implements ViewTreeObserver.OnPreDrawListene
                 i2 = i8;
                 i8 = i2 + 1;
                 childCount = i;
-                ec2Var4 = null;
+                fc2Var4 = null;
                 c = 0;
             }
             ArrayList arrayList5 = new ArrayList();
@@ -589,13 +589,13 @@ public final class vz1 extends View implements ViewTreeObserver.OnPreDrawListene
                 RectF rectF5 = this.c;
                 float f23 = rectF5.top;
                 float f24 = rectF5.bottom;
-                uy0 uy0Var2 = this.r.zb;
+                uy0 uy0Var2 = this.r.Cb;
                 if (uy0Var2 != null) {
-                    bb4Var = uy0Var2.a(i30, j3);
+                    hb4Var = uy0Var2.a(i30, j3);
                 } else {
-                    bb4Var = null;
+                    hb4Var = null;
                 }
-                cb4 a = sne.a(j2, i30, j3, f21, f22, f23, f24, bb4Var);
+                ib4 a = tpe.a(j2, i30, j3, f21, f22, f23, f24, hb4Var);
                 if (a != null) {
                     if (!this.x) {
                         a.a = this.w;
@@ -614,15 +614,15 @@ public final class vz1 extends View implements ViewTreeObserver.OnPreDrawListene
     }
 
     public final void f() {
-        za4 za4Var = this.G;
-        if (za4Var != null) {
-            za4Var.a.e();
+        fb4 fb4Var = this.G;
+        if (fb4Var != null) {
+            fb4Var.a.e();
         }
         this.h.d(SystemClock.uptimeMillis());
     }
 
-    public final long[] g(defpackage.y57 r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vz1.g(y57):long[]");
+    public final long[] g(defpackage.a77 r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vz1.g(a77):long[]");
     }
 
     public final void h(long j) {
@@ -630,7 +630,7 @@ public final class vz1 extends View implements ViewTreeObserver.OnPreDrawListene
             return;
         }
         this.I = true;
-        gl.e3(this.f, j);
+        hl.e3(this.f, j);
     }
 
     @Override
@@ -653,11 +653,11 @@ public final class vz1 extends View implements ViewTreeObserver.OnPreDrawListene
             this.J.removeOnScrollChangedListener(this);
         }
         this.J = null;
-        gl.r(this.f);
+        hl.r(this.f);
         this.I = false;
-        za4 za4Var = this.G;
-        if (za4Var != null) {
-            za4Var.a.b(false);
+        fb4 fb4Var = this.G;
+        if (fb4Var != null) {
+            fb4Var.a.b(false);
         }
         super.onDetachedFromWindow();
     }
@@ -665,12 +665,12 @@ public final class vz1 extends View implements ViewTreeObserver.OnPreDrawListene
     @Override
     public final void onDraw(Canvas canvas) {
         if (this.a) {
-            canvas.drawRect(this.c, pqb.Im);
+            canvas.drawRect(this.c, xrb.Im);
             int i = 0;
             while (true) {
                 LongSparseArray longSparseArray = this.e;
                 if (i < longSparseArray.size()) {
-                    canvas.drawRect(((uz1) longSparseArray.valueAt(i)).a, pqb.Jm);
+                    canvas.drawRect(((uz1) longSparseArray.valueAt(i)).a, xrb.Jm);
                     i++;
                 } else {
                     return;

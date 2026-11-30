@@ -1,51 +1,39 @@
 package defpackage;
+public final class a4c implements Runnable {
+    public final byte a;
+    public final l4c b;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class a4c extends sac {
-    public static final int b = 0;
-
-    static {
-        sac.h(new sac());
+    public a4c(l4c l4cVar, byte b) {
+        this.a = b;
+        this.b = l4cVar;
     }
 
     @Override
-    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
-        boolean z2;
-        b4c b4cVar = (b4c) view;
-        boolean z3 = false;
-        if (tacVar.s) {
-            b4cVar.e();
-        } else {
-            Object obj = tacVar.H;
-            if (obj == null) {
-                if (tacVar.C == -2) {
-                    b4cVar.b(tacVar.r, tacVar.e);
-                } else {
-                    if ((tacVar.z & 1) != 0) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
+    public final void run() {
+        e76 e76Var;
+        byte b = this.a;
+        l4c l4cVar = this.b;
+        switch (b) {
+            case 0:
+                l4cVar.P = null;
+                l4cVar.j();
+                return;
+            default:
+                long j = l4cVar.b;
+                if (!l4cVar.d && l4cVar.y > 0.0f && (e76Var = (e76) l4cVar.r.getLayoutManager()) != null && e76Var.M0() >= l4cVar.s.c.size() - 3) {
+                    if (l4cVar.i()) {
+                        l4cVar.j();
+                        return;
                     }
-                    b4cVar.c(z2, tacVar.r, tacVar.e);
+                    p2c p2cVar = ef7.s1(l4cVar.a).h4;
+                    long j2 = -j;
+                    if (!p2cVar.e(j2)) {
+                        p2cVar.o(j2);
+                        return;
+                    }
+                    return;
                 }
-            } else if (obj instanceof TLRPC.TL_forumTopic) {
-                if (!tacVar.J) {
-                    b4cVar.f((TLRPC.TL_forumTopic) obj, tacVar.e);
-                } else {
-                    b4cVar.a(tacVar.y, (TLRPC.TL_forumTopic) obj, tacVar.e);
-                }
-            }
+                return;
         }
-        if (hccVar != null && hccVar.k3 && b4cVar.F) {
-            z3 = true;
-        }
-        b4cVar.setReorder(z3);
-    }
-
-    @Override
-    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
-        return new b4c(i, kqbVar, context);
     }
 }

@@ -19,9 +19,9 @@ public final class xr1 implements Runnable {
         cv1 cv1Var = this.b;
         switch (b) {
             case 0:
-                AnimatorSet animatorSet = cv1Var.ta;
+                AnimatorSet animatorSet = cv1Var.ua;
                 if (animatorSet != null && !animatorSet.isRunning()) {
-                    cv1Var.ta.start();
+                    cv1Var.ua.start();
                     return;
                 }
                 return;

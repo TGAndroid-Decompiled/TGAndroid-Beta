@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.graphics.Bitmap;
-public final class uj0 extends da3 {
+public final class uj0 extends ga3 {
     public Bitmap a;
     public final wj0 b;
 

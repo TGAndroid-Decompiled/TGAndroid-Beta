@@ -1,3 +1,3 @@
 package defpackage;
-public interface dw2 {
+public final class dw2 extends w73 {
 }

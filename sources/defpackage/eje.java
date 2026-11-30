@@ -1,17 +1,21 @@
 package defpackage;
-public final class eje implements us7 {
-    public static final eje a = new Object();
-
-    static {
-        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
+public abstract class eje {
+    public static nge a(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        if (i != 4) {
+                            return null;
+                        }
+                        return nge.NEVER;
+                    }
+                    return nge.FAST_IF_RADIO_AWAKE;
+                }
+                return nge.UNMETERED_OR_DAILY;
+            }
+            return nge.UNMETERED_ONLY;
         }
-        throw new ClassCastException();
+        return nge.DEFAULT;
     }
 }

@@ -1,69 +1,90 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.HorizontalScrollView;
-public final class bj9 extends HorizontalScrollView {
-    public final zm3 a;
-    public final lm b;
-    public final lm c;
-    public final gj9 d;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+public final class bj9 {
+    public static ArrayList d;
+    public final int a;
+    public final String b;
+    public final List c;
 
-    public bj9(gj9 gj9Var, Context context) {
-        super(context);
-        this.d = gj9Var;
-        this.a = new zm3((byte) 7);
-        t43 t43Var = t43.h;
-        this.b = new lm(300L, this, t43Var);
-        this.c = new lm(300L, this, t43Var);
+    public bj9(int i, String str, String... strArr) {
+        this.a = i;
+        this.b = str;
+        this.c = Arrays.asList(strArr);
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.b.d(canScrollHorizontally(-1));
-        float d2 = this.c.d(canScrollHorizontally(1));
-        int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
-        if (i <= 0 && d2 <= 0.0f) {
-            canvas2 = canvas;
+    public static ArrayList a(String str) {
+        String trim;
+        if (str == null) {
+            trim = "";
         } else {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(getScrollX(), 0.0f, getWidth() + getScrollX(), getHeight(), 255, 31);
+            trim = str.trim();
         }
-        super.dispatchDraw(canvas2);
-        if (i <= 0 && d2 <= 0.0f) {
-            return;
+        if (trim.startsWith("/")) {
+            trim = trim.substring(1);
         }
-        canvas2.save();
-        zm3 zm3Var = this.a;
-        if (i > 0) {
-            RectF rectF = gl.P;
-            rectF.set(getScrollX(), 0.0f, gl.M(48.0f) + getScrollX(), getHeight());
-            zm3Var.r(canvas2, rectF, 0, d);
+        String lowerCase = trim.toLowerCase();
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = d;
+        if (arrayList2 == null) {
+            ArrayList arrayList3 = new ArrayList();
+            d = arrayList3;
+            arrayList3.add(new bj9(2131231565, xd6.M0(2131754015, null), "#", "/h1", "/header", "/title", "/heading"));
+            d.add(new bj9(2131231566, xd6.M0(2131754014, null), "##", "/h2"));
+            d.add(new bj9(2131231567, xd6.M0(2131754013, null), "###", "/h3"));
+            d.add(new bj9(2131231568, xd6.M0(2131754012, null), "####", "/h4"));
+            d.add(new bj9(2131231569, xd6.M0(2131754011, null), "#####", "/h5"));
+            d.add(new bj9(2131231570, xd6.M0(2131754010, null), "######", "/h6"));
+            d.add(new bj9(2131231587, xd6.M0(2131753981, null), "|", "/quote"));
+            d.add(new bj9(2131231586, xd6.M0(2131753982, null), "/pullquote"));
+            d.add(new bj9(2131231558, xd6.M0(2131754040, null), "```", "/code", "/pre", "/preformatted"));
+            d.add(new bj9(2131231561, xd6.M0(2131754017, null), "/footer"));
+            d.add(new bj9(2131231571, xd6.M0(2131754036, null), "-", "/list"));
+            d.add(new bj9(2131231583, xd6.M0(2131754033, null), "1."));
+            d.add(new bj9(2131231604, xd6.M0(2131753989, null), "[]", "/todo", "/checklist"));
+            d.add(new bj9(2131231559, xd6.M0(2131754031, null), ">", "/toggle", "/details"));
+            d.add(new bj9(2131231555, xd6.M0(2131745730, null), "/button"));
+            d.add(new bj9(2131231591, xd6.M0(2131754032, null), "/table"));
+            d.add(new bj9(2131231576, xd6.M0(2131754034, null), "/math", "/latex", "/expression"));
+            d.add(new bj9(2131231560, xd6.M0(2131754038, null), "---"));
+            d.add(new bj9(2131231577, xd6.M0(2131754037, null), "/image", "/pic", "/picture", "/photo", "/img", "/media"));
+            d.add(new bj9(2131231577, xd6.M0(2131754030, null), "/video", "/vid", "/media"));
+            d.add(new bj9(2131231553, xd6.M0(2131754039, null), "/audio", "/music", "/media"));
+            d.add(new bj9(2131231575, xd6.M0(2131754035, null), "/map", "/location", "/venue"));
+            arrayList2 = d;
         }
-        if (d2 > 0.0f) {
-            RectF rectF2 = gl.P;
-            rectF2.set((getWidth() + getScrollX()) - gl.M(48.0f), 0.0f, getWidth() + getScrollX(), getHeight());
-            zm3Var.r(canvas2, rectF2, 2, d2);
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            bj9 bj9Var = (bj9) obj;
+            if (!lowerCase.isEmpty()) {
+                String[] split = bj9Var.b.toLowerCase().split(" ");
+                int length = split.length;
+                int i2 = 0;
+                while (true) {
+                    if (i2 < length) {
+                        if (split[i2].startsWith(lowerCase)) {
+                            break;
+                        }
+                        i2++;
+                    } else {
+                        for (String str2 : bj9Var.c) {
+                            String lowerCase2 = str2.toLowerCase();
+                            if (lowerCase2.startsWith("/")) {
+                                lowerCase2 = lowerCase2.substring(1);
+                            }
+                            if (lowerCase2.startsWith(lowerCase)) {
+                            }
+                        }
+                    }
+                }
+            }
+            arrayList.add(bj9Var);
         }
-        canvas2.restore();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int mode = View.MeasureSpec.getMode(i);
-        if (mode == 1073741824) {
-            super.onMeasure(i, i2);
-            return;
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
-        int measuredWidth = getMeasuredWidth();
-        int i3 = this.d.l0;
-        if (mode == Integer.MIN_VALUE) {
-            i3 = Math.min(i3, View.MeasureSpec.getSize(i));
-        }
-        setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
+        return arrayList;
     }
 }

@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.os.Bundle;
-public final class js0 extends dk3 {
+public final class js0 extends gk3 {
     public final p I4;
     public final ls0 J4;
 

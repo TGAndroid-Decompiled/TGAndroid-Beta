@@ -1,3 +1,6 @@
 package defpackage;
-public interface m3f {
+
+import android.content.SharedPreferences;
+public abstract class m3f {
+    public static SharedPreferences a;
 }

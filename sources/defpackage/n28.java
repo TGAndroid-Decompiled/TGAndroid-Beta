@@ -1,80 +1,51 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class n28 implements Runnable {
+import org.telegram.ui.PasskeysActivity;
+public final class n28 implements ggc {
     public final byte a;
-    public final p28 b;
-    public final TLRPC.TL_error c;
-    public final TLObject d;
+    public final PasskeysActivity b;
 
-    public n28(p28 p28Var, TLObject tLObject, TLRPC.TL_error tL_error) {
-        this.a = (byte) 0;
-        this.b = p28Var;
-        this.d = tLObject;
-        this.c = tL_error;
+    public n28(PasskeysActivity passkeysActivity, byte b) {
+        this.a = b;
+        this.b = passkeysActivity;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        PasskeysActivity passkeysActivity = this.b;
+        switch (b) {
             case 0:
-                p28 p28Var = this.b;
-                TLObject tLObject = this.d;
-                TLRPC.TL_error tL_error = this.c;
-                z28 z28Var = p28Var.e;
-                if (tLObject instanceof Vector) {
-                    z28Var.E = new TL_account.authorizationForm();
-                    Vector vector = (Vector) tLObject;
-                    int size = vector.objects.size();
-                    for (int i = 0; i < size; i++) {
-                        z28Var.E.values.add((TLRPC.TL_secureValue) vector.objects.get(i));
-                    }
-                    p28Var.a();
-                    return;
+                ArrayList arrayList = (ArrayList) obj;
+                jdc jdcVar = (jdc) obj2;
+                ArrayList arrayList2 = passkeysActivity.b;
+                passkeysActivity.addPasskeyRow = -1;
+                String M0 = xd6.M0(2131747348, null);
+                acc accVar = new acc(2);
+                accVar.m = M0;
+                accVar.k = 2131624116;
+                arrayList.add(accVar);
+                for (int i = 0; i < arrayList2.size(); i++) {
+                    tt7 tt7Var = new tt7(passkeysActivity, (byte) 6);
+                    int i2 = p28.b;
+                    acc K = acc.K(p28.class);
+                    K.H = (TL_account.Passkey) arrayList2.get(i);
+                    K.E = tt7Var;
+                    arrayList.add(K);
                 }
-                if ("APP_VERSION_OUTDATED".equals(tL_error.text)) {
-                    ij.u0(z28Var.getParentActivity(), sc6.M0(2131743467, null), true);
-                } else {
-                    z28Var.O1(sc6.M0(2131689472, null), tL_error.text);
+                if (arrayList2.size() + 1 <= passkeysActivity.getMessagesController().l4.F.f()) {
+                    passkeysActivity.addPasskeyRow = arrayList.size();
+                    acc c = acc.c(-1, 2131231852, xd6.M0(2131747369, null));
+                    c.r = true;
+                    arrayList.add(c);
                 }
-                z28Var.P1(true, false);
-                return;
-            case 1:
-                p28 p28Var2 = this.b;
-                TLRPC.TL_error tL_error2 = this.c;
-                TLObject tLObject2 = this.d;
-                if (tL_error2 == null) {
-                    TL_account.Password password = (TL_account.Password) tLObject2;
-                    p28Var2.e.K = password;
-                    TwoStepVerificationActivity.d0(password);
-                    p28Var2.b();
-                    return;
-                }
+                arrayList.add(acc.C(hl.E2(hl.O2(xd6.M0(2131747354, null), -1, 0, new qg7(passkeysActivity, (byte) 23), null), true)));
                 return;
             default:
-                p28 p28Var3 = this.b;
-                TLRPC.TL_error tL_error3 = this.c;
-                TLObject tLObject3 = this.d;
-                if (tL_error3 == null) {
-                    TL_account.Password password2 = (TL_account.Password) tLObject3;
-                    p28Var3.e.K = password2;
-                    TwoStepVerificationActivity.d0(password2);
-                    Utilities.e.c(new oe7(p28Var3, p28Var3.b, p28Var3.d, (byte) 24));
-                    return;
-                }
+                passkeysActivity.a0((TL_account.Passkey) obj, (String) obj2);
                 return;
         }
-    }
-
-    public n28(p28 p28Var, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = p28Var;
-        this.c = tL_error;
-        this.d = tLObject;
     }
 }

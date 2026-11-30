@@ -1,12 +1,25 @@
 package defpackage;
+public final class ja6 {
+    public final Object a;
+    public o31 b = new o31();
+    public boolean c;
+    public boolean d;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-public final class ja6 extends CharacterStyle {
-    public final float a = 0.75f;
+    public ja6(Object obj) {
+        this.a = obj;
+    }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setAlpha((int) (this.a * textPaint.getAlpha()));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ja6.class == obj.getClass()) {
+            return this.a.equals(((ja6) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

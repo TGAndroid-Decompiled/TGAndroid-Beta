@@ -1,44 +1,109 @@
 package defpackage;
+public final class e2a implements jac {
+    public final d2a a;
+    public final i18 b = new i18(32);
+    public int c;
+    public int d;
+    public boolean e;
+    public boolean f;
 
-import android.animation.ValueAnimator;
-public final class e2a implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final y3a b;
-    public final boolean c;
-
-    public e2a(y3a y3aVar, boolean z, byte b) {
-        this.a = b;
-        this.b = y3aVar;
-        this.c = z;
+    public e2a(d2a d2aVar) {
+        this.a = d2aVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        boolean z = this.c;
-        y3a y3aVar = this.b;
-        switch (b) {
-            case 0:
-                v2a v2aVar = y3aVar.i0;
-                l2a l2aVar = y3aVar.j0;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!z) {
-                    floatValue = 1.0f - floatValue;
-                }
-                float f = 1.0f - floatValue;
-                v2aVar.setAlpha(f);
-                v2aVar.setTranslationY(gl.M(8.0f) * floatValue);
-                l2aVar.setAlpha(floatValue);
-                l2aVar.setTranslationY(gl.M(8.0f) * f);
-                y3aVar.k0.setAlpha(l2aVar.getAlpha() * floatValue);
-                return;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!z) {
-                    floatValue2 = 1.0f - floatValue2;
-                }
-                y3aVar.k0.setAlpha(y3aVar.j0.getAlpha() * floatValue2);
-                return;
+    public final void a(int i, i18 i18Var) {
+        boolean z;
+        int i2;
+        boolean z2;
+        if ((i & 1) != 0) {
+            z = true;
+        } else {
+            z = false;
         }
+        if (z) {
+            i2 = i18Var.b + i18Var.A();
+        } else {
+            i2 = -1;
+        }
+        if (this.f) {
+            if (z) {
+                this.f = false;
+                i18Var.N(i2);
+                this.d = 0;
+            } else {
+                return;
+            }
+        }
+        while (i18Var.a() > 0) {
+            int i3 = this.d;
+            i18 i18Var2 = this.b;
+            if (i3 < 3) {
+                if (i3 == 0) {
+                    int A = i18Var.A();
+                    i18Var.N(i18Var.b - 1);
+                    if (A == 255) {
+                        this.f = true;
+                        return;
+                    }
+                }
+                int min = Math.min(i18Var.a(), 3 - this.d);
+                i18Var.k(this.d, min, i18Var2.a);
+                int i4 = this.d + min;
+                this.d = i4;
+                if (i4 == 3) {
+                    i18Var2.N(0);
+                    i18Var2.M(3);
+                    i18Var2.O(1);
+                    int A2 = i18Var2.A();
+                    int A3 = i18Var2.A();
+                    if ((A2 & 128) != 0) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    this.e = z2;
+                    int i5 = (((A2 & 15) << 8) | A3) + 3;
+                    this.c = i5;
+                    byte[] bArr = i18Var2.a;
+                    if (bArr.length < i5) {
+                        i18Var2.c(Math.min(4098, Math.max(i5, bArr.length << 1)));
+                    }
+                }
+            } else {
+                int min2 = Math.min(i18Var.a(), this.c - this.d);
+                i18Var.k(this.d, min2, i18Var2.a);
+                int i6 = this.d + min2;
+                this.d = i6;
+                int i7 = this.c;
+                if (i6 != i7) {
+                    continue;
+                } else {
+                    if (this.e) {
+                        if (egc.p(0, i7, -1, i18Var2.a) != 0) {
+                            this.f = true;
+                            return;
+                        }
+                        i18Var2.M(this.c - 4);
+                    } else {
+                        i18Var2.M(i7);
+                    }
+                    i18Var2.N(0);
+                    this.a.b(i18Var2);
+                    this.d = 0;
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void c(rwb rwbVar, r84 r84Var, iac iacVar) {
+        this.a.c(rwbVar, r84Var, iacVar);
+        this.f = true;
+    }
+
+    @Override
+    public final void d() {
+        this.f = true;
     }
 }

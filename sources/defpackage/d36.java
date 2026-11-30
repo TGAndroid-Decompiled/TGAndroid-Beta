@@ -1,33 +1,34 @@
 package defpackage;
 
-import android.window.OnBackInvokedCallback;
-import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
-public final class d36 implements OnBackInvokedCallback {
-    public final LaunchActivity a;
+public final class d36 implements Runnable {
+    public final byte a;
+    public final cv1 b;
+    public final long c;
+    public final TLRPC.Chat d;
 
-    public d36(LaunchActivity launchActivity) {
-        this.a = launchActivity;
+    public d36(cv1 cv1Var, long j, TLRPC.Chat chat, byte b) {
+        this.a = b;
+        this.b = cv1Var;
+        this.c = j;
+        this.d = chat;
     }
 
-    public final void onBackInvoked() {
-        boolean P1 = gl.P1();
-        LaunchActivity launchActivity = this.a;
-        if (P1) {
-            launchActivity.onBackPressed();
-        } else if (!launchActivity.d0(true)) {
-        } else {
-            ActionBarLayout actionBarLayout = launchActivity.p0;
-            if (actionBarLayout != null) {
-                if (!actionBarLayout.j1) {
-                    actionBarLayout.G();
-                    return;
-                }
-                actionBarLayout.j1 = false;
-                actionBarLayout.d(false);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        TLRPC.Chat chat = this.d;
+        long j = this.c;
+        cv1 cv1Var = this.b;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.C1;
+                e31.b0(cv1Var).I(2131624222, xd6.M0(2131744643, null), hl.T2(xd6.G((int) j, "StarsSubscriptionCompletedText", chat.title))).k(true);
                 return;
-            }
-            launchActivity.onBackPressed();
+            default:
+                e31.b0(cv1Var).I(2131624222, xd6.M0(2131744643, null), hl.T2(xd6.G((int) j, "StarsSubscriptionCompletedText", chat.title))).k(true);
+                return;
         }
     }
 }

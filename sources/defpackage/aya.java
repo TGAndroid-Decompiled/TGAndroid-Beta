@@ -1,284 +1,171 @@
 package defpackage;
 
-import android.graphics.BlendMode;
-import android.graphics.Paint;
-import android.os.Build;
-import java.util.Arrays;
+import android.graphics.Typeface;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 public final class aya {
-    public static final int[] V = {-10504961, -13056257, -9445121, -5841665, -11544336, -7362817, -8468225, -3870977};
-    public static final int[] W = {-15233051, -14054705, -14776080, -14575888, -15233051, -14975018, -13984526, -11554059};
-    public static final int[] X = {-12739585, -13662465, -11554561, -13730817, -10831617, -12939275, -13994776, -10305281};
-    public static int[] Y;
-    public final float[] A;
-    public final boolean[] B;
-    public int C;
-    public int D;
-    public int E;
-    public final float[] F;
-    public final float[] G;
-    public final int[] H = new int[72];
-    public final int[] I = new int[72];
-    public final short[] J;
-    public int K;
-    public final Paint L;
-    public final Paint M;
-    public boolean N;
-    public long O;
-    public float P;
-    public int Q;
-    public float R;
-    public float S;
-    public float T;
-    public long U;
-    public boolean a;
-    public int[] b;
-    public final short c;
-    public final float[] d;
-    public final float[] e;
-    public final float[] f;
-    public final float[] g;
-    public final float[] h;
-    public final float[] i;
-    public final float[] j;
-    public final float[] k;
-    public final float[] l;
-    public final float[] m;
-    public final float[] n;
-    public final float[] o;
-    public final byte[] p;
-    public final byte[] q;
-    public final byte[] r;
-    public final boolean[] s;
-    public boolean t;
-    public int[] u;
-    public float v;
-    public final float[] w;
-    public final float[] x;
-    public final float[] y;
-    public final float[] z;
+    public final Runnable a;
+    public zxa b;
+    public zxa c;
+    public zxa d;
+    public int e;
+    public float f;
+    public final ArrayList g;
+    public final zxa h;
+    public final zxa i;
+    public final float j;
+    public final byte k;
+    public int l;
+    public final mm m;
+    public int n = -1;
 
-    public aya(int i) {
-        Paint paint = new Paint(1);
-        this.L = paint;
-        Paint paint2 = new Paint(1);
-        this.M = paint2;
-        this.Q = 49734321;
-        this.R = gl.M(16.0f);
-        this.c = i;
-        this.d = new float[i];
-        this.e = new float[i];
-        this.f = new float[i];
-        this.g = new float[i];
-        this.h = new float[i];
-        this.i = new float[i];
-        this.j = new float[i];
-        this.k = new float[i];
-        this.l = new float[i];
-        this.m = new float[i];
-        this.n = new float[i];
-        this.o = new float[i];
-        this.p = new byte[i];
-        this.q = new byte[i];
-        this.r = new byte[i];
-        this.s = new boolean[i];
-        this.J = new short[i];
-        int i2 = i << 1;
-        this.F = new float[i2];
-        this.G = new float[i2];
-        this.w = new float[i2];
-        this.x = new float[i];
-        this.y = new float[i];
-        this.z = new float[i];
-        this.A = new float[i];
-        this.B = new boolean[i];
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint.setStrokeCap(cap);
-        paint2.setStrokeCap(cap);
-    }
-
-    public static int[] l(int i, boolean z) {
-        int f;
-        boolean z2;
-        int i2 = i | (-16777216);
-        int[] iArr = Y;
-        if (iArr != null && iArr[8] == i2) {
-            if (iArr[9] != 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if (z2 == z) {
-                return Arrays.copyOf(iArr, 8);
-            }
-        }
-        float[] fArr = new float[8];
-        if (z) {
-            fArr[0] = 0.0f;
-            fArr[1] = 0.1f;
-            fArr[2] = 0.22f;
-            fArr[3] = -0.06f;
-            fArr[4] = 0.3f;
-            fArr[5] = 0.14f;
-            fArr[6] = -0.03f;
-            fArr[7] = 0.4f;
-        } else {
-            fArr[0] = 0.0f;
-            fArr[1] = -0.08f;
-            fArr[2] = 0.1f;
-            fArr[3] = -0.04f;
-            fArr[4] = 0.18f;
-            fArr[5] = -0.12f;
-            fArr[6] = 0.05f;
-            fArr[7] = 0.28f;
-        }
-        int[] iArr2 = new int[10];
-        for (int i3 = 0; i3 < 8; i3++) {
-            float f2 = fArr[i3];
-            if (f2 >= 0.0f) {
-                f = en2.f(f2, i2, -1);
-            } else {
-                f = en2.f(-f2, i2, -16777216);
-            }
-            iArr2[i3] = f;
-        }
-        iArr2[8] = i2;
-        iArr2[9] = z ? 1 : 0;
-        Y = iArr2;
-        return Arrays.copyOf(iArr2, 8);
+    public aya(Runnable runnable, ArrayList arrayList, zxa zxaVar, zxa zxaVar2, float f, int i) {
+        this.f = 0.0f;
+        this.a = runnable;
+        this.g = arrayList;
+        this.h = zxaVar;
+        this.i = zxaVar2;
+        this.j = f;
+        this.k = i;
+        mm mmVar = new mm(runnable, 300L, v43.h);
+        this.m = mmVar;
+        mmVar.a(true);
+        this.f = -0.5f;
+        this.e = 1;
+        this.l = i;
+        this.b = zxaVar;
+        this.c = d(false);
+        this.d = d(false);
     }
 
     public final void a() {
-        for (int i = 0; i < this.c; i++) {
-            this.i[i] = 0.0f;
+        this.h.a();
+        this.i.a();
+    }
+
+    public final boolean b(float f) {
+        if (this.c == this.i && this.f + f >= this.e + 0.5f) {
+            return true;
         }
-        this.E = 0;
-        this.O = 0L;
+        return false;
     }
 
-    public final boolean b(android.graphics.Canvas r53, float r54) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.aya.b(android.graphics.Canvas, float):boolean");
+    public final boolean c() {
+        if (this.c == this.i && this.f >= this.e + 0.5f) {
+            return true;
+        }
+        return false;
     }
 
-    public final void c(float f, float f2, int i) {
-        int i2;
-        this.i[i] = Math.max(0.05f, f);
-        this.h[i] = -f2;
-        this.j[i] = d() * 6.2832f;
-        this.k[i] = d() * 8.0f;
-        int i3 = 0;
-        this.s[i] = false;
-        float d = d();
-        if (d < 0.5f) {
-            i2 = 0;
-        } else if (d < 0.86f) {
-            i2 = 1;
+    public final zxa d(boolean z) {
+        ArrayList arrayList;
+        Object obj;
+        if (z) {
+            zxa zxaVar = this.i;
+            if (zxaVar.b()) {
+                int i = this.l;
+                if (i <= 0) {
+                    return zxaVar;
+                }
+                this.l = i - 1;
+            }
+        }
+        ArrayList arrayList2 = new ArrayList();
+        int i2 = 0;
+        while (true) {
+            arrayList = this.g;
+            if (i2 >= arrayList.size()) {
+                break;
+            }
+            if (i2 != this.n && ((zxa) arrayList.get(i2)).b()) {
+                arrayList2.add(Integer.valueOf(i2));
+            }
+            i2++;
+        }
+        if (arrayList2.isEmpty()) {
+            for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                if (((zxa) arrayList.get(i3)).b()) {
+                    arrayList2.add(Integer.valueOf(i3));
+                }
+            }
+            if (arrayList2.isEmpty()) {
+                return this.h;
+            }
+        }
+        Typeface typeface = hl.a;
+        if (arrayList2.isEmpty()) {
+            obj = null;
         } else {
-            i2 = 2;
+            obj = arrayList2.get(Math.abs(((int) Utilities.c.nextLong()) % arrayList2.size()));
         }
-        this.p[i] = (byte) i2;
-        if (d() < 0.07f) {
-            i3 = 1;
-        }
-        this.q[i] = (byte) i3;
+        int intValue = ((Integer) obj).intValue();
+        this.n = intValue;
+        return (zxa) arrayList.get(intValue);
     }
 
-    public final float d() {
-        int i = this.Q;
-        int i2 = i ^ (i << 13);
-        int i3 = i2 ^ (i2 >>> 17);
-        int i4 = i3 ^ (i3 << 5);
-        this.Q = i4;
-        return (i4 >>> 8) / 1.6777216E7f;
+    public final void e() {
+        this.b = this.c;
+        this.c = this.i;
+        this.d = null;
+        int i = this.e + 1;
+        this.e = i;
+        this.f = i + 0.5f;
     }
 
-    public final void e(boolean z) {
-        this.a = z;
-        this.N = z;
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.M.setBlendMode(z ? BlendMode.PLUS : BlendMode.SRC_OVER);
-        }
-    }
-
-    public final void f(float f) {
-        int i = this.D;
-        short s = this.c;
-        int i2 = ((i + s) - 1) % s;
-        this.B[i2] = true;
-        float f2 = this.n[i2];
-        float[] fArr = this.i;
-        this.z[i2] = uv6.d(f, fArr[i2], 3.0f, f2);
-        this.A[i2] = uv6.d(0.0f, fArr[i2], 3.0f, this.o[i2]);
-    }
-
-    public final int g() {
-        int i = this.D;
-        this.D = (i + 1) % this.c;
-        if (this.i[i] <= 0.0f) {
-            this.E++;
-        }
-        return i;
-    }
-
-    public final void h(float f, float f2, float f3, float f4, float f5, float f6) {
-        int g = g();
-        this.d[g] = f;
-        this.e[g] = f2;
-        this.f[g] = f3;
-        this.g[g] = f4;
-        this.r[g] = 0;
-        c(f5, f6, g);
-    }
-
-    public final void i(float f, float f2, float f3, float f4, float f5) {
-        int g = g();
-        this.d[g] = f;
-        this.n[g] = f;
-        this.o[g] = f2;
-        this.e[g] = f2;
-        this.l[g] = f3;
-        this.m[g] = f4;
-        this.g[g] = 0.0f;
-        this.f[g] = 0.0f;
-        this.r[g] = 1;
-        c(f5, 0.0f, g);
-    }
-
-    public final void j(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
+    public final float f(boolean z, float f) {
         int i;
-        int g = g();
-        this.d[g] = f;
-        this.n[g] = f;
-        this.e[g] = f2;
-        this.o[g] = f2;
-        this.l[g] = f5;
-        this.m[g] = f6;
-        this.f[g] = f3;
-        this.g[g] = f4;
-        this.r[g] = 2;
-        c(f7, f8, g);
-        this.y[g] = 0.0f;
-        this.x[g] = 0.0f;
-        this.B[g] = false;
-        if (this.t) {
-            if (d() < this.v) {
-                i = 1;
+        long j;
+        boolean z2;
+        float f2;
+        zxa zxaVar;
+        zxa d;
+        int i2 = this.l;
+        byte b = this.k;
+        if (i2 >= b) {
+            j = 450;
+        } else {
+            if (b == 3) {
+                i = 4500;
             } else {
-                i = 0;
+                i = 2500;
             }
-            byte b = (byte) i;
-            this.q[g] = b;
-            if (b != 0) {
-                this.p[g] = 0;
+            j = i;
+        }
+        mm mmVar = this.m;
+        mmVar.g = j;
+        if (i2 >= b) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        float d2 = mmVar.d(z2);
+        if (b == 3) {
+            f2 = 0.75f;
+        } else {
+            f2 = 2.0f;
+        }
+        float S1 = (f * hl.S1(f2, 7.5f, d2) * this.j) + this.f;
+        this.f = S1;
+        int i3 = (S1 > 0.0f ? 1 : (S1 == 0.0f ? 0 : -1));
+        zxa zxaVar2 = this.i;
+        if (i3 >= 0) {
+            double d3 = S1;
+            if (Math.floor(d3) + 1.0d > this.e && (zxaVar = this.c) != zxaVar2) {
+                this.b = zxaVar;
+                zxa zxaVar3 = this.d;
+                this.c = zxaVar3;
+                if (zxaVar3 == zxaVar2) {
+                    d = null;
+                } else {
+                    d = d(z);
+                }
+                this.d = d;
+                this.e = ((int) Math.floor(d3)) + 1;
             }
         }
-    }
-
-    public final void k(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, int i) {
-        j(f, f2, f3, f4, f5, f6, f7, f8);
-        int i2 = this.D;
-        short s = this.c;
-        int i3 = ((i2 + s) - 1) % s;
-        this.k[i3] = Math.max(0, Math.min(7, i));
-        this.s[i3] = true;
+        if (this.c == zxaVar2) {
+            return Math.min(S1, this.e + 0.5f);
+        }
+        return S1;
     }
 }

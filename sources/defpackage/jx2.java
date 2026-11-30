@@ -1,67 +1,85 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public abstract class jx2 extends qf0 {
-    private final vx2 _context;
-    private transient ix2 intercepted;
+import android.content.Context;
+import android.content.ContextWrapper;
+import android.content.res.AssetManager;
+import android.content.res.Resources;
+import android.view.LayoutInflater;
+public final class jx2 extends ContextWrapper {
+    public int a;
+    public Resources.Theme b;
+    public LayoutInflater c;
+    public Resources d;
 
-    public jx2(defpackage.ix2 r2) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jx2.<init>(ix2):void");
+    public jx2(Context context, int i) {
+        super(context);
+        this.a = i;
+    }
+
+    public final void a() {
+        if (this.b == null) {
+            this.b = getResources().newTheme();
+            Resources.Theme theme = getBaseContext().getTheme();
+            if (theme != null) {
+                this.b.setTo(theme);
+            }
+        }
+        this.b.applyStyle(this.a, true);
     }
 
     @Override
-    public vx2 getContext() {
-        vx2 vx2Var = this._context;
-        vx2Var.getClass();
-        return vx2Var;
-    }
-
-    public final ix2 intercepted() {
-        ix2 ix2Var;
-        ix2 ix2Var2 = this.intercepted;
-        if (ix2Var2 == null) {
-            yx2 yx2Var = (yx2) getContext().get(zj2.b);
-            if (yx2Var != null) {
-                ix2Var = new ip3(yx2Var, this);
-            } else {
-                ix2Var = this;
-            }
-            this.intercepted = ix2Var;
-            return ix2Var;
-        }
-        return ix2Var2;
+    public final void attachBaseContext(Context context) {
+        super.attachBaseContext(context);
     }
 
     @Override
-    public void releaseIntercepted() {
-        Unsafe unsafe;
-        long j;
-        xa1 xa1Var;
-        ix2 ix2Var = this.intercepted;
-        if (ix2Var != null && ix2Var != this) {
-            tx2 tx2Var = getContext().get(zj2.b);
-            tx2Var.getClass();
-            yx2 yx2Var = (yx2) tx2Var;
-            ip3 ip3Var = (ip3) ix2Var;
-            do {
-                unsafe = ex.a;
-                j = ip3.n;
-            } while (unsafe.getObjectVolatile(ip3Var, j) == iac.b);
-            Object objectVolatile = unsafe.getObjectVolatile(ip3Var, j);
-            if (objectVolatile instanceof xa1) {
-                xa1Var = (xa1) objectVolatile;
-            } else {
-                xa1Var = null;
-            }
-            if (xa1Var != null) {
-                xa1Var.n();
-            }
-        }
-        this.intercepted = gq2.b;
+    public final AssetManager getAssets() {
+        return getResources().getAssets();
     }
 
-    public jx2(ix2 ix2Var, vx2 vx2Var) {
-        super(ix2Var);
-        this._context = vx2Var;
+    @Override
+    public final Resources getResources() {
+        Resources resources = this.d;
+        if (resources == null) {
+            Resources resources2 = super.getResources();
+            this.d = resources2;
+            return resources2;
+        }
+        return resources;
+    }
+
+    @Override
+    public final Object getSystemService(String str) {
+        if ("layout_inflater".equals(str)) {
+            LayoutInflater layoutInflater = this.c;
+            if (layoutInflater == null) {
+                LayoutInflater cloneInContext = LayoutInflater.from(getBaseContext()).cloneInContext(this);
+                this.c = cloneInContext;
+                return cloneInContext;
+            }
+            return layoutInflater;
+        }
+        return getBaseContext().getSystemService(str);
+    }
+
+    @Override
+    public final Resources.Theme getTheme() {
+        Resources.Theme theme = this.b;
+        if (theme != null) {
+            return theme;
+        }
+        if (this.a == 0) {
+            this.a = 2131755303;
+        }
+        a();
+        return this.b;
+    }
+
+    @Override
+    public final void setTheme(int i) {
+        if (this.a != i) {
+            this.a = i;
+            a();
+        }
     }
 }

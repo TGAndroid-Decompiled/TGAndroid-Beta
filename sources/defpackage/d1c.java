@@ -1,10 +1,18 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class d1c implements RequestDelegate {
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+import android.view.ViewGroup;
+public final class d1c extends ViewGroup.MarginLayoutParams {
+    public int a;
+    public byte b;
+
+    public d1c(d1c d1cVar) {
+        super((ViewGroup.MarginLayoutParams) d1cVar);
+        this.a = 0;
+        this.a = d1cVar.a;
+    }
+
+    public d1c(ViewGroup.LayoutParams layoutParams) {
+        super(layoutParams);
+        this.a = 0;
     }
 }

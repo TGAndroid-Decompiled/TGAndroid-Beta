@@ -1,10 +1,17 @@
 package defpackage;
-public final class s1e {
-    public final jqd a;
-    public final t1e b;
+public final class s1e implements cu7 {
+    public static final s1e a = new Object();
 
-    public s1e(jqd jqdVar, String str, Object[] objArr) {
-        this.a = jqdVar;
-        this.b = new t1e(jqdVar.getClass(), str, objArr);
+    static {
+        irb.z(irb.o(ogd.class, new lfd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

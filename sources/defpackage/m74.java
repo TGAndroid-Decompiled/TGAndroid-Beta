@@ -1,13 +1,12 @@
 package defpackage;
 public final class m74 {
-    public final k4c a;
-    public final int[] b;
+    public final xvb a;
+    public final int b;
+    public final long c;
 
-    public m74(k4c k4cVar, int... iArr) {
-        if (iArr.length == 0) {
-            bid.d("ETSDefinition", "Empty tracks are not allowed", new IllegalArgumentException());
-        }
-        this.a = k4cVar;
-        this.b = iArr;
+    public m74(xvb xvbVar, int i, long j) {
+        this.a = xvbVar;
+        this.b = i;
+        this.c = j;
     }
 }

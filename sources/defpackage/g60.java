@@ -1,17 +1,17 @@
 package defpackage;
-public final class g60 implements us7 {
+public final class g60 implements cu7 {
     public static final g60 a = new Object();
-    public static final ob4 b = ob4.c("name");
-    public static final ob4 c = ob4.c("code");
-    public static final ob4 d = ob4.c("address");
+    public static final ub4 b = ub4.c("name");
+    public static final ub4 c = ub4.c("code");
+    public static final ub4 d = ub4.c("address");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        wz2 wz2Var = (wz2) obj;
-        vs7 vs7Var = (vs7) obj2;
-        vs7Var.a(b, ((z80) wz2Var).a);
-        z80 z80Var = (z80) wz2Var;
-        vs7Var.a(c, z80Var.b);
-        vs7Var.g(d, z80Var.c);
+        xz2 xz2Var = (xz2) obj;
+        du7 du7Var = (du7) obj2;
+        du7Var.a(b, ((z80) xz2Var).a);
+        z80 z80Var = (z80) xz2Var;
+        du7Var.a(c, z80Var.b);
+        du7Var.g(d, z80Var.c);
     }
 }

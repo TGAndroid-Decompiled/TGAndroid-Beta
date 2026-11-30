@@ -1,78 +1,68 @@
 package defpackage;
 
-import j$.time.LocalDate;
-import j$.time.ZoneOffset;
-public final class xd implements yr7, w89, e96, xt2 {
-    public final byte a;
+import j$.time.YearMonth;
+public final class xd implements Runnable {
+    public final kt7 a;
     public final int b;
+    public final kt7 c;
+    public final kt7 d;
+    public final int e;
+    public final int f;
+    public final int h;
 
-    public xd(int i, byte b) {
-        this.a = b;
+    public xd(kt7 kt7Var, int i, kt7 kt7Var2, kt7 kt7Var3, int i2, int i3, int i4) {
+        this.a = kt7Var;
         this.b = i;
+        this.c = kt7Var2;
+        this.d = kt7Var3;
+        this.e = i2;
+        this.f = i3;
+        this.h = i4;
     }
 
     @Override
-    public final void accept(Object obj) {
-        byte b = this.a;
+    public final void run() {
+        kt7 kt7Var = this.a;
+        int value = kt7Var.getValue();
         int i = this.b;
-        qi8 qi8Var = (qi8) obj;
-        switch (b) {
-            case 6:
-                qi8Var.e0(i);
+        kt7 kt7Var2 = this.c;
+        kt7 kt7Var3 = this.d;
+        if (value == i) {
+            kt7Var2.setMinValue(1);
+            try {
+                kt7Var2.setMaxValue(YearMonth.of(2024, kt7Var3.getValue() + 1).lengthOfMonth());
+            } catch (Exception e) {
+                ed4.g(e, true);
+                kt7Var2.setMaxValue(31);
+            }
+            kt7Var3.setMinValue(0);
+            kt7Var3.setMaxValue(11);
+        } else if (kt7Var.getValue() == this.e) {
+            kt7Var3.setMinValue(0);
+            int i2 = this.f;
+            kt7Var3.setMaxValue(i2);
+            if (kt7Var3.getValue() == i2) {
+                kt7Var2.setMinValue(1);
+                kt7Var2.setMaxValue(this.h);
                 return;
-            case 7:
-                qi8Var.K(i);
-                return;
-            case 8:
-                qi8Var.n0(i);
-                return;
-            default:
-                qi8Var.I0(i);
-                return;
+            }
+            kt7Var2.setMinValue(1);
+            try {
+                kt7Var2.setMaxValue(YearMonth.of(kt7Var.getValue(), kt7Var3.getValue() + 1).lengthOfMonth());
+            } catch (Exception e2) {
+                ed4.g(e2, true);
+                kt7Var2.setMaxValue(31);
+            }
+        } else {
+            kt7Var2.setMinValue(1);
+            try {
+                kt7Var2.setMaxValue(YearMonth.of(kt7Var.getValue(), kt7Var3.getValue() + 1).lengthOfMonth());
+            } catch (Exception e3) {
+                ed4.g(e3, true);
+                kt7Var2.setMaxValue(31);
+            }
+            kt7Var3.setMinValue(0);
+            kt7Var3.setMaxValue(11);
         }
-    }
-
-    @Override
-    public final String c(int i) {
-        byte b = this.a;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                if (i == i2) {
-                    return "—";
-                }
-                return String.format("%02d", Integer.valueOf(i));
-            default:
-                if (i == 0) {
-                    return sc6.M0(2131748277, null);
-                }
-                LocalDate plusDays = LocalDate.now().plusDays(i);
-                int year = plusDays.getYear();
-                long epochMilli = plusDays.atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli();
-                if (year == i2) {
-                    return sc6.D0().z0().format(epochMilli) + ", " + sc6.D0().v0().format(epochMilli);
-                }
-                return sc6.D0().x0().format(epochMilli);
-        }
-    }
-
-    @Override
-    public final void invoke(Object obj) {
-        byte b = this.a;
-        int i = this.b;
-        di8 di8Var = (di8) obj;
-        switch (b) {
-            case 3:
-                di8Var.g(i);
-                return;
-            default:
-                di8Var.d(i);
-                return;
-        }
-    }
-
-    @Override
-    public final int run() {
-        return this.b;
     }
 }

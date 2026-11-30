@@ -1,74 +1,124 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.KeyEvent;
-import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
-public final class bn7 extends AnimatedPhoneNumberEditText {
-    public final byte d2;
-    public final cn7 e2;
+import android.os.Build;
+public abstract class bn7 {
+    public static volatile boolean a = false;
+    public static final StringBuilder b = new StringBuilder();
+    public static final int[] c = {2002, 2000, 1920, 1601, 1600, 1001, 1000, 960, 800, 800, 480, 400, 400, 2048};
 
-    public bn7(cn7 cn7Var, Context context, byte b) {
-        super(context);
-        this.d2 = b;
-        this.e2 = cn7Var;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.d2) {
-            case 1:
-                this.N1.setColor(pqb.w0(null, pqb.H6, false));
-                super.onDraw(canvas);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final void onFocusChanged(boolean z, int i, Rect rect) {
-        byte b = this.d2;
-        float f = 1.0f;
-        cn7 cn7Var = this.e2;
-        switch (b) {
-            case 0:
-                super.onFocusChanged(z, i, rect);
-                hw7 hw7Var = cn7Var.s1;
-                if (!z && !cn7Var.J1.isFocused()) {
-                    f = 0.0f;
-                }
-                hw7Var.b(f, f, true);
-                return;
-            default:
-                super.onFocusChanged(z, i, rect);
-                hw7 hw7Var2 = cn7Var.s1;
-                if (!z && !cn7Var.H1.isFocused()) {
-                    f = 0.0f;
-                }
-                hw7Var2.b(f, f, true);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
-        switch (this.d2) {
-            case 1:
-                if (i == 67) {
-                    cn7 cn7Var = this.e2;
-                    if (cn7Var.J1.length() == 0) {
-                        cn7Var.H1.requestFocus();
-                        bn7 bn7Var = cn7Var.H1;
-                        bn7Var.setSelection(bn7Var.length());
-                        cn7Var.H1.dispatchKeyEvent(keyEvent);
+    public static String a() {
+        String str = "mips";
+        String str2 = "armeabi";
+        try {
+            String str3 = Build.CPU_ABI;
+            if (str3.equalsIgnoreCase("x86_64")) {
+                str = "x86_64";
+            } else if (str3.equalsIgnoreCase("arm64-v8a")) {
+                str = "arm64-v8a";
+            } else if (str3.equalsIgnoreCase("armeabi-v7a")) {
+                str = "armeabi-v7a";
+            } else {
+                if (!str3.equalsIgnoreCase("armeabi")) {
+                    if (str3.equalsIgnoreCase("x86")) {
+                        str = "x86";
+                    } else if (!str3.equalsIgnoreCase("mips")) {
+                        if (g11.a) {
+                            ed4.d("Unsupported arch: ".concat(str3));
+                        }
                     }
                 }
-                return super.onKeyDown(i, keyEvent);
-            default:
-                return super.onKeyDown(i, keyEvent);
+                str = "armeabi";
+            }
+            str2 = str;
+        } catch (Exception e) {
+            ed4.g(e, true);
         }
+        String property = System.getProperty("os.arch");
+        if (property != null && property.contains("686")) {
+            return "x86";
+        }
+        return str2;
+    }
+
+    public static void b(int i, i18 i18Var) {
+        i18Var.K(7);
+        byte[] bArr = i18Var.a;
+        bArr[0] = -84;
+        bArr[1] = 64;
+        bArr[2] = -1;
+        bArr[3] = -1;
+        bArr[4] = (byte) ((i >> 16) & 255);
+        bArr[5] = (byte) ((i >> 8) & 255);
+        bArr[6] = (byte) (i & 255);
+    }
+
+    public static synchronized void c(android.content.Context r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bn7.c(android.content.Context):void");
+    }
+
+    public static boolean d(android.content.Context r6, java.io.File r7, java.io.File r8, java.lang.String r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bn7.d(android.content.Context, java.io.File, java.io.File, java.lang.String):boolean");
+    }
+
+    public static defpackage.j4 e(defpackage.ae1 r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bn7.e(ae1):j4");
+    }
+
+    public static void f(ae1 ae1Var, i4 i4Var) {
+        int f = ae1Var.f(5);
+        ae1Var.n(2);
+        if (ae1Var.e()) {
+            ae1Var.n(5);
+        }
+        if (f >= 7 && f <= 10) {
+            ae1Var.m();
+        }
+        if (ae1Var.e()) {
+            int f2 = ae1Var.f(3);
+            if (i4Var.b == -1 && f >= 0 && f <= 15 && (f2 == 0 || f2 == 1)) {
+                i4Var.b = f;
+            }
+            if (ae1Var.e()) {
+                h(ae1Var);
+            }
+        }
+    }
+
+    public static void g(ae1 ae1Var, i4 i4Var) {
+        ae1Var.n(2);
+        boolean e = ae1Var.e();
+        int f = ae1Var.f(8);
+        for (int i = 0; i < f; i++) {
+            ae1Var.n(2);
+            if (ae1Var.e()) {
+                ae1Var.n(5);
+            }
+            if (e) {
+                ae1Var.n(24);
+            } else {
+                if (ae1Var.e()) {
+                    if (!ae1Var.e()) {
+                        ae1Var.n(4);
+                    }
+                    i4Var.c = ae1Var.f(6) + 1;
+                }
+                ae1Var.n(4);
+            }
+        }
+        if (ae1Var.e()) {
+            ae1Var.n(3);
+            if (ae1Var.e()) {
+                h(ae1Var);
+            }
+        }
+    }
+
+    public static void h(ae1 ae1Var) {
+        int f = ae1Var.f(6);
+        if (f >= 2 && f <= 42) {
+            ae1Var.n(f << 3);
+            return;
+        }
+        throw l18.d(String.format("Invalid language tag bytes number: %d. Must be between 2 and 42.", Integer.valueOf(f)));
     }
 }

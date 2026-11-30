@@ -18,8 +18,8 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class yu extends FrameLayout implements pob {
-    public final wj5 a;
+public final class yu extends FrameLayout implements xpb {
+    public final al5 a;
     public final dx b;
     public Drawable c;
     public bw d;
@@ -33,9 +33,9 @@ public final class yu extends FrameLayout implements pob {
     public int x;
     public TL_iv.pageBlockMap y;
 
-    public yu(Activity activity, wj5 wj5Var, dx dxVar) {
+    public yu(Activity activity, al5 al5Var, dx dxVar) {
         super(activity);
-        this.a = wj5Var;
+        this.a = al5Var;
         this.b = dxVar;
         setWillNotDraw(false);
         this.f = new ImageReceiver(this);
@@ -58,11 +58,11 @@ public final class yu extends FrameLayout implements pob {
         super.onAttachedToWindow();
         bw bwVar = this.d;
         if (bwVar != null) {
-            bwVar.i(this);
+            bwVar.k(this);
         }
         bw bwVar2 = this.e;
         if (bwVar2 != null) {
-            bwVar2.i(this);
+            bwVar2.k(this);
         }
     }
 
@@ -71,11 +71,11 @@ public final class yu extends FrameLayout implements pob {
         super.onDetachedFromWindow();
         bw bwVar = this.d;
         if (bwVar != null) {
-            bwVar.f(this);
+            bwVar.h(this);
         }
         bw bwVar2 = this.e;
         if (bwVar2 != null) {
-            bwVar2.f(this);
+            bwVar2.h(this);
         }
     }
 
@@ -84,15 +84,15 @@ public final class yu extends FrameLayout implements pob {
         if (this.y == null) {
             return;
         }
-        Paint paint = pqb.S1;
-        int i = pqb.gf;
-        wj5 wj5Var = this.a;
-        ((o) wj5Var).getClass();
-        paint.setColor(pqb.u0(i));
+        Paint paint = xrb.S1;
+        int i = xrb.gf;
+        al5 al5Var = this.a;
+        ((o) al5Var).getClass();
+        paint.setColor(xrb.u0(i));
         ImageReceiver imageReceiver = this.f;
-        canvas.drawRect(imageReceiver.L0, imageReceiver.M0, imageReceiver.w(), imageReceiver.x(), pqb.S1);
+        canvas.drawRect(imageReceiver.L0, imageReceiver.M0, imageReceiver.w(), imageReceiver.x(), xrb.S1);
         float r = imageReceiver.r();
-        Drawable[] drawableArr = pqb.S4;
+        Drawable[] drawableArr = xrb.S4;
         int i2 = 0;
         int intrinsicWidth = (int) (r - (drawableArr[0].getIntrinsicWidth() / 2));
         int s = (int) (imageReceiver.s() - (drawableArr[0].getIntrinsicHeight() / 2));
@@ -117,7 +117,7 @@ public final class yu extends FrameLayout implements pob {
         if (this.d != null) {
             canvas.save();
             canvas.translate(this.n, this.r);
-            o.s(wj5Var, canvas, this, 0);
+            o.s(al5Var, canvas, this, 0);
             this.d.d(canvas, this);
             canvas.restore();
             i2 = 1;
@@ -125,18 +125,18 @@ public final class yu extends FrameLayout implements pob {
         if (this.e != null) {
             canvas.save();
             canvas.translate(this.n, this.r + this.s);
-            o.s(wj5Var, canvas, this, i2);
+            o.s(al5Var, canvas, this, i2);
             this.e.d(canvas, this);
             canvas.restore();
         }
-        o.r(canvas, wj5Var, this.y, getMeasuredHeight());
+        o.r(canvas, al5Var, this.y, getMeasuredHeight());
     }
 
     @Override
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(sc6.M0(2131748436, null));
+        StringBuilder sb = new StringBuilder(xd6.M0(2131748436, null));
         if (this.d != null) {
             sb.append(", ");
             sb.append(this.d.d.getText());
@@ -159,20 +159,20 @@ public final class yu extends FrameLayout implements pob {
         TL_iv.pageBlockMap pageblockmap = this.y;
         if (pageblockmap != null) {
             if (pageblockmap.level > 0) {
-                i5 = gl.M(18.0f) + gl.M(i4 * 14);
+                i5 = hl.M(18.0f) + hl.M(i4 * 14);
                 this.n = i5;
-                i6 = km8.B(18.0f, i5, size);
+                i6 = tn8.B(18.0f, i5, size);
                 M = i6;
             } else {
-                this.n = gl.M(18.0f);
+                this.n = hl.M(18.0f);
                 i5 = 0;
-                M = size - gl.M(36.0f);
+                M = size - hl.M(36.0f);
                 i6 = size;
             }
             TL_iv.pageBlockMap pageblockmap2 = this.y;
             int i8 = (int) ((i6 / pageblockmap2.w) * pageblockmap2.h);
-            Point point = gl.q;
-            int max = (int) ((Math.max(point.x, point.y) - gl.M(56.0f)) * 0.9f);
+            Point point = hl.q;
+            int max = (int) ((Math.max(point.x, point.y) - hl.M(56.0f)) * 0.9f);
             if (i8 > max) {
                 TL_iv.pageBlockMap pageblockmap3 = this.y;
                 i6 = (int) ((max / pageblockmap3.h) * pageblockmap3.w);
@@ -183,7 +183,7 @@ public final class yu extends FrameLayout implements pob {
             }
             float f2 = i5;
             if (!this.h && this.y.level <= 0) {
-                f = gl.M(8.0f);
+                f = hl.M(8.0f);
             } else {
                 f = 0.0f;
             }
@@ -195,16 +195,16 @@ public final class yu extends FrameLayout implements pob {
             TLRPC.GeoPoint geoPoint = this.y.geo;
             double d = geoPoint.lat;
             double d2 = geoPoint._long;
-            float f5 = gl.p;
-            String f0 = gl.f0(i9, d, d2, (int) (f3 / f5), (int) (f4 / f5), true, 15, -1);
+            float f5 = hl.p;
+            String f0 = hl.f0(i9, d, d2, (int) (f3 / f5), (int) (f4 / f5), true, 15, -1);
             TLRPC.GeoPoint geoPoint2 = this.y.geo;
-            float f6 = gl.p;
-            g0d b = g0d.b(geoPoint2, (int) (f3 / f6), (int) (f4 / f6), 15, Math.min(2, (int) Math.ceil(f6)));
-            int i10 = ce7.s1(i9).f3;
+            float f6 = hl.p;
+            y1d b = y1d.b(geoPoint2, (int) (f3 / f6), (int) (f4 / f6), 15, Math.min(2, (int) Math.ceil(f6)));
+            int i10 = ef7.s1(i9).f3;
             this.x = i10;
             dx dxVar = this.b;
             if (i10 == 2) {
-                io5 p = io5.p(b);
+                mp5 p = mp5.p(b);
                 if (dxVar != null) {
                     webPage = dxVar.F;
                 } else {
@@ -214,15 +214,15 @@ public final class yu extends FrameLayout implements pob {
             } else {
                 imageReceiver.e0(f0, null, null, null, 0L);
             }
-            int M2 = (int) (imageReceiver.M0 + imageReceiver.O0 + gl.M(8.0f));
+            int M2 = (int) (imageReceiver.M0 + imageReceiver.O0 + hl.M(8.0f));
             this.r = M2;
             TL_iv.pageBlockMap pageblockmap4 = this.y;
             bw m = o.m(this.a, this, null, pageblockmap4.caption.text, M, M2, pageblockmap4, this.b);
             this.d = m;
             if (m != null) {
-                int height = this.d.d.getHeight() + gl.M(4.0f);
+                int height = this.d.d.getHeight() + hl.M(4.0f);
                 this.s = height;
-                i7 = ck9.w(4.0f, height, i7);
+                i7 = jl9.v(4.0f, height, i7);
                 bw bwVar = this.d;
                 bwVar.s = this.n;
                 bwVar.w = this.r;
@@ -231,22 +231,22 @@ public final class yu extends FrameLayout implements pob {
             TL_iv.pageBlockMap pageblockmap5 = this.y;
             TL_iv.RichText richText = pageblockmap5.caption.credit;
             if (dxVar != null && dxVar.H) {
-                alignment = c3b.a();
+                alignment = i4b.a();
             } else {
                 alignment = Layout.Alignment.ALIGN_NORMAL;
             }
             bw n = o.n(this.a, this, null, richText, M, 0, pageblockmap5, alignment, 0, this.b);
             this.e = n;
             if (n != null) {
-                i11 += this.e.d.getHeight() + gl.M(4.0f);
+                i11 += this.e.d.getHeight() + hl.M(4.0f);
                 bw bwVar2 = this.e;
                 bwVar2.s = this.n;
                 bwVar2.w = this.r + this.s;
             }
             if (!this.h && this.y.level <= 0) {
-                i11 += gl.M(8.0f);
+                i11 += hl.M(8.0f);
             }
-            i3 = gl.M(8.0f) + i11;
+            i3 = hl.M(8.0f) + i11;
         } else {
             i3 = 1;
         }
@@ -268,7 +268,7 @@ public final class yu extends FrameLayout implements pob {
                 Context context = getContext();
                 context.startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
             } catch (Exception e) {
-                yc4.g(e, true);
+                ed4.g(e, true);
             }
         } else if (motionEvent.getAction() == 3) {
             this.w = false;

@@ -1,12 +1,22 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-public final class x36 {
-    public static final j5 b = new j5("LibraryVersion", "", (byte) 2);
-    public static final x36 c = new x36();
-    public final ConcurrentHashMap a = new ConcurrentHashMap();
+import org.telegram.tgnet.TLRPC;
+public final class x36 implements wd2 {
+    public final gk3 a;
+    public final int b;
 
-    public final java.lang.String a(java.lang.String r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.x36.a(java.lang.String):java.lang.String");
+    public x36(gk3 gk3Var, int i) {
+        this.a = gk3Var;
+        this.b = i;
+    }
+
+    @Override
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        this.a.removeSelfFromStack();
+        lq7.f(this.b).k(lq7.s, new Object[0]);
+    }
+
+    @Override
+    public final void a(TLRPC.User user) {
     }
 }

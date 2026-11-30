@@ -13,6 +13,6 @@ public final class iu extends yo {
     public final int i(int i) {
         mu muVar = this.c;
         ArrayList<TL_iv.PageBlock> arrayList = muVar.s.items;
-        return ((q57) muVar.w.b.get(arrayList.get((arrayList.size() - i) - 1))).i;
+        return ((s67) muVar.w.b.get(arrayList.get((arrayList.size() - i) - 1))).i;
     }
 }

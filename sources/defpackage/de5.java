@@ -1,24 +1,25 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class de5 {
-    public ArrayList a;
-    public ArrayList b;
-    public HashMap c;
-    public int d;
-    public int e;
-    public int f;
-    public float g;
-    public short h;
-    public float i;
+import android.view.ViewTreeObserver;
+import android.widget.FrameLayout;
+public final class de5 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final FrameLayout a;
+    public final fe5 b;
 
-    public final float a(int i, int i2, float[] fArr) {
-        float f = 0.0f;
-        while (i < i2) {
-            f += fArr[i];
-            i++;
+    public de5(fe5 fe5Var, FrameLayout frameLayout) {
+        this.b = fe5Var;
+        this.a = frameLayout;
+    }
+
+    @Override
+    public final void onGlobalLayout() {
+        this.a.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+        fe5 fe5Var = this.b;
+        rh1 rh1Var = fe5Var.A0;
+        if (rh1Var == null) {
+            rh1Var = (rh1) fe5Var.B0(fe5Var.a0);
+            fe5Var.A0 = rh1Var;
         }
-        return this.h / f;
+        rh1Var.f.setOnClickListener(new uc5(this, (byte) 4));
     }
 }

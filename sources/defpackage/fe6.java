@@ -1,41 +1,35 @@
 package defpackage;
 
-import android.location.Location;
-import org.telegram.messenger.Utilities;
-public final class fe6 implements yt2 {
-    public final byte a;
-    public final me6 b;
+import android.net.Uri;
+import j$.util.Objects;
+public final class fe6 {
+    public final Uri a;
+    public final String b;
 
-    public fe6(me6 me6Var, byte b) {
-        this.a = b;
-        this.b = me6Var;
+    public fe6(Uri uri) {
+        this(uri, uri.toString());
     }
 
-    @Override
-    public final void accept(Object obj) {
-        byte b = this.a;
-        me6 me6Var = this.b;
-        switch (b) {
-            case 0:
-                me6Var.m((Location) obj);
-                return;
-            default:
-                Integer num = (Integer) obj;
-                me6Var.getClass();
-                int intValue = num.intValue();
-                if (intValue != 0) {
-                    if (intValue != 1) {
-                        if (intValue == 2) {
-                            Utilities.d.c(new de6(me6Var, (byte) 3));
-                            return;
-                        }
-                        return;
-                    }
-                    Utilities.d.c(new ge6(me6Var, num, (byte) 0));
-                    return;
-                }
-                Utilities.d.c(new odc((byte) 25, me6Var, true));
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof fe6)) {
+            return false;
+        }
+        fe6 fe6Var = (fe6) obj;
+        if (Objects.equals(this.a, fe6Var.a) && Objects.equals(this.b, fe6Var.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b);
+    }
+
+    public fe6(Uri uri, String str) {
+        this.a = uri;
+        this.b = str;
     }
 }

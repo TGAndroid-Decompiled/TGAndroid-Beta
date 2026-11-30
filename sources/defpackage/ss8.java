@@ -1,71 +1,93 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Intent;
 import android.graphics.RectF;
-import android.view.ViewGroup;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.net.Uri;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ProfileActivity;
-public final class ss8 extends fg8 {
-    public final ProfileActivity T;
+public final class ss8 implements Runnable {
+    public final byte a;
+    public final ProfileActivity b;
+    public final TLRPC.User c;
 
-    public ss8(ProfileActivity profileActivity, ViewGroup viewGroup, ViewGroup viewGroup2) {
-        super(viewGroup, viewGroup2);
-        this.T = profileActivity;
+    public ss8(ProfileActivity profileActivity, TLRPC.User user, byte b) {
+        this.a = b;
+        this.b = profileActivity;
+        this.c = user;
     }
 
     @Override
-    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
-        a aVar;
-        a aVar2;
-        a aVar3;
-        if (f > 0.0f) {
-            RectF rectF = gl.P;
-            ProfileActivity profileActivity = this.T;
-            rectF.set(0.0f, 0.0f, profileActivity.o0.getMeasuredWidth(), gl.M(30.0f) + profileActivity.o0.getMeasuredHeight());
-            canvas.saveLayerAlpha(rectF, (int) (255.0f * f), 31);
-            profileActivity.Z.draw(canvas);
-            canvas.save();
-            aVar = ((e) profileActivity).actionBar;
-            float x = aVar.getX();
-            aVar2 = ((e) profileActivity).actionBar;
-            canvas.translate(x, aVar2.getY());
-            aVar3 = ((e) profileActivity).actionBar;
-            aVar3.draw(canvas);
-            canvas.restore();
-            m49 m49Var = profileActivity.s;
-            if (m49Var != null && m49Var.getVisibility() == 0 && profileActivity.s.getAlpha() > 0.0f) {
-                canvas.save();
-                float f6 = (f * 0.5f) + 0.5f;
-                canvas.scale(f6, f6, (profileActivity.s.getMeasuredWidth() / 2.0f) + profileActivity.s.getX(), (profileActivity.s.getMeasuredHeight() / 2.0f) + profileActivity.s.getY());
-                canvas.translate(profileActivity.s.getX(), profileActivity.s.getY());
-                profileActivity.s.draw(canvas);
-                canvas.restore();
-            }
-            canvas.restore();
+    public final void run() {
+        boolean z;
+        boolean z2;
+        switch (this.a) {
+            case 0:
+                ProfileActivity profileActivity = this.b;
+                TLRPC.User user = this.c;
+                RectF rectF = ProfileActivity.Z6;
+                profileActivity.presentFragment(cv1.fa(user.id));
+                return;
+            case 1:
+                ProfileActivity profileActivity2 = this.b;
+                TLRPC.User user2 = this.c;
+                RectF rectF2 = ProfileActivity.Z6;
+                if (profileActivity2.getParentActivity() != null) {
+                    TLRPC.UserFull userFull = profileActivity2.w2;
+                    if (userFull != null && userFull.video_calls_available) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    yoc.m(user2, false, z, profileActivity2.getParentActivity(), profileActivity2.w2, profileActivity2.getAccountInstance());
+                    return;
+                }
+                return;
+            case 2:
+                ProfileActivity profileActivity3 = this.b;
+                TLRPC.User user3 = this.c;
+                RectF rectF3 = ProfileActivity.Z6;
+                if (profileActivity3.getParentActivity() != null) {
+                    TLRPC.UserFull userFull2 = profileActivity3.w2;
+                    if (userFull2 != null && userFull2.video_calls_available) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    yoc.m(user3, true, z2, profileActivity3.getParentActivity(), profileActivity3.w2, profileActivity3.getAccountInstance());
+                    return;
+                }
+                return;
+            case 3:
+                ProfileActivity profileActivity4 = this.b;
+                TLRPC.User user4 = this.c;
+                RectF rectF4 = ProfileActivity.Z6;
+                try {
+                    Intent intent = new Intent("android.intent.action.DIAL", Uri.parse("tel:+" + user4.phone));
+                    intent.addFlags(268435456);
+                    profileActivity4.getParentActivity().startActivityForResult(intent, 500);
+                    return;
+                } catch (Exception e) {
+                    ed4.g(e, true);
+                    return;
+                }
+            default:
+                ProfileActivity profileActivity5 = this.b;
+                TLRPC.User user5 = this.c;
+                RectF rectF5 = ProfileActivity.Z6;
+                try {
+                    ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", "+" + user5.phone));
+                    if (hl.D3()) {
+                        e31.b0(profileActivity5).i(xd6.M0(2131747014, null)).j();
+                        return;
+                    }
+                    return;
+                } catch (Exception e2) {
+                    ed4.g(e2, true);
+                    return;
+                }
         }
-    }
-
-    @Override
-    public final void f() {
-        super.f();
-        ProfileActivity profileActivity = this.T;
-        profileActivity.fragmentView.invalidate();
-        for (int i = 0; i < profileActivity.o0.getChildCount(); i++) {
-            profileActivity.o0.getChildAt(i).invalidate();
-        }
-        m49 m49Var = profileActivity.s;
-        if (m49Var != null) {
-            m49Var.invalidate();
-        }
-    }
-
-    @Override
-    public final boolean j(ViewGroup viewGroup, ImageReceiver imageReceiver) {
-        if (super.j(viewGroup, imageReceiver) && this.T.a.getScrollState() != 1) {
-            return true;
-        }
-        return false;
     }
 }

@@ -1,29 +1,32 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_keyboard;
-public abstract class ujb {
-    public static TL_keyboard.ButtonTypeProto a(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
-        if (keyboardButtonProto != null) {
-            TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
-            if (cls.isInstance(type)) {
-                return (TL_keyboard.ButtonTypeProto) cls.cast(type);
-            }
-            return null;
-        }
-        return null;
+import org.webrtc.SurfaceTextureHelper;
+public final class ujb implements Runnable {
+    public final byte a;
+    public final SurfaceTextureHelper b;
+
+    public ujb(SurfaceTextureHelper surfaceTextureHelper, byte b) {
+        this.a = b;
+        this.b = surfaceTextureHelper;
     }
 
-    public static boolean b(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-        if (!c(keyboardButtonProto, TL_keyboard.TL_inlineButtonTypeWebView.class) && !c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class)) {
-            return false;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        SurfaceTextureHelper surfaceTextureHelper = this.b;
+        switch (b) {
+            case 0:
+                SurfaceTextureHelper.c(surfaceTextureHelper);
+                return;
+            case 1:
+                SurfaceTextureHelper.b(surfaceTextureHelper);
+                return;
+            case 2:
+                SurfaceTextureHelper.a(surfaceTextureHelper);
+                return;
+            default:
+                SurfaceTextureHelper.g(surfaceTextureHelper);
+                return;
         }
-        return true;
-    }
-
-    public static boolean c(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
-        if (a(keyboardButtonProto, cls) != null) {
-            return true;
-        }
-        return false;
     }
 }

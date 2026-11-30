@@ -1,55 +1,46 @@
 package defpackage;
 
-import android.net.Uri;
-import java.io.IOException;
-public final class g08 implements sb6 {
-    public final long a;
-    public final w73 b;
-    public final byte c;
-    public final p4b d;
-    public final f08 e;
-    public volatile Object f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class g08 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+    public float U;
+    public float V;
+    public final w41 W;
+    public boolean a0;
 
-    public g08(i1d i1dVar) {
-        this.d = new p4b((q73) i1dVar.b);
-        this.b = (w73) i1dVar.c;
-        this.c = (byte) 4;
-        this.e = (f08) i1dVar.d;
-        this.a = nb6.h.getAndIncrement();
+    public g08(h08 h08Var, Context context) {
+        super(context, h08Var.w1);
+        this.W = new w41(this);
+        this.a0 = true;
     }
 
     @Override
-    public final void a() {
-        this.d.b = 0L;
-        u73 u73Var = new u73(this.d, this.b);
-        try {
-            u73Var.a.open(u73Var.b);
-            u73Var.d = true;
-            Uri uri = this.d.a.getUri();
-            uri.getClass();
-            this.f = this.e.I(uri, u73Var);
-            try {
-                u73Var.close();
-            } catch (IOException unused) {
-            }
-        } finally {
-            String str = xec.a;
-            try {
-                u73Var.close();
-            } catch (IOException unused2) {
-            }
+    public final void dispatchDraw(Canvas canvas) {
+        float a = this.W.a(0.05f);
+        int i = (a > 1.0f ? 1 : (a == 1.0f ? 0 : -1));
+        if (i < 0) {
+            canvas.save();
+            canvas.scale(a, a, this.U, this.V);
+        }
+        super.dispatchDraw(canvas);
+        if (i < 0) {
+            canvas.restore();
         }
     }
 
     @Override
-    public final void c() {
-    }
-
-    public g08(q73 q73Var, w73 w73Var, int i, f08 f08Var) {
-        this.d = new p4b(q73Var);
-        this.b = w73Var;
-        this.c = i;
-        this.e = f08Var;
-        this.a = nb6.h.getAndIncrement();
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        int action = motionEvent.getAction();
+        w41 w41Var = this.W;
+        if (action == 0) {
+            this.U = motionEvent.getX();
+            this.V = motionEvent.getY();
+            w41Var.c(this.a0);
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            w41Var.c(false);
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

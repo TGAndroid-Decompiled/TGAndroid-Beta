@@ -1,35 +1,50 @@
 package defpackage;
 
 import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class u14 implements View.OnClickListener {
-    public final boolean[] a;
-    public final wbd b;
-    public final g6 c;
+import android.widget.FrameLayout;
+public final class u14 extends yx7 {
+    public final a34 c;
 
-    public u14(g6 g6Var, boolean[] zArr, wbd wbdVar) {
-        this.c = g6Var;
-        this.a = zArr;
-        this.b = wbdVar;
+    public u14(a34 a34Var) {
+        this.c = a34Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        x14 x14Var = (x14) this.c.b;
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
+    public final void a(emc emcVar, Object obj) {
+        emcVar.removeView((View) obj);
+    }
+
+    @Override
+    public final int b() {
+        return this.c.e.size();
+    }
+
+    @Override
+    public final CharSequence d(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    return null;
+                }
+                return xd6.M0(2131754751, null);
+            }
+            return xd6.M0(2131754875, null);
         }
-        zArr[0] = true;
-        hd[] hdVarArr = {new hd(3, null, x14Var.G.getContext())};
-        TLRPC.TL_messages_getEmojiURL tL_messages_getEmojiURL = new TLRPC.TL_messages_getEmojiURL();
-        x24 x24Var = x14Var.G;
-        String str = x14Var.x;
-        if (str == null) {
-            str = x24Var.X0[0];
+        return xd6.M0(2131751153, null);
+    }
+
+    @Override
+    public final Object e(emc emcVar, int i) {
+        FrameLayout frameLayout = ((w24) this.c.e.get(i)).b;
+        emcVar.addView(frameLayout);
+        return frameLayout;
+    }
+
+    @Override
+    public final boolean f(View view, Object obj) {
+        if (view == obj) {
+            return true;
         }
-        tL_messages_getEmojiURL.lang_code = str;
-        gl.e3(new ig7(this, hdVarArr, ConnectionsManager.getInstance(x24Var.d1).sendRequest(tL_messages_getEmojiURL, new fn0(this, hdVarArr, this.b, (byte) 23)), (byte) 24), 1000L);
+        return false;
     }
 }

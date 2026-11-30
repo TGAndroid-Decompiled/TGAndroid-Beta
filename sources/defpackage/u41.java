@@ -9,14 +9,14 @@ import java.util.ArrayList;
 import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.UndoView;
-public final class u41 implements qec, ed, jy2, z8b, e96, od7, t07, xt2, OnSuccessListener, dsa {
+public final class u41 implements xfc, fd, ly2, gab, ha6, qe7, u17, xt2, OnSuccessListener, lta {
     public final byte a;
     public final boolean b;
     public final Object c;
 
-    public u41(ph8 ph8Var, int i) {
+    public u41(xi8 xi8Var, int i) {
         this.a = (byte) 5;
-        this.c = ph8Var;
+        this.c = xi8Var;
         this.b = i;
     }
 
@@ -51,21 +51,21 @@ public final class u41 implements qec, ed, jy2, z8b, e96, od7, t07, xt2, OnSucce
                 v41Var.e.run();
                 return;
             default:
-                kg4 kg4Var = (kg4) obj;
-                LongSparseIntArray longSparseIntArray = kg4Var.I;
-                kg4Var.E = i;
+                qg4 qg4Var = (qg4) obj;
+                LongSparseIntArray longSparseIntArray = qg4Var.I;
+                qg4Var.E = i;
                 if (z) {
-                    kg4Var.s0(kg4Var.G, arrayList, true);
-                    kg4Var.G = arrayList;
-                    for (int i3 = 0; i3 < kg4Var.G.size(); i3++) {
-                        kg4Var.H.remove(kg4Var.G.get(i3));
+                    qg4Var.t0(qg4Var.G, arrayList, true);
+                    qg4Var.G = arrayList;
+                    for (int i3 = 0; i3 < qg4Var.G.size(); i3++) {
+                        qg4Var.H.remove(qg4Var.G.get(i3));
                     }
                     ArrayList arrayList4 = new ArrayList();
                     int size = longSparseIntArray.size();
                     for (int i4 = 0; i4 < size; i4++) {
                         long keyAt = longSparseIntArray.keyAt(i4);
                         Long valueOf = Long.valueOf(keyAt);
-                        if (!fg3.B(keyAt) && !kg4Var.G.contains(valueOf)) {
+                        if (!ig3.B(keyAt) && !qg4Var.G.contains(valueOf)) {
                             arrayList4.add(valueOf);
                         }
                     }
@@ -74,79 +74,71 @@ public final class u41 implements qec, ed, jy2, z8b, e96, od7, t07, xt2, OnSucce
                         longSparseIntArray.delete(((Long) arrayList4.get(i5)).longValue());
                     }
                 } else {
-                    kg4Var.s0(kg4Var.H, arrayList, false);
-                    kg4Var.H = arrayList;
-                    for (int i6 = 0; i6 < kg4Var.H.size(); i6++) {
-                        Long l = (Long) kg4Var.H.get(i6);
-                        kg4Var.G.remove(l);
+                    qg4Var.t0(qg4Var.H, arrayList, false);
+                    qg4Var.H = arrayList;
+                    for (int i6 = 0; i6 < qg4Var.H.size(); i6++) {
+                        Long l = (Long) qg4Var.H.get(i6);
+                        qg4Var.G.remove(l);
                         longSparseIntArray.delete(l.longValue());
                     }
                 }
-                kg4Var.k0();
-                kg4Var.j0(false);
-                kg4Var.B0();
+                qg4Var.l0();
+                qg4Var.k0(false);
+                qg4Var.B0();
                 return;
         }
     }
 
     @Override
     public final void accept(Object obj) {
-        ((qi8) obj).i0((nz) this.c, this.b);
+        ((yj8) obj).i0((nz) this.c, this.b);
     }
 
     @Override
     public final boolean b(TLRPC.TL_error tL_error) {
-        kx5 kx5Var = (kx5) this.c;
+        ny5 ny5Var = (ny5) this.c;
         if (tL_error != null && "INVITE_REQUEST_SENT".equals(tL_error.text)) {
-            kx5Var.setOnDismissListener(new gx5(kx5Var, this.b, (byte) 0));
+            ny5Var.setOnDismissListener(new jy5(ny5Var, this.b, (byte) 0));
         }
-        kx5Var.dismiss();
+        ny5Var.dismiss();
         return false;
     }
 
     @Override
-    public final void f(boolean z) {
-        yg3 yg3Var = (yg3) this.c;
-        if (!this.b && z) {
-            boolean z2 = true;
-            if (yg3Var.b != 1) {
-                z2 = false;
-            }
-            s8b s8bVar = yg3Var.s;
-            if (z2) {
-                if (!s8bVar.z) {
-                    return;
-                }
-            } else if (!s8bVar.p) {
-                return;
-            }
-            s8bVar.S(z2);
+    public final void e(hta htaVar, float f, float f2) {
+        nta ntaVar = (nta) this.c;
+        if (!ntaVar.d && !ntaVar.e && !ntaVar.f && this.b) {
+            ntaVar.c(f, f2);
         }
     }
 
     @Override
     public final void invoke(Object obj) {
-        ((di8) obj).D(((ph8) this.c).a, this.b ? 1 : 0);
+        ((lj8) obj).D(((xi8) this.c).a, this.b ? 1 : 0);
     }
 
     @Override
-    public final void k(zra zraVar, float f, float f2) {
-        fsa fsaVar = (fsa) this.c;
-        if (!fsaVar.d && !fsaVar.e && !fsaVar.f && this.b) {
-            fsaVar.c(f, f2);
+    public final void j(boolean z) {
+        bh3 bh3Var = (bh3) this.c;
+        if (!this.b && z) {
+            boolean z2 = true;
+            if (bh3Var.b != 1) {
+                z2 = false;
+            }
+            z9b z9bVar = bh3Var.s;
+            if (z2) {
+                if (!z9bVar.z) {
+                    return;
+                }
+            } else if (!z9bVar.p) {
+                return;
+            }
+            z9bVar.S(z2);
         }
     }
 
     @Override
-    public final void l(long j) {
-        gn gnVar = ((kc2) this.c).a.z3;
-        if (gnVar != null) {
-            gnVar.t(sc6.M((int) j, this.b), true, true);
-        }
-    }
-
-    @Override
-    public final Object m(cz6 cz6Var, by6 by6Var, int i) {
+    public final Object l(d07 d07Var, cz6 cz6Var, int i) {
         long k;
         int i2;
         byte b = this.a;
@@ -157,63 +149,71 @@ public final class u41 implements qec, ed, jy2, z8b, e96, od7, t07, xt2, OnSucce
         switch (b) {
             case 9:
                 try {
-                    rb9 u = op5.u(ju6.a(by6Var.c, (Bundle) obj));
+                    yc9 u = sq5.u(lv6.a(cz6Var.c, (Bundle) obj));
                     if (z) {
                         k = -9223372036854775807L;
                         i2 = -1;
                     } else {
-                        cz6Var.t();
-                        int l0 = cz6Var.t.l0();
-                        cz6Var.t();
-                        k = cz6Var.t.k();
+                        d07Var.t();
+                        int l0 = d07Var.t.l0();
+                        d07Var.t();
+                        k = d07Var.t.k();
                         i2 = l0;
                     }
-                    return cz6Var.o(by6Var, u, i2, k);
+                    return d07Var.o(cz6Var, u, i2, k);
                 } catch (RuntimeException e) {
-                    bid.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e);
-                    return cqe.b(e);
+                    xjd.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e);
+                    return zre.b(e);
                 }
             default:
                 try {
-                    op5 a = g31.a((IBinder) obj);
-                    lp5 p = op5.p();
+                    sq5 a = g31.a((IBinder) obj);
+                    pq5 p = sq5.p();
                     for (int i4 = 0; i4 < a.size(); i4++) {
                         Bundle bundle = (Bundle) a.get(i4);
                         bundle.getClass();
-                        p.c(ju6.a(by6Var.c, bundle));
+                        p.c(lv6.a(cz6Var.c, bundle));
                     }
-                    rb9 f = p.f();
+                    yc9 f = p.f();
                     if (!z) {
-                        cz6Var.t();
-                        i3 = cz6Var.t.l0();
-                        cz6Var.t();
-                        j = cz6Var.t.k();
+                        d07Var.t();
+                        i3 = d07Var.t.l0();
+                        d07Var.t();
+                        j = d07Var.t.k();
                     }
-                    return cz6Var.o(by6Var, f, i3, j);
+                    return d07Var.o(cz6Var, f, i3, j);
                 } catch (RuntimeException e2) {
-                    bid.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e2);
-                    return cqe.b(e2);
+                    xjd.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e2);
+                    return zre.b(e2);
                 }
+        }
+    }
+
+    @Override
+    public final void o(long j) {
+        hn hnVar = ((lc2) this.c).a.z3;
+        if (hnVar != null) {
+            hnVar.t(xd6.M((int) j, this.b), true, true);
         }
     }
 
     @Override
     public final void onSuccess(Object obj) {
         Void r2 = (Void) obj;
-        SharedPreferences.Editor edit = ize.a((Context) this.c).edit();
+        SharedPreferences.Editor edit = c1f.a((Context) this.c).edit();
         edit.putBoolean("proxy_retention", this.b);
         edit.apply();
     }
 
     @Override
-    public final void w(hd hdVar, int i) {
+    public final void u(id idVar, int i) {
         byte b = this.a;
         int i2 = 40;
         boolean z = this.b;
         Object obj = this.c;
         switch (b) {
             case 1:
-                ((a71) obj).p0(z);
+                ((a71) obj).q0(z);
                 return;
             case 2:
                 cv1 cv1Var = (cv1) obj;
@@ -229,18 +229,18 @@ public final class u41 implements qec, ed, jy2, z8b, e96, od7, t07, xt2, OnSucce
                 }
                 return;
             case 7:
-                ha5 ha5Var = ((j95) obj).b;
-                ha5Var.T2.C(0, null);
-                UndoView d1 = ha5Var.d1();
+                lb5 lb5Var = ((na5) obj).b;
+                lb5Var.T2.C(0, null);
+                UndoView d1 = lb5Var.d1();
                 if (z) {
                     i2 = 101;
                 }
                 d1.j(i2, 0L, null);
                 return;
             default:
-                ot9 ot9Var = (ot9) obj;
-                ot9Var.c.C(0, null);
-                UndoView undoView = ot9Var.J;
+                vu9 vu9Var = (vu9) obj;
+                vu9Var.c.C(0, null);
+                UndoView undoView = vu9Var.J;
                 if (z) {
                     i2 = 101;
                 }

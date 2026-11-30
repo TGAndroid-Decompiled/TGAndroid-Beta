@@ -1,130 +1,112 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.text.SpannableString;
-import android.text.style.CharacterStyle;
-import android.text.style.ClickableSpan;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.view.MotionEvent;
-import android.view.ViewConfiguration;
-import android.widget.TextView;
-public final class dv3 extends fsa {
-    public final p76 V;
-    public t76 W;
-    public boolean a0;
-    public boolean b0;
-    public boolean c0;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+public final class dv3 extends FrameLayout {
+    public xd0 a;
+    public xd0 b;
+    public Drawable c;
+    public Drawable d;
+    public final Drawable e;
+    public Paint f;
+    public RectF h;
+    public final ViewGroup[] n;
+    public final ev3 r;
 
-    public dv3(Context context) {
-        super(null, context, true);
-        this.V = new p76(this);
+    public dv3(ev3 ev3Var, Context context) {
+        super(context);
+        this.r = ev3Var;
+        this.f = new Paint(1);
+        this.h = new RectF();
+        this.n = new ViewGroup[2];
+        int i = 0;
+        setWillNotDraw(false);
+        setPadding(0, hl.M(24.0f), 0, hl.M(24.0f));
+        LinearLayout i2 = jl9.i(context, 1);
+        addView(i2, rwe.e(-2, -2, 17));
+        fl1 fl1Var = new fl1(context);
+        fl1Var.setCustomText(xd6.M0(2131742419, null));
+        i2.addView(fl1Var, rwe.t(-2, -2, 17, 0, 0, 0, 4));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setBackgroundResource(2131232887);
+        i2.addView(linearLayout, rwe.t(-2, -2, 17, 10, 0, 10, 0));
+        ev3Var.d = new ImageView(context);
+        int i3 = ev3Var.x;
+        if (i3 == 0) {
+            while (i < 2) {
+                this.n[i] = (ViewGroup) ev3Var.getParentActivity().getLayoutInflater().inflate(2131492957, (ViewGroup) null);
+                linearLayout.addView(this.n[i], rwe.o(-1, -2));
+                i++;
+            }
+            linearLayout.addView(ev3Var.d, rwe.r(218, 160, 17));
+            ev3Var.d.setImageResource(2131231008);
+        } else if (i3 == 1) {
+            while (i < 2) {
+                this.n[i] = (ViewGroup) ev3Var.getParentActivity().getLayoutInflater().inflate(2131492900, (ViewGroup) null);
+                linearLayout.addView(this.n[i], rwe.o(160, -2));
+                i++;
+            }
+            linearLayout.addView(ev3Var.d, rwe.r(160, 160, 17));
+            ev3Var.d.setImageResource(2131231036);
+        }
+        a();
+        this.e = xrb.W0(context, 2131231236, xrb.b7);
+    }
+
+    public final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dv3.a():void");
     }
 
     @Override
-    public final ClickableSpan a(int i, int i2) {
-        Layout layout = getLayout();
-        if (layout == null) {
-            return null;
-        }
-        int paddingLeft = i - getPaddingLeft();
-        int paddingTop = i2 - getPaddingTop();
-        int lineForVertical = layout.getLineForVertical(paddingTop);
-        float f = paddingLeft;
-        int offsetForHorizontal = layout.getOffsetForHorizontal(lineForVertical, f);
-        float lineLeft = getLayout().getLineLeft(lineForVertical);
-        if (lineLeft <= f && layout.getLineWidth(lineForVertical) + lineLeft >= f && paddingTop >= 0 && paddingTop <= layout.getHeight()) {
-            ClickableSpan[] clickableSpanArr = (ClickableSpan[]) new SpannableString(layout.getText()).getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
-            if (clickableSpanArr.length != 0 && !gl.B1()) {
-                return clickableSpanArr[0];
-            }
-        }
-        return null;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float paddingLeft;
-        canvas.save();
-        if (!this.a0) {
-            float f = 0.0f;
-            if (this.b0) {
-                paddingLeft = 0.0f;
-            } else {
-                paddingLeft = getPaddingLeft();
-            }
-            if (!this.c0) {
-                f = getPaddingTop();
-            }
-            canvas.translate(paddingLeft, f);
-        }
-        if (this.V.g(canvas)) {
-            invalidate();
-        }
-        canvas.restore();
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        CharacterStyle characterStyle;
-        p76 p76Var = this.V;
-        if (p76Var != null) {
-            Layout layout = getLayout();
-            ClickableSpan a = a((int) motionEvent.getX(), (int) motionEvent.getY());
-            if (a != null && motionEvent.getAction() == 0) {
-                t76 t76Var = new t76(a, null, motionEvent.getX(), motionEvent.getY(), 0);
-                this.W = t76Var;
-                p76Var.a(t76Var, null);
-                SpannableString spannableString = new SpannableString(layout.getText());
-                int spanStart = spannableString.getSpanStart(this.W.i);
-                int spanEnd = spannableString.getSpanEnd(this.W.i);
-                i76 b = this.W.b();
-                b.d(layout, spanStart, getPaddingTop());
-                layout.getSelectionPath(spanStart, spanEnd, b);
-                gl.e3(new tm3(this, t76Var, a, (byte) 3), ViewConfiguration.getLongPressTimeout());
-                return true;
-            }
-            if (motionEvent.getAction() == 1) {
-                p76Var.e(true);
-                t76 t76Var2 = this.W;
-                if (t76Var2 != null && (characterStyle = t76Var2.i) == a) {
-                    if (characterStyle != null) {
-                        ((ClickableSpan) characterStyle).onClick(this);
-                    }
-                    this.W = null;
-                    return true;
-                }
-                this.W = null;
-            }
-            if (motionEvent.getAction() == 3) {
-                p76Var.e(true);
-                this.W = null;
-            }
-        }
-        if (this.W != null || super.onTouchEvent(motionEvent)) {
-            return true;
-        }
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         return false;
     }
 
     @Override
-    public void setDisablePaddingsOffset(boolean z) {
-        this.a0 = z;
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        xd0 xd0Var = this.a;
+        if (xd0Var != null) {
+            xd0Var.dispose();
+            this.a = null;
+        }
+        xd0 xd0Var2 = this.b;
+        if (xd0Var2 != null) {
+            xd0Var2.dispose();
+            this.b = null;
+        }
     }
 
     @Override
-    public void setDisablePaddingsOffsetX(boolean z) {
-        this.b0 = z;
+    public final void onDraw(android.graphics.Canvas r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dv3.onDraw(android.graphics.Canvas):void");
     }
 
     @Override
-    public void setDisablePaddingsOffsetY(boolean z) {
-        this.c0 = z;
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 
     @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(yv3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(264.0f), 1073741824));
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final void dispatchSetPressed(boolean z) {
     }
 }

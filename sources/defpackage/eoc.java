@@ -1,33 +1,19 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-public final class eoc implements Runnable {
-    public final byte a;
-    public final VoIPService b;
-    public final TLRPC.TL_error c;
+import org.webrtc.RendererCommon;
+public final class eoc implements RendererCommon.RendererEvents {
+    public final noc a;
 
-    public eoc(VoIPService voIPService, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = tL_error;
+    public eoc(noc nocVar) {
+        this.a = nocVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$startGroupCall$31(tL_error);
-                return;
-            case 1:
-                voIPService.lambda$startScreenCapture$62(tL_error);
-                return;
-            default:
-                voIPService.lambda$startGroupCall$25(tL_error);
-                return;
-        }
+    public final void onFirstFrameRendered() {
+        hl.d3(new y1c(this, (byte) 26));
+    }
+
+    @Override
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

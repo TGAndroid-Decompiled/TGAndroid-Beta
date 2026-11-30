@@ -16,7 +16,7 @@ import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import java.util.HashSet;
-public final class rl0 extends Drawable implements hqb {
+public final class rl0 extends Drawable implements qrb {
     public final Paint E;
     public int F;
     public boolean G;
@@ -43,22 +43,22 @@ public final class rl0 extends Drawable implements hqb {
         this.r = new Matrix();
         Paint paint2 = new Paint(1);
         this.s = paint2;
-        in inVar = new in(this, (byte) 1);
+        jn jnVar = new jn(this, (byte) 1);
         this.E = new Paint(1);
         this.H = 255;
         this.b = jl0Var;
         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
         paint2.setFilterBitmap(true);
-        b(gl.M(40.0f), false);
-        jl0Var.setCallback(inVar);
+        b(hl.M(40.0f), false);
+        jl0Var.setCallback(jnVar);
     }
 
     public static LinearGradient a(int i, boolean z) {
         int alpha = Color.alpha(i);
         if (z) {
-            return new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{en2.o(i, 0), en2.o(i, (alpha * 96) / 285), en2.o(i, (alpha * 176) / 285), en2.o(i, (alpha * 232) / 285)}, (float[]) null, Shader.TileMode.CLAMP);
+            return new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{fn2.o(i, 0), fn2.o(i, (alpha * 96) / 285), fn2.o(i, (alpha * 176) / 285), fn2.o(i, (alpha * 232) / 285)}, (float[]) null, Shader.TileMode.CLAMP);
         }
-        return new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{en2.o(i, 0), en2.o(i, (alpha * 96) / 255), en2.o(i, (alpha * 176) / 255), en2.o(i, (alpha * 232) / 255), en2.o(i, (alpha * 255) / 255)}, (float[]) null, Shader.TileMode.CLAMP);
+        return new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{fn2.o(i, 0), fn2.o(i, (alpha * 96) / 255), fn2.o(i, (alpha * 176) / 255), fn2.o(i, (alpha * 232) / 255), fn2.o(i, (alpha * 255) / 255)}, (float[]) null, Shader.TileMode.CLAMP);
     }
 
     public final void b(int i, boolean z) {
@@ -87,14 +87,14 @@ public final class rl0 extends Drawable implements hqb {
         Rect bounds = getBounds();
         if (!bounds.isEmpty() && this.H != 0) {
             jl0 jl0Var = this.b;
-            j05 w = jl0.w(jl0Var.r);
+            e15 w = jl0.w(jl0Var.r);
             int i2 = 0;
             if (!this.G) {
-                boolean z2 = w instanceof l05;
+                boolean z2 = w instanceof g15;
                 Matrix matrix = this.c;
                 Matrix matrix2 = this.e;
                 if (z2) {
-                    int i3 = ((l05) w).b;
+                    int i3 = ((g15) w).b;
                     int i4 = this.F;
                     Paint paint = this.E;
                     if (i4 != i3 || this.f == null) {
@@ -112,9 +112,9 @@ public final class rl0 extends Drawable implements hqb {
                     paint.setAlpha(this.H);
                     canvas.drawRect(bounds, paint);
                     return;
-                } else if ((w instanceof k05) && (i = Build.VERSION.SDK_INT) >= 28) {
-                    k05 k05Var = (k05) w;
-                    Bitmap bitmap = k05Var.d;
+                } else if ((w instanceof f15) && (i = Build.VERSION.SDK_INT) >= 28) {
+                    f15 f15Var = (f15) w;
+                    Bitmap bitmap = f15Var.d;
                     if (bitmap != null) {
                         boolean z3 = true;
                         if (this.F == -16777216 && this.f != null) {
@@ -147,7 +147,7 @@ public final class rl0 extends Drawable implements hqb {
                         matrix2.set(matrix);
                         matrix2.postTranslate(bounds.left, bounds.top + i2);
                         this.f.setLocalMatrix(matrix2);
-                        Matrix matrix3 = k05Var.b;
+                        Matrix matrix3 = f15Var.b;
                         Matrix matrix4 = this.r;
                         matrix4.set(matrix3);
                         matrix4.postTranslate(-jl0Var.d, -jl0Var.e);
@@ -197,7 +197,7 @@ public final class rl0 extends Drawable implements hqb {
             this.b.updateColors();
             invalidateSelf();
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
     }
 

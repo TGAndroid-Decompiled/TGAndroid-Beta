@@ -2,151 +2,193 @@ package defpackage;
 
 import android.animation.ValueAnimator;
 import android.content.Context;
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
 import android.widget.ImageView;
-public final class k6b extends FrameLayout {
-    public static int H;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+public final class k6b extends s59 implements qrb {
     public float E;
-    public boolean F;
-    public float G;
-    public final byte a;
-    public float b;
-    public boolean c;
-    public boolean d;
-    public final de0 e;
-    public final ImageView f;
-    public final k39 h;
-    public final View n;
-    public boolean r;
-    public final int s;
-    public wib w;
+    public float F;
+    public ValueAnimator G;
+    public ValueAnimator H;
+    public final o6b I;
+    public int r;
+    public float s;
+    public ValueAnimator w;
     public boolean x;
-    public ValueAnimator y;
+    public long y;
 
-    public k6b(Context context, int i) {
+    public k6b(o6b o6bVar, Context context) {
         super(context);
-        this.a = i;
-        int i2 = H;
-        H = i2 + 1;
-        this.s = i2;
-        if (i == 2) {
-            de0 de0Var = new de0(getContext());
-            this.e = de0Var;
-            de0Var.setLayerNum(1);
-            de0Var.setAspectFit(false);
-            de0Var.setRoundRadius(gl.M(6.0f));
-            addView(de0Var, que.e(26, 26, 17));
-            this.n = de0Var;
-        } else if (i == 1) {
-            ImageView imageView = new ImageView(context);
-            this.f = imageView;
-            imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
-            addView(imageView, que.e(24, 24, 17));
-            this.n = imageView;
+        int v0;
+        trb trbVar = o6bVar.o2;
+        this.I = o6bVar;
+        this.x = false;
+        this.E = 1.0f;
+        if (o6bVar.E3) {
+            v0 = fn2.o(xrb.v0(xrb.Nl, trbVar), 102);
         } else {
-            de0 de0Var2 = new de0(getContext());
-            this.e = de0Var2;
-            de0Var2.setLayerNum(1);
-            de0Var2.setAspectFit(true);
-            de0Var2.setRoundRadius(gl.M(6.0f));
-            addView(de0Var2, que.e(26, 26, 17));
-            this.n = de0Var2;
+            v0 = xrb.v0(xrb.Ef, trbVar);
         }
-        k39 k39Var = new k39(context, (byte) 5);
-        this.h = k39Var;
-        k39Var.addOnLayoutChangeListener(new rk1(this, (byte) 8));
-        k39Var.setLines(1);
-        k39Var.setEllipsize(TextUtils.TruncateAt.END);
-        k39Var.setTextSize(1, 11.0f);
-        k39Var.setGravity(1);
-        nrb.X(k39Var, pqb.G6, null);
-        addView(k39Var, que.d(-1, -2.0f, 81, 8.0f, 0.0f, 8.0f, 10.0f));
-        k39Var.setVisibility(8);
+        k(v0);
+        setScaleType(ImageView.ScaleType.CENTER);
+        setLayerNum(null);
     }
 
-    public final void a(float f) {
-        float f2;
-        float f3;
-        byte b = this.a;
-        if (b == 2) {
-            return;
-        }
-        boolean z = this.r;
-        View view = this.n;
-        if (z) {
-            if (b == 1) {
-                f2 = 24.0f;
-                f3 = 38.0f;
-            } else {
-                f2 = 26.0f;
-                f3 = 44.0f;
+    @Override
+    public final void c() {
+        this.x = true;
+        if (this.E < 1.0f) {
+            ValueAnimator valueAnimator = this.H;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.H = null;
             }
-            int i = hx9.u0;
-            float f4 = 1.0f - f;
-            view.setTranslationY((((gl.M(36.0f - f2) / 2.0f) - (gl.M(86.0f - f3) / 2.0f)) * f4) - (gl.M(8.0f) * f));
-            view.setTranslationX(((gl.M(33.0f - f2) / 2.0f) - (gl.M(64.0f - f3) / 2.0f)) * f4);
-            float max = Math.max(0.0f, (f - 0.5f) / 0.5f);
-            k39 k39Var = this.h;
-            k39Var.setAlpha(max);
-            k39Var.setTranslationY((-gl.M(40.0f)) * f4);
-            k39Var.setTranslationX((-gl.M(12.0f)) * f4);
-            view.setPivotX(0.0f);
-            view.setPivotY(0.0f);
-            float f5 = ((f2 / f3) * f4) + f;
-            view.setScaleX(f5);
-            view.setScaleY(f5);
-            return;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.E, 1.0f);
+            this.H = ofFloat;
+            ofFloat.addUpdateListener(new h6b(this, (byte) 2));
+            this.H.addListener(new j6b(this, (byte) 0));
+            this.H.setDuration(320L);
+            this.H.setInterpolator(v43.h);
+            this.H.start();
         }
-        view.setTranslationX(0.0f);
-        view.setTranslationY(0.0f);
-        view.setScaleX(1.0f);
-        view.setScaleY(1.0f);
     }
 
-    public float getTextWidth() {
-        return this.G;
-    }
-
-    public void setExpanded(boolean z) {
-        float f;
-        float f2;
-        float f3;
-        int i;
-        byte b = this.a;
-        if (b != 2) {
-            this.r = z;
-            if (b == 1) {
-                f = 24.0f;
-                f2 = 38.0f;
-            } else {
-                f = 26.0f;
-                f2 = 44.0f;
-            }
-            View view = this.n;
-            ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-            if (z) {
-                f3 = f2;
-            } else {
-                f3 = f;
-            }
-            layoutParams.width = gl.M(f3);
-            ViewGroup.LayoutParams layoutParams2 = view.getLayoutParams();
-            if (z) {
-                f = f2;
-            }
-            layoutParams2.height = gl.M(f);
-            if (z) {
-                i = 0;
-            } else {
-                i = 8;
-            }
-            this.h.setVisibility(i);
-            if (b != 1 && this.x) {
-                this.e.setRoundRadius(gl.M(view.getLayoutParams().width / 2.0f));
+    @Override
+    public final void draw(Canvas canvas) {
+        if (isPressed()) {
+            float f = this.F;
+            if (f != 1.0f) {
+                this.F = Utilities.i(((1000.0f / hl.r) / 100.0f) + f, 1.0f, 0.0f);
+                invalidate();
+                this.I.invalidate();
             }
         }
+        float A = se4.A(1.0f, this.F, 0.15f, 0.85f) * this.E;
+        int i = (A > 1.0f ? 1 : (A == 1.0f ? 0 : -1));
+        if (i != 0) {
+            canvas.save();
+            canvas.scale(A, A, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        }
+        super.draw(canvas);
+        if (i != 0) {
+            canvas.restore();
+        }
+    }
+
+    public final void j() {
+        if (System.currentTimeMillis() - this.y > 250) {
+            this.y = System.currentTimeMillis();
+            p59 animatedDrawable = getAnimatedDrawable();
+            if (animatedDrawable == null && getImageReceiver() != null) {
+                animatedDrawable = getImageReceiver().y();
+            }
+            if (animatedDrawable != null) {
+                animatedDrawable.stop();
+                animatedDrawable.H(0);
+                animatedDrawable.C(true);
+            } else if (animatedDrawable == null) {
+                setProgress(0.0f);
+                d();
+            }
+        }
+    }
+
+    public final void k(int i) {
+        if (this.r != i) {
+            this.r = i;
+            setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+        }
+    }
+
+    public final void l(boolean z, boolean z2) {
+        if (Math.abs(this.s - (z ? 1.0f : 0.0f)) > 0.01f) {
+            ValueAnimator valueAnimator = this.w;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.w = null;
+            }
+            float f = 0.0f;
+            if (z2) {
+                float f2 = this.s;
+                if (z) {
+                    f = 1.0f;
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+                this.w = ofFloat;
+                ofFloat.addUpdateListener(new h6b(this, (byte) 1));
+                this.w.addListener(new j6b(this, (byte) 1));
+                this.w.setDuration(350L);
+                this.w.setInterpolator(v43.h);
+                this.w.start();
+                return;
+            }
+            if (z) {
+                f = 1.0f;
+            }
+            m(f);
+        }
+    }
+
+    public final void m(float f) {
+        this.s = f;
+        o6b o6bVar = this.I;
+        trb trbVar = o6bVar.o2;
+        if (o6bVar.E3) {
+            k(fn2.o(xrb.v0(xrb.Nl, trbVar), (int) (hl.S1(0.4f, 0.8f, f) * 255.0f)));
+        } else {
+            k(fn2.f(this.s, xrb.v0(xrb.Ef, trbVar), xrb.v0(xrb.Gf, trbVar)));
+        }
+        invalidate();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i2);
+        super.onMeasure(tn8.f(4.0f, size, 1073741824), View.MeasureSpec.makeMeasureSpec(size, 1073741824));
+    }
+
+    @Override
+    public final void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        if (isPressed() != z) {
+            super.setPressed(z);
+            invalidate();
+            this.I.invalidate();
+            if (z && (valueAnimator = this.G) != null) {
+                valueAnimator.removeAllListeners();
+                this.G.cancel();
+            }
+            if (!z) {
+                float f = this.F;
+                if (f != 0.0f) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                    this.G = ofFloat;
+                    ofFloat.addUpdateListener(new h6b(this, (byte) 0));
+                    this.G.addListener(new j6b(this, (byte) 2));
+                    b00.o(3.0f, this.G);
+                    this.G.setDuration(350L);
+                    this.G.start();
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            if (this.w == null) {
+                m(this.s);
+            }
+        } catch (Exception e) {
+            ed4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

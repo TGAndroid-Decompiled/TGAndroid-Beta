@@ -1,5 +1,5 @@
 package defpackage;
-public final class lx implements ye3 {
+public final class lx implements bf3 {
     public final char a;
 
     public lx(byte b) {
@@ -14,29 +14,29 @@ public final class lx implements ye3 {
     }
 
     @Override
-    public final void a(fnb fnbVar, fnb fnbVar2, int i) {
-        y24 y24Var;
+    public final void a(nob nobVar, nob nobVar2, int i) {
+        b34 b34Var;
         String.valueOf(this.a);
         if (i == 1) {
-            y24Var = new y24((byte) 0);
+            b34Var = new b34((byte) 0);
         } else {
-            y24Var = new y24((byte) 3);
+            b34Var = new b34((byte) 3);
         }
-        for (dk6 dk6Var = (dk6) fnbVar.f; dk6Var != null && dk6Var != fnbVar2; dk6Var = (dk6) dk6Var.f) {
-            y24Var.b(dk6Var);
+        for (hl6 hl6Var = (hl6) nobVar.f; hl6Var != null && hl6Var != nobVar2; hl6Var = (hl6) hl6Var.f) {
+            b34Var.b(hl6Var);
         }
-        y24Var.g();
-        dk6 dk6Var2 = (dk6) fnbVar.f;
-        y24Var.f = dk6Var2;
-        if (dk6Var2 != null) {
-            dk6Var2.e = y24Var;
+        b34Var.g();
+        hl6 hl6Var2 = (hl6) nobVar.f;
+        b34Var.f = hl6Var2;
+        if (hl6Var2 != null) {
+            hl6Var2.e = b34Var;
         }
-        y24Var.e = fnbVar;
-        fnbVar.f = y24Var;
-        dk6 dk6Var3 = (dk6) fnbVar.b;
-        y24Var.b = dk6Var3;
-        if (((dk6) y24Var.f) == null) {
-            dk6Var3.d = y24Var;
+        b34Var.e = nobVar;
+        nobVar.f = b34Var;
+        hl6 hl6Var3 = (hl6) nobVar.b;
+        b34Var.b = hl6Var3;
+        if (((hl6) b34Var.f) == null) {
+            hl6Var3.d = b34Var;
         }
     }
 
@@ -51,14 +51,14 @@ public final class lx implements ye3 {
     }
 
     @Override
-    public final int d(xe3 xe3Var, xe3 xe3Var2) {
-        if (xe3Var.d || xe3Var2.c) {
-            int i = xe3Var2.h;
-            if (i % 3 != 0 && (xe3Var.h + i) % 3 == 0) {
+    public final int d(af3 af3Var, af3 af3Var2) {
+        if (af3Var.d || af3Var2.c) {
+            int i = af3Var2.h;
+            if (i % 3 != 0 && (af3Var.h + i) % 3 == 0) {
                 return 0;
             }
         }
-        if (xe3Var.g >= 2 && xe3Var2.g >= 2) {
+        if (af3Var.g >= 2 && af3Var2.g >= 2) {
             return 2;
         }
         return 1;

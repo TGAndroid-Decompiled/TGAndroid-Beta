@@ -1,6 +1,31 @@
 package defpackage;
-public @interface ty8 {
-    sy8 intEncoding() default sy8.a;
 
-    int tag();
+import org.telegram.ui.ProfileActivity;
+public final class ty8 implements Runnable {
+    public final byte a;
+    public final ProfileActivity b;
+
+    public ty8(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                profileActivity.j3(true);
+                return;
+            default:
+                vu8 vu8Var = profileActivity.O;
+                if (vu8Var != null) {
+                    vu8Var.f1(14);
+                    profileActivity.j3(false);
+                    return;
+                }
+                return;
+        }
+    }
 }

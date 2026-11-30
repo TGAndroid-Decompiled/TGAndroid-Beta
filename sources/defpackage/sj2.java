@@ -1,92 +1,114 @@
 package defpackage;
-public final class sj2 implements jv9 {
-    public final jv9 a;
-    public final boolean b;
-    public boolean c;
-    public final tj2 d;
 
-    public sj2(tj2 tj2Var, jv9 jv9Var, boolean z) {
-        this.d = tj2Var;
-        this.a = jv9Var;
-        this.b = z;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class sj2 extends Drawable {
+    public final Drawable a;
+    private Path b;
+    public final RectF c;
+    public final RectF d;
+    public boolean e;
+    public final float[] f;
+
+    public sj2(Drawable drawable) {
+        jn jnVar = new jn(this, (byte) 3);
+        this.c = new RectF();
+        this.d = new RectF();
+        this.e = false;
+        this.f = new float[8];
+        Drawable drawable2 = this.a;
+        if (drawable2 != null) {
+            drawable2.setCallback(null);
+        }
+        this.a = drawable;
+        if (drawable != null) {
+            drawable.setBounds(getBounds());
+            this.a.setCallback(jnVar);
+        }
+    }
+
+    public final void a() {
+        if (!this.e) {
+            return;
+        }
+        Path path = this.b;
+        if (path == null) {
+            this.b = new Path();
+        } else {
+            path.rewind();
+        }
+        Rect bounds = getBounds();
+        RectF rectF = this.c;
+        rectF.set(bounds);
+        float f = rectF.left;
+        RectF rectF2 = this.d;
+        rectF.left = f + rectF2.left;
+        rectF.top += rectF2.top;
+        rectF.right -= rectF2.right;
+        rectF.bottom -= rectF2.bottom;
+        this.b.addRoundRect(rectF, this.f, Path.Direction.CW);
     }
 
     @Override
-    public final int a() {
-        int a = this.a.a();
-        if (this.d.r != Long.MIN_VALUE) {
-            a |= 1;
-        }
-        if (this.b) {
-            return (a & (-3)) | 4;
-        }
-        return a;
-    }
-
-    @Override
-    public final void g() {
-        this.a.g();
-    }
-
-    @Override
-    public final int i(vn4 vn4Var, ba3 ba3Var, int i) {
-        tj2 tj2Var = this.d;
-        if (tj2Var.b()) {
-            return -3;
-        }
-        if (this.c) {
-            ba3Var.setFlags(4);
-            return -4;
-        }
-        long t = tj2Var.t();
-        int i2 = this.a.i(vn4Var, ba3Var, i);
-        if (tj2Var.h != -9223372036854775807L && i2 != -3) {
-            tj2Var.h = -9223372036854775807L;
-        }
-        if (i2 == -5) {
-            long j = tj2Var.n;
-            long j2 = tj2Var.r;
-            ip4 ip4Var = (ip4) vn4Var.c;
-            ip4Var.getClass();
-            int i3 = ip4Var.S;
-            int i4 = ip4Var.R;
-            if (i4 != 0 || i3 != 0) {
-                if (j != 0) {
-                    i4 = 0;
-                }
-                if (j2 != Long.MIN_VALUE) {
-                    i3 = 0;
-                }
-                hp4 a = ip4Var.a();
-                a.Q = i4;
-                a.R = i3;
-                vn4Var.c = new ip4(a);
+    public final void draw(Canvas canvas) {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setBounds(getBounds());
+            if (!this.e) {
+                canvas.save();
+                canvas.clipRect(getBounds());
+                drawable.draw(canvas);
+                canvas.restore();
+                return;
             }
-            return -5;
+            canvas.save();
+            a();
+            canvas.clipPath(this.b);
+            drawable.draw(canvas);
+            canvas.restore();
         }
-        long j3 = tj2Var.r;
-        if (j3 != Long.MIN_VALUE && ((i2 == -4 && ba3Var.e >= j3) || (i2 == -3 && t == Long.MIN_VALUE && !ba3Var.d))) {
-            ba3Var.clear();
-            ba3Var.setFlags(4);
-            this.c = true;
-            return -4;
-        }
-        return i2;
     }
 
     @Override
-    public final boolean k() {
-        if (!this.d.b() && this.a.k()) {
-            return true;
+    public final int getIntrinsicHeight() {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            return drawable.getIntrinsicHeight();
         }
-        return false;
+        return super.getIntrinsicHeight();
     }
 
     @Override
-    public final int o(long j) {
-        if (this.d.b()) {
-            return -3;
+    public final int getIntrinsicWidth() {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            return drawable.getIntrinsicWidth();
         }
-        return this.a.o(j);
+        return super.getIntrinsicWidth();
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setAlpha(i);
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setColorFilter(colorFilter);
+        }
     }
 }

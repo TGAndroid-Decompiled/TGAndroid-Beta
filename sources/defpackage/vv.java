@@ -9,17 +9,17 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class vv extends View implements pob, dw {
+public final class vv extends View implements xpb, dw {
     public bw a;
     public TL_iv.pageBlockTitle b;
     public int c;
     public int d;
-    public final wj5 e;
+    public final al5 e;
     public final dx f;
 
-    public vv(Activity activity, wj5 wj5Var, dx dxVar) {
+    public vv(Activity activity, al5 al5Var, dx dxVar) {
         super(activity);
-        this.e = wj5Var;
+        this.e = al5Var;
         this.f = dxVar;
     }
 
@@ -30,7 +30,7 @@ public final class vv extends View implements pob, dw {
             return -1;
         }
         int i = bwVar.s;
-        return km8.h(this.e, 18.0f, bwVar.k() + i);
+        return tn8.h(this.e, 18.0f, bwVar.m() + i);
     }
 
     @Override
@@ -40,7 +40,7 @@ public final class vv extends View implements pob, dw {
             return -1;
         }
         int i = bwVar.s;
-        return km8.C(this.e, 18.0f, bwVar.l() + i);
+        return tn8.C(this.e, 18.0f, bwVar.n() + i);
     }
 
     @Override
@@ -50,11 +50,11 @@ public final class vv extends View implements pob, dw {
             return -1;
         }
         int i = bwVar.s;
-        return km8.C(this.e, 18.0f, bwVar.m() + i);
+        return tn8.C(this.e, 18.0f, bwVar.o() + i);
     }
 
     public int getMinWidth() {
-        return km8.a(this);
+        return tn8.a(this);
     }
 
     @Override
@@ -70,7 +70,7 @@ public final class vv extends View implements pob, dw {
         super.onAttachedToWindow();
         bw bwVar = this.a;
         if (bwVar != null) {
-            bwVar.i(this);
+            bwVar.k(this);
         }
     }
 
@@ -79,7 +79,7 @@ public final class vv extends View implements pob, dw {
         super.onDetachedFromWindow();
         bw bwVar = this.a;
         if (bwVar != null) {
-            bwVar.f(this);
+            bwVar.h(this);
         }
     }
 
@@ -114,37 +114,37 @@ public final class vv extends View implements pob, dw {
         int i3;
         Layout.Alignment alignment;
         int size = View.MeasureSpec.getSize(i);
-        wj5 wj5Var = this.e;
-        wj5Var.getClass();
-        this.c = gl.M(18.0f);
+        al5 al5Var = this.e;
+        al5Var.getClass();
+        this.c = hl.M(18.0f);
         TL_iv.pageBlockTitle pageblocktitle = this.b;
         if (pageblocktitle != null) {
             if (pageblocktitle.first) {
-                wj5Var.getClass();
-                i3 = gl.M(8.0f);
-                wj5Var.getClass();
-                this.d = gl.M(16.0f);
+                al5Var.getClass();
+                i3 = hl.M(8.0f);
+                al5Var.getClass();
+                this.d = hl.M(16.0f);
             } else {
-                wj5Var.getClass();
-                this.d = gl.M(8.0f);
+                al5Var.getClass();
+                this.d = hl.M(8.0f);
                 i3 = 0;
             }
             TL_iv.RichText richText = this.b.text;
-            wj5 wj5Var2 = this.e;
-            int h = km8.h(wj5Var2, 36.0f, size);
+            al5 al5Var2 = this.e;
+            int h = tn8.h(al5Var2, 36.0f, size);
             TL_iv.pageBlockTitle pageblocktitle2 = this.b;
             dx dxVar = this.f;
             if (dxVar != null && dxVar.H) {
-                alignment = c3b.a();
+                alignment = i4b.a();
             } else {
                 alignment = Layout.Alignment.ALIGN_NORMAL;
             }
             vvVar = this;
-            bw n = o.n(wj5Var2, vvVar, null, richText, h, 0, pageblocktitle2, alignment, 0, this.f);
+            bw n = o.n(al5Var2, vvVar, null, richText, h, 0, pageblocktitle2, alignment, 0, this.f);
             vvVar.a = n;
             if (n != null) {
-                wj5Var.getClass();
-                i3 += vvVar.a.d.getHeight() + gl.M(16.0f);
+                al5Var.getClass();
+                i3 += vvVar.a.d.getHeight() + hl.M(16.0f);
                 bw bwVar = vvVar.a;
                 bwVar.s = vvVar.c;
                 bwVar.w = vvVar.d;

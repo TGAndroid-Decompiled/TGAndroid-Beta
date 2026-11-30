@@ -25,12 +25,12 @@ public final class uv0 implements ValueAnimator.AnimatorUpdateListener {
         switch (b) {
             case 0:
                 Paint paint = xw0Var.R;
-                paint.setColor(en2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
+                paint.setColor(fn2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
                 xw0Var.F();
                 xw0Var.f.invalidate();
                 cw cwVar = xw0Var.Z0;
                 if (cwVar != null) {
-                    if (gl.B(paint.getColor()) <= 0.721f) {
+                    if (hl.B(paint.getColor()) <= 0.721f) {
                         z = true;
                     } else {
                         z = false;
@@ -41,8 +41,8 @@ public final class uv0 implements ValueAnimator.AnimatorUpdateListener {
                 xw0Var.K();
                 return;
             default:
-                xw0Var.T = en2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
-                xw0Var.h();
+                xw0Var.T = fn2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                xw0Var.i();
                 return;
         }
     }

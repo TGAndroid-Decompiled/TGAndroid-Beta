@@ -1,9 +1,7 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class io4 extends AnimatorListenerAdapter {
+public abstract class io4 extends u2 implements p2 {
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final boolean isCancelled() {
+        return this.a instanceof i2;
     }
 }

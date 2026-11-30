@@ -13,13 +13,13 @@ import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 public class ShareActivity extends Activity {
     public static final int b = 0;
-    public xga a;
+    public dia a;
 
     @Override
     public final void onCreate(Bundle bundle) {
         org.telegram.messenger.a.v();
-        gl.v(this, getResources().getConfiguration());
-        gl.s3(getWindow());
+        hl.v(this, getResources().getConfiguration());
+        hl.s3(getWindow());
         requestWindowFeature(1);
         setTheme(2131755339);
         super.onCreate(bundle);
@@ -46,17 +46,17 @@ public class ShareActivity extends Activity {
                 TLdeserialize.readAttachPath(serializedData, 0L);
                 serializedData.cleanup();
                 String string2 = sharedPreferences.getString(queryParameter + "_link", null);
-                y57 y57Var = new y57(pdc.t0, TLdeserialize, false, true);
-                y57Var.k.with_my_score = true;
+                a77 a77Var = new a77(wec.t0, TLdeserialize, false, true);
+                a77Var.k.with_my_score = true;
                 try {
-                    xga H0 = xga.H0(this, y57Var, null, false, string2);
+                    dia H0 = dia.H0(this, a77Var, null, false, string2);
                     this.a = H0;
                     H0.setCanceledOnTouchOutside(true);
-                    this.a.setOnDismissListener(new gn8(this, (byte) 7));
+                    this.a.setOnDismissListener(new oo8(this, (byte) 7));
                     this.a.show();
                     return;
                 } catch (Exception e) {
-                    yc4.g(e, true);
+                    ed4.g(e, true);
                     finish();
                     return;
                 }
@@ -71,13 +71,13 @@ public class ShareActivity extends Activity {
     public final void onPause() {
         super.onPause();
         try {
-            xga xgaVar = this.a;
-            if (xgaVar != null && xgaVar.isShowing()) {
+            dia diaVar = this.a;
+            if (diaVar != null && diaVar.isShowing()) {
                 this.a.dismiss();
                 this.a = null;
             }
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
     }
 }

@@ -36,6 +36,6 @@ public final class na0 {
         sb.append(", elapsedRealtime=");
         sb.append(this.b);
         sb.append(", uptimeMillis=");
-        return uv6.p(sb, this.c, "}");
+        return uv6.q(sb, this.c, "}");
     }
 }

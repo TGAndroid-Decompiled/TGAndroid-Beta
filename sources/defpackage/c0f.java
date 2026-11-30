@@ -1,15 +1,12 @@
 package defpackage;
+public final class c0f extends l9e {
+    public final void c(boolean z) {
+        b();
+        k0f.n((k0f) this.b, z);
+    }
 
-import java.lang.ref.Reference;
-import java.util.ArrayList;
-public abstract class c0f {
-    public static void a(ArrayList arrayList, Object obj) {
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            Object obj2 = ((Reference) arrayList.get(size)).get();
-            if (obj2 == null || obj2 == obj) {
-                arrayList.remove(size);
-                return;
-            }
-        }
+    public final void d() {
+        b();
+        k0f.o((k0f) this.b);
     }
 }

@@ -1,201 +1,159 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.KeyEvent;
+import j$.util.Objects;
 import java.util.ArrayList;
-import java.util.WeakHashMap;
-public final class pw7 extends t99 {
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class pw7 implements ngc {
     public final byte a;
-    public final Object b;
+    public final long b;
+    public final int c;
+    public final KeyEvent.Callback d;
 
-    public pw7(Object obj, byte b) {
+    public pw7(KeyEvent.Callback callback, long j, int i, byte b) {
         this.a = b;
-        this.b = obj;
+        this.d = callback;
+        this.b = j;
+        this.c = i;
     }
 
     @Override
-    public final void a() {
+    public final void a(Object obj) {
         byte b = this.a;
-        Object obj = this.b;
+        int i = this.c;
+        KeyEvent.Callback callback = this.d;
         switch (b) {
             case 0:
-                ((qw7) obj).f();
-                return;
-            case 1:
-                l99 l99Var = (l99) obj;
-                l99Var.N0(true);
-                if (l99Var.r2) {
-                    l99Var.r1 = -1;
-                    if (l99Var.U1 == null) {
-                        l99Var.F1.setEmpty();
-                    }
-                }
-                l99Var.invalidate();
-                return;
-            default:
-                RecyclerView recyclerView = (RecyclerView) obj;
-                recyclerView.l(null);
-                recyclerView.v0.f = true;
-                boolean z = g11.a;
-                recyclerView.d.h("notifyDataSetChanged()");
-                recyclerView.q0(true);
-                if (!recyclerView.d.g()) {
-                    recyclerView.requestLayout();
+                rw7 rw7Var = (rw7) callback;
+                Long l = (Long) obj;
+                if (!rw7Var.J) {
+                    final Context context = rw7Var.getContext();
+                    final int i2 = rw7Var.a;
+                    final TL_stars.TL_starGiftUnique tL_starGiftUnique = rw7Var.l1;
+                    final long j = rw7Var.m1;
+                    long longValue = l.longValue();
+                    final trb trbVar = rw7Var.J0;
+                    d51 d51Var = rw7Var.v1;
+                    Objects.requireNonNull(d51Var);
+                    final uk7 uk7Var = new uk7(d51Var, (byte) 7);
+                    final e31 e31Var = new e31(rw7Var.c, rw7Var.J0);
+                    final ow7 ow7Var = new ow7(rw7Var, (byte) 1);
+                    final ow7 ow7Var2 = new ow7(rw7Var, (byte) 2);
+                    HashMap hashMap = yv7.a;
+                    TL_stars.sendStarGiftOnchainOffer sendstargiftonchainoffer = new TL_stars.sendStarGiftOnchainOffer();
+                    sendstargiftonchainoffer.slug = tL_starGiftUnique.slug;
+                    final long j2 = this.b;
+                    sendstargiftonchainoffer.amount = j2;
+                    sendstargiftonchainoffer.duration = i;
+                    sendstargiftonchainoffer.random_id = longValue;
+                    lw7.i(tL_starGiftUnique);
+                    uk7Var.a(Boolean.TRUE);
+                    ConnectionsManager.getInstance(i2).sendRequestTyped(sendstargiftonchainoffer, new ic((byte) 0), new ggc() {
+                        @Override
+                        public final void a(Object obj2, Object obj3) {
+                            String str;
+                            String a0;
+                            pv7 pv7Var;
+                            TL_stars.TL_payments_starGiftOnchainOfferTx tL_payments_starGiftOnchainOfferTx = (TL_stars.TL_payments_starGiftOnchainOfferTx) obj2;
+                            TLRPC.TL_error tL_error = (TLRPC.TL_error) obj3;
+                            uk7.this.a(Boolean.FALSE);
+                            int i3 = i2;
+                            TL_stars.TL_starGiftUnique tL_starGiftUnique2 = tL_starGiftUnique;
+                            Context context2 = context;
+                            trb trbVar2 = trbVar;
+                            e31 e31Var2 = e31Var;
+                            if (tL_payments_starGiftOnchainOfferTx != null && tL_payments_starGiftOnchainOfferTx.message != null) {
+                                s45 p = yv7.p(context2, trbVar2, e31Var2, i3, tL_payments_starGiftOnchainOfferTx);
+                                if (p == null) {
+                                    return;
+                                }
+                                String i4 = lw7.i(tL_starGiftUnique2);
+                                pv7 pv7Var2 = new pv7(context2, i3, tL_starGiftUnique2, trbVar2);
+                                long j3 = j;
+                                if (j3 != 0) {
+                                    str = ig3.r(i3, j3);
+                                } else {
+                                    str = null;
+                                }
+                                String M0 = xd6.M0(2131749559, null);
+                                if (!TextUtils.isEmpty(str)) {
+                                    a0 = xd6.a0(null, null, 2131749560, str, i4);
+                                } else {
+                                    a0 = xd6.a0(null, null, 2131749561, i4);
+                                }
+                                pv7Var2.h1(hl.T2(a0), M0);
+                                int g = lw7.g(tL_starGiftUnique2);
+                                long j4 = j2;
+                                long p2 = lw7.p(g, j4);
+                                long j5 = p.b;
+                                long j6 = ((j5 + 99999) / 100000) * 100000;
+                                long max = Math.max(0L, j6 - j4);
+                                ?? r13 = 0;
+                                String M02 = xd6.M0(2131749526, null);
+                                SpannableStringBuilder j7 = lw7.j(j4 - p2);
+                                fnb fnbVar = pv7Var2.Y1;
+                                fnbVar.g(M02, j7, null, null);
+                                if (p2 > 0) {
+                                    r13 = 0;
+                                    fnbVar.g(xd6.M0(2131749528, null), TextUtils.concat(lw7.j(p2), " ", a51.b(lw7.h(g), null, trbVar2, null)), null, null);
+                                }
+                                if (j5 > j4) {
+                                    fnbVar.g(xd6.M0(2131749493, r13), lw7.j(max), r13, r13);
+                                }
+                                fnbVar.g(xd6.M0(2131749527, r13), lw7.j(j6), r13, r13);
+                                fnbVar.g(xd6.M0(2131749485, r13), i4, r13, r13);
+                                int i5 = tL_payments_starGiftOnchainOfferTx.expires_at;
+                                if (i5 > 0) {
+                                    pv7Var = pv7Var2;
+                                    fnbVar.g(xd6.M0(2131749529, r13), xd6.x(i5, true), r13, r13);
+                                } else {
+                                    pv7Var = pv7Var2;
+                                }
+                                TL_wallet.walletOnchainGiftActionOfferCreate walletonchaingiftactionoffercreate = new TL_wallet.walletOnchainGiftActionOfferCreate();
+                                walletonchaingiftactionoffercreate.offer_address = tL_payments_starGiftOnchainOfferTx.offer_address;
+                                if (!TextUtils.isEmpty(tL_starGiftUnique2.owner_address)) {
+                                    walletonchaingiftactionoffercreate.flags |= 1;
+                                    walletonchaingiftactionoffercreate.counterparty_address = tL_starGiftUnique2.owner_address;
+                                }
+                                walletonchaingiftactionoffercreate.price = j4;
+                                walletonchaingiftactionoffercreate.amount = j5;
+                                walletonchaingiftactionoffercreate.service_fee = p2;
+                                if (i5 > 0) {
+                                    walletonchaingiftactionoffercreate.flags |= 2;
+                                    walletonchaingiftactionoffercreate.expires_at = i5;
+                                }
+                                p.h = walletonchaingiftactionoffercreate;
+                                p.i = tL_starGiftUnique2;
+                                pv7 pv7Var3 = pv7Var;
+                                pv7Var3.g1(hl.T2(xd6.M0(2131749532, null)));
+                                pv7Var3.p2 = 2131749567;
+                                pv7Var3.f1(p);
+                                pv7Var3.s2 = new m85(ow7Var2, p, i5, (byte) 18);
+                                pv7Var3.d1(new qg7(ow7Var, (byte) 15), new uk7(tL_starGiftUnique2, (byte) 6), new qv7(context2, i3, trbVar2, pv7Var3, (byte) 1));
+                                pv7Var3.show();
+                                return;
+                            }
+                            if (tL_error != null && "STARGIFT_ONCHAIN_OFFER_INTENT_CONFLICT".equals(tL_error.text)) {
+                                String str2 = tL_starGiftUnique2.slug;
+                                uh7 a02 = uh7.a0(i3);
+                                a02.a.c(new ya7(a02, str2, (byte) 24));
+                            }
+                            lw7.u(context2, i3, trbVar2, e31Var2, tL_error, null);
+                        }
+                    });
                     return;
                 }
                 return;
-        }
-    }
-
-    @Override
-    public final void b(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                ((qw7) this.b).l(i + 1, i2);
-                return;
             default:
+                ((yma) callback).D0(i, this.b, (ArrayList) obj);
                 return;
         }
-    }
-
-    @Override
-    public final void c(int i, int i2, Object obj) {
-        switch (this.a) {
-            case 2:
-                RecyclerView recyclerView = (RecyclerView) this.b;
-                recyclerView.l(null);
-                ha haVar = recyclerView.d;
-                ArrayList arrayList = (ArrayList) haVar.d;
-                if (i2 >= 1) {
-                    boolean z = g11.a;
-                    StringBuilder p = ks2.p("onItemRangeChanged(", i, ", ", i2, ", ");
-                    p.append(obj);
-                    p.append(")");
-                    haVar.h(p.toString());
-                    arrayList.add(haVar.i(obj, 4, i, i2));
-                    haVar.b |= 4;
-                    if (arrayList.size() == 1) {
-                        g();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.c(i, i2, obj);
-                return;
-        }
-    }
-
-    @Override
-    public final void d(int i, int i2) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((qw7) obj).p(i + 1, i2);
-                return;
-            case 1:
-                l99 l99Var = (l99) obj;
-                l99Var.N0(true);
-                View view = l99Var.q1;
-                if (view != null && view.getAlpha() == 0.0f) {
-                    l99Var.r1 = -1;
-                    l99Var.k1();
-                    return;
-                }
-                return;
-            default:
-                RecyclerView recyclerView = (RecyclerView) obj;
-                recyclerView.l(null);
-                ha haVar = recyclerView.d;
-                ArrayList arrayList = (ArrayList) haVar.d;
-                if (i2 >= 1) {
-                    boolean z = g11.a;
-                    haVar.h("onItemRangeInserted(" + i + ", " + i2 + ")");
-                    arrayList.add(haVar.i(null, 1, i, i2));
-                    haVar.b = haVar.b | 1;
-                    if (arrayList.size() == 1) {
-                        g();
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void e(int i, int i2) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((qw7) obj).l(i + 1, i2 + 2);
-                return;
-            case 1:
-            default:
-                return;
-            case 2:
-                RecyclerView recyclerView = (RecyclerView) obj;
-                recyclerView.l(null);
-                ha haVar = recyclerView.d;
-                ArrayList arrayList = (ArrayList) haVar.d;
-                if (i != i2) {
-                    boolean z = g11.a;
-                    haVar.h("onItemRangeMoved(" + i + ", " + i2 + ", 1)");
-                    arrayList.add(haVar.i(null, 8, i, i2));
-                    haVar.b = haVar.b | 8;
-                    if (arrayList.size() == 1) {
-                        g();
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void f(int i, int i2) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((qw7) obj).q(i + 1, i2);
-                return;
-            case 1:
-                ((l99) obj).N0(true);
-                return;
-            default:
-                RecyclerView recyclerView = (RecyclerView) obj;
-                recyclerView.l(null);
-                ha haVar = recyclerView.d;
-                ArrayList arrayList = (ArrayList) haVar.d;
-                if (i2 >= 1) {
-                    boolean z = g11.a;
-                    haVar.h("onItemRangeRemoved(" + i + ", " + i2 + ")");
-                    arrayList.add(haVar.i(null, 2, i, i2));
-                    haVar.b = haVar.b | 2;
-                    if (arrayList.size() == 1) {
-                        g();
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
-    }
-
-    public final void g() {
-        int[] iArr = RecyclerView.R0;
-        RecyclerView recyclerView = (RecyclerView) this.b;
-        if (recyclerView.I && recyclerView.H) {
-            q99 q99Var = recyclerView.n;
-            WeakHashMap weakHashMap = zjc.a;
-            recyclerView.postOnAnimation(q99Var);
-            return;
-        }
-        recyclerView.requestLayout();
     }
 }

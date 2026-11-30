@@ -1,17 +1,32 @@
 package defpackage;
-public final class h35 implements dfc {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public h35(Object obj, Object obj2, byte b) {
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class h35 implements Runnable {
+    public final byte a;
+    public final e b;
+    public final TwoStepVerificationActivity c;
+
+    public h35(e eVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = eVar;
+        this.c = twoStepVerificationActivity;
     }
 
     @Override
-    public final void a(java.lang.Object r19, java.lang.Object r20, java.lang.Object r21, java.lang.Object r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.h35.a(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object):void");
+    public final void run() {
+        byte b = this.a;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                eVar.presentFragment(twoStepVerificationActivity);
+                return;
+            default:
+                ?? obj = new Object();
+                obj.a = true;
+                eVar.showAsSheet(twoStepVerificationActivity, obj);
+                return;
+        }
     }
 }

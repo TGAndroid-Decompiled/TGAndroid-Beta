@@ -1,5 +1,5 @@
 package defpackage;
-public final class d12 extends qn {
+public final class d12 extends rn {
     public final byte b;
     public final s12 c;
 
@@ -18,8 +18,8 @@ public final class d12 extends qn {
     }
 
     @Override
-    public final void c(java.lang.Object r8, float r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d12.c(java.lang.Object, float):void");
+    public final void b(java.lang.Object r8, float r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d12.b(java.lang.Object, float):void");
     }
 
     @Override

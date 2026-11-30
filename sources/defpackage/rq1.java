@@ -12,7 +12,7 @@ public final class rq1 implements View.OnTouchListener {
     public final Rect c = new Rect();
     public boolean d;
     public boolean e;
-    public final ov4 f;
+    public final jw4 f;
     public final int[] h;
     public View n;
     public float r;
@@ -23,10 +23,10 @@ public final class rq1 implements View.OnTouchListener {
     public rq1(cv1 cv1Var, ImageView imageView) {
         this.x = cv1Var;
         this.w = imageView;
-        ov4 ov4Var = new ov4((Context) null, new hk4(this, (byte) 13));
-        this.f = ov4Var;
+        jw4 jw4Var = new jw4((Context) null, new bj4(this, (byte) 13));
+        this.f = jw4Var;
         this.h = new int[2];
-        ov4Var.v = true;
+        jw4Var.v = true;
     }
 
     @Override
@@ -68,7 +68,7 @@ public final class rq1 implements View.OnTouchListener {
                 }
             }
         }
-        if ((motionEvent.getAction() == 2 && Math.abs(motionEvent.getX() - this.r) > gl.e * 2.0f) || Math.abs(motionEvent.getY() - this.s) > gl.e * 2.0f) {
+        if ((motionEvent.getAction() == 2 && Math.abs(motionEvent.getX() - this.r) > hl.e * 2.0f) || Math.abs(motionEvent.getY() - this.s) > hl.e * 2.0f) {
             this.e = true;
             this.a.setPressed(false);
             this.a.setSelected(false);

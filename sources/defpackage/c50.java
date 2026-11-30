@@ -4,17 +4,17 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 public final class c50 extends d50 {
-    public static final Parcelable.Creator<c50> CREATOR = new fpe((byte) 25);
-    public final z44 a;
+    public static final Parcelable.Creator<c50> CREATOR = new xqe((byte) 25);
+    public final c54 a;
     public final String b;
     public final int c;
 
     public c50(int i, int i2, String str) {
         try {
-            this.a = z44.a(i);
+            this.a = c54.a(i);
             this.b = str;
             this.c = i2;
-        } catch (y44 e) {
+        } catch (b54 e) {
             throw new IllegalArgumentException(e);
         }
     }
@@ -24,7 +24,7 @@ public final class c50 extends d50 {
             return false;
         }
         c50 c50Var = (c50) obj;
-        if (!txe.a(this.a, c50Var.a) || !txe.a(this.b, c50Var.b) || !txe.a(Integer.valueOf(this.c), Integer.valueOf(c50Var.c))) {
+        if (!nze.a(this.a, c50Var.a) || !nze.a(this.b, c50Var.b) || !nze.a(Integer.valueOf(this.c), Integer.valueOf(c50Var.c))) {
             return false;
         }
         return true;
@@ -35,29 +35,29 @@ public final class c50 extends d50 {
     }
 
     public final String toString() {
-        uq9 uq9Var = new uq9(getClass().getSimpleName(), (byte) 25);
+        er9 er9Var = new er9(getClass().getSimpleName(), (byte) 26);
         String valueOf = String.valueOf((int) this.a.a);
-        uq9 uq9Var2 = new uq9((byte) 24, false);
-        ((uq9) uq9Var.d).d = uq9Var2;
-        uq9Var.d = uq9Var2;
-        uq9Var2.c = valueOf;
-        uq9Var2.b = "errorCode";
+        er9 er9Var2 = new er9((byte) 25, false);
+        ((er9) er9Var.d).d = er9Var2;
+        er9Var.d = er9Var2;
+        er9Var2.c = valueOf;
+        er9Var2.b = "errorCode";
         String str = this.b;
         if (str != null) {
-            uq9Var.B(str, "errorMessage");
+            er9Var.B(str, "errorMessage");
         }
-        return uq9Var.toString();
+        return er9Var.toString();
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
+        int r = u2f.r(parcel, 20293);
         byte b = this.a.a;
-        a1f.q(parcel, 2, 4);
+        u2f.q(parcel, 2, 4);
         parcel.writeInt(b);
-        a1f.l(parcel, 3, this.b);
-        a1f.q(parcel, 4, 4);
+        u2f.l(parcel, 3, this.b);
+        u2f.q(parcel, 4, 4);
         parcel.writeInt(this.c);
-        a1f.s(parcel, r);
+        u2f.s(parcel, r);
     }
 }

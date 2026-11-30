@@ -4,7 +4,7 @@ import android.net.Uri;
 import android.text.TextUtils;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
-public final class us implements gfc {
+public final class us implements ngc {
     public final byte a;
     public final o b;
 
@@ -22,7 +22,7 @@ public final class us implements gfc {
                 b6 b6Var = oVar.r0;
                 float f = -((Integer) obj).intValue();
                 oVar.q0 = f;
-                b6Var.setTranslationY(((1.0f - oVar.a1) * gl.M(51.0f)) + f);
+                b6Var.setTranslationY(((1.0f - oVar.a1) * hl.M(51.0f)) + f);
                 return;
             case 1:
                 String str = (String) obj;
@@ -30,7 +30,7 @@ public final class us implements gfc {
                     oVar.i0.c0.setText(str);
                     xs0 xs0Var = oVar.i0.c0;
                     xs0Var.setSelection(xs0Var.getText().length());
-                    gl.F3(oVar.i0.c0);
+                    hl.F3(oVar.i0.c0);
                     return;
                 }
                 return;

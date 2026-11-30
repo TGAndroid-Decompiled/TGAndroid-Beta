@@ -13,8 +13,8 @@ public final class l20 {
         this.a = i;
         this.b = i2;
         this.c = i3;
-        if (xec.N(i3)) {
-            i4 = xec.u(i3) * i2;
+        if (egc.N(i3)) {
+            i4 = egc.u(i3) * i2;
         } else {
             i4 = -1;
         }

@@ -1,10 +1,9 @@
 package defpackage;
-public final class bb9 {
-    public static String a(pt4 pt4Var) {
-        String obj = pt4Var.getClass().getGenericInterfaces()[0].toString();
-        if (obj.startsWith("kotlin.jvm.functions.")) {
-            return obj.substring(21);
-        }
-        return obj;
+
+import android.widget.EdgeEffect;
+import androidx.recyclerview.widget.RecyclerView;
+public class bb9 {
+    public EdgeEffect a(RecyclerView recyclerView, int i) {
+        return new EdgeEffect(recyclerView.getContext());
     }
 }

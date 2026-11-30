@@ -1,25 +1,24 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-public final class lxd {
-    public static ywd a(Object obj, Object obj2) {
-        ywd ywdVar = (ywd) obj;
-        ywd ywdVar2 = (ywd) obj2;
-        if (!ywdVar2.isEmpty()) {
-            if (!ywdVar.a) {
-                if (ywdVar.isEmpty()) {
-                    ywdVar = new ywd();
+import java.io.File;
+public abstract class lxd {
+    public static boolean a(File file) {
+        if (file.isDirectory()) {
+            File[] listFiles = file.listFiles();
+            if (listFiles == null) {
+                return false;
+            }
+            boolean z = true;
+            for (File file2 : listFiles) {
+                if (a(file2) && z) {
+                    z = true;
                 } else {
-                    ?? linkedHashMap = new LinkedHashMap(ywdVar);
-                    linkedHashMap.a = true;
-                    ywdVar = linkedHashMap;
+                    z = false;
                 }
             }
-            ywdVar.b();
-            if (!ywdVar2.isEmpty()) {
-                ywdVar.putAll(ywdVar2);
-            }
+            return z;
         }
-        return ywdVar;
+        file.delete();
+        return true;
     }
 }

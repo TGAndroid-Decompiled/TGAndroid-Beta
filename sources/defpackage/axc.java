@@ -8,8 +8,4 @@ public final class axc {
     public float f;
     public float g;
     public float h;
-    public float i;
-    public float j;
-    public int k;
-    public float l;
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public interface vs4 extends gt4 {
+public interface vs4 extends lt4 {
 }

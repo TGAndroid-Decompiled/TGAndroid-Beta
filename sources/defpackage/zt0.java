@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.json.JSONObject;
-public final class zt0 implements gfc {
+public final class zt0 implements ngc {
     public final byte a;
     public final rv0 b;
     public final pv0 c;

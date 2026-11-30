@@ -1,153 +1,235 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.io.File;
-import org.telegram.messenger.Utilities;
-public abstract class ar9 extends FrameLayout {
-    public ValueAnimator E;
-    public float F;
-    public final yq9 a;
-    public final File b;
-    public long c;
-    public long d;
-    public final Paint e;
-    public final Paint f;
-    public final wq9 h;
-    public qo0 n;
-    public xb1 r;
-    public float s;
-    public zr9 w;
-    public ValueAnimator x;
-    public boolean y;
+import android.hardware.camera2.CameraCaptureSession;
+import android.hardware.camera2.CameraDevice;
+import android.hardware.camera2.CaptureRequest;
+import android.os.Handler;
+import android.util.Size;
+import android.view.Surface;
+public final class ar9 extends CameraCaptureSession.StateCallback {
+    public final byte a;
+    public final gr9 b;
 
-    public ar9(Context context) {
-        super(context);
-        this.c = -1L;
-        this.d = -1L;
-        this.e = new Paint(1);
-        Paint paint = new Paint(1);
-        this.f = paint;
-        this.h = new wq9(this, (byte) 0);
-        this.s = 1.0f;
-        this.y = false;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        this.b = rab.w(pdc.t0, "mp4");
-        yq9 yq9Var = new yq9(this, context);
-        this.a = yq9Var;
-        yq9Var.setScaleX(0.0f);
-        yq9Var.setScaleY(0.0f);
-        addView(yq9Var);
-        yq9Var.setDelegate(new xq9(this));
-        yq9Var.initTexture();
-        setWillNotDraw(false);
+    public ar9(gr9 gr9Var, byte b) {
+        this.a = b;
+        this.b = gr9Var;
     }
 
-    public final void a(boolean z) {
-        xb1 xb1Var = this.r;
-        if (xb1Var != null) {
-            xb1Var.run();
-            this.r = null;
-        }
-        gl.r(this.h);
-        this.a.destroy(true, null);
-        try {
-            this.b.delete();
-        } catch (Exception unused) {
-        }
-        if (z) {
-            if (getParent() instanceof ViewGroup) {
-                ((ViewGroup) getParent()).removeView(this);
+    @Override
+    public final void onClosed(CameraCaptureSession cameraCaptureSession) {
+        byte b = this.a;
+        gr9 gr9Var = this.b;
+        switch (b) {
+            case 0:
+                if (gr9Var.A == cameraCaptureSession) {
+                    gr9Var.A = null;
+                    gr9Var.C = null;
+                    gr9Var.m0 = false;
+                    return;
+                }
                 return;
-            }
-            return;
-        }
-        ValueAnimator valueAnimator = this.E;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.F, 1.0f);
-        this.E = ofFloat;
-        ofFloat.addUpdateListener(new k69(this, (byte) 6));
-        this.E.addListener(new zq9(this, (byte) 0));
-        this.E.setInterpolator(t43.h);
-        this.E.setDuration(280L);
-        this.E.start();
-    }
-
-    public final long b() {
-        if (this.c < 0) {
-            return 0L;
-        }
-        long j = this.d;
-        if (j < 0) {
-            j = System.currentTimeMillis();
-        }
-        return Math.min(59500L, j - this.c);
-    }
-
-    public abstract void c();
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        RectF rectF = gl.P;
-        yq9 yq9Var = this.a;
-        rectF.set(((1.0f - yq9Var.getScaleX()) * (yq9Var.getWidth() / 2.0f)) + yq9Var.getX(), ((1.0f - yq9Var.getScaleY()) * (yq9Var.getHeight() / 2.0f)) + yq9Var.getY(), (yq9Var.getX() + yq9Var.getWidth()) - ((1.0f - yq9Var.getScaleX()) * (yq9Var.getWidth() / 2.0f)), (yq9Var.getY() + yq9Var.getHeight()) - ((1.0f - yq9Var.getScaleY()) * (yq9Var.getHeight() / 2.0f)));
-        int p1 = pqb.p1(this.s, 536870912);
-        Paint paint = this.e;
-        paint.setShadowLayer(gl.M(2.0f), 0.0f, gl.M(0.66f), p1);
-        paint.setAlpha((int) (this.s * 255.0f));
-        canvas.drawCircle(rectF.centerX(), rectF.centerY(), Math.min(rectF.width() / 2.0f, rectF.height() / 2.0f) - 1.0f, paint);
-        super.dispatchDraw(canvas);
-        zr9 zr9Var = this.w;
-        if (zr9Var != null && zr9Var.getWidth() > 0 && this.w.getHeight() > 0) {
-            canvas.save();
-            canvas.translate(rectF.left, rectF.top);
-            canvas.scale(rectF.width() / this.w.getWidth(), rectF.height() / this.w.getHeight());
-            float alpha = this.w.getAlpha();
-            this.w.setDraw(true);
-            this.w.setAlpha(1.0f - this.s);
-            this.w.draw(canvas);
-            this.w.setAlpha(alpha);
-            this.w.setDraw(false);
-            canvas.restore();
-        }
-        if (this.c > 0) {
-            float i = Utilities.i(((float) b()) / 59500.0f, 1.0f, 0.0f);
-            Paint paint2 = this.f;
-            paint2.setStrokeWidth(gl.M(3.33f));
-            paint2.setColor(pqb.p1(this.s, -1090519041));
-            paint2.setShadowLayer(gl.M(1.0f), 0.0f, gl.M(0.33f), pqb.p1(this.s, 536870912));
-            rectF.inset(-gl.M(7.665f), -gl.M(7.665f));
-            canvas.drawArc(rectF, -90.0f, i * 360.0f, false, paint2);
-            if (this.d <= 0) {
-                invalidate();
-            }
+            default:
+                if (gr9Var.z == cameraCaptureSession) {
+                    gr9Var.z = null;
+                    gr9Var.B = null;
+                    gr9Var.P = false;
+                    gr9Var.j.b("capture session closed");
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        yq9 yq9Var = this.a;
-        int measuredWidth = ((i3 - i) - yq9Var.getMeasuredWidth()) - gl.M(16.0f);
-        int M = gl.M(72.0f);
-        yq9Var.layout(measuredWidth, M, yq9Var.getMeasuredWidth() + measuredWidth, yq9Var.getMeasuredHeight() + M);
+    public final void onConfigureFailed(CameraCaptureSession cameraCaptureSession) {
+        switch (this.a) {
+            case 0:
+                cameraCaptureSession.close();
+                gr9 gr9Var = this.b;
+                if (gr9Var.k0 && gr9Var.o0 != null && cameraCaptureSession.getDevice() == gr9Var.o0) {
+                    gr9Var.y("standby session configuration failed", null, true);
+                    return;
+                }
+                return;
+            default:
+                cameraCaptureSession.close();
+                gr9 gr9Var2 = this.b;
+                if (gr9Var2.y != null) {
+                    CameraDevice device = cameraCaptureSession.getDevice();
+                    gr9 gr9Var3 = this.b;
+                    if (device != gr9Var3.y) {
+                        gr9Var2 = gr9Var3;
+                    } else {
+                        if (gr9Var3.z == cameraCaptureSession) {
+                            gr9Var3.z = null;
+                            gr9Var3.B = null;
+                        }
+                        if (gr9Var3.U) {
+                            gr9 gr9Var4 = this.b;
+                            if (gr9Var4.y != null && !gr9Var4.Y) {
+                                gr9 gr9Var5 = this.b;
+                                if (gr9Var5.k0) {
+                                    gr9Var5.y("active session configuration failed", null, false);
+                                    return;
+                                } else if (gr9Var5.I == vs9.FPS_60) {
+                                    gr9Var5.z("60 fps session configuration failed", null);
+                                    return;
+                                } else {
+                                    gr9Var5.M(new IllegalStateException("Camera capture session configuration failed"));
+                                    return;
+                                }
+                            }
+                        }
+                        this.b.j.b("stale capture session configuration failure ignored");
+                        return;
+                    }
+                }
+                kr9 kr9Var = gr9Var2.j;
+                kr9Var.b("stale capture session configuration failure ignored: id=" + cameraCaptureSession.getDevice().getId());
+                return;
+        }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        int min = (int) (Math.min(size, size2) * 0.43f);
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), View.MeasureSpec.makeMeasureSpec(min, 1073741824));
-        setMeasuredDimension(size, size2);
+    public final void onConfigured(CameraCaptureSession cameraCaptureSession) {
+        Surface surface;
+        dr9 dr9Var;
+        boolean z;
+        boolean z2;
+        String str;
+        switch (this.a) {
+            case 0:
+                if (this.b.U) {
+                    gr9 gr9Var = this.b;
+                    if (gr9Var.k0 && gr9Var.o0 != null) {
+                        CameraDevice device = cameraCaptureSession.getDevice();
+                        gr9 gr9Var2 = this.b;
+                        CameraDevice cameraDevice = gr9Var2.o0;
+                        if (device == cameraDevice && (surface = gr9Var2.u) != null && (dr9Var = gr9Var2.p0) != null) {
+                            try {
+                                gr9Var2.A = cameraCaptureSession;
+                                gr9Var2.C = gr9Var2.u(cameraDevice, surface, dr9Var, false, true);
+                                CaptureRequest build = this.b.C.build();
+                                gr9 gr9Var3 = this.b;
+                                cameraCaptureSession.setRepeatingRequest(build, gr9Var3.r1, gr9Var3.n);
+                                gr9 gr9Var4 = this.b;
+                                gr9Var4.m0 = true;
+                                gr9Var4.j.b("standby capture session configured: id=" + cameraCaptureSession.getDevice().getId() + ", elapsedMs=" + gr9.x(this.b.E0));
+                                this.b.n();
+                                return;
+                            } catch (Exception e) {
+                                this.b.y("standby request submission failed", e, true);
+                                return;
+                            }
+                        }
+                    }
+                }
+                this.b.j.b("stale standby capture session ignored: id=" + cameraCaptureSession.getDevice().getId());
+                cameraCaptureSession.close();
+                return;
+            default:
+                if (this.b.U && this.b.y != null) {
+                    CameraDevice device2 = cameraCaptureSession.getDevice();
+                    gr9 gr9Var5 = this.b;
+                    CameraDevice cameraDevice2 = gr9Var5.y;
+                    if (device2 == cameraDevice2) {
+                        gr9Var5.z = cameraCaptureSession;
+                        try {
+                            gr9Var5.F = gr9Var5.G;
+                            if (cameraDevice2 != null && gr9Var5.t != null) {
+                                gr9Var5.B = gr9Var5.u(cameraDevice2, gr9Var5.t, gr9Var5.g(), true, true);
+                                pr9 pr9Var = this.b.v;
+                                if (pr9Var != null) {
+                                    Handler handler = pr9Var.u;
+                                    if (pr9Var.r0 && handler != null) {
+                                        handler.post(new mr9(pr9Var, (byte) 0));
+                                    }
+                                }
+                                gr9 gr9Var6 = this.b;
+                                if (gr9Var6.k0 && gr9Var6.q0 != null) {
+                                    z = true;
+                                } else {
+                                    z = false;
+                                }
+                                if (gr9Var6.W && !z) {
+                                    z2 = true;
+                                } else {
+                                    z2 = false;
+                                }
+                                CameraCaptureSession cameraCaptureSession2 = gr9Var6.z;
+                                CaptureRequest.Builder builder = gr9Var6.B;
+                                if (cameraCaptureSession2 != null && builder != null) {
+                                    cameraCaptureSession2.setRepeatingRequest(builder.build(), gr9Var6.r1, gr9Var6.n);
+                                }
+                                gr9 gr9Var7 = this.b;
+                                if (gr9Var7.k0) {
+                                    gr9Var7.l0 = true;
+                                }
+                                if (!z) {
+                                    gr9Var7.W = false;
+                                }
+                                if (z2) {
+                                    gr9Var7.V = false;
+                                }
+                                gr9Var7.X = z2;
+                                kr9 kr9Var = this.b.j;
+                                StringBuilder sb = new StringBuilder("capture session configured: facing=");
+                                sb.append(this.b.F);
+                                sb.append(", fpsRange=");
+                                sb.append(this.b.J);
+                                sb.append(", elapsedMs=");
+                                sb.append(gr9.x(this.b.E0));
+                                sb.append(", segmentElapsedMs=");
+                                sb.append(gr9.x(this.b.C0));
+                                if (z2) {
+                                    str = ", switchPath=SEQUENTIAL, switchElapsedMs=" + gr9.x(this.b.F0);
+                                } else {
+                                    str = "";
+                                }
+                                sb.append(str);
+                                kr9Var.b(sb.toString());
+                                gr9 gr9Var8 = this.b;
+                                gr9Var8.c.post(new vq9(gr9Var8, (byte) 4));
+                                gr9 gr9Var9 = this.b;
+                                du8 du8Var = gr9Var9.k;
+                                ts9 ts9Var = gr9Var9.F;
+                                us9 us9Var = gr9Var9.H;
+                                vs9 vs9Var = gr9Var9.I;
+                                Size size = gr9Var9.q;
+                                gr9 gr9Var10 = this.b;
+                                ((at9) du8Var.b).i.post(new bu6(du8Var, new cr9(ts9Var, us9Var, vs9Var, size, gr9Var10.N, gr9Var10.E()), z2, (byte) 20));
+                                gr9 gr9Var11 = this.b;
+                                if (z) {
+                                    gr9Var11.n();
+                                    return;
+                                }
+                                ts9 ts9Var2 = gr9Var11.E;
+                                gr9 gr9Var12 = this.b;
+                                if (ts9Var2 != gr9Var12.F) {
+                                    gr9Var12.Y(gr9Var12.E);
+                                    return;
+                                }
+                                return;
+                            }
+                            throw new IllegalStateException("Camera request surfaces are unavailable");
+                        } catch (Exception e2) {
+                            gr9 gr9Var13 = this.b;
+                            if (gr9Var13.k0) {
+                                gr9Var13.y("active request submission failed", e2, false);
+                                return;
+                            } else if (gr9Var13.I == vs9.FPS_60) {
+                                gr9Var13.z("60 fps request submission rejected", e2);
+                                return;
+                            } else {
+                                gr9Var13.M(e2);
+                                return;
+                            }
+                        }
+                    }
+                }
+                this.b.j.b("stale capture session ignored: deviceId=" + cameraCaptureSession.getDevice().getId());
+                cameraCaptureSession.close();
+                return;
+        }
     }
 }

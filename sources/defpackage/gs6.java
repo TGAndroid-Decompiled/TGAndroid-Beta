@@ -1,36 +1,17 @@
 package defpackage;
-
-import org.telegram.SQLite.SQLitePreparedStatement;
 public final class gs6 implements Runnable {
-    public final ot6 a;
-    public final long b;
-    public final byte c;
-    public final double d;
+    public final byte a;
+    public final qu6 b;
+    public final String c;
 
-    public gs6(ot6 ot6Var, long j, int i, double d) {
-        this.a = ot6Var;
-        this.b = j;
-        this.c = i;
-        this.d = d;
+    public gs6(qu6 qu6Var, String str, byte b) {
+        this.a = b;
+        this.b = qu6Var;
+        this.c = str;
     }
 
     @Override
     public final void run() {
-        ot6 ot6Var = this.a;
-        long j = this.b;
-        byte b = this.c;
-        double d = this.d;
-        try {
-            SQLitePreparedStatement executeFast = ot6Var.getMessagesStorage().b.executeFast("REPLACE INTO chat_hints VALUES(?, ?, ?, ?)");
-            executeFast.requery();
-            executeFast.bindLong(1, j);
-            executeFast.bindInteger(2, b);
-            executeFast.bindDouble(3, d);
-            executeFast.bindInteger(4, ((int) System.currentTimeMillis()) / 1000);
-            executeFast.step();
-            executeFast.dispose();
-        } catch (Exception e) {
-            yc4.g(e, true);
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gs6.run():void");
     }
 }

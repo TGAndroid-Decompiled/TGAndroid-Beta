@@ -8,16 +8,16 @@ public final class td0 implements Runnable {
     public final byte a = 0;
     public final yd0 b;
     public final Runnable[] c;
-    public final ls5 d;
+    public final ot5 d;
     public final int e;
-    public final hvd[] f;
+    public final gxd[] f;
 
-    public td0(yd0 yd0Var, ls5 ls5Var, Runnable[] runnableArr, int i, hvd[] hvdVarArr) {
+    public td0(yd0 yd0Var, ot5 ot5Var, Runnable[] runnableArr, int i, gxd[] gxdVarArr) {
         this.b = yd0Var;
-        this.d = ls5Var;
+        this.d = ot5Var;
         this.c = runnableArr;
         this.e = i;
-        this.f = hvdVarArr;
+        this.f = gxdVarArr;
     }
 
     @Override
@@ -25,22 +25,22 @@ public final class td0 implements Runnable {
         switch (this.a) {
             case 0:
                 yd0 yd0Var = this.b;
-                ls5 ls5Var = this.d;
+                ot5 ot5Var = this.d;
                 Runnable[] runnableArr = this.c;
                 int i = this.e;
-                hvd[] hvdVarArr = this.f;
+                gxd[] gxdVarArr = this.f;
                 try {
                     GradientDrawable.Orientation orientation = yd0Var.getOrientation();
                     int[] iArr = yd0Var.a;
-                    int i2 = ls5Var.a;
-                    int i3 = ls5Var.b;
+                    int i2 = ot5Var.a;
+                    int i3 = ot5Var.b;
                     Rect d = yd0.d(orientation, i2, i3);
                     Bitmap createBitmap = Bitmap.createBitmap(i2, i3, Bitmap.Config.ARGB_8888);
                     Utilities.drawDitheredGradient(createBitmap, iArr, d.left, d.top, d.right, d.bottom);
-                    gl.d3(new se(yd0Var, runnableArr, createBitmap, ls5Var, i, hvdVarArr, (byte) 2));
+                    hl.d3(new te(yd0Var, runnableArr, createBitmap, ot5Var, i, gxdVarArr, (byte) 2));
                     return;
                 } catch (Throwable th) {
-                    gl.d3(new td0(yd0Var, runnableArr, ls5Var, i, hvdVarArr));
+                    hl.d3(new td0(yd0Var, runnableArr, ot5Var, i, gxdVarArr));
                     throw th;
                 }
             default:
@@ -49,11 +49,11 @@ public final class td0 implements Runnable {
         }
     }
 
-    public td0(yd0 yd0Var, Runnable[] runnableArr, ls5 ls5Var, int i, hvd[] hvdVarArr) {
+    public td0(yd0 yd0Var, Runnable[] runnableArr, ot5 ot5Var, int i, gxd[] gxdVarArr) {
         this.b = yd0Var;
         this.c = runnableArr;
-        this.d = ls5Var;
+        this.d = ot5Var;
         this.e = i;
-        this.f = hvdVarArr;
+        this.f = gxdVarArr;
     }
 }

@@ -1,32 +1,24 @@
 package defpackage;
+public final class p17 implements u17, xt2 {
+    public final ln2 a;
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.VideoTrack;
-public final class p17 implements NativeLifecycleLock.NativePointerCallable {
-    public final byte a;
-    public final MediaStream b;
-    public final long c;
-    public final VideoTrack d;
-
-    public p17(MediaStream mediaStream, long j, VideoTrack videoTrack, byte b) {
-        this.a = b;
-        this.b = mediaStream;
-        this.c = j;
-        this.d = videoTrack;
+    public p17(ln2 ln2Var) {
+        this.a = ln2Var;
     }
 
     @Override
-    public final Object call(long j) {
-        Boolean lambda$addTrack$2;
-        Boolean lambda$addPreservedTrack$4;
-        switch (this.a) {
-            case 0:
-                lambda$addTrack$2 = this.b.lambda$addTrack$2(this.c, this.d, j);
-                return lambda$addTrack$2;
-            default:
-                lambda$addPreservedTrack$4 = this.b.lambda$addPreservedTrack$4(this.c, this.d, j);
-                return lambda$addPreservedTrack$4;
-        }
+    public final void accept(Object obj) {
+        this.a.e((yj8) obj);
+    }
+
+    @Override
+    public final Object l(d07 d07Var, cz6 cz6Var, int i) {
+        Object obj = this.a.g;
+        obj.getClass();
+        g69 g69Var = (g69) obj;
+        hof hofVar = d07Var.e;
+        d07Var.q(cz6Var);
+        hofVar.getClass();
+        return zre.c(new zda(-6));
     }
 }

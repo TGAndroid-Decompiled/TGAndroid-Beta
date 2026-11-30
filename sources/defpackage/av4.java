@@ -1,34 +1,44 @@
 package defpackage;
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class av4 {
-    public static final Pattern c = Pattern.compile("^ [0-9a-fA-F]{8} ([0-9a-fA-F]{8}) ([0-9a-fA-F]{8})");
-    public int a = -1;
-    public int b = -1;
+import android.content.Context;
+import android.view.View;
+public final class av4 extends de0 {
+    public final byte H;
 
-    public final boolean a(String str) {
-        Matcher matcher = c.matcher(str);
-        if (matcher.find()) {
-            try {
-                String group = matcher.group(1);
-                String str2 = xec.a;
-                int parseInt = Integer.parseInt(group, 16);
-                int parseInt2 = Integer.parseInt(matcher.group(2), 16);
-                if (parseInt > 0 || parseInt2 > 0) {
-                    this.a = parseInt;
-                    this.b = parseInt2;
-                    return true;
-                }
-                return false;
-            } catch (NumberFormatException unused) {
-                return false;
-            }
-        }
-        return false;
+    public av4(Context context, byte b) {
+        super(context);
+        this.H = b;
     }
 
-    public final void b(defpackage.ch7 r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.av4.b(ch7):void");
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.H) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                setMeasuredDimension(size, size);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        int i;
+        switch (this.H) {
+            case 1:
+                super.setAlpha(f);
+                if (f > 0.0f) {
+                    i = 0;
+                } else {
+                    i = 4;
+                }
+                setVisibility(i);
+                return;
+            default:
+                super.setAlpha(f);
+                return;
+        }
     }
 }

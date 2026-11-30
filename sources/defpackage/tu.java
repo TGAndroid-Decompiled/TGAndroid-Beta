@@ -9,9 +9,9 @@ import java.util.ArrayList;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class tu extends View implements pob {
+public final class tu extends View implements xpb {
     public TL_iv.pageBlockEmbedPost E;
-    public final wj5 a;
+    public final al5 a;
     public final dx b;
     public final ImageReceiver c;
     public final rb0 d;
@@ -25,15 +25,15 @@ public final class tu extends View implements pob {
     public int x;
     public int y;
 
-    public tu(Activity activity, wj5 wj5Var, dx dxVar) {
+    public tu(Activity activity, al5 al5Var, dx dxVar) {
         super(activity);
-        this.a = wj5Var;
+        this.a = al5Var;
         this.b = dxVar;
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.c = imageReceiver;
-        imageReceiver.q0(gl.M(20.0f));
-        imageReceiver.i0(gl.M(32.0f), gl.M(8.0f), gl.M(40.0f), gl.M(40.0f));
-        this.d = new rb0((kqb) null);
+        imageReceiver.q0(hl.M(20.0f));
+        imageReceiver.i0(hl.M(32.0f), hl.M(8.0f), hl.M(40.0f), hl.M(40.0f));
+        this.d = new rb0((trb) null);
     }
 
     @Override
@@ -61,19 +61,19 @@ public final class tu extends View implements pob {
         super.onAttachedToWindow();
         bw bwVar = this.f;
         if (bwVar != null) {
-            bwVar.i(this);
+            bwVar.k(this);
         }
         bw bwVar2 = this.e;
         if (bwVar2 != null) {
-            bwVar2.i(this);
+            bwVar2.k(this);
         }
         bw bwVar3 = this.h;
         if (bwVar3 != null) {
-            bwVar3.i(this);
+            bwVar3.k(this);
         }
         bw bwVar4 = this.n;
         if (bwVar4 != null) {
-            bwVar4.i(this);
+            bwVar4.k(this);
         }
     }
 
@@ -82,19 +82,19 @@ public final class tu extends View implements pob {
         super.onDetachedFromWindow();
         bw bwVar = this.f;
         if (bwVar != null) {
-            bwVar.f(this);
+            bwVar.h(this);
         }
         bw bwVar2 = this.e;
         if (bwVar2 != null) {
-            bwVar2.f(this);
+            bwVar2.h(this);
         }
         bw bwVar3 = this.h;
         if (bwVar3 != null) {
-            bwVar3.f(this);
+            bwVar3.h(this);
         }
         bw bwVar4 = this.n;
         if (bwVar4 != null) {
-            bwVar4.f(this);
+            bwVar4.h(this);
         }
     }
 
@@ -107,7 +107,7 @@ public final class tu extends View implements pob {
         TL_iv.pageBlockEmbedPost pageblockembedpost = this.E;
         if (pageblockembedpost != null) {
             boolean z = pageblockembedpost instanceof uw;
-            wj5 wj5Var = this.a;
+            al5 al5Var = this.a;
             int i3 = 0;
             if (!z) {
                 if (this.r) {
@@ -121,14 +121,14 @@ public final class tu extends View implements pob {
                     } else {
                         i2 = 0;
                     }
-                    float M = gl.M(i2 + 32);
+                    float M = hl.M(i2 + 32);
                     if (this.e != null) {
                         f = 10.0f;
                     } else {
                         f = 19.0f;
                     }
-                    canvas.translate(M, gl.M(f));
-                    o.s(wj5Var, canvas, this, 0);
+                    canvas.translate(M, hl.M(f));
+                    o.s(al5Var, canvas, this, 0);
                     this.f.d(canvas, this);
                     canvas.restore();
                     i = 1;
@@ -140,18 +140,18 @@ public final class tu extends View implements pob {
                     if (!this.r) {
                         i4 = 0;
                     }
-                    canvas.translate(gl.M(i4 + 32), gl.M(29.0f));
-                    o.s(wj5Var, canvas, this, i);
+                    canvas.translate(hl.M(i4 + 32), hl.M(29.0f));
+                    o.s(al5Var, canvas, this, i);
                     this.e.d(canvas, this);
                     canvas.restore();
                     i++;
                 }
-                float M2 = gl.M(18.0f);
-                float M3 = gl.M(6.0f);
-                float M4 = gl.M(20.0f);
+                float M2 = hl.M(18.0f);
+                float M3 = hl.M(6.0f);
+                float M4 = hl.M(20.0f);
                 int i5 = this.y;
                 if (this.E.level == 0) {
-                    i3 = gl.M(6.0f);
+                    i3 = hl.M(6.0f);
                 }
                 canvas2 = canvas;
                 canvas2.drawRect(M2, M3, M4, i5 - i3, o.s1);
@@ -162,7 +162,7 @@ public final class tu extends View implements pob {
             if (this.h != null) {
                 canvas2.save();
                 canvas2.translate(this.s, this.w);
-                o.s(wj5Var, canvas2, this, i3);
+                o.s(al5Var, canvas2, this, i3);
                 this.h.d(canvas2, this);
                 canvas2.restore();
                 i3++;
@@ -170,7 +170,7 @@ public final class tu extends View implements pob {
             if (this.n != null) {
                 canvas2.save();
                 canvas2.translate(this.s, this.w + this.x);
-                o.s(wj5Var, canvas2, this, i3);
+                o.s(al5Var, canvas2, this, i3);
                 this.n.d(canvas2, this);
                 canvas2.restore();
             }
@@ -181,7 +181,7 @@ public final class tu extends View implements pob {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(sc6.M0(2131754862, null));
+        StringBuilder sb = new StringBuilder(xd6.M0(2131754862, null));
         if (this.f != null) {
             sb.append(", ");
             sb.append(this.f.d.getText());

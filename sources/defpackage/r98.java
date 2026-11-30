@@ -1,88 +1,92 @@
 package defpackage;
 
-import android.text.Editable;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class r98 implements hb8 {
-    public final byte a;
-    public final HashMap b;
-    public final ArrayList c;
-    public final u98 d;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+public final class r98 {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final Drawable d;
+    public final Drawable e;
+    public final ColorDrawable f;
+    public final ep g = new ep((byte) 1);
+    public final RectF h = new RectF();
+    public final RectF i = new RectF();
+    public final RectF j = new RectF();
+    public final RectF k = new RectF();
+    public final Paint l = new Paint();
+    public final Drawable m;
+    public final Drawable n;
+    public final Drawable o;
+    public final Drawable p;
+    public final Drawable q;
+    public final Drawable r;
+    public final Drawable s;
+    public final p59 t;
+    public final p59 u;
 
-    public r98(u98 u98Var, HashMap hashMap, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.d = u98Var;
-        this.b = hashMap;
-        this.c = arrayList;
+    public r98(Context context) {
+        this.m = context.getDrawable(2131231764);
+        this.o = context.getDrawable(2131231750);
+        this.n = context.getDrawable(2131231761);
+        Drawable drawable = context.getDrawable(2131231751);
+        this.p = drawable;
+        drawable.setColorFilter(new PorterDuffColorFilter(-53704, PorterDuff.Mode.MULTIPLY));
+        this.q = context.getDrawable(2131231756);
+        this.r = context.getDrawable(2131231903);
+        this.s = context.getDrawable(2131232116);
+        this.u = new p59(2131624089, hl.M(28.0f), hl.M(28.0f), true, null);
+        p59 p59Var = new p59(2131624089, hl.M(28.0f), hl.M(28.0f), true, null);
+        this.t = p59Var;
+        p59Var.I(20, false, true);
+        p59Var.stop();
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(1442840575);
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        paint2.setColor(-1);
+        int o = fn2.o(-16777216, 102);
+        this.d = context.getDrawable(2131232741);
+        this.e = context.getDrawable(2131232740);
+        Paint paint3 = new Paint();
+        this.c = paint3;
+        paint3.setColor(o);
+        this.f = new ColorDrawable(fn2.f(0.1f, -16777216, -1));
     }
 
-    @Override
-    public final void C(int i, boolean z, boolean z2) {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        HashMap hashMap = this.b;
-        u98 u98Var = this.d;
-        switch (b) {
-            case 0:
-                u98Var.removeSelfFromStack();
-                if (!z) {
-                    u98Var.Y(hashMap, arrayList, z2, i);
-                    return;
-                }
-                return;
-            default:
-                u98Var.removeSelfFromStack();
-                if (!z) {
-                    u98Var.Y(hashMap, arrayList, z2, i);
-                    return;
-                }
-                return;
+    public final void a(boolean z, boolean z2) {
+        int i;
+        int i2 = 20;
+        p59 p59Var = this.u;
+        if (!z2) {
+            if (z) {
+                i = 20;
+            } else {
+                i = 0;
+            }
+            p59Var.I(i, false, false);
+            if (!z) {
+                i2 = 0;
+            }
+            p59Var.K(i2);
+        } else if (z) {
+            if (p59Var.b0 > 20) {
+                p59Var.I(0, false, false);
+            }
+            p59Var.K(20);
+            p59Var.start();
+        } else {
+            int i3 = p59Var.b0;
+            if (i3 != 0 && i3 < 43) {
+                p59Var.K(43);
+                p59Var.start();
+            }
         }
-    }
-
-    @Override
-    public final boolean f() {
-        byte b = this.a;
-        return true;
-    }
-
-    @Override
-    public final void h() {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void l(Editable editable) {
-        byte b = this.a;
-        u98 u98Var = this.d;
-        switch (b) {
-            case 0:
-                su3 su3Var = u98Var.N;
-                u98Var.a = editable;
-                su3Var.setText(editable);
-                return;
-            default:
-                su3 su3Var2 = u98Var.N;
-                u98Var.a = editable;
-                su3Var2.setText(editable);
-                return;
-        }
-    }
-
-    @Override
-    public final void y() {
-        byte b = this.a;
-    }
-
-    private final void a() {
-    }
-
-    private final void b() {
-    }
-
-    private final void c() {
-    }
-
-    private final void d() {
     }
 }

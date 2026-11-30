@@ -1,231 +1,43 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.net.Uri;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_toncenter;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.Wallet.c;
-import org.telegram.ui.WallpapersListActivity;
-import org.telegram.utils.twidget.z;
-public final class gsc implements Runnable {
-    public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
-
-    public gsc(int i, Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = obj;
-        this.d = obj2;
-    }
-
-    @Override
-    public final void run() {
-        byte b;
-        n3d n3dVar;
-        e eVar;
-        boolean z = false;
-        switch (this.a) {
-            case 0:
-                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(this.b);
-                connectionsManager.sendRequestTyped(new TL_toncenter.getOnrampProviders(), new hc((byte) 0), new p((asc) this.c, (c) this.d, connectionsManager, (byte) 28));
-                return;
-            case 1:
-                Context context = (Context) this.c;
-                int i = this.b;
-                String str = ((TL_wallet.walletTransaction[]) this.d)[0].tx_hash;
-                if (!TextUtils.isEmpty(str)) {
-                    String str2 = ce7.s1(i).l4.O1.f;
-                    if (TextUtils.isEmpty(str2)) {
-                        str2 = "https://tonviewer.com/";
-                    } else if (!str2.endsWith("/")) {
-                        str2 = str2.concat("/");
+import java.util.Random;
+public final class gsc extends gk0 {
+    public final void g(float f, float f2) {
+        if (oa6.e(this.r)) {
+            int i = 0;
+            while (true) {
+                float f3 = i;
+                float f4 = this.n;
+                if (f3 < f4) {
+                    float[] fArr = this.i;
+                    float f5 = fArr[i];
+                    float[] fArr2 = this.j;
+                    float f6 = fArr2[i];
+                    float f7 = (f6 * f * 8.2f * 1.0f) + (0.8f * f6) + f5;
+                    fArr[i] = f7;
+                    if (f7 >= 1.0f) {
+                        fArr[i] = 0.0f;
+                        float[] fArr3 = this.g;
+                        this.e[i] = fArr3[i];
+                        float[] fArr4 = this.h;
+                        this.f[i] = fArr4[i];
+                        if (f2 < 1.0f) {
+                            float f8 = 360.0f / f4;
+                            float f9 = this.b;
+                            float f10 = this.a;
+                            Random random = this.m;
+                            fArr3[i] = (Math.abs((random.nextInt() % 100.0f) / 100.0f) * (f9 - f10) * f2) + f10;
+                            fArr4[i] = ((((random.nextInt() * f2) % 100.0f) / 100.0f) * 0.05f * f8) + (f8 * f3);
+                            fArr2[i] = (float) (((Math.abs(random.nextInt() % 100.0f) / 100.0f) * 0.003d) + 0.017d);
+                        } else {
+                            c(fArr3, fArr4, i);
+                        }
                     }
-                    StringBuilder l = b00.l(str2, "transaction/");
-                    l.append(Uri.encode(str));
-                    n01.w(context, l.toString(), false);
-                    return;
-                }
-                return;
-            case 2:
-                qtc qtcVar = (qtc) this.c;
-                int i2 = this.b;
-                Bitmap[] bitmapArr = (Bitmap[]) this.d;
-                if (qtcVar.f0 == i2) {
-                    qtcVar.i(bitmapArr);
-                    qtcVar.a.run();
-                    return;
-                }
-                return;
-            case 3:
-                int i3 = this.b;
-                uxc uxcVar = (uxc) this.d;
-                int i4 = i3 + 1;
-                ArrayList arrayList = ((wvc) this.c).w;
-                if (i4 < arrayList.size()) {
-                    ((uxc) arrayList.get(i4)).a.requestFocus();
-                    return;
+                    i++;
                 } else {
-                    gl.u1(uxcVar);
                     return;
                 }
-            case 4:
-                int i5 = this.b;
-                uxc uxcVar2 = (uxc) this.d;
-                int i6 = i5 + 1;
-                ArrayList arrayList2 = ((oxc) this.c).d;
-                if (i6 < arrayList2.size()) {
-                    ((uxc) arrayList2.get(i6)).a.requestFocus();
-                    return;
-                } else {
-                    gl.u1(uxcVar2);
-                    return;
-                }
-            case 5:
-                int i7 = this.b;
-                String str3 = (String) this.c;
-                gfc gfcVar = (gfc) this.d;
-                gyc[] gycVarArr = gyc.f;
-                gyc gycVar = gycVarArr[i7];
-                if (gycVar == null) {
-                    gycVar = new gyc(i7);
-                    gycVarArr[i7] = gycVar;
-                }
-                gycVar.d(str3, true, null, null, gfcVar);
-                return;
-            case 6:
-                yyc yycVar = (yyc) this.c;
-                int i8 = this.b;
-                TLObject tLObject = (TLObject) this.d;
-                HashMap hashMap = yycVar.e;
-                WallpapersListActivity wallpapersListActivity = yycVar.F;
-                ArrayList arrayList3 = yycVar.d;
-                if (i8 == yycVar.w) {
-                    yycVar.s = 0;
-                    int size = arrayList3.size();
-                    if (tLObject != null) {
-                        TLRPC.messages_BotResults messages_botresults = (TLRPC.messages_BotResults) tLObject;
-                        yycVar.r = messages_botresults.next_offset;
-                        int size2 = messages_botresults.results.size();
-                        for (int i9 = 0; i9 < size2; i9++) {
-                            TLRPC.BotInlineResult botInlineResult = messages_botresults.results.get(i9);
-                            if ("photo".equals(botInlineResult.type) && !hashMap.containsKey(botInlineResult.id)) {
-                                ?? obj = new Object();
-                                TLRPC.Photo photo = botInlineResult.photo;
-                                if (photo != null) {
-                                    TLRPC.PhotoSize x = tc4.x(photo.sizes, gl.Z0(false), false, null, false);
-                                    TLRPC.PhotoSize x2 = tc4.x(botInlineResult.photo.sizes, 320, false, null, false);
-                                    if (x != null) {
-                                        obj.E = x.w;
-                                        obj.F = x.h;
-                                        obj.L = x;
-                                        obj.K = botInlineResult.photo;
-                                        obj.G = x.size;
-                                        obj.M = x2;
-                                        obj.B = botInlineResult.id;
-                                        obj.H = false;
-                                        arrayList3.add(obj);
-                                        hashMap.put(obj.B, obj);
-                                    }
-                                } else if (botInlineResult.content != null) {
-                                    int i10 = 0;
-                                    while (true) {
-                                        if (i10 < botInlineResult.content.attributes.size()) {
-                                            TLRPC.DocumentAttribute documentAttribute = botInlineResult.content.attributes.get(i10);
-                                            if (documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) {
-                                                obj.E = documentAttribute.w;
-                                                obj.F = documentAttribute.h;
-                                            } else {
-                                                i10++;
-                                            }
-                                        }
-                                    }
-                                    TLRPC.WebDocument webDocument = botInlineResult.thumb;
-                                    if (webDocument != null) {
-                                        obj.D = webDocument.url;
-                                    } else {
-                                        obj.D = null;
-                                    }
-                                    TLRPC.WebDocument webDocument2 = botInlineResult.content;
-                                    obj.C = webDocument2.url;
-                                    obj.G = webDocument2.size;
-                                    obj.B = botInlineResult.id;
-                                    obj.H = false;
-                                    arrayList3.add(obj);
-                                    hashMap.put(obj.B, obj);
-                                }
-                            }
-                        }
-                        yycVar.f = (size == arrayList3.size() || yycVar.r == null) ? true : true;
-                    }
-                    if (size != arrayList3.size()) {
-                        int i11 = size % wallpapersListActivity.O;
-                        float f = size;
-                        int ceil = (int) Math.ceil(f / b);
-                        if (i11 != 0) {
-                            yycVar.g(((int) Math.ceil(f / wallpapersListActivity.O)) - 1);
-                        }
-                        wallpapersListActivity.I.p(ceil, ((int) Math.ceil(arrayList3.size() / wallpapersListActivity.O)) - ceil);
-                    }
-                    wallpapersListActivity.L.c();
-                    return;
-                }
-                return;
-            default:
-                z zVar = (z) this.c;
-                int i12 = this.b;
-                String str4 = (String) this.d;
-                if (!zVar.A && (n3dVar = zVar.R) != null) {
-                    if (i12 == 13) {
-                        if (n3dVar.d != null && !TextUtils.isEmpty(str4)) {
-                            gl.g(str4);
-                            if (gl.D3()) {
-                                eVar = LaunchActivity.S();
-                            } else {
-                                eVar = null;
-                            }
-                            if (eVar != null) {
-                                if (str4.length() > 80) {
-                                    str4 = str4.substring(0, 80).concat("…");
-                                }
-                                e31.b0(eVar).Q(2131623994, 36, sc6.a0(null, null, 2131742489, str4)).j();
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                    }
-                    boolean equals = "1".equals(str4);
-                    if (n3dVar.z != equals) {
-                        n3dVar.z = equals;
-                        w6f w6fVar = n3dVar.d;
-                        if (w6fVar != null) {
-                            w6fVar.getClass();
-                            h3d.F();
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
+            }
         }
-    }
-
-    public gsc(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
     }
 }

@@ -1,7 +1,10 @@
 package defpackage;
+public final class dm5 {
+    public final double a;
+    public final double b;
 
-import android.os.Binder;
-import android.os.IInterface;
-public abstract class dm5 extends Binder implements em5, IInterface {
-    public static final int a = 0;
+    public dm5(double d, double d2) {
+        this.a = d;
+        this.b = d2;
+    }
 }

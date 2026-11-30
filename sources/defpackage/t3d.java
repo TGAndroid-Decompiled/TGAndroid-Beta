@@ -1,25 +1,12 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-public abstract class t3d {
-    public static final ExecutorService a = Executors.newFixedThreadPool(4, new x20((byte) 12));
-    public static File b;
+import android.webkit.WebView;
+import org.chromium.support_lib_boundary.StaticsBoundaryInterface;
+import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
+public interface t3d {
+    String[] O0();
 
-    public static String a(InputStream inputStream) {
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        byte[] bArr = new byte[16384];
-        while (true) {
-            int read = inputStream.read(bArr);
-            if (read != -1) {
-                byteArrayOutputStream.write(bArr, 0, read);
-            } else {
-                return new String(byteArrayOutputStream.toByteArray(), StandardCharsets.UTF_8);
-            }
-        }
-    }
+    WebViewProviderBoundaryInterface createWebView(WebView webView);
+
+    StaticsBoundaryInterface getStatics();
 }

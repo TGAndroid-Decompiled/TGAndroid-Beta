@@ -1,42 +1,49 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class b7c implements Runnable {
-    public final byte a;
-    public final r7c b;
-    public final long c;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import androidx.recyclerview.widget.RecyclerView;
+public final class b7c extends kb9 {
+    public final p7c a;
 
-    public b7c(r7c r7cVar, long j, byte b) {
-        this.a = b;
-        this.b = r7cVar;
-        this.c = j;
+    public b7c(p7c p7cVar) {
+        this.a = p7cVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        r7c r7cVar = this.b;
-        switch (b) {
-            case 0:
-                ep7.f(r7cVar.currentAccount).k(131, Long.valueOf(j));
-                return;
-            default:
-                ArrayList arrayList = (ArrayList) r7cVar.n.S.f(j);
-                if (arrayList != null) {
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        y57 y57Var = (y57) arrayList.get(i);
-                        if (y57Var != null && y57Var.k != null) {
-                            arrayList2.add(r7cVar.getMessagesStorage().e0(y57Var.e1(), y57.B0(y57Var.k)));
-                        } else {
-                            arrayList2.add(null);
-                        }
-                    }
-                    gl.d3(new ht6(r7cVar, arrayList2, arrayList, (byte) 5));
-                    return;
-                }
-                return;
+    public final void a(RecyclerView recyclerView, int i) {
+        p7c p7cVar = this.a;
+        a7c a7cVar = p7cVar.G1;
+        if (i == 0) {
+            p7cVar.F1 = false;
+        } else if (i != 2) {
+            return;
         }
+        if (p7cVar.G0(false) > 0.0f && p7cVar.G0(false) < hl.M(96.0f) && a7cVar.canScrollVertically(1) && p7cVar.J0()) {
+            p7cVar.F1 = true;
+            a7cVar.z0(0, (int) p7cVar.G0(false), null);
+        }
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        float f;
+        p7c p7cVar = this.a;
+        p7cVar.b.invalidate();
+        boolean canScrollVertically = p7cVar.G1.canScrollVertically(1);
+        View view = p7cVar.K1;
+        Boolean bool = p7cVar.Q1;
+        if (bool != null && bool.booleanValue() == canScrollVertically) {
+            return;
+        }
+        p7cVar.Q1 = Boolean.valueOf(canScrollVertically);
+        view.animate().cancel();
+        ViewPropertyAnimator animate = view.animate();
+        if (canScrollVertically) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        tn8.t(animate.alpha(f), v43.h, 320L);
     }
 }

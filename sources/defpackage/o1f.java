@@ -1,68 +1,101 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.Set;
-import java.util.SortedSet;
+import java.nio.ByteBuffer;
+import java.util.UUID;
 public abstract class o1f {
-    public static boolean a(Set set, Object obj) {
-        if (set != obj) {
-            if (obj instanceof Set) {
-                Set set2 = (Set) obj;
-                try {
-                    if (set.size() == set2.size()) {
-                        if (set.containsAll(set2)) {
-                            return true;
-                        }
-                        return false;
-                    }
-                    return false;
-                } catch (ClassCastException | NullPointerException unused) {
-                    return false;
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public static qda b(Set set, rl8 rl8Var) {
-        if (set instanceof SortedSet) {
-            SortedSet sortedSet = (SortedSet) set;
-            if (sortedSet instanceof qda) {
-                qda qdaVar = (qda) sortedSet;
-                rl8 rl8Var2 = qdaVar.b;
-                rl8Var2.getClass();
-                return new qda((SortedSet) qdaVar.a, new sl8(Arrays.asList(rl8Var2, rl8Var)));
-            }
-            return new qda(sortedSet, rl8Var);
-        } else if (set instanceof qda) {
-            qda qdaVar2 = (qda) set;
-            rl8 rl8Var3 = qdaVar2.b;
-            rl8Var3.getClass();
-            return new qda(qdaVar2.a, new sl8(Arrays.asList(rl8Var3, rl8Var)));
-        } else {
-            set.getClass();
-            return new qda(set, rl8Var);
-        }
-    }
-
-    public static int c(Set set) {
+    public static byte[] a(UUID uuid, UUID[] uuidArr, byte[] bArr) {
         int i;
-        int i2 = 0;
-        for (Object obj : set) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 = ~(~(i2 + i));
+        int i2;
+        if (bArr != null) {
+            i = bArr.length;
+        } else {
+            i = 0;
         }
-        return i2;
+        int i3 = i + 32;
+        if (uuidArr != null) {
+            i3 += (uuidArr.length << 4) + 4;
+        }
+        ByteBuffer allocate = ByteBuffer.allocate(i3);
+        allocate.putInt(i3);
+        allocate.putInt(1886614376);
+        if (uuidArr != null) {
+            i2 = 16777216;
+        } else {
+            i2 = 0;
+        }
+        allocate.putInt(i2);
+        allocate.putLong(uuid.getMostSignificantBits());
+        allocate.putLong(uuid.getLeastSignificantBits());
+        if (uuidArr != null) {
+            allocate.putInt(uuidArr.length);
+            for (UUID uuid2 : uuidArr) {
+                allocate.putLong(uuid2.getMostSignificantBits());
+                allocate.putLong(uuid2.getLeastSignificantBits());
+            }
+        }
+        if (bArr != null && bArr.length != 0) {
+            allocate.putInt(bArr.length);
+            allocate.put(bArr);
+        } else {
+            allocate.putInt(0);
+        }
+        return allocate.array();
     }
 
-    public static pda d(aq5 aq5Var, aq5 aq5Var2) {
-        yye.l(aq5Var, "set1");
-        yye.l(aq5Var2, "set2");
-        return new pda(aq5Var, aq5Var2);
+    public static i19 b(byte[] bArr) {
+        UUID[] uuidArr;
+        i18 i18Var = new i18(bArr);
+        if (i18Var.c < 32) {
+            return null;
+        }
+        i18Var.N(0);
+        int a = i18Var.a();
+        int m = i18Var.m();
+        if (m != a) {
+            xjd.f("PsshAtomUtil", "Advertised atom size (" + m + ") does not match buffer size: " + a);
+            return null;
+        }
+        int m2 = i18Var.m();
+        if (m2 != 1886614376) {
+            b00.p(m2, "Atom type is not pssh: ", "PsshAtomUtil");
+            return null;
+        }
+        int e = az0.e(i18Var.m());
+        if (e > 1) {
+            b00.p(e, "Unsupported pssh version: ", "PsshAtomUtil");
+            return null;
+        }
+        UUID uuid = new UUID(i18Var.u(), i18Var.u());
+        if (e == 1) {
+            int E = i18Var.E();
+            uuidArr = new UUID[E];
+            for (int i = 0; i < E; i++) {
+                uuidArr[i] = new UUID(i18Var.u(), i18Var.u());
+            }
+        } else {
+            uuidArr = null;
+        }
+        int E2 = i18Var.E();
+        int a2 = i18Var.a();
+        if (E2 != a2) {
+            xjd.f("PsshAtomUtil", "Atom data size (" + E2 + ") does not match the bytes left: " + a2);
+            return null;
+        }
+        byte[] bArr2 = new byte[E2];
+        i18Var.k(0, E2, bArr2);
+        return new i19(uuid, e, bArr2, uuidArr);
+    }
+
+    public static byte[] c(UUID uuid, byte[] bArr) {
+        i19 b = b(bArr);
+        if (b == null) {
+            return null;
+        }
+        UUID uuid2 = (UUID) b.c;
+        if (!uuid.equals(uuid2)) {
+            xjd.f("PsshAtomUtil", "UUID mismatch. Expected: " + uuid + ", got: " + uuid2 + ".");
+            return null;
+        }
+        return b.b;
     }
 }

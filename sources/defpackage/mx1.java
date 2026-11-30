@@ -2,17 +2,17 @@ package defpackage;
 
 import android.view.ViewTreeObserver;
 public final class mx1 implements ViewTreeObserver.OnDrawListener {
-    public final ioa a;
-    public final naa b;
+    public final ppa a;
+    public final tba b;
 
-    public mx1(ioa ioaVar, naa naaVar) {
-        this.a = ioaVar;
-        this.b = naaVar;
+    public mx1(ppa ppaVar, tba tbaVar) {
+        this.a = ppaVar;
+        this.b = tbaVar;
     }
 
     @Override
     public final void onDraw() {
-        ioa ioaVar = this.a;
-        ioaVar.post(new qn1(this, ioaVar, this.b, (byte) 10));
+        ppa ppaVar = this.a;
+        ppaVar.post(new qn1(this, ppaVar, this.b, (byte) 10));
     }
 }

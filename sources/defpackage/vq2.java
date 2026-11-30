@@ -1,4 +1,9 @@
 package defpackage;
-public final class vq2 {
-    public ikc a;
+
+import android.app.Activity;
+import android.window.OnBackInvokedDispatcher;
+public abstract class vq2 {
+    public static OnBackInvokedDispatcher a(Activity activity) {
+        return activity.getOnBackInvokedDispatcher();
+    }
 }

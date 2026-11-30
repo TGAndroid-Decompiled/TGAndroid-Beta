@@ -1,62 +1,6 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class qp5 implements Serializable {
-    public static final qp5 c = new qp5(0, new long[0]);
-    public final long[] a;
-    public final int b;
-
-    public qp5(int i, long[] jArr) {
-        this.a = jArr;
-        this.b = i;
-    }
-
-    public final long a(int i) {
-        yye.j(i, this.b);
-        return this.a[i];
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof qp5) {
-                qp5 qp5Var = (qp5) obj;
-                int i = qp5Var.b;
-                int i2 = this.b;
-                if (i2 == i) {
-                    for (int i3 = 0; i3 < i2; i3++) {
-                        if (a(i3) == qp5Var.a(i3)) {
-                        }
-                    }
-                    return true;
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.b; i2++) {
-            i = (i * 31) + qve.b(this.a[i2]);
-        }
-        return i;
-    }
-
-    public final String toString() {
-        int i = this.b;
-        if (i == 0) {
-            return "[]";
-        }
-        StringBuilder sb = new StringBuilder(i * 5);
-        sb.append('[');
-        long[] jArr = this.a;
-        sb.append(jArr[0]);
-        for (int i2 = 1; i2 < i; i2++) {
-            sb.append(", ");
-            sb.append(jArr[i2]);
-        }
-        sb.append(']');
-        return sb.toString();
-    }
+import org.telegram.messenger.ImageReceiver;
+public abstract class qp5 {
+    public abstract void a(ImageReceiver imageReceiver);
 }

@@ -1,115 +1,56 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import org.telegram.ui.ActionBar.e;
-public final class ef4 extends ye4 {
-    public final ff4 F;
+public abstract class ef4 extends FrameLayout {
+    public float[] E;
+    public FrameLayout a;
+    public xpa b;
+    public xpa c;
+    public ImageView d;
+    public df4 e;
+    public xb f;
+    public xb h;
+    public TextView n;
+    public e r;
+    public String s;
+    public float w;
+    public ValueAnimator x;
+    public m8 y;
 
-    public ef4(ff4 ff4Var, Activity activity, e eVar) {
-        super(activity);
-        this.F = ff4Var;
-        this.E = new float[2];
-        this.r = eVar;
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.a = frameLayout;
-        int M = gl.M(8.0f);
-        int i = pqb.e7;
-        int w0 = pqb.w0(null, i, false);
-        int w02 = pqb.w0(null, i, false);
-        int i2 = pqb.i6;
-        int v = pqb.v(w02, pqb.w0(null, i2, false));
-        Drawable i0 = pqb.i0(M, M, M, M, w0, v, v);
-        jrb M2 = nrb.M(i);
-        jrb p = nrb.p(i, i2);
-        frameLayout.setBackground(i0);
-        nrb.j(frameLayout, i0, M2, p, null);
-        frameLayout.setOnClickListener(new ve4(this, (byte) 0));
-        addView(frameLayout, que.d(-1, 48.0f, 55, 22.0f, 9.0f, 22.0f, 0.0f));
-        qoa qoaVar = new qoa(activity);
-        this.b = qoaVar;
-        qoaVar.setTextSize(16);
-        int i3 = pqb.G6;
-        nrb.W(qoaVar, i3, null);
-        SpannableString spannableString = new SpannableString("t.me/folder/N3k/dImA/bIo");
-        ?? obj = new Object();
-        obj.a |= 256;
-        spannableString.setSpan(new ipb(obj, 0), 0, spannableString.length(), 33);
-        qoaVar.l(spannableString, false);
-        qoaVar.setAlpha(1.0f);
-        frameLayout.addView(qoaVar, que.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
-        qoa qoaVar2 = new qoa(activity);
-        this.c = qoaVar2;
-        qoaVar2.setTextSize(16);
-        nrb.W(qoaVar2, i3, null);
-        qoaVar2.l(spannableString, false);
-        qoaVar2.setAlpha(0.0f);
-        frameLayout.addView(qoaVar2, que.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
-        ImageView imageView = new ImageView(activity);
-        this.d = imageView;
-        imageView.setImageDrawable(getContext().getResources().getDrawable(2131231250));
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        nrb.s(imageView, pqb.r5, null, PorterDuff.Mode.SRC_IN);
-        imageView.setAlpha(0.0f);
-        imageView.setVisibility(8);
-        imageView.setContentDescription(sc6.M0(2131754834, null));
-        imageView.setOnClickListener(new ve4(this, (byte) 1));
-        frameLayout.addView(imageView, que.d(40, 40.0f, 21, 4.0f, 4.0f, 4.0f, 4.0f));
-        xe4 xe4Var = new xe4(activity);
-        this.e = xe4Var;
-        addView(xe4Var, que.d(-1, 42.0f, 55, 22.0f, 69.0f, 22.0f, 0.0f));
-        wb wbVar = new wb(activity, (byte) 19);
-        this.f = wbVar;
-        wbVar.setGravity(17);
-        int i4 = pqb.Ji;
-        nrb.X(wbVar, i4, null);
-        wbVar.setBackground(pqb.Y(822083583, 8, 8));
-        wbVar.setTypeface(gl.o());
-        wbVar.setTextSize(14.0f);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) "..").setSpan(new fn2(0, activity.getDrawable(2131232112)), 0, 1, 0);
-        spannableStringBuilder.setSpan(new vf3(gl.M(8.0f)), 1, 2, 0);
-        spannableStringBuilder.append((CharSequence) sc6.M0(2131748672, null));
-        spannableStringBuilder.append((CharSequence) ".").setSpan(new vf3(gl.M(5.0f)), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
-        wbVar.setText(spannableStringBuilder);
-        wbVar.setOnClickListener(new ve4(this, (byte) 2));
-        wbVar.setAlpha(0.0f);
-        wbVar.setVisibility(8);
-        xe4Var.addView(wbVar, que.e(-1, -1, 3));
-        wb wbVar2 = new wb(activity, (byte) 20);
-        this.h = wbVar2;
-        wbVar2.setGravity(17);
-        nrb.X(wbVar2, i4, null);
-        wbVar2.setBackground(pqb.Y(822083583, 8, 8));
-        wbVar2.setTypeface(gl.o());
-        wbVar2.setTextSize(14.0f);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
-        spannableStringBuilder2.append((CharSequence) "..").setSpan(new fn2(0, activity.getDrawable(2131232372)), 0, 1, 0);
-        spannableStringBuilder2.setSpan(new vf3(gl.M(8.0f)), 1, 2, 0);
-        spannableStringBuilder2.append((CharSequence) sc6.M0(2131748671, null));
-        spannableStringBuilder2.append((CharSequence) ".").setSpan(new vf3(gl.M(5.0f)), spannableStringBuilder2.length() - 1, spannableStringBuilder2.length(), 0);
-        wbVar2.setText(spannableStringBuilder2);
-        wbVar2.setOnClickListener(new ve4(this, (byte) 3));
-        wbVar2.setAlpha(0.0f);
-        wbVar2.setVisibility(8);
-        xe4Var.addView(wbVar2, que.e(-1, -1, 5));
-        TextView textView = new TextView(activity);
-        this.n = textView;
-        textView.setGravity(17);
-        nrb.X(textView, i4, null);
-        textView.setBackground(pqb.Y(822083583, 8, 8));
-        textView.setTypeface(gl.o());
-        textView.setTextSize(14.0f);
-        textView.setText("Generate Invite Link");
-        textView.setOnClickListener(new x00(this, (byte) 6));
-        textView.setAlpha(1.0f);
-        textView.setVisibility(0);
-        xe4Var.addView(textView, que.c(-1.0f, -1));
+    public static void a(FrameLayout frameLayout, FrameLayout frameLayout2, float[] fArr) {
+        float f = 0.0f;
+        float f2 = 0.0f;
+        FrameLayout frameLayout3 = frameLayout;
+        while (frameLayout3 != frameLayout2) {
+            float y = frameLayout3.getY() + f;
+            f2 += frameLayout3.getX();
+            if (frameLayout3 instanceof ScrollView) {
+                y -= frameLayout3.getScrollY();
+            }
+            f = y;
+            if (!(frameLayout3.getParent() instanceof View)) {
+                break;
+            }
+            ?? r3 = (View) frameLayout3.getParent();
+            boolean z = r3 instanceof ViewGroup;
+            frameLayout3 = r3;
+            if (!z) {
+                return;
+            }
+        }
+        fArr[0] = f2 - frameLayout2.getPaddingLeft();
+        fArr[1] = f - frameLayout2.getPaddingTop();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(127.0f), 1073741824));
     }
 }

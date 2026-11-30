@@ -1,36 +1,42 @@
 package defpackage;
+public final class k96 extends y1 {
+    public final i96 a;
+    public boolean b;
+    public int c;
 
-import java.io.Serializable;
-import java.util.AbstractSequentialList;
-import java.util.List;
-import java.util.ListIterator;
-public final class k96 extends AbstractSequentialList implements Serializable {
-    public final List a;
-    public final bt4 b;
-
-    public k96(List list, bt4 bt4Var) {
-        list.getClass();
-        this.a = list;
-        this.b = bt4Var;
+    public k96(i96 i96Var) {
+        this.a = i96Var;
     }
 
     @Override
-    public final boolean isEmpty() {
-        return this.a.isEmpty();
+    public final boolean b(hk0 hk0Var) {
+        if (!(hk0Var instanceof p96)) {
+            return false;
+        }
+        if (this.b && this.c == 1) {
+            this.b = false;
+        }
+        return true;
     }
 
     @Override
-    public final ListIterator listIterator(int i) {
-        return new i96(this, this.a.listIterator(i), (byte) 1);
+    public final hk0 e() {
+        return this.a;
     }
 
     @Override
-    public final void removeRange(int i, int i2) {
-        this.a.subList(i, i2).clear();
+    public final boolean f() {
+        return true;
     }
 
     @Override
-    public final int size() {
-        return this.a.size();
+    public final al2 h(zp3 zp3Var) {
+        if (zp3Var.h) {
+            this.b = true;
+            this.c = 0;
+        } else if (this.b) {
+            this.c++;
+        }
+        return al2.a(zp3Var.b);
     }
 }

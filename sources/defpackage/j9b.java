@@ -1,38 +1,21 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class j9b extends m88 {
-    public final k9b P3;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class j9b implements RequestDelegate {
+    public final long a;
+    public final b26 b;
+    public final z9b c;
 
-    public j9b(k9b k9bVar, Context context, cfb cfbVar, k88 k88Var, g63 g63Var) {
-        super(context, cfbVar, k88Var, g63Var);
-        this.P3 = k9bVar;
+    public j9b(z9b z9bVar, long j, b26 b26Var) {
+        this.c = z9bVar;
+        this.a = j;
+        this.b = b26Var;
     }
 
     @Override
-    public final boolean C0() {
-        if (getParent() != null && ((Integer) ((View) getParent()).getTag()).intValue() == this.P3.f.getCurrentItem()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void invalidate() {
-        if (rj5.c) {
-            rj5.b.add(this);
-        } else {
-            super.invalidate();
-        }
-    }
-
-    @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (rj5.c) {
-            rj5.b.add(this);
-        } else {
-            super.invalidate(i, i2, i3, i4);
-        }
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        hl.d3(new n49(this, tLObject, this.a, this.b, (byte) 11));
     }
 }

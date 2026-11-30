@@ -3,19 +3,19 @@ package defpackage;
 import android.view.View;
 import java.util.ArrayList;
 import java.util.Arrays;
-public final class or extends l99 implements ap7 {
+public final class or extends ra9 implements hq7 {
     public ArrayList f3;
-    public a66 g3;
+    public e76 g3;
     public int h3;
 
     public final void C1() {
         ArrayList arrayList = this.f3;
         arrayList.clear();
-        arrayList.addAll(Arrays.asList(i36.values()));
-        if (ce7.s1(this.h3).M3()) {
+        arrayList.addAll(Arrays.asList(l46.values()));
+        if (ef7.s1(this.h3).M3()) {
             int i = 0;
             while (i < arrayList.size()) {
-                if (((i36) arrayList.get(i)).e) {
+                if (((l46) arrayList.get(i)).e) {
                     arrayList.remove(i);
                     i--;
                 }
@@ -25,8 +25,8 @@ public final class or extends l99 implements ap7 {
         getAdapter().f();
         c0();
         for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            if (bue.a((i36) arrayList.get(i2))) {
-                this.g3.g1(i2, gl.M(16.0f));
+            if (kwe.a((l46) arrayList.get(i2))) {
+                this.g3.g1(i2, hl.M(16.0f));
                 return;
             }
         }
@@ -34,7 +34,7 @@ public final class or extends l99 implements ap7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ep7.k5) {
+        if (i == lq7.k5) {
             C1();
         }
     }
@@ -42,13 +42,13 @@ public final class or extends l99 implements ap7 {
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        ep7.e().b(this, ep7.k5);
+        lq7.e().b(this, lq7.k5);
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        ep7.e().n(this, ep7.k5);
+        lq7.e().n(this, lq7.k5);
     }
 
     @Override

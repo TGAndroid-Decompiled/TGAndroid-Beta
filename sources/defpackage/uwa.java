@@ -1,40 +1,38 @@
 package defpackage;
 
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_stars;
-public final class uwa extends rwa {
-    public final boolean c;
-    public final ImageReceiver d;
+public final class uwa implements View.OnClickListener {
+    public final byte a;
+    public final sya b;
 
-    public uwa(View view, TL_stars.starGiftAttributeModel stargiftattributemodel) {
-        this.a = stargiftattributemodel.name;
-        this.b = stargiftattributemodel.getRarityPermille();
-        this.c = true;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.d = imageReceiver;
-        b2b.d1(imageReceiver, stargiftattributemodel.document, 160);
+    public uwa(sya syaVar, byte b) {
+        this.a = b;
+        this.b = syaVar;
     }
 
     @Override
-    public final void a() {
-        if (this.c) {
-            this.d.K();
+    public final void onClick(View view) {
+        byte b = this.a;
+        sya syaVar = this.b;
+        switch (b) {
+            case 0:
+                syaVar.e2();
+                return;
+            case 1:
+                syaVar.onBackPressed();
+                return;
+            case 2:
+                syaVar.U1(false);
+                return;
+            case 3:
+                syaVar.g2();
+                return;
+            case 4:
+                syaVar.onBackPressed();
+                return;
+            default:
+                syaVar.Y1();
+                return;
         }
-    }
-
-    @Override
-    public final boolean b() {
-        if (this.d.y() != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public uwa(de0 de0Var, TL_stars.starGiftAttributeModel stargiftattributemodel) {
-        this.a = stargiftattributemodel.name;
-        this.b = stargiftattributemodel.getRarityPermille();
-        this.c = false;
-        this.d = de0Var.getImageReceiver();
     }
 }

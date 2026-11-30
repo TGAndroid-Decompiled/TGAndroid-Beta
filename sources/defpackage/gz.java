@@ -4,14 +4,14 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Path;
 import android.view.View;
-public final class gz extends gxa {
+public final class gz extends oya {
     Path H0;
     public final float[] I0;
     public final short J0;
     public final lz K0;
 
-    public gz(lz lzVar, Context context, kqb kqbVar, c1 c1Var, x00 x00Var, x00 x00Var2, x00 x00Var3, x00 x00Var4, x00 x00Var5, x00 x00Var6, int i) {
-        super(context, kqbVar, c1Var, x00Var, null, x00Var2, x00Var3, x00Var4, x00Var5, x00Var6);
+    public gz(lz lzVar, Context context, trb trbVar, c1 c1Var, x00 x00Var, x00 x00Var2, x00 x00Var3, x00 x00Var4, x00 x00Var5, x00 x00Var6, int i) {
+        super(context, trbVar, c1Var, x00Var, null, x00Var2, x00Var3, x00Var4, x00Var5, x00Var6);
         this.K0 = lzVar;
         this.J0 = i;
         this.H0 = new Path();
@@ -36,12 +36,12 @@ public final class gz extends gxa {
 
     @Override
     public final int getFinalHeight() {
-        return gl.M(this.J0);
+        return hl.M(this.J0);
     }
 
     @Override
     public final float getRealHeight() {
-        return gl.M(this.J0);
+        return hl.M(this.J0);
     }
 
     @Override
@@ -61,7 +61,7 @@ public final class gz extends gxa {
     @Override
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
-        float M = gl.M(12.0f);
+        float M = hl.M(12.0f);
         float[] fArr = this.I0;
         fArr[3] = M;
         fArr[2] = M;

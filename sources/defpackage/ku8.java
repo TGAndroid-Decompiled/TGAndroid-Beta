@@ -1,56 +1,25 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-public final class ku8 {
-    public final String a;
-    public final Runnable b;
-    public final String c;
-    public final String[] d;
-    public final int e;
-    public final short f;
-    public int g;
-    public String h;
+import org.telegram.ui.ProfileActivity;
+public final class ku8 extends gg8 {
+    public final ProfileActivity a;
 
-    public ku8(int i, String str, String str2, String str3, String str4, int i2, Runnable runnable) {
-        this.f = i;
-        this.a = str;
-        this.c = str2;
-        this.b = runnable;
-        this.e = i2;
-        if (str3 != null) {
-            if (str4 != null) {
-                this.d = new String[]{str3, str4};
-            } else {
-                this.d = new String[]{str3};
-            }
-        }
+    public ku8(ProfileActivity profileActivity) {
+        this.a = profileActivity;
     }
 
-    public final boolean equals(Object obj) {
-        if ((obj instanceof ku8) && this.f == ((ku8) obj).f) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void F() {
+        this.a.f0.getImageReceiver().v0(true, true);
     }
 
-    public final String toString() {
-        SerializedData serializedData = new SerializedData();
-        serializedData.writeInt32(this.g);
-        serializedData.writeInt32(1);
-        serializedData.writeInt32(this.f);
-        return Utilities.f(serializedData.toByteArray());
+    @Override
+    public final defpackage.ng8 M(defpackage.a77 r11, org.telegram.tgnet.TLRPC.FileLocation r12, int r13, boolean r14, boolean r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ku8.M(a77, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):ng8");
     }
 
-    public ku8(int i, String str, String str2, int i2, Runnable runnable) {
-        this(i, str, null, str2, null, i2, runnable);
-    }
-
-    public ku8(int i, String str, String str2, String str3, int i2, Runnable runnable) {
-        this(i, str, str2, str3, null, i2, runnable);
-    }
-
-    public ku8(int i, String str, int i2, Runnable runnable) {
-        this(i, str, null, null, null, i2, runnable);
+    @Override
+    public final void g(String str, String str2, boolean z) {
+        this.a.r0.p(str, str2, z);
     }
 }

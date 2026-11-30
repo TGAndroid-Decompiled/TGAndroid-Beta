@@ -71,7 +71,7 @@ public final class jz0 implements Runnable {
                                         }
                                         return;
                                     }
-                                    StringBuilder o = km8.o(j, "resync at video ", " ch ");
+                                    StringBuilder o = tn8.o(j, "resync at video ", " ch ");
                                     o.append(wz0Var.b);
                                     nz0Var.c(o.toString());
                                     yz0Var.z(pz0Var.d);
@@ -103,10 +103,10 @@ public final class jz0 implements Runnable {
                 String lowerCase = ((String) obj3).trim().toLowerCase();
                 if (lowerCase.length() == 0) {
                     c32Var.h = -1;
-                    gl.d3(new kq6(c32Var, c32Var.h, new ArrayList(), new ArrayList(), (byte) 14));
+                    hl.d3(new nr6(c32Var, c32Var.h, new ArrayList(), new ArrayList(), (byte) 14));
                     return;
                 }
-                String S0 = sc6.D0().S0(lowerCase, true, false);
+                String S0 = xd6.D0().S0(lowerCase, true, false);
                 S0 = (lowerCase.equals(S0) || S0.length() == 0) ? null : null;
                 if (S0 != null) {
                     i = 1;
@@ -124,16 +124,16 @@ public final class jz0 implements Runnable {
                 LongSparseIntArray longSparseIntArray = new LongSparseIntArray();
                 int i8 = 0;
                 while (i8 < arrayList.size()) {
-                    rv2 rv2Var = (rv2) arrayList.get(i8);
+                    tv2 tv2Var = (tv2) arrayList.get(i8);
                     c32 c32Var2 = c32Var;
-                    String lowerCase2 = uv2.m(r7, rv2Var.i, rv2Var.j).toLowerCase();
+                    String lowerCase2 = wv2.m(r7, tv2Var.i, tv2Var.j).toLowerCase();
                     ArrayList arrayList5 = arrayList;
-                    String S02 = sc6.D0().S0(lowerCase2, true, r7);
-                    TLRPC.User user = rv2Var.m;
+                    String S02 = xd6.D0().S0(lowerCase2, true, r7);
+                    TLRPC.User user = tv2Var.m;
                     String[] strArr2 = strArr;
                     if (user != null) {
-                        String lowerCase3 = uv2.m(r7, user.first_name, user.last_name).toLowerCase();
-                        str2 = sc6.D0().S0(lowerCase2, true, r7);
+                        String lowerCase3 = wv2.m(r7, user.first_name, user.last_name).toLowerCase();
+                        str2 = xd6.D0().S0(lowerCase2, true, r7);
                         str = lowerCase3;
                     } else {
                         str = null;
@@ -147,37 +147,37 @@ public final class jz0 implements Runnable {
                     while (i9 < i7) {
                         int i10 = i9;
                         String str5 = strArr2[i10];
-                        if ((str != null && (str.startsWith(str5) || ck9.t(" ", str5, str))) || (str2 != null && (str2.startsWith(str5) || ck9.t(" ", str5, str2)))) {
+                        if ((str != null && (str.startsWith(str5) || jl9.s(" ", str5, str))) || (str2 != null && (str2.startsWith(str5) || jl9.s(" ", str5, str2)))) {
                             str3 = str;
                             c = 1;
                         } else {
                             str3 = str;
-                            TLRPC.User user2 = rv2Var.m;
-                            if (user2 != null && (p = cec.p(user2)) != null && p.startsWith(str5)) {
+                            TLRPC.User user2 = tv2Var.m;
+                            if (user2 != null && (p = jfc.p(user2)) != null && p.startsWith(str5)) {
                                 c = 2;
-                            } else if (!lowerCase2.startsWith(str5) && !ck9.t(" ", str5, lowerCase2) && (S02 == null || (!S02.startsWith(str5) && !ck9.t(" ", str5, S02)))) {
+                            } else if (!lowerCase2.startsWith(str5) && !jl9.s(" ", str5, lowerCase2) && (S02 == null || (!S02.startsWith(str5) && !jl9.s(" ", str5, S02)))) {
                                 c = c2;
                             } else {
                                 c = 3;
                             }
                         }
                         String str6 = lowerCase2;
-                        if (c != 0 && (!rv2Var.e.isEmpty() || !rv2Var.g.isEmpty())) {
+                        if (c != 0 && (!tv2Var.e.isEmpty() || !tv2Var.g.isEmpty())) {
                             if (c == 3) {
-                                arrayList4.add(gl.s0(rv2Var.i, rv2Var.j, str5));
+                                arrayList4.add(hl.s0(tv2Var.i, tv2Var.j, str5));
                             } else {
-                                TLRPC.User user3 = rv2Var.m;
+                                TLRPC.User user3 = tv2Var.m;
                                 if (c == 1) {
-                                    arrayList4.add(gl.s0(user3.first_name, user3.last_name, str5));
+                                    arrayList4.add(hl.s0(user3.first_name, user3.last_name, str5));
                                 } else {
-                                    arrayList4.add(gl.s0("@" + cec.p(user3), null, "@" + str5));
+                                    arrayList4.add(hl.s0("@" + jfc.p(user3), null, "@" + str5));
                                 }
                             }
-                            TLRPC.User user4 = rv2Var.m;
+                            TLRPC.User user4 = tv2Var.m;
                             if (user4 != null) {
                                 longSparseIntArray.put(user4.id, 1);
                             }
-                            arrayList3.add(rv2Var);
+                            arrayList3.add(tv2Var);
                             i8++;
                             c32Var = c32Var2;
                             arrayList = arrayList5;
@@ -202,9 +202,9 @@ public final class jz0 implements Runnable {
                 while (i11 < arrayList2.size()) {
                     TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) arrayList2.get(i11);
                     if (longSparseIntArray.indexOfKey(tL_contact.user_id) < 0) {
-                        TLRPC.User X1 = ce7.s1(i4).X1(Long.valueOf(tL_contact.user_id));
-                        String lowerCase4 = uv2.m(0, X1.first_name, X1.last_name).toLowerCase();
-                        String S03 = sc6.D0().S0(lowerCase4, true, false);
+                        TLRPC.User X1 = ef7.s1(i4).X1(Long.valueOf(tL_contact.user_id));
+                        String lowerCase4 = wv2.m(0, X1.first_name, X1.last_name).toLowerCase();
+                        String S03 = xd6.D0().S0(lowerCase4, true, false);
                         if (lowerCase4.equals(S03)) {
                             S03 = null;
                         }
@@ -212,9 +212,9 @@ public final class jz0 implements Runnable {
                         char c3 = 0;
                         while (i12 < i7) {
                             String str7 = strArr3[i12];
-                            if (!lowerCase4.startsWith(str7) && !ck9.t(" ", str7, lowerCase4) && (S03 == null || (!S03.startsWith(str7) && !ck9.t(" ", str7, S03)))) {
+                            if (!lowerCase4.startsWith(str7) && !jl9.s(" ", str7, lowerCase4) && (S03 == null || (!S03.startsWith(str7) && !jl9.s(" ", str7, S03)))) {
                                 i2 = i11;
-                                String p2 = cec.p(X1);
+                                String p2 = jfc.p(X1);
                                 if (p2 != null && p2.startsWith(str7)) {
                                     c3 = 2;
                                 }
@@ -224,9 +224,9 @@ public final class jz0 implements Runnable {
                             }
                             if (c3 != 0 && X1.phone != null) {
                                 if (c3 == 1) {
-                                    arrayList4.add(gl.s0(X1.first_name, X1.last_name, str7));
+                                    arrayList4.add(hl.s0(X1.first_name, X1.last_name, str7));
                                 } else {
-                                    arrayList4.add(gl.s0("@" + cec.p(X1), null, "@" + str7));
+                                    arrayList4.add(hl.s0("@" + jfc.p(X1), null, "@" + str7));
                                 }
                                 arrayList3.add(X1);
                                 i11 = i2 + 1;
@@ -239,21 +239,21 @@ public final class jz0 implements Runnable {
                     i2 = i11;
                     i11 = i2 + 1;
                 }
-                gl.d3(new kq6(c32Var3, this.c, arrayList3, arrayList4, (byte) 14));
+                hl.d3(new nr6(c32Var3, this.c, arrayList3, arrayList4, (byte) 14));
                 return;
             case 2:
-                hu7 hu7Var = (hu7) obj;
-                qu7.e(this.b, this.c, hu7Var.j(), new du7(hu7Var, (byte) 3), (kqb) obj2, (Context) obj4, (TLRPC.TL_messageActionStarGiftOnchainOffer) obj3);
+                pv7 pv7Var = (pv7) obj;
+                yv7.e(this.b, this.c, pv7Var.j(), new lv7(pv7Var, (byte) 3), (trb) obj2, (Context) obj4, (TLRPC.TL_messageActionStarGiftOnchainOffer) obj3);
                 return;
             default:
-                mi9 mi9Var = (mi9) obj3;
-                qob qobVar = (qob) obj2;
-                rh9 rh9Var = (rh9) obj;
-                sh9 sh9Var = (sh9) ((rn4) obj4).c;
-                if (mi9Var.length() >= i4 && mi9Var.getSelectionStart() != mi9Var.getSelectionEnd() && qobVar.i0(rh9Var.S0(), 0, i3, i4)) {
-                    sh9Var.d = true;
-                    mi9Var.setSelection(i4);
-                    sh9Var.d = false;
+                tj9 tj9Var = (tj9) obj3;
+                ypb ypbVar = (ypb) obj2;
+                yi9 yi9Var = (yi9) obj;
+                zi9 zi9Var = (zi9) ((wn4) obj4).c;
+                if (tj9Var.length() >= i4 && tj9Var.getSelectionStart() != tj9Var.getSelectionEnd() && ypbVar.i0(yi9Var.S0(), 0, i3, i4)) {
+                    zi9Var.d = true;
+                    tj9Var.setSelection(i4);
+                    zi9Var.d = false;
                     return;
                 }
                 return;
@@ -269,21 +269,21 @@ public final class jz0 implements Runnable {
         this.c = i2;
     }
 
-    public jz0(rn4 rn4Var, mi9 mi9Var, int i, qob qobVar, rh9 rh9Var, int i2) {
-        this.d = rn4Var;
-        this.e = mi9Var;
+    public jz0(wn4 wn4Var, tj9 tj9Var, int i, ypb ypbVar, yi9 yi9Var, int i2) {
+        this.d = wn4Var;
+        this.e = tj9Var;
         this.b = i;
-        this.f = qobVar;
-        this.h = rh9Var;
+        this.f = ypbVar;
+        this.h = yi9Var;
         this.c = i2;
     }
 
-    public jz0(Context context, int i, int i2, TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer, kqb kqbVar, hu7 hu7Var) {
+    public jz0(Context context, int i, int i2, TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer, trb trbVar, pv7 pv7Var) {
         this.d = context;
         this.b = i;
         this.c = i2;
         this.e = tL_messageActionStarGiftOnchainOffer;
-        this.f = kqbVar;
-        this.h = hu7Var;
+        this.f = trbVar;
+        this.h = pv7Var;
     }
 }

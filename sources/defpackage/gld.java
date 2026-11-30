@@ -1,47 +1,65 @@
 package defpackage;
 
-import org.xmlpull.v1.XmlPullParser;
-public abstract class gld {
-    public static final String[] a = {"Camera:MotionPhoto", "GCamera:MotionPhoto", "Camera:MicroVideo", "GCamera:MicroVideo"};
-    public static final String[] b = {"Camera:MotionPhotoPresentationTimestampUs", "GCamera:MotionPhotoPresentationTimestampUs", "Camera:MicroVideoPresentationTimestampUs", "GCamera:MicroVideoPresentationTimestampUs"};
-    public static final String[] c = {"Camera:MicroVideoOffset", "GCamera:MicroVideoOffset"};
+import android.os.Parcel;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class gld implements hd9 {
+    public final byte a = 1;
+    public final god b;
+    public final String c;
+    public final kd9 d;
 
-    public static defpackage.hh2 a(java.lang.String r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gld.a(java.lang.String):hh2");
+    public gld(god godVar, kd9 kd9Var, String str) {
+        this.b = godVar;
+        this.d = kd9Var;
+        this.c = str;
     }
 
-    public static rb9 b(XmlPullParser xmlPullParser, String str, String str2) {
-        long j;
-        lp5 p = op5.p();
-        String concat = str.concat(":Item");
-        String concat2 = str.concat(":Directory");
-        do {
-            xmlPullParser.next();
-            if (f6f.c(xmlPullParser, concat)) {
-                String concat3 = str2.concat(":Mime");
-                String concat4 = str2.concat(":Semantic");
-                String concat5 = str2.concat(":Length");
-                String concat6 = str2.concat(":Padding");
-                String a2 = f6f.a(xmlPullParser, concat3);
-                String a3 = f6f.a(xmlPullParser, concat4);
-                String a4 = f6f.a(xmlPullParser, concat5);
-                String a5 = f6f.a(xmlPullParser, concat6);
-                if (a2 != null && a3 != null) {
-                    long j2 = 0;
-                    if (a4 != null) {
-                        j = Long.parseLong(a4);
-                    } else {
-                        j = 0;
-                    }
-                    if (a5 != null) {
-                        j2 = Long.parseLong(a5);
-                    }
-                    p.c(new ui7(a2, a3, j, j2));
-                } else {
-                    return rb9.e;
+    @Override
+    public final void accept(Object obj, Object obj2) {
+        byte b = this.a;
+        boolean z = false;
+        kd9 kd9Var = this.d;
+        String str = this.c;
+        god godVar = this.b;
+        qqf qqfVar = (qqf) obj;
+        TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
+        switch (b) {
+            case 0:
+                if (godVar.G != 1) {
+                    z = true;
                 }
-            }
-        } while (!f6f.b(xmlPullParser, concat2));
-        return p.f();
+                r0f.j("Not active connection", z);
+                if (kd9Var != null) {
+                    fgd fgdVar = (fgd) qqfVar.k();
+                    Parcel R = fgdVar.R();
+                    R.writeString(str);
+                    fgdVar.W(R, 12);
+                }
+                taskCompletionSource.setResult(null);
+                return;
+            default:
+                if (godVar.G != 1) {
+                    z = true;
+                }
+                r0f.j("Not active connection", z);
+                fgd fgdVar2 = (fgd) qqfVar.k();
+                Parcel R2 = fgdVar2.R();
+                R2.writeString(str);
+                fgdVar2.W(R2, 12);
+                if (kd9Var != null) {
+                    fgd fgdVar3 = (fgd) qqfVar.k();
+                    Parcel R3 = fgdVar3.R();
+                    R3.writeString(str);
+                    fgdVar3.W(R3, 11);
+                }
+                taskCompletionSource.setResult(null);
+                return;
+        }
+    }
+
+    public gld(god godVar, String str, kd9 kd9Var) {
+        this.b = godVar;
+        this.c = str;
+        this.d = kd9Var;
     }
 }

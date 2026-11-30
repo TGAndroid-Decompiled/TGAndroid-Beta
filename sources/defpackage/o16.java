@@ -1,33 +1,28 @@
 package defpackage;
 
-import org.telegram.ui.LaunchActivity;
-public final class o16 implements gfc {
+import org.telegram.ui.LanguageSelectActivity;
+public final class o16 implements Runnable {
     public final byte a;
-    public final c7a b;
+    public final LanguageSelectActivity b;
 
-    public o16(c7a c7aVar, byte b) {
+    public o16(LanguageSelectActivity languageSelectActivity, byte b) {
         this.a = b;
-        this.b = c7aVar;
+        this.b = languageSelectActivity;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        c7a c7aVar = this.b;
-        String str = (String) obj;
+        LanguageSelectActivity languageSelectActivity = this.b;
         switch (b) {
             case 0:
-                String str2 = LaunchActivity.C1;
-                if (c7aVar != null && "paid".equals(str)) {
-                    c7aVar.run();
-                    return;
-                }
+                languageSelectActivity.k0();
+                return;
+            case 1:
+                languageSelectActivity.a.f();
                 return;
             default:
-                if (c7aVar != null && "paid".equals(str)) {
-                    c7aVar.run();
-                    return;
-                }
+                languageSelectActivity.g0();
                 return;
         }
     }

@@ -1,15 +1,69 @@
 package defpackage;
 
-import android.media.MediaCodec;
-import java.nio.ByteBuffer;
-public final class jq9 {
-    public final boolean a;
-    public final ByteBuffer b;
-    public final MediaCodec.BufferInfo c;
+import java.util.Iterator;
+public final class jq9 implements Iterator {
+    public byte a;
+    public Object b;
+    public int c;
+    public int d;
+    public final kq9 e;
 
-    public jq9(boolean z, ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        this.a = z;
-        this.b = byteBuffer;
-        this.c = bufferInfo;
+    public jq9(kq9 kq9Var) {
+        this.e = kq9Var;
+        this.c = kq9Var.d;
+        this.d = kq9Var.c;
+    }
+
+    public final boolean a() {
+        this.a = (byte) 3;
+        int i = this.c;
+        if (i == 0) {
+            this.a = (byte) 2;
+            return false;
+        }
+        kq9 kq9Var = this.e;
+        Object[] objArr = kq9Var.a;
+        int i2 = this.d;
+        this.b = objArr[i2];
+        this.a = (byte) 1;
+        this.d = (i2 + 1) % kq9Var.b;
+        this.c = i - 1;
+        return true;
+    }
+
+    @Override
+    public final boolean hasNext() {
+        byte b = this.a;
+        if (b != 0) {
+            if (b == 1) {
+                return true;
+            }
+            if (b == 2) {
+                return false;
+            }
+            wd6.i("hasNext called when the iterator is in the FAILED state.");
+            return false;
+        }
+        return a();
+    }
+
+    @Override
+    public final Object next() {
+        byte b = this.a;
+        if (b == 1) {
+            this.a = (byte) 0;
+            return this.b;
+        } else if (b != 2 && a()) {
+            this.a = (byte) 0;
+            return this.b;
+        } else {
+            d85.m();
+            return null;
+        }
+    }
+
+    @Override
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

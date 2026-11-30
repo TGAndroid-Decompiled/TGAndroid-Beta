@@ -3,21 +3,21 @@ package defpackage;
 import android.view.KeyEvent;
 import android.widget.FrameLayout;
 import androidx.recyclerview.widget.RecyclerView;
-public final class ar0 extends r65 {
+public final class ar0 extends u75 {
     public final byte Q;
     public final KeyEvent.Callback R;
 
-    public ar0(i7b i7bVar) {
+    public ar0(p8b p8bVar) {
         super(5);
         this.Q = (byte) 4;
-        this.R = i7bVar;
+        this.R = p8bVar;
     }
 
     @Override
     public final boolean X0() {
         switch (this.Q) {
             case 4:
-                if (((i7b) this.R).Q1 != null && sc6.a0) {
+                if (((p8b) this.R).Q1 != null && xd6.a0) {
                     return true;
                 }
                 return false;
@@ -27,38 +27,38 @@ public final class ar0 extends r65 {
     }
 
     @Override
-    public final void a0(wh2 wh2Var, ka9 ka9Var) {
+    public final void a0(xh2 xh2Var, rb9 rb9Var) {
         switch (this.Q) {
             case 3:
-                super.a0(wh2Var, ka9Var);
-                tu4 tu4Var = (tu4) this.R;
-                if (tu4Var.V) {
-                    tu4Var.V = false;
-                    tu4Var.a();
+                super.a0(xh2Var, rb9Var);
+                cv4 cv4Var = (cv4) this.R;
+                if (cv4Var.V) {
+                    cv4Var.V = false;
+                    cv4Var.a();
                     return;
                 }
                 return;
             default:
-                super.a0(wh2Var, ka9Var);
+                super.a0(xh2Var, rb9Var);
                 return;
         }
     }
 
     @Override
-    public final int n0(int i, wh2 wh2Var, ka9 ka9Var) {
+    public final int n0(int i, xh2 xh2Var, rb9 rb9Var) {
         switch (this.Q) {
             case 0:
                 if (((gr0) this.R).b) {
                     i = 0;
                 }
-                return super.n0(i, wh2Var, ka9Var);
+                return super.n0(i, xh2Var, rb9Var);
             default:
-                return super.n0(i, wh2Var, ka9Var);
+                return super.n0(i, xh2Var, rb9Var);
         }
     }
 
     @Override
-    public final void u0(RecyclerView recyclerView, ka9 ka9Var, int i) {
+    public final void u0(RecyclerView recyclerView, rb9 rb9Var, int i) {
         switch (this.Q) {
             case 1:
                 p22 p22Var = new p22(this, recyclerView.getContext());
@@ -71,7 +71,7 @@ public final class ar0 extends r65 {
                 v0(u52Var);
                 return;
             default:
-                super.u0(recyclerView, ka9Var, i);
+                super.u0(recyclerView, rb9Var, i);
                 return;
         }
     }

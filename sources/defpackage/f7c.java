@@ -1,24 +1,18 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stories;
-public final class f7c implements g06, f06 {
-    public final r7c a;
-    public final TL_stories.StoryItem b;
-    public final p7c c;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
+public final class f7c extends p7c {
+    public final Runnable T1;
 
-    public f7c(r7c r7cVar, TL_stories.StoryItem storyItem, p7c p7cVar) {
-        this.a = r7cVar;
-        this.b = storyItem;
-        this.c = p7cVar;
+    public f7c(Activity activity, String str, String str2, CharSequence charSequence, TLRPC.InputPeer inputPeer, int i, boolean z, Runnable runnable) {
+        super(activity, str, str2, charSequence, inputPeer, i, z, null);
+        this.T1 = runnable;
     }
 
     @Override
-    public final void a(String str) {
-        gl.d3(new uua((Object) this.a, (Object) this.b, (Object) str, (Object) this.c, (byte) 18));
-    }
-
-    @Override
-    public final void l(Exception exc) {
-        gl.d3(new nvb(this.a, this.b, this.c, (byte) 5));
+    public final void dismiss() {
+        super.dismiss();
+        this.T1.run();
     }
 }

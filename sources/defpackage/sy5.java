@@ -1,103 +1,61 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.View;
-import java.util.WeakHashMap;
-public class sy5 {
-    public final View a;
-    public View b;
-    public final gfc c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public final Rect h = new Rect();
-    public final rk1 i;
-    public final i55 j;
-    public int k;
-    public int l;
+import j$.util.Objects;
+import java.io.IOException;
+import java.util.Iterator;
+import java.util.List;
+public final class sy5 {
+    public final byte a;
+    public final String b;
 
-    public sy5(View view, boolean z, gfc gfcVar) {
-        rk1 rk1Var = new rk1(this, (byte) 4);
-        this.i = rk1Var;
-        i55 i55Var = new i55(this, (byte) 1);
-        this.j = i55Var;
-        this.a = view;
-        this.c = gfcVar;
-        this.b = view;
-        if (view.isAttachedToWindow()) {
-            view.getViewTreeObserver().addOnGlobalLayoutListener(i55Var);
-            view.addOnLayoutChangeListener(rk1Var);
-        }
-        view.addOnAttachStateChangeListener(new ry5(this, z, view));
-    }
-
-    public final void a() {
-        if (this.e) {
-            if (this.l >= gl.M(20.0f) + gl.n) {
-                this.e = false;
-            } else {
+    public sy5(String str, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = str;
                 return;
-            }
-        }
-        gfc gfcVar = this.c;
-        if (gfcVar != null) {
-            gfcVar.a(Integer.valueOf(this.l));
+            default:
+                str.getClass();
+                this.b = str;
+                return;
         }
     }
 
-    public void b(boolean z) {
-        this.d = z;
-        d();
-    }
-
-    public final boolean c() {
-        if (this.l <= gl.M(20.0f) + gl.n && !this.e) {
-            return false;
+    public static CharSequence c(Object obj) {
+        Objects.requireNonNull(obj);
+        if (obj instanceof CharSequence) {
+            return (CharSequence) obj;
         }
-        return true;
+        return obj.toString();
     }
 
-    public final void d() {
-        int height;
-        if (!this.d) {
-            boolean z = this.f;
-            boolean z2 = false;
-            View view = this.a;
-            if (z) {
-                View view2 = this.b;
-                if (view2 != null) {
-                    view = view2;
+    public final void a(StringBuilder sb, Iterator it) {
+        try {
+            if (it.hasNext()) {
+                sb.append(c(it.next()));
+                while (it.hasNext()) {
+                    sb.append((CharSequence) this.b);
+                    sb.append(c(it.next()));
                 }
-                WeakHashMap weakHashMap = zjc.a;
-                i5d a = sjc.a(view);
-                if (a != null) {
-                    height = a.a.f(8).d;
-                } else {
-                    height = 0;
-                }
-                this.l = height;
-            } else {
-                Rect rect = this.h;
-                view.getWindowVisibleDisplayFrame(rect);
-                View view3 = this.b;
-                if (view3 != null) {
-                    view = view3;
-                }
-                height = view.getHeight() - rect.bottom;
-                this.l = height;
             }
-            if (this.g) {
-                height = Math.max(0, height - gl.n);
-                this.l = height;
-            }
-            if (this.k != height) {
-                z2 = true;
-            }
-            this.k = height;
-            if (z2) {
-                a();
-            }
+        } catch (IOException e) {
+            j17.c(e);
+        }
+    }
+
+    public final String b(List list) {
+        Iterator it = list.iterator();
+        StringBuilder sb = new StringBuilder();
+        a(sb, it);
+        return sb.toString();
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return "<" + this.b + '>';
+            default:
+                return super.toString();
         }
     }
 }

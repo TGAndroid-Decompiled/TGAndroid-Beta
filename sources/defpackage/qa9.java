@@ -1,12 +1,10 @@
 package defpackage;
-
-import android.view.View;
-public interface qa9 {
-    void n0(View view, boolean z);
-
-    void r(boolean z);
-
-    boolean s0(int i);
-
-    boolean w(int i);
+public abstract class qa9 extends xa9 {
+    public boolean D(ub9 ub9Var) {
+        int i = ub9Var.f;
+        if (i != 0 && i != 2) {
+            return false;
+        }
+        return true;
+    }
 }

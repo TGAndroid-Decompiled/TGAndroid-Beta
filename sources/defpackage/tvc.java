@@ -1,1089 +1,47 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.DashPathEffect;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
 import android.graphics.RectF;
-import android.graphics.Region;
-import android.graphics.Shader;
 import android.os.SystemClock;
-import android.text.Layout;
-import android.text.TextUtils;
-import android.view.VelocityTracker;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.animation.OvershootInterpolator;
-import j$.util.Comparator$CC;
-import j$.util.List;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.LinkedHashMap;
-import java.util.Locale;
-import java.util.Random;
-import java.util.Set;
-import org.json.JSONObject;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
+import android.view.animation.LinearInterpolator;
+import android.view.animation.PathInterpolator;
 import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Wallet.c;
-public final class tvc extends View {
-    public static final int J1 = 0;
-    public float A0;
-    public final gs1 A1;
-    public float B0;
-    public final jvc B1;
-    public float C0;
-    public final jvc C1;
-    public float D0;
-    public long D1;
-    public final Paint E;
-    public float E0;
-    public boolean E1;
-    public final RectF F;
-    public float F0;
-    public final ovc F1;
-    public final Paint G;
-    public float G0;
-    public final RectF G1;
-    public final Paint H;
-    public float H0;
-    public final Paint H1;
-    public final RectF I;
-    public float I0;
-    public final Rect I1;
-    private final Path J;
-    public float J0;
-    public final float[] K;
-    public float K0;
-    public final int[] L;
-    public byte L0;
-    public final nvc M;
-    public boolean M0;
-    public final mvc N;
-    public long N0;
-    public final rvc O;
-    public long O0;
-    public final rvc P;
-    public VelocityTracker P0;
-    public final rvc Q;
-    public String Q0;
-    public final rvc R;
-    public String R0;
-    public final rvc S;
-    public long S0;
-    public final ArrayList T;
-    public svc T0;
-    private final Path U;
-    public svc U0;
-    public final Paint V;
-    public float V0;
-    public final LinearGradient W;
-    public float W0;
-    public float X0;
-    public boolean Y0;
-    public float Z0;
-    public final e a;
-    public final Matrix a0;
-    public float a1;
-    public final boolean b;
-    public float b0;
-    public boolean b1;
-    public final auc c;
-    public float c0;
-    public TL_wallet.card c1;
-    public final z9b d;
-    public final rvc d0;
-    public String d1;
-    public final SharedPreferences e;
-    public final Paint e0;
-    public boolean e1;
-    public final LinkedHashMap f;
-    public final j49 f0;
-    public boolean f1;
-    public boolean g0;
-    public int g1;
-    public final ArrayList h;
-    public svc h0;
-    public final jvc h1;
-    public svc i0;
-    public boolean i1;
-    public boolean j0;
-    public boolean j1;
-    public final Paint k0;
-    public boolean k1;
-    public final Paint l0;
-    public svc l1;
-    public final Paint m0;
-    public hvc m1;
-    public final ArrayList n;
-    public boolean n0;
-    public float[] n1;
-    public boolean o0;
-    public float o1;
-    public boolean p0;
-    public final float[] p1;
-    public boolean q0;
-    public final rvc q1;
-    public final Matrix r;
-    public boolean r0;
-    public final rvc r1;
-    public final Matrix s;
-    public boolean s0;
-    public final Paint s1;
-    public boolean t0;
-    public final Paint t1;
-    public boolean u0;
-    public final Matrix u1;
-    public boolean v0;
-    private final Path v1;
-    public final Matrix w;
-    public int w0;
-    public final RectF w1;
-    public final Matrix x;
-    public float x0;
-    public jh5 x1;
-    public final Paint y;
-    public float y0;
-    public jh5 y1;
-    public float z0;
-    public final bd z1;
+public final class tvc {
+    public final ViewGroup a;
+    public final View b;
+    public final s12 c;
+    public final ewc d;
+    public final cv1 e;
+    public final TL_wallet.walletTransaction f;
+    public final Runnable g;
+    public final qvc h;
+    public final ewc i;
+    public final myc j = new myc();
+    public final PathInterpolator k = new PathInterpolator(0.3f, 0.0f, 0.8f, 0.15f);
+    public final float l;
+    public final AnimatorSet m;
+    public final RectF n;
+    public final RectF o;
+    public fl1 p;
+    public final rvc q;
+    public float r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public boolean v;
+    public final long w;
+    public final pvc x;
 
-    public tvc(e eVar, auc aucVar, z9b z9bVar, TL_wallet.card cardVar) {
-        super(eVar.getContext());
-        SharedPreferences sharedPreferences;
-        this.f = new LinkedHashMap();
-        this.h = new ArrayList();
-        this.n = new ArrayList();
-        this.r = new Matrix();
-        this.s = new Matrix();
-        this.w = new Matrix();
-        this.x = new Matrix();
-        this.y = new Paint(3);
-        this.E = new Paint(3);
-        this.F = new RectF();
-        Paint paint = new Paint(1);
-        this.G = paint;
-        Paint paint2 = new Paint(1);
-        this.H = paint2;
-        this.I = new RectF();
-        this.J = new Path();
-        this.K = new float[450];
-        this.L = new int[225];
-        this.O = new rvc(0.0f, 260.0f, 0.78f);
-        this.P = new rvc(0.0f, 420.0f, 0.72f);
-        this.Q = new rvc(1.0f, 420.0f, 0.38f);
-        this.R = new rvc(0.0f, 170.0f, 0.42f);
-        this.S = new rvc(0.0f, 170.0f, 0.42f);
-        this.T = new ArrayList();
-        this.U = new Path();
-        Paint paint3 = new Paint(1);
-        this.V = paint3;
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, new int[]{16777215, 16777215, 352321535, 16777215, 16777215}, new float[]{0.0f, 0.36f, 0.5f, 0.64f, 1.0f}, Shader.TileMode.CLAMP);
-        this.W = linearGradient;
-        this.a0 = new Matrix();
-        this.d0 = new rvc(0.0f, 120.0f, 1.0f);
-        this.e0 = new Paint(1);
-        this.k0 = new Paint(1);
-        this.l0 = new Paint(1);
-        this.m0 = new Paint(1);
-        this.V0 = 1.0f;
-        this.W0 = 0.5f;
-        this.X0 = 0.5f;
-        this.h1 = new jvc(this, (byte) 1);
-        this.p1 = new float[3];
-        this.q1 = new rvc(0.0f, 260.0f, 1.0f);
-        this.r1 = new rvc(0.0f, 220.0f, 1.0f);
-        Paint paint4 = new Paint(1);
-        this.s1 = paint4;
-        Paint paint5 = new Paint(1);
-        this.t1 = paint5;
-        this.u1 = new Matrix();
-        this.v1 = new Path();
-        this.w1 = new RectF();
-        this.z1 = new bd(this, (byte) 3);
-        this.A1 = new gs1(this, (byte) 9);
-        this.B1 = new jvc(this, (byte) 2);
-        this.C1 = new jvc(this, (byte) 3);
-        this.F1 = new ovc(this);
-        this.G1 = new RectF();
-        Paint paint6 = new Paint(1);
-        this.H1 = paint6;
-        paint6.setColor(-16777216);
-        paint6.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        this.I1 = new Rect();
-        this.a = eVar;
-        boolean z = cardVar != null;
-        this.b = z;
-        j49 j49Var = new j49(2131624355, gl.M(42.0f), gl.M(42.0f), true, null);
-        this.f0 = j49Var;
-        j49Var.M(this);
-        this.c = aucVar;
-        this.d = z9bVar;
-        paint3.setShader(linearGradient);
-        paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP));
-        if (z) {
-            sharedPreferences = null;
-        } else {
-            sharedPreferences = getContext().getSharedPreferences("wallet_card_stickers_" + eVar.getCurrentAccount() + "_" + c.C(eVar.getCurrentAccount()).x(), 0);
-        }
-        this.e = sharedPreferences;
-        this.Q0 = z ? null : sharedPreferences.getString("style", null);
-        this.i1 = (z || ce7.e1().getBoolean("walletcardstickerhint", false)) ? false : true;
-        Paint.Style style = Paint.Style.STROKE;
-        paint4.setStyle(style);
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint4.setStrokeCap(cap);
-        paint4.setStrokeJoin(Paint.Join.ROUND);
-        paint5.setColor(-1);
-        setImportantForAccessibility(2);
-        setTranslationZ(gl.M(24.0f));
-        paint.setStyle(style);
-        paint.setStrokeCap(cap);
-        paint2.setTypeface(gl.o());
-        mvc mvcVar = new mvc(this, getContext());
-        this.N = mvcVar;
-        nvc nvcVar = new nvc(this, getContext());
-        this.M = nvcVar;
-        mvcVar.setTag(utc.o0);
-        aucVar.getFrontFace().addView(mvcVar, 0, que.c(-1.0f, -1));
-        aucVar.getFrontFace().addView(nvcVar, aucVar.getStickerLayerIndex(), que.c(-1.0f, -1));
-        if (z) {
-            nvcVar.addOnLayoutChangeListener(new rk1(this, (byte) 9));
-            d(cardVar);
-            return;
-        }
-        int currentAccount = eVar.getCurrentAccount();
-        ce7 s1 = ce7.s1(currentAccount);
-        long e = pdc.h(currentAccount).e();
-        TLRPC.UserFull Y1 = s1.Y1(e);
-        if (Y1 != null) {
-            this.D1 = SystemClock.elapsedRealtime();
-            TL_wallet.card cardVar2 = Y1.wallet_card;
-            d(cardVar2 == null ? new TL_wallet.card() : cardVar2);
-            return;
-        }
-        s1.f3(s1.X1(Long.valueOf(e)), 0, true, new ak9(this, (byte) 27));
-    }
-
-    public static boolean G(int i, String str) {
-        if (!TextUtils.isEmpty(str)) {
-            int lastIndexOf = str.lastIndexOf(45);
-            Set set = ce7.s1(i).l4.y0.f;
-            if (set != null) {
-                if (lastIndexOf > 0) {
-                    str = str.substring(0, lastIndexOf);
-                }
-                if (set.contains(str)) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public static Path I(svc svcVar) {
-        Bitmap bitmap;
-        int i;
-        int i2;
-        boolean z;
-        int i3;
-        boolean z2;
-        if (svcVar != null && svcVar.F == null && (bitmap = svcVar.u) != null) {
-            Bitmap createScaledBitmap = Bitmap.createScaledBitmap(bitmap, 128, 128, true);
-            int[] iArr = new int[16384];
-            createScaledBitmap.getPixels(iArr, 0, 128, 0, 0, 128, 128);
-            if (createScaledBitmap != svcVar.u) {
-                createScaledBitmap.recycle();
-            }
-            boolean[] zArr = new boolean[16384];
-            int i4 = -1;
-            for (int i5 = 0; i5 < 16384; i5++) {
-                if ((iArr[i5] >>> 24) >= 110) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                zArr[i5] = z2;
-                if (i4 < 0 && z2) {
-                    i4 = i5;
-                }
-            }
-            if (i4 >= 0) {
-                int i6 = 8;
-                int[] iArr2 = {-1, -1, 0, 1, 1, 1, 0, -1};
-                int[] iArr3 = {0, -1, -1, -1, 0, 1, 1, 1};
-                int i7 = i4 % 128;
-                int i8 = i4 / 128;
-                int i9 = i7 - 1;
-                float[] fArr = new float[512];
-                int i10 = i8;
-                int i11 = i10;
-                int i12 = i7;
-                int i13 = 0;
-                int i14 = 0;
-                while (true) {
-                    if (i13 < 20000) {
-                        int i15 = i14 << 1;
-                        i = 0;
-                        if (i15 + 2 > fArr.length) {
-                            fArr = Arrays.copyOf(fArr, fArr.length << 1);
-                        }
-                        fArr[i15] = i12 + 0.5f;
-                        fArr[i15 + 1] = i10 + 0.5f;
-                        i14++;
-                        int i16 = 0;
-                        while (i16 < i6 && (iArr2[i16] != i9 - i12 || iArr3[i16] != i11 - i10)) {
-                            i16++;
-                        }
-                        int i17 = 1;
-                        while (true) {
-                            if (i17 <= i6) {
-                                int i18 = (i16 + i17) % i6;
-                                i2 = i6;
-                                int i19 = i12 + iArr2[i18];
-                                int i20 = i16;
-                                int i21 = i10 + iArr3[i18];
-                                if (i19 >= 0 && i21 >= 0) {
-                                    i3 = i17;
-                                    if (i19 < 128 && i21 < 128 && zArr[(i21 << 7) + i19]) {
-                                        int i22 = (i18 + 7) % 8;
-                                        i11 = i10 + iArr3[i22];
-                                        i10 = i21;
-                                        i9 = i12 + iArr2[i22];
-                                        i12 = i19;
-                                        z = true;
-                                        break;
-                                    }
-                                } else {
-                                    i3 = i17;
-                                }
-                                i17 = i3 + 1;
-                                i6 = i2;
-                                i16 = i20;
-                            } else {
-                                i2 = i6;
-                                z = false;
-                                break;
-                            }
-                        }
-                        if (!z || (i12 == i7 && i10 == i8)) {
-                            break;
-                        }
-                        i13++;
-                        i6 = i2;
-                    } else {
-                        i = 0;
-                        break;
-                    }
-                }
-                int i23 = (i14 + 1) / 2;
-                if (i23 >= 3) {
-                    float[] fArr2 = new float[i23 << 1];
-                    for (int i24 = i; i24 < i14; i24 += 2) {
-                        float f = 0.0f;
-                        float f2 = 0.0f;
-                        for (int i25 = -3; i25 <= 3; i25++) {
-                            int i26 = ((((i24 + i25) % i14) + i14) % i14) << 1;
-                            f += fArr[i26];
-                            f2 += fArr[i26 + 1];
-                        }
-                        fArr2[i24] = ((f / 7.0f) / 128.0f) - 0.5f;
-                        fArr2[i24 + 1] = ((f2 / 7.0f) / 128.0f) - 0.5f;
-                    }
-                    Path path = new Path();
-                    path.moveTo((fArr2[i] + fArr2[2]) / 2.0f, (fArr2[1] + fArr2[3]) / 2.0f);
-                    int i27 = 1;
-                    while (i27 <= i23) {
-                        int i28 = i27 % i23;
-                        i27++;
-                        int i29 = i28 << 1;
-                        float f3 = fArr2[i29];
-                        float f4 = fArr2[i29 + 1];
-                        int i30 = (i27 % i23) << 1;
-                        path.quadTo(f3, f4, (fArr2[i30] + f3) / 2.0f, (fArr2[i30 + 1] + f4) / 2.0f);
-                    }
-                    path.close();
-                    svcVar.F = path;
-                    return path;
-                }
-                return null;
-            }
-            return null;
-        } else if (svcVar == null) {
-            return null;
-        } else {
-            return svcVar.F;
-        }
-    }
-
-    public static void K(jh5 jh5Var, float f, float f2) {
-        o(jh5Var, 3);
-        jh5Var.p(0.0f, f - jh5Var.getPaddingLeft());
-        jh5Var.setTranslationY(f2 - jh5Var.getLayoutParams().height);
-        jh5Var.invalidate();
-    }
-
-    public static double O(float f) {
-        return Math.round(f * 100.0f) / 100.0d;
-    }
-
-    public static String U(TL_wallet.card cardVar) {
-        String str;
-        StringBuilder sb = new StringBuilder();
-        ArrayList<TL_wallet.cardSticker> arrayList = cardVar.stickers;
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                TL_wallet.cardSticker cardsticker = arrayList.get(i);
-                i++;
-                TL_wallet.cardSticker cardsticker2 = cardsticker;
-                TL_wallet.nftItem nftitem = cardsticker2.nft;
-                if (nftitem != null) {
-                    sb.append(nftitem.address);
-                    sb.append(':');
-                    sb.append(z(cardsticker2.coordinates));
-                    sb.append(';');
-                }
-            }
-        }
-        sb.append("bg:");
-        TL_wallet.nftItem nftitem2 = cardVar.bg_nft_item;
-        if (nftitem2 == null) {
-            str = null;
-        } else {
-            str = nftitem2.address;
-        }
-        sb.append(str);
-        return sb.toString();
-    }
-
-    public static boolean b(svc svcVar) {
-        TL_wallet.nftItem nftitem;
-        if (svcVar != null && (nftitem = svcVar.b) != null && nftitem.gift != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public static float c(float f) {
-        float f2 = f % 360.0f;
-        if (f2 > 180.0f) {
-            f2 -= 360.0f;
-        }
-        if (f2 < -180.0f) {
-            return f2 + 360.0f;
-        }
-        return f2;
-    }
-
-    public static void g0(int i, TL_wallet.card cardVar) {
-        TLRPC.UserFull Y1 = ce7.s1(i).Y1(pdc.h(i).e());
-        if (Y1 == null) {
-            return;
-        }
-        Y1.wallet_card = cardVar;
-        rg7.a0(i).l2(Y1, false);
-    }
-
-    public static float n(RectF rectF, RectF rectF2) {
-        float min = Math.min(rectF.right, rectF2.right) - Math.max(rectF.left, rectF2.left);
-        float min2 = Math.min(rectF.bottom, rectF2.bottom) - Math.max(rectF.top, rectF2.top);
-        if (min <= 0.0f || min2 <= 0.0f || rectF2.width() <= 0.0f || rectF2.height() <= 0.0f) {
-            return 0.0f;
-        }
-        return Utilities.l(((min * min2) / (rectF2.height() * rectF2.width())) * 4.0f);
-    }
-
-    public static void o(jh5 jh5Var, int i) {
-        if ((jh5Var.getTag() instanceof Integer) && ((Integer) jh5Var.getTag()).intValue() == i) {
-            return;
-        }
-        jh5Var.setTag(Integer.valueOf(i));
-        jh5Var.a = i;
-        jh5Var.p(1.0f, 0.0f);
-    }
-
-    public static float v(float f, float f2, float f3) {
-        float l = Utilities.l((f - f2) / (f3 - f2));
-        return mqb.B(l, 2.0f, 3.0f, l * l);
-    }
-
-    public static String z(TL_stories.MediaAreaCoordinates mediaAreaCoordinates) {
-        if (mediaAreaCoordinates == null) {
-            return "";
-        }
-        return String.format(Locale.US, "%.2f,%.2f,%.2f,%.2f", Double.valueOf(mediaAreaCoordinates.x), Double.valueOf(mediaAreaCoordinates.y), Double.valueOf(mediaAreaCoordinates.w), Double.valueOf(mediaAreaCoordinates.rotation % 360.0d));
-    }
-
-    public final boolean A(hvc hvcVar) {
-        if (hvcVar.isShown()) {
-            Rect rect = this.I1;
-            if (hvcVar.getGlobalVisibleRect(rect) && rect.width() >= hvcVar.getWidth() - 1 && rect.height() >= hvcVar.getHeight() - 1) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final boolean B() {
-        auc aucVar = this.c;
-        this.Z0 = aucVar.getFrontFace().getWidth();
-        float height = aucVar.getFrontFace().getHeight();
-        this.a1 = height;
-        if (this.Z0 > 0.0f && height > 0.0f) {
-            Matrix matrix = this.r;
-            if (aucVar.g(this, matrix) && matrix.invert(this.s)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final jh5 C(int i, boolean z) {
-        float f;
-        jh5 jh5Var = new jh5(getContext(), 3);
-        jh5Var.q(true);
-        if (z) {
-            f = 15.0f;
-        } else {
-            f = 11.0f;
-        }
-        jh5Var.n(11.0f, 6.0f, f, 7.0f);
-        jh5Var.j(z);
-        jh5Var.L = Layout.Alignment.ALIGN_NORMAL;
-        jh5Var.r(12.0f);
-        jh5Var.d = -1L;
-        String M0 = sc6.M0(i, null);
-        jh5Var.h = jh5.a(M0, jh5Var.getTextPaint());
-        jh5Var.u(M0);
-        jh5Var.setPadding(gl.M(16.0f), 0, gl.M(16.0f), 0);
-        jh5Var.setTranslationZ(getTranslationZ() + 1.0f);
-        ((ViewGroup) getParent()).addView(jh5Var, que.e(-1, 150, 48));
-        return jh5Var;
-    }
-
-    public final boolean D() {
-        Path I;
-        if (this.n1 == null) {
-            I = null;
-        } else {
-            I = I(this.l1);
-        }
-        if (I == null) {
-            return false;
-        }
-        float V = V() * this.n1[2];
-        Matrix matrix = this.u1;
-        matrix.setScale(V, V);
-        float[] fArr = this.n1;
-        matrix.postTranslate(fArr[0], fArr[1]);
-        I.transform(matrix, this.v1);
-        return true;
-    }
-
-    public final float[] E(float f) {
-        float[] fArr = this.p1;
-        fArr[0] = (v(f, 0.45f, 0.82f) - v(f, 1.3f, 1.72f)) * 0.9f;
-        fArr[1] = (((float) Math.sin(Utilities.l((f - 0.92f) / 0.26f) * 3.141592653589793d)) * 0.035f) + (v(f, 0.6f, 0.92f) - v(f, 1.18f, 1.46f));
-        fArr[2] = v(f, 1.58f, 1.7f) - v(f, 1.7f, 1.92f);
-        return fArr;
-    }
-
-    public final void F(svc svcVar) {
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        svcVar.J = 0L;
-        rvc rvcVar = svcVar.h;
-        rvc rvcVar2 = svcVar.f;
-        rvc rvcVar3 = svcVar.e;
-        if (svcVar.a.equals(this.Q0)) {
-            l();
-        }
-        if (svcVar.b()) {
-            float[] M = M(rvcVar3.a, rvcVar2.a);
-            rvcVar3.a(M[0]);
-            rvcVar2.a(M[1]);
-        }
-        svcVar.H = (byte) 4;
-        svcVar.W = 0.0f;
-        svcVar.X = rvcVar3.a;
-        svcVar.Y = rvcVar2.a;
-        svcVar.Z = svcVar.g.a * rvcVar.a;
-        svcVar.a0 = svcVar.i.a;
-        if (this.x0 > gl.M(650.0f)) {
-            f = 0.32f;
-        } else {
-            f = 0.44f;
-        }
-        svcVar.b0 = f;
-        this.x0 = 0.0f;
-        hvc j = j(svcVar);
-        if (j != null) {
-            j.animate().cancel();
-            j.o();
-            f2 = j.getScaleX();
-        } else {
-            f2 = 1.0f;
-        }
-        svcVar.c0 = f2;
-        RectF b0 = b0(svcVar);
-        if (b0 != null) {
-            float centerX = b0.centerX() - svcVar.X;
-            float centerY = b0.centerY() - svcVar.Y;
-            float hypot = (float) Math.hypot(centerX, centerY);
-            if (hypot > gl.M(6.0f)) {
-                f3 = centerX / hypot;
-            } else {
-                f3 = 0.0f;
-            }
-            svcVar.U = f3;
-            if (hypot > gl.M(6.0f)) {
-                f4 = centerY / hypot;
-            } else {
-                f4 = 1.0f;
-            }
-            svcVar.V = f4;
-        }
-        svcVar.l.a(0.0f);
-        rvcVar.a(1.0f);
-        long j2 = this.O0 + 1;
-        this.O0 = j2;
-        svcVar.I = j2;
-        P();
-        h0();
-    }
-
-    public final ArrayList H() {
-        ArrayList arrayList = new ArrayList(this.f.values());
-        List.EL.sort(arrayList, Comparator$CC.comparingLong(new eh((byte) 5)));
-        return arrayList;
-    }
-
-    public final void J(svc svcVar, float[] fArr, float[] fArr2, boolean z) {
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        long j = svcVar.J;
-        rvc rvcVar = svcVar.o;
-        rvc rvcVar2 = svcVar.n;
-        if (j == 0) {
-            long j2 = this.S0 + 1;
-            this.S0 = j2;
-            svcVar.J = j2;
-            ArrayList arrayList = new ArrayList();
-            for (svc svcVar2 : this.f.values()) {
-                if (svcVar2 != svcVar && svcVar2.b()) {
-                    arrayList.add(svcVar2);
-                }
-            }
-            if (arrayList.size() >= 10) {
-                List.EL.sort(arrayList, Comparator$CC.comparingLong(new eh((byte) 6)));
-                for (int i = 0; i <= arrayList.size() - 10; i++) {
-                    svc svcVar3 = (svc) arrayList.get(i);
-                    if (this.d.o()) {
-                        F(svcVar3);
-                    } else {
-                        W(svcVar3);
-                    }
-                }
-                k();
-            }
-        }
-        svcVar.H = (byte) 1;
-        svcVar.Q = false;
-        svcVar.M = false;
-        svcVar.L = false;
-        svcVar.P = z;
-        svcVar.O = z;
-        long j3 = this.O0 + 1;
-        this.O0 = j3;
-        svcVar.I = j3;
-        rvcVar2.a(0.0f);
-        rvcVar.a(0.0f);
-        rvc rvcVar3 = svcVar.e;
-        float f5 = 500.0f;
-        float f6 = 0.82f;
-        float f7 = 150.0f;
-        float f8 = 1.0f;
-        if (z) {
-            f2 = 0.82f;
-            f = 150.0f;
-        } else {
-            f = 500.0f;
-            f2 = 1.0f;
-        }
-        rvcVar3.d = f;
-        rvcVar3.e = f2;
-        rvcVar3.a(fArr[0]);
-        rvcVar3.b = fArr2[0];
-        rvc rvcVar4 = svcVar.f;
-        if (z) {
-            f5 = 150.0f;
-        } else {
-            f6 = 1.0f;
-        }
-        rvcVar4.d = f5;
-        rvcVar4.e = f6;
-        rvcVar4.a(fArr[1]);
-        float f9 = fArr2[1];
-        rvcVar4.b = f9;
-        svcVar.h.b = fArr2[2];
-        rvc rvcVar5 = svcVar.g;
-        rvcVar5.d = 300.0f;
-        rvcVar5.e = 0.5f;
-        rvcVar5.b = 1.0f;
-        rvc rvcVar6 = svcVar.j;
-        if (z) {
-            f7 = 110.0f;
-        }
-        rvcVar6.d = f7;
-        rvcVar6.e = 0.9f;
-        rvcVar6.b = 0.0f;
-        svcVar.m.b = 1.0f;
-        svcVar.l.b = 0.0f;
-        float f10 = fArr2[0] - fArr[0];
-        float f11 = f9 - fArr[1];
-        float max = Math.max(1.0f, (float) Math.hypot(f10, f11));
-        if (max > gl.M(6.0f)) {
-            f3 = f10 / max;
-        } else {
-            f3 = 0.0f;
-        }
-        svcVar.U = f3;
-        if (max > gl.M(6.0f)) {
-            f4 = f11 / max;
-        } else {
-            f4 = 1.0f;
-        }
-        svcVar.V = f4;
-        rvc rvcVar7 = svcVar.k;
-        rvcVar7.a(0.9f);
-        rvcVar7.b = 0.0f;
-        if (z) {
-            float min = Math.min(gl.M(110.0f), 0.32f * max);
-            if (f10 >= 0.0f) {
-                f8 = -1.0f;
-            }
-            rvcVar2.a(0.0f);
-            rvcVar2.c = ((-f11) / max) * min * f8 * 20.0f;
-            rvcVar.a(0.0f);
-            rvcVar.c = mqb.B(min, 0.5f, (f10 / max) * min * f8, 20.0f);
-        }
-        P();
-        h0();
-    }
-
-    public final void L(svc svcVar, TL_stories.MediaAreaCoordinates mediaAreaCoordinates, boolean z) {
-        svcVar.h.a((float) (mediaAreaCoordinates.w / 23.100000381469727d));
-        svcVar.i.a(c((float) mediaAreaCoordinates.rotation));
-        svcVar.N = z;
-        svcVar.e.a((((float) mediaAreaCoordinates.x) / 100.0f) * this.Z0);
-        svcVar.f.a((((float) mediaAreaCoordinates.y) / 100.0f) * this.a1);
-        svcVar.g.a(1.0f);
-        svcVar.j.a(0.0f);
-        svcVar.k.a(0.0f);
-        svcVar.n.a(0.0f);
-        svcVar.o.a(0.0f);
-        svcVar.l.a(0.0f);
-        svcVar.H = (byte) 2;
-        long j = this.O0 + 1;
-        this.O0 = j;
-        svcVar.I = j;
-        svcVar.m.a(1.0f);
-        if (svcVar.J == 0) {
-            long j2 = this.S0 + 1;
-            this.S0 = j2;
-            svcVar.J = j2;
-        }
-        if (svcVar.a.equals(this.Q0)) {
-            this.U0 = svcVar;
-            this.T0 = svcVar;
-            this.V0 = 1.0f;
-            e();
-        }
-    }
-
-    public final float[] M(float f, float f2) {
-        float[] fArr = {f, f2};
-        this.r.mapPoints(fArr);
-        return fArr;
-    }
-
-    public final void N(svc svcVar, float f, float f2) {
-        float A;
-        rvc rvcVar = svcVar.e;
-        rvc rvcVar2 = svcVar.h;
-        float[] M = M(rvcVar.a, svcVar.f.a);
-        boolean z = false;
-        float t = Utilities.t(f, f2, M[0], M[1]);
-        if (Float.isNaN(this.F0)) {
-            this.F0 = t;
-            this.G0 = rvcVar2.b;
-        }
-        if (Math.abs(t - this.F0) > gl.M(5.0f)) {
-            rvc rvcVar3 = svcVar.q;
-            rvcVar3.d = 700.0f;
-            rvcVar3.e = 1.0f;
-            rvcVar3.b = 1.0f;
-        }
-        float M2 = gl.M(32.0f) / V();
-        boolean z2 = this.j0;
-        float f3 = this.G0;
-        float f4 = this.F0;
-        if (z2) {
-            A = (f3 * t) / Math.max(1.0f, f4);
-        } else {
-            A = me4.A(1.21f, M2, (t - f4) / gl.M(110.0f), f3);
-        }
-        rvcVar2.d = 900.0f;
-        rvcVar2.e = 1.0f;
-        rvcVar2.b = Math.max(M2, Math.min(1.21f, A));
-        if (t < gl.M(14.0f)) {
-            this.C0 = Float.NaN;
-            return;
-        }
-        float degrees = (float) Math.toDegrees(Math.atan2(f2 - M[1], f - M[0]));
-        if (!Float.isNaN(this.C0)) {
-            this.D0 = c(degrees - this.C0) + this.D0;
-        }
-        this.C0 = degrees;
-        float f5 = this.E0 + this.D0;
-        float round = Math.round(f5 / 90.0f) * 90;
-        if (Math.abs(f5 - round) < 5.0f) {
-            z = true;
-        }
-        if (z && !this.M0) {
-            performHapticFeedback(4);
-        }
-        this.M0 = z;
-        rvc rvcVar4 = svcVar.i;
-        rvcVar4.d = 900.0f;
-        rvcVar4.e = 0.95f;
-        if (z) {
-            f5 = round;
-        }
-        rvcVar4.b = f5;
-    }
-
-    public final void P() {
-        if (!this.b && this.Z0 > 0.0f && this.a1 > 0.0f) {
-            SharedPreferences.Editor edit = this.e.edit();
-            for (svc svcVar : this.f.values()) {
-                boolean b = svcVar.b();
-                String str = svcVar.a;
-                if (b) {
-                    try {
-                        JSONObject jSONObject = new JSONObject();
-                        jSONObject.put("x", svcVar.e.b / this.Z0);
-                        jSONObject.put("y", svcVar.f.b / this.a1);
-                        jSONObject.put("r", svcVar.i.b);
-                        jSONObject.put("s", svcVar.h.b);
-                        jSONObject.put("q", svcVar.N);
-                        edit.putString(str, jSONObject.toString());
-                    } catch (Exception unused) {
-                    }
-                } else {
-                    edit.remove(str);
-                }
-            }
-            String str2 = this.Q0;
-            if (str2 == null) {
-                edit.remove("style");
-            } else {
-                edit.putString("style", str2);
-            }
-            edit.apply();
-        }
-    }
-
-    public final float Q(svc svcVar) {
-        return (((1.0f - (svcVar.q.a * 0.9f)) * svcVar.l.a * 0.04f) + 1.0f) * V() * svcVar.g.a * svcVar.h.a;
-    }
-
-    public final void R() {
-        if (!this.e1 || this.g1 != 0) {
-            return;
-        }
-        if (!this.b1 && (this.q0 || !B())) {
-            gl.e3(this.h1, 1000L);
-            return;
-        }
-        StringBuilder sb = new StringBuilder();
-        ArrayList H = H();
-        int size = H.size();
-        String str = null;
-        int i = 0;
-        while (i < size) {
-            Object obj = H.get(i);
-            i++;
-            svc svcVar = (svc) obj;
-            boolean b = svcVar.b();
-            String str2 = svcVar.a;
-            if (b) {
-                sb.append(str2);
-                sb.append(':');
-                sb.append(z(c0(svcVar)));
-                sb.append(';');
-                if (str2.equals(this.Q0) && m(svcVar)) {
-                    str = str2;
-                }
-            }
-        }
-        if (b00.k(sb, "bg:", str).equals(this.d1)) {
-            this.e1 = false;
-            return;
-        }
-        TL_wallet.setCardStickers setcardstickers = new TL_wallet.setCardStickers();
-        ArrayList H2 = H();
-        int size2 = H2.size();
-        int i2 = 0;
-        while (i2 < size2) {
-            Object obj2 = H2.get(i2);
-            i2++;
-            svc svcVar2 = (svc) obj2;
-            boolean b2 = svcVar2.b();
-            String str3 = svcVar2.a;
-            if (b2) {
-                TL_wallet.inputWalletCardSticker inputwalletcardsticker = new TL_wallet.inputWalletCardSticker();
-                inputwalletcardsticker.nft_address = str3;
-                inputwalletcardsticker.coordinates = c0(svcVar2);
-                setcardstickers.stickers.add(inputwalletcardsticker);
-                if (str3.equals(this.Q0) && m(svcVar2)) {
-                    setcardstickers.bg_nft_address = str3;
-                }
-            }
-        }
-        this.e1 = false;
-        int currentAccount = this.a.getCurrentAccount();
-        TL_wallet.card cardVar = this.c1;
-        TL_wallet.card cardVar2 = new TL_wallet.card();
-        TL_wallet.card cardVar3 = this.c1;
-        if (cardVar3 != null) {
-            cardVar2.address = cardVar3.address;
-            cardVar2.balance = cardVar3.balance;
-        }
-        ArrayList<TL_wallet.inputWalletCardSticker> arrayList = setcardstickers.stickers;
-        int size3 = arrayList.size();
-        int i3 = 0;
-        while (i3 < size3) {
-            TL_wallet.inputWalletCardSticker inputwalletcardsticker2 = arrayList.get(i3);
-            i3++;
-            TL_wallet.inputWalletCardSticker inputwalletcardsticker3 = inputwalletcardsticker2;
-            svc svcVar3 = (svc) this.f.get(inputwalletcardsticker3.nft_address);
-            if (svcVar3 != null && svcVar3.b != null) {
-                TL_wallet.cardSticker cardsticker = new TL_wallet.cardSticker();
-                cardsticker.nft = svcVar3.b;
-                cardsticker.coordinates = inputwalletcardsticker3.coordinates;
-                cardVar2.stickers.add(cardsticker);
-                if (inputwalletcardsticker3.nft_address.equals(setcardstickers.bg_nft_address)) {
-                    cardVar2.bg_nft_item = svcVar3.b;
-                }
-            }
-        }
-        g0(currentAccount, cardVar2);
-        this.g1 = ConnectionsManager.getInstance(currentAccount).sendRequestTyped(setcardstickers, new hc((byte) 0), new rn1(this, currentAccount, cardVar, (byte) 5));
-    }
-
-    public final TL_wallet.cardSticker S(String str) {
-        ArrayList<TL_wallet.cardSticker> arrayList;
-        TL_wallet.card cardVar = this.c1;
-        if (cardVar != null && (arrayList = cardVar.stickers) != null) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                TL_wallet.cardSticker cardsticker = arrayList.get(i);
-                i++;
-                TL_wallet.cardSticker cardsticker2 = cardsticker;
-                TL_wallet.nftItem nftitem = cardsticker2.nft;
-                if (nftitem != null && str.equals(nftitem.address)) {
-                    return cardsticker2;
-                }
-            }
-        }
-        return null;
-    }
-
-    public final void T(hvc hvcVar) {
-        int i;
-        int i2;
-        removeCallbacks(this.B1);
-        this.t0 = true;
-        this.q0 = false;
-        getParent().requestDisallowInterceptTouchEvent(false);
-        VelocityTracker velocityTracker = this.P0;
-        if (velocityTracker != null) {
-            velocityTracker.recycle();
-            this.P0 = null;
-        }
-        hvcVar.animate().cancel();
-        hvcVar.n(hvcVar.getScaleX() * hvcVar.z0);
-        hvcVar.setScaleX(1.0f);
-        hvcVar.setScaleY(1.0f);
-        hvcVar.m(1.0f, 150L, null);
-        final svc w = w(hvcVar.x0);
-        String str = w.a;
-        if (!b(w) && !w.b()) {
-            this.t0 = false;
-            return;
-        }
-        gv5 L = gv5.L(this.a, hvcVar);
-        L.s = (short) 51;
-        if (m(w) || str.equals(this.Q0)) {
-            if (str.equals(this.Q0)) {
-                i = 2131742745;
-            } else {
-                i = 2131742751;
-            }
-            L.b(2131232105, sc6.M0(i, null), new Runnable(this) {
-                public final tvc b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void run() {
-                    byte b = r3;
-                    svc svcVar = w;
-                    tvc tvcVar = this.b;
-                    switch (b) {
-                        case 0:
-                            tvcVar.e0(svcVar);
-                            return;
-                        default:
-                            tvcVar.d0(svcVar.b);
-                            return;
-                    }
-                }
-            }, false);
-        }
-        if (w.b()) {
-            i2 = 2131742744;
-        } else {
-            i2 = 2131742752;
-        }
-        L.b(2131232390, sc6.M0(i2, null), new Runnable(this) {
+    public tvc(ViewGroup viewGroup, View view, ewc ewcVar, cv1 cv1Var, TL_wallet.walletTransaction wallettransaction, Runnable runnable, s12 s12Var) {
+        AnimatorSet animatorSet = new AnimatorSet();
+        this.m = animatorSet;
+        this.o = new RectF();
+        this.w = SystemClock.uptimeMillis();
+        ?? r1 = new Runnable(this) {
             public final tvc b;
 
             {
@@ -1092,1455 +50,387 @@ public final class tvc extends View {
 
             @Override
             public final void run() {
-                byte b = r3;
-                svc svcVar = w;
+                byte b = r2;
                 tvc tvcVar = this.b;
                 switch (b) {
                     case 0:
-                        tvcVar.e0(svcVar);
+                        ewc ewcVar2 = tvcVar.d;
+                        float f = tvcVar.l;
+                        ViewGroup viewGroup2 = tvcVar.a;
+                        rvc rvcVar = tvcVar.q;
+                        AnimatorSet animatorSet2 = tvcVar.m;
+                        ewc ewcVar3 = tvcVar.i;
+                        RectF rectF = tvcVar.o;
+                        RectF rectF2 = tvcVar.n;
+                        if (!tvcVar.v && !tvcVar.u) {
+                            tvcVar.e();
+                            tvcVar.b(rectF2.centerX(), rectF2.centerY(), rectF2.width());
+                            fl1 L6 = tvcVar.e.L6(tvcVar.f);
+                            if (L6 != null && L6.getWidth() > 0) {
+                                fl1 fl1Var = tvcVar.p;
+                                if (fl1Var != L6) {
+                                    if (fl1Var != null) {
+                                        fl1Var.J0.i(false);
+                                    }
+                                    tvcVar.p = L6;
+                                } else {
+                                    L6 = fl1Var;
+                                }
+                                ctc ctcVar = L6.J0.m;
+                                if (tvcVar.t && rvcVar.n && ctcVar != null && ctcVar.n && ctcVar.getWidth() > 0 && !tvcVar.p.isLayoutRequested()) {
+                                    rectF.set(tvcVar.c(ctcVar));
+                                    if (rectF.centerY() > 0.0f && rectF.centerY() < viewGroup2.getHeight() && f > 0.01f) {
+                                        tvcVar.u = true;
+                                        tvcVar.p.J0.i(true);
+                                        ewcVar3.c(ewcVar2);
+                                        ewcVar3.setAlpha(f);
+                                        ewcVar2.setAlpha(0.0f);
+                                        tvcVar.j.b(rectF2.centerX(), rectF2.centerY());
+                                        animatorSet2.start();
+                                        return;
+                                    }
+                                    rectF.setEmpty();
+                                }
+                            }
+                            if (SystemClock.uptimeMillis() - tvcVar.w <= 700 && !tvcVar.s && viewGroup2.isAttachedToWindow()) {
+                                tvcVar.h.postOnAnimation(tvcVar.x);
+                                return;
+                            }
+                            tvcVar.u = true;
+                            ewcVar3.setAlpha(0.0f);
+                            rvcVar.setAlpha(0.0f);
+                            animatorSet2.setDuration(180L);
+                            animatorSet2.start();
+                            return;
+                        }
+                        return;
+                    case 1:
+                        tvcVar.d();
                         return;
                     default:
-                        tvcVar.d0(svcVar.b);
+                        tvcVar.t = true;
                         return;
                 }
             }
-        }, false);
-        L.p = new jvc(this, (byte) 0);
-        L.c0();
-        performHapticFeedback(0);
-    }
+        };
+        this.x = r1;
+        this.c = s12Var;
+        this.a = viewGroup;
+        this.b = view;
+        this.d = ewcVar;
+        this.l = ewcVar.getAlpha();
+        this.e = cv1Var;
+        this.f = wallettransaction;
+        this.g = runnable;
+        RectF a = xyc.a(ewcVar, viewGroup);
+        this.n = a;
+        e();
+        qvc qvcVar = new qvc(this, viewGroup.getContext());
+        this.h = qvcVar;
+        qvcVar.setClipChildren(false);
+        qvcVar.setClipToPadding(false);
+        qvcVar.setClickable(true);
+        ewc ewcVar2 = new ewc(60, viewGroup.getContext(), true);
+        this.i = ewcVar2;
+        ewcVar2.setContinuousRotation(540.0f);
+        ewcVar2.c(ewcVar);
+        ewcVar2.setAlpha(0.0f);
+        qvcVar.addView(ewcVar2, rwe.e(60, 60, 51));
+        rvc rvcVar = new rvc(this, viewGroup.getContext(), new Runnable(this) {
+            public final tvc b;
 
-    public final float V() {
-        return this.Z0 * 0.231f;
-    }
-
-    public final void W(svc svcVar) {
-        if (svcVar.a.equals(this.Q0)) {
-            l();
-        }
-        svcVar.N = false;
-        g(svcVar);
-        hvc j = j(svcVar);
-        if (j != null) {
-            j.setScaleX(0.93f);
-            j.setScaleY(0.93f);
-            j.animate().scaleX(1.0f).scaleY(1.0f).setDuration(260L).setInterpolator(new OvershootInterpolator(2.0f)).start();
-        }
-        performHapticFeedback(3);
-        P();
-        h0();
-    }
-
-    public final void X(svc svcVar, float f, float f2) {
-        boolean z;
-        float[] fArr;
-        boolean z2;
-        this.i0 = null;
-        this.n0 = true;
-        if (this.L0 == 2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.p0 = z;
-        if (this.i1) {
-            if (svcVar == this.l1 && !z) {
-                z2 = true;
-            } else {
-                z2 = false;
+            {
+                this.b = this;
             }
-            this.j1 = z2;
-            this.k1 = false;
-            this.i1 = false;
-            ce7.e1().edit().putBoolean("walletcardstickerhint", true).apply();
-        }
-        boolean z3 = svcVar.N;
-        rvc rvcVar = svcVar.m;
-        rvc rvcVar2 = svcVar.f;
-        rvc rvcVar3 = svcVar.e;
-        float f3 = 1.0f;
-        if (z3) {
-            svcVar.N = false;
-            rvc rvcVar4 = svcVar.h;
-            rvcVar4.d = 420.0f;
-            rvcVar4.e = 0.8f;
-            rvcVar4.b = 1.0f;
-        }
-        hvc j = j(svcVar);
-        if (j != null) {
-            j.animate().scaleX(1.0f).scaleY(1.0f).setDuration(220L).start();
-        }
-        this.u0 = false;
-        if (this.p0) {
-            fArr = M(rvcVar3.a, rvcVar2.a);
-        } else {
-            RectF b0 = b0(svcVar);
-            if (b0 == null) {
-                return;
-            }
-            float[] fArr2 = {b0.centerX(), b0.centerY()};
-            rvc rvcVar5 = svcVar.g;
-            rvcVar5.d = 500.0f;
-            rvcVar5.e = 0.75f;
-            rvcVar5.a((f(svcVar) * b0.width()) / V());
-            rvcVar.a(0.0f);
-            ((otc) this.d.c).Q0(0L);
-            fArr = fArr2;
-        }
-        rvcVar3.d = 1100.0f;
-        rvcVar3.e = 0.9f;
-        rvcVar3.a(fArr[0]);
-        rvcVar2.d = 1100.0f;
-        rvcVar2.e = 0.9f;
-        rvcVar2.a(fArr[1]);
-        svcVar.H = (byte) 3;
-        long j2 = this.O0 + 1;
-        this.O0 = j2;
-        svcVar.I = j2;
-        rvcVar.b = 1.0f;
-        rvc rvcVar6 = svcVar.j;
-        rvcVar6.d = 320.0f;
-        rvcVar6.e = 0.75f;
-        rvcVar6.b = 1.0f;
-        svcVar.l.a(0.0f);
-        this.A0 = fArr[0] - f;
-        this.B0 = fArr[1] - f2;
-        if (!this.p0) {
-            f3 = 0.0f;
-        }
-        this.O.b = f3;
-        performHapticFeedback(3);
-    }
 
-    public final void Y(svc svcVar, boolean z) {
-        this.T0 = this.U0;
-        this.U0 = svcVar;
-        this.V0 = 0.0f;
-        this.Y0 = z;
-        if (svcVar != null) {
-            this.W0 = svcVar.e.b / this.Z0;
-            this.X0 = svcVar.f.b / this.a1;
-        }
-        h0();
-    }
-
-    public final boolean Z(float r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tvc.Z(float):boolean");
-    }
-
-    public final void a() {
-        this.r0 = false;
-        removeCallbacks(this.C1);
-        removeCallbacks(this.B1);
-        this.h0 = null;
-        VelocityTracker velocityTracker = this.P0;
-        if (velocityTracker != null) {
-            velocityTracker.recycle();
-            this.P0 = null;
-        }
-        h0();
-    }
-
-    public final void a0(defpackage.u35 r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tvc.a0(u35):void");
-    }
-
-    public final RectF b0(svc svcVar) {
-        hvc j = j(svcVar);
-        if (j != null && j.isShown()) {
-            Matrix matrix = this.w;
-            auc.k(j, matrix);
-            Matrix matrix2 = this.x;
-            auc.k(this, matrix2);
-            if (!matrix2.invert(matrix2)) {
-                return null;
-            }
-            matrix.postConcat(matrix2);
-            RectF rectF = new RectF(0.0f, 0.0f, j.getWidth(), j.getHeight());
-            matrix.mapRect(rectF);
-            if (rectF.bottom > 0.0f && rectF.top < getHeight()) {
-                return rectF;
-            }
-        }
-        return null;
-    }
-
-    public final TL_stories.TL_mediaAreaCoordinates c0(svc svcVar) {
-        TL_stories.TL_mediaAreaCoordinates tL_mediaAreaCoordinates = new TL_stories.TL_mediaAreaCoordinates();
-        float V = V() * svcVar.h.b;
-        tL_mediaAreaCoordinates.x = O((svcVar.e.b / this.Z0) * 100.0f);
-        tL_mediaAreaCoordinates.y = O((svcVar.f.b / this.a1) * 100.0f);
-        tL_mediaAreaCoordinates.w = O((V / this.Z0) * 100.0f);
-        tL_mediaAreaCoordinates.h = O((V / this.a1) * 100.0f);
-        float f = svcVar.i.b % 360.0f;
-        if (f < 0.0f) {
-            f += 360.0f;
-        }
-        tL_mediaAreaCoordinates.rotation = O(f);
-        return tL_mediaAreaCoordinates;
-    }
-
-    public final void d(TL_wallet.card cardVar) {
-        String str;
-        svc svcVar;
-        svc svcVar2;
-        byte b;
-        this.c1 = cardVar;
-        this.d1 = U(cardVar);
-        if (!this.e1 && this.g1 == 0 && !this.q0) {
-            TL_wallet.nftItem nftitem = cardVar.bg_nft_item;
-            svc svcVar3 = null;
-            if (nftitem == null) {
-                str = null;
-            } else {
-                str = nftitem.address;
-            }
-            boolean equals = TextUtils.equals(str, this.Q0);
-            if (!equals) {
-                this.Q0 = str;
-                this.R0 = null;
-            }
-            ArrayList<TL_wallet.cardSticker> arrayList = cardVar.stickers;
-            if (arrayList != null) {
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    TL_wallet.cardSticker cardsticker = arrayList.get(i);
-                    i++;
-                    TL_wallet.nftItem nftitem2 = cardsticker.nft;
-                    if (nftitem2 != null && nftitem2.gift != null) {
-                        w(nftitem2);
-                    }
-                }
-            }
-            if (this.b) {
-                TL_wallet.nftItem nftitem3 = cardVar.bg_nft_item;
-                if (nftitem3 != null && nftitem3.gift != null) {
-                    svcVar3 = w(nftitem3);
-                }
-                this.T0 = svcVar3;
-                this.U0 = svcVar3;
-                this.V0 = 1.0f;
-                e();
-                h0();
-            } else if (!B()) {
-                h0();
-            } else {
-                this.f1 = true;
-                ArrayList H = H();
-                int size2 = H.size();
-                int i2 = 0;
-                while (i2 < size2) {
-                    Object obj = H.get(i2);
-                    i2++;
-                    svc svcVar4 = (svc) obj;
-                    if (svcVar4.K && (b = svcVar4.H) != 3 && b != 4 && b != 5) {
-                        TL_wallet.cardSticker S = S(svcVar4.a);
-                        if (S != null) {
-                            if (!svcVar4.b() || !z(c0(svcVar4)).equals(z(S.coordinates))) {
-                                L(svcVar4, S.coordinates, svcVar4.N);
+            @Override
+            public final void run() {
+                byte b = r2;
+                tvc tvcVar = this.b;
+                switch (b) {
+                    case 0:
+                        ewc ewcVar22 = tvcVar.d;
+                        float f = tvcVar.l;
+                        ViewGroup viewGroup2 = tvcVar.a;
+                        rvc rvcVar2 = tvcVar.q;
+                        AnimatorSet animatorSet2 = tvcVar.m;
+                        ewc ewcVar3 = tvcVar.i;
+                        RectF rectF = tvcVar.o;
+                        RectF rectF2 = tvcVar.n;
+                        if (!tvcVar.v && !tvcVar.u) {
+                            tvcVar.e();
+                            tvcVar.b(rectF2.centerX(), rectF2.centerY(), rectF2.width());
+                            fl1 L6 = tvcVar.e.L6(tvcVar.f);
+                            if (L6 != null && L6.getWidth() > 0) {
+                                fl1 fl1Var = tvcVar.p;
+                                if (fl1Var != L6) {
+                                    if (fl1Var != null) {
+                                        fl1Var.J0.i(false);
+                                    }
+                                    tvcVar.p = L6;
+                                } else {
+                                    L6 = fl1Var;
+                                }
+                                ctc ctcVar = L6.J0.m;
+                                if (tvcVar.t && rvcVar2.n && ctcVar != null && ctcVar.n && ctcVar.getWidth() > 0 && !tvcVar.p.isLayoutRequested()) {
+                                    rectF.set(tvcVar.c(ctcVar));
+                                    if (rectF.centerY() > 0.0f && rectF.centerY() < viewGroup2.getHeight() && f > 0.01f) {
+                                        tvcVar.u = true;
+                                        tvcVar.p.J0.i(true);
+                                        ewcVar3.c(ewcVar22);
+                                        ewcVar3.setAlpha(f);
+                                        ewcVar22.setAlpha(0.0f);
+                                        tvcVar.j.b(rectF2.centerX(), rectF2.centerY());
+                                        animatorSet2.start();
+                                        return;
+                                    }
+                                    rectF.setEmpty();
+                                }
                             }
-                        } else if (svcVar4.b()) {
-                            F(svcVar4);
+                            if (SystemClock.uptimeMillis() - tvcVar.w <= 700 && !tvcVar.s && viewGroup2.isAttachedToWindow()) {
+                                tvcVar.h.postOnAnimation(tvcVar.x);
+                                return;
+                            }
+                            tvcVar.u = true;
+                            ewcVar3.setAlpha(0.0f);
+                            rvcVar2.setAlpha(0.0f);
+                            animatorSet2.setDuration(180L);
+                            animatorSet2.start();
+                            return;
                         }
-                    }
+                        return;
+                    case 1:
+                        tvcVar.d();
+                        return;
+                    default:
+                        tvcVar.t = true;
+                        return;
                 }
-                ArrayList<TL_wallet.cardSticker> arrayList2 = cardVar.stickers;
-                LinkedHashMap linkedHashMap = this.f;
-                if (arrayList2 != null) {
-                    int size3 = arrayList2.size();
-                    int i3 = 0;
-                    while (i3 < size3) {
-                        TL_wallet.cardSticker cardsticker2 = arrayList2.get(i3);
-                        i3++;
-                        TL_wallet.nftItem nftitem4 = cardsticker2.nft;
-                        if (nftitem4 == null) {
-                            svcVar2 = null;
-                        } else {
-                            svcVar2 = (svc) linkedHashMap.get(nftitem4.address);
-                        }
-                        if (svcVar2 != null && svcVar2.H == 2) {
-                            long j = this.O0 + 1;
-                            this.O0 = j;
-                            svcVar2.I = j;
-                        }
-                    }
-                }
-                if (!equals) {
-                    String str2 = this.Q0;
-                    if (str2 == null) {
-                        svcVar = null;
-                    } else {
-                        svcVar = (svc) linkedHashMap.get(str2);
-                    }
-                    if (svcVar != null && svcVar.b()) {
-                        Y(svcVar, false);
-                    } else {
-                        Y(null, true);
-                    }
-                }
-                this.f1 = false;
-                P();
-                h0();
             }
-        }
+        });
+        this.q = rvcVar;
+        rvcVar.setAlpha(0.001f);
+        rvcVar.setPaused(false);
+        qvcVar.addView(rvcVar, rwe.e(60, 60, 51));
+        viewGroup.addView(qvcVar, new ViewGroup.LayoutParams(-1, -1));
+        b(a.centerX(), a.centerY(), a.width());
+        ewcVar2.l(new Runnable(this) {
+            public final tvc b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                byte b = r2;
+                tvc tvcVar = this.b;
+                switch (b) {
+                    case 0:
+                        ewc ewcVar22 = tvcVar.d;
+                        float f = tvcVar.l;
+                        ViewGroup viewGroup2 = tvcVar.a;
+                        rvc rvcVar2 = tvcVar.q;
+                        AnimatorSet animatorSet2 = tvcVar.m;
+                        ewc ewcVar3 = tvcVar.i;
+                        RectF rectF = tvcVar.o;
+                        RectF rectF2 = tvcVar.n;
+                        if (!tvcVar.v && !tvcVar.u) {
+                            tvcVar.e();
+                            tvcVar.b(rectF2.centerX(), rectF2.centerY(), rectF2.width());
+                            fl1 L6 = tvcVar.e.L6(tvcVar.f);
+                            if (L6 != null && L6.getWidth() > 0) {
+                                fl1 fl1Var = tvcVar.p;
+                                if (fl1Var != L6) {
+                                    if (fl1Var != null) {
+                                        fl1Var.J0.i(false);
+                                    }
+                                    tvcVar.p = L6;
+                                } else {
+                                    L6 = fl1Var;
+                                }
+                                ctc ctcVar = L6.J0.m;
+                                if (tvcVar.t && rvcVar2.n && ctcVar != null && ctcVar.n && ctcVar.getWidth() > 0 && !tvcVar.p.isLayoutRequested()) {
+                                    rectF.set(tvcVar.c(ctcVar));
+                                    if (rectF.centerY() > 0.0f && rectF.centerY() < viewGroup2.getHeight() && f > 0.01f) {
+                                        tvcVar.u = true;
+                                        tvcVar.p.J0.i(true);
+                                        ewcVar3.c(ewcVar22);
+                                        ewcVar3.setAlpha(f);
+                                        ewcVar22.setAlpha(0.0f);
+                                        tvcVar.j.b(rectF2.centerX(), rectF2.centerY());
+                                        animatorSet2.start();
+                                        return;
+                                    }
+                                    rectF.setEmpty();
+                                }
+                            }
+                            if (SystemClock.uptimeMillis() - tvcVar.w <= 700 && !tvcVar.s && viewGroup2.isAttachedToWindow()) {
+                                tvcVar.h.postOnAnimation(tvcVar.x);
+                                return;
+                            }
+                            tvcVar.u = true;
+                            ewcVar3.setAlpha(0.0f);
+                            rvcVar2.setAlpha(0.0f);
+                            animatorSet2.setDuration(180L);
+                            animatorSet2.start();
+                            return;
+                        }
+                        return;
+                    case 1:
+                        tvcVar.d();
+                        return;
+                    default:
+                        tvcVar.t = true;
+                        return;
+                }
+            }
+        });
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        ofFloat.setDuration(600L);
+        ofFloat.setInterpolator(new LinearInterpolator());
+        ofFloat.addUpdateListener(new o3c(this, (byte) 12));
+        animatorSet.playTogether(ofFloat);
+        animatorSet.addListener(new svc(this, s12Var, ewcVar));
+        qvcVar.post(r1);
     }
 
-    public final void d0(TL_wallet.nftItem nftitem) {
-        if (!B()) {
+    public final void a(boolean z) {
+        if (this.v) {
             return;
         }
-        svc w = w(nftitem);
-        if (w.b()) {
-            if (this.d.o()) {
-                F(w);
-            } else {
-                W(w);
+        this.v = true;
+        pvc pvcVar = this.x;
+        qvc qvcVar = this.h;
+        qvcVar.removeCallbacks(pvcVar);
+        ewc ewcVar = this.i;
+        ewcVar.l(null);
+        fl1 fl1Var = this.p;
+        if (fl1Var != null) {
+            fl1Var.J0.i(false);
+            if (z && this.r >= 1.0f) {
+                RectF rectF = this.o;
+                if (!rectF.isEmpty() && this.p.isAttachedToWindow() && c.T(this.p.getMessageObject(), this.f)) {
+                    float centerY = (((rectF.centerY() - (Math.min(this.n.centerY(), rectF.centerY()) - hl.M(150.0f))) * 2.0f) / 0.6f) / hl.p;
+                    dtc dtcVar = this.p.J0;
+                    dtcVar.l();
+                    pta ptaVar = new pta(new yl4(0.0f));
+                    dtcVar.b0 = ptaVar;
+                    qta qtaVar = new qta(0.0f);
+                    qtaVar.a(0.65f);
+                    qtaVar.b(200.0f);
+                    ptaVar.m = qtaVar;
+                    dtcVar.b0.f(0.001f);
+                    dtcVar.b0.a = Math.max(20.0f, Math.min(36.0f, centerY * 0.04f));
+                    dtcVar.b0.b(new xsc(dtcVar, (byte) 1));
+                    dtcVar.b0.h();
+                }
             }
-        } else if (w.H == 0 && b(w)) {
-            f0(w);
         }
-        k();
+        rvc rvcVar = this.q;
+        rvcVar.setPaused(true);
+        qvcVar.removeView(rvcVar);
+        ewcVar.setPaused(true);
+        qvcVar.removeView(ewcVar);
+        qvcVar.setClickable(false);
+        this.d.setAlpha(this.l);
+        s12 s12Var = this.c;
+        ViewGroup viewGroup = this.a;
+        if (s12Var == null) {
+            this.b.setTranslationY(0.0f);
+        } else {
+            s12Var.t1(1.0f);
+            if (z && this.j.d()) {
+                cv1 cv1Var = this.e;
+                if (cv1Var.getParentLayout() != null) {
+                    ViewGroup view = cv1Var.getParentLayout().getView();
+                    if (view.isAttachedToWindow()) {
+                        int[] iArr = new int[2];
+                        int[] iArr2 = new int[2];
+                        viewGroup.getLocationOnScreen(iArr);
+                        view.getLocationOnScreen(iArr2);
+                        viewGroup.removeView(qvcVar);
+                        qvcVar.setTranslationX(iArr[0] - iArr2[0]);
+                        qvcVar.setTranslationY(iArr[1] - iArr2[1]);
+                        view.addView(qvcVar, new ViewGroup.LayoutParams(-1, -1));
+                        viewGroup = view;
+                    }
+                }
+            }
+        }
+        this.g.run();
+        hl.e3(new nnc(this, viewGroup, (byte) 22), 650L);
+    }
+
+    public final void b(float f, float f2, float f3) {
+        float M = hl.M(60.0f);
+        qvc qvcVar = this.h;
+        float f4 = M / 2.0f;
+        ewc ewcVar = this.i;
+        ewcVar.setTranslationX((f - qvcVar.getLeft()) - f4);
+        ewcVar.setTranslationY((f2 - qvcVar.getTop()) - f4);
+        float f5 = f3 / M;
+        ewcVar.setScaleX(f5);
+        ewcVar.setScaleY(f5);
+        float translationX = ewcVar.getTranslationX();
+        rvc rvcVar = this.q;
+        rvcVar.setTranslationX(translationX);
+        rvcVar.setTranslationY(ewcVar.getTranslationY());
+        rvcVar.setScaleX(f5);
+        rvcVar.setScaleY(f5);
+    }
+
+    public final RectF c(ctc ctcVar) {
+        s12 s12Var = this.c;
+        ViewGroup viewGroup = this.a;
+        if (s12Var == null) {
+            return xyc.a(ctcVar, viewGroup);
+        }
+        ViewGroup viewGroup2 = (ViewGroup) ctcVar.getRootView();
+        RectF a = xyc.a(ctcVar, viewGroup2);
+        int[] iArr = new int[2];
+        viewGroup2.getLocationOnScreen(iArr);
+        a.offset(iArr[0], iArr[1]);
+        viewGroup.getLocationOnScreen(iArr);
+        a.offset(-iArr[0], -iArr[1]);
+        return a;
+    }
+
+    public final void d() {
+        rvc rvcVar = this.q;
+        if (rvcVar == null) {
+            return;
+        }
+        ewc ewcVar = this.i;
+        float flightYaw = ewcVar.getFlightYaw();
+        float flightPitch = ewcVar.getFlightPitch();
+        if (this.p != null) {
+            float max = Math.max(0.0f, Math.min(1.0f, (this.r - 0.55f) / 0.45f));
+            float B = irb.B(max, 2.0f, 3.0f, max * max);
+            flightYaw += ((float) Math.IEEEremainder(this.p.J0.g() - flightYaw, 6.283185307179586d)) * B;
+            flightPitch += ((this.p.J0.k.F * 0.14f) - flightPitch) * B;
+        }
+        rvcVar.r = flightYaw;
+        rvcVar.s = flightPitch;
+        rvcVar.w = true;
+        rvcVar.x = true;
     }
 
     public final void e() {
-        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop;
-        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop2;
-        float pow;
-        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop3;
-        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop4;
-        svc svcVar = this.T0;
-        if (svcVar == null) {
-            stargiftattributebackdrop = null;
-        } else {
-            stargiftattributebackdrop = svcVar.t;
-        }
-        float[] i = ivc.i(stargiftattributebackdrop);
-        svc svcVar2 = this.U0;
-        if (svcVar2 == null) {
-            stargiftattributebackdrop2 = null;
-        } else {
-            stargiftattributebackdrop2 = svcVar2.t;
-        }
-        float[] i2 = ivc.i(stargiftattributebackdrop2);
-        boolean z = this.Y0;
-        float f = this.V0;
-        float f2 = 1.0f;
-        if (z) {
-            pow = mqb.B(f, 2.0f, 3.0f, f * f);
-        } else {
-            pow = 1.0f - ((float) Math.pow(1.0f - f, 4.0d));
-        }
-        float[] fArr = new float[18];
-        float f3 = i[0];
-        float f4 = i[1];
-        float f5 = i[2];
-        float f6 = i2[0];
-        float f7 = i2[1];
-        float f8 = i2[2];
-        float f9 = this.W0;
-        float f10 = this.X0;
-        if (!this.Y0) {
-            f2 = 0.0f;
-        }
-        System.arraycopy(new float[]{f3, f4, f5, f6, f7, f8, f9, f10, pow, f2}, 0, fArr, 0, 10);
-        svc svcVar3 = this.T0;
-        if (svcVar3 == null) {
-            stargiftattributebackdrop3 = null;
-        } else {
-            stargiftattributebackdrop3 = svcVar3.t;
-        }
-        ivc.m(fArr, 0, stargiftattributebackdrop3);
-        svc svcVar4 = this.U0;
-        if (svcVar4 == null) {
-            stargiftattributebackdrop4 = null;
-        } else {
-            stargiftattributebackdrop4 = svcVar4.t;
-        }
-        ivc.m(fArr, 1, stargiftattributebackdrop4);
-        this.c.setStickerStyle(fArr);
-    }
-
-    public final void e0(svc svcVar) {
-        String str = svcVar.a;
-        if (str.equals(this.Q0)) {
-            l();
-        } else if (m(svcVar)) {
-            this.Q0 = str;
-            if (svcVar.b()) {
-                Y(svcVar, false);
-                k();
-            } else {
-                this.R0 = str;
-                f0(svcVar);
-                if (svcVar.H == 0) {
-                    this.R0 = null;
-                    this.Q0 = null;
-                } else {
-                    k();
+        ewc ewcVar = this.d;
+        if (ewcVar.isAttachedToWindow()) {
+            View rootView = ewcVar.getRootView();
+            ViewGroup viewGroup = this.a;
+            if (rootView == viewGroup.getRootView()) {
+                s12 s12Var = this.c;
+                RectF rectF = this.n;
+                if (s12Var == null) {
+                    xyc.f(ewcVar, this.b, viewGroup, rectF);
+                    return;
                 }
-            }
-            P();
-        }
-    }
-
-    public final float f(svc svcVar) {
-        hvc j = j(svcVar);
-        if (j != null) {
-            de0 de0Var = j.E;
-            if (j.getWidth() > 0 && de0Var.getWidth() > 0) {
-                return ((de0Var.getWidth() / j.getWidth()) * 288.0f) / 268.0f;
-            }
-            return 0.77f;
-        }
-        return 0.77f;
-    }
-
-    public final void f0(svc svcVar) {
-        ((otc) this.d.c).Q0(2600L);
-        if (B()) {
-            float[] y = y(svcVar, Float.NaN, Float.NaN, true);
-            RectF b0 = b0(svcVar);
-            if (y != null && b0 != null) {
-                svcVar.g.a((f(svcVar) * b0.width()) / V());
-                svcVar.m.a(0.0f);
-                svcVar.j.a(1.0f);
-                float[] fArr = {b0.centerX(), b0.centerY()};
-                this.s.mapPoints(fArr);
-                J(svcVar, fArr, y, true);
-                performHapticFeedback(3);
-                return;
-            }
-            hvc j = j(svcVar);
-            if (j != null) {
-                j.animate().rotation(3.0f).setDuration(90L).withEndAction(new kvc(j, (byte) 0)).start();
+                rectF.set(xyc.a(ewcVar, viewGroup));
+                rectF.offset(0.0f, s12Var.i4 - s12Var.s2);
             }
         }
-    }
-
-    public final void g(svc svcVar) {
-        svcVar.H = (byte) 0;
-        svcVar.J = 0L;
-        svcVar.g.a(1.0f);
-        svcVar.h.a(1.0f);
-        svcVar.i.a(0.0f);
-        svcVar.m.a(0.0f);
-        svcVar.j.a(0.0f);
-        svcVar.k.a(0.0f);
-        hvc j = j(svcVar);
-        if (j != null) {
-            j.animate().cancel();
-            j.setScaleX(1.0f);
-            j.setScaleY(1.0f);
-        }
-    }
-
-    public final float h() {
-        return (getHeight() - gl.M(64.0f)) - gl.n;
-    }
-
-    public final void h0() {
-        if (!this.b1 && isAttachedToWindow()) {
-            ovc ovcVar = this.F1;
-            removeCallbacks(ovcVar);
-            postOnAnimation(ovcVar);
-        }
-    }
-
-    public final void i(hvc hvcVar) {
-        float f;
-        ArrayList arrayList = this.h;
-        if (!arrayList.contains(hvcVar)) {
-            arrayList.add(hvcVar);
-        }
-        svc w = w(hvcVar.x0);
-        if (w.H == 0) {
-            f = 0.0f;
-        } else {
-            f = 1.0f;
-        }
-        hvcVar.k(w.R, false, f);
-        h0();
-    }
-
-    public final hvc j(svc svcVar) {
-        ArrayList arrayList = this.h;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            hvc hvcVar = (hvc) obj;
-            if (hvcVar.isAttachedToWindow() && hvcVar.x0.address.equals(svcVar.a)) {
-                return hvcVar;
-            }
-        }
-        return null;
-    }
-
-    public final void k() {
-        if (!this.b && !this.f1) {
-            this.e1 = true;
-            jvc jvcVar = this.h1;
-            gl.r(jvcVar);
-            gl.e3(jvcVar, 1500L);
-        }
-    }
-
-    public final void l() {
-        this.R0 = null;
-        this.Q0 = null;
-        Y(null, true);
-        P();
-        k();
-    }
-
-    public final boolean m(svc svcVar) {
-        if (b(svcVar) && G(this.a.getCurrentAccount(), svcVar.b.gift.slug)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        getViewTreeObserver().addOnScrollChangedListener(this.z1);
-        getViewTreeObserver().addOnPreDrawListener(this.A1);
-        for (svc svcVar : this.f.values()) {
-            svcVar.c.I();
-            svcVar.d.I();
-        }
-        h0();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        getViewTreeObserver().removeOnScrollChangedListener(this.z1);
-        getViewTreeObserver().removeOnPreDrawListener(this.A1);
-        removeCallbacks(this.F1);
-        removeCallbacks(this.B1);
-        for (svc svcVar : this.f.values()) {
-            svcVar.c.K();
-            svcVar.d.K();
-        }
-        this.N0 = 0L;
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        int i;
-        float f5;
-        int i2;
-        Paint paint;
-        ArrayList arrayList;
-        RectF rectF;
-        Rect rect;
-        float f6;
-        float f7;
-        svc svcVar;
-        tvc tvcVar = this;
-        Canvas canvas2 = canvas;
-        if (tvcVar.B()) {
-            float f8 = tvcVar.O.a;
-            int i3 = (f8 > 0.01f ? 1 : (f8 == 0.01f ? 0 : -1));
-            RectF rectF2 = tvcVar.I;
-            ?? r10 = 0;
-            Paint paint2 = tvcVar.y;
-            if (i3 < 0) {
-                f2 = 0.0f;
-                i = 0;
-                f = 0.4f;
-                f3 = 2.0f;
-                f4 = 0.6f;
-            } else {
-                float max = Math.max(0.0f, Math.min(1.2f, tvcVar.P.a));
-                float l = Utilities.l(max);
-                f = 0.4f;
-                Paint paint3 = tvcVar.H;
-                paint3.setTextSize(gl.M(15.0f));
-                f2 = 0.0f;
-                f3 = 2.0f;
-                float measureText = (((paint3.measureText(sc6.M0(2131746040, null)) + gl.M(72.0f)) - gl.M(56.0f)) * max) + gl.M(56.0f);
-                canvas2.save();
-                f4 = 0.6f;
-                canvas2.translate(tvcVar.getWidth() / 2.0f, ((1.0f - f8) * gl.M(90.0f)) + tvcVar.h());
-                float f9 = (f8 * 0.4f) + 0.6f;
-                canvas2.scale(f9, f9);
-                int i4 = pqb.d6;
-                e eVar = tvcVar.a;
-                paint2.setColor(en2.f(l, pqb.v0(i4, eVar.getResourceProvider()), -1750963));
-                paint2.setAlpha((int) (Utilities.l(f8) * 255.0f));
-                float f10 = (-measureText) / 2.0f;
-                float f11 = measureText / 2.0f;
-                rectF2.set(f10, -gl.M(28.0f), f11, gl.M(28.0f));
-                canvas2.drawRoundRect(rectF2, gl.M(28.0f), gl.M(28.0f), paint2);
-                float M = (f10 + gl.M(30.0f)) * l;
-                float M2 = gl.M(21.0f);
-                int round = Math.round(tvcVar.d0.a);
-                j49 j49Var = tvcVar.f0;
-                j49Var.I(round, false, false);
-                float f12 = M - M2;
-                i = 0;
-                float f13 = -M2;
-                float f14 = M + M2;
-                j49Var.setBounds((int) f12, (int) f13, (int) f14, (int) M2);
-                PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(en2.f(l, pqb.v0(pqb.G6, eVar.getResourceProvider()), -1), PorterDuff.Mode.SRC_IN);
-                Paint paint4 = tvcVar.e0;
-                paint4.setColorFilter(porterDuffColorFilter);
-                paint4.setAlpha((int) (Utilities.l(f8) * 255.0f));
-                canvas2 = canvas;
-                int saveLayer = canvas2.saveLayer(f12, f13, f14, M2, paint4);
-                j49Var.draw(canvas2);
-                canvas2.restoreToCount(saveLayer);
-                if (l > 0.02f) {
-                    paint3.setColor(-1);
-                    paint3.setAlpha((int) (Utilities.l((l - 0.4f) / 0.6f) * 255.0f));
-                    Paint.FontMetrics fontMetrics = paint3.getFontMetrics();
-                    canvas2.save();
-                    canvas2.clipRect(gl.M(22.0f) + M, -gl.M(28.0f), f11 - gl.M(16.0f), gl.M(28.0f));
-                    canvas2.drawText(sc6.M0(2131746040, null), M + gl.M(22.0f), (-(fontMetrics.ascent + fontMetrics.descent)) / 2.0f, paint3);
-                    canvas2.restore();
-                }
-                canvas2.restore();
-                r10 = 0;
-            }
-            paint2.setShader(r10);
-            paint2.setColorFilter(r10);
-            paint2.setAlpha(255);
-            ArrayList H = tvcVar.H();
-            int size = H.size();
-            int i5 = i;
-            while (i5 < size) {
-                int i6 = i5 + 1;
-                svc svcVar2 = (svc) H.get(i5);
-                rvc rvcVar = svcVar2.e;
-                rvc rvcVar2 = svcVar2.i;
-                float f15 = rvcVar.a;
-                float f16 = svcVar2.f.a;
-                float V = tvcVar.V() * svcVar2.g.a * svcVar2.h.a;
-                float f17 = svcVar2.j.a;
-                byte b = svcVar2.H;
-                if (b == 1 && svcVar2.O && f17 > 0.3f) {
-                    float[] M3 = tvcVar.M(f15 + svcVar2.n.a, f16 + svcVar2.o.a);
-                    float f18 = M3[i];
-                    float f19 = M3[1];
-                    V = mqb.z(f17, 0.15f, 1.0f, V);
-                    f5 = f19;
-                    f15 = f18;
-                } else if (b == 3 || b == 4 || b == 5) {
-                    f5 = f16;
-                } else {
-                    i5 = i6;
-                }
-                float f20 = V;
-                Bitmap a = svcVar2.a();
-                if (a != null) {
-                    if (f20 >= 1.0f) {
-                        canvas2.save();
-                        canvas2.rotate(rvcVar2.a, f15, f5);
-                        Paint paint5 = paint2;
-                        tvcVar.u(canvas2, svcVar2, f15, (gl.M(5.0f) * f17) + gl.M(1.5f) + f5, mqb.z(f17, 0.04f, 1.0f, f20), f17, 0.0f, 1.0f);
-                        canvas.restore();
-                        float l2 = Utilities.l(svcVar2.m.a);
-                        if (svcVar2.H == 4 && svcVar2.W > f4 && tvcVar.j(svcVar2) != null) {
-                            float l3 = Utilities.l((svcVar2.W - f4) / f);
-                            float f21 = (1.0f - ((3.0f - (l3 * f3)) * (l3 * l3))) * 0.45f;
-                            float l4 = (1.0f - (Utilities.l(-svcVar2.V) * f4)) * 0.55f;
-                            if (l2 < 1.0f) {
-                                paint5.setAlpha((int) ((1.0f - l2) * 255.0f));
-                                i2 = size;
-                                paint = paint5;
-                                f7 = f20;
-                                arrayList = H;
-                                rectF = rectF2;
-                                f6 = f5;
-                                svcVar = svcVar2;
-                                tvcVar.r(canvas, svcVar2.v, f15, f6, f7, f21, l4, rvcVar2.a, svcVar2.U, svcVar2.V);
-                            } else {
-                                f6 = f5;
-                                i2 = size;
-                                f7 = f20;
-                                svcVar = svcVar2;
-                                paint = paint5;
-                                arrayList = H;
-                                rectF = rectF2;
-                            }
-                            if (l2 > f2) {
-                                paint.setAlpha((int) (l2 * 255.0f));
-                                canvas2 = canvas;
-                                r(canvas2, a, f15, f6, f7, f21, l4, rvcVar2.a, svcVar.U, svcVar.V);
-                            } else {
-                                canvas2 = canvas;
-                            }
-                            paint.setAlpha(255);
-                        } else {
-                            float f22 = f5;
-                            i2 = size;
-                            paint = paint5;
-                            arrayList = H;
-                            canvas2 = canvas;
-                            rectF = rectF2;
-                            canvas2.save();
-                            canvas2.rotate(rvcVar2.a, f15, f22);
-                            float f23 = f20 / f3;
-                            rectF.set(f15 - f23, f22 - f23, f15 + f23, f23 + f22);
-                            if (l2 < 1.0f) {
-                                paint.setAlpha((int) ((1.0f - l2) * 255.0f));
-                                rect = null;
-                                canvas2.drawBitmap(svcVar2.v, (Rect) null, rectF, paint);
-                            } else {
-                                rect = null;
-                            }
-                            if (l2 > f2) {
-                                paint.setAlpha((int) (l2 * 255.0f));
-                                canvas2.drawBitmap(a, rect, rectF, paint);
-                            }
-                            paint.setAlpha(255);
-                            canvas2.restore();
-                        }
-                        rectF2 = rectF;
-                        paint2 = paint;
-                        i5 = i6;
-                        H = arrayList;
-                        size = i2;
-                        tvcVar = this;
-                    }
-                } else {
-                    tvcVar = this;
-                }
-                i5 = i6;
-            }
-        }
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        h0();
-    }
-
-    public final void p() {
-        gl.C2(this.x1);
-        gl.C2(this.y1);
-        this.y1 = null;
-        this.x1 = null;
-        P();
-        gl.r(this.h1);
-        this.i0 = null;
-        this.b1 = true;
-        if (this.e1) {
-            R();
-        }
-        this.f0.x(false);
-        removeCallbacks(this.F1);
-        removeCallbacks(this.B1);
-        removeCallbacks(this.C1);
-        VelocityTracker velocityTracker = this.P0;
-        if (velocityTracker != null) {
-            velocityTracker.recycle();
-            this.P0 = null;
-        }
-        for (svc svcVar : this.f.values()) {
-            svcVar.c.K();
-            svcVar.d.K();
-        }
-        this.h.clear();
-    }
-
-    public final void q(defpackage.svc r12, float r13, float r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tvc.q(svc, float, float):void");
-    }
-
-    public final void r(Canvas canvas, Bitmap bitmap, float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
-        float f9;
-        float f10;
-        float f11 = f3;
-        float f12 = (f11 * f4) + ((-f11) / 2.0f);
-        float f13 = 0.3f * f11;
-        float f14 = 3.2f * f11;
-        float f15 = 0.72f * f5;
-        float f16 = f13 * f15;
-        double d = f6;
-        float cos = (float) Math.cos(Math.toRadians(d));
-        float sin = (float) Math.sin(Math.toRadians(d));
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            if (i <= 14) {
-                int i3 = 0;
-                for (int i4 = 14; i3 <= i4; i4 = 14) {
-                    float f17 = ((i3 / 14.0f) - 0.5f) * f11;
-                    float f18 = ((i / 14.0f) - 0.5f) * f11;
-                    float f19 = (f17 * cos) - (f18 * sin);
-                    float f20 = (f18 * cos) + (f17 * sin);
-                    float f21 = (f20 * f8) + (f19 * f7);
-                    float f22 = (f20 * f7) + ((-f19) * f8);
-                    float f23 = f12 - f21;
-                    float f24 = 0.0f;
-                    float f25 = 1.0f;
-                    if (f23 > 0.0f) {
-                        float min = Math.min(f15, f23 / f13);
-                        float max = Math.max(0.0f, f23 - f16);
-                        f9 = f13;
-                        f10 = f12;
-                        double d2 = min;
-                        float sin2 = (f10 - (((float) Math.sin(d2)) * f9)) - (((float) Math.cos(d2)) * max);
-                        float sin3 = (max * ((float) Math.sin(d2))) + ((1.0f - ((float) Math.cos(d2))) * f9);
-                        f25 = (((float) Math.cos(d2)) * 0.38f) + 0.62f;
-                        f21 = sin2;
-                        f24 = sin3;
-                    } else {
-                        f9 = f13;
-                        f10 = f12;
-                    }
-                    float f26 = f14 / (f14 - f24);
-                    int i5 = i2 << 1;
-                    float[] fArr = this.K;
-                    fArr[i5] = (((f21 * f7) - (f22 * f8)) * f26) + f;
-                    fArr[i5 + 1] = dp1.g(f22, f7, f21 * f8, f26, f2) - (f24 * 0.15f);
-                    int i6 = (int) (255.0f * f25);
-                    this.L[i2] = Color.rgb(i6, i6, i6);
-                    i3++;
-                    f11 = f3;
-                    i2++;
-                    f12 = f10;
-                    f13 = f9;
-                }
-                i++;
-                f11 = f3;
-                f12 = f12;
-            } else {
-                canvas.drawBitmapMesh(bitmap, 14, 14, this.K, 0, this.L, 0, this.y);
-                return;
-            }
-        }
-    }
-
-    public final void s(Canvas canvas) {
-        float f;
-        int i;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        float f6;
-        RectF rectF;
-        RectF rectF2;
-        RectF rectF3;
-        RectF rectF4;
-        RectF rectF5;
-        auc aucVar;
-        Paint paint;
-        RectF rectF6;
-        int i2;
-        tvc tvcVar;
-        Canvas canvas2;
-        int i3;
-        int i4;
-        float f7;
-        tvc tvcVar2 = this;
-        Canvas canvas3 = canvas;
-        if (tvcVar2.Z0 > 0.0f) {
-            Paint paint2 = tvcVar2.y;
-            paint2.setShader(null);
-            paint2.setColorFilter(null);
-            ArrayList arrayList = tvcVar2.T;
-            int size = arrayList.size();
-            int i5 = 0;
-            while (true) {
-                f = 0.4f;
-                i = -1;
-                f2 = 1.0f;
-                if (i5 >= size) {
-                    break;
-                }
-                Object obj = arrayList.get(i5);
-                i5++;
-                qvc qvcVar = (qvc) obj;
-                float f8 = qvcVar.h / qvcVar.f;
-                if (f8 < 0.1f) {
-                    f7 = f8 / 0.1f;
-                } else {
-                    float f9 = 1.0f - ((f8 - 0.1f) / 0.9f);
-                    f7 = f9 * f9;
-                }
-                float z = mqb.z(f7, 0.4f, 0.6f, qvcVar.e);
-                paint2.setColor(-1);
-                paint2.setAlpha((int) (Utilities.l(f7) * 130.0f));
-                canvas3.save();
-                canvas3.translate(qvcVar.a, qvcVar.b);
-                canvas3.rotate(qvcVar.g);
-                tvcVar2.U.rewind();
-                float f10 = -z;
-                float f11 = f10 * 2.0f;
-                tvcVar2.U.moveTo(0.0f, f11);
-                float f12 = z * 0.35f;
-                float f13 = f10 * 0.35f;
-                tvcVar2.U.lineTo(f12, f13);
-                float f14 = z * 2.0f;
-                tvcVar2.U.lineTo(f14, 0.0f);
-                tvcVar2.U.lineTo(f12, f12);
-                tvcVar2.U.lineTo(0.0f, f14);
-                tvcVar2.U.lineTo(f13, f12);
-                tvcVar2.U.lineTo(f11, 0.0f);
-                tvcVar2.U.lineTo(f13, f13);
-                tvcVar2.U.close();
-                canvas3.drawPath(tvcVar2.U, paint2);
-                canvas3.restore();
-            }
-            paint2.setAlpha(255);
-            ArrayList arrayList2 = tvcVar2.n;
-            int size2 = arrayList2.size();
-            int i6 = 0;
-            while (i6 < size2) {
-                Object obj2 = arrayList2.get(i6);
-                i6++;
-                pvc pvcVar = (pvc) obj2;
-                float l = f2 - Utilities.l(pvcVar.c / 0.42f);
-                float v = dp1.v(l, l, l, f2);
-                Paint paint3 = tvcVar2.G;
-                paint3.setColor(i);
-                paint3.setAlpha((int) (l * 90.0f));
-                paint3.setStrokeWidth(gl.M(2.4f) * l);
-                canvas3.drawCircle(pvcVar.a, pvcVar.b, mqb.z(v, 0.43f, 0.42f, tvcVar2.V()), paint3);
-                f = f;
-                i = -1;
-                f2 = 1.0f;
-            }
-            float f15 = f;
-            float l2 = Utilities.l(tvcVar2.r1.a);
-            if (l2 >= 0.01f && tvcVar2.D()) {
-                Paint paint4 = tvcVar2.t1;
-                paint4.setAlpha((int) (22.0f * l2));
-                canvas3.drawPath(tvcVar2.v1, paint4);
-                float M = gl.M(6.0f);
-                float M2 = gl.M(4.5f);
-                float f16 = M + M2;
-                DashPathEffect dashPathEffect = new DashPathEffect(new float[]{M, M2}, f16 - ((tvcVar2.o1 * gl.M(18.0f)) % f16));
-                Paint paint5 = tvcVar2.s1;
-                paint5.setPathEffect(dashPathEffect);
-                paint5.setStrokeWidth(gl.M(3.2f));
-                paint5.setColor(Color.argb((int) (40.0f * l2), 0, 18, 48));
-                canvas3.drawPath(tvcVar2.v1, paint5);
-                paint5.setStrokeWidth(gl.M(1.8f));
-                paint5.setColor(Color.argb((int) (l2 * 180.0f), 255, 255, 255));
-                canvas3.drawPath(tvcVar2.v1, paint5);
-            }
-            float z2 = b00.z(tvcVar2.b0, 0.6f, tvcVar2.c0, 10.0f);
-            Matrix matrix = tvcVar2.a0;
-            matrix.setScale(tvcVar2.Z0 * 1.5f, 1.0f);
-            matrix.postRotate(-24.0f);
-            float f17 = tvcVar2.Z0;
-            matrix.postTranslate(b00.x(z2, f17, 0.45f, (-f17) * 0.25f), 0.0f);
-            tvcVar2.W.setLocalMatrix(matrix);
-            auc aucVar2 = tvcVar2.c;
-            ArrayList<RectF> stickerObstacles = aucVar2.getStickerObstacles();
-            RectF rectF7 = stickerObstacles.get(0);
-            RectF rectF8 = stickerObstacles.get(1);
-            RectF rectF9 = stickerObstacles.get(2);
-            RectF rectF10 = stickerObstacles.get(3);
-            RectF rectF11 = stickerObstacles.get(4);
-            RectF rectF12 = stickerObstacles.get(5);
-            ArrayList H = tvcVar2.H();
-            int size3 = H.size();
-            int i7 = 0;
-            float f18 = 0.0f;
-            float f19 = 0.0f;
-            float f20 = 0.0f;
-            float f21 = 0.0f;
-            while (i7 < size3) {
-                int i8 = i7 + 1;
-                svc svcVar = (svc) H.get(i7);
-                byte b = svcVar.H;
-                rvc rvcVar = svcVar.f;
-                ArrayList arrayList3 = H;
-                rvc rvcVar2 = svcVar.e;
-                auc aucVar3 = aucVar2;
-                rvc rvcVar3 = svcVar.j;
-                int i9 = size3;
-                rvc rvcVar4 = svcVar.i;
-                Paint paint6 = paint2;
-                rvc rvcVar5 = svcVar.k;
-                rvc rvcVar6 = svcVar.p;
-                if (b != 2 && (b != 1 || (svcVar.O && rvcVar3.a > 0.3f))) {
-                    rectF2 = rectF12;
-                    rectF3 = rectF8;
-                    rectF = rectF9;
-                    rectF4 = rectF10;
-                    rectF5 = rectF11;
-                    rectF6 = rectF7;
-                    aucVar = aucVar3;
-                    paint = paint6;
-                    tvcVar = tvcVar2;
-                    canvas2 = canvas;
-                } else {
-                    Bitmap a = svcVar.a();
-                    float f22 = svcVar.l.a;
-                    float l3 = Utilities.l(svcVar.r.a);
-                    rectF = rectF9;
-                    rectF2 = rectF12;
-                    float z3 = mqb.z(l3, 0.2f, 0.8f, (((1.0f - (svcVar.q.a * 0.9f)) * 0.04f * f22) + 1.0f) * tvcVar2.V() * svcVar.g.a * svcVar.h.a);
-                    if (a != null && z3 >= 1.0f) {
-                        float max = Math.max(rvcVar3.a, 0.7f * f22);
-                        float M3 = (gl.M(9.0f) * max) + gl.M(1.5f);
-                        RectF rectF13 = rectF8;
-                        float sin = ((float) Math.sin(Math.toRadians(tvcVar2.c0))) * M3 * 2.2f;
-                        float sin2 = ((float) Math.sin(Math.toRadians(tvcVar2.b0))) * M3 * 2.2f;
-                        float f23 = rvcVar2.a + svcVar.n.a + sin;
-                        float M4 = ((rvcVar.a + svcVar.o.a) + sin2) - (gl.M(4.0f) * max);
-                        float f24 = rvcVar2.a - (sin * 0.3f);
-                        float f25 = (M3 * 0.22f) + (rvcVar.a - (sin2 * 0.3f));
-                        float l4 = Utilities.l((f22 * 1.5f) + (3.0f * max) + rvcVar6.a + rvcVar5.a);
-                        RectF rectF14 = tvcVar2.G1;
-                        rectF14.set(Math.min(f23, f24) - z3, Math.min(M4, f25) - z3, Math.max(f23, f24) + z3, Math.max(M4, f25) + z3);
-                        boolean intersects = RectF.intersects(rectF14, rectF10);
-                        float f26 = z3 * f15;
-                        rectF4 = rectF10;
-                        RectF rectF15 = tvcVar2.I;
-                        rectF15.set(f23 - f26, M4 - f26, f23 + f26, M4 + f26);
-                        f18 = Math.max(f18, Math.max(n(rectF15, rectF7), n(rectF15, rectF11)) * l3);
-                        f19 = Math.max(f19, n(rectF15, rectF13) * l3);
-                        f20 = Math.max(f20, n(rectF15, rectF2) * l3);
-                        f21 = Math.max(f21, n(rectF15, rectF) * l3);
-                        if (intersects) {
-                            i2 = canvas.saveLayer(rectF14, null);
-                        } else {
-                            i2 = -1;
-                        }
-                        canvas.save();
-                        canvas.rotate(rvcVar4.a, f24, f25);
-                        rectF3 = rectF13;
-                        float f27 = rvcVar6.a;
-                        rectF2 = rectF2;
-                        rectF5 = rectF11;
-                        int i10 = i2;
-                        u(canvas, svcVar, f24, f25, mqb.z(f27, 0.07f, (0.08f * max) + 0.97f, z3), Math.max(max, rvcVar5.a * 0.5f), rvcVar6.a, l4 * l3);
-                        canvas.restore();
-                        float f28 = f23 - z3;
-                        float f29 = M4 - z3;
-                        float f30 = f23 + z3;
-                        float f31 = M4 + z3;
-                        int saveLayer = canvas.saveLayer(f28, f29, f30, f31, null);
-                        paint6.setAlpha((int) (l3 * 255.0f));
-                        float f32 = rvcVar5.a;
-                        if (f32 > 0.004f) {
-                            paint = paint6;
-                            aucVar = aucVar3;
-                            rectF6 = rectF7;
-                            r(canvas, a, f23, M4, z3, f32, 1.0f, rvcVar4.a, svcVar.U, svcVar.V);
-                            tvcVar = this;
-                            canvas2 = canvas;
-                            i3 = saveLayer;
-                            i4 = i10;
-                        } else {
-                            tvcVar = this;
-                            canvas2 = canvas;
-                            paint = paint6;
-                            i3 = saveLayer;
-                            i4 = i10;
-                            aucVar = aucVar3;
-                            rectF6 = rectF7;
-                            canvas2.save();
-                            canvas2.rotate(rvcVar4.a, f23, M4);
-                            float f33 = z3 / 2.0f;
-                            rectF15.set(f23 - f33, M4 - f33, f23 + f33, f33 + M4);
-                            canvas2.drawBitmap(a, (Rect) null, rectF15, paint);
-                            canvas2.restore();
-                        }
-                        paint.setAlpha(255);
-                        canvas2.drawRect(f28, f29, f30, f31, tvcVar.V);
-                        canvas2.restoreToCount(i3);
-                        if (intersects) {
-                            if (intersects) {
-                                aucVar.h(tvcVar.Z0, tvcVar.a1, tvcVar.J);
-                                canvas2.drawPath(tvcVar.J, tvcVar.H1);
-                            }
-                            canvas2.restoreToCount(i4);
-                        }
-                    } else {
-                        rectF3 = rectF8;
-                        rectF4 = rectF10;
-                        rectF5 = rectF11;
-                        aucVar = aucVar3;
-                        paint = paint6;
-                        rectF6 = rectF7;
-                        canvas3 = canvas;
-                        f21 = f21;
-                        tvcVar2 = tvcVar2;
-                        f19 = f19;
-                        aucVar2 = aucVar;
-                        paint2 = paint;
-                        rectF11 = rectF5;
-                        rectF7 = rectF6;
-                        i7 = i8;
-                        H = arrayList3;
-                        size3 = i9;
-                        rectF9 = rectF;
-                        rectF12 = rectF2;
-                        rectF8 = rectF3;
-                        rectF10 = rectF4;
-                    }
-                }
-                canvas3 = canvas2;
-                tvcVar2 = tvcVar;
-                aucVar2 = aucVar;
-                paint2 = paint;
-                rectF11 = rectF5;
-                rectF7 = rectF6;
-                i7 = i8;
-                H = arrayList3;
-                size3 = i9;
-                rectF9 = rectF;
-                rectF12 = rectF2;
-                rectF8 = rectF3;
-                rectF10 = rectF4;
-            }
-            tvc tvcVar3 = tvcVar2;
-            Canvas canvas4 = canvas3;
-            auc aucVar4 = aucVar2;
-            float f34 = f19;
-            float f35 = f21;
-            svc svcVar2 = tvcVar3.i0;
-            if (svcVar2 != null && svcVar2.H == 2) {
-                float f36 = svcVar2.e.a + svcVar2.n.a;
-                float f37 = svcVar2.f.a + svcVar2.o.a;
-                float Q = (tvcVar3.Q(svcVar2) * 0.5f) + gl.M(9.0f);
-                Paint paint7 = tvcVar3.k0;
-                paint7.setColor(-1);
-                Paint.Style style = Paint.Style.STROKE;
-                paint7.setStyle(style);
-                paint7.setStrokeCap(Paint.Cap.ROUND);
-                paint7.setStrokeWidth(gl.M(2.0f));
-                if (paint7.getPathEffect() == null) {
-                    paint7.setPathEffect(new DashPathEffect(new float[]{gl.M(10.0f), gl.M(10.0f)}, 0.5f));
-                }
-                paint7.setShadowLayer(gl.M(0.75f), 0.0f, 0.0f, 1342177280);
-                Paint paint8 = tvcVar3.m0;
-                f3 = f35;
-                paint8.setColor(-1);
-                paint8.setStyle(style);
-                paint8.setStrokeWidth(gl.M(2.66f));
-                paint8.setShadowLayer(gl.M(0.75f), 0.0f, 0.0f, 1342177280);
-                Paint paint9 = tvcVar3.l0;
-                paint9.setColor(-15033089);
-                canvas4.save();
-                canvas4.rotate(svcVar2.i.a, f36, f37);
-                float f38 = f36 - Q;
-                float f39 = f37 - Q;
-                float f40 = f36 + Q;
-                float f41 = f37 + Q;
-                f4 = f34;
-                f5 = f20;
-                canvas4.drawArc(f38, f39, f40, f41, 0.0f, 180.0f, false, paint7);
-                canvas.drawArc(f38, f39, f40, f41, 180.0f, 180.0f, false, paint7);
-                for (int i11 = -1; i11 <= 1; i11 += 2) {
-                    float f42 = (i11 * Q) + f36;
-                    canvas.drawCircle(f42, f37, gl.M(5.66f), paint8);
-                    canvas.drawCircle(f42, f37, gl.M(4.66f), paint9);
-                }
-                canvas.restore();
-            } else {
-                f3 = f35;
-                f4 = f34;
-                f5 = f20;
-            }
-            xtc xtcVar = aucVar4.O;
-            float round = Math.round(f3 * 20.0f) / 20.0f;
-            if (round != aucVar4.K) {
-                aucVar4.K = round;
-                aucVar4.I.invalidate();
-            }
-            if (Math.max(f5, f18) > 0.0f) {
-                f6 = 1.0f;
-            } else {
-                f6 = 0.0f;
-            }
-            if (f6 != aucVar4.h) {
-                aucVar4.h = f6;
-                xtcVar.invalidate();
-            }
-            float round2 = Math.round(f18 * 20.0f) / 20.0f;
-            float round3 = Math.round(f4 * 20.0f) / 20.0f;
-            if (round2 != aucVar4.e0) {
-                aucVar4.e0 = round2;
-                xtcVar.invalidate();
-                aucVar4.P.invalidate();
-            }
-            if (round3 != aucVar4.f0) {
-                aucVar4.f0 = round3;
-                aucVar4.H.invalidate();
-            }
-        }
-    }
-
-    public final void t(Canvas canvas, svc svcVar, float f, float f2, boolean z) {
-        float f3;
-        ImageReceiver imageReceiver = svcVar.d;
-        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = svcVar.t;
-        Bitmap n = imageReceiver.n();
-        if (n != null && stargiftattributebackdrop != null) {
-            canvas.save();
-            Path path = this.J;
-            float f4 = this.Z0;
-            float f5 = this.a1;
-            path.rewind();
-            float f6 = 0.15f;
-            Path.Direction direction = Path.Direction.CW;
-            path.addRoundRect(0.0f, 0.0f, f4, f5, (f4 * 0.15f) / 2.0f, (f5 * 0.15f) / 1.212122f, direction);
-            canvas.clipPath(this.J);
-            this.c.h(this.Z0, this.a1, this.J);
-            canvas.clipPath(this.J, Region.Op.DIFFERENCE);
-            int i = (f2 > 0.0f ? 1 : (f2 == 0.0f ? 0 : -1));
-            if (i >= 0 && !z) {
-                this.J.rewind();
-                this.J.addCircle(this.W0 * this.Z0, this.X0 * this.a1, f2, direction);
-                canvas.clipPath(this.J);
-            }
-            PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(stargiftattributebackdrop.pattern_color | (-16777216), PorterDuff.Mode.SRC_IN);
-            Paint paint = this.y;
-            paint.setColorFilter(porterDuffColorFilter);
-            float f7 = this.Z0 / 336.0f;
-            float f8 = this.a1 / 205.0f;
-            int i2 = 16;
-            int i3 = 0;
-            int i4 = 16;
-            while (i4 < 336) {
-                int i5 = ((i3 % 2) * 18) + i2;
-                while (i5 < 205) {
-                    float f9 = i4 * f7;
-                    float f10 = i5 * f8;
-                    float f11 = f6;
-                    float f12 = f7 * 12.0f;
-                    float l = Utilities.l(Math.min(Math.min(i4, 336 - i4), Math.min(i5, 205 - i5)) / 48.0f);
-                    int i6 = i;
-                    float B = f * f11 * mqb.B(l, 2.0f, 3.0f, l * l);
-                    if (i6 >= 0) {
-                        float l2 = Utilities.l((f2 - Utilities.t(f9, f10, this.W0 * this.Z0, this.X0 * this.a1)) / gl.M(120.0f));
-                        if (z) {
-                            f12 = mqb.B(l2, 0.8f, 1.0f, f12);
-                            B *= 1.0f - Utilities.l(l2 * 1.6f);
-                        } else {
-                            f3 = f9;
-                            f12 *= (((((float) Math.sin(l2 * 3.141592653589793d)) * 0.28f) + l2) * 0.8f) + 0.2f;
-                            B *= Utilities.l(l2 * 1.6f);
-                            paint.setAlpha((int) (B * 255.0f));
-                            float f13 = f12 / 2.0f;
-                            RectF rectF = this.I;
-                            rectF.set(f3 - f13, f10 - f13, f3 + f13, f10 + f13);
-                            canvas.drawBitmap(n, (Rect) null, rectF, paint);
-                            i5 += 37;
-                            f6 = f11;
-                            i = i6;
-                        }
-                    }
-                    f3 = f9;
-                    paint.setAlpha((int) (B * 255.0f));
-                    float f132 = f12 / 2.0f;
-                    RectF rectF2 = this.I;
-                    rectF2.set(f3 - f132, f10 - f132, f3 + f132, f10 + f132);
-                    canvas.drawBitmap(n, (Rect) null, rectF2, paint);
-                    i5 += 37;
-                    f6 = f11;
-                    i = i6;
-                }
-                i4 += 33;
-                i3++;
-                i2 = 16;
-            }
-            paint.setColorFilter(null);
-            paint.setAlpha(255);
-            canvas.restore();
-        }
-    }
-
-    public final void u(Canvas canvas, svc svcVar, float f, float f2, float f3, float f4, float f5, float f6) {
-        if (f6 > 0.01f && svcVar.w != null) {
-            float f7 = (((0.05f * f4) + 1.0f) * ((f3 * 176.0f) / 128.0f)) / 2.0f;
-            float f8 = f - f7;
-            float f9 = f2 - f7;
-            float f10 = f + f7;
-            float f11 = f2 + f7;
-            RectF rectF = this.I;
-            rectF.set(f8, f9, f10, f11);
-            Paint paint = this.y;
-            int alpha = paint.getAlpha();
-            paint.setColor(-16044452);
-            float l = Utilities.l(svcVar.m.a);
-            paint.setAlpha((int) (l * Utilities.l((f5 * 0.12f) + (f4 * (-0.049999997f)) + 0.16f) * 255.0f * f6));
-            canvas.drawBitmap(svcVar.w, (Rect) null, rectF, paint);
-            paint.setColor(-1);
-            paint.setAlpha(alpha);
-        }
-    }
-
-    public final svc w(TL_wallet.nftItem nftitem) {
-        String str = nftitem.address;
-        LinkedHashMap linkedHashMap = this.f;
-        svc svcVar = (svc) linkedHashMap.get(str);
-        if (svcVar == null) {
-            svcVar = new svc(this, nftitem);
-            linkedHashMap.put(nftitem.address, svcVar);
-        }
-        svcVar.b = nftitem;
-        return svcVar;
-    }
-
-    public final void x(float r19, float r20, boolean r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tvc.x(float, float, boolean):void");
-    }
-
-    public final float[] y(svc svcVar, float f, float f2, boolean z) {
-        float f3;
-        float f4;
-        float f5;
-        ArrayList arrayList;
-        float nextFloat;
-        if (!z) {
-            svcVar.N = false;
-            return new float[]{f, f2, svcVar.h.b};
-        }
-        ArrayList<RectF> stickerObstacles = this.c.getStickerObstacles();
-        float f6 = this.Z0 * 0.012f;
-        int size = stickerObstacles.size();
-        int i = 0;
-        while (i < size) {
-            RectF rectF = stickerObstacles.get(i);
-            i++;
-            float f7 = -f6;
-            rectF.inset(f7, f7);
-        }
-        stickerObstacles.get(2).left -= this.Z0 * 0.035f;
-        float M = gl.M(32.0f) / V();
-        float f8 = svcVar.h.b;
-        svcVar.N = false;
-        ArrayList arrayList2 = new ArrayList();
-        for (svc svcVar2 : this.f.values()) {
-            if (svcVar2 != svcVar && svcVar2.b()) {
-                arrayList2.add(svcVar2);
-            }
-        }
-        boolean z2 = (Float.isNaN(f) || Float.isNaN(f2)) ? false : true;
-        if (z2 || svcVar != this.l1 || this.n1 == null || !arrayList2.isEmpty()) {
-            if (z2) {
-                f3 = f;
-                f4 = f2;
-            } else {
-                f3 = this.Z0 * 0.6f;
-                f4 = this.a1 * 0.68f;
-            }
-            Random random = new Random((System.nanoTime() / 400000000) + (arrayList2.size() * 31) + (svcVar.a.hashCode() * 7919));
-            float e = km8.e(random, 0.04f, 0.05f);
-            float f9 = 0.5f;
-            float nextFloat2 = (((random.nextFloat() - 0.5f) * 0.08f) + 0.5f) * this.Z0;
-            float nextFloat3 = this.a1 * (((random.nextFloat() - 0.5f) * 0.08f) + 0.55f);
-            float V = V() * M * 0.5f;
-            float f10 = -3.4028235E38f;
-            float[] fArr = null;
-            float f11 = V;
-            while (f11 <= this.a1 - V) {
-                float f12 = f9;
-                float f13 = V;
-                while (true) {
-                    float f14 = this.Z0;
-                    if (f13 <= f14 - V) {
-                        float min = Math.min(Math.min(f13, f14 - f13), Math.min(f11, this.a1 - f11));
-                        float f15 = e;
-                        float min2 = Math.min(Math.max(0.74f, 1.0f - (arrayList2.size() * e)) * f8, min / (V() * f12));
-                        int size2 = stickerObstacles.size();
-                        float f16 = M;
-                        float f17 = f8;
-                        int i2 = 0;
-                        float f18 = Float.MAX_VALUE;
-                        while (i2 < size2) {
-                            ArrayList<RectF> arrayList3 = stickerObstacles;
-                            RectF rectF2 = stickerObstacles.get(i2);
-                            f18 = Math.min(f18, Utilities.t(f13, f11, Math.max(rectF2.left, Math.min(rectF2.right, f13)), Math.max(rectF2.top, Math.min(rectF2.bottom, f11))));
-                            i2++;
-                            stickerObstacles = arrayList3;
-                            z2 = z2;
-                        }
-                        ArrayList<RectF> arrayList4 = stickerObstacles;
-                        boolean z3 = z2;
-                        float min3 = Math.min(min2, f18 / (V() * 0.44f));
-                        int i3 = 0;
-                        for (int size3 = arrayList2.size(); i3 < size3; size3 = size3) {
-                            Object obj = arrayList2.get(i3);
-                            i3++;
-                            svc svcVar3 = (svc) obj;
-                            min3 = Math.min(min3, (Utilities.t(f13, f11, svcVar3.e.b, svcVar3.f.b) / (V() * 0.29f)) - svcVar3.h.b);
-                        }
-                        float l = ((Utilities.l((min - ((V() * f12) * min3)) / gl.M(14.0f)) * 0.1f) + 0.9f) * min3;
-                        if (l < f16) {
-                            arrayList = arrayList2;
-                        } else {
-                            if (arrayList2.isEmpty()) {
-                                float f19 = this.Z0 * 0.6f;
-                                float A = me4.A(f3, f19, 0.2f, f19);
-                                float f20 = this.a1 * 0.68f;
-                                nextFloat = (random.nextFloat() * gl.M(5.0f)) + (V() * 1.1f * l) + (Utilities.t(f13, f11, A, me4.A(f4, f20, 0.2f, f20)) * (-0.45f));
-                                f5 = l;
-                                arrayList = arrayList2;
-                            } else {
-                                float f21 = f11 * l * l;
-                                float f22 = l * l;
-                                int size4 = arrayList2.size();
-                                float f23 = f13 * l * l;
-                                int i4 = 0;
-                                float f24 = Float.MAX_VALUE;
-                                float f25 = 0.0f;
-                                while (i4 < size4) {
-                                    Object obj2 = arrayList2.get(i4);
-                                    int i5 = i4 + 1;
-                                    svc svcVar4 = (svc) obj2;
-                                    float f26 = l;
-                                    rvc rvcVar = svcVar4.e;
-                                    int i6 = size4;
-                                    rvc rvcVar2 = svcVar4.h;
-                                    ArrayList arrayList5 = arrayList2;
-                                    rvc rvcVar3 = svcVar4.f;
-                                    f24 = Math.min(f24, Utilities.t(f13, f11, rvcVar.b, rvcVar3.b) - ((rvcVar2.b + f26) * (V() * 0.4f)));
-                                    float f27 = rvcVar2.b;
-                                    float f28 = f27 * f27;
-                                    float f29 = svcVar4.e.b;
-                                    f23 = (f29 * f28) + f23;
-                                    f21 = (rvcVar3.b * f28) + f21;
-                                    f22 += f28;
-                                    f25 = Math.max(0.0f, 1.0f - (Math.abs(rvcVar3.b - f11) / (V() * 0.12f))) + Math.max(0.0f, 1.0f - (Math.abs(f29 - f13) / (V() * 0.12f))) + f25;
-                                    l = f26;
-                                    i4 = i5;
-                                    size4 = i6;
-                                    arrayList2 = arrayList5;
-                                }
-                                f5 = l;
-                                arrayList = arrayList2;
-                                nextFloat = ((random.nextFloat() * gl.M(10.0f)) + (((((Math.min(Math.min(min, f18), V()) * 0.2f) + ((V() * (f5 * 0.9f)) + ((f24 < 0.0f ? f24 * 2.5f : Math.min(f24, V() * 0.3f)) * 1.2f))) - (Utilities.t(f23 / f22, f21 / f22, nextFloat2, nextFloat3) * 0.35f)) - ((V() * f25) * 0.08f)) - (Utilities.t(f13, f11, this.Z0 * f12, this.a1 * 0.55f) * 0.04f))) - (z3 ? Utilities.t(f13, f11, f3, f4) * 0.04f : 0.0f);
-                            }
-                            if (nextFloat > f10) {
-                                f10 = nextFloat;
-                                fArr = new float[]{f13, f11, f5};
-                            }
-                        }
-                        f13 += gl.M(5.0f);
-                        e = f15;
-                        M = f16;
-                        f8 = f17;
-                        stickerObstacles = arrayList4;
-                        z2 = z3;
-                        arrayList2 = arrayList;
-                    }
-                }
-                f11 += gl.M(5.0f);
-                f9 = f12;
-                e = e;
-            }
-            return fArr;
-        }
-        return (float[]) this.n1.clone();
     }
 }

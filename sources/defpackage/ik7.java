@@ -1,21 +1,32 @@
 package defpackage;
-public final class ik7 extends jx2 {
-    public Object a;
-    public Object b;
-    public Object c;
-    public Object d;
-    public final kk7 e;
-    public int f;
+public final class ik7 implements r2a {
+    public final long a;
+    public final jk7[] b;
+    public final int c;
 
-    public ik7(kk7 kk7Var, ix2 ix2Var) {
-        super(ix2Var);
-        this.e = kk7Var;
+    public ik7(long j, jk7[] jk7VarArr, int i) {
+        this.a = j;
+        this.b = jk7VarArr;
+        this.c = i;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= Integer.MIN_VALUE;
-        return this.e.c(null, this);
+    public final boolean c() {
+        return true;
+    }
+
+    @Override
+    public final boolean d() {
+        return false;
+    }
+
+    @Override
+    public final defpackage.q2a e(long r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ik7.e(long):q2a");
+    }
+
+    @Override
+    public final long h() {
+        return this.a;
     }
 }

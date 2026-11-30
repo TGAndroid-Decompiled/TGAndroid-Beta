@@ -1,28 +1,32 @@
 package defpackage;
 
-import android.view.View;
-public final class e88 implements View.OnClickListener {
+import android.animation.ValueAnimator;
+public final class e88 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final h88 b;
-    public final g63 c;
-    public final cfb d;
+    public final t98 b;
 
-    public e88(h88 h88Var, cfb cfbVar, g63 g63Var) {
-        this.a = (byte) 2;
-        this.b = h88Var;
-        this.d = cfbVar;
-        this.c = g63Var;
+    public e88(t98 t98Var, byte b) {
+        this.a = b;
+        this.b = t98Var;
     }
 
     @Override
-    public final void onClick(android.view.View r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.e88.onClick(android.view.View):void");
-    }
-
-    public e88(h88 h88Var, g63 g63Var, cfb cfbVar, byte b) {
-        this.a = b;
-        this.b = h88Var;
-        this.c = g63Var;
-        this.d = cfbVar;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        t98 t98Var = this.b;
+        switch (b) {
+            case 0:
+                t98Var.x2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                t98Var.invalidate();
+                return;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                t98Var.j3 = floatValue;
+                t98Var.h3.setTransitionProgress(floatValue);
+                return;
+            default:
+                t98Var.D0(valueAnimator);
+                return;
+        }
     }
 }

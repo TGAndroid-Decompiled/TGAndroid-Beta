@@ -1,27 +1,10 @@
 package defpackage;
-
-import android.content.SharedPreferences;
 public abstract class t1f {
-    public static SharedPreferences a;
-
-    public static void a(int i) {
-        SharedPreferences sharedPreferences = a;
-        if (sharedPreferences != null) {
-            SharedPreferences.Editor edit = sharedPreferences.edit();
-            for (String str : a.getAll().keySet()) {
-                if (str.startsWith("confirm_shown_" + i + "_")) {
-                    edit.remove(str);
-                }
-            }
-            edit.apply();
+    public static lt5 a(int i, int i2) {
+        if (i2 <= Integer.MIN_VALUE) {
+            lt5 lt5Var = lt5.d;
+            return lt5.d;
         }
-    }
-
-    public static boolean b(int i, long j) {
-        return a.getBoolean(String.format("confirm_shown_%d_%d", Integer.valueOf(i), Long.valueOf(j)), false);
-    }
-
-    public static void c(int i, long j) {
-        a.edit().putBoolean(String.format("confirm_shown_%d_%d", Integer.valueOf(i), Long.valueOf(j)), true).apply();
+        return new lt5(i, i2 - 1, 1);
     }
 }

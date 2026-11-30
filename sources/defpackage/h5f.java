@@ -1,26 +1,44 @@
 package defpackage;
 
-import java.io.UnsupportedEncodingException;
+import android.os.Build;
+import android.os.Trace;
+import android.util.Log;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 public abstract class h5f {
-    public static byte[] a(String str) {
-        if (str != null) {
-            try {
-                return str.getBytes("UTF-8");
-            } catch (UnsupportedEncodingException e) {
-                throw new Error(e);
-            }
+    public static long a;
+    public static Method b;
+
+    public static void a(String str) {
+        if (str.length() > 127) {
+            str = str.substring(0, 127);
         }
-        return null;
+        Trace.beginSection(str);
     }
 
-    public static int b(String str) {
-        if (str != null) {
-            try {
-                return str.getBytes("UTF-8").length;
-            } catch (UnsupportedEncodingException unused) {
-                throw new RuntimeException();
-            }
+    public static boolean b() {
+        if (Build.VERSION.SDK_INT >= 29) {
+            return k5c.a();
         }
-        return 0;
+        try {
+            Method method = b;
+            if (method == null) {
+                a = Trace.class.getField("TRACE_TAG_APP").getLong(null);
+                method = Trace.class.getMethod("isTagEnabled", Long.TYPE);
+                b = method;
+            }
+            return ((Boolean) method.invoke(null, Long.valueOf(a))).booleanValue();
+        } catch (Exception e) {
+            if (e instanceof InvocationTargetException) {
+                Throwable cause = e.getCause();
+                if (!(cause instanceof RuntimeException)) {
+                    llb.h(cause);
+                    return false;
+                }
+                throw ((RuntimeException) cause);
+            }
+            Log.v("Trace", "Unable to call isTagEnabled via reflection", e);
+            return false;
+        }
     }
 }

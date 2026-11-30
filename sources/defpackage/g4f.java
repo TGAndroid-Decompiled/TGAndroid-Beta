@@ -1,33 +1,17 @@
 package defpackage;
-public final class g4f {
-    public final ele a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
 
-    public g4f(ele eleVar, String str, Object[] objArr) {
-        this.a = eleVar;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
-        }
-        int i = charAt & 8191;
-        int i2 = 13;
-        int i3 = 1;
-        while (true) {
-            int i4 = i3 + 1;
-            char charAt2 = str.charAt(i3);
-            if (charAt2 >= 55296) {
-                i |= (charAt2 & 8191) << i2;
-                i2 += 13;
-                i3 = i4;
-            } else {
-                this.d = i | (charAt2 << i2);
-                return;
+import java.io.Serializable;
+public abstract class g4f {
+    public static jjb a(jjb jjbVar) {
+        if (!(jjbVar instanceof ljb)) {
+            if (jjbVar instanceof kjb) {
+                return jjbVar;
             }
+            if (jjbVar instanceof Serializable) {
+                return new kjb(jjbVar);
+            }
+            return new ljb(jjbVar);
         }
+        return jjbVar;
     }
 }

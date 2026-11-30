@@ -1,29 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-public final class clc extends llc {
-    public final mlc u0;
-
-    public clc(mlc mlcVar, Context context, boolean z, int i, kqb kqbVar) {
-        super(i, kqbVar, context, z);
-        this.u0 = mlcVar;
+import android.view.View;
+public abstract class clc {
+    public static CharSequence a(View view) {
+        return view.getAccessibilityPaneTitle();
     }
 
-    @Override
-    public final void f(float f, int i, int i2) {
-        int i3;
-        boolean z;
-        super.f(f, i, i2);
-        if (f <= 0.5f) {
-            i3 = i;
-        } else {
-            i3 = i2;
-        }
-        if (i < i2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.u0.A(i3, z);
+    public static boolean b(View view) {
+        return view.isAccessibilityHeading();
+    }
+
+    public static boolean c(View view) {
+        return view.isScreenReaderFocusable();
+    }
+
+    public static void d(View view, boolean z) {
+        view.setAccessibilityHeading(z);
+    }
+
+    public static void e(View view, CharSequence charSequence) {
+        view.setAccessibilityPaneTitle(charSequence);
+    }
+
+    public static void f(View view, boolean z) {
+        view.setScreenReaderFocusable(z);
     }
 }

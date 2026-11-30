@@ -11,13 +11,13 @@ import java.util.HashMap;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.RadioButton;
-public abstract class f extends l99 implements ap7 {
+public abstract class f extends ra9 implements hq7 {
     public static final byte[] q3 = new byte[1024];
     public boolean f3;
     public final zr g3;
     public final HashMap h3;
     public final HashMap i3;
-    public oqb j3;
+    public wrb j3;
     public final e k3;
     public final ArrayList l3;
     public final ArrayList m3;
@@ -34,9 +34,9 @@ public abstract class f extends l99 implements ap7 {
         this.n3 = i;
         this.p3 = eVar;
         if (i == 2) {
-            nrb.h(pqb.h5, null, this);
+            vsb.h(xrb.h5, null, this);
         } else {
-            nrb.h(pqb.d6, null, this);
+            vsb.h(xrb.d6, null, this);
         }
         setItemAnimator(null);
         setLayoutAnimation(null);
@@ -49,37 +49,37 @@ public abstract class f extends l99 implements ap7 {
         e eVar2 = new e(this, context);
         this.k3 = eVar2;
         setAdapter(eVar2);
-        setOnItemClickListener(new z89() {
+        setOnItemClickListener(new fa9() {
             @Override
-            public final void e(int i2, View view) {
-                oqb oqbVar = ((ThemesHorizontalListCell$InnerThemeView) view).b;
+            public final void d(int i2, View view) {
+                wrb wrbVar = ((ThemesHorizontalListCell$InnerThemeView) view).b;
                 f fVar = f.this;
-                fVar.E1(oqbVar, view);
+                fVar.E1(wrbVar, view);
                 int left = view.getLeft();
                 int right = view.getRight();
                 if (left < 0) {
-                    fVar.z0(left - gl.M(8.0f), 0, null);
+                    fVar.z0(left - hl.M(8.0f), 0, null);
                 } else if (right > fVar.getMeasuredWidth()) {
                     fVar.z0(right - fVar.getMeasuredWidth(), 0, null);
                 }
             }
         });
-        setOnItemLongClickListener(new b99() {
+        setOnItemLongClickListener(new ha9() {
             @Override
-            public final boolean e(int i2, View view) {
+            public final boolean d(int i2, View view) {
                 f.this.F1(((ThemesHorizontalListCell$InnerThemeView) view).b);
                 return true;
             }
         });
     }
 
-    public final void C1(oqb oqbVar) {
+    public final void C1(wrb wrbVar) {
         int childCount = getChildCount();
         for (int i = 0; i < childCount; i++) {
             View childAt = getChildAt(i);
             if (childAt instanceof ThemesHorizontalListCell$InnerThemeView) {
                 ThemesHorizontalListCell$InnerThemeView themesHorizontalListCell$InnerThemeView = (ThemesHorizontalListCell$InnerThemeView) childAt;
-                if (themesHorizontalListCell$InnerThemeView.b == oqbVar && themesHorizontalListCell$InnerThemeView.c()) {
+                if (themesHorizontalListCell$InnerThemeView.b == wrbVar && themesHorizontalListCell$InnerThemeView.c()) {
                     themesHorizontalListCell$InnerThemeView.b.V = true;
                     themesHorizontalListCell$InnerThemeView.a();
                 }
@@ -88,16 +88,16 @@ public abstract class f extends l99 implements ap7 {
     }
 
     public final void D1(int i) {
-        oqb B0;
+        wrb B0;
         View view;
         if (i == 0 && (view = (View) getParent()) != null) {
             i = view.getMeasuredWidth();
         }
         if (i != 0) {
             if (this.n3 == 1) {
-                B0 = pqb.J;
+                B0 = xrb.J;
             } else {
-                B0 = pqb.B0();
+                B0 = xrb.B0();
             }
             this.j3 = B0;
             ArrayList arrayList = this.m3;
@@ -105,22 +105,22 @@ public abstract class f extends l99 implements ap7 {
             if (indexOf < 0 && (indexOf = this.l3.indexOf(this.j3) + arrayList.size()) < 0) {
                 return;
             }
-            this.g3.g1(indexOf, (i - gl.M(76.0f)) / 2);
+            this.g3.g1(indexOf, (i - hl.M(76.0f)) / 2);
         }
     }
 
-    public final void E1(oqb oqbVar, View view) {
+    public final void E1(wrb wrbVar, View view) {
         String str;
-        oqb B0;
+        wrb B0;
         boolean z;
         boolean z2;
-        TLRPC.TL_theme tL_theme = oqbVar.G;
+        TLRPC.TL_theme tL_theme = wrbVar.G;
         if (tL_theme != null) {
-            if (oqbVar.V) {
+            if (wrbVar.V) {
                 if (tL_theme.document == null) {
                     org.telegram.ui.ActionBar.e eVar = this.p3;
                     if (eVar != null) {
-                        eVar.presentFragment(new ntb(oqbVar, null, true));
+                        eVar.presentFragment(new vub(wrbVar, null, true));
                         return;
                     }
                     return;
@@ -130,29 +130,29 @@ public abstract class f extends l99 implements ap7 {
             }
         }
         SharedPreferences.Editor edit = org.telegram.messenger.a.b.getSharedPreferences("themeconfig", 0).edit();
-        if (this.n3 != 1 && !oqbVar.o()) {
+        if (this.n3 != 1 && !wrbVar.o()) {
             str = "lastDayTheme";
         } else {
             str = "lastDarkTheme";
         }
-        edit.putString(str, oqbVar.k());
+        edit.putString(str, wrbVar.k());
         edit.commit();
         if (this.n3 == 1) {
-            if (oqbVar != pqb.J) {
-                if (pqb.I == pqb.J) {
+            if (wrbVar != xrb.J) {
+                if (xrb.I == xrb.J) {
                     z2 = true;
                 } else {
                     z2 = false;
                 }
-                pqb.J = oqbVar;
+                xrb.J = wrbVar;
                 if (z2) {
-                    pqb.l(true);
+                    xrb.l(true);
                 }
             } else {
                 return;
             }
-        } else if (oqbVar != pqb.B0()) {
-            pqb.I1(oqbVar, false, -1, view);
+        } else if (wrbVar != xrb.B0()) {
+            xrb.I1(wrbVar, false, -1, view);
         } else {
             return;
         }
@@ -163,9 +163,9 @@ public abstract class f extends l99 implements ap7 {
             if (childAt instanceof ThemesHorizontalListCell$InnerThemeView) {
                 ThemesHorizontalListCell$InnerThemeView themesHorizontalListCell$InnerThemeView = (ThemesHorizontalListCell$InnerThemeView) childAt;
                 if (themesHorizontalListCell$InnerThemeView.b0.n3 == 1) {
-                    B0 = pqb.J;
+                    B0 = xrb.J;
                 } else {
-                    B0 = pqb.B0();
+                    B0 = xrb.B0();
                 }
                 RadioButton radioButton = themesHorizontalListCell$InnerThemeView.a;
                 if (themesHorizontalListCell$InnerThemeView.b == B0) {
@@ -176,9 +176,9 @@ public abstract class f extends l99 implements ap7 {
                 radioButton.a(z, true);
             }
         }
-        nz3.q(oqbVar, oqbVar.Z);
+        qz3.q(wrbVar, wrbVar.Z);
         if (this.n3 != 1) {
-            pqb.K1(this.p3);
+            xrb.K1(this.p3);
         }
     }
 
@@ -186,19 +186,19 @@ public abstract class f extends l99 implements ap7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ep7.Y1) {
+        if (i == lq7.Y1) {
             String str = (String) objArr[0];
             File file = (File) objArr[1];
-            oqb oqbVar = (oqb) this.h3.get(str);
-            if (oqbVar != null) {
+            wrb wrbVar = (wrb) this.h3.get(str);
+            if (wrbVar != null) {
                 this.h3.remove(str);
-                if (this.i3.remove(oqbVar) != null) {
-                    Utilities.e.c(new dva(this, oqbVar, file, (byte) 29));
+                if (this.i3.remove(wrbVar) != null) {
+                    Utilities.e.c(new lwa(this, wrbVar, file, (byte) 29));
                 } else {
-                    C1(oqbVar);
+                    C1(wrbVar);
                 }
             }
-        } else if (i == ep7.Z1) {
+        } else if (i == lq7.Z1) {
             this.h3.remove((String) objArr[0]);
         }
     }
@@ -207,8 +207,8 @@ public abstract class f extends l99 implements ap7 {
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         for (int i = 0; i < 4; i++) {
-            ep7.f(i).b(this, ep7.Y1);
-            ep7.f(i).b(this, ep7.Z1);
+            lq7.f(i).b(this, lq7.Y1);
+            lq7.f(i).b(this, lq7.Z1);
         }
     }
 
@@ -216,8 +216,8 @@ public abstract class f extends l99 implements ap7 {
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         for (int i = 0; i < 4; i++) {
-            ep7.f(i).n(this, ep7.Y1);
-            ep7.f(i).n(this, ep7.Z1);
+            lq7.f(i).n(this, lq7.Y1);
+            lq7.f(i).n(this, lq7.Z1);
         }
     }
 
@@ -227,20 +227,20 @@ public abstract class f extends l99 implements ap7 {
         int i;
         super.onDraw(canvas);
         if (this.f3) {
-            if (sc6.a0) {
+            if (xd6.a0) {
                 M = 0.0f;
             } else {
-                M = gl.M(20.0f);
+                M = hl.M(20.0f);
             }
             float f = M;
             float measuredHeight = getMeasuredHeight() - 1;
             int measuredWidth = getMeasuredWidth();
-            if (sc6.a0) {
-                i = gl.M(20.0f);
+            if (xd6.a0) {
+                i = hl.M(20.0f);
             } else {
                 i = 0;
             }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, pqb.j0);
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, xrb.j0);
         }
     }
 
@@ -262,6 +262,6 @@ public abstract class f extends l99 implements ap7 {
         this.f3 = z;
     }
 
-    public void F1(oqb oqbVar) {
+    public void F1(wrb wrbVar) {
     }
 }

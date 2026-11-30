@@ -1,54 +1,115 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
-import j$.util.Objects;
+import android.view.ViewGroup;
+import android.widget.TextView;
 import java.util.ArrayList;
-public final class ga4 extends sac {
-    public static final int b = 0;
+public final class ga4 extends ViewGroup implements hq7 {
+    public static final int e = 0;
+    public final trb a;
+    public final TextView b;
+    public final int c;
+    public ArrayList d;
 
-    static {
-        sac.h(new sac());
+    public ga4(int i, trb trbVar, Context context) {
+        super(context);
+        this.a = trbVar;
+        this.c = i;
+        setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setText(xd6.M0(2131747981, null));
+        textView.setTextSize(13.0f);
+        textView.setTypeface(hl.o());
+        textView.setIncludeFontPadding(false);
+        textView.setGravity(1);
+        vsb.X(textView, xrb.G6, trbVar);
+        addView(textView);
     }
 
     @Override
-    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
-        ia4 ia4Var;
-        la4 la4Var = (la4) view;
-        la4Var.Q = z;
-        if (hccVar instanceof ia4) {
-            ia4Var = (ia4) hccVar;
-        } else {
-            ia4Var = null;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        for (int i3 = 1; i3 < getChildCount(); i3++) {
+            getChildAt(i3).invalidate();
         }
-        la4Var.setHost(ia4Var);
-        if (la4Var.h0 != 0.0f) {
-            la4Var.h0 = 0.0f;
-            la4Var.invalidate();
-        }
-        la4Var.setScrimHidden(false);
-        la4Var.p((y57) tacVar.H, (ArrayList) tacVar.I);
-        la4Var.invalidate();
     }
 
     @Override
-    public final boolean c(tac tacVar, tac tacVar2) {
-        if (tacVar.H == tacVar2.H && Objects.equals(tacVar.I, tacVar2.I) && tacVar.j == tacVar2.j) {
-            return true;
-        }
-        return false;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        lq7.e().b(this, lq7.l4);
     }
 
     @Override
-    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
-        return new la4(i, kqbVar, context);
+    public final void onDetachedFromWindow() {
+        lq7.e().n(this, lq7.l4);
+        super.onDetachedFromWindow();
     }
 
     @Override
-    public final boolean e(tac tacVar, tac tacVar2) {
-        if (tacVar.d == tacVar2.d && tacVar.C == tacVar2.C) {
-            return true;
+    public final void onDraw(Canvas canvas) {
+        canvas.drawLine(hl.M(14.0f), getHeight() - 1, getWidth() - hl.M(14.0f), getHeight() - 1, xrb.j0);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        this.b.layout(hl.M(14.0f), hl.M(11.0f), getWidth() - hl.M(14.0f), hl.M(31.0f));
+        int width = getWidth() - hl.M(28.0f);
+        int childCount = getChildCount();
+        int M = hl.M(36.0f);
+        for (int i7 = 1; i7 < childCount; i7 = i5) {
+            int i8 = 0;
+            i5 = i7;
+            while (i5 < childCount) {
+                int measuredWidth = getChildAt(i5).getMeasuredWidth();
+                if (i8 != 0) {
+                    measuredWidth = jl9.v(5.0f, i8, measuredWidth);
+                }
+                if (i8 > 0 && measuredWidth > width) {
+                    break;
+                }
+                i5++;
+                i8 = measuredWidth;
+            }
+            int width2 = (getWidth() - i8) / 2;
+            for (int i9 = i7; i9 < i5; i9++) {
+                if (xd6.a0) {
+                    i6 = ((i7 + i5) - 1) - i9;
+                } else {
+                    i6 = i9;
+                }
+                View childAt = getChildAt(i6);
+                childAt.layout(width2, M, childAt.getMeasuredWidth() + width2, hl.M(28.0f) + M);
+                width2 = jl9.v(5.0f, childAt.getMeasuredWidth(), width2);
+            }
+            M += hl.M(34.0f);
         }
-        return false;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int M = size - hl.M(28.0f);
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(M, 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(20.0f), 1073741824));
+        int M2 = hl.M(36.0f);
+        int i3 = 0;
+        int i4 = 0;
+        for (int i5 = 1; i5 < getChildCount(); i5++) {
+            View childAt = getChildAt(i5);
+            childAt.measure(View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(hl.M(28.0f), 1073741824));
+            if (i4 > 0 && childAt.getMeasuredWidth() + i4 > M) {
+                M2 = hl.M(34.0f) + M2;
+                i4 = 0;
+            }
+            i4 = jl9.v(5.0f, childAt.getMeasuredWidth(), i4);
+        }
+        if (getChildCount() > 1) {
+            i3 = hl.M(28.0f);
+        }
+        setMeasuredDimension(size, hl.M(13.0f) + M2 + i3);
     }
 }

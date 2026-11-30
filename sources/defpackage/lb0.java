@@ -6,10 +6,10 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 public final class lb0 extends View {
     public jb0 a;
-    public final lm b;
+    public final mm b;
     public boolean c;
     public boolean d;
-    public final l25 e;
+    public final g35 e;
     public Drawable f;
     public Drawable h;
     public boolean n;
@@ -21,10 +21,10 @@ public final class lb0 extends View {
     public lb0(ob0 ob0Var, Context context) {
         super(context);
         this.x = ob0Var;
-        lm lmVar = new lm(400L, gl.H);
-        this.b = lmVar;
-        this.e = new l25();
-        lmVar.a = this;
+        mm mmVar = new mm(400L, hl.H);
+        this.b = mmVar;
+        this.e = new g35();
+        mmVar.a = this;
     }
 
     @Override
@@ -34,6 +34,6 @@ public final class lb0 extends View {
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.x.Q, 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), 1073741824));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.x.Q, 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(48.0f), 1073741824));
     }
 }

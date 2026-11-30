@@ -1,32 +1,59 @@
 package defpackage;
 
 import android.content.Context;
-public final class nia extends pla {
-    public final sla H;
+import android.view.View;
+public final class nia extends zbc {
+    public static final int b = 0;
 
-    public nia(sla slaVar, Context context) {
-        super(slaVar, context, 0, true);
-        this.H = slaVar;
+    static {
+        zbc.h(new zbc());
+    }
+
+    public static acc i(lq6 lq6Var, ogc ogcVar) {
+        acc K = acc.K(nia.class);
+        K.H = lq6Var;
+        K.I = ogcVar;
+        return K;
     }
 
     @Override
-    public final void f() {
-        boolean z;
-        super.f();
-        sla slaVar = this.H;
-        nka P = slaVar.P(9);
-        if (P != null && P.n.getVisibility() == 0) {
-            slaVar.i0.f();
+    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
+        oia oiaVar = (oia) view;
+        Object obj = accVar.H;
+        if (obj instanceof a77) {
+            oiaVar.f((a77) obj, z);
+        } else if (obj instanceof lq6) {
+            lq6 lq6Var = (lq6) obj;
+            oiaVar.setTag(lq6Var);
+            oiaVar.f(lq6Var.e, z);
         }
-        if (P != null) {
-            jja jjaVar = P.w;
-            l8b l8bVar = this.s;
-            if (l8bVar != null && (l8bVar.k() || (slaVar.d0() && this.s.g() > 0))) {
-                z = true;
-            } else {
-                z = false;
-            }
-            jjaVar.e(z, true);
+        Object obj2 = accVar.I;
+        if (obj2 instanceof ogc) {
+            oiaVar.setNeedPlayMessageListener((ogc) obj2);
         }
+        oiaVar.e(accVar.e, false);
+    }
+
+    @Override
+    public final boolean c(acc accVar, acc accVar2) {
+        if (accVar.d == accVar2.d && accVar.H == accVar2.H) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
+        oia oiaVar = new oia(0, trbVar, context);
+        oiaVar.setCheckForButtonPress(true);
+        return oiaVar;
+    }
+
+    @Override
+    public final boolean e(acc accVar, acc accVar2) {
+        if (accVar.d == accVar2.d && accVar.H == accVar2.H) {
+            return true;
+        }
+        return false;
     }
 }

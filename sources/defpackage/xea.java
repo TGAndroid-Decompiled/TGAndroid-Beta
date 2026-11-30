@@ -1,27 +1,54 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import org.telegram.messenger.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class xea extends e {
+import java.util.Comparator;
+import java.util.Iterator;
+import java.util.SortedSet;
+public final class xea extends wea implements SortedSet {
     @Override
-    public final Context getContext() {
-        return gl.X(LaunchActivity.H1);
+    public final Comparator comparator() {
+        return ((SortedSet) this.a).comparator();
     }
 
     @Override
-    public final int getCurrentAccount() {
-        return this.currentAccount;
-    }
-
-    @Override
-    public final Activity getParentActivity() {
-        Activity X = gl.X(a.b);
-        if (X == null) {
-            return LaunchActivity.H1;
+    public final Object first() {
+        Iterator it = this.a.iterator();
+        it.getClass();
+        an8 an8Var = this.b;
+        an8Var.getClass();
+        while (it.hasNext()) {
+            Object next = it.next();
+            if (an8Var.apply(next)) {
+                return next;
+            }
         }
-        return X;
+        d85.m();
+        return null;
+    }
+
+    @Override
+    public final SortedSet headSet(Object obj) {
+        return new wea(((SortedSet) this.a).headSet(obj), this.b);
+    }
+
+    @Override
+    public final Object last() {
+        SortedSet sortedSet = (SortedSet) this.a;
+        while (true) {
+            Object last = sortedSet.last();
+            if (this.b.apply(last)) {
+                return last;
+            }
+            sortedSet = sortedSet.headSet(last);
+        }
+    }
+
+    @Override
+    public final SortedSet subSet(Object obj, Object obj2) {
+        return new wea(((SortedSet) this.a).subSet(obj, obj2), this.b);
+    }
+
+    @Override
+    public final SortedSet tailSet(Object obj) {
+        return new wea(((SortedSet) this.a).tailSet(obj), this.b);
     }
 }

@@ -1,3 +1,4 @@
 package defpackage;
-public final class zkb extends p53 {
+public abstract class zkb {
+    public static final int a = Runtime.getRuntime().availableProcessors();
 }

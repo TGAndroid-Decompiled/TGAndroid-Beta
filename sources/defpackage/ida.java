@@ -1,31 +1,36 @@
 package defpackage;
-public final class ida implements Runnable {
-    public final byte a;
-    public final jda b;
 
-    public ida(jda jdaVar, byte b) {
-        this.a = b;
-        this.b = jdaVar;
+import java.io.FileInputStream;
+import java.io.IOException;
+public final class ida implements lca {
+    public final sda a;
+
+    public ida(sda sdaVar) {
+        sdaVar.getClass();
+        this.a = sdaVar;
     }
 
     @Override
-    public final void run() {
-        String str;
-        byte b = this.a;
-        jda jdaVar = this.b;
-        switch (b) {
-            case 0:
-                String str2 = jdaVar.b.text;
-                if (str2 != null && str2.equals("AUTH_TOKEN_EXCEPTION")) {
-                    str = sc6.M0(2131754704, null);
-                } else {
-                    str = sc6.M0(2131751062, null) + "\n" + jdaVar.b.text;
-                }
-                ij.r0(jdaVar.c, sc6.M0(2131753879, null), str, null);
-                return;
-            default:
-                ij.r0(jdaVar.c, sc6.M0(2131753879, null), sc6.M0(2131751062, null), null);
-                return;
+    public final Object e() {
+        return new hda(this.a.a(null), null, null);
+    }
+
+    @Override
+    public final void n(Object obj, ncc nccVar) {
+        byte[] bytes = uy5.d.b(hda.Companion.serializer(), (hda) obj).getBytes(mk1.a);
+        bytes.getClass();
+        nccVar.a.write(bytes);
+    }
+
+    @Override
+    public final Object p(FileInputStream fileInputStream) {
+        try {
+            uy5 uy5Var = uy5.d;
+            String str = new String(ozd.b(fileInputStream), mk1.a);
+            hof hofVar = uy5Var.b;
+            return (hda) uy5Var.a(hda.Companion.serializer(), str);
+        } catch (Exception e) {
+            throw new IOException("Cannot parse session data", e);
         }
     }
 }

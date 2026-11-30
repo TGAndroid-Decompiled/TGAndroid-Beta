@@ -1,15 +1,22 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class zw5 extends da9 {
-    public final cx5 a;
+import java.util.regex.Pattern;
+public final class zw5 extends zr5 {
+    public static final Pattern e = Pattern.compile("(\\${2})([\\s\\S]+?)\\1");
 
-    public zw5(cx5 cx5Var) {
-        this.a = cx5Var;
+    @Override
+    public final hl6 b() {
+        String a = a(e);
+        if (a == null) {
+            return null;
+        }
+        ?? hl6Var = new hl6();
+        hl6Var.g = ls2.m(2, 2, a);
+        return hl6Var;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        this.a.I0();
+    public final char c() {
+        return '$';
     }
 }

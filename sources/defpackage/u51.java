@@ -4,41 +4,41 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 public final class u51 implements Parcelable {
-    public static final Parcelable.Creator<u51> CREATOR = new q7f((byte) 15);
-    public final jj a;
+    public static final Parcelable.Creator<u51> CREATOR = new i9f((byte) 15);
+    public final kj a;
 
-    public u51(jj jjVar) {
-        this.a = jjVar;
+    public u51(kj kjVar) {
+        this.a = kjVar;
     }
 
     public static u51 a(int i) {
-        gt3[] values;
-        n49 n49Var;
+        kt3[] values;
+        t59 t59Var;
         if (i == -262) {
-            n49Var = n49.RS1;
+            t59Var = t59.RS1;
         } else {
-            n49[] values2 = n49.values();
+            t59[] values2 = t59.values();
             int length = values2.length;
             int i2 = 0;
             while (true) {
                 if (i2 < length) {
-                    n49 n49Var2 = values2[i2];
-                    if (n49Var2.a == i) {
-                        n49Var = n49Var2;
+                    t59 t59Var2 = values2[i2];
+                    if (t59Var2.a == i) {
+                        t59Var = t59Var2;
                         break;
                     }
                     i2++;
                 } else {
-                    for (gt3 gt3Var : gt3.values()) {
-                        if (gt3Var.a == i) {
-                            n49Var = gt3Var;
+                    for (kt3 kt3Var : kt3.values()) {
+                        if (kt3Var.a == i) {
+                            t59Var = kt3Var;
                         }
                     }
-                    throw new Exception(me4.n(i, "Algorithm with COSE value ", " not supported"));
+                    throw new Exception(se4.o(i, "Algorithm with COSE value ", " not supported"));
                 }
             }
         }
-        return new u51(n49Var);
+        return new u51(t59Var);
     }
 
     @Override
@@ -58,7 +58,7 @@ public final class u51 implements Parcelable {
     }
 
     public final String toString() {
-        return me4.y("COSEAlgorithmIdentifier{algorithm=", String.valueOf(this.a), "}");
+        return uv6.o("COSEAlgorithmIdentifier{algorithm=", String.valueOf(this.a), "}");
     }
 
     @Override

@@ -18,12 +18,12 @@ public final class y10 extends FrameLayout {
         this.a = new de0[2];
         for (int i = 0; i < 2; i++) {
             this.a[i] = new de0(activity);
-            this.a[i].getImageReceiver().h1 = new vg(this, i, (byte) 1);
-            this.a[i].setRoundRadius(gl.M(4.0f));
+            this.a[i].getImageReceiver().h1 = new wg(this, i, (byte) 1);
+            this.a[i].setRoundRadius(hl.M(4.0f));
             if (i == 1) {
                 this.a[i].setVisibility(8);
             }
-            addView(this.a[i], que.c(-1.0f, -1));
+            addView(this.a[i], rwe.c(-1.0f, -1));
         }
     }
 

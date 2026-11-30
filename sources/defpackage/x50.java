@@ -1,10 +1,10 @@
 package defpackage;
-public final class x50 implements us7 {
+public final class x50 implements cu7 {
     public static final x50 a = new Object();
-    public static final ob4 b = ob4.c("trigger");
+    public static final ub4 b = ub4.c("trigger");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ((vs7) obj2).e(b, ((l80) ((pz2) obj)).a);
+        ((du7) obj2).e(b, ((l80) ((qz2) obj)).a);
     }
 }

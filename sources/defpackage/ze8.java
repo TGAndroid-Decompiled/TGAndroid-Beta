@@ -1,73 +1,74 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.widget.ImageView;
-import org.telegram.ui.PhotoViewer;
-public final class ze8 extends ImageView {
-    public static final int r = 0;
-    public int a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public bic e;
-    public final t43 f;
-    public ValueAnimator h;
-    public final PhotoViewer n;
+import android.graphics.PointF;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
+public final class ze8 extends qb9 {
+    public final float k;
+    public final LinearInterpolator i = new LinearInterpolator();
+    public final DecelerateInterpolator j = new DecelerateInterpolator(1.5f);
+    public int l = 0;
+    public int m = 0;
 
-    public ze8(Context context, PhotoViewer photoViewer) {
-        super(context);
-        this.n = photoViewer;
-        this.a = 0;
-        this.b = false;
-        this.c = false;
-        this.d = false;
-        this.f = t43.i;
-        setAlpha(0.0f);
+    public ze8(Context context) {
+        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
     }
 
-    public final void a() {
-        PhotoViewer photoViewer = this.n;
-        bic bicVar = photoViewer.G2;
-        if (bicVar != null && bicVar.U() != -9223372036854775807L) {
-            long max = Math.max(0L, photoViewer.G2.U() - photoViewer.G2.S());
-            float max2 = 1.0f - Math.max(Math.min(((float) max) / 250.0f, 1.0f), 0.0f);
-            if (max2 <= 0.0f) {
-                ValueAnimator valueAnimator = this.h;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                    this.h = null;
-                }
-                setAlpha(0.0f);
-                return;
-            }
-            boolean c0 = photoViewer.G2.c0();
-            ValueAnimator valueAnimator2 = this.h;
-            if (c0) {
-                if (valueAnimator2 == null) {
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(max2, 1.0f);
-                    this.h = ofFloat;
-                    ofFloat.addUpdateListener(new i08(this, (byte) 7));
-                    this.h.setDuration(max);
-                    this.h.setInterpolator(this.f);
-                    this.h.start();
-                    setAlpha(max2);
-                    return;
-                }
-                return;
-            }
-            if (valueAnimator2 != null) {
-                valueAnimator2.cancel();
-                this.h = null;
-            }
-            setAlpha(max2);
+    @Override
+    public final PointF a(int i) {
+        fb9 fb9Var = this.c;
+        if (fb9Var instanceof e76) {
+            return ((e76) fb9Var).D0(i);
+        }
+        return null;
+    }
+
+    @Override
+    public final void d(int i, int i2, pb9 pb9Var) {
+        if (this.b.y.r() == 0) {
+            h();
             return;
         }
-        ValueAnimator valueAnimator3 = this.h;
-        if (valueAnimator3 != null) {
-            valueAnimator3.cancel();
-            this.h = null;
+        int i3 = this.l;
+        int i4 = i3 - i;
+        int i5 = 0;
+        if (i3 * i4 <= 0) {
+            i4 = 0;
         }
-        setAlpha(0.0f);
+        this.l = i4;
+        int i6 = this.m;
+        int i7 = i6 - i2;
+        if (i6 * i7 > 0) {
+            i5 = i7;
+        }
+        this.m = i5;
+        if (i4 == 0 && i5 == 0) {
+            PointF a = a(this.a);
+            if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
+                qb9.b(a);
+                this.l = (int) (a.x * 10000.0f);
+                this.m = (int) (a.y * 10000.0f);
+                pb9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
+                return;
+            }
+            pb9Var.d = this.a;
+            h();
+        }
+    }
+
+    @Override
+    public final void f() {
+        this.m = 0;
+        this.l = 0;
+    }
+
+    @Override
+    public final void g(android.view.View r8, defpackage.pb9 r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ze8.g(android.view.View, pb9):void");
+    }
+
+    @Override
+    public final void e() {
     }
 }

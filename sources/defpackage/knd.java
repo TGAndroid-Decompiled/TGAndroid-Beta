@@ -1,37 +1,12 @@
 package defpackage;
+public abstract class knd {
+    public static final l94 a;
+    public static final l94[] b;
 
-import java.util.Iterator;
-public final class knd extends qkd {
-    public final transient und h;
-    public final transient ond n;
-
-    public knd(und undVar, ond ondVar) {
-        super((byte) 1);
-        this.h = undVar;
-        this.n = ondVar;
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    static {
+        l94 l94Var = new l94("auth_api_credentials_begin_sign_in", 9L);
+        l94 l94Var2 = new l94("auth_api_credentials_sign_out", 2L);
+        a = l94Var2;
+        b = new l94[]{l94Var, l94Var2, new l94("auth_api_credentials_authorize", 1L), new l94("auth_api_credentials_revoke_access", 1L), new l94("auth_api_credentials_save_password", 4L), new l94("auth_api_credentials_get_sign_in_intent", 6L), new l94("auth_api_credentials_save_account_linking_token", 3L), new l94("auth_api_credentials_get_phone_number_hint_intent", 3L)};
     }
 }

@@ -1,37 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.util.DisplayMetrics;
-import android.util.TypedValue;
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.Executor;
 public abstract class jwe {
-    public static int a(Context context) {
-        boolean z;
-        int i;
-        float fraction;
-        DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
-        if (displayMetrics.widthPixels < displayMetrics.heightPixels) {
-            z = true;
+    public static n16 a() {
+        String a;
+        m16 m16Var = (m16) ui7.c().a(m16.class);
+        kfe kfeVar = m16Var.b;
+        kfeVar.getClass();
+        z6f z6fVar = m16Var.a;
+        n16 n16Var = new n16(kfeVar, z6fVar, (Executor) m16Var.c.a.get());
+        ?? obj = new Object();
+        obj.c = n16Var.f;
+        jwd jwdVar = new jwd((byte) 7);
+        jwdVar.c = n16.e();
+        obj.d = new oxe(jwdVar);
+        qx qxVar = new qx((nca) obj, 1);
+        Task task = z6fVar.e;
+        if (task.isSuccessful()) {
+            a = (String) task.getResult();
         } else {
-            z = false;
+            a = a56.c.a(z6fVar.g);
         }
-        TypedValue typedValue = new TypedValue();
-        Resources resources = context.getResources();
-        if (z) {
-            i = 2131165335;
-        } else {
-            i = 2131165334;
-        }
-        resources.getValue(i, typedValue, true);
-        int i2 = typedValue.type;
-        if (i2 == 5) {
-            fraction = typedValue.getDimension(displayMetrics);
-        } else if (i2 == 6) {
-            int i3 = displayMetrics.widthPixels;
-            fraction = typedValue.getFraction(i3, i3);
-        } else {
-            return -2;
-        }
-        return (int) fraction;
+        irb.c(1, new fd1(z6fVar, qxVar, pqe.ON_DEVICE_LANGUAGE_IDENTIFICATION_CREATE, a, (byte) 2));
+        ((kfe) n16Var.d.get()).b.incrementAndGet();
+        return n16Var;
     }
 }

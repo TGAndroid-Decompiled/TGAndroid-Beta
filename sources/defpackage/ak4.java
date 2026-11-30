@@ -1,51 +1,43 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import android.telephony.SubscriptionInfo;
-import android.telephony.SubscriptionManager;
-public abstract class ak4 {
-    public static wj4 a;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.firebase.messaging.FirebaseMessaging;
+public final class ak4 implements OnSuccessListener {
+    public final byte a;
+    public final FirebaseMessaging b;
 
-    public static defpackage.mh0 a(android.content.Context r8, defpackage.mgc r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ak4.a(android.content.Context, mgc):mh0");
+    public ak4(FirebaseMessaging firebaseMessaging, byte b) {
+        this.a = b;
+        this.b = firebaseMessaging;
     }
 
-    public static int b(Context context, int i) {
-        try {
-            int i2 = Build.VERSION.SDK_INT;
-            if (i2 >= 34) {
-                return SubscriptionManager.getSubscriptionId(i);
-            }
-            boolean z = false;
-            SubscriptionInfo subscriptionInfo = null;
-            int[] iArr = null;
-            if (i2 >= 29) {
-                SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService(SubscriptionManager.class);
-                if (subscriptionManager != null) {
-                    iArr = subscriptionManager.getSubscriptionIds(i);
-                }
-                if (iArr != null && iArr.length > 0) {
-                    return iArr[0];
-                }
-            } else {
-                if (context.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
-                    z = true;
-                }
-                if (z) {
-                    SubscriptionManager subscriptionManager2 = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
-                    if (subscriptionManager2 != null) {
-                        subscriptionInfo = subscriptionManager2.getActiveSubscriptionInfoForSimSlotIndex(i);
+    @Override
+    public final void onSuccess(Object obj) {
+        boolean z;
+        byte b = this.a;
+        FirebaseMessaging firebaseMessaging = this.b;
+        switch (b) {
+            case 0:
+                o4c o4cVar = (o4c) obj;
+                if (firebaseMessaging.f.z() && o4cVar.g.a() != null) {
+                    synchronized (o4cVar) {
+                        z = o4cVar.f;
                     }
-                    if (subscriptionInfo != null) {
-                        return subscriptionInfo.getSubscriptionId();
+                    if (!z) {
+                        o4cVar.e(0L);
+                        return;
                     }
+                    return;
                 }
-            }
-            return -1;
-        } catch (Exception e) {
-            yc4.g(e, true);
-            return -1;
+                return;
+            default:
+                fk2 fk2Var = (fk2) obj;
+                if (fk2Var != null) {
+                    jye.b(fk2Var.a);
+                    firebaseMessaging.e();
+                    return;
+                }
+                return;
         }
     }
 }

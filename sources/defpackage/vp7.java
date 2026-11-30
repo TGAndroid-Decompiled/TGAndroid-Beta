@@ -1,13 +1,17 @@
 package defpackage;
+public final class vp7 extends p89 {
+    public static final vp7 c;
 
-import android.app.Notification;
-import android.app.Person;
-public abstract class vp7 {
-    public static Notification.MessagingStyle a(Person person) {
-        return new Notification.MessagingStyle(person);
+    static {
+        ?? exc = new Exception();
+        c = exc;
+        exc.setStackTrace(p89.b);
     }
 
-    public static Notification.MessagingStyle b(Notification.MessagingStyle messagingStyle, boolean z) {
-        return messagingStyle.setGroupConversation(z);
+    public static vp7 a() {
+        if (p89.a) {
+            return new Exception();
+        }
+        return c;
     }
 }

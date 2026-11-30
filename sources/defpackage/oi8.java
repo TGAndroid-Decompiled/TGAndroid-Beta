@@ -1,33 +1,55 @@
 package defpackage;
+public final class oi8 extends tk6 {
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-import android.os.Looper;
-public final class oi8 {
-    public final ni8 a;
-    public final l74 b;
-    public byte c;
-    public Object d;
-    public final Looper e;
-    public boolean f;
-
-    public oi8(l74 l74Var, ni8 ni8Var, qub qubVar, int i, Looper looper) {
-        this.b = l74Var;
-        this.a = ni8Var;
-        this.e = looper;
-    }
-
-    public final synchronized void a(boolean z) {
-        notifyAll();
-    }
-
-    public final void b() {
-        yye.p(!this.f);
-        this.f = true;
-        l74 l74Var = this.b;
-        if (!l74Var.a0 && l74Var.r.getThread().isAlive()) {
-            l74Var.h.c(14, this).b();
+    public oi8(int i, int i2, int i3, int i4, int i5, int i6) {
+        super(i5, i6);
+        if (i5 + i3 <= i && i6 + i4 <= i2) {
+            this.c = i;
+            this.d = i2;
+            this.e = i3;
+            this.f = i4;
             return;
         }
-        bid.f("ExoPlayerImplInternal", "Ignoring messages sent after release.");
-        a(false);
+        wd6.i("Crop rectangle does not fit within image data.");
+        throw null;
+    }
+
+    @Override
+    public final byte[] a() {
+        int i = this.a;
+        int i2 = this.b;
+        int i3 = this.c;
+        if (i == i3 && i2 == this.d) {
+            return null;
+        }
+        int i4 = i * i2;
+        byte[] bArr = new byte[i4];
+        int i5 = (this.f * i3) + this.e;
+        if (i != i3) {
+            if (i2 <= 0) {
+                return bArr;
+            }
+            System.arraycopy(null, i5, bArr, 0, i);
+            throw null;
+        }
+        System.arraycopy(null, i5, bArr, 0, i4);
+        throw null;
+    }
+
+    @Override
+    public final byte[] b(int i, byte[] bArr) {
+        if (i >= 0 && i < this.b) {
+            int i2 = this.a;
+            if (bArr == null || bArr.length < i2) {
+                bArr = new byte[i2];
+            }
+            System.arraycopy(null, ((i + this.f) * this.c) + this.e, bArr, 0, i2);
+            throw null;
+        }
+        throw new IllegalArgumentException(jl9.j(i, "Requested row is outside the image: "));
     }
 }

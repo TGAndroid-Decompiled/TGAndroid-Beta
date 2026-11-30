@@ -1,42 +1,33 @@
 package defpackage;
-public enum nyb extends izb {
+public enum nyb extends p0c {
     public nyb() {
-        super("BeforeDoctypeName", 51);
+        super("ScriptDataEscaped", 21);
     }
 
     @Override
-    public final void c(swb swbVar, kk1 kk1Var) {
-        jwb jwbVar = swbVar.m;
-        boolean o = kk1Var.o();
-        oyb oybVar = izb.q0;
-        if (o) {
-            jwbVar.s();
-            swbVar.c = oybVar;
+    public final void c(zxb zxbVar, kk1 kk1Var) {
+        if (kk1Var.j()) {
+            zxbVar.l(this);
+            zxbVar.c = p0c.a;
             return;
         }
-        char d = kk1Var.d();
-        if (d != 0) {
-            if (d != ' ') {
-                if (d != 65535) {
-                    if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                        jwbVar.s();
-                        jwbVar.e.append(d);
-                        swbVar.c = oybVar;
-                        return;
-                    }
+        char i = kk1Var.i();
+        if (i != 0) {
+            if (i != '-') {
+                if (i != '<') {
+                    zxbVar.h(kk1Var.g('-', '<', 0));
+                    return;
+                } else {
+                    zxbVar.a(p0c.O);
                     return;
                 }
-                swbVar.l(this);
-                jwbVar.s();
-                swbVar.j();
-                swbVar.c = izb.a;
-                return;
             }
+            zxbVar.f('-');
+            zxbVar.a(p0c.M);
             return;
         }
-        swbVar.m(this);
-        jwbVar.s();
-        jwbVar.e.append((char) 65533);
-        swbVar.c = oybVar;
+        zxbVar.m(this);
+        kk1Var.a();
+        zxbVar.f((char) 65533);
     }
 }

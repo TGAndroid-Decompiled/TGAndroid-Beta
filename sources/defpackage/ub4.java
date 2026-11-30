@@ -1,49 +1,48 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class ub4 implements Runnable {
-    public final byte a;
-    public final dc4 b;
-    public final ec4 c;
+import java.lang.annotation.Annotation;
+import java.util.Collections;
+import java.util.Map;
+public final class ub4 {
+    public final String a;
+    public final Map b;
 
-    public ub4(dc4 dc4Var, ec4 ec4Var, byte b) {
-        this.a = b;
-        this.b = dc4Var;
-        this.c = ec4Var;
+    public ub4(String str, Map map) {
+        this.a = str;
+        this.b = map;
     }
 
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                dc4 dc4Var = this.b;
-                ec4 ec4Var = this.c;
-                ArrayList arrayList = dc4Var.m;
-                if (arrayList == null) {
-                    arrayList = new ArrayList();
-                    dc4Var.m = arrayList;
+    public static uh2 a(String str) {
+        return new uh2(str);
+    }
+
+    public static ub4 c(String str) {
+        return new ub4(str, Collections.EMPTY_MAP);
+    }
+
+    public final Annotation b(Class cls) {
+        return (Annotation) this.b.get(cls);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof ub4) {
+                ub4 ub4Var = (ub4) obj;
+                if (this.a.equals(ub4Var.a) && this.b.equals(ub4Var.b)) {
+                    return true;
                 }
-                if (ec4Var != null && !arrayList.contains(ec4Var)) {
-                    dc4Var.m.add(ec4Var);
-                }
-                if (!dc4Var.m.isEmpty()) {
-                    Utilities.d.a(dc4Var.f1);
-                }
-                if (ec4Var != null && dc4Var.Y != 1 && dc4Var.Y != 0) {
-                    ec4Var.a();
-                    return;
-                }
-                return;
-            default:
-                dc4 dc4Var2 = this.b;
-                ec4 ec4Var2 = this.c;
-                if (dc4Var2.m != null) {
-                    yc4.d("FileLoadOperation " + dc4Var2.r + " removing stream listener " + ec4Var2);
-                    dc4Var2.m.remove(ec4Var2);
-                    return;
-                }
-                return;
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
+    }
+
+    public final String toString() {
+        return "FieldDescriptor{name=" + this.a + ", properties=" + this.b.values() + "}";
     }
 }

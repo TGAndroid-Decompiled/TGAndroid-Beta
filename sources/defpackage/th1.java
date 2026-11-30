@@ -1,8 +1,8 @@
 package defpackage;
-public final class th1 extends ptb {
+public final class th1 extends xub {
     @Override
     public final String c() {
-        return sc6.M0(2131752304, null);
+        return xd6.M0(2131752304, null);
     }
 
     @Override

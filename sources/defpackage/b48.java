@@ -1,17 +1,22 @@
 package defpackage;
-public final class b48 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public b48(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+import java.util.TimerTask;
+public final class b48 extends TimerTask {
+    public final c48 a;
+
+    public b48(c48 c48Var) {
+        this.a = c48Var;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b48.run():void");
+        c48 c48Var = this.a;
+        if (c48Var.w == null) {
+            return;
+        }
+        double currentTimeMillis = System.currentTimeMillis();
+        c48Var.E = (int) (c48Var.E - (currentTimeMillis - c48Var.G));
+        c48Var.G = currentTimeMillis;
+        hl.d3(new qg7(this, (byte) 27));
     }
 }

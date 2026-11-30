@@ -1,3 +1,3 @@
 package defpackage;
-public final class jj0 extends ovd {
+public final class jj0 extends mxd {
 }

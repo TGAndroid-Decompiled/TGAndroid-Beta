@@ -20,23 +20,23 @@ public final class ww1 extends lz1 {
         float[] fArr = chatActivityEnterView.f7;
         float[] fArr2 = chatActivityEnterView.e7;
         int i = ChatActivityEnterView.X7;
-        if (chatActivityEnterView.q0()) {
+        if (chatActivityEnterView.r0()) {
             if (chatActivityEnterView.d7 == null) {
-                j49 j49Var = new j49(2131623977, gl.M(28.0f), gl.M(28.0f), false, null);
-                chatActivityEnterView.d7 = j49Var;
-                j49Var.E(true);
+                p59 p59Var = new p59(2131623977, hl.M(28.0f), hl.M(28.0f), false, null);
+                chatActivityEnterView.d7 = p59Var;
+                p59Var.E(true);
                 chatActivityEnterView.d7.p0 = false;
-                int J0 = chatActivityEnterView.J0(pqb.Vf);
-                j49 j49Var2 = chatActivityEnterView.d7;
-                j49Var2.a0 = true;
-                j49Var2.L(J0, "Cup Grey");
+                int J0 = chatActivityEnterView.J0(xrb.Vf);
+                p59 p59Var2 = chatActivityEnterView.d7;
+                p59Var2.a0 = true;
+                p59Var2.L(J0, "Cup Grey");
                 chatActivityEnterView.d7.L(J0, "Box_Grey 2");
                 chatActivityEnterView.d7.L(J0, "Box Grey");
                 chatActivityEnterView.d7.j();
                 chatActivityEnterView.d7.M(this);
                 chatActivityEnterView.d7.O(true, 0.0f);
             }
-            j49 j49Var3 = chatActivityEnterView.d7;
+            p59 p59Var3 = chatActivityEnterView.d7;
             float width = getWidth() / 2.0f;
             float height = getHeight() / 2.0f;
             float f2 = 1.0f;
@@ -48,18 +48,18 @@ public final class ww1 extends lz1 {
             if (getScaleY() != 0.0f) {
                 f2 = getScaleY();
             }
-            if (chatActivityEnterView.k0(chatActivityEnterView.a2, fArr2) && chatActivityEnterView.k0(this, fArr)) {
+            if (chatActivityEnterView.l0(chatActivityEnterView.a2, fArr2) && chatActivityEnterView.l0(this, fArr)) {
                 width = dp1.z(fArr2[0], fArr[0], f, width);
             }
-            float M = gl.M(14.0f) / f;
-            float M2 = gl.M(14.0f) / f2;
-            j49Var3.setBounds(Math.round(width - M), Math.round(height - M2), Math.round(width + M), Math.round(height + M2));
-            j49Var3.draw(canvas);
+            float M = hl.M(14.0f) / f;
+            float M2 = hl.M(14.0f) / f2;
+            p59Var3.setBounds(Math.round(width - M), Math.round(height - M2), Math.round(width + M), Math.round(height + M2));
+            p59Var3.draw(canvas);
             return;
         }
         super.onDraw(canvas);
-        if (getTag() != null && chatActivityEnterView.e2 != null && !chatActivityEnterView.X0 && !this.x && !ot6.d0(chatActivityEnterView.R).v0[0].isEmpty() && paint != null) {
-            canvas.drawCircle(gl.M(9.0f) + (getWidth() / 2), (getHeight() / 2) - gl.M(8.0f), gl.M(5.0f), paint);
+        if (getTag() != null && chatActivityEnterView.e2 != null && !chatActivityEnterView.X0 && !this.x && !qu6.d0(chatActivityEnterView.R).v0[0].isEmpty() && paint != null) {
+            canvas.drawCircle(hl.M(9.0f) + (getWidth() / 2), (getHeight() / 2) - hl.M(8.0f), hl.M(5.0f), paint);
         }
     }
 }

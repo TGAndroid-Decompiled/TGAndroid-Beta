@@ -1,28 +1,42 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class ph3 implements ValueAnimator.AnimatorUpdateListener {
+import android.app.Activity;
+public final class ph3 implements ngc {
     public final byte a;
-    public final dk3 b;
-    public final float c;
+    public final Activity b;
 
-    public ph3(dk3 dk3Var, float f, byte b) {
+    public ph3(Activity activity, byte b) {
         this.a = b;
-        this.b = dk3Var;
-        this.c = f;
+        this.b = activity;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void a(Object obj) {
         byte b = this.a;
-        float f = this.c;
-        dk3 dk3Var = this.b;
+        Activity activity = this.b;
+        Boolean bool = (Boolean) obj;
         switch (b) {
             case 0:
-                dk3Var.e4(f, valueAnimator);
+                if (bool.booleanValue()) {
+                    if (!e0f.a()) {
+                        e0f.f();
+                        return;
+                    } else {
+                        activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
+                        return;
+                    }
+                }
                 return;
             default:
-                dk3Var.S3(f, valueAnimator);
+                if (bool.booleanValue()) {
+                    if (!e0f.a()) {
+                        e0f.f();
+                        return;
+                    } else {
+                        activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
+                        return;
+                    }
+                }
                 return;
         }
     }

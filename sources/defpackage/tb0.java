@@ -2,10 +2,10 @@ package defpackage;
 
 import android.content.Context;
 public final class tb0 extends dc0 {
-    public final si4 H;
+    public final zi4 H;
 
-    public tb0(si4 si4Var, Context context, kqb kqbVar, wb0 wb0Var) {
-        super(context, kqbVar, wb0Var);
-        this.H = si4Var;
+    public tb0(zi4 zi4Var, Context context, trb trbVar, wb0 wb0Var) {
+        super(context, trbVar, wb0Var);
+        this.H = zi4Var;
     }
 }

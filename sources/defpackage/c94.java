@@ -1,123 +1,71 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.os.Build;
-import android.os.Looper;
-import android.util.Log;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.Interpolator;
-public final class c94 {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class c94 extends AnimatorListenerAdapter {
     public final byte a;
-    public final b94 b;
-    public Interpolator c;
-    public long d;
-    public byte e;
-    public float f;
-    public float g;
-    public boolean h;
-    public ValueAnimator i;
+    public final float b;
+    public final float c;
+    public final Object d;
 
-    public c94(int i, b94 b94Var, Interpolator interpolator, long j, float f) {
-        this.a = i;
-        this.b = b94Var;
-        this.c = interpolator;
-        this.d = j;
-        this.f = f;
+    public c94(Object obj, float f, float f2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = f;
+        this.c = f2;
     }
 
-    public final void a(float f) {
-        if (Looper.myLooper() == Looper.getMainLooper()) {
-            if (this.h) {
-                b();
+    public final void a() {
+        e94 e94Var = (e94) this.d;
+        if (e94Var.h) {
+            e94Var.d(this.b + this.c, 1.0f);
+            if (e94Var.h) {
+                e94Var.h = false;
             }
-            float f2 = this.f;
-            int i = (f2 > f ? 1 : (f2 == f ? 0 : -1));
-            byte b = this.a;
-            b94 b94Var = this.b;
-            if (i == 0) {
-                b94Var.v0(f2, b);
-                return;
-            }
-            if (!this.h) {
-                this.h = true;
-            }
-            float f3 = f - f2;
-            long j = this.d;
-            if (Build.VERSION.SDK_INT >= 26 && !ValueAnimator.areAnimatorsEnabled()) {
-                j = 0;
-            }
-            if (j <= 0) {
-                d(f, 1.0f);
-                if (this.h) {
-                    this.h = false;
-                }
-                b94Var.v0(f, b);
-                return;
-            }
-            this.g = f;
-            DecelerateInterpolator decelerateInterpolator = tn.a;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.i = ofFloat;
-            ofFloat.setDuration(j);
-            this.i.setInterpolator(this.c);
-            this.i.addUpdateListener(new jy1(this, f2, f3, (byte) 3));
-            this.i.addListener(new a94(this, f2, f3, (byte) 0));
-            long j2 = this.e;
-            if (j2 != 0) {
-                this.i.setStartDelay(j2);
-            }
-            try {
-                this.i.start();
-                return;
-            } catch (Throwable th) {
-                Log.e("tgx", "Cannot start animation", th);
-                c(f);
-                return;
-            }
+            e94Var.b.X(e94Var.f, e94Var.a);
         }
-        kr5.f();
     }
 
-    public final boolean b() {
-        if (this.h) {
-            if (Looper.myLooper() == Looper.getMainLooper()) {
-                if (this.h) {
-                    this.h = false;
-                }
-                ValueAnimator valueAnimator = this.i;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                    this.i = null;
-                    return true;
-                }
-                return true;
-            }
-            kr5.f();
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 0:
+                a();
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
         }
-        return false;
     }
 
-    public final void c(float f) {
-        boolean b = b();
-        if (!d(f, 1.0f) && !b) {
-            return;
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        switch (this.a) {
+            case 0:
+                a();
+                return;
+            default:
+                vnc vncVar = (vnc) this.d;
+                vncVar.P = false;
+                vncVar.N = true;
+                vncVar.a0 = this.b;
+                vncVar.b0 = this.c;
+                vncVar.requestLayout();
+                return;
         }
-        this.b.v0(f, this.a);
     }
 
-    public final boolean d(float f, float f2) {
-        if (this.f != f) {
-            this.f = f;
-            this.b.t(this.a, f, f2, this);
-            return true;
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
         }
-        return false;
     }
 
-    public c94(int i, b94 b94Var, Interpolator interpolator, long j) {
-        this.a = i;
-        this.b = b94Var;
-        this.c = interpolator;
-        this.d = j;
+    private final void b(Animator animator) {
     }
 }

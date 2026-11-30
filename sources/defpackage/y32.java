@@ -13,8 +13,8 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class y32 extends g99 {
-    public mi4 E;
+public final class y32 extends ma9 {
+    public ti4 E;
     public long F;
     public long G;
     public int H;
@@ -30,7 +30,7 @@ public final class y32 extends g99 {
     public gy1 x;
     public long y;
     public ArrayList s = new ArrayList();
-    public final nh4 I = new nh4(0, 0);
+    public final th4 I = new th4(0, 0);
     public final ArrayList M = new ArrayList();
     public final ArrayList N = new ArrayList();
     public final ArrayList O = new ArrayList();
@@ -38,7 +38,7 @@ public final class y32 extends g99 {
     public final ArrayList Q = new ArrayList();
     public final HashMap R = new HashMap();
     public final ArrayList S = new ArrayList();
-    public final on V = new on(null);
+    public final pn V = new pn((int[]) null);
     public final p1 X = new p1(this, (byte) 15);
 
     public y32(z32 z32Var, Context context) {
@@ -52,7 +52,7 @@ public final class y32 extends g99 {
     }
 
     @Override
-    public final void G(l99 l99Var, float f, int[] iArr) {
+    public final void G(ra9 ra9Var, float f, int[] iArr) {
         iArr[0] = 0;
         iArr[1] = 0;
     }
@@ -136,63 +136,63 @@ public final class y32 extends g99 {
     @Override
     public final View T(int i, View view) {
         String e0;
-        kqb kqbVar = this.Y.a;
-        m65 m65Var = (m65) view;
-        if (m65Var == null) {
-            m65Var = new m65(this.r, kqbVar);
-            m65Var.setBackgroundColor(pqb.v0(pqb.e7, kqbVar) & (-218103809));
+        trb trbVar = this.Y.a;
+        p75 p75Var = (p75) view;
+        if (p75Var == null) {
+            p75Var = new p75(this.r, trbVar);
+            p75Var.setBackgroundColor(xrb.v0(xrb.e7, trbVar) & (-218103809));
         }
         if (i != 0 && (i != 1 || !this.s.isEmpty())) {
             int i2 = i - 1;
             ArrayList arrayList = this.Q;
             if (i2 < arrayList.size()) {
-                m65Var.setAlpha(1.0f);
+                p75Var.setAlpha(1.0f);
                 ArrayList arrayList2 = (ArrayList) this.R.get((String) arrayList.get(i2));
                 if (arrayList2 != null) {
-                    y57 y57Var = (y57) arrayList2.get(0);
+                    a77 a77Var = (a77) arrayList2.get(0);
                     if (i2 == 0 && !this.s.isEmpty()) {
-                        e0 = sc6.M0(2131749298, null);
+                        e0 = xd6.M0(2131749298, null);
                     } else {
-                        e0 = sc6.e0(y57Var.k.date, false);
+                        e0 = xd6.e0(a77Var.k.date, false);
                     }
-                    m65Var.setText(e0);
+                    p75Var.setText(e0);
                 }
             }
             return view;
         }
-        m65Var.setAlpha(0.0f);
-        return m65Var;
+        p75Var.setAlpha(0.0f);
+        return p75Var;
     }
 
     @Override
-    public final void W(int i, int i2, na9 na9Var) {
+    public final void W(int i, int i2, ub9 ub9Var) {
         String e0;
         boolean z;
         int i3 = i2;
-        int i4 = na9Var.f;
-        View view = na9Var.a;
+        int i4 = ub9Var.f;
+        View view = ub9Var.a;
         if (i4 != 2 && i4 != 3) {
             HashMap hashMap = this.R;
             ArrayList arrayList = this.Q;
             boolean z2 = false;
             if (i4 != 0) {
                 if (i4 == 1 || i4 == 4) {
-                    mha mhaVar = (mha) view;
+                    sia siaVar = (sia) view;
                     if (i == 0) {
                         s32 s32Var = (s32) O(S(i3), Q(i3));
                         int i5 = s32Var.a;
                         if (i5 != 0) {
-                            mhaVar.d(s32Var.b, s32Var.c, null, null, i5, false);
+                            siaVar.d(s32Var.b, s32Var.c, null, null, i5, false);
                         } else {
-                            mhaVar.d(s32Var.b, s32Var.c, s32Var.d.toUpperCase().substring(0, Math.min(s32Var.d.length(), 4)), s32Var.e, 0, false);
+                            siaVar.d(s32Var.b, s32Var.c, s32Var.d.toUpperCase().substring(0, Math.min(s32Var.d.length(), 4)), s32Var.e, 0, false);
                         }
                         File file = s32Var.f;
                         z32 z32Var = this.Y;
                         if (file != null) {
-                            mhaVar.b(z32Var.S.containsKey(file.toString()), !z32Var.V);
+                            siaVar.b(z32Var.S.containsKey(file.toString()), !z32Var.V);
                             return;
                         } else {
-                            mhaVar.b(false, !z32Var.V);
+                            siaVar.b(false, !z32Var.V);
                             return;
                         }
                     }
@@ -202,8 +202,8 @@ public final class y32 extends g99 {
                     }
                     ArrayList arrayList2 = (ArrayList) hashMap.get((String) arrayList.get(i6));
                     if (arrayList2 != null) {
-                        y57 y57Var = (y57) arrayList2.get(i3);
-                        if (mhaVar.getMessage() != null && mhaVar.getMessage().e1() == y57Var.e1()) {
+                        a77 a77Var = (a77) arrayList2.get(i3);
+                        if (siaVar.getMessage() != null && siaVar.getMessage().e1() == a77Var.e1()) {
                             z = true;
                         } else {
                             z = false;
@@ -211,8 +211,8 @@ public final class y32 extends g99 {
                         if (i3 != arrayList2.size() - 1 || (i6 == arrayList.size() - 1 && this.T)) {
                             z2 = true;
                         }
-                        mhaVar.c(y57Var, z2);
-                        mhaVar.getViewTreeObserver().addOnPreDrawListener(new x32(this, mhaVar, y57Var, z, (byte) 0));
+                        siaVar.c(a77Var, z2);
+                        siaVar.getViewTreeObserver().addOnPreDrawListener(new x32(this, siaVar, a77Var, z, (byte) 0));
                         return;
                     }
                     return;
@@ -222,13 +222,13 @@ public final class y32 extends g99 {
             int i7 = i - 1;
             ArrayList arrayList3 = (ArrayList) hashMap.get((String) arrayList.get(i7));
             if (arrayList3 != null) {
-                y57 y57Var2 = (y57) arrayList3.get(0);
+                a77 a77Var2 = (a77) arrayList3.get(0);
                 if (i7 == 0 && !this.s.isEmpty()) {
-                    e0 = sc6.M0(2131749298, null);
+                    e0 = xd6.M0(2131749298, null);
                 } else {
-                    e0 = sc6.e0(y57Var2.k.date, false);
+                    e0 = xd6.e0(a77Var2.k.date, false);
                 }
-                ((m65) view).setText(e0);
+                ((p75) view).setText(e0);
             }
         }
     }
@@ -240,7 +240,7 @@ public final class y32 extends g99 {
         n32 n32Var = z32Var.r;
         gy1 gy1Var = this.x;
         if (gy1Var != null) {
-            gl.r(gy1Var);
+            hl.r(gy1Var);
             this.x = null;
         }
         if (TextUtils.isEmpty(str)) {
@@ -254,7 +254,7 @@ public final class y32 extends g99 {
         } else {
             gy1 gy1Var2 = new gy1(this, str, (byte) 14);
             this.x = gy1Var2;
-            gl.e3(gy1Var2, 300L);
+            hl.e3(gy1Var2, 300L);
         }
         if (!z32Var.a0 && r32Var.f.isEmpty()) {
             int i = 0;
@@ -264,10 +264,10 @@ public final class y32 extends g99 {
             while (true) {
                 ArrayList arrayList = this.S;
                 if (i < arrayList.size()) {
-                    mi4 mi4Var = (mi4) arrayList.get(i);
-                    byte b = mi4Var.d;
+                    ti4 ti4Var = (ti4) arrayList.get(i);
+                    byte b = ti4Var.d;
                     if (b == 4) {
-                        TLObject tLObject = mi4Var.f;
+                        TLObject tLObject = ti4Var.f;
                         if (tLObject instanceof TLRPC.User) {
                             j = ((TLRPC.User) tLObject).id;
                         } else if (tLObject instanceof TLRPC.Chat) {
@@ -275,20 +275,20 @@ public final class y32 extends g99 {
                         }
                         j2 = j;
                     } else if (b == 6) {
-                        ki4 ki4Var = mi4Var.g;
-                        j3 = ki4Var.b;
-                        j4 = ki4Var.c;
+                        ri4 ri4Var = ti4Var.g;
+                        j3 = ri4Var.b;
+                        j4 = ri4Var.c;
                     }
                     i++;
                 } else {
-                    Z(j2, j3, j4, oi4.k3[2], str, z);
+                    Z(j2, j3, j4, vi4.k3[2], str, z);
                     return;
                 }
             }
         }
     }
 
-    public final void Z(final long j, final long j2, final long j3, mi4 mi4Var, final String str, boolean z) {
+    public final void Z(final long j, final long j2, final long j3, ti4 ti4Var, final String str, boolean z) {
         final boolean z2;
         boolean z3;
         long j4;
@@ -296,7 +296,7 @@ public final class y32 extends g99 {
         n32 n32Var = z32Var.r;
         m32 m32Var = z32Var.M;
         Locale locale = Locale.ENGLISH;
-        byte b = mi4Var.d;
+        byte b = ti4Var.d;
         final String str2 = j + j2 + j3 + ((int) b) + str;
         String str3 = this.J;
         if (str3 != null && str3.equals(str2)) {
@@ -309,16 +309,16 @@ public final class y32 extends g99 {
         } else {
             z3 = false;
         }
-        this.E = mi4Var;
+        this.E = ti4Var;
         this.y = j;
         this.F = j2;
         this.G = j3;
         t32 t32Var = this.w;
         if (t32Var != null) {
-            gl.r(t32Var);
+            hl.r(t32Var);
         }
         p1 p1Var = this.X;
-        gl.r(p1Var);
+        hl.r(p1Var);
         if (z2 && z) {
             return;
         }
@@ -353,7 +353,7 @@ public final class y32 extends g99 {
         }
         final int i = 1 + this.U;
         this.U = i;
-        final k5 a = k5.a(pdc.t0);
+        final k5 a = k5.a(wec.t0);
         ?? r0 = new Runnable() {
             @Override
             public final void run() {
@@ -378,7 +378,7 @@ public final class y32 extends g99 {
                     tL_messages_search.q = str4;
                     tL_messages_search.limit = 20;
                     tL_messages_search.filter = y32Var.E.e;
-                    tL_messages_search.peer = ce7.s1(i3).j1(j7);
+                    tL_messages_search.peer = ef7.s1(i3).j1(j7);
                     if (j8 > 0) {
                         tL_messages_search.min_date = (int) (j8 / 1000);
                     }
@@ -386,7 +386,7 @@ public final class y32 extends g99 {
                         tL_messages_search.max_date = (int) (j9 / 1000);
                     }
                     if (z4 && str4.equals(y32Var.K) && !arrayList5.isEmpty()) {
-                        tL_messages_search.offset_id = ((y57) b00.g(1, arrayList5)).e1();
+                        tL_messages_search.offset_id = ((a77) b00.g(1, arrayList5)).e1();
                     } else {
                         tL_messages_search.offset_id = 0;
                     }
@@ -399,7 +399,7 @@ public final class y32 extends g99 {
                         j5 = j9;
                         k5Var = k5Var2;
                         i2 = 20;
-                        rg7.a0(i3).M0(0, str4, arrayList6, new ArrayList(), new ArrayList(), null, -1);
+                        uh7.a0(i3).M0(0, str4, arrayList6, new ArrayList(), new ArrayList(), null, -1);
                         arrayList4 = arrayList6;
                     } else {
                         k5Var = k5Var2;
@@ -418,21 +418,21 @@ public final class y32 extends g99 {
                         tL_messages_searchGlobal2.max_date = (int) (j5 / 1000);
                     }
                     if (z4 && str4.equals(y32Var.K) && !arrayList5.isEmpty()) {
-                        y57 y57Var = (y57) b00.g(1, arrayList5);
-                        tL_messages_searchGlobal2.offset_id = y57Var.e1();
+                        a77 a77Var = (a77) b00.g(1, arrayList5);
+                        tL_messages_searchGlobal2.offset_id = a77Var.e1();
                         tL_messages_searchGlobal2.offset_rate = y32Var.H;
-                        TLRPC.Peer peer = y57Var.k.peer_id;
+                        TLRPC.Peer peer = a77Var.k.peer_id;
                         long j10 = peer.channel_id;
                         if (j10 == 0) {
                             j10 = peer.chat_id;
                             if (j10 == 0) {
                                 j6 = peer.user_id;
-                                tL_messages_searchGlobal2.offset_peer = ce7.s1(i3).j1(j6);
+                                tL_messages_searchGlobal2.offset_peer = ef7.s1(i3).j1(j6);
                                 tL_messages_searchGlobal = tL_messages_searchGlobal2;
                             }
                         }
                         j6 = -j10;
-                        tL_messages_searchGlobal2.offset_peer = ce7.s1(i3).j1(j6);
+                        tL_messages_searchGlobal2.offset_peer = ef7.s1(i3).j1(j6);
                         tL_messages_searchGlobal = tL_messages_searchGlobal2;
                     } else {
                         tL_messages_searchGlobal2.offset_rate = 0;
@@ -444,7 +444,7 @@ public final class y32 extends g99 {
                 y32Var.K = str4;
                 y32Var.J = str2;
                 final ArrayList arrayList7 = new ArrayList();
-                oi4.E1(y32Var.K, arrayList7);
+                vi4.E1(y32Var.K, arrayList7);
                 ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i3);
                 final int i5 = i;
                 final k5 k5Var3 = k5Var;
@@ -458,12 +458,12 @@ public final class y32 extends g99 {
                             TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
                             int size = messages_messages.messages.size();
                             for (int i6 = 0; i6 < size; i6++) {
-                                y57 y57Var2 = new y57(k5Var4.a, messages_messages.messages.get(i6), false, true);
-                                y57Var2.J5(str5, true);
-                                arrayList8.add(y57Var2);
+                                a77 a77Var2 = new a77(k5Var4.a, messages_messages.messages.get(i6), false, true);
+                                a77Var2.J5(str5, true);
+                                arrayList8.add(a77Var2);
                             }
                         }
-                        gl.d3(new gg1(y32.this, i5, tL_error, tLObject, k5Var4, z4, str5, arrayList8, j7, j8, arrayList4, arrayList7));
+                        hl.d3(new gg1(y32.this, i5, tL_error, tLObject, k5Var4, z4, str5, arrayList8, j7, j8, arrayList4, arrayList7));
                     }
                 });
             }
@@ -474,7 +474,7 @@ public final class y32 extends g99 {
         } else {
             j4 = 350;
         }
-        gl.e3(r0, j4);
+        hl.e3(r0, j4);
         z32Var.K.setViewType(3);
     }
 
@@ -485,14 +485,14 @@ public final class y32 extends g99 {
     @Override
     public final void f() {
         X(false);
-        this.Y.X();
+        this.Y.Y();
     }
 
     @Override
-    public final na9 x(ViewGroup viewGroup, int i) {
-        m65 m65Var;
+    public final ub9 x(ViewGroup viewGroup, int i) {
+        p75 p75Var;
         View view;
-        kqb kqbVar = this.Y.a;
+        trb trbVar = this.Y.a;
         Context context = this.r;
         if (i != 0) {
             int i2 = 2;
@@ -504,22 +504,22 @@ public final class y32 extends g99 {
                         return uv6.h(view, view, -1, -2);
                     }
                 } else {
-                    pl4 pl4Var = new pl4(context, kqbVar);
-                    pl4Var.setViewType(3);
-                    pl4Var.setIsSingleCell(true);
-                    m65Var = pl4Var;
+                    ul4 ul4Var = new ul4(context, trbVar);
+                    ul4Var.setViewType(3);
+                    ul4Var.setIsSingleCell(true);
+                    p75Var = ul4Var;
                 }
             }
             if (i == 1) {
                 i2 = 1;
             }
-            mha mhaVar = new mha(i2, kqbVar, context);
-            mhaVar.setDrawDownloadIcon(false);
-            view = mhaVar;
+            sia siaVar = new sia(i2, trbVar, context);
+            siaVar.setDrawDownloadIcon(false);
+            view = siaVar;
             return uv6.h(view, view, -1, -2);
         }
-        m65Var = new m65(context, kqbVar);
-        view = m65Var;
+        p75Var = new p75(context, trbVar);
+        view = p75Var;
         return uv6.h(view, view, -1, -2);
     }
 }

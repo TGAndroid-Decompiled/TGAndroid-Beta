@@ -1,28 +1,26 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.ValueAnimator;
-import java.security.SecureRandom;
-import org.telegram.messenger.Utilities;
-public final class yqc extends AnimatorListenerAdapter {
-    public final zqc a;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+public final class yqc extends Drawable {
+    public final int a = -15130842;
 
-    public yqc(zqc zqcVar) {
-        this.a = zqcVar;
+    @Override
+    public final void draw(Canvas canvas) {
+        canvas.drawColor(this.a);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator, boolean z) {
-        zqc zqcVar = this.a;
-        zqcVar.e = zqcVar.c;
-        zqcVar.f = zqcVar.d;
-        SecureRandom secureRandom = Utilities.b;
-        zqcVar.c = gl.M(12.0f) + secureRandom.nextInt(gl.M(16.0f));
-        zqcVar.d = gl.M(12.0f) + secureRandom.nextInt(gl.M(16.0f));
-        ValueAnimator valueAnimator = zqcVar.b;
-        if (valueAnimator != null) {
-            valueAnimator.start();
-        }
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,21 +1,17 @@
 package defpackage;
+public final class vvd implements cu7 {
+    public static final vvd a = new Object();
 
-import java.nio.charset.Charset;
-public final class vvd {
-    public static final gqd b = new gqd((byte) 1);
-    public final kwd a;
+    static {
+        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)));
+    }
 
-    public vvd() {
-        cyd cydVar;
-        try {
-            cydVar = (cyd) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
-        } catch (Exception unused) {
-            cydVar = b;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
-        cyd[] cydVarArr = {gqd.b, cydVar};
-        ?? obj = new Object();
-        obj.a = cydVarArr;
-        Charset charset = sqd.a;
-        this.a = obj;
+        throw new ClassCastException();
     }
 }

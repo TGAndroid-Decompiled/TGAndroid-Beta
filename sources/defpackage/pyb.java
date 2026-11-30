@@ -1,29 +1,38 @@
 package defpackage;
-public enum pyb extends izb {
+public enum pyb extends p0c {
     public pyb() {
-        super("AfterDoctypeName", 53);
+        super("ScriptDataEscapedDashDash", 23);
     }
 
     @Override
-    public final void c(swb swbVar, kk1 kk1Var) {
-        boolean j = kk1Var.j();
-        dxb dxbVar = izb.a;
-        if (j) {
-            swbVar.l(this);
-            swbVar.j();
-            swbVar.c = dxbVar;
-        } else if (kk1Var.n('\t', '\n', '\r', '\f', ' ')) {
-            kk1Var.a();
-        } else if (kk1Var.m('>')) {
-            swbVar.j();
-            swbVar.a(dxbVar);
-        } else if (kk1Var.l("PUBLIC")) {
-            swbVar.c = izb.s0;
-        } else if (kk1Var.l("SYSTEM")) {
-            swbVar.c = izb.y0;
-        } else {
-            swbVar.m(this);
-            swbVar.a(izb.D0);
+    public final void c(zxb zxbVar, kk1 kk1Var) {
+        if (kk1Var.j()) {
+            zxbVar.l(this);
+            zxbVar.c = p0c.a;
+            return;
         }
+        char d = kk1Var.d();
+        nyb nybVar = p0c.L;
+        if (d != 0) {
+            if (d != '-') {
+                if (d != '<') {
+                    if (d != '>') {
+                        zxbVar.f(d);
+                        zxbVar.c = nybVar;
+                        return;
+                    }
+                    zxbVar.f(d);
+                    zxbVar.c = p0c.f;
+                    return;
+                }
+                zxbVar.c = p0c.O;
+                return;
+            }
+            zxbVar.f(d);
+            return;
+        }
+        zxbVar.m(this);
+        zxbVar.f((char) 65533);
+        zxbVar.c = nybVar;
     }
 }

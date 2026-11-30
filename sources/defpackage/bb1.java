@@ -14,7 +14,7 @@ import android.view.ViewConfiguration;
 import java.util.ArrayList;
 public final class bb1 {
     public static final int[] p = {16842910, 16842919};
-    public sx2 a;
+    public ux2 a;
     public final ArrayList b = new ArrayList();
     public int c;
     public boolean d;
@@ -35,18 +35,18 @@ public final class bb1 {
         this.g = paint;
         this.k = new p1(this, (byte) 12);
         this.f = view;
-        CornerPathEffect cornerPathEffect = new CornerPathEffect(gl.M(12.0f));
+        CornerPathEffect cornerPathEffect = new CornerPathEffect(hl.M(12.0f));
         this.m = cornerPathEffect;
         paint.setPathEffect(cornerPathEffect);
         Paint paint2 = new Paint(1);
         this.o = paint2;
         paint2.setFilterBitmap(true);
-        paint2.setPathEffect(new CornerPathEffect(gl.M(12.0f)));
+        paint2.setPathEffect(new CornerPathEffect(hl.M(12.0f)));
         paint2.setColor(-1);
         Paint paint3 = new Paint(1);
         paint3.setFilterBitmap(true);
         paint3.setColor(-1);
-        ?? rippleDrawable = new RippleDrawable(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{pqb.w0(null, pqb.i6, false) & 436207615}), null, new ab1(this, paint3));
+        ?? rippleDrawable = new RippleDrawable(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{xrb.w0(null, xrb.i6, false) & 436207615}), null, new ab1(this, paint3));
         this.e = rippleDrawable;
         rippleDrawable.setCallback(view);
     }
@@ -79,9 +79,9 @@ public final class bb1 {
                         hf0Var.setHotspot(f, f2);
                         hf0Var.setState(p);
                     }
-                    gl.r(p1Var);
+                    hl.r(p1Var);
                     if (this.l) {
-                        gl.e3(p1Var, ViewConfiguration.getLongPressTimeout());
+                        hl.e3(p1Var, ViewConfiguration.getLongPressTimeout());
                     }
                     view.invalidate();
                     return true;
@@ -103,7 +103,7 @@ public final class bb1 {
                 this.d = false;
                 view.invalidate();
             }
-            gl.r(p1Var);
+            hl.r(p1Var);
         }
         return this.d;
     }
@@ -116,11 +116,11 @@ public final class bb1 {
         ArrayList arrayList = this.b;
         if (i > 1) {
             if (!this.i) {
-                sx2 sx2Var = this.a;
-                if (sx2Var == null) {
-                    this.a = new sx2(2);
+                ux2 ux2Var = this.a;
+                if (ux2Var == null) {
+                    this.a = new ux2(2);
                 } else {
-                    sx2Var.rewind();
+                    ux2Var.rewind();
                 }
                 int i3 = 0;
                 int i4 = 0;
@@ -135,7 +135,7 @@ public final class bb1 {
                     if (i8 < i7) {
                         float f = ((RectF) arrayList.get(i2)).right;
                         float f2 = ((RectF) arrayList.get(i8)).right;
-                        if (Math.abs(f - f2) < gl.M(4.0f)) {
+                        if (Math.abs(f - f2) < hl.M(4.0f)) {
                             float max = Math.max(f, f2);
                             ((RectF) arrayList.get(i2)).right = max;
                             ((RectF) arrayList.get(i8)).right = max;
@@ -163,9 +163,9 @@ public final class bb1 {
                 this.i = true;
             }
             paint.setPathEffect(cornerPathEffect);
-            sx2 sx2Var2 = this.a;
-            if (sx2Var2 != null) {
-                canvas.drawPath(sx2Var2, paint);
+            ux2 ux2Var2 = this.a;
+            if (ux2Var2 != null) {
+                canvas.drawPath(ux2Var2, paint);
             }
         } else if (i == 1) {
             if (hf0Var != null) {

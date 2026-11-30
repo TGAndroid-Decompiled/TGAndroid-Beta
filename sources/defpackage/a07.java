@@ -1,45 +1,13 @@
 package defpackage;
 
-import android.text.TextUtils;
-import j$.util.Objects;
-public class a07 {
-    public final String a;
-    public final int b;
-    public final int c;
+import android.os.Handler;
+import android.os.Looper;
+public final class a07 extends Handler {
+    public ij6 a;
+    public final d07 b;
 
-    public a07(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof a07)) {
-            return false;
-        }
-        a07 a07Var = (a07) obj;
-        int i = a07Var.c;
-        String str = a07Var.a;
-        int i2 = a07Var.b;
-        int i3 = this.c;
-        String str2 = this.a;
-        int i4 = this.b;
-        if (i4 >= 0 && i2 >= 0) {
-            if (TextUtils.equals(str2, str) && i4 == i2 && i3 == i) {
-                return true;
-            }
-            return false;
-        } else if (TextUtils.equals(str2, str) && i3 == i) {
-            return true;
-        } else {
-            return false;
-        }
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.c));
+    public a07(d07 d07Var, Looper looper) {
+        super(looper);
+        this.b = d07Var;
     }
 }

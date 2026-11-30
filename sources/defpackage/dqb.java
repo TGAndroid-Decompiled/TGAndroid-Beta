@@ -1,5 +1,8 @@
 package defpackage;
+public final class dqb {
+    public final String a;
 
-import android.graphics.drawable.StateListDrawable;
-public final class dqb extends StateListDrawable {
+    public dqb(String str) {
+        this.a = str;
+    }
 }

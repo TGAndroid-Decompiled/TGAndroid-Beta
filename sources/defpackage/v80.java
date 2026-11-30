@@ -1,21 +1,21 @@
 package defpackage;
 
 import java.util.List;
-public final class v80 extends b03 {
+public final class v80 extends c03 {
     public final w80 a;
     public final List b;
     public final List c;
     public final Boolean d;
-    public final a03 e;
+    public final b03 e;
     public final List f;
     public final int g;
 
-    public v80(w80 w80Var, List list, List list2, Boolean bool, a03 a03Var, List list3, int i) {
+    public v80(w80 w80Var, List list, List list2, Boolean bool, b03 b03Var, List list3, int i) {
         this.a = w80Var;
         this.b = list;
         this.c = list2;
         this.d = bool;
-        this.e = a03Var;
+        this.e = b03Var;
         this.f = list3;
         this.g = i;
     }
@@ -35,8 +35,8 @@ public final class v80 extends b03 {
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof b03) {
-                v80 v80Var = (v80) ((b03) obj);
+            if (obj instanceof c03) {
+                v80 v80Var = (v80) ((c03) obj);
                 if (this.a.equals(v80Var.a)) {
                     List list = v80Var.b;
                     List list2 = this.b;
@@ -65,13 +65,13 @@ public final class v80 extends b03 {
                     } else if (!bool2.equals(bool)) {
                         return false;
                     }
-                    a03 a03Var = v80Var.e;
-                    a03 a03Var2 = this.e;
-                    if (a03Var2 == null) {
-                        if (a03Var != null) {
+                    b03 b03Var = v80Var.e;
+                    b03 b03Var2 = this.e;
+                    if (b03Var2 == null) {
+                        if (b03Var != null) {
                             return false;
                         }
-                    } else if (!a03Var2.equals(a03Var)) {
+                    } else if (!b03Var2.equals(b03Var)) {
                         return false;
                     }
                     List list5 = v80Var.f;
@@ -123,11 +123,11 @@ public final class v80 extends b03 {
             hashCode3 = bool.hashCode();
         }
         int i4 = (i3 ^ hashCode3) * 1000003;
-        a03 a03Var = this.e;
-        if (a03Var == null) {
+        b03 b03Var = this.e;
+        if (b03Var == null) {
             hashCode4 = 0;
         } else {
-            hashCode4 = a03Var.hashCode();
+            hashCode4 = b03Var.hashCode();
         }
         int i5 = (i4 ^ hashCode4) * 1000003;
         List list3 = this.f;
@@ -151,6 +151,6 @@ public final class v80 extends b03 {
         sb.append(", appProcessDetails=");
         sb.append(this.f);
         sb.append(", uiOrientation=");
-        return ck9.l(sb, this.g, "}");
+        return jl9.k(sb, this.g, "}");
     }
 }

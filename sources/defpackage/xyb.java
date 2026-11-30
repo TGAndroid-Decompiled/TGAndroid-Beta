@@ -1,40 +1,39 @@
 package defpackage;
-public enum xyb extends izb {
+public enum xyb extends p0c {
     public xyb() {
-        super("AfterDoctypeSystemKeyword", 60);
+        super("ScriptDataDoubleEscapedDashDash", 30);
     }
 
     @Override
-    public final void c(swb swbVar, kk1 kk1Var) {
+    public final void c(zxb zxbVar, kk1 kk1Var) {
         char d = kk1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    dxb dxbVar = izb.a;
+        uyb uybVar = p0c.S;
+        if (d != 0) {
+            if (d != '-') {
+                if (d != '<') {
                     if (d != '>') {
                         if (d != 65535) {
-                            swbVar.m(this);
-                            swbVar.j();
+                            zxbVar.f(d);
+                            zxbVar.c = uybVar;
                             return;
                         }
-                        swbVar.l(this);
-                        swbVar.j();
-                        swbVar.c = dxbVar;
+                        zxbVar.l(this);
+                        zxbVar.c = p0c.a;
                         return;
                     }
-                    swbVar.m(this);
-                    swbVar.j();
-                    swbVar.c = dxbVar;
+                    zxbVar.f(d);
+                    zxbVar.c = p0c.f;
                     return;
                 }
-                swbVar.m(this);
-                swbVar.c = izb.B0;
+                zxbVar.f(d);
+                zxbVar.c = p0c.V;
                 return;
             }
-            swbVar.m(this);
-            swbVar.c = izb.A0;
+            zxbVar.f(d);
             return;
         }
-        swbVar.c = izb.z0;
+        zxbVar.m(this);
+        zxbVar.f((char) 65533);
+        zxbVar.c = uybVar;
     }
 }

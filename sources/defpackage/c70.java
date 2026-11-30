@@ -11,9 +11,9 @@ public final class c70 implements Runnable {
     public final int e;
     public final Object f;
 
-    public c70(int i, int i2, long j, rg7 rg7Var, ArrayList arrayList) {
+    public c70(int i, int i2, long j, uh7 uh7Var, ArrayList arrayList) {
         this.a = (byte) 5;
-        this.b = rg7Var;
+        this.b = uh7Var;
         this.d = j;
         this.f = arrayList;
         this.c = i;
@@ -34,27 +34,27 @@ public final class c70 implements Runnable {
         this.e = i2;
     }
 
-    public c70(w96 w96Var, int i, float[] fArr, int i2, long j) {
+    public c70(za6 za6Var, int i, float[] fArr, int i2, long j) {
         this.a = (byte) 2;
-        this.b = w96Var;
+        this.b = za6Var;
         this.c = i;
         this.f = fArr;
         this.e = i2;
         this.d = j;
     }
 
-    public c70(ot6 ot6Var, ArrayList arrayList, int i, int i2, long j) {
+    public c70(qu6 qu6Var, ArrayList arrayList, int i, int i2, long j) {
         this.a = (byte) 3;
-        this.b = ot6Var;
+        this.b = qu6Var;
         this.f = arrayList;
         this.c = i;
         this.e = i2;
         this.d = j;
     }
 
-    public c70(rg7 rg7Var, int i, TLRPC.TL_forumTopic tL_forumTopic, long j, int i2) {
+    public c70(uh7 uh7Var, int i, TLRPC.TL_forumTopic tL_forumTopic, long j, int i2) {
         this.a = (byte) 4;
-        this.b = rg7Var;
+        this.b = uh7Var;
         this.c = i;
         this.f = tL_forumTopic;
         this.d = j;

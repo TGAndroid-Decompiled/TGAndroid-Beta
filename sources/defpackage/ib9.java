@@ -1,8 +1,4 @@
 package defpackage;
-public interface ib9 {
-    int a();
-
-    void b(hb9 hb9Var);
-
-    void c();
+public abstract class ib9 {
+    public abstract boolean a(int i, int i2);
 }

@@ -11,7 +11,7 @@ import org.webrtc.RendererCommon;
 public final class q91 extends ViewGroup {
     public final p91 E;
     public final FrameLayout a;
-    public final apc b;
+    public final kqc b;
     public final int c;
     public final int d;
     public boolean e;
@@ -26,8 +26,8 @@ public final class q91 extends ViewGroup {
 
     public q91(LaunchActivity launchActivity) {
         super(launchActivity);
-        this.c = gl.M(6.0f);
-        this.d = gl.M(6.0f);
+        this.c = hl.M(6.0f);
+        this.d = hl.M(6.0f);
         this.h = true;
         this.y = new o91(this, (byte) 0);
         this.E = new p91(this, (byte) 0);
@@ -36,20 +36,20 @@ public final class q91 extends ViewGroup {
         frameLayout.setBackgroundColor(-14999773);
         frameLayout.setOutlineProvider(new dl0(this, (byte) 2));
         frameLayout.setClipToOutline(true);
-        frameLayout.setElevation(gl.M(2.0f));
-        apc apcVar = new apc(launchActivity, false, true, false, false);
-        this.b = apcVar;
+        frameLayout.setElevation(hl.M(2.0f));
+        kqc kqcVar = new kqc(launchActivity, false, true, false, false);
+        this.b = kqcVar;
         RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
-        zoc zocVar = apcVar.d;
-        zocVar.setScalingType(scalingType);
-        zocVar.setEnableHardwareScaler(true);
-        zocVar.setMirror(true);
-        apcVar.b0 = (byte) 0;
-        View view = apcVar.h;
+        jqc jqcVar = kqcVar.d;
+        jqcVar.setScalingType(scalingType);
+        jqcVar.setEnableHardwareScaler(true);
+        jqcVar.setMirror(true);
+        kqcVar.b0 = (byte) 0;
+        View view = kqcVar.h;
         if (view != null) {
             view.setVisibility(8);
         }
-        frameLayout.addView(apcVar);
+        frameLayout.addView(kqcVar);
         frameLayout.setAlpha(0.0f);
         frameLayout.setScaleX(0.6f);
         frameLayout.setScaleY(0.6f);
@@ -79,7 +79,7 @@ public final class q91 extends ViewGroup {
         if (sharedInstance != null) {
             sharedInstance.removeExtraLocalSink(this.E);
         }
-        gl.r(this.y);
+        hl.r(this.y);
         this.x = false;
         this.b.d.e();
     }
@@ -130,10 +130,10 @@ public final class q91 extends ViewGroup {
             frameLayout.animate().cancel();
             if (z3) {
                 frameLayout.setVisibility(0);
-                frameLayout.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(220L).setInterpolator(t43.h).withEndAction(null).start();
+                frameLayout.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(220L).setInterpolator(v43.h).withEndAction(null).start();
                 return;
             }
-            frameLayout.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setDuration(180L).setInterpolator(t43.g).withEndAction(new o91(this, (byte) 1)).start();
+            frameLayout.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setDuration(180L).setInterpolator(v43.g).withEndAction(new o91(this, (byte) 1)).start();
         }
     }
 

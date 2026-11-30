@@ -1,83 +1,76 @@
 package defpackage;
 
-import java.lang.reflect.Modifier;
-import java.nio.ByteBuffer;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public abstract class ts7 {
-    public static final Logger a = Logger.getLogger(ts7.class.getName());
-    public static final HashMap b = new HashMap();
+import j$.util.Objects;
+public final class ts7 extends ka {
+    public int c;
+    public int d;
+    public String e;
+    public String f;
+    public ys7 g;
+    public int h;
+    public boolean i;
 
-    static {
-        HashSet hashSet = new HashSet();
-        hashSet.add(ga3.class);
-        hashSet.add(iu9.class);
-        hashSet.add(tf0.class);
-        hashSet.add(b84.class);
-        hashSet.add(ss7.class);
-        hashSet.add(vw8.class);
-        hashSet.add(y30.class);
-        hashSet.add(c84.class);
-        hashSet.add(kt3.class);
-        hashSet.add(x93.class);
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            Class cls = (Class) it.next();
-            bf3 bf3Var = (bf3) cls.getAnnotation(bf3.class);
-            int[] tags = bf3Var.tags();
-            int objectTypeIndication = bf3Var.objectTypeIndication();
-            Map map = (Map) b.get(Integer.valueOf(objectTypeIndication));
-            if (map == null) {
-                map = new HashMap();
-            }
-            for (int i : tags) {
-                map.put(Integer.valueOf(i), cls);
-            }
-            b.put(Integer.valueOf(objectTypeIndication), map);
-        }
+    public static ts7 b(int i, String str, boolean z) {
+        ?? kaVar = new ka(1, true);
+        kaVar.c = i;
+        kaVar.e = str;
+        kaVar.i = z;
+        return kaVar;
     }
 
-    public static tf0 a(int i, ByteBuffer byteBuffer) {
-        tf0 tf0Var;
-        int i2 = wse.i(byteBuffer);
-        Integer valueOf = Integer.valueOf(i);
-        HashMap hashMap = b;
-        Map map = (Map) hashMap.get(valueOf);
-        if (map == null) {
-            map = (Map) hashMap.get(-1);
-        }
-        Class cls = (Class) map.get(Integer.valueOf(i2));
-        Logger logger = a;
-        if (cls != null && !cls.isInterface() && !Modifier.isAbstract(cls.getModifiers())) {
-            try {
-                tf0Var = (tf0) cls.newInstance();
-            } catch (Exception e) {
-                logger.log(Level.SEVERE, "Couldn't instantiate BaseDescriptor class " + cls + " for objectTypeIndication " + i + " and tag " + i2, (Throwable) e);
-                wtb.m(e);
-                return null;
+    public static ts7 c(int i, String str, String str2) {
+        ?? kaVar = new ka(5, true);
+        kaVar.c = i;
+        kaVar.e = str;
+        kaVar.f = str2;
+        return kaVar;
+    }
+
+    public static ts7 d(int i, String str) {
+        ?? kaVar = new ka(4, true);
+        kaVar.c = i;
+        kaVar.e = str;
+        return kaVar;
+    }
+
+    @Override
+    public final boolean a(ka kaVar) {
+        if (this != kaVar) {
+            if (ts7.class == kaVar.getClass()) {
+                ts7 ts7Var = (ts7) kaVar;
+                if (this.c == ts7Var.c && this.d == ts7Var.d && this.h == ts7Var.h && this.i == ts7Var.i && Objects.equals(this.e, ts7Var.e) && Objects.equals(this.f, ts7Var.f) && this.g == ts7Var.g) {
+                    return true;
+                }
+                return false;
             }
-        } else {
-            logger.warning("No ObjectDescriptor found for objectTypeIndication " + Integer.toHexString(i) + " and tag " + Integer.toHexString(i2) + " found: " + cls);
-            tf0Var = new Object();
+            return false;
         }
-        tf0Var.a = i2;
-        int a2 = wse.a(byteBuffer.get());
-        tf0Var.b = a2 & 127;
-        int i3 = 1;
-        while ((a2 >>> 7) == 1) {
-            a2 = wse.a(byteBuffer.get());
-            i3++;
-            tf0Var.b = (tf0Var.b << 7) | (a2 & 127);
+        return true;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && ts7.class == obj.getClass()) {
+                ts7 ts7Var = (ts7) obj;
+                if (this.c == ts7Var.c && this.h == ts7Var.h) {
+                    if (this.a != 8) {
+                        if (this.d == ts7Var.d && Objects.equals(this.e, ts7Var.e)) {
+                            if (this.a != 6 && !Objects.equals(this.f, ts7Var.f)) {
+                                return false;
+                            }
+                        } else {
+                            return false;
+                        }
+                    }
+                    if (this.g == ts7Var.g) {
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
         }
-        tf0Var.c = i3;
-        ByteBuffer slice = byteBuffer.slice();
-        slice.limit(tf0Var.b);
-        tf0Var.b(slice);
-        byteBuffer.position(byteBuffer.position() + tf0Var.b);
-        return tf0Var;
+        return true;
     }
 }

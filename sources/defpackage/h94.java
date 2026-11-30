@@ -1,18 +1,13 @@
 package defpackage;
 
-import java.util.HashMap;
-public final class h94 extends xu9 {
-    public final HashMap e = new HashMap();
+import java.util.Random;
+public final class h94 extends s3 {
+    public final g94 b = new g94((byte) 0);
 
     @Override
-    public final uu9 h(Object obj) {
-        return (uu9) this.e.get(obj);
-    }
-
-    @Override
-    public final Object i(Object obj) {
-        Object i = super.i(obj);
-        this.e.remove(obj);
-        return i;
+    public final Random a() {
+        Object obj = this.b.get();
+        obj.getClass();
+        return (Random) obj;
     }
 }

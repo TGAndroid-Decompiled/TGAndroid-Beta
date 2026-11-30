@@ -24,7 +24,7 @@ public final class tb1 implements Runnable {
                 }
                 return;
             default:
-                Drawable[] drawableArr = PhotoViewer.d9;
+                Drawable[] drawableArr = PhotoViewer.e9;
                 wb1Var.setVisibility(8);
                 return;
         }

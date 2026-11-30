@@ -1,657 +1,404 @@
 package defpackage;
 
-import android.text.TextUtils;
+import android.content.Context;
+import android.graphics.SurfaceTexture;
+import android.net.Uri;
+import android.text.Editable;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public abstract class lh7 {
-    public static final ArrayList a = new ArrayList();
-    public static final Pattern b = Pattern.compile("^mp4a\\.([a-zA-Z0-9]{2})(?:\\.([0-9]{1,2}))?$");
+import java.util.HashMap;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.camera.CameraView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.Stories.recorder.FfmpegAudioWaveformLoader;
+import org.telegram.ui.o;
+public final class lh7 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
 
-    public static boolean a(String str, String str2) {
-        u29 f;
-        int a2;
-        if (str == null) {
-            return false;
-        }
-        char c = 65535;
-        switch (str.hashCode()) {
-            case -2123537834:
-                if (str.equals("audio/eac3-joc")) {
-                    c = 0;
-                    break;
-                }
-                break;
-            case -1354451219:
-                if (str.equals("application/vnd.dvb.ait")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case -1348231605:
-                if (str.equals("application/x-icy")) {
-                    c = 2;
-                    break;
-                }
-                break;
-            case -1265048566:
-                if (str.equals("application/x-camera-motion")) {
-                    c = 3;
-                    break;
-                }
-                break;
-            case -1248341703:
-                if (str.equals("application/id3")) {
-                    c = 4;
-                    break;
-                }
-                break;
-            case -432837260:
-                if (str.equals("audio/mpeg-L1")) {
-                    c = 5;
-                    break;
-                }
-                break;
-            case -432837259:
-                if (str.equals("audio/mpeg-L2")) {
-                    c = 6;
-                    break;
-                }
-                break;
-            case -53558318:
-                if (str.equals("audio/mp4a-latm")) {
-                    c = 7;
-                    break;
-                }
-                break;
-            case -43764892:
-                if (str.equals("application/meta")) {
-                    c = '\b';
-                    break;
-                }
-                break;
-            case 187078296:
-                if (str.equals("audio/ac3")) {
-                    c = '\t';
-                    break;
-                }
-                break;
-            case 187094639:
-                if (str.equals("audio/raw")) {
-                    c = '\n';
-                    break;
-                }
-                break;
-            case 469933706:
-                if (str.equals("application/x-media3-cues")) {
-                    c = 11;
-                    break;
-                }
-                break;
-            case 1054472807:
-                if (str.equals("application/x-itut-t35")) {
-                    c = '\f';
-                    break;
-                }
-                break;
-            case 1154383568:
-                if (str.equals("application/x-emsg")) {
-                    c = '\r';
-                    break;
-                }
-                break;
-            case 1331836563:
-                if (str.equals("video/apv")) {
-                    c = 14;
-                    break;
-                }
-                break;
-            case 1504578661:
-                if (str.equals("audio/eac3")) {
-                    c = 15;
-                    break;
-                }
-                break;
-            case 1504619009:
-                if (str.equals("audio/flac")) {
-                    c = 16;
-                    break;
-                }
-                break;
-            case 1504831518:
-                if (str.equals("audio/mpeg")) {
-                    c = 17;
-                    break;
-                }
-                break;
-            case 1652648887:
-                if (str.equals("application/x-scte35")) {
-                    c = 18;
-                    break;
-                }
-                break;
-            case 1903231877:
-                if (str.equals("audio/g711-alaw")) {
-                    c = 19;
-                    break;
-                }
-                break;
-            case 1903589369:
-                if (str.equals("audio/g711-mlaw")) {
-                    c = 20;
-                    break;
-                }
-                break;
-        }
-        switch (c) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case '\b':
-            case '\t':
-            case '\n':
-            case 11:
-            case '\f':
-            case '\r':
-            case 14:
-            case 15:
-            case 16:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
-                return true;
-            case 7:
-                if (str2 == null || (f = f(str2)) == null || (a2 = f.a()) == 0 || a2 == 16) {
-                    return false;
-                }
-                return true;
-            default:
-                return false;
-        }
+    public lh7(dx dxVar, int i, int[] iArr, int[] iArr2) {
+        this.a = (byte) 6;
+        this.c = dxVar;
+        this.b = i;
+        this.d = iArr2;
     }
 
-    public static String b(String str, String str2) {
-        if (str != null && str2 != null) {
-            String[] e0 = xec.e0(str);
-            StringBuilder sb = new StringBuilder();
-            for (String str3 : e0) {
-                if (str2.equals(d(str3))) {
-                    if (sb.length() > 0) {
-                        sb.append(",");
-                    }
-                    sb.append(str3);
-                }
-            }
-            if (sb.length() > 0) {
-                return sb.toString();
-            }
-        }
-        return null;
-    }
-
-    public static int c(String str, String str2) {
-        u29 f;
-        str.getClass();
-        char c = 65535;
-        switch (str.hashCode()) {
-            case -2123537834:
-                if (str.equals("audio/eac3-joc")) {
-                    c = 0;
-                    break;
-                }
-                break;
-            case -1365340241:
-                if (str.equals("audio/vnd.dts.hd;profile=lbr")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case -1095064472:
-                if (str.equals("audio/vnd.dts")) {
-                    c = 2;
-                    break;
-                }
-                break;
-            case -53558318:
-                if (str.equals("audio/mp4a-latm")) {
-                    c = 3;
-                    break;
-                }
-                break;
-            case 187078296:
-                if (str.equals("audio/ac3")) {
-                    c = 4;
-                    break;
-                }
-                break;
-            case 187078297:
-                if (str.equals("audio/ac4")) {
-                    c = 5;
-                    break;
-                }
-                break;
-            case 187081724:
-                if (str.equals("audio/dsd")) {
-                    c = 6;
-                    break;
-                }
-                break;
-            case 550520934:
-                if (str.equals("audio/vnd.dts.uhd;profile=p2")) {
-                    c = 7;
-                    break;
-                }
-                break;
-            case 1504578661:
-                if (str.equals("audio/eac3")) {
-                    c = '\b';
-                    break;
-                }
-                break;
-            case 1504831518:
-                if (str.equals("audio/mpeg")) {
-                    c = '\t';
-                    break;
-                }
-                break;
-            case 1504891608:
-                if (str.equals("audio/opus")) {
-                    c = '\n';
-                    break;
-                }
-                break;
-            case 1505942594:
-                if (str.equals("audio/vnd.dts.hd")) {
-                    c = 11;
-                    break;
-                }
-                break;
-            case 1556697186:
-                if (str.equals("audio/true-hd")) {
-                    c = '\f';
-                    break;
-                }
-                break;
-        }
-        switch (c) {
-            case 0:
-                return 18;
-            case 1:
-                return 8;
-            case 2:
-                return 7;
-            case 3:
-                if (str2 == null || (f = f(str2)) == null) {
-                    return 0;
-                }
-                return f.a();
-            case 4:
-                return 5;
-            case 5:
-                return 17;
-            case 6:
-                return 31;
-            case 7:
-                return 30;
-            case '\b':
-                return 6;
-            case '\t':
-                return 9;
-            case '\n':
-                return 20;
-            case 11:
-                return 8;
-            case '\f':
-                return 14;
-            default:
-                return 0;
-        }
-    }
-
-    public static String d(String str) {
-        u29 f;
-        String str2 = null;
-        if (str != null) {
-            String c = gud.c(str.trim());
-            if (!c.startsWith("avc1") && !c.startsWith("avc3")) {
-                if (!c.startsWith("hev1") && !c.startsWith("hvc1")) {
-                    if (!c.startsWith("vvc1") && !c.startsWith("vvi1")) {
-                        if (!c.startsWith("dvav") && !c.startsWith("dva1") && !c.startsWith("dvhe") && !c.startsWith("dvh1") && !c.startsWith("dav1")) {
-                            if (c.startsWith("av01")) {
-                                return "video/av01";
-                            }
-                            if (!c.startsWith("vp9") && !c.startsWith("vp09")) {
-                                if (!c.startsWith("vp8") && !c.startsWith("vp08")) {
-                                    if (c.startsWith("mp4a")) {
-                                        if (c.startsWith("mp4a.") && (f = f(c)) != null) {
-                                            str2 = e(f.b);
-                                        }
-                                        if (str2 == null) {
-                                            return "audio/mp4a-latm";
-                                        }
-                                        return str2;
-                                    } else if (c.startsWith("mha1")) {
-                                        return "audio/mha1";
-                                    } else {
-                                        if (c.startsWith("mhm1")) {
-                                            return "audio/mhm1";
-                                        }
-                                        if (!c.startsWith("ac-3") && !c.startsWith("dac3")) {
-                                            if (!c.startsWith("ec-3") && !c.startsWith("dec3")) {
-                                                if (c.startsWith("ec+3")) {
-                                                    return "audio/eac3-joc";
-                                                }
-                                                if (!c.startsWith("ac-4") && !c.startsWith("dac4")) {
-                                                    if (c.startsWith("dtsc")) {
-                                                        return "audio/vnd.dts";
-                                                    }
-                                                    if (c.startsWith("dtse")) {
-                                                        return "audio/vnd.dts.hd;profile=lbr";
-                                                    }
-                                                    if (!c.startsWith("dtsh") && !c.startsWith("dtsl")) {
-                                                        if (c.startsWith("dtsx")) {
-                                                            return "audio/vnd.dts.uhd;profile=p2";
-                                                        }
-                                                        if (c.startsWith("opus")) {
-                                                            return "audio/opus";
-                                                        }
-                                                        if (c.startsWith("vorbis")) {
-                                                            return "audio/vorbis";
-                                                        }
-                                                        if (c.startsWith("flac")) {
-                                                            return "audio/flac";
-                                                        }
-                                                        if (c.startsWith("stpp")) {
-                                                            return "application/ttml+xml";
-                                                        }
-                                                        if (c.startsWith("wvtt")) {
-                                                            return "text/vtt";
-                                                        }
-                                                        if (c.contains("cea708")) {
-                                                            return "application/cea-708";
-                                                        }
-                                                        if (!c.contains("eia608") && !c.contains("cea608")) {
-                                                            ArrayList arrayList = a;
-                                                            if (arrayList.size() > 0) {
-                                                                arrayList.get(0).getClass();
-                                                                wtb.o();
-                                                                return null;
-                                                            }
-                                                        } else {
-                                                            return "application/cea-608";
-                                                        }
-                                                    } else {
-                                                        return "audio/vnd.dts.hd";
-                                                    }
-                                                } else {
-                                                    return "audio/ac4";
-                                                }
-                                            } else {
-                                                return "audio/eac3";
-                                            }
-                                        } else {
-                                            return "audio/ac3";
-                                        }
-                                    }
-                                } else {
-                                    return "video/x-vnd.on2.vp8";
-                                }
-                            } else {
-                                return "video/x-vnd.on2.vp9";
-                            }
-                        } else {
-                            return "video/dolby-vision";
-                        }
-                    } else {
-                        return "video/vvc";
-                    }
-                } else {
-                    return "video/hevc";
-                }
-            } else {
-                return "video/avc";
-            }
-        }
-        return null;
-    }
-
-    public static String e(int i) {
-        if (i != 32) {
-            if (i != 33) {
-                if (i != 35) {
-                    if (i != 64) {
-                        if (i != 163) {
-                            if (i != 177) {
-                                if (i != 221) {
-                                    if (i != 165) {
-                                        if (i != 166) {
-                                            switch (i) {
-                                                case 96:
-                                                case 97:
-                                                case 98:
-                                                case 99:
-                                                case 100:
-                                                case 101:
-                                                    return "video/mpeg2";
-                                                case 102:
-                                                case 103:
-                                                case 104:
-                                                    return "audio/mp4a-latm";
-                                                case 105:
-                                                case 107:
-                                                    return "audio/mpeg";
-                                                case 106:
-                                                    return "video/mpeg";
-                                                case 108:
-                                                    return "image/jpeg";
-                                                default:
-                                                    switch (i) {
-                                                        case 169:
-                                                        case 172:
-                                                            return "audio/vnd.dts";
-                                                        case 170:
-                                                        case 171:
-                                                            return "audio/vnd.dts.hd";
-                                                        case 173:
-                                                            return "audio/opus";
-                                                        case 174:
-                                                            return "audio/ac4";
-                                                        default:
-                                                            return null;
-                                                    }
-                                            }
-                                        }
-                                        return "audio/eac3";
-                                    }
-                                    return "audio/ac3";
-                                }
-                                return "audio/vorbis";
-                            }
-                            return "video/x-vnd.on2.vp9";
-                        }
-                        return "video/wvc1";
-                    }
-                    return "audio/mp4a-latm";
-                }
-                return "video/hevc";
-            }
-            return "video/avc";
-        }
-        return "video/mp4v-es";
-    }
-
-    public static u29 f(String str) {
+    @Override
+    public final void run() {
         int i;
-        Matcher matcher = b.matcher(str);
-        if (matcher.matches()) {
-            String group = matcher.group(1);
-            group.getClass();
-            String group2 = matcher.group(2);
-            try {
-                int parseInt = Integer.parseInt(group, 16);
-                if (group2 != null) {
-                    i = Integer.parseInt(group2);
+        UndoView undoView = null;
+        switch (this.a) {
+            case 0:
+                uh7 uh7Var = (uh7) this.c;
+                int i2 = this.b;
+                TLRPC.Message message = (TLRPC.Message) this.d;
+                try {
+                    long j = message.id;
+                    if (a77.a4(message)) {
+                        i2 = 5;
+                    } else if (a77.c5(message)) {
+                        i2 = 9;
+                    }
+                    SQLiteDatabase sQLiteDatabase = uh7Var.b;
+                    if (i2 == 9) {
+                        Locale locale = Locale.US;
+                        sQLiteDatabase.executeFast("UPDATE welcome_messages SET send_state = 2 WHERE mid = " + j + " AND dialog_id = " + a77.B0(message)).stepThis().dispose();
+                        return;
+                    } else if (i2 == 5) {
+                        Locale locale2 = Locale.US;
+                        sQLiteDatabase.executeFast("UPDATE quick_replies_messages SET send_state = 2 WHERE mid = " + j + " AND topic_id = " + a77.H1(uh7Var.currentAccount, message)).stepThis().dispose();
+                        return;
+                    } else if (i2 == 1) {
+                        Locale locale3 = Locale.US;
+                        sQLiteDatabase.executeFast("UPDATE scheduled_messages_v2 SET send_state = 2 WHERE mid = " + j + " AND uid = " + a77.B0(message)).stepThis().dispose();
+                        return;
+                    } else {
+                        Locale locale4 = Locale.US;
+                        sQLiteDatabase.executeFast("UPDATE messages_v2 SET send_state = 2 WHERE mid = " + j + " AND uid = " + a77.B0(message)).stepThis().dispose();
+                        uh7Var.b.executeFast("UPDATE messages_topics SET send_state = 2 WHERE mid = " + j + " AND uid = " + a77.B0(message)).stepThis().dispose();
+                        return;
+                    }
+                } catch (Exception e) {
+                    uh7Var.p(e, true);
+                    return;
+                }
+            case 1:
+                int i3 = this.b;
+                Context context = (Context) this.c;
+                nx0[] nx0VarArr = (nx0[]) this.d;
+                String str = ef7.s1(i3).l4.i3.f;
+                if (!str.startsWith("http://") && !str.startsWith("https://")) {
+                    str = "https://".concat(str);
+                }
+                n01.u(context, str);
+                nx0VarArr[0].dismiss();
+                return;
+            case 2:
+                ((int[]) this.c)[0] = this.b;
+                ((xb7) this.d).run();
+                return;
+            case 3:
+                o oVar = (o) this.c;
+                int i4 = this.b;
+                HashMap hashMap = new HashMap(oVar.v0[0].c.x);
+                ArrayList arrayList = new ArrayList(oVar.v0[0].c.y);
+                oVar.X0 = null;
+                Utilities.g.c(new u97(oVar, arrayList, hashMap, (String) this.d, i4, (byte) 4));
+                return;
+            case 4:
+                int i5 = this.b;
+                TLRPC.TL_chatInviteJoinResultWebView tL_chatInviteJoinResultWebView = (TLRPC.TL_chatInviteJoinResultWebView) this.c;
+                ef7.s1(i5).j4(tL_chatInviteJoinResultWebView.users, false);
+                bq0.b(i5).c(-((TLRPC.Chat) this.d).id, tL_chatInviteJoinResultWebView.bot_id, tL_chatInviteJoinResultWebView.query_id, false);
+                return;
+            case 5:
+                o oVar2 = (o) this.c;
+                int i6 = this.b;
+                vt vtVar = (vt) this.d;
+                if (oVar2.J0 == i6 && oVar2.H0 != 0) {
+                    ConnectionsManager.getInstance(oVar2.Y).cancelRequest(oVar2.H0, false);
+                    oVar2.H0 = 0;
+                }
+                if (oVar2.O0 == vtVar) {
+                    oVar2.O0 = null;
+                    return;
+                }
+                return;
+            case 6:
+                dx dxVar = (dx) this.c;
+                dxVar.L = this.b;
+                dxVar.K = (int[]) this.d;
+                dxVar.N.d0();
+                return;
+            case 7:
+                int[] iArr = (int[]) this.c;
+                int i7 = this.b;
+                hq7[] hq7VarArr = (hq7[]) this.d;
+                if (iArr[0] >= 0) {
+                    ConnectionsManager.getInstance(i7).cancelRequest(iArr[0], true);
+                    iArr[0] = -1;
+                }
+                if (hq7VarArr[0] != null) {
+                    lq7.f(i7).n(hq7VarArr[0], 60);
+                    hq7VarArr[0] = null;
+                    return;
+                }
+                return;
+            case 8:
+                s41 s41Var = (s41) this.c;
+                s41Var.b.add(this.b, (TL_account.TL_businessChatLink) this.d);
+                lq7.f(s41Var.a).k(126, new Object[0]);
+                return;
+            case 9:
+                int i8 = this.b;
+                TLRPC.TL_inputGroupCallSlug tL_inputGroupCallSlug = new TLRPC.TL_inputGroupCallSlug();
+                Uri parse = Uri.parse((String) this.c);
+                tL_inputGroupCallSlug.slug = parse.getPathSegments().get(parse.getPathSegments().size() - 1);
+                yoc.g(LaunchActivity.H1, i8, tL_inputGroupCallSlug, false, null, null);
+                ((nx0[]) this.d)[0].dismiss();
+                return;
+            case 10:
+                ((CameraView) this.c).lambda$createCamera$11(this.b, (SurfaceTexture) this.d);
+                return;
+            case 11:
+                ((CameraView) this.c).lambda$createCamera$10((CameraView.CameraGLThread) this.d, this.b);
+                return;
+            case 12:
+                int i9 = this.b;
+                py pyVar = (py) this.d;
+                ((cv1) this.c).A0.z0(0, i9, null);
+                if (!hl.F3(pyVar)) {
+                    pyVar.clearFocus();
+                    pyVar.requestFocus();
+                }
+                hl.e3(new no1(pyVar, (byte) 0), 100L);
+                return;
+            case 13:
+                int i10 = this.b;
+                a77 messageObject = ((fl1) this.d).getMessageObject();
+                cv1 cv1Var = ((gt1) this.c).a.R;
+                int e1 = messageObject.e1();
+                if (a77.B0(messageObject.k) == cv1Var.d7) {
+                    i = 1;
                 } else {
                     i = 0;
                 }
-                return new u29(parseInt, i, (byte) 2);
-            } catch (NumberFormatException unused) {
-                return null;
-            }
-        }
-        return null;
-    }
-
-    public static String g(String str) {
-        int indexOf;
-        if (str == null || (indexOf = str.indexOf(47)) == -1) {
-            return null;
-        }
-        return str.substring(0, indexOf);
-    }
-
-    public static int h(String str) {
-        if (!TextUtils.isEmpty(str)) {
-            if (i(str)) {
-                return 1;
-            }
-            if (m(str)) {
-                return 2;
-            }
-            if (l(str)) {
-                return 3;
-            }
-            if (k(str)) {
-                return 4;
-            }
-            if (!"application/id3".equals(str) && !"application/x-emsg".equals(str) && !"application/x-scte35".equals(str) && !"application/x-icy".equals(str) && !"application/vnd.dvb.ait".equals(str) && !"application/meta".equals(str) && !"application/x-itut-t35".equals(str)) {
-                if ("application/x-camera-motion".equals(str)) {
-                    return 6;
+                cv1Var.I(i10, e1, i, 0, true, true);
+                return;
+            case 14:
+                o22 o22Var = (o22) this.c;
+                TLObject tLObject = (TLObject) this.d;
+                int i11 = this.b;
+                if (tLObject instanceof TLRPC.TL_webViewResultUrl) {
+                    TLRPC.TL_webViewResultUrl tL_webViewResultUrl = (TLRPC.TL_webViewResultUrl) tLObject;
+                    o22Var.y = tL_webViewResultUrl.query_id;
+                    o22Var.n.q(i11, tL_webViewResultUrl.url, tL_webViewResultUrl.same_origin);
+                    hl.d3(o22Var.V);
+                    return;
                 }
-                ArrayList arrayList = a;
-                if (arrayList.size() <= 0) {
-                    return -1;
+                return;
+            case 15:
+                zuc.N0(this.b, (trb) this.d, ((m42) this.c).getContext());
+                return;
+            case 16:
+                h72 h72Var = (h72) this.c;
+                int i12 = this.b;
+                View view = (View) this.d;
+                h72Var.W = 0;
+                h72Var.V = i12;
+                if (view instanceof pob) {
+                    h72Var.T((pob) view, true);
+                    return;
+                } else {
+                    h72Var.r.g(h72Var.J0);
+                    return;
                 }
-                arrayList.get(0).getClass();
-                wtb.o();
-                return 0;
-            }
-            return 5;
-        }
-        return -1;
-    }
-
-    public static boolean i(String str) {
-        return "audio".equals(g(str));
-    }
-
-    public static boolean j(String str, String str2) {
-        if (str == null) {
-            return false;
-        }
-        if (str.startsWith("dvhe") || str.startsWith("dvh1") || str.startsWith("dav1")) {
-            return true;
-        }
-        if (str2 == null) {
-            return false;
-        }
-        if ((!str2.startsWith("dvhe") || !str.startsWith("hev1")) && ((!str2.startsWith("dvh1") || !str.startsWith("hvc1")) && ((!str2.startsWith("dvav") || !str.startsWith("avc3")) && ((!str2.startsWith("dva1") || !str.startsWith("avc1")) && (!str2.startsWith("dav1") || !str.startsWith("av01")))))) {
-            return false;
-        }
-        return true;
-    }
-
-    public static boolean k(String str) {
-        if (!"image".equals(g(str)) && !"application/x-image-uri".equals(str)) {
-            return false;
-        }
-        return true;
-    }
-
-    public static boolean l(String str) {
-        if (!"text".equals(g(str)) && !"application/x-media3-cues".equals(str) && !"application/cea-608".equals(str) && !"application/cea-708".equals(str) && !"application/x-mp4-cea-608".equals(str) && !"application/x-subrip".equals(str) && !"application/ttml+xml".equals(str) && !"application/x-quicktime-tx3g".equals(str) && !"application/x-mp4-vtt".equals(str) && !"application/x-rawcc".equals(str) && !"application/vobsub".equals(str) && !"application/pgs".equals(str) && !"application/dvbsubs".equals(str)) {
-            return false;
-        }
-        return true;
-    }
-
-    public static boolean m(String str) {
-        return "video".equals(g(str));
-    }
-
-    public static String n(String str) {
-        if (str == null) {
-            return null;
-        }
-        String c = gud.c(str);
-        c.getClass();
-        char c2 = 65535;
-        switch (c.hashCode()) {
-            case -1833600100:
-                if (c.equals("video/x-mvhevc")) {
-                    c2 = 0;
-                    break;
+            case 17:
+                a92 a92Var = (a92) this.c;
+                hm hmVar = (hm) this.d;
+                int i13 = this.b;
+                Editable text = a92Var.h.getText();
+                int spanStart = text.getSpanStart(hmVar);
+                int spanEnd = text.getSpanEnd(hmVar);
+                int i14 = spanEnd - spanStart;
+                if (spanStart != -1 && spanEnd != -1) {
+                    a92Var.h.getText().delete(spanStart, spanEnd);
+                    x82 x82Var = a92Var.h;
+                    x82Var.setSelection(Math.min(i13 - i14, x82Var.getText().length()));
+                    return;
                 }
-                break;
-            case -1007807498:
-                if (c.equals("audio/x-flac")) {
-                    c2 = 1;
-                    break;
+                return;
+            case 18:
+                int i15 = this.b;
+                TLRPC.Dialog dialog = (TLRPC.Dialog) this.d;
+                gk3 gk3Var = ((hj3) this.c).k0;
+                ArrayList arrayList2 = gk3Var.T1;
+                if (arrayList2 != null && i15 >= 0 && i15 < arrayList2.size()) {
+                    gk3Var.T1.add(i15, dialog);
+                    gk3Var.f0[0].b(true);
+                    return;
                 }
-                break;
-            case -979095690:
-                if (c.equals("application/x-mpegurl")) {
-                    c2 = 2;
-                    break;
+                return;
+            case 19:
+                ek3 ek3Var = (ek3) this.c;
+                TLRPC.Dialog dialog2 = (TLRPC.Dialog) this.d;
+                int i16 = this.b;
+                fk3 fk3Var = ek3Var.h;
+                gk3 gk3Var2 = ek3Var.i;
+                gk3Var2.U1 = true;
+                gk3Var2.getMessagesController().b(0, i16, dialog2.id);
+                gk3Var2.U1 = false;
+                ArrayList W0 = gk3Var2.getMessagesController().W0(0);
+                int indexOf = W0.indexOf(dialog2);
+                if (indexOf >= 0) {
+                    ArrayList W02 = gk3Var2.getMessagesController().W0(1);
+                    if (!W02.isEmpty() || indexOf != 1) {
+                        gk3Var2.T4(true, true);
+                        fk3Var.y.D();
+                        fk3Var.b(true);
+                        gk3Var2.H2();
+                    }
+                    if (W02.isEmpty()) {
+                        W0.remove(0);
+                        if (indexOf == 1) {
+                            gk3Var2.T4(true, true);
+                            fk3Var.b(true);
+                            gk3Var2.H2();
+                            return;
+                        }
+                        if (!gk3Var2.T1.isEmpty()) {
+                            gk3Var2.T1.remove(0);
+                        }
+                        fk3Var.y.D();
+                        fk3Var.b(true);
+                        return;
+                    }
+                    return;
                 }
-                break;
-            case -586683234:
-                if (c.equals("audio/x-wav")) {
-                    c2 = 3;
-                    break;
+                fk3Var.b(false);
+                return;
+            case 20:
+                z0a z0aVar = (z0a) this.c;
+                int i17 = this.b;
+                String str2 = (String) this.d;
+                int i18 = z0aVar.t0;
+                z0aVar.r = null;
+                if (i17 == z0aVar.e0) {
+                    if (z0aVar.n >= 0) {
+                        ConnectionsManager.getInstance(i18).cancelRequest(z0aVar.n, true);
+                    }
+                    TLRPC.TL_channels_searchPosts tL_channels_searchPosts = new TLRPC.TL_channels_searchPosts();
+                    tL_channels_searchPosts.flags |= 1;
+                    tL_channels_searchPosts.hashtag = str2;
+                    tL_channels_searchPosts.limit = 3;
+                    tL_channels_searchPosts.offset_peer = new TLRPC.TL_inputPeerEmpty();
+                    z0aVar.n = ConnectionsManager.getInstance(i18).sendRequest(tL_channels_searchPosts, new rd7(z0aVar, i17, str2, (byte) 4));
+                    return;
                 }
-                break;
-            case -432836268:
-                if (c.equals("audio/mpeg-l1")) {
-                    c2 = 4;
-                    break;
+                return;
+            case 21:
+                int i19 = this.b;
+                int[] iArr2 = (int[]) this.c;
+                bo3 bo3Var = (bo3) this.d;
+                lq7 f = lq7.f(i19);
+                for (int i20 : iArr2) {
+                    f.n(bo3Var, i20);
                 }
-                break;
-            case -432836267:
-                if (c.equals("audio/mpeg-l2")) {
-                    c2 = 5;
-                    break;
+                return;
+            case 22:
+                yq3 yq3Var = (yq3) this.c;
+                int i21 = this.b;
+                ArrayList arrayList3 = yq3Var.H;
+                TLRPC.Document F0 = ((a77) this.d).F0();
+                for (int i22 = 0; i22 < arrayList3.size(); i22++) {
+                    TLRPC.Document F02 = ((a77) arrayList3.get(i22)).F0();
+                    if (F02 == null || (F0 != null && F02.id == F0.id)) {
+                        arrayList3.remove(i22);
+                        yq3Var.getNotificationCenter().k(308, new Object[0]);
+                        if (i21 == 0) {
+                            lq7.e().k(296, 1, xd6.a0("MessageNotFound", null, 2131748298, new Object[0]));
+                            return;
+                        } else if (i21 == -1) {
+                            LaunchActivity.F(2);
+                            return;
+                        } else {
+                            return;
+                        }
+                    }
                 }
-                break;
-            case 187090231:
-                if (c.equals("audio/mp3")) {
-                    c2 = 6;
-                    break;
+                return;
+            case 23:
+                ik6 ik6Var = (ik6) this.d;
+                int i23 = this.b;
+                e eVar = ((my3) this.c).U2.m1;
+                if (eVar instanceof cv1) {
+                    cv1 cv1Var2 = (cv1) eVar;
+                    cv1Var2.h6();
+                    undoView = cv1Var2.N3;
+                } else if (eVar instanceof ProfileActivity) {
+                    undoView = ((ProfileActivity) eVar).M;
                 }
-                break;
-        }
-        switch (c2) {
-            case 0:
-                return "video/mv-hevc";
-            case 1:
-                return "audio/flac";
-            case 2:
-                return "application/x-mpegURL";
-            case 3:
-                return "audio/wav";
-            case 4:
-                return "audio/mpeg-L1";
-            case 5:
-                return "audio/mpeg-L2";
-            case 6:
-                return "audio/mpeg";
+                UndoView undoView2 = undoView;
+                if (undoView2 != null) {
+                    if (ik6Var.m() == 1) {
+                        undoView2.m(((TLRPC.Dialog) ik6Var.n(0)).id, Integer.valueOf(i23), 53);
+                        return;
+                    } else {
+                        undoView2.k(0L, 53, Integer.valueOf(i23), Integer.valueOf(ik6Var.m()), null, null);
+                        return;
+                    }
+                }
+                return;
+            case 24:
+                x14 x14Var = (x14) this.c;
+                id[] idVarArr = (id[]) this.d;
+                int i24 = this.b;
+                id idVar = idVarArr[0];
+                if (idVar != null) {
+                    idVar.setOnCancelListener(new gt0(x14Var, i24, (byte) 5));
+                    idVarArr[0].show();
+                    return;
+                }
+                return;
+            case 25:
+                FfmpegAudioWaveformLoader.b((FfmpegAudioWaveformLoader) this.c, (String) this.d, this.b);
+                return;
+            case 26:
+                FfmpegAudioWaveformLoader.c((FfmpegAudioWaveformLoader) this.c, (short[]) this.d, this.b);
+                return;
+            case 27:
+                int i25 = this.b;
+                e eVar2 = (e) this.c;
+                TL_chatlists.TL_chatlists_getLeaveChatlistSuggestions tL_chatlists_getLeaveChatlistSuggestions = new TL_chatlists.TL_chatlists_getLeaveChatlistSuggestions();
+                TL_chatlists.TL_inputChatlistDialogFilter tL_inputChatlistDialogFilter = new TL_chatlists.TL_inputChatlistDialogFilter();
+                tL_chatlists_getLeaveChatlistSuggestions.chatlist = tL_inputChatlistDialogFilter;
+                tL_inputChatlistDialogFilter.filter_id = i25;
+                eVar2.getConnectionsManager().sendRequest(tL_chatlists_getLeaveChatlistSuggestions, new rd7(eVar2, i25, (ngc) this.d, (byte) 7));
+                return;
+            case 28:
+                ((View) this.d).postOnAnimation(new tl3((v14) this.c, this.b, (byte) 9));
+                return;
             default:
-                return c;
+                int i26 = this.b;
+                u55 u55Var = ((t55) this.c).c;
+                if (u55Var.c((f3d) this.d, i26)) {
+                    u55Var.f("invalid streaming JSON");
+                    return;
+                }
+                return;
         }
+    }
+
+    public lh7(int i, Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = obj;
+        this.d = obj2;
+    }
+
+    public lh7(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
+    }
+
+    public lh7(Object obj, Object obj2, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
     }
 }

@@ -1,14 +1,17 @@
 package defpackage;
+public final class ote implements cu7 {
+    public static final ote a = new Object();
 
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-public abstract class ote {
-    public static boolean a = false;
-    public static Method b = null;
-    public static boolean c = false;
-    public static Field d;
+    static {
+        irb.z(irb.r(qtd.class, irb.v(irb.r(qtd.class, new isd(1)), 2)));
+    }
 
-    public static boolean a(defpackage.qy5 r7, android.view.View r8, android.view.Window.Callback r9, android.view.KeyEvent r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ote.a(qy5, android.view.View, android.view.Window$Callback, android.view.KeyEvent):boolean");
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

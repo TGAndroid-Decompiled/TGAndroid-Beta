@@ -8,8 +8,8 @@ public final class s52 extends r7 {
     public final byte A0;
     public final Object B0;
 
-    public s52(FrameLayout frameLayout, Context context, r6 r6Var, kqb kqbVar, byte b) {
-        super(context, r6Var, 0, 0, false, kqbVar);
+    public s52(FrameLayout frameLayout, Context context, r6 r6Var, trb trbVar, byte b) {
+        super(context, r6Var, 0, 0, false, trbVar);
         this.A0 = b;
         this.B0 = frameLayout;
     }
@@ -25,22 +25,22 @@ public final class s52 extends r7 {
                 return;
             case 1:
                 super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((i62) obj).y.getText());
+                accessibilityNodeInfo.setText(((j62) obj).y.getText());
                 return;
             case 2:
                 super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((tu4) obj).E.getText());
+                accessibilityNodeInfo.setText(((cv4) obj).E.getText());
                 return;
             default:
                 super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((ftb) obj).h.getText());
+                accessibilityNodeInfo.setText(((nub) obj).h.getText());
                 return;
         }
     }
 
-    public s52(ftb ftbVar, Context context, r6 r6Var) {
+    public s52(nub nubVar, Context context, r6 r6Var) {
         super(context, r6Var, 0);
         this.A0 = (byte) 3;
-        this.B0 = ftbVar;
+        this.B0 = nubVar;
     }
 }

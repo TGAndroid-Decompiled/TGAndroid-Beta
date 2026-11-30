@@ -1,17 +1,14 @@
 package defpackage;
-public final class e2f implements us7 {
-    public static final e2f a = new Object();
-
-    static {
-        mqb.y(mqb.p(upd.class, new pnd(1)));
+public abstract class e2f {
+    public static final xh9 a(Throwable th) {
+        th.getClass();
+        return new xh9(th);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
+    public static final void b(Object obj) {
+        if (!(obj instanceof xh9)) {
+            return;
         }
-        throw new ClassCastException();
+        throw ((xh9) obj).a;
     }
 }

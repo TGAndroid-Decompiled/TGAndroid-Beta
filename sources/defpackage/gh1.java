@@ -4,16 +4,16 @@ import android.app.Activity;
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-public final class gh1 extends y3a {
+public final class gh1 extends f5a {
     public final bh1 f2;
-    public final o3a[] g2;
+    public final v4a[] g2;
     public final yh1 h2;
 
-    public gh1(yh1 yh1Var, yh1 yh1Var2, Activity activity, Integer num, int i, kqb kqbVar, int i2, int i3, bh1 bh1Var, o3a[] o3aVarArr) {
-        super(yh1Var2, activity, true, num, i, true, kqbVar, i2, i3);
+    public gh1(yh1 yh1Var, yh1 yh1Var2, Activity activity, Integer num, int i, trb trbVar, int i2, int i3, bh1 bh1Var, v4a[] v4aVarArr) {
+        super(yh1Var2, activity, true, num, i, true, trbVar, i2, i3);
         this.h2 = yh1Var;
         this.f2 = bh1Var;
-        this.g2 = o3aVarArr;
+        this.g2 = v4aVarArr;
     }
 
     @Override
@@ -35,10 +35,10 @@ public final class gh1 extends y3a {
             longValue = l.longValue();
         }
         this.f2.a(Long.valueOf(longValue), num, tL_starGiftUnique);
-        o3a o3aVar = this.g2[0];
-        if (o3aVar != null) {
+        v4a v4aVar = this.g2[0];
+        if (v4aVar != null) {
             this.h2.R = null;
-            o3aVar.dismiss();
+            v4aVar.dismiss();
         }
     }
 }

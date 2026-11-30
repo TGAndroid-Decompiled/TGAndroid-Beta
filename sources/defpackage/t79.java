@@ -1,81 +1,145 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class t79 implements zec {
-    public final byte a;
-    public final y79 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import org.telegram.messenger.ImageReceiver;
+public final class t79 extends de0 {
+    public final byte H;
+    public final u79 I;
 
-    public t79(y79 y79Var, byte b) {
-        this.a = b;
-        this.b = y79Var;
+    public t79(u79 u79Var, Context context, byte b) {
+        super(context);
+        this.H = b;
+        this.I = u79Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        int i = 0;
-        boolean z = false;
-        y79 y79Var = this.b;
+    public final ImageReceiver c() {
+        switch (this.H) {
+            case 0:
+                return new s79(this, (byte) 0);
+            case 1:
+                return new s79(this, (byte) 1);
+            default:
+                return super.c();
+        }
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.H) {
+            case 0:
+                u79 u79Var = this.I;
+                t79 t79Var = u79Var.b;
+                super.dispatchDraw(canvas);
+                if (this.a.y() != null && !u79Var.F) {
+                    this.a.y().start();
+                }
+                if (u79Var.s && !u79Var.w && this.a.y() != null && this.a.y().v() && t79Var.a.y() != null && t79Var.a.y().p()) {
+                    u79Var.w = true;
+                    t79Var.a.y().I(0, false, true);
+                    t79Var.setVisibility(0);
+                    Runnable runnable = u79Var.Q.Q0;
+                    if (runnable != null) {
+                        runnable.run();
+                    }
+                    hl.d3(new hk8(this, (byte) 26));
+                }
+                invalidate();
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final void invalidate() {
+        byte b = this.H;
+        u79 u79Var = this.I;
         switch (b) {
             case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                ccc cccVar = (ccc) obj2;
-                arrayList.clear();
-                ArrayList arrayList2 = y79Var.j;
-                int size = arrayList2.size();
-                while (i < size) {
-                    Object obj3 = arrayList2.get(i);
-                    i++;
-                    TLRPC.MessagePeerVote messagePeerVote = (TLRPC.MessagePeerVote) obj3;
-                    long n = fg3.n(messagePeerVote.peer);
-                    TLObject b2 = ce7.s1(y79Var.a).b2(n);
-                    int i2 = messagePeerVote.date;
-                    ly lyVar = new ly(y79Var, n, (byte) 5);
-                    int i3 = v79.b;
-                    tac K = tac.K(v79.class);
-                    K.H = b2;
-                    K.C = n;
-                    K.A = i2;
-                    K.E = lyVar;
-                    arrayList.add(K);
+                w79 w79Var = u79Var.Q;
+                if (!uk5.c(this, w79Var)) {
+                    super.invalidate();
+                    w79Var.invalidate();
+                    return;
                 }
-                if (!y79Var.h) {
-                    if (arrayList2.isEmpty()) {
-                        int i4 = w79.b;
-                        arrayList.add(tac.K(w79.class));
-                        arrayList.add(tac.K(w79.class));
-                        arrayList.add(tac.K(w79.class));
-                        arrayList.add(tac.K(w79.class));
-                        arrayList.add(tac.K(w79.class));
-                        return;
-                    }
-                    int i5 = x79.b;
-                    arrayList.add(tac.K(x79.class));
+                return;
+            case 1:
+                if (!uk5.c(this)) {
+                    super.invalidate();
                     return;
                 }
                 return;
             default:
-                TLRPC.TL_messages_votesList tL_messages_votesList = (TLRPC.TL_messages_votesList) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                int i6 = y79Var.a;
-                y79Var.i = false;
-                if (tL_messages_votesList != null) {
-                    ce7.s1(i6).j4(tL_messages_votesList.users, false);
-                    ce7.s1(i6).c4(tL_messages_votesList.chats, false);
-                    String str = tL_messages_votesList.next_offset;
-                    y79Var.g = str;
-                    if (str == null) {
-                        z = true;
-                    }
-                    y79Var.h = z;
-                    y79Var.j.addAll(tL_messages_votesList.votes);
-                    y79Var.e.run();
+                super.invalidate();
+                u79Var.Q.invalidate();
+                return;
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        ImageReceiver imageReceiver;
+        switch (this.H) {
+            case 1:
+                this.I.a();
+                super.onDraw(canvas);
+                return;
+            case 2:
+                wl wlVar = this.e;
+                if (wlVar != null) {
+                    imageReceiver = wlVar.k;
+                } else {
+                    imageReceiver = this.a;
+                }
+                if (imageReceiver != null && imageReceiver.y() != null) {
+                    imageReceiver.y().start();
+                }
+                super.onDraw(canvas);
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        switch (this.H) {
+            case 0:
+                if (uk5.c(this)) {
                     return;
                 }
-                y79Var.g = null;
-                y79Var.h = true;
+                super.invalidate(i, i2, i3, i4);
+                return;
+            case 1:
+                if (uk5.c(this)) {
+                    return;
+                }
+                super.invalidate(i, i2, i3, i4);
+                return;
+            default:
+                super.invalidate(i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final void invalidate(Rect rect) {
+        switch (this.H) {
+            case 0:
+                w79 w79Var = this.I.Q;
+                if (uk5.c(this, w79Var)) {
+                    return;
+                }
+                super.invalidate(rect);
+                w79Var.invalidate();
+                return;
+            default:
+                super.invalidate(rect);
                 return;
         }
     }

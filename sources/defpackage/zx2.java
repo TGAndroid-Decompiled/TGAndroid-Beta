@@ -1,19 +1,11 @@
 package defpackage;
+public final class zx2 implements wx2 {
+    public final ws4 a;
+    public final wx2 b;
 
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.ServiceConfigurationError;
-public abstract class zx2 {
-    public static final Collection a;
-
-    static {
-        try {
-            Iterator it = Arrays.asList(new dk()).iterator();
-            it.getClass();
-            a = xaa.a(new ut2(new yaa(it, (byte) 1)));
-        } catch (Throwable th) {
-            throw new ServiceConfigurationError(th.getMessage(), th);
-        }
+    public zx2(wx2 wx2Var, ws4 ws4Var) {
+        wx2Var.getClass();
+        this.a = ws4Var;
+        this.b = wx2Var instanceof zx2 ? ((zx2) wx2Var).b : wx2Var;
     }
 }

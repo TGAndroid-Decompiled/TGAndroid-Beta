@@ -1,6 +1,53 @@
 package defpackage;
-public abstract class a49 {
-    public static final int[] a = {16843036, 16843156, 16843157, 16843158, 16843532, 16843533};
-    public static final int[] b = {16842960, 16843161};
-    public static final int[] c = {16843161, 16843849, 16843850, 16843851};
+public class a49 {
+    public static final a49 d = new a49(0, 0, (byte) 0);
+    public final byte a;
+    public int b;
+    public int c;
+
+    public a49(int i, int i2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = i2;
+    }
+
+    public final int a() {
+        int i = this.c;
+        if (i != 2) {
+            if (i != 5) {
+                if (i != 29) {
+                    if (i != 42) {
+                        if (i != 22) {
+                            if (i != 23) {
+                                return 0;
+                            }
+                            return 15;
+                        }
+                        return 1073741824;
+                    }
+                    return 16;
+                }
+                return 12;
+            }
+            return 11;
+        }
+        return 10;
+    }
+
+    public final int b() {
+        return this.b | this.c;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder(a49.class.getSimpleName());
+                sb.append("[position = ");
+                sb.append(this.b);
+                sb.append(", length = ");
+                return jl9.k(sb, this.c, "]");
+            default:
+                return super.toString();
+        }
+    }
 }

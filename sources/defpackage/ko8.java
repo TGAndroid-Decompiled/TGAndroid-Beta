@@ -1,3 +1,18 @@
 package defpackage;
-public abstract class ko8 {
+
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+public final class ko8 extends BitmapDrawable {
+    public int[] a;
+    public Drawable b;
+
+    @Override
+    public final void setColorFilter(int i, PorterDuff.Mode mode) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
 }

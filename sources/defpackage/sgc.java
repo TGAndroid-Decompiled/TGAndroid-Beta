@@ -1,46 +1,48 @@
 package defpackage;
 
-import android.graphics.Point;
-import android.view.View;
-public final class sgc implements View.OnLayoutChangeListener {
-    public Boolean a;
-    public boolean b;
-    public final uq9 c;
+import android.os.Looper;
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicLong;
+public abstract class sgc {
+    public static final ExecutorService a;
 
-    public sgc(uq9 uq9Var, View view) {
-        this.c = uq9Var;
-        hsa hsaVar = new hsa((Object) view, (rl4) hsa.p, 0.0f);
-        uq9Var.c = hsaVar;
-        hsaVar.m.a(1.0f);
-        ((hsa) uq9Var.c).m.b(350.0f);
+    static {
+        id3 id3Var = new id3(new AtomicLong(1L), (byte) 1);
+        ThreadPoolExecutor.DiscardPolicy discardPolicy = new ThreadPoolExecutor.DiscardPolicy();
+        ExecutorService unconfigurableExecutorService = Executors.unconfigurableExecutorService(new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), id3Var, discardPolicy));
+        Runtime.getRuntime().addShutdownHook(new Thread(new c64(unconfigurableExecutorService, (byte) 1), "Crashlytics Shutdown Hook for awaitEvenIfOnMainThread task continuation executor"));
+        a = unconfigurableExecutorService;
     }
 
-    @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        boolean z;
-        Point point = gl.q;
-        if (point.x > point.y) {
-            z = true;
+    public static void a(Task task) {
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+        task.continueWith(a, new dxb(countDownLatch, (byte) 8));
+        Looper mainLooper = Looper.getMainLooper();
+        Looper myLooper = Looper.myLooper();
+        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+        if (mainLooper == myLooper) {
+            countDownLatch.await(3000L, timeUnit);
         } else {
-            z = false;
+            countDownLatch.await(4000L, timeUnit);
         }
-        Boolean bool = this.a;
-        if (bool == null || bool.booleanValue() != z) {
-            this.a = Boolean.valueOf(z);
-            this.b = true;
-        }
-        if (i6 != 0 && i6 != i2 && !this.b) {
-            uq9 uq9Var = this.c;
-            ((hsa) uq9Var.c).d();
-            if (view.getVisibility() != 0) {
-                view.setTranslationY(0.0f);
+        if (task.isSuccessful()) {
+            task.getResult();
+        } else if (!task.isCanceled()) {
+            if (task.isComplete()) {
+                qja.k(task.getException());
                 return;
             }
-            ((hsa) uq9Var.c).m.i = 0.0d;
-            view.setTranslationY((i6 - i2) + 0.0f);
-            ((hsa) uq9Var.c).h();
-            return;
+            throw new TimeoutException();
+        } else {
+            throw new CancellationException("Task is already canceled");
         }
-        this.b = false;
     }
 }

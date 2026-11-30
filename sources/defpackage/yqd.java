@@ -1,15 +1,17 @@
 package defpackage;
-public final class yqd extends Throwable {
-    public final byte a;
+public final class yqd implements cu7 {
+    public static final yqd a = new Object();
 
-    public yqd(String str, byte b) {
-        super(str);
-        this.a = b;
+    static {
+        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)), 3)));
     }
 
     @Override
-    public final Throwable fillInStackTrace() {
-        byte b = this.a;
-        return this;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

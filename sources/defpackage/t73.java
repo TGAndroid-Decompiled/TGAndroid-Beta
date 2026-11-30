@@ -1,25 +1,15 @@
 package defpackage;
 
-import java.io.IOException;
-public class t73 extends IOException {
-    public final int a;
+import android.net.Uri;
+import java.util.Map;
+public interface t73 extends l73 {
+    void addTransferListener(t6c t6cVar);
 
-    public t73(int i) {
-        this.a = i;
-    }
+    void close();
 
-    public t73(Exception exc, int i) {
-        super(exc);
-        this.a = i;
-    }
+    Map getResponseHeaders();
 
-    public t73(String str, int i) {
-        super(str);
-        this.a = i;
-    }
+    Uri getUri();
 
-    public t73(String str, Exception exc, int i) {
-        super(str, exc);
-        this.a = i;
-    }
+    long open(z73 z73Var);
 }

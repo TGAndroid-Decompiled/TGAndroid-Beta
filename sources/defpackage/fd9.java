@@ -1,28 +1,94 @@
 package defpackage;
+public final class fd9 extends er5 {
+    public static final Object[] r;
+    public static final fd9 s;
+    public final transient Object[] d;
+    public final transient int e;
+    public final transient Object[] f;
+    public final transient int h;
+    public final transient int n;
 
-import android.view.animation.Interpolator;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
-public final class fd9 implements Iterable {
-    public final e86 a;
-
-    public fd9(ed9 ed9Var, Interpolator interpolator, long j) {
-        this.a = new e86(new rn4(this, ed9Var, false, (byte) 24), interpolator, j);
+    static {
+        Object[] objArr = new Object[0];
+        r = objArr;
+        s = new fd9(0, 0, 0, objArr, objArr);
     }
 
-    public final void h(Object obj, boolean z) {
-        List list;
-        if (obj != null) {
-            list = Collections.singletonList(obj);
-        } else {
-            list = null;
-        }
-        this.a.m(list, z);
+    public fd9(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
+        this.d = objArr;
+        this.e = i;
+        this.f = objArr2;
+        this.h = i2;
+        this.n = i3;
     }
 
     @Override
-    public final Iterator iterator() {
-        return this.a.b.iterator();
+    public final boolean contains(Object obj) {
+        if (obj != null) {
+            Object[] objArr = this.f;
+            if (objArr.length != 0) {
+                int b = xse.b(obj);
+                while (true) {
+                    int i = b & this.h;
+                    Object obj2 = objArr[i];
+                    if (obj2 == null) {
+                        return false;
+                    }
+                    if (obj2.equals(obj)) {
+                        return true;
+                    }
+                    b = i + 1;
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final int hashCode() {
+        return this.e;
+    }
+
+    @Override
+    public final int i(int i, Object[] objArr) {
+        Object[] objArr2 = this.d;
+        int i2 = this.n;
+        System.arraycopy(objArr2, 0, objArr, i, i2);
+        return i + i2;
+    }
+
+    @Override
+    public final Object[] j() {
+        return this.d;
+    }
+
+    @Override
+    public final int k() {
+        return this.n;
+    }
+
+    @Override
+    public final int l() {
+        return 0;
+    }
+
+    @Override
+    public final boolean m() {
+        return false;
+    }
+
+    @Override
+    public final tdc iterator() {
+        return h().listIterator(0);
+    }
+
+    @Override
+    public final sq5 r() {
+        return sq5.o(this.n, this.d);
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

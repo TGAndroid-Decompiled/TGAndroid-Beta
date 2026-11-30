@@ -1,57 +1,18 @@
 package defpackage;
-public abstract class w2f {
-    public static String a(o51 o51Var) {
-        StringBuilder sb = new StringBuilder(o51Var.size());
-        for (int i = 0; i < o51Var.size(); i++) {
-            byte h = o51Var.h(i);
-            if (h != 34) {
-                if (h != 39) {
-                    if (h != 92) {
-                        switch (h) {
-                            case 7:
-                                sb.append("\\a");
-                                continue;
-                            case 8:
-                                sb.append("\\b");
-                                continue;
-                            case 9:
-                                sb.append("\\t");
-                                continue;
-                            case 10:
-                                sb.append("\\n");
-                                continue;
-                            case 11:
-                                sb.append("\\v");
-                                continue;
-                            case 12:
-                                sb.append("\\f");
-                                continue;
-                            case 13:
-                                sb.append("\\r");
-                                continue;
-                            default:
-                                if (h >= 32 && h <= 126) {
-                                    sb.append((char) h);
-                                    continue;
-                                } else {
-                                    sb.append('\\');
-                                    sb.append((char) (((h >>> 6) & 3) + 48));
-                                    sb.append((char) (((h >>> 3) & 7) + 48));
-                                    sb.append((char) ((h & 7) + 48));
-                                    break;
-                                }
-                                break;
-                        }
-                    } else {
-                        sb.append("\\\\");
-                    }
-                } else {
-                    sb.append("\\'");
-                }
-            } else {
-                sb.append("\\\"");
-            }
-        }
-        return sb.toString();
+public final class w2f {
+    public final jaf a;
+    public final l2f b;
+    public final a2f c;
+    public final h6f d;
+    public final w5f e;
+    public final uyd f;
+
+    public w2f(ep epVar) {
+        this.a = (jaf) epVar.a;
+        this.b = (l2f) epVar.b;
+        this.c = (a2f) epVar.c;
+        this.d = (h6f) epVar.d;
+        this.e = (w5f) epVar.e;
+        this.f = (uyd) epVar.f;
     }
 }

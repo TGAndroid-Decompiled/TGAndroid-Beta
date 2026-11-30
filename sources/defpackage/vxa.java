@@ -1,39 +1,40 @@
 package defpackage;
-public final class vxa {
-    public sd7 a;
-    public kqb b;
-    public int c;
-    public int d;
-    public float e;
 
-    public final void a(sd7 sd7Var) {
-        int a;
-        int i;
-        this.a = sd7Var;
-        if (sd7Var == null) {
-            this.c = pqb.v0(pqb.A8, this.b);
-            this.d = pqb.v0(pqb.s8, this.b);
-            this.c = en2.f(this.e, this.c, 603979776);
-            this.d = en2.f(this.e, this.d, -1);
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class vxa {
+    public final pj a;
+    public final TLRPC.TL_payments_paymentFormStarGift b;
+    public final oj c;
+
+    public vxa(pj pjVar, TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift) {
+        long j;
+        this.a = pjVar;
+        this.b = tL_payments_paymentFormStarGift;
+        e1b[][] e1bVarArr = e1b.S;
+        if (tL_payments_paymentFormStarGift != null) {
+            ArrayList<TLRPC.TL_labeledPrice> arrayList = tL_payments_paymentFormStarGift.invoice.prices;
+            int size = arrayList.size();
+            int i = 0;
+            j = 0;
+            while (i < size) {
+                TLRPC.TL_labeledPrice tL_labeledPrice = arrayList.get(i);
+                i++;
+                j += tL_labeledPrice.amount;
+            }
+        } else {
+            j = 0;
+        }
+        pj pjVar2 = pj.a;
+        if (pjVar == pjVar2) {
+            this.c = oj.h(j, pjVar2);
             return;
         }
-        int c = sd7Var.c(pqb.I.o());
-        int d = sd7Var.d(pqb.I.o());
-        kqb kqbVar = this.b;
-        int f = en2.f(0.75f, d, c);
-        if (gl.B(f) > 0.721f) {
-            a = pqb.v0(pqb.v6, kqbVar);
+        pj pjVar3 = pj.b;
+        if (pjVar == pjVar3) {
+            this.c = oj.j(j, pjVar3);
         } else {
-            a = pqb.a(0.08f, -0.08f, f);
+            this.c = oj.j(0L, pjVar2);
         }
-        this.c = a;
-        if (gl.B(a) > 0.721f) {
-            i = -16777216;
-        } else {
-            i = -1;
-        }
-        this.d = i;
-        this.c = en2.f(this.e, this.c, 603979776);
-        this.d = en2.f(this.e, this.d, -1);
     }
 }

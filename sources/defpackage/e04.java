@@ -1,53 +1,37 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class e04 implements Runnable {
-    public final byte a;
-    public final r24 b;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class e04 extends db9 {
+    public final a34 a;
 
-    public e04(r24 r24Var, byte b) {
-        this.a = b;
-        this.b = r24Var;
+    public e04(a34 a34Var) {
+        this.a = a34Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        r24 r24Var = this.b;
-        switch (b) {
-            case 0:
-                j04 j04Var = r24Var.x.R.H0;
-                if (!j04Var.G) {
-                    j04Var.d(true);
-                    Utilities.B(new e04(r24Var, (byte) 1), new q24(r24Var, (byte) 0));
-                    return;
-                }
-                return;
-            default:
-                ArrayList arrayList = r24Var.r;
-                ArrayList arrayList2 = r24Var.h;
-                s24 s24Var = r24Var.x;
-                x24 x24Var = s24Var.R;
-                if (s24Var.N == r24Var.b) {
-                    arrayList2.remove(arrayList);
-                    s24Var.F = r24Var.c;
-                    s24Var.G = r24Var.d;
-                    s24Var.H = r24Var.e;
-                    s24Var.I = r24Var.f;
-                    s24Var.J = arrayList2;
-                    s24Var.K = r24Var.n;
-                    s24Var.L = new ArrayList(arrayList);
-                    x24Var.H0.d(false);
-                    r99 adapter = x24Var.E0.getAdapter();
-                    s24 s24Var2 = x24Var.A0;
-                    if (adapter != s24Var2) {
-                        x24Var.E0.setAdapter(s24Var2);
-                    }
-                    s24Var.f();
-                    return;
-                }
-                return;
+    public final void d(Rect rect, View view, RecyclerView recyclerView, rb9 rb9Var) {
+        int S = RecyclerView.S(view);
+        a34 a34Var = this.a;
+        xa9 adapter = a34Var.i0.getAdapter();
+        f24 f24Var = a34Var.o0;
+        int i = 0;
+        if (adapter == f24Var && S == f24Var.J) {
+            rect.set(0, 0, 0, 0);
+            return;
         }
+        if (S == 0) {
+            f24Var.getClass();
+        }
+        rect.left = 0;
+        rect.bottom = 0;
+        rect.top = hl.M(2.0f);
+        g24 g24Var = a34Var.j0;
+        f24Var.getClass();
+        if (!g24Var.C1(S)) {
+            i = hl.M(2.0f);
+        }
+        rect.right = i;
     }
 }

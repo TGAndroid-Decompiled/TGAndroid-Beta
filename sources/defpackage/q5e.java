@@ -1,98 +1,17 @@
 package defpackage;
+public final class q5e implements cu7 {
+    public static final q5e a = new Object();
 
-import java.util.Arrays;
-public final class q5e {
-    public static final q5e e = new q5e(0, new int[0], new Object[0], false);
-    public int a;
-    public int[] b;
-    public Object[] c;
-    public boolean d;
-
-    public q5e(int i, int[] iArr, Object[] objArr, boolean z) {
-        this.a = i;
-        this.b = iArr;
-        this.c = objArr;
-        this.d = z;
+    static {
+        irb.z(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, new isd(1)), 2)), 3)));
     }
 
-    public static q5e b() {
-        return new q5e(0, new int[8], new Object[8], true);
-    }
-
-    public final void a(int i, Object obj) {
-        int i2;
-        if (this.d) {
-            int i3 = this.a;
-            int[] iArr = this.b;
-            if (i3 == iArr.length) {
-                if (i3 < 4) {
-                    i2 = 8;
-                } else {
-                    i2 = i3 >> 1;
-                }
-                int i4 = i3 + i2;
-                this.b = Arrays.copyOf(iArr, i4);
-                this.c = Arrays.copyOf(this.c, i4);
-            }
-            int[] iArr2 = this.b;
-            int i5 = this.a;
-            iArr2[i5] = i;
-            this.c[i5] = obj;
-            this.a = i5 + 1;
-            return;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
-        m6d.a();
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || !(obj instanceof q5e)) {
-            return false;
-        }
-        q5e q5eVar = (q5e) obj;
-        int i = this.a;
-        if (i == q5eVar.a) {
-            int[] iArr = this.b;
-            int[] iArr2 = q5eVar.b;
-            int i2 = 0;
-            while (true) {
-                if (i2 < i) {
-                    if (iArr[i2] != iArr2[i2]) {
-                        break;
-                    }
-                    i2++;
-                } else {
-                    Object[] objArr = this.c;
-                    Object[] objArr2 = q5eVar.c;
-                    int i3 = this.a;
-                    for (int i4 = 0; i4 < i3; i4++) {
-                        if (objArr[i4].equals(objArr2[i4])) {
-                        }
-                    }
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        int i2 = (i + 527) * 31;
-        int[] iArr = this.b;
-        int i3 = 17;
-        int i4 = 17;
-        for (int i5 = 0; i5 < i; i5++) {
-            i4 = (i4 * 31) + iArr[i5];
-        }
-        int i6 = (i2 + i4) * 31;
-        Object[] objArr = this.c;
-        int i7 = this.a;
-        for (int i8 = 0; i8 < i7; i8++) {
-            i3 = (i3 * 31) + objArr[i8].hashCode();
-        }
-        return i6 + i3;
+        throw new ClassCastException();
     }
 }

@@ -1,23 +1,21 @@
 package defpackage;
 
-import android.media.VolumeProvider;
-public final class brc extends VolumeProvider {
-    public final xy3 a;
-
-    public brc(xy3 xy3Var, int i, int i2, int i3) {
-        super(i, i2, i3);
-        this.a = xy3Var;
-    }
+import android.graphics.Canvas;
+import android.view.View;
+public final class brc extends View {
+    public rra a;
+    public boolean b;
 
     @Override
-    public final void onAdjustVolume(int i) {
-        xy3 xy3Var = this.a;
-        ((x05) ((zm3) xy3Var.f).d).a.post(new v05(xy3Var, i, (byte) 1));
+    public final void onDraw(Canvas canvas) {
+        rra rraVar;
+        if (!this.b && (rraVar = this.a) != null) {
+            rraVar.b(canvas, this);
+        }
     }
 
-    @Override
-    public final void onSetVolumeTo(int i) {
-        xy3 xy3Var = this.a;
-        ((x05) ((zm3) xy3Var.f).d).a.post(new v05(xy3Var, i, (byte) 0));
+    public void setState(boolean z) {
+        this.b = z;
+        invalidate();
     }
 }

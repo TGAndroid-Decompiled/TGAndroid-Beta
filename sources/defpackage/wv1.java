@@ -43,7 +43,7 @@ public final class wv1 implements Runnable {
                 connectionsManager.sendRequest(getuniquestargift, new RequestDelegate() {
                     @Override
                     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                        gl.d3(new xv1(tLObject, i2, z, j, i3, str));
+                        hl.d3(new xv1(tLObject, i2, z, j, i3, str));
                     }
                 });
                 return;

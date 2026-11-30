@@ -7,8 +7,8 @@ public final class ex1 extends ez1 {
     public final ChatActivityEnterView A0;
     public final byte z0 = 0;
 
-    public ex1(ChatActivityEnterView chatActivityEnterView, Context context, kqb kqbVar) {
-        super(2131231508, kqbVar, context, true);
+    public ex1(ChatActivityEnterView chatActivityEnterView, Context context, trb trbVar) {
+        super(2131231508, trbVar, context, true);
         this.A0 = chatActivityEnterView;
     }
 
@@ -41,8 +41,8 @@ public final class ex1 extends ez1 {
     public final boolean d() {
         switch (this.z0) {
             case 0:
-                x77 x77Var = this.A0.M0;
-                if ((x77Var != null && !x77Var.u0) || this.w > 0) {
+                z87 z87Var = this.A0.M0;
+                if ((z87Var != null && !z87Var.u0) || this.w > 0) {
                     return true;
                 }
                 return false;
@@ -75,8 +75,8 @@ public final class ex1 extends ez1 {
         }
     }
 
-    public ex1(ChatActivityEnterView chatActivityEnterView, Activity activity, int i, kqb kqbVar) {
-        super(i, kqbVar, activity, true);
+    public ex1(ChatActivityEnterView chatActivityEnterView, Activity activity, int i, trb trbVar) {
+        super(i, trbVar, activity, true);
         this.A0 = chatActivityEnterView;
     }
 }

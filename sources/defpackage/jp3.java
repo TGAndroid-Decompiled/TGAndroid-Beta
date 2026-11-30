@@ -1,35 +1,31 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class jp3 extends sw9 {
-    public static final long f = ex.a.objectFieldOffset(jp3.class.getDeclaredField("_decision$volatile"));
-    private volatile int _decision$volatile;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.PriorityBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public final class jp3 extends ThreadPoolExecutor implements AutoCloseable {
+    public final dx2 a;
 
-    @Override
-    public final void f(Object obj) {
-        g(obj);
+    public jp3(dx2 dx2Var, PriorityBlockingQueue priorityBlockingQueue) {
+        super(1, 1, 60L, TimeUnit.SECONDS, priorityBlockingQueue);
+        this.a = dx2Var;
     }
 
     @Override
-    public final void g(Object obj) {
-        while (true) {
-            Unsafe unsafe = ex.a;
-            long j = f;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile != 0) {
-                if (intVolatile == 1) {
-                    iac.c(use.a(this.e), m0e.a(obj));
-                    return;
-                } else {
-                    wtb.i("Already resumed");
-                    return;
-                }
+    public final void beforeExecute(Thread thread, Runnable runnable) {
+        CountDownLatch countDownLatch = (CountDownLatch) this.a.c;
+        if (countDownLatch != null) {
+            try {
+                countDownLatch.await();
+            } catch (InterruptedException e) {
+                ed4.g(e, true);
             }
-            jp3 jp3Var = this;
-            if (unsafe.compareAndSwapInt(jp3Var, j, 0, 2)) {
-                return;
-            }
-            this = jp3Var;
         }
+    }
+
+    @Override
+    public final void close() {
+        a3.d(this);
     }
 }

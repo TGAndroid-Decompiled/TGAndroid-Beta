@@ -3,7 +3,7 @@ package defpackage;
 import android.graphics.Rect;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-public final class zq0 extends x99 {
+public final class zq0 extends db9 {
     public final byte a;
     public final gr0 b;
 
@@ -13,7 +13,7 @@ public final class zq0 extends x99 {
     }
 
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, ka9 ka9Var) {
+    public final void d(Rect rect, View view, RecyclerView recyclerView, rb9 rb9Var) {
         boolean z;
         boolean z2;
         boolean z3;
@@ -23,28 +23,28 @@ public final class zq0 extends x99 {
         gr0 gr0Var = this.b;
         switch (b) {
             case 0:
-                if (view instanceof vla) {
-                    vla vlaVar = (vla) view;
+                if (view instanceof cna) {
+                    cna cnaVar = (cna) view;
                     gr0Var.f.getClass();
-                    int S = RecyclerView.S(vlaVar);
+                    int S = RecyclerView.S(cnaVar);
                     int i = gr0Var.h.J;
                     if (S < i) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    vlaVar.b0 = z;
+                    cnaVar.b0 = z;
                     int i2 = S % i;
                     if (i2 == 0) {
                         z2 = true;
                     } else {
                         z2 = false;
                     }
-                    vlaVar.W = z2;
+                    cnaVar.W = z2;
                     if (i2 != i - 1) {
                         z5 = false;
                     }
-                    vlaVar.a0 = z5;
+                    cnaVar.a0 = z5;
                     rect.left = 0;
                     rect.top = 0;
                     rect.bottom = 0;
@@ -57,28 +57,28 @@ public final class zq0 extends x99 {
                 rect.right = 0;
                 return;
             default:
-                if (view instanceof vla) {
-                    vla vlaVar2 = (vla) view;
+                if (view instanceof cna) {
+                    cna cnaVar2 = (cna) view;
                     gr0Var.r.getClass();
-                    int S2 = RecyclerView.S(vlaVar2);
+                    int S2 = RecyclerView.S(cnaVar2);
                     int i3 = gr0Var.s.J;
                     if (S2 < i3) {
                         z3 = true;
                     } else {
                         z3 = false;
                     }
-                    vlaVar2.b0 = z3;
+                    cnaVar2.b0 = z3;
                     int i4 = S2 % i3;
                     if (i4 == 0) {
                         z4 = true;
                     } else {
                         z4 = false;
                     }
-                    vlaVar2.W = z4;
+                    cnaVar2.W = z4;
                     if (i4 != i3 - 1) {
                         z5 = false;
                     }
-                    vlaVar2.a0 = z5;
+                    cnaVar2.a0 = z5;
                     rect.left = 0;
                     rect.top = 0;
                     rect.bottom = 0;

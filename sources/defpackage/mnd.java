@@ -1,17 +1,37 @@
 package defpackage;
-public final class mnd implements us7 {
-    public static final mnd a = new Object();
 
-    static {
-        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)));
+import java.util.Iterator;
+public final class mnd extends dkd {
+    public final transient snd h;
+    public final transient pnd n;
+
+    public mnd(snd sndVar, pnd pndVar) {
+        super((byte) 0);
+        this.h = sndVar;
+        this.n = pndVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
+    public final boolean contains(Object obj) {
+        if (this.h.get(obj) != null) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

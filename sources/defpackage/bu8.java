@@ -1,146 +1,71 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class bu8 extends tea {
-    public final cu8 h;
+public final class bu8 extends nh8 {
+    public final ProfileActivity T;
 
-    public bu8(cu8 cu8Var, Context context, kqb kqbVar) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        this.h = cu8Var;
-        this.f = pdc.t0;
-        setOrientation(1);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        ks2.t(textView, 1, 15.0f);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        if (sc6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        textView.setGravity(i | 16);
-        nrb.X(textView, pqb.L6, kqbVar);
-        if (sc6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        addView(textView, que.t(-1, -2, i2 | 48, 21, 15, 21, 0));
-        s76 s76Var = new s76(context, kqbVar);
-        this.b = s76Var;
-        nrb.X(s76Var, pqb.G6, kqbVar);
-        s76Var.setTextSize(1, 14.0f);
-        nrb.G(s76Var, pqb.J6, kqbVar);
-        nrb.C(s76Var, pqb.K6, kqbVar);
-        s76Var.setMovementMethod(new cl((byte) 0));
-        if (sc6.a0) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        s76Var.setGravity(i3);
-        if (sc6.a0) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        addView(s76Var, que.t(-2, -2, i4, 21, 14, 21, 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        addView(linearLayout, que.k(21.0f, 16.0f, 21.0f, 15.0f, -1, 44));
-        for (int i7 = 0; i7 < 2; i7++) {
-            TextView textView2 = new TextView(context);
-            textView2.setBackground(gqb.f(pqb.Fi, 8.0f));
-            g1f.b(textView2, 0.02f, 1.5f);
-            textView2.setLines(1);
-            textView2.setSingleLine(true);
-            textView2.setGravity(1);
-            textView2.setEllipsize(TextUtils.TruncateAt.END);
-            textView2.setGravity(17);
-            me4.w(textView2, pqb.Ji, kqbVar, 1, 14.0f);
-            if (i7 == 0) {
-                i5 = 0;
-            } else {
-                i5 = 4;
+    public bu8(ProfileActivity profileActivity, ViewGroup viewGroup, ViewGroup viewGroup2) {
+        super(viewGroup, viewGroup2);
+        this.T = profileActivity;
+    }
+
+    @Override
+    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
+        a aVar;
+        a aVar2;
+        a aVar3;
+        if (f > 0.0f) {
+            RectF rectF = hl.P;
+            ProfileActivity profileActivity = this.T;
+            rectF.set(0.0f, 0.0f, profileActivity.o0.getMeasuredWidth(), hl.M(30.0f) + profileActivity.o0.getMeasuredHeight());
+            canvas.saveLayerAlpha(rectF, (int) (255.0f * f), 31);
+            profileActivity.Z.draw(canvas);
+            canvas.save();
+            aVar = ((e) profileActivity).actionBar;
+            float x = aVar.getX();
+            aVar2 = ((e) profileActivity).actionBar;
+            canvas.translate(x, aVar2.getY());
+            aVar3 = ((e) profileActivity).actionBar;
+            aVar3.draw(canvas);
+            canvas.restore();
+            s59 s59Var = profileActivity.s;
+            if (s59Var != null && s59Var.getVisibility() == 0 && profileActivity.s.getAlpha() > 0.0f) {
+                canvas.save();
+                float f6 = (f * 0.5f) + 0.5f;
+                canvas.scale(f6, f6, (profileActivity.s.getMeasuredWidth() / 2.0f) + profileActivity.s.getX(), (profileActivity.s.getMeasuredHeight() / 2.0f) + profileActivity.s.getY());
+                canvas.translate(profileActivity.s.getX(), profileActivity.s.getY());
+                profileActivity.s.draw(canvas);
+                canvas.restore();
             }
-            if (i7 == 0) {
-                i6 = 4;
-            } else {
-                i6 = 0;
-            }
-            linearLayout.addView(textView2, que.m(0.5f, 0, 44, i5, i6, 0));
-            if (i7 == 0) {
-                this.c = textView2;
-                textView2.setOnClickListener(new View.OnClickListener(this) {
-                    public final bu8 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void onClick(View view) {
-                        byte b = r2;
-                        bu8 bu8Var = this.b;
-                        switch (b) {
-                            case 0:
-                                gl.d3(new vf7(bu8Var, bu8Var.e, (byte) 10));
-                                return;
-                            default:
-                                int i8 = bu8Var.e;
-                                ProfileActivity profileActivity = bu8Var.h.e;
-                                if (i8 == 0) {
-                                    profileActivity.presentFragment(new u8(3));
-                                    return;
-                                } else {
-                                    profileActivity.presentFragment(new gac(8, null));
-                                    return;
-                                }
-                        }
-                    }
-                });
-            } else {
-                this.d = textView2;
-                textView2.setOnClickListener(new View.OnClickListener(this) {
-                    public final bu8 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void onClick(View view) {
-                        byte b = r2;
-                        bu8 bu8Var = this.b;
-                        switch (b) {
-                            case 0:
-                                gl.d3(new vf7(bu8Var, bu8Var.e, (byte) 10));
-                                return;
-                            default:
-                                int i8 = bu8Var.e;
-                                ProfileActivity profileActivity = bu8Var.h.e;
-                                if (i8 == 0) {
-                                    profileActivity.presentFragment(new u8(3));
-                                    return;
-                                } else {
-                                    profileActivity.presentFragment(new gac(8, null));
-                                    return;
-                                }
-                        }
-                    }
-                });
-            }
+            canvas.restore();
         }
+    }
+
+    @Override
+    public final void f() {
+        super.f();
+        ProfileActivity profileActivity = this.T;
+        profileActivity.fragmentView.invalidate();
+        for (int i = 0; i < profileActivity.o0.getChildCount(); i++) {
+            profileActivity.o0.getChildAt(i).invalidate();
+        }
+        s59 s59Var = profileActivity.s;
+        if (s59Var != null) {
+            s59Var.invalidate();
+        }
+    }
+
+    @Override
+    public final boolean j(ViewGroup viewGroup, ImageReceiver imageReceiver) {
+        if (super.j(viewGroup, imageReceiver) && this.T.a.getScrollState() != 1) {
+            return true;
+        }
+        return false;
     }
 }

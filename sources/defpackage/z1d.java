@@ -1,88 +1,74 @@
 package defpackage;
-public abstract class z1d {
-    public static final bo a;
-    public static final bo b;
-    public static final bo c;
-    public static final bo d;
-    public static final bo e;
 
-    static {
-        new bo("VISUAL_STATE_CALLBACK", "VISUAL_STATE_CALLBACK", (byte) 0);
-        new bo("OFF_SCREEN_PRERASTER", "OFF_SCREEN_PRERASTER", (byte) 0);
-        new bo("SAFE_BROWSING_ENABLE", "SAFE_BROWSING_ENABLE", (byte) 3);
-        new bo("DISABLED_ACTION_MODE_MENU_ITEMS", "DISABLED_ACTION_MODE_MENU_ITEMS", (byte) 1);
-        new bo("START_SAFE_BROWSING", "START_SAFE_BROWSING", (byte) 4);
-        new bo("SAFE_BROWSING_WHITELIST", "SAFE_BROWSING_WHITELIST", (byte) 4);
-        new bo("SAFE_BROWSING_WHITELIST", "SAFE_BROWSING_ALLOWLIST", (byte) 4);
-        new bo("SAFE_BROWSING_ALLOWLIST", "SAFE_BROWSING_WHITELIST", (byte) 4);
-        new bo("SAFE_BROWSING_ALLOWLIST", "SAFE_BROWSING_ALLOWLIST", (byte) 4);
-        new bo("SAFE_BROWSING_PRIVACY_POLICY_URL", "SAFE_BROWSING_PRIVACY_POLICY_URL", (byte) 4);
-        new bo("SERVICE_WORKER_BASIC_USAGE", "SERVICE_WORKER_BASIC_USAGE", (byte) 1);
-        new bo("SERVICE_WORKER_CACHE_MODE", "SERVICE_WORKER_CACHE_MODE", (byte) 1);
-        new bo("SERVICE_WORKER_CONTENT_ACCESS", "SERVICE_WORKER_CONTENT_ACCESS", (byte) 1);
-        new bo("SERVICE_WORKER_FILE_ACCESS", "SERVICE_WORKER_FILE_ACCESS", (byte) 1);
-        new bo("SERVICE_WORKER_BLOCK_NETWORK_LOADS", "SERVICE_WORKER_BLOCK_NETWORK_LOADS", (byte) 1);
-        new bo("SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST", "SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST", (byte) 1);
-        new bo("RECEIVE_WEB_RESOURCE_ERROR", "RECEIVE_WEB_RESOURCE_ERROR", (byte) 0);
-        new bo("RECEIVE_HTTP_ERROR", "RECEIVE_HTTP_ERROR", (byte) 0);
-        new bo("SHOULD_OVERRIDE_WITH_REDIRECTS", "SHOULD_OVERRIDE_WITH_REDIRECTS", (byte) 1);
-        new bo("SAFE_BROWSING_HIT", "SAFE_BROWSING_HIT", (byte) 4);
-        new bo("WEB_RESOURCE_REQUEST_IS_REDIRECT", "WEB_RESOURCE_REQUEST_IS_REDIRECT", (byte) 1);
-        new bo("WEB_RESOURCE_ERROR_GET_DESCRIPTION", "WEB_RESOURCE_ERROR_GET_DESCRIPTION", (byte) 0);
-        new bo("WEB_RESOURCE_ERROR_GET_CODE", "WEB_RESOURCE_ERROR_GET_CODE", (byte) 0);
-        new bo("SAFE_BROWSING_RESPONSE_BACK_TO_SAFETY", "SAFE_BROWSING_RESPONSE_BACK_TO_SAFETY", (byte) 4);
-        new bo("SAFE_BROWSING_RESPONSE_PROCEED", "SAFE_BROWSING_RESPONSE_PROCEED", (byte) 4);
-        new bo("SAFE_BROWSING_RESPONSE_SHOW_INTERSTITIAL", "SAFE_BROWSING_RESPONSE_SHOW_INTERSTITIAL", (byte) 4);
-        new bo("WEB_MESSAGE_PORT_POST_MESSAGE", "WEB_MESSAGE_PORT_POST_MESSAGE", (byte) 0);
-        new bo("WEB_MESSAGE_PORT_CLOSE", "WEB_MESSAGE_PORT_CLOSE", (byte) 0);
-        a = new bo("WEB_MESSAGE_ARRAY_BUFFER", "WEB_MESSAGE_ARRAY_BUFFER", (byte) 2);
-        new bo("WEB_MESSAGE_PORT_SET_MESSAGE_CALLBACK", "WEB_MESSAGE_PORT_SET_MESSAGE_CALLBACK", (byte) 0);
-        new bo("CREATE_WEB_MESSAGE_CHANNEL", "CREATE_WEB_MESSAGE_CHANNEL", (byte) 0);
-        new bo("POST_WEB_MESSAGE", "POST_WEB_MESSAGE", (byte) 0);
-        new bo("WEB_MESSAGE_CALLBACK_ON_MESSAGE", "WEB_MESSAGE_CALLBACK_ON_MESSAGE", (byte) 0);
-        new bo("GET_WEB_VIEW_CLIENT", "GET_WEB_VIEW_CLIENT", (byte) 3);
-        new bo("GET_WEB_CHROME_CLIENT", "GET_WEB_CHROME_CLIENT", (byte) 3);
-        new bo("GET_WEB_VIEW_RENDERER", "GET_WEB_VIEW_RENDERER", (byte) 6);
-        new bo("WEB_VIEW_RENDERER_TERMINATE", "WEB_VIEW_RENDERER_TERMINATE", (byte) 6);
-        new bo("TRACING_CONTROLLER_BASIC_USAGE", "TRACING_CONTROLLER_BASIC_USAGE", (byte) 5);
-        new u2b();
-        new u2b();
-        new u2b();
-        new bo("WEB_VIEW_RENDERER_CLIENT_BASIC_USAGE", "WEB_VIEW_RENDERER_CLIENT_BASIC_USAGE", (byte) 6);
-        new x1d();
-        new bo("PROXY_OVERRIDE", "PROXY_OVERRIDE:3", (byte) 2);
-        b = new bo("MULTI_PROCESS", "MULTI_PROCESS_QUERY", (byte) 2);
-        new bo("FORCE_DARK", "FORCE_DARK", (byte) 6);
-        new bo("FORCE_DARK_STRATEGY", "FORCE_DARK_BEHAVIOR", (byte) 2);
-        c = new bo("WEB_MESSAGE_LISTENER", "WEB_MESSAGE_LISTENER", (byte) 2);
-        d = new bo("DOCUMENT_START_SCRIPT", "DOCUMENT_START_SCRIPT:1", (byte) 2);
-        new bo("PROXY_OVERRIDE_REVERSE_BYPASS", "PROXY_OVERRIDE_REVERSE_BYPASS", (byte) 2);
-        new bo("GET_VARIATIONS_HEADER", "GET_VARIATIONS_HEADER", (byte) 2);
-        new bo("ENTERPRISE_AUTHENTICATION_APP_LINK_POLICY", "ENTERPRISE_AUTHENTICATION_APP_LINK_POLICY", (byte) 2);
-        new bo("GET_COOKIE_INFO", "GET_COOKIE_INFO", (byte) 2);
-        new bo("REQUESTED_WITH_HEADER_ALLOW_LIST", "REQUESTED_WITH_HEADER_ALLOW_LIST", (byte) 2);
-        new bo("USER_AGENT_METADATA", "USER_AGENT_METADATA", (byte) 2);
-        new y1d("MULTI_PROFILE", "MULTI_PROFILE", (byte) 0);
-        new bo("ATTRIBUTION_REGISTRATION_BEHAVIOR", "ATTRIBUTION_BEHAVIOR", (byte) 2);
-        new bo("WEBVIEW_MEDIA_INTEGRITY_API_STATUS", "WEBVIEW_INTEGRITY_API_STATUS", (byte) 2);
-        new bo("MUTE_AUDIO", "MUTE_AUDIO", (byte) 2);
-        new bo("WEB_AUTHENTICATION", "WEB_AUTHENTICATION", (byte) 2);
-        new bo("SPECULATIVE_LOADING_STATUS", "SPECULATIVE_LOADING", (byte) 2);
-        new bo("BACK_FORWARD_CACHE", "BACK_FORWARD_CACHE", (byte) 2);
-        new bo("DELETE_BROWSING_DATA", "WEB_STORAGE_DELETE_BROWSING_DATA", (byte) 2);
-        new y1d("PREFETCH_URL_V4", "PREFETCH_URL_V4", (byte) 1);
-        new bo("IMPLEMENTATION_ONLY_FEATURE", "ASYNC_WEBVIEW_STARTUP", (byte) 2);
-        new bo("DEFAULT_TRAFFICSTATS_TAGGING", "DEFAULT_TRAFFICSTATS_TAGGING", (byte) 2);
-        new bo("PRERENDER_URL_V2", "PRERENDER_URL_V2", (byte) 2);
-        new bo("SPECULATIVE_LOADING_CONFIG_V2", "SPECULATIVE_LOADING_CONFIG_V2", (byte) 2);
-        new bo("SAVE_STATE", "SAVE_STATE", (byte) 2);
-        new bo("WEB_VIEW_NAVIGATION_CLIENT_BASIC_USAGE", "WEB_VIEW_NAVIGATION_CLIENT_BASIC_USAGE", (byte) 2);
-        e = new bo("CACHE_PROVIDER", "PROVIDER_WEAKLY_REF_WEBVIEW", (byte) 2);
-        new bo("PAYMENT_REQUEST", "PAYMENT_REQUEST", (byte) 2);
-        new bo("WEBVIEW_BUILDER", "WEBVIEW_BUILDER", (byte) 2);
+import android.net.Uri;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import java.util.Locale;
+public final class z1d extends c4 {
+    public static final Parcelable.Creator<z1d> CREATOR = new had((byte) 9);
+    public final int a;
+    public final Uri b;
+    public final int c;
+    public final int d;
+
+    public z1d(org.json.JSONObject r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.z1d.<init>(org.json.JSONObject):void");
     }
 
-    public static boolean a(java.lang.String r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.z1d.a(java.lang.String):boolean");
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && (obj instanceof z1d)) {
+            z1d z1dVar = (z1d) obj;
+            if (nze.a(this.b, z1dVar.b) && this.c == z1dVar.c && this.d == z1dVar.d) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.b, Integer.valueOf(this.c), Integer.valueOf(this.d)});
+    }
+
+    public final String toString() {
+        Locale locale = Locale.US;
+        String uri = this.b.toString();
+        StringBuilder o = ls2.o("Image ", this.c, "x", this.d, " ");
+        o.append(uri);
+        return o.toString();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        u2f.k(parcel, 2, this.b, i);
+        u2f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        u2f.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        u2f.s(parcel, r);
+    }
+
+    public z1d(Uri uri, int i, int i2) {
+        this(1, uri, i, i2);
+        if (uri == null) {
+            wd6.i("url cannot be null");
+            throw null;
+        } else if (i < 0 || i2 < 0) {
+            wd6.i("width and height must not be negative");
+            throw null;
+        }
+    }
+
+    public z1d(int i, Uri uri, int i2, int i3) {
+        this.a = i;
+        this.b = uri;
+        this.c = i2;
+        this.d = i3;
     }
 }

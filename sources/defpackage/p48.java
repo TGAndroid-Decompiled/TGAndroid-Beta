@@ -1,42 +1,33 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.p;
-public final class p48 implements x48 {
-    public final p a;
-
-    public p48(p pVar) {
-        this.a = pVar;
+import java.util.ArrayList;
+import java.util.regex.Pattern;
+public abstract class p48 {
+    static {
+        Pattern.compile("(....|\\.\\.)(\\[(.*)\\])?");
     }
 
-    @Override
-    public final void a(TL_account.Password password) {
-        this.a.b0 = password;
-    }
-
-    @Override
-    public final void b() {
-        this.a.g0 = null;
-    }
-
-    @Override
-    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
-        p pVar = this.a;
-        x48 x48Var = pVar.U;
-        if (x48Var != null) {
-            x48Var.c(str, str2, z, tL_inputPaymentCredentialsGooglePay, tL_paymentSavedCredentialsCard);
+    public static String a(ry0 ry0Var, String str) {
+        bw2 parent = ry0Var.getParent();
+        ArrayList arrayList = ((zg0) parent).b;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            ry0 ry0Var2 = (ry0) obj;
+            if (ry0Var2.getType().equals(ry0Var.getType())) {
+                if (ry0Var2 == ry0Var) {
+                    break;
+                }
+                i++;
+            }
         }
-        if (pVar.T0) {
-            pVar.removeSelfFromStack();
+        String concat = String.format("/%s[%d]", ry0Var.getType(), Integer.valueOf(i)).concat(str);
+        if (parent instanceof ry0) {
+            return a((ry0) parent, concat);
         }
-        if (pVar.U != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
+        return concat;
     }
 }

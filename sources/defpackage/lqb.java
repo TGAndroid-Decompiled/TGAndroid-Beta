@@ -1,59 +1,45 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class lqb extends Drawable {
-    public final float[] b;
-    private Path a = new Path();
-    public boolean c = true;
+import android.animation.ValueAnimator;
+public final class lqb implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final nqb b;
 
-    public lqb(float f, float f2, float f3, float f4) {
-        this.b = r0;
-        float M = gl.M(f);
-        float M2 = gl.M(f2);
-        float M3 = gl.M(f3);
-        float M4 = gl.M(f4);
-        float[] fArr = {M, M, M2, M2, M3, M3, M4, M4};
+    public lqb(nqb nqbVar, byte b) {
+        this.a = b;
+        this.b = nqbVar;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        if (this.c) {
-            this.c = false;
-            this.a.reset();
-            RectF rectF = gl.P;
-            rectF.set(getBounds());
-            this.a.addRoundRect(rectF, this.b, Path.Direction.CW);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        nqb nqbVar = this.b;
+        switch (b) {
+            case 0:
+                nqbVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nqbVar.invalidate();
+                return;
+            case 1:
+                nqbVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nqbVar.invalidate();
+                return;
+            case 2:
+                nqbVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nqbVar.invalidate();
+                return;
+            case 3:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nqbVar.s = floatValue;
+                nqbVar.x = (int) ((nqbVar.h * floatValue) + 0.0f);
+                nqbVar.invalidate();
+                return;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nqbVar.w = floatValue2;
+                int i = nqbVar.r;
+                nqbVar.y = i + ((int) Math.ceil((nqbVar.n - i) * floatValue2));
+                nqbVar.invalidate();
+                return;
         }
-        canvas.drawPath(this.a, pqb.z);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        this.c = true;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public lqb(float f, float f2) {
-        this.b = r0;
-        float M = gl.M(f);
-        float M2 = gl.M(f2);
-        float[] fArr = {M, M, M, M, M2, M2, M2, M2};
     }
 }

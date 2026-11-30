@@ -1,7 +1,30 @@
 package defpackage;
-public final class cqc {
-    public int a;
-    public int b;
-    public long c;
-    public float d;
+
+import android.media.AudioManager;
+import org.telegram.messenger.voip.VoIPService;
+public final class cqc implements Runnable {
+    public final byte a;
+    public final VoIPService b;
+    public final AudioManager c;
+
+    public cqc(VoIPService voIPService, AudioManager audioManager, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = audioManager;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        AudioManager audioManager = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$configureDeviceForCall$108(audioManager);
+                return;
+            default:
+                voIPService.lambda$configureDeviceForCall$109(audioManager);
+                return;
+        }
+    }
 }

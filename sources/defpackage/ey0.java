@@ -6,11 +6,11 @@ public interface ey0 {
 
     yx0 c();
 
-    fy0 mo23d();
+    fy0 mo24d();
 
     int e(int i);
 
-    boolean i();
+    boolean h();
 
     boolean k(tx0 tx0Var);
 

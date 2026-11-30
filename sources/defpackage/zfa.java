@@ -1,34 +1,59 @@
 package defpackage;
-public final class zfa extends yo {
-    public final byte c;
-    public final xga d;
 
-    public zfa(xga xgaVar, byte b) {
-        this.c = b;
-        this.d = xgaVar;
-    }
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public abstract class zfa extends LinearLayout {
+    public TextView a;
+    public v86 b;
+    public TextView c;
+    public TextView d;
+    public int e;
+    public int f;
 
     @Override
-    public final int i(int i) {
-        byte b = this.c;
-        xga xgaVar = this.d;
-        switch (b) {
-            case 0:
-                if (i != 0) {
-                    return 1;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    }
+
+    public void setType(int i) {
+        int i2 = this.f;
+        TextView textView = this.c;
+        v86 v86Var = this.b;
+        TextView textView2 = this.a;
+        TextView textView3 = this.d;
+        this.e = i;
+        if (i == 0) {
+            textView2.setText(xd6.a0(null, null, 2131752113, irb.l(new StringBuilder("+"), ef7.s1(i2).X1(Long.valueOf(wec.h(i2).n)).phone, ka8.f())));
+            String M0 = xd6.M0(2131752112, null);
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
+            int indexOf = M0.indexOf("**");
+            int lastIndexOf = M0.lastIndexOf("**");
+            if (indexOf >= 0 && lastIndexOf >= 0 && indexOf != lastIndexOf) {
+                spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 2, (CharSequence) "");
+                spannableStringBuilder.replace(indexOf, indexOf + 2, (CharSequence) "");
+                try {
+                    spannableStringBuilder.setSpan(new ecc(xd6.M0(2131752111, null), (pqb) null), indexOf, lastIndexOf - 2, 33);
+                } catch (Exception e) {
+                    ed4.g(e, true);
                 }
-                return xgaVar.C1.J;
-            case 1:
-                uga ugaVar = xgaVar.H1;
-                if (i != ugaVar.x && i != ugaVar.y && i != ugaVar.E && i != ugaVar.G && ugaVar.d(i) != 0) {
-                    return 1;
-                }
-                return 4;
-            default:
-                if (i != 0) {
-                    return 1;
-                }
-                return xgaVar.D1.J;
+            }
+            v86Var.setText(spannableStringBuilder);
+            textView.setText(xd6.M0(2131752109, null));
+            textView3.setVisibility(0);
+            textView3.setText(xd6.M0(2131752110, null));
+        } else if (i == 1) {
+            textView2.setText(xd6.M0(2131742353, null));
+            v86Var.setText(xd6.M0(2131742352, null));
+            textView.setText(xd6.M0(2131742350, null));
+            textView3.setVisibility(0);
+            textView3.setText(xd6.M0(2131742351, null));
+        } else if (i == 2) {
+            textView2.setText(xd6.M0(2131749289, null));
+            v86Var.setText(xd6.M0(2131749290, null));
+            textView.setText(xd6.M0(2131749291, null));
+            textView3.setVisibility(8);
         }
     }
 }

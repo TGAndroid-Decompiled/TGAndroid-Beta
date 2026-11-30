@@ -31,56 +31,44 @@ public final class bd1 {
     public final Object n;
 
     public bd1(String str, Integer num, Integer num2, String str2, String str3, String str4, String str5, String str6, String str7, String str8, String str9, String str10, String str11, String str12, String str13, String str14, String str15) {
-        String replaceAll;
-        String str16;
-        if (str == null) {
-            replaceAll = null;
-        } else {
-            replaceAll = str.trim().replaceAll("\\s+|-", "");
-        }
-        this.a = j2f.e(replaceAll);
+        this.a = c4f.e(str == null ? null : str.trim().replaceAll("\\s+|-", ""));
         this.m = num;
         this.n = num2;
-        this.b = j2f.e(str2);
-        this.c = j2f.e(str3);
-        this.d = j2f.e(str4);
-        this.e = j2f.e(str5);
-        this.f = j2f.e(str6);
-        this.g = j2f.e(str7);
-        this.h = j2f.e(str8);
-        this.i = j2f.e(str9);
-        this.k = j2f.a(str10) == null ? c() : str10;
-        if (j2f.e(str11) == null) {
-            str16 = d();
-        } else {
-            str16 = str11;
-        }
-        this.j = str16;
-        j2f.e(str12);
-        j2f.b(str13);
-        j2f.e(str14);
-        this.l = j2f.e(str15);
+        this.b = c4f.e(str2);
+        this.c = c4f.e(str3);
+        this.d = c4f.e(str4);
+        this.e = c4f.e(str5);
+        this.f = c4f.e(str6);
+        this.g = c4f.e(str7);
+        this.h = c4f.e(str8);
+        this.i = c4f.e(str9);
+        this.k = c4f.a(str10) == null ? c() : str10;
+        this.j = c4f.e(str11) == null ? d() : str11;
+        c4f.e(str12);
+        c4f.b(str13);
+        c4f.e(str14);
+        this.l = c4f.e(str15);
     }
 
-    public final void a(v09 v09Var) {
-        vy6.v();
-        vy6.v();
-        ((th2) this.d).i();
+    public final void a(jc1 jc1Var) {
+        wz6.w();
+        wz6.w();
+        ((uh2) this.d).r();
         if (Log.isLoggable("FirebaseCrashlytics", 2)) {
             Log.v("FirebaseCrashlytics", "Initialization marker file was created.", null);
         }
         try {
             try {
-                ((rj) this.i).a(new dz2((byte) 1));
-                ((hz2) this.f).i();
+                ((sj) this.i).a(new ru2((byte) 3));
+                ((iz2) this.f).i();
             } catch (Exception e) {
                 Log.e("FirebaseCrashlytics", "Crashlytics encountered a problem during asynchronous initialization.", e);
             }
-            if (v09Var.c().b.a) {
-                if (!((hz2) this.f).d(v09Var)) {
+            if (jc1Var.c().b.a) {
+                if (!((iz2) this.f).d(jc1Var)) {
                     Log.w("FirebaseCrashlytics", "Previous sessions could not be finalized.", null);
                 }
-                ((hz2) this.f).j(((TaskCompletionSource) ((AtomicReference) v09Var.h).get()).getTask());
+                ((iz2) this.f).j(((TaskCompletionSource) ((AtomicReference) jc1Var.h).get()).getTask());
                 return;
             }
             if (Log.isLoggable("FirebaseCrashlytics", 3)) {
@@ -92,8 +80,8 @@ public final class bd1 {
         }
     }
 
-    public final void b(v09 v09Var) {
-        Future<?> submit = ((r03) ((vy6) this.n).b).a.submit(new iz2(this, v09Var, (byte) 1));
+    public final void b(jc1 jc1Var) {
+        Future<?> submit = ((s03) ((wz6) this.n).b).a.submit(new jz2(this, jc1Var, (byte) 1));
         if (Log.isLoggable("FirebaseCrashlytics", 3)) {
             Log.d("FirebaseCrashlytics", "Crashlytics detected incomplete initialization on previous app launch. Will initialize synchronously.", null);
         }
@@ -112,18 +100,18 @@ public final class bd1 {
     public final String c() {
         String str;
         String str2 = (String) this.a;
-        if (j2f.d((String) this.k) && !j2f.d(str2)) {
-            if (j2f.c(str2, o)) {
+        if (c4f.d((String) this.k) && !c4f.d(str2)) {
+            if (c4f.c(str2, o)) {
                 str = "American Express";
-            } else if (j2f.c(str2, p)) {
+            } else if (c4f.c(str2, p)) {
                 str = "Discover";
-            } else if (j2f.c(str2, q)) {
+            } else if (c4f.c(str2, q)) {
                 str = "JCB";
-            } else if (j2f.c(str2, r)) {
+            } else if (c4f.c(str2, r)) {
                 str = "Diners Club";
-            } else if (j2f.c(str2, s)) {
+            } else if (c4f.c(str2, s)) {
                 str = "Visa";
-            } else if (j2f.c(str2, t)) {
+            } else if (c4f.c(str2, t)) {
                 str = "MasterCard";
             } else {
                 str = "Unknown";
@@ -135,7 +123,7 @@ public final class bd1 {
 
     public final String d() {
         String str = (String) this.a;
-        if (!j2f.d((String) this.j)) {
+        if (!c4f.d((String) this.j)) {
             return (String) this.j;
         }
         if (str != null && str.length() > 4) {
@@ -147,10 +135,10 @@ public final class bd1 {
     }
 
     public final void e() {
-        vy6.v();
+        wz6.w();
         try {
-            th2 th2Var = (th2) this.d;
-            if (!new File((File) ((ce4) th2Var.c).c, (String) th2Var.b).delete()) {
+            uh2 uh2Var = (uh2) this.d;
+            if (!new File((File) ((ie4) uh2Var.c).c, (String) uh2Var.b).delete()) {
                 Log.w("FirebaseCrashlytics", "Initialization marker file was not properly removed.", null);
             }
         } catch (Exception e) {
@@ -158,19 +146,19 @@ public final class bd1 {
         }
     }
 
-    public bd1(gj4 gj4Var, xm5 xm5Var, jz2 jz2Var, y63 y63Var, rj rjVar, rj rjVar2, ce4 ce4Var, cz2 cz2Var, us8 us8Var, vy6 vy6Var) {
-        this.b = y63Var;
-        gj4Var.a();
-        this.a = gj4Var.a;
-        this.g = xm5Var;
-        this.l = jz2Var;
-        this.i = rjVar;
-        this.j = rjVar2;
-        this.h = ce4Var;
-        this.k = cz2Var;
-        this.m = us8Var;
-        this.n = vy6Var;
+    public bd1(mj4 mj4Var, bo5 bo5Var, kz2 kz2Var, b73 b73Var, sj sjVar, sj sjVar2, ie4 ie4Var, ez2 ez2Var, du8 du8Var, wz6 wz6Var) {
+        this.b = b73Var;
+        mj4Var.a();
+        this.a = mj4Var.a;
+        this.g = bo5Var;
+        this.l = kz2Var;
+        this.i = sjVar;
+        this.j = sjVar2;
+        this.h = ie4Var;
+        this.k = ez2Var;
+        this.m = du8Var;
+        this.n = wz6Var;
         System.currentTimeMillis();
-        this.c = new vn4((byte) 11);
+        this.c = new ao4((byte) 11);
     }
 }

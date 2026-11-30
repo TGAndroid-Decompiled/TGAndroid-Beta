@@ -1,8 +1,17 @@
 package defpackage;
+public final class k5f implements cu7 {
+    public static final k5f a = new Object();
 
-import android.view.View;
-public abstract class k5f {
-    public static void a(View view, float f, float f2, float f3, float f4) {
-        view.setPadding(gl.M(f), gl.M(f2), gl.M(f3), gl.M(f4));
+    static {
+        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

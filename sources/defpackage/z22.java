@@ -12,23 +12,23 @@ public final class z22 implements e32 {
 
     @Override
     public final String run() {
-        d98 f;
+        ka8 f;
         StringBuilder sb;
         String str;
         byte b = this.a;
         TLRPC.User user = this.b;
         switch (b) {
             case 0:
-                f = d98.f();
+                f = ka8.f();
                 sb = new StringBuilder("+");
                 str = user.phone;
                 break;
             default:
-                f = d98.f();
+                f = ka8.f();
                 sb = new StringBuilder("+");
                 str = user.phone;
                 break;
         }
-        return mqb.k(sb, str, f);
+        return irb.l(sb, str, f);
     }
 }

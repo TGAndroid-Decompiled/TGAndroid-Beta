@@ -1,139 +1,192 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class jk3 extends nle {
-    public final byte a;
-    public final ArrayList b;
-    public final Object c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.ui.Components.FragmentContextView;
+public class jk3 extends pm implements qrb {
+    public FragmentContextView E;
+    public boolean F;
+    public boolean G;
+    public jl0 s;
+    private final Path w;
+    public final RectF x;
+    public int y;
 
-    public jk3(Object obj, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = arrayList;
+    public jk3(Context context) {
+        super(context);
+        this.w = new Path();
+        this.x = new RectF();
+        this.y = 24;
+        setOrientation(1);
+        updateColors();
     }
 
     @Override
-    public final boolean a(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                if (((nk3) ((pk3) this.c).O.get(i)).a != ((nk3) this.b.get(i2)).a) {
-                    return false;
-                }
-                return true;
-            case 1:
-            case 2:
-                return true;
-            case 3:
-                return b(i, i2);
-            case 4:
-                return true;
-            default:
-                return false;
-        }
-    }
-
-    @Override
-    public final boolean b(int i, int i2) {
-        TLRPC.TL_contact tL_contact;
-        String str;
-        byte b = this.a;
-        Object obj = this.c;
-        ArrayList arrayList = this.b;
-        switch (b) {
-            case 0:
-                nk3 nk3Var = (nk3) ((pk3) obj).O.get(i);
-                nk3 nk3Var2 = (nk3) arrayList.get(i2);
-                TLRPC.Dialog dialog = nk3Var.c;
-                int i3 = nk3Var.a;
-                int i4 = nk3Var2.a;
-                TLRPC.Dialog dialog2 = nk3Var2.c;
-                if (i3 == i4) {
-                    if (i3 == 0) {
-                        if (dialog != null && dialog2 != null && dialog.id == dialog2.id && nk3Var.h == nk3Var2.h && nk3Var.f == nk3Var2.f && nk3Var.g == nk3Var2.g) {
-                            return true;
-                        }
-                    } else if (i3 == 14) {
-                        if (dialog != null && dialog2 != null && dialog.id == dialog2.id && dialog.isFolder == dialog2.isFolder) {
-                            return true;
-                        }
-                    } else if (i3 == 4) {
-                        TLRPC.RecentMeUrl recentMeUrl = nk3Var.d;
-                        if (recentMeUrl != null && nk3Var2.d != null && (str = recentMeUrl.url) != null && str.equals(str)) {
-                            return true;
-                        }
-                    } else if (i3 == 6) {
-                        TLRPC.TL_contact tL_contact2 = nk3Var.e;
-                        if (tL_contact2 != null && (tL_contact = nk3Var2.e) != null && tL_contact2.user_id == tL_contact.user_id) {
-                            return true;
-                        }
-                    } else if (i3 == 5) {
-                        if (nk3Var.j == nk3Var2.j) {
-                            return true;
-                        }
-                    } else if (i3 != 10) {
-                        return true;
+    public void dispatchDraw(Canvas canvas) {
+        boolean z;
+        int currentStyle;
+        FragmentContextView fragmentContextView;
+        Canvas canvas2 = canvas;
+        if (getMetadata().c.a != 0.0f) {
+            jl0 jl0Var = this.s;
+            if (jl0Var != null) {
+                jl0Var.draw(canvas2);
+            }
+            FragmentContextView fragmentContextView2 = this.E;
+            h96 h96Var = this.c;
+            View view = null;
+            if (fragmentContextView2 != null && ((currentStyle = fragmentContextView2.getCurrentStyle()) == 3 || currentStyle == 1)) {
+                int entriesCount = getEntriesCount();
+                for (int i = 0; i < entriesCount; i++) {
+                    e96 i2 = h96Var.i(i);
+                    float paddingTop = getPaddingTop() + i2.b().top;
+                    View view2 = ((om) i2.a).a;
+                    float c = i2.c();
+                    if (c > 0.0f && (fragmentContextView = this.E) != null && (fragmentContextView == view2 || fragmentContextView.getParent() == view2)) {
+                        eb1 capsuleBlobDrawable = this.E.getCapsuleBlobDrawable();
+                        int M = hl.M(1.0f) + ((int) capsuleBlobDrawable.d());
+                        int i3 = -M;
+                        capsuleBlobDrawable.setBounds(getPaddingLeft() - M, i3, (getMeasuredWidth() - getPaddingRight()) + M, hl.M(36.0f) + (M << 1) + i3);
+                        capsuleBlobDrawable.setAlpha((int) (c * 255.0f));
+                        canvas2.save();
+                        canvas2.translate(0.0f, paddingTop);
+                        capsuleBlobDrawable.draw(canvas2);
+                        canvas2.restore();
+                        view = view2;
                     }
                 }
-                return false;
-            case 1:
-                return ((Integer) arrayList.get(i)).equals(((h14) obj).n.get(i2));
-            case 2:
-                qc5 qc5Var = (qc5) obj;
-                if (i >= arrayList.size() || i2 >= qc5Var.e.size()) {
-                    return false;
+            }
+            View view3 = view;
+            canvas2.save();
+            canvas2.clipPath(this.w);
+            int entriesCount2 = getEntriesCount();
+            int i4 = 0;
+            while (i4 < entriesCount2) {
+                e96 i5 = h96Var.i(i4);
+                float paddingTop2 = getPaddingTop() + i5.b().top;
+                View view4 = ((om) i5.a).a;
+                float min = Math.min(1.0f, i5.c.a) * i5.c();
+                if (min > 0.0f && view3 != view4) {
+                    int alpha = xrb.j0.getAlpha();
+                    xrb.j0.setAlpha((int) (alpha * min));
+                    float f = 1.0f - min;
+                    canvas2.drawLine(getPaddingLeft() + (hl.M(16.0f) * f), paddingTop2, getWidth() - ((hl.M(16.0f) * f) + getPaddingRight()), paddingTop2, xrb.j0);
+                    xrb.j0.setAlpha(alpha);
                 }
-                return ((ed2) arrayList.get(i)).equals(qc5Var.e.get(i2));
-            case 3:
-                return Objects.equals(arrayList.get(i), ((g99) obj).n.get(i2));
-            case 4:
-                return ((Long) arrayList.get(i)).equals(((y3a) obj).w0.get(i2));
-            default:
-                if (((a3c) arrayList.get(i)).a() == ((a3c) ((z2c) obj).c.get(i2)).a()) {
-                    return true;
-                }
-                return false;
+                i4++;
+                canvas2 = canvas;
+            }
+            if (view3 != null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.F = z;
+            this.G = false;
+            super.dispatchDraw(canvas);
+            canvas.restore();
+            if (view3 != null) {
+                this.G = true;
+                this.F = false;
+                super.dispatchDraw(canvas);
+            }
         }
     }
 
     @Override
-    public final int c() {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                return this.b.size();
-            case 1:
-                return ((h14) obj).n.size();
-            case 2:
-                return ((qc5) obj).e.size();
-            case 3:
-                return ((g99) obj).n.size();
-            case 4:
-                return ((y3a) obj).w0.size();
-            default:
-                return ((z2c) obj).c.size();
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        jl0 jl0Var;
+        if (!super.dispatchTouchEvent(motionEvent)) {
+            if (motionEvent.getAction() != 0 || (jl0Var = this.s) == null || !jl0Var.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        FragmentContextView fragmentContextView = this.E;
+        if (fragmentContextView != null && (fragmentContextView == view || fragmentContextView.getParent() == view)) {
+            if (this.F) {
+                return false;
+            }
+        } else if (this.G) {
+            return false;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void f() {
+        k();
+        invalidate();
+    }
+
+    public final void k() {
+        float f = getMetadata().g.a;
+        float f2 = getMetadata().c.a;
+        RectF rectF = this.x;
+        rectF.set(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getPaddingTop() + f);
+        float min = Math.min(hl.M(this.y), Math.min(rectF.width(), rectF.height()) / 2.0f);
+        this.w.rewind();
+        this.w.addRoundRect(rectF, min, min, Path.Direction.CW);
+        jl0 jl0Var = this.s;
+        if (jl0Var != null) {
+            jl0Var.setAlpha((int) (f2 * 255.0f));
+            this.s.setBounds(hl.M(4.0f), hl.M(14.0f), getMeasuredWidth() - hl.M(4.0f), ((getPaddingBottom() + getPaddingTop()) + ((int) f)) - hl.M(14.0f));
+            this.s.s(Math.min(hl.M(this.y), f / 2.0f));
         }
     }
 
     @Override
-    public final int d() {
-        byte b = this.a;
-        ArrayList arrayList = this.b;
-        switch (b) {
-            case 0:
-                return ((pk3) this.c).O.size();
-            case 1:
-                return arrayList.size();
-            case 2:
-                return arrayList.size();
-            case 3:
-                return arrayList.size();
-            case 4:
-                return arrayList.size();
-            default:
-                return arrayList.size();
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        k();
+    }
+
+    public void setBlurredBackground(jl0 jl0Var) {
+        this.s = jl0Var;
+    }
+
+    public void setCallFragmentContextView(FragmentContextView fragmentContextView) {
+        this.E = fragmentContextView;
+        fragmentContextView.getCapsuleBlobDrawable().setCallback(this);
+    }
+
+    public void setDefaultRadiusDp(int i) {
+        this.y = i;
+    }
+
+    @Override
+    public final void updateColors() {
+        jl0 jl0Var = this.s;
+        if (jl0Var != null) {
+            jl0Var.updateColors();
         }
+        invalidate();
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (!super.verifyDrawable(drawable)) {
+            FragmentContextView fragmentContextView = this.E;
+            if (fragmentContextView == null || fragmentContextView.getCapsuleBlobDrawable() != drawable) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

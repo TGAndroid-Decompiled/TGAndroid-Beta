@@ -1,45 +1,57 @@
 package defpackage;
 
-import android.graphics.Color;
-import android.opengl.GLES20;
-import java.util.HashMap;
-public final class cfa {
-    public int a;
-    public HashMap b;
+import android.view.View;
+import android.widget.Toast;
+public final class cfa implements View.OnClickListener {
+    public final byte a;
+    public final mfa b;
 
-    public static void a(int i, int i2) {
-        GLES20.glUniform4f(i, Color.red(i2) / 255.0f, Color.green(i2) / 255.0f, Color.blue(i2) / 255.0f, Color.alpha(i2) / 255.0f);
+    public cfa(mfa mfaVar, byte b) {
+        this.a = b;
+        this.b = mfaVar;
     }
 
-    public static u29 b(int i, String str) {
-        int glCreateShader = GLES20.glCreateShader(i);
-        GLES20.glShaderSource(glCreateShader, str);
-        GLES20.glCompileShader(glCreateShader);
-        int[] iArr = new int[1];
-        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
-        if (iArr[0] == 0 && g11.a) {
-            yc4.d(GLES20.glGetShaderInfoLog(glCreateShader));
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        mfa mfaVar = this.b;
+        switch (b) {
+            case 0:
+                n01.u(mfaVar.getParentActivity(), mfaVar.getMessagesController().l4.x2.f);
+                mfaVar.getMessagesController().v4(0L, "PREMIUM_GRACE");
+                return;
+            case 1:
+                mfaVar.getClass();
+                mfaVar.presentFragment(new u8(3));
+                return;
+            case 2:
+                mfaVar.getMessagesController().v4(0L, "VALIDATE_PHONE_NUMBER");
+                return;
+            case 3:
+                mfaVar.getClass();
+                mfaVar.presentFragment(new nbc(8, null));
+                return;
+            case 4:
+                mfaVar.getMessagesController().v4(0L, "VALIDATE_PASSWORD");
+                return;
+            case 5:
+                mfaVar.c0();
+                return;
+            default:
+                int i = mfaVar.R + 1;
+                mfaVar.R = i;
+                if (i < 2) {
+                    boolean z = g11.a;
+                    try {
+                        Toast.makeText(mfaVar.getParentActivity(), xd6.M0(2131751582, null), 0).show();
+                        return;
+                    } catch (Exception e) {
+                        ed4.g(e, true);
+                        return;
+                    }
+                }
+                mfaVar.presentFragment(new ldc());
+                return;
         }
-        int i2 = iArr[0];
-        u29 u29Var = new u29((byte) 5);
-        u29Var.b = glCreateShader;
-        u29Var.c = i2;
-        return u29Var;
-    }
-
-    public static void c(int i, int i2, int i3) {
-        if (i != 0) {
-            GLES20.glDeleteShader(i);
-        }
-        if (i2 != 0) {
-            GLES20.glDeleteShader(i2);
-        }
-        if (i3 != 0) {
-            GLES20.glDeleteProgram(i);
-        }
-    }
-
-    public final int d(String str) {
-        return ((Integer) this.b.get(str)).intValue();
     }
 }

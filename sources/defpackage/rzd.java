@@ -1,4 +1,4 @@
 package defpackage;
 public abstract class rzd {
-    public static final int a = 0;
+    public static pkd a;
 }

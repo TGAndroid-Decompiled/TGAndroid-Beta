@@ -1,3 +1,4 @@
 package defpackage;
-public final class x34 extends RuntimeException {
+public interface x34 {
+    void a(Object obj, Object obj2);
 }

@@ -5,7 +5,7 @@ import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
 import android.util.SparseIntArray;
-public final class xh1 implements kqb {
+public final class xh1 implements trb {
     public final yh1 a;
 
     public xh1(yh1 yh1Var) {
@@ -19,12 +19,12 @@ public final class xh1 implements kqb {
 
     @Override
     public final void b(float f, float f2, int i, int i2) {
-        pqb.q(f, f2, i, i2);
+        xrb.q(f, f2, i, i2);
     }
 
     @Override
     public final ColorFilter c() {
-        return pqb.v3;
+        return xrb.v3;
     }
 
     @Override
@@ -32,12 +32,12 @@ public final class xh1 implements kqb {
         if (str.equals("paintDivider")) {
             return this.a.z0;
         }
-        return pqb.T0(str);
+        return xrb.T0(str);
     }
 
     @Override
     public final boolean e() {
-        return kha.D0;
+        return qia.D0;
     }
 
     @Override
@@ -68,17 +68,17 @@ public final class xh1 implements kqb {
             return yh1Var.w0;
         }
         if (str.equals("drawableMsgOutCheckRead")) {
-            drawable2.setColorFilter(h(pqb.Cb), PorterDuff.Mode.MULTIPLY);
+            drawable2.setColorFilter(h(xrb.Cb), PorterDuff.Mode.MULTIPLY);
             return drawable2;
         } else if (str.equals("drawableMsgOutHalfCheck")) {
-            drawable.setColorFilter(h(pqb.Cb), PorterDuff.Mode.MULTIPLY);
+            drawable.setColorFilter(h(xrb.Cb), PorterDuff.Mode.MULTIPLY);
             return drawable;
         } else {
-            kqb kqbVar = yh1Var.r0;
-            if (kqbVar != null) {
-                return kqbVar.getDrawable(str);
+            trb trbVar = yh1Var.r0;
+            if (trbVar != null) {
+                return trbVar.getDrawable(str);
             }
-            return pqb.P0(str);
+            return xrb.P0(str);
         }
     }
 
@@ -90,11 +90,11 @@ public final class xh1 implements kqb {
         if (indexOfKey >= 0) {
             return sparseIntArray.valueAt(indexOfKey);
         }
-        kqb kqbVar = yh1Var.r0;
-        if (kqbVar != null) {
-            return kqbVar.h(i);
+        trb trbVar = yh1Var.r0;
+        if (trbVar != null) {
+            return trbVar.h(i);
         }
-        return pqb.w0(null, i, false);
+        return xrb.w0(null, i, false);
     }
 
     @Override

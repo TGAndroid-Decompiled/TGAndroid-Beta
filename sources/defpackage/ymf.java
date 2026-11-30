@@ -1,25 +1,23 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ymf extends s6d {
-    public final gnf Z(ws7 ws7Var, smf smfVar) {
-        gnf createFromParcel;
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        int i = kod.a;
-        obtain.writeStrongBinder(ws7Var);
-        obtain.writeInt(1);
-        smfVar.writeToParcel(obtain, 0);
-        Parcel T = T(obtain, 3);
-        Parcelable.Creator<gnf> creator = gnf.CREATOR;
-        if (T.readInt() == 0) {
-            createFromParcel = null;
-        } else {
-            createFromParcel = creator.createFromParcel(T);
+public final class ymf extends cnf {
+    @Override
+    public final byte h(int i) {
+        if (((47 - (i + 1)) | i) < 0) {
+            if (i < 0) {
+                throw new ArrayIndexOutOfBoundsException(jl9.j(i, "Index < 0: "));
+            }
+            throw new ArrayIndexOutOfBoundsException(se4.o(i, "Index > length: ", ", 47"));
         }
-        gnf gnfVar = createFromParcel;
-        T.recycle();
-        return gnfVar;
+        return this.b[i];
+    }
+
+    @Override
+    public final byte i(int i) {
+        return this.b[i];
+    }
+
+    @Override
+    public final int j() {
+        return 47;
     }
 }

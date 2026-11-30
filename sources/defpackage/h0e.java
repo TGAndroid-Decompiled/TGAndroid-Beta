@@ -1,28 +1,17 @@
 package defpackage;
+public final class h0e implements cu7 {
+    public static final h0e a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class h0e extends c4 {
-    public static final Parcelable.Creator<h0e> CREATOR = new exd((byte) 11);
-    public final int a;
-    public final boolean b;
-    public final boolean c;
-
-    public h0e(int i, boolean z, boolean z2) {
-        this.a = i;
-        this.b = z;
-        this.c = z2;
+    static {
+        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        a1f.q(parcel, 3, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        a1f.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        a1f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

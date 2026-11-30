@@ -1,95 +1,227 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Color;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.util.LongSparseArray;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class zm2 extends FrameLayout {
-    public final TextView a;
-    public final wm2 b;
-    public final EditTextBoldCursor c;
-    public byte d;
-    public boolean e;
-    public final bn2 f;
+import java.util.HashMap;
+import java.util.Map;
+public final class zm2 extends View {
+    public final Paint a;
+    public final int[] b;
+    public final Paint c;
+    public final LongSparseArray d;
+    public long e;
+    private Path f;
+    public final float[] h;
+    public final HashMap n;
+    public final cn2 r;
 
-    public zm2(bn2 bn2Var, Context context) {
+    public zm2(cn2 cn2Var, Context context) {
         super(context);
-        this.f = bn2Var;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextColor(-1711276033);
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(gl.o());
-        addView(textView, que.d(-2, -2.0f, 3, 8.0f, 0.0f, 8.0f, 0.0f));
-        wm2 wm2Var = new wm2(bn2Var, context);
-        this.b = wm2Var;
-        addView(wm2Var, que.d(-1, -1.0f, 3, 0.0f, 16.0f, 78.0f, 0.0f));
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
-        this.c = editTextBoldCursor;
-        editTextBoldCursor.setTextSize(1, 16.0f);
-        editTextBoldCursor.setBackground(pqb.b0(gl.M(10.0f), 436207615));
-        editTextBoldCursor.setPadding(0, 0, 0, 0);
-        editTextBoldCursor.setTextColor(-1);
-        editTextBoldCursor.setGravity(17);
-        editTextBoldCursor.setSingleLine();
-        editTextBoldCursor.setImeOptions(6);
-        editTextBoldCursor.setImeActionLabel(sc6.M0(2131751311, null), 6);
-        editTextBoldCursor.setInputType(2);
-        editTextBoldCursor.setTypeface(gl.o());
-        editTextBoldCursor.addTextChangedListener(new qy(this));
-        editTextBoldCursor.setOnFocusChangeListener(new ts0(this, (byte) 2));
-        editTextBoldCursor.setOnEditorActionListener(new lh((byte) 2));
-        addView(editTextBoldCursor, que.e(72, 36, 85));
+        int f;
+        this.r = cn2Var;
+        this.a = new Paint(1);
+        this.b = new int[]{-16735784, -16752387, -11788361, -6804548, -4707235, -180718, -38656, -152832, -211200, -198077, -2495689, -8996289};
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new LongSparseArray();
+        this.e = Long.MIN_VALUE;
+        this.f = new Path();
+        this.h = new float[8];
+        this.n = new HashMap();
+        setPadding(hl.M(14.0f), hl.M(3.0f), hl.M(14.0f), hl.M(3.0f));
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        for (int i = 0; i < 12; i++) {
+            for (int i2 = 0; i2 < 10; i2++) {
+                if (i2 == 0) {
+                    this.n.put(Long.valueOf((i << 16) + i2), Integer.valueOf(fn2.f(i / 11.0f, -1, -16777216)));
+                } else {
+                    int[] iArr = this.b;
+                    if (i2 < 6) {
+                        f = fn2.f(((5 - i2) / 4.0f) * 0.5f, iArr[i], -16777216);
+                    } else {
+                        f = fn2.f(jl9.x(9 - i2, 5.0f, 0.5f, 0.5f), iArr[i], -1);
+                    }
+                    this.n.put(Long.valueOf((i << 16) + i2), Integer.valueOf(f));
+                }
+            }
+        }
     }
 
     public final void a(int i) {
-        this.d = i;
-        this.b.c = i;
-        TextView textView = this.a;
-        if (i != 0) {
-            if (i != 1) {
-                if (i == 2) {
-                    textView.setText(sc6.M0(2131747386, null).toUpperCase());
-                }
-            } else {
-                textView.setText(sc6.M0(2131747385, null).toUpperCase());
+        for (Map.Entry entry : this.n.entrySet()) {
+            if (((Integer) entry.getValue()).intValue() == i) {
+                long longValue = ((Long) entry.getKey()).longValue();
+                int i2 = (int) (longValue >> 16);
+                b(i2, (int) (longValue - (i2 << 16)));
+                return;
             }
-        } else {
-            textView.setText(sc6.M0(2131747383, null).toUpperCase());
         }
-        b();
+        this.e = Long.MIN_VALUE;
+        invalidate();
     }
 
-    public final void b() {
-        this.e = true;
-        wm2 wm2Var = this.b;
-        wm2Var.d = en2.o(wm2Var.e.p1, 255);
-        wm2Var.a();
-        wm2Var.invalidate();
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        int selectionStart = editTextBoldCursor.getSelectionStart();
-        int selectionEnd = editTextBoldCursor.getSelectionEnd();
-        byte b = this.d;
-        bn2 bn2Var = this.f;
-        if (b != 0) {
-            if (b != 1) {
-                if (b == 2) {
-                    editTextBoldCursor.setText(String.valueOf(Color.blue(bn2Var.p1)));
-                }
-            } else {
-                editTextBoldCursor.setText(String.valueOf(Color.green(bn2Var.p1)));
-            }
-        } else {
-            editTextBoldCursor.setText(String.valueOf(Color.red(bn2Var.p1)));
+    public final void b(int i, int i2) {
+        long j = (i << 16) + i2;
+        this.e = j;
+        LongSparseArray longSparseArray = this.d;
+        if (longSparseArray.get(j) == null) {
+            longSparseArray.put(this.e, Float.valueOf(0.0f));
         }
-        editTextBoldCursor.setSelection(selectionStart, selectionEnd);
-        this.e = false;
+        invalidate();
+    }
+
+    public final void c(MotionEvent motionEvent) {
+        int x = (int) ((motionEvent.getX() - getPaddingLeft()) / (((getWidth() - getPaddingLeft()) - getPaddingRight()) / 12));
+        int y = (int) (motionEvent.getY() / (((getHeight() - getPaddingTop()) - getPaddingBottom()) / 10));
+        Integer num = (Integer) this.n.get(Long.valueOf((x << 16) + y));
+        if (num != null) {
+            int intValue = num.intValue();
+            int i = cn2.t1;
+            this.r.F0(intValue, 3);
+            b(x, y);
+        }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(52.0f), 1073741824));
+    public final void onDraw(Canvas canvas) {
+        Path path;
+        Path path2;
+        Path path3;
+        HashMap hashMap;
+        float max;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        int i;
+        super.onDraw(canvas);
+        RectF rectF = hl.P;
+        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+        canvas.save();
+        cn2 cn2Var = this.r;
+        path = cn2Var.o1;
+        path.rewind();
+        path2 = cn2Var.o1;
+        float f5 = 10.0f;
+        path2.addRoundRect(rectF, hl.M(10.0f), hl.M(10.0f), Path.Direction.CW);
+        path3 = cn2Var.o1;
+        canvas.clipPath(path3);
+        float width = ((getWidth() - getPaddingLeft()) - getPaddingRight()) / 12.0f;
+        float height = ((getHeight() - getPaddingTop()) - getPaddingBottom()) / 10.0f;
+        int i2 = 0;
+        while (true) {
+            hashMap = this.n;
+            if (i2 >= 12) {
+                break;
+            }
+            for (int i3 = 0; i3 < 10; i3++) {
+                Integer num = (Integer) hashMap.get(Long.valueOf((i2 << 16) + i3));
+                if (num != null) {
+                    int intValue = num.intValue();
+                    Paint paint = this.a;
+                    paint.setColor(intValue);
+                    RectF rectF2 = hl.P;
+                    rectF2.set((i2 * width) + getPaddingLeft(), (i3 * height) + getPaddingTop(), ((i2 + 1) * width) + getPaddingLeft(), ((i3 + 1) * height) + getPaddingTop());
+                    canvas.drawRect(rectF2, paint);
+                }
+            }
+            i2++;
+        }
+        canvas.restore();
+        int i4 = 0;
+        while (true) {
+            LongSparseArray longSparseArray = this.d;
+            if (i4 < longSparseArray.size()) {
+                long keyAt = longSparseArray.keyAt(i4);
+                float floatValue = ((Float) longSparseArray.valueAt(i4)).floatValue();
+                if (this.e == keyAt) {
+                    max = Math.min(1.0f, floatValue + 0.045714285f);
+                } else {
+                    max = Math.max(0.0f, floatValue - 0.10666667f);
+                }
+                float f6 = f5;
+                int i5 = (int) (keyAt >> 16);
+                int i6 = (int) (keyAt - (i5 << 16));
+                Integer num2 = (Integer) hashMap.get(Long.valueOf(keyAt));
+                Paint paint2 = this.c;
+                if (num2 != null) {
+                    if (hl.B(num2.intValue()) > 0.721f) {
+                        i = -15658735;
+                    } else {
+                        i = -1;
+                    }
+                    paint2.setColor(i);
+                }
+                paint2.setStrokeWidth(v43.h.getInterpolation(max) * hl.M(3.0f));
+                this.f.rewind();
+                RectF rectF3 = hl.P;
+                float f7 = width;
+                float f8 = height;
+                HashMap hashMap2 = hashMap;
+                rectF3.set((i5 * width) + getPaddingLeft(), (i6 * height) + getPaddingTop(), ((i5 + 1) * f7) + getPaddingLeft(), ((i6 + 1) * f8) + getPaddingTop());
+                if (i5 == 0 && i6 == 0) {
+                    f = hl.M(f6);
+                } else {
+                    f = 0.0f;
+                }
+                float[] fArr = this.h;
+                fArr[1] = f;
+                fArr[0] = f;
+                if (i5 == 11 && i6 == 0) {
+                    f2 = hl.M(f6);
+                } else {
+                    f2 = 0.0f;
+                }
+                fArr[3] = f2;
+                fArr[2] = f2;
+                if (i5 == 11 && i6 == 9) {
+                    f3 = hl.M(f6);
+                } else {
+                    f3 = 0.0f;
+                }
+                fArr[5] = f3;
+                fArr[4] = f3;
+                if (i5 == 0 && i6 == 9) {
+                    f4 = hl.M(f6);
+                } else {
+                    f4 = 0.0f;
+                }
+                fArr[7] = f4;
+                fArr[6] = f4;
+                this.f.addRoundRect(rectF3, fArr, Path.Direction.CW);
+                canvas.drawPath(this.f, paint2);
+                if (max <= 0.0f && this.e != keyAt) {
+                    longSparseArray.removeAt(i4);
+                    i4--;
+                    invalidate();
+                } else {
+                    if (max < 1.0f) {
+                        invalidate();
+                    }
+                    longSparseArray.setValueAt(i4, Float.valueOf(max));
+                }
+                i4++;
+                f5 = f6;
+                width = f7;
+                height = f8;
+                hashMap = hashMap2;
+            } else {
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zm2.onTouchEvent(android.view.MotionEvent):boolean");
     }
 }

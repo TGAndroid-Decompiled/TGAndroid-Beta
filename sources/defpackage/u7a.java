@@ -1,37 +1,11 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_update;
-public final class u7a implements Runnable {
-    public final byte a;
-    public final eaa b;
-    public final TL_update.TL_updateNewChannelMessage c;
-    public final long d;
+import android.content.Context;
+public final class u7a extends r7a {
+    public final v7a d0;
 
-    public u7a(eaa eaaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, long j, byte b) {
-        this.a = b;
-        this.b = eaaVar;
-        this.c = tL_updateNewChannelMessage;
-        this.d = j;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.d;
-        TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
-        eaa eaaVar = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(Integer.valueOf(tL_updateNewChannelMessage.message.id));
-                eaaVar.getMessagesStorage().e2(-j, arrayList, true, -1, 0, false, null);
-                return;
-            default:
-                ArrayList arrayList2 = new ArrayList();
-                arrayList2.add(Integer.valueOf(tL_updateNewChannelMessage.message.id));
-                eaaVar.getMessagesStorage().e2(-j, arrayList2, true, -1, 0, false, null);
-                return;
-        }
+    public u7a(v7a v7aVar, jgb jgbVar, Context context, f7a f7aVar, hl9 hl9Var) {
+        super(jgbVar, context, f7aVar, hl9Var);
+        this.d0 = v7aVar;
     }
 }

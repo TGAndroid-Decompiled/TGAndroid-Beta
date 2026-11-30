@@ -1,47 +1,43 @@
 package defpackage;
+public final class zs2 extends a11 {
+    public final y01 G;
 
-import java.util.ArrayList;
-public final class zs2 extends u1d {
-    public final byte b;
+    public zs2(int i, y01 y01Var) {
+        super(i);
+        this.G = y01Var;
+        if (y01Var != y01.a) {
+            if (i >= 1) {
+                return;
+            }
+            qja.h(se4.o(i, "Buffered channel capacity must be at least 1, but ", " was specified"));
+            throw null;
+        }
+        String b = hc9.a(a11.class).b();
+        throw new IllegalArgumentException(("This implementation does not support suspension for senders, use " + b + " instead").toString());
+    }
 
-    public zs2(String str, o1d o1dVar, int i, byte b) {
-        super(str, o1dVar, i);
-        this.b = b;
+    public final java.lang.Object G(java.lang.Object r16, boolean r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zs2.G(java.lang.Object, boolean):java.lang.Object");
     }
 
     @Override
-    public final void a() {
-        byte b = this.b;
-        o1d o1dVar = this.a;
-        switch (b) {
-            case 0:
-                try {
-                    o1dVar.b();
-                    return;
-                } catch (p1d e) {
-                    si4 si4Var = o1dVar.d;
-                    si4Var.d(e);
-                    ArrayList arrayList = (ArrayList) si4Var.s();
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        p45 p45Var = (p45) obj;
-                        try {
-                            try {
-                                gl.d3(new kq6(p45Var.c, (o1d) si4Var.b, p45Var.a, "connect error: ".concat(q45.b(e)), (byte) 25));
-                            } catch (Throwable unused) {
-                            }
-                        } catch (Throwable unused2) {
-                            p45Var.getClass();
-                        }
-                    }
-                    return;
-                }
-            default:
-                o1dVar.d();
-                return;
+    public final Object a(kx2 kx2Var, Object obj) {
+        if (!(G(obj, true) instanceof pj1)) {
+            return edc.a;
         }
+        throw n();
+    }
+
+    @Override
+    public final Object d(Object obj) {
+        return G(obj, false);
+    }
+
+    @Override
+    public final boolean u() {
+        if (this.G == y01.b) {
+            return true;
+        }
+        return false;
     }
 }

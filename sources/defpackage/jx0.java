@@ -19,8 +19,8 @@ public final class jx0 implements ValueAnimator.AnimatorUpdateListener {
             case 0:
                 nx0 nx0Var = lx0Var.H;
                 nx0Var.b.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                nx0Var.e0();
-                nx0Var.n0(nx0Var.b.getTranslationY());
+                nx0Var.f0();
+                nx0Var.o0(nx0Var.b.getTranslationY());
                 lx0Var.invalidate();
                 return;
             case 1:
@@ -40,13 +40,13 @@ public final class jx0 implements ValueAnimator.AnimatorUpdateListener {
             case 3:
                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 nx0 nx0Var4 = lx0Var.H;
-                gc gcVar = nx0Var4.Z;
+                hc hcVar = nx0Var4.Z;
                 if (nx0Var4.p0) {
                     i = (int) (nx0Var4.q0 * floatValue3);
                 } else {
                     i = 0;
                 }
-                gcVar.setAlpha(i);
+                hcVar.setAlpha(i);
                 return;
             default:
                 nx0 nx0Var5 = lx0Var.H;
@@ -54,7 +54,7 @@ public final class jx0 implements ValueAnimator.AnimatorUpdateListener {
                 if (ex0Var != null) {
                     ex0Var.invalidate();
                 }
-                nx0Var5.e0();
+                nx0Var5.f0();
                 return;
         }
     }

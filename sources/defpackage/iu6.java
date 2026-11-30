@@ -1,89 +1,36 @@
 package defpackage;
 
-import android.net.Uri;
-import j$.util.Objects;
-public class iu6 {
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public final Uri a;
-    public final String b;
-    public final String c;
-    public final int d;
-    public final int e;
-    public final String f;
-    public final String g;
+import java.util.ArrayList;
+public final class iu6 implements Runnable {
+    public final byte a = 2;
+    public final Object b;
+    public final boolean c;
+    public final ArrayList d;
+    public final byte e;
 
-    static {
-        String str = xec.a;
-        h = "0";
-        i = "1";
-        j = "2";
-        k = "3";
-        l = "4";
-        m = "5";
-        n = "6";
+    public iu6(qu6 qu6Var, boolean z, int i, ArrayList arrayList) {
+        this.b = qu6Var;
+        this.c = z;
+        this.e = i;
+        this.d = arrayList;
     }
 
-    public iu6(hu6 hu6Var) {
-        this.a = hu6Var.a;
-        this.b = hu6Var.b;
-        this.c = hu6Var.c;
-        this.d = hu6Var.d;
-        this.e = hu6Var.e;
-        this.f = hu6Var.f;
-        this.g = hu6Var.g;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.iu6.run():void");
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof iu6)) {
-            return false;
-        }
-        iu6 iu6Var = (iu6) obj;
-        if (this.a.equals(iu6Var.a) && Objects.equals(this.b, iu6Var.b) && Objects.equals(this.c, iu6Var.c) && this.d == iu6Var.d && this.e == iu6Var.e && Objects.equals(this.f, iu6Var.f) && Objects.equals(this.g, iu6Var.g)) {
-            return true;
-        }
-        return false;
+    public iu6(qu6 qu6Var, boolean z, ArrayList arrayList, int i) {
+        this.b = qu6Var;
+        this.c = z;
+        this.d = arrayList;
+        this.e = i;
     }
 
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int hashCode3;
-        int hashCode4 = this.a.hashCode() * 31;
-        int i2 = 0;
-        String str = this.b;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
-        }
-        int i3 = (hashCode4 + hashCode) * 31;
-        String str2 = this.c;
-        if (str2 == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = str2.hashCode();
-        }
-        int i4 = (((((i3 + hashCode2) * 31) + this.d) * 31) + this.e) * 31;
-        String str3 = this.f;
-        if (str3 == null) {
-            hashCode3 = 0;
-        } else {
-            hashCode3 = str3.hashCode();
-        }
-        int i5 = (i4 + hashCode3) * 31;
-        String str4 = this.g;
-        if (str4 != null) {
-            i2 = str4.hashCode();
-        }
-        return i5 + i2;
+    public iu6(g48 g48Var, ArrayList arrayList, int i, boolean z) {
+        this.b = g48Var;
+        this.d = arrayList;
+        this.e = i;
+        this.c = z;
     }
 }

@@ -1,376 +1,234 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import j$.util.concurrent.ConcurrentHashMap;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.KeyEvent;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_update;
-public final class o87 implements RequestDelegate {
+public final class o87 extends FrameLayout {
     public final byte a;
-    public final ce7 b;
+    public final z87 b;
 
-    public o87(ce7 ce7Var, byte b) {
+    public o87(z87 z87Var, Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = ce7Var;
+        this.b = z87Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
         byte b = this.a;
-        int i = 0;
-        final ce7 ce7Var = this.b;
+        z87 z87Var = this.b;
         switch (b) {
             case 0:
-                ce7Var.x2 = false;
-                if (tLObject instanceof TLRPC.TL_help_termsOfServiceUpdateEmpty) {
-                    ce7Var.y2 = ((TLRPC.TL_help_termsOfServiceUpdateEmpty) tLObject).expires;
-                } else if (tLObject instanceof TLRPC.TL_help_termsOfServiceUpdate) {
-                    TLRPC.TL_help_termsOfServiceUpdate tL_help_termsOfServiceUpdate = (TLRPC.TL_help_termsOfServiceUpdate) tLObject;
-                    ce7Var.y2 = tL_help_termsOfServiceUpdate.expires;
-                    gl.d3(new ro6(ce7Var, tL_help_termsOfServiceUpdate, (byte) 27));
-                } else {
-                    ce7Var.y2 = ce7Var.getConnectionsManager().getCurrentTime() + 3600;
-                }
-                ce7Var.X3.edit().putInt("nextTosCheckTime", ce7Var.y2).commit();
-                return;
-            case 1:
-                if (tL_error == null) {
-                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages = (TLRPC.TL_messages_affectedMessages) tLObject;
-                    ce7Var.W3(tL_messages_affectedMessages.pts, -1, tL_messages_affectedMessages.pts_count);
-                    return;
-                }
-                return;
-            case 2:
-                if (tL_error == null) {
-                    TLRPC.User X1 = ce7Var.X1(Long.valueOf(ce7Var.getUserConfig().e()));
-                    if (X1 == null) {
-                        X1 = ce7Var.getUserConfig().f();
-                        ce7Var.i4(X1, true, false);
-                    } else {
-                        ce7Var.getUserConfig().v(X1);
+                super.dispatchDraw(canvas);
+                p87 p87Var = z87Var.a0;
+                p87Var.e(canvas);
+                ArrayList arrayList = p87Var.G;
+                boolean z = true;
+                float f = -1.0f;
+                if (!arrayList.isEmpty()) {
+                    ew3 ew3Var = (ew3) b00.g(1, arrayList);
+                    ImageReceiver imageReceiver = ew3Var.r;
+                    mp5 mp5Var = imageReceiver.g0;
+                    if (mp5Var == null) {
+                        mp5Var = imageReceiver.P;
                     }
-                    if (X1 != null) {
-                        TLRPC.TL_photos_photo tL_photos_photo = (TLRPC.TL_photos_photo) tLObject;
-                        ArrayList<TLRPC.PhotoSize> arrayList = tL_photos_photo.photo.sizes;
-                        TLRPC.PhotoSize x = tc4.x(arrayList, 100, false, null, false);
-                        TLRPC.PhotoSize x2 = tc4.x(arrayList, 1000, false, null, false);
-                        TLRPC.TL_userProfilePhoto tL_userProfilePhoto = new TLRPC.TL_userProfilePhoto();
-                        X1.photo = tL_userProfilePhoto;
-                        tL_userProfilePhoto.photo_id = tL_photos_photo.photo.id;
-                        if (x != null) {
-                            tL_userProfilePhoto.photo_small = x.location;
-                        }
-                        if (x2 != null) {
-                            tL_userProfilePhoto.photo_big = x2.location;
-                        }
-                        ce7Var.U0(X1.id).f();
-                        ce7Var.U0(X1.id).a(0, 80);
-                        ArrayList arrayList2 = new ArrayList();
-                        arrayList2.add(X1);
-                        ce7Var.getMessagesStorage().n1(arrayList2, null, false, true);
-                        gl.d3(new s97(ce7Var, (byte) 10));
-                        return;
+                    if (mp5Var == null) {
+                        mp5Var = imageReceiver.X;
                     }
-                    return;
-                }
-                return;
-            case 3:
-                ce7Var.getClass();
-                if (tLObject instanceof Vector) {
-                    ArrayList<T> arrayList3 = ((Vector) tLObject).objects;
-                    ArrayList arrayList4 = new ArrayList();
-                    for (int i2 = 0; i2 < arrayList3.size(); i2++) {
-                        if (arrayList3.get(i2) instanceof TLRPC.User) {
-                            arrayList4.add((TLRPC.User) arrayList3.get(i2));
-                        }
-                    }
-                    ce7Var.getMessagesController().j4(arrayList4, false);
-                    return;
-                }
-                return;
-            case 4:
-                ce7Var.getClass();
-                if (tLObject != null) {
-                    ce7Var.Y3((TLRPC.Updates) tLObject, false);
-                    return;
-                }
-                return;
-            case 5:
-                if (tL_error == null) {
-                    gl.d3(new j97(ce7Var, tLObject, (byte) 2));
-                    return;
-                }
-                return;
-            case 6:
-                ce7Var.getClass();
-                if (tLObject != null) {
-                    ce7Var.Y3((TLRPC.Updates) tLObject, false);
-                    return;
-                }
-                return;
-            case 7:
-                gl.d3(new j97(ce7Var, tLObject, (byte) 3));
-                return;
-            case 8:
-                if (tL_error == null) {
-                    ce7Var.C2 = System.currentTimeMillis();
-                    ce7Var.F2 = false;
-                    ce7Var.E2 = (byte) 0;
-                } else {
-                    long j = ce7Var.C2;
-                    if (j != 0) {
-                        ce7Var.C2 = j + 5000;
-                    }
-                }
-                ce7Var.D2 = 0;
-                return;
-            case 9:
-                if (tL_error == null) {
-                    ce7Var.F2 = true;
-                } else {
-                    long j2 = ce7Var.C2;
-                    if (j2 != 0) {
-                        ce7Var.C2 = j2 + 5000;
-                    }
-                }
-                ce7Var.D2 = 0;
-                return;
-            case 10:
-                ce7Var.getClass();
-                if (tLObject != null) {
-                    ce7Var.Y3((TLRPC.Updates) tLObject, false);
-                    gl.d3(new xb7(ce7Var, (byte) 6));
-                    return;
-                }
-                return;
-            case 11:
-                if (tLObject != null) {
-                    ce7Var.Y3((TLRPC.Updates) tLObject, false);
-                    gl.d3(new xb7(ce7Var, (byte) 5));
-                    return;
-                }
-                return;
-            case 12:
-                gl.d3(new j97(ce7Var, tLObject, (byte) 4));
-                return;
-            case 13:
-                gl.d3(new j97(ce7Var, tLObject, (byte) 0));
-                return;
-            case 14:
-                ce7Var.getClass();
-                if (tL_error == null) {
-                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages2 = (TLRPC.TL_messages_affectedMessages) tLObject;
-                    ce7Var.W3(tL_messages_affectedMessages2.pts, -1, tL_messages_affectedMessages2.pts_count);
-                    return;
-                }
-                return;
-            case 15:
-                ce7Var.getClass();
-                if (tLObject != null) {
-                    ce7Var.Y3((TLRPC.Updates) tLObject, false);
-                    gl.d3(new xb7(ce7Var, (byte) 3));
-                    return;
-                }
-                return;
-            case 16:
-                gl.d3(new j97(ce7Var, tLObject, (byte) 5));
-                return;
-            case 17:
-                if (tLObject instanceof Vector) {
-                    ArrayList arrayList5 = new ArrayList();
-                    Vector vector = (Vector) tLObject;
-                    while (i < vector.objects.size()) {
-                        arrayList5.add((TLRPC.DialogFilter) vector.objects.get(i));
-                        i++;
-                    }
-                    rg7 messagesStorage = ce7Var.getMessagesStorage();
-                    messagesStorage.a.c(new oe7(messagesStorage, arrayList5, new s97(ce7Var, (byte) 2), (byte) 6));
-                    return;
-                } else if (tLObject instanceof TLRPC.TL_messages_dialogFilters) {
-                    TLRPC.TL_messages_dialogFilters tL_messages_dialogFilters = (TLRPC.TL_messages_dialogFilters) tLObject;
-                    boolean z = ce7Var.m4;
-                    boolean z2 = tL_messages_dialogFilters.tags_enabled;
-                    if (z != z2) {
-                        SharedPreferences.Editor edit = ce7Var.Y3.edit();
-                        ce7Var.m4 = z2;
-                        edit.putBoolean("folderTags", z2).apply();
-                        gl.d3(new s97(ce7Var, (byte) 3));
-                    }
-                    rg7 messagesStorage2 = ce7Var.getMessagesStorage();
-                    messagesStorage2.a.c(new oe7(messagesStorage2, tL_messages_dialogFilters.filters, new s97(ce7Var, (byte) 4), (byte) 6));
-                    return;
-                } else {
-                    gl.d3(new s97(ce7Var, (byte) 5));
-                    return;
-                }
-            case 18:
-                ce7Var.getConnectionsManager().cleanup(false);
-                gl.d3(new k97(tLObject, (byte) 0));
-                return;
-            case 19:
-                ce7Var.getClass();
-                if (tL_error == null) {
-                    ce7Var.Y3((TLRPC.Updates) tLObject, false);
-                    return;
-                }
-                return;
-            case 20:
-                if (tLObject instanceof TLRPC.TL_help_peerColors) {
-                    final TLRPC.TL_help_peerColors tL_help_peerColors = (TLRPC.TL_help_peerColors) tLObject;
-                    gl.d3(new Runnable() {
-                        @Override
-                        public final void run() {
-                            byte b2 = r3;
-                            TLRPC.TL_help_peerColors tL_help_peerColors2 = tL_help_peerColors;
-                            ce7 ce7Var2 = ce7Var;
-                            switch (b2) {
-                                case 0:
-                                    ce7Var2.R4 = false;
-                                    ce7Var2.F3 = td7.c(0, tL_help_peerColors2);
-                                    ce7Var2.Y3.edit().putString("peerColors", ce7Var2.F3.toString()).apply();
-                                    return;
-                                default:
-                                    ce7Var2.S4 = false;
-                                    ce7Var2.G3 = td7.c(1, tL_help_peerColors2);
-                                    ce7Var2.Y3.edit().putString("profilePeerColors", ce7Var2.G3.toString()).apply();
-                                    return;
-                            }
-                        }
-                    });
-                    return;
-                }
-                return;
-            case 21:
-                if (tLObject instanceof TLRPC.TL_help_peerColors) {
-                    final TLRPC.TL_help_peerColors tL_help_peerColors2 = (TLRPC.TL_help_peerColors) tLObject;
-                    gl.d3(new Runnable() {
-                        @Override
-                        public final void run() {
-                            byte b2 = r3;
-                            TLRPC.TL_help_peerColors tL_help_peerColors22 = tL_help_peerColors2;
-                            ce7 ce7Var2 = ce7Var;
-                            switch (b2) {
-                                case 0:
-                                    ce7Var2.R4 = false;
-                                    ce7Var2.F3 = td7.c(0, tL_help_peerColors22);
-                                    ce7Var2.Y3.edit().putString("peerColors", ce7Var2.F3.toString()).apply();
-                                    return;
-                                default:
-                                    ce7Var2.S4 = false;
-                                    ce7Var2.G3 = td7.c(1, tL_help_peerColors22);
-                                    ce7Var2.Y3.edit().putString("profilePeerColors", ce7Var2.G3.toString()).apply();
-                                    return;
-                            }
-                        }
-                    });
-                    return;
-                }
-                return;
-            case 22:
-                ce7Var.a2 = false;
-                if (tL_error == null) {
-                    TLRPC.TL_updates_state tL_updates_state = (TLRPC.TL_updates_state) tLObject;
-                    ce7Var.getMessagesStorage().J1(tL_updates_state.date);
-                    ce7Var.getMessagesStorage().K1(tL_updates_state.pts);
-                    ce7Var.getMessagesStorage().M1(tL_updates_state.seq);
-                    ce7Var.getMessagesStorage().L1(tL_updates_state.qts);
-                    while (i < 3) {
-                        ce7Var.Z3(i, 2);
-                        i++;
-                    }
-                    rg7 messagesStorage3 = ce7Var.getMessagesStorage();
-                    rg7 messagesStorage4 = ce7Var.getMessagesStorage();
-                    messagesStorage4.I();
-                    int i3 = messagesStorage4.w;
-                    rg7 messagesStorage5 = ce7Var.getMessagesStorage();
-                    messagesStorage5.I();
-                    int i4 = messagesStorage5.r;
-                    rg7 messagesStorage6 = ce7Var.getMessagesStorage();
-                    messagesStorage6.I();
-                    int i5 = messagesStorage6.n;
-                    rg7 messagesStorage7 = ce7Var.getMessagesStorage();
-                    messagesStorage7.I();
-                    messagesStorage3.B1(i3, i4, i5, messagesStorage7.s);
-                    return;
-                } else if (tL_error.code != 401) {
-                    ce7Var.a2 = true;
-                    ce7Var.getConnectionsManager().sendRequest(new TLRPC.TL_updates_getState(), new o87(ce7Var, (byte) 22));
-                    return;
-                } else {
-                    return;
-                }
-            case 23:
-                gl.d3(new j97(ce7Var, tLObject, (byte) 1));
-                return;
-            case 24:
-                ce7 ce7Var2 = this.b;
-                ConcurrentHashMap concurrentHashMap = ce7Var2.Q;
-                ConcurrentHashMap concurrentHashMap2 = ce7Var2.P;
-                if (tLObject != null) {
-                    TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs = (TLRPC.TL_messages_peerDialogs) tLObject;
-                    ArrayList arrayList6 = new ArrayList();
-                    while (i < tL_messages_peerDialogs.dialogs.size()) {
-                        TLRPC.Dialog dialog = tL_messages_peerDialogs.dialogs.get(i);
-                        fg3.w(dialog);
-                        Integer num = (Integer) concurrentHashMap2.get(Long.valueOf(dialog.id));
-                        if (num == null) {
-                            num = 0;
-                        }
-                        concurrentHashMap2.put(Long.valueOf(dialog.id), Integer.valueOf(Math.max(dialog.read_inbox_max_id, num.intValue())));
-                        if (num.intValue() == 0) {
-                            if (dialog.peer.channel_id != 0) {
-                                TL_update.TL_updateReadChannelInbox tL_updateReadChannelInbox = new TL_update.TL_updateReadChannelInbox();
-                                tL_updateReadChannelInbox.channel_id = dialog.peer.channel_id;
-                                tL_updateReadChannelInbox.max_id = dialog.read_inbox_max_id;
-                                tL_updateReadChannelInbox.still_unread_count = dialog.unread_count;
-                                arrayList6.add(tL_updateReadChannelInbox);
+                    if (mp5Var != null) {
+                        String str = ew3Var.s;
+                        if (str == null) {
+                            TLRPC.Document document = mp5Var.i;
+                            if (document != null) {
+                                str = zc4.s("tgs", document);
+                                ew3Var.s = str;
                             } else {
-                                TL_update.TL_updateReadHistoryInbox tL_updateReadHistoryInbox = new TL_update.TL_updateReadHistoryInbox();
-                                tL_updateReadHistoryInbox.peer = dialog.peer;
-                                tL_updateReadHistoryInbox.max_id = dialog.read_inbox_max_id;
-                                arrayList6.add(tL_updateReadHistoryInbox);
+                                str = zc4.s("tgs", mp5Var.f);
+                                ew3Var.s = str;
                             }
                         }
-                        Integer num2 = (Integer) concurrentHashMap.get(Long.valueOf(dialog.id));
-                        if (num2 == null) {
-                            num2 = 0;
-                        }
-                        concurrentHashMap.put(Long.valueOf(dialog.id), Integer.valueOf(Math.max(dialog.read_outbox_max_id, num2.intValue())));
-                        if (dialog.read_outbox_max_id > num2.intValue()) {
-                            if (dialog.peer.channel_id != 0) {
-                                TL_update.TL_updateReadChannelOutbox tL_updateReadChannelOutbox = new TL_update.TL_updateReadChannelOutbox();
-                                tL_updateReadChannelOutbox.channel_id = dialog.peer.channel_id;
-                                tL_updateReadChannelOutbox.max_id = dialog.read_outbox_max_id;
-                                arrayList6.add(tL_updateReadChannelOutbox);
-                            } else {
-                                TL_update.TL_updateReadHistoryOutbox tL_updateReadHistoryOutbox = new TL_update.TL_updateReadHistoryOutbox();
-                                tL_updateReadHistoryOutbox.peer = dialog.peer;
-                                tL_updateReadHistoryOutbox.max_id = dialog.read_outbox_max_id;
-                                arrayList6.add(tL_updateReadHistoryOutbox);
+                        if (str != null) {
+                            Float s = lp5.z().s(ew3Var.s);
+                            if (s == null) {
+                                s = Float.valueOf(1.0f);
                             }
+                            f = (s.floatValue() * 0.55f) + 0.15f + (s.floatValue() * 0.3f);
                         }
-                        i++;
                     }
-                    if (!arrayList6.isEmpty()) {
-                        ce7Var2.X3(arrayList6, null, null, false, 0);
-                        return;
-                    }
-                    return;
                 }
-                return;
-            case 25:
-                if (tL_error == null && (tLObject instanceof TLRPC.TL_messages_affectedMessages)) {
-                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages3 = (TLRPC.TL_messages_affectedMessages) tLObject;
-                    ce7Var.W3(tL_messages_affectedMessages3.pts, -1, tL_messages_affectedMessages3.pts_count);
+                if (f != -2.0f) {
+                    z87Var.X.h((f < 0.0f || f >= 1.0f) ? false : false);
+                }
+                if (!p87Var.G.isEmpty()) {
+                    invalidate();
                     return;
                 }
                 return;
             default:
-                ce7Var.getClass();
-                gl.d3(new j97(ce7Var, tLObject, (byte) 6));
+                if (z87Var.E > 0.0f && z87Var.h != null) {
+                    z87Var.n.reset();
+                    float width = getWidth() / z87Var.e.getWidth();
+                    z87Var.n.postScale(width, width);
+                    z87Var.f.setLocalMatrix(z87Var.n);
+                    z87Var.h.setAlpha((int) (z87Var.E * 255.0f));
+                    canvas2 = canvas;
+                    canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), z87Var.h);
+                } else {
+                    canvas2 = canvas;
+                }
+                super.dispatchDraw(canvas2);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean dispatchKeyEventPreIme(KeyEvent keyEvent) {
+        switch (this.a) {
+            case 1:
+                if (keyEvent != null && keyEvent.getKeyCode() == 4 && keyEvent.getAction() == 1) {
+                    this.b.onBackPressed();
+                    return true;
+                }
+                return super.dispatchKeyEventPreIme(keyEvent);
+            default:
+                return super.dispatchKeyEventPreIme(keyEvent);
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        float f;
+        int measuredHeight;
+        q87 q87Var;
+        int height;
+        switch (this.a) {
+            case 1:
+                super.onLayout(z, i, i2, i3, i4);
+                z87 z87Var = this.b;
+                if (!z87Var.g0 || z87Var.h0) {
+                    ArrayList arrayList = z87Var.N;
+                    v87 v87Var = z87Var.K;
+                    if (z87Var.F.getWidth() > 0) {
+                        int[] iArr = new int[2];
+                        z87Var.b(iArr);
+                        z87Var.X.setScaleX(z87Var.W.getScaleX());
+                        z87Var.X.setScaleY(z87Var.W.getScaleY());
+                        int[] iArr2 = z87Var.r0;
+                        iArr2[0] = iArr[0];
+                        iArr2[1] = iArr[1];
+                        int measuredHeight2 = v87Var.getMeasuredHeight() - z87Var.X.getHeight();
+                        if (z87Var.e0 != null) {
+                            i5 = hl.M(320.0f);
+                        } else {
+                            i5 = 0;
+                        }
+                        int i6 = measuredHeight2 + i5;
+                        int M = hl.M(8.0f) + z87Var.d.b;
+                        if (arrayList.isEmpty()) {
+                            f = -6.0f;
+                        } else {
+                            f = 48.0f;
+                        }
+                        int M2 = hl.M(f);
+                        ViewGroup viewGroup = z87Var.Z;
+                        if (viewGroup == null) {
+                            measuredHeight = 0;
+                        } else {
+                            measuredHeight = viewGroup.getMeasuredHeight();
+                        }
+                        int i7 = M2 + measuredHeight;
+                        int measuredHeight3 = (z87Var.G.getMeasuredHeight() - hl.M(8.0f)) - z87Var.d.d;
+                        if (iArr[1] + i7 > measuredHeight3) {
+                            iArr[1] = measuredHeight3 - i7;
+                        }
+                        if (iArr[1] - i6 < M) {
+                            iArr[1] = M + i6;
+                        }
+                        if (z87Var.W.getHeight() + iArr[1] + i7 > measuredHeight3) {
+                            iArr[1] = (measuredHeight3 - i7) - z87Var.W.getHeight();
+                        }
+                        z87Var.X.setX(hl.M(6.0f) + (iArr[0] - (q87Var.getWidth() - z87Var.X.l())));
+                        z87Var.X.setY(iArr[1]);
+                        if (z87Var.p0) {
+                            iArr[0] = iArr[0] - (z87Var.Y - z87Var.W.l());
+                        }
+                        v87Var.setX((hl.M(7.0f) + iArr[0]) - v87Var.getMeasuredWidth());
+                        if (z87Var.g0) {
+                            tn8.t(v87Var.animate().translationY(((z87Var.X.getHeight() + iArr[1]) - v87Var.getMeasuredHeight()) - v87Var.getTop()), jb2.V, 250L);
+                        } else {
+                            v87Var.setY((z87Var.X.getHeight() + iArr[1]) - v87Var.getMeasuredHeight());
+                        }
+                        ViewGroup viewGroup2 = z87Var.Z;
+                        if (viewGroup2 != null) {
+                            viewGroup2.setX((hl.M(7.0f) + iArr[0]) - z87Var.Z.getMeasuredWidth());
+                            ViewGroup viewGroup3 = z87Var.Z;
+                            int i8 = iArr[1];
+                            if (arrayList.isEmpty()) {
+                                height = -hl.M(6.0f);
+                            } else {
+                                height = z87Var.X.getHeight();
+                            }
+                            viewGroup3.setY(i8 + height);
+                        }
+                        FrameLayout frameLayout = z87Var.d0;
+                        if (frameLayout != null) {
+                            frameLayout.setX(b00.d(6.0f, (z87Var.X.l() + iArr[0]) - z87Var.d0.getMeasuredWidth(), 0));
+                            RectF rectF = z87Var.l0;
+                            if (rectF != null) {
+                                FrameLayout frameLayout2 = z87Var.d0;
+                                float max = Math.max(z87Var.d.b, rectF.top - frameLayout2.getMeasuredWidth());
+                                z87Var.c0 = max;
+                                frameLayout2.setY(max);
+                                r87 r87Var = z87Var.e0;
+                                if (r87Var != null) {
+                                    r87Var.setY(Math.max(z87Var.d.b, (z87Var.l0.top - hl.M(24.0f)) - z87Var.e0.getMeasuredHeight()));
+                                }
+                            } else {
+                                float height2 = (z87Var.X.getHeight() + iArr[1]) - v87Var.getMeasuredHeight();
+                                FrameLayout frameLayout3 = z87Var.d0;
+                                float max2 = Math.max(z87Var.d.b, height2 - frameLayout3.getMeasuredHeight()) + hl.M(24.0f);
+                                z87Var.c0 = max2;
+                                frameLayout3.setY(max2);
+                                r87 r87Var2 = z87Var.e0;
+                                if (r87Var2 != null) {
+                                    r87Var2.setY(Math.max(0.0f, (height2 - r87Var2.getMeasuredHeight()) - z87Var.c0));
+                                }
+                            }
+                        }
+                    }
+                    z87Var.g0 = true;
+                    return;
+                }
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 1:
+                super.onSizeChanged(i, i2, i3, i4);
+                z87 z87Var = this.b;
+                uk0.c(z87Var.j0, z87Var.F);
+                ViewGroup viewGroup = z87Var.Z;
+                if (viewGroup != null) {
+                    viewGroup.invalidate();
+                    return;
+                }
+                return;
+            default:
+                super.onSizeChanged(i, i2, i3, i4);
                 return;
         }
     }

@@ -1,13 +1,8 @@
 package defpackage;
+public final class q85 {
+    public final lb5 a;
 
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-public final class q85 extends FrameLayout {
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (getAlpha() <= 0.95f) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    public q85(lb5 lb5Var) {
+        this.a = lb5Var;
     }
 }

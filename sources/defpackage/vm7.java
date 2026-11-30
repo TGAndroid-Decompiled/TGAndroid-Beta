@@ -1,24 +1,34 @@
 package defpackage;
-public final class vm7 implements Runnable {
-    public final byte a;
-    public final cn7 b;
 
-    public vm7(cn7 cn7Var, byte b) {
-        this.a = b;
-        this.b = cn7Var;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+public final class vm7 implements Iterable {
+    public final HashMap a = new HashMap();
+    public final ArrayList b = new ArrayList();
+
+    public vm7(HashMap hashMap) {
+        String str = (String) hashMap.get("cookie");
+        if (str != null) {
+            for (String str2 : str.split(";")) {
+                String[] split = str2.trim().split("=");
+                if (split.length == 2) {
+                    this.a.put(split[0], split[1]);
+                }
+            }
+        }
+    }
+
+    public final void h() {
+        Iterator it = this.b.iterator();
+        if (!it.hasNext()) {
+            return;
+        }
+        throw uv6.l(it);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        cn7 cn7Var = this.b;
-        switch (b) {
-            case 0:
-                gl.u1(cn7Var.l1);
-                return;
-            default:
-                gl.F3(cn7Var.m1.getEditText());
-                return;
-        }
+    public final Iterator iterator() {
+        return this.a.keySet().iterator();
     }
 }

@@ -1,88 +1,191 @@
 package defpackage;
 
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.transition.TransitionSet;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.graphics.Matrix;
+import android.graphics.SurfaceTexture;
+import android.os.HandlerThread;
 import java.util.ArrayList;
-import java.util.HashMap;
-public final class rnc extends LinearLayout {
-    public HashMap a;
-    public ArrayList b;
-    public ArrayList c;
-    public TransitionSet d;
-    public boolean e;
-    public boolean f;
-    public Runnable h;
-    public bmc n;
-    public TextPaint r;
+import java.util.Iterator;
+import org.webrtc.EglBase;
+import org.webrtc.GlTextureFrameBuffer;
+import org.webrtc.Logging;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+public abstract class rnc implements VideoSink {
+    public VideoFrame E;
+    public final Object F;
+    public float G;
+    public boolean H;
+    public int I;
+    public final GlTextureFrameBuffer J;
+    public final qnc K;
+    public final qnc L;
+    public boolean a;
+    public final String b;
+    public final Object c;
+    public d1 d;
+    public final ArrayList e;
+    public final Object f;
+    public long h;
+    public long n;
+    public mnc r;
+    public final qqc s;
+    public ooc w;
+    public final Matrix x;
+    public final Object y;
 
-    public final void a(int i, String str, String str2) {
-        HashMap hashMap = this.a;
-        if (hashMap.get(str2) != null) {
-            return;
-        }
-        qnc qncVar = new qnc(getContext(), this.n, i);
-        qncVar.a = str2;
-        int M = gl.q.x - gl.M(120.0f);
-        TextView textView = qncVar.c;
-        StaticLayout c = c3b.c(str, textView.getPaint(), M, Layout.Alignment.ALIGN_NORMAL, 0.0f, TextUtils.TruncateAt.END, M, 10, true);
-        if (c != null) {
-            M = 0;
-            for (int i2 = 0; i2 < c.getLineCount(); i2++) {
-                M = (int) Math.max(M, Math.ceil(c.getLineWidth(i2)));
-            }
-        }
-        textView.setMaxWidth(M);
-        textView.setText(str);
-        qncVar.b.setImageResource(i);
-        hashMap.put(str2, qncVar);
-        if (this.e) {
-            this.b.add(qncVar);
-            return;
-        }
-        this.f = true;
-        addView(qncVar, que.t(-2, -2, 1, 4, 0, 0, 4));
+    public rnc(String str) {
+        qqc qqcVar = new qqc();
+        this.c = new Object();
+        this.e = new ArrayList();
+        this.f = new Object();
+        this.x = new Matrix();
+        this.y = new Object();
+        this.F = new Object();
+        this.J = new GlTextureFrameBuffer(6408);
+        this.K = new qnc(this, false);
+        this.L = new qnc(this, true);
+        this.b = str;
+        this.s = qqcVar;
     }
 
-    public final CharSequence b(String str) {
-        if (str == null) {
-            return "";
+    public final void a(SurfaceTexture surfaceTexture, boolean z) {
+        if (z) {
+            this.L.a(surfaceTexture);
+            synchronized (this.c) {
+                d1 d1Var = this.d;
+                if (d1Var != null) {
+                    d1Var.post(this.L);
+                } else {
+                    ed4.b("can't create background surface. render thread is null");
+                }
+            }
+            return;
         }
-        return TextUtils.ellipsize(str, this.r, gl.M(300.0f), TextUtils.TruncateAt.END);
+        this.K.a(surfaceTexture);
+        e(this.K);
+    }
+
+    public final void b(EglBase.Context context, int[] iArr, ooc oocVar) {
+        synchronized (this.c) {
+            if (this.d == null) {
+                c("Initializing VoIPEglRenderer");
+                this.w = oocVar;
+                this.a = false;
+                HandlerThread handlerThread = new HandlerThread(this.b + "VoIPEglRenderer");
+                handlerThread.start();
+                d1 d1Var = new d1(handlerThread.getLooper(), new pnc((yqb) this), (byte) 14);
+                this.d = d1Var;
+                d1Var.post(new twb((yqb) this, context, iArr, (byte) 20));
+                this.d.post(this.K);
+            } else {
+                throw new IllegalStateException(this.b + "Already initialized");
+            }
+        }
     }
 
     public final void c(String str) {
-        qnc qncVar = (qnc) this.a.remove(str);
-        this.n.m.remove(qncVar);
-        if (qncVar != null) {
-            if (this.e) {
-                if (!this.b.remove(qncVar)) {
-                    this.c.add(qncVar);
-                    return;
+        Logging.d("VoIPEglRenderer", this.b + str);
+    }
+
+    public final void d(boolean z) {
+        float f;
+        ArrayList arrayList = this.e;
+        if (!arrayList.isEmpty()) {
+            Matrix matrix = this.x;
+            matrix.reset();
+            matrix.preTranslate(0.5f, 0.5f);
+            matrix.preRotate(this.I);
+            if (this.H) {
+                f = -1.0f;
+            } else {
+                f = 1.0f;
+            }
+            matrix.preScale(f, 1.0f);
+            matrix.preScale(1.0f, -1.0f);
+            matrix.preTranslate(-0.5f, -0.5f);
+            Iterator it = arrayList.iterator();
+            if (it.hasNext()) {
+                if (it.next() == null) {
+                    if (!z) {
+                        throw null;
+                    }
+                    it.remove();
+                    throw null;
                 }
+                fhc.d();
+            }
+        }
+    }
+
+    public final void e(Runnable runnable) {
+        synchronized (this.c) {
+            d1 d1Var = this.d;
+            if (d1Var != null) {
+                d1Var.post(runnable);
+            }
+        }
+    }
+
+    public final void f(ao3 ao3Var, boolean z) {
+        this.K.a(null);
+        synchronized (this.c) {
+            d1 d1Var = this.d;
+            if (d1Var != null) {
+                d1Var.removeCallbacks(this.K);
+                this.d.postAtFrontOfQueue(new bu6(this, z, ao3Var, (byte) 28));
+            } else if (ao3Var != null) {
+                ao3Var.run();
+            }
+        }
+    }
+
+    public void g(float f) {
+        long j;
+        c("setFpsReduction: " + f);
+        synchronized (this.f) {
+            long j2 = this.n;
+            if (f <= 0.0f) {
+                j = Long.MAX_VALUE;
+                this.n = Long.MAX_VALUE;
+            } else {
+                j = 1.0E9f / f;
+                this.n = j;
+            }
+            if (j != j2) {
+                this.h = System.nanoTime();
+            }
+        }
+    }
+
+    public final void h(boolean z) {
+        c("setMirrorHorizontally: " + z);
+        synchronized (this.F) {
+            this.H = z;
+        }
+    }
+
+    public final void i(int i) {
+        synchronized (this.F) {
+            this.I = i;
+        }
+    }
+
+    @Override
+    public void onFrame(VideoFrame videoFrame) {
+        synchronized (this.c) {
+            if (this.d == null) {
+                c("Dropping frame - Not initialized or already released.");
                 return;
             }
-            this.f = true;
-            removeView(qncVar);
+            synchronized (this.y) {
+                VideoFrame videoFrame2 = this.E;
+                if (videoFrame2 != null) {
+                    videoFrame2.release();
+                }
+                this.E = videoFrame;
+                videoFrame.retain();
+                this.d.post(new onc(this, (byte) 0));
+            }
         }
-    }
-
-    public int getChildsHight() {
-        int i;
-        int childCount = getChildCount();
-        if (childCount > 0) {
-            i = gl.M(16.0f);
-        } else {
-            i = 0;
-        }
-        return ck9.y(32.0f, childCount, i);
-    }
-
-    public void setOnViewsUpdated(Runnable runnable) {
-        this.h = runnable;
     }
 }

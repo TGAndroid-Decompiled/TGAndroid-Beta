@@ -1,7 +1,19 @@
 package defpackage;
-public final class oqc {
-    public int a;
-    public int b;
-    public long c;
-    public float d;
+
+import org.webrtc.VideoFrame;
+public abstract class oqc {
+    public static final int[] a;
+
+    static {
+        int[] iArr = new int[VideoFrame.TextureBuffer.Type.values().length];
+        a = iArr;
+        try {
+            iArr[VideoFrame.TextureBuffer.Type.OES.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            a[VideoFrame.TextureBuffer.Type.RGB.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+    }
 }

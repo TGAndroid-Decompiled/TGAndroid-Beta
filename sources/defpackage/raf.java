@@ -1,18 +1,12 @@
 package defpackage;
-public final class raf {
-    public final Long a;
-    public final Long b;
-    public final Long c;
-    public final Long d;
-    public final Long e;
-    public final Long f;
-
-    public raf(vwe vweVar) {
-        this.a = vweVar.a;
-        this.b = vweVar.b;
-        this.c = vweVar.c;
-        this.d = vweVar.d;
-        this.e = vweVar.e;
-        this.f = vweVar.f;
+public abstract class raf {
+    public static boolean a(Object obj, Object obj2) {
+        if (obj == obj2) {
+            return true;
+        }
+        if (obj != null && obj.equals(obj2)) {
+            return true;
+        }
+        return false;
     }
 }

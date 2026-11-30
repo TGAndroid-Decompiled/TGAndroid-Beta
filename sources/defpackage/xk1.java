@@ -11,11 +11,11 @@ import android.text.style.LineHeightSpan;
 import android.view.View;
 import android.view.WindowInsets;
 public abstract class xk1 {
-    public static void a(hhb hhbVar, View view) {
+    public static void a(oib oibVar, View view) {
         if (Build.VERSION.SDK_INT >= 29) {
-            hhbVar.a(view.getUniqueDrawingId());
+            oibVar.a(view.getUniqueDrawingId());
         } else {
-            hhbVar.b = true;
+            oibVar.b = true;
         }
     }
 
@@ -77,8 +77,5 @@ public abstract class xk1 {
 
     public static RenderNode q() {
         return new RenderNode("glass-fade-content");
-    }
-
-    public static void r() {
     }
 }

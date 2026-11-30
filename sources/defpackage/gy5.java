@@ -1,12 +1,18 @@
 package defpackage;
-public interface gy5 extends ey5, gt4 {
-    boolean isExternal();
 
-    boolean isInfix();
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class gy5 extends FrameLayout {
+    public View a;
+    public TextView b;
 
-    boolean isInline();
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(80.0f), 1073741824));
+    }
 
-    boolean isOperator();
-
-    boolean isSuspend();
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
 }

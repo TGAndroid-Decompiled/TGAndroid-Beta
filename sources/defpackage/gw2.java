@@ -1,13 +1,9 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.Bundle;
-public interface gw2 {
-    kw2 build();
-
-    void c(Uri uri);
-
-    void d(int i);
-
-    void setExtras(Bundle bundle);
+import android.content.ClipData;
+import android.view.ContentInfo;
+public abstract class gw2 {
+    public static ContentInfo.Builder a(ClipData clipData, int i) {
+        return new ContentInfo.Builder(clipData, i);
+    }
 }

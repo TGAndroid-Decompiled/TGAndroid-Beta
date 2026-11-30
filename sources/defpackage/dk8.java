@@ -1,48 +1,31 @@
 package defpackage;
-public final class dk8 implements Runnable {
-    public final byte a;
-    public final lk8 b;
 
-    public dk8(lk8 lk8Var, boolean z) {
-        this.a = (byte) 0;
-        this.b = lk8Var;
+import java.util.ArrayList;
+public final class dk8 implements us4 {
+    public final byte a = 1;
+
+    public dk8() {
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        lk8 lk8Var = this.b;
-        switch (b) {
+    public final Object invoke() {
+        hca[] hcaVarArr;
+        switch (this.a) {
             case 0:
-                gl.d3(new dk8(lk8Var, (byte) 3));
-                ec2 ec2Var = lk8Var.M;
-                if (ec2Var != null) {
-                    ec2Var.setVisibility(0);
-                    ec2 ec2Var2 = lk8Var.M;
-                    ec2Var2.d6 = null;
-                    ec2Var2.invalidate();
+                ArrayList arrayList = new ArrayList(0);
+                if (arrayList.isEmpty()) {
+                    arrayList = null;
                 }
-                vt1 vt1Var = lk8Var.f0;
-                if (vt1Var != null) {
-                    gl.d3(vt1Var);
-                    lk8Var.f0 = null;
-                    return;
+                if (arrayList == null || (hcaVarArr = (hca[]) arrayList.toArray(new hca[0])) == null) {
+                    return jld.a;
                 }
-                return;
-            case 1:
-                lk8Var.b(false);
-                return;
-            case 2:
-                lk8Var.b(false);
-                return;
+                return hcaVarArr;
             default:
-                lk8Var.c();
-                return;
+                ygb ygbVar = ygb.a;
+                return new a96(ur8.a);
         }
     }
 
-    public dk8(lk8 lk8Var, byte b) {
-        this.a = b;
-        this.b = lk8Var;
+    public dk8(ek8 ek8Var) {
     }
 }

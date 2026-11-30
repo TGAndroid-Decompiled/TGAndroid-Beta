@@ -21,17 +21,17 @@ public final class ra1 implements SurfaceTexture.OnFrameAvailableListener {
                 ((CameraView.CameraGLThread) obj).updTex(surfaceTexture);
                 return;
             case 1:
-                ((og4) obj).b(false, true, true);
+                ((ug4) obj).b(false, true, true);
                 return;
             case 2:
-                xr9 xr9Var = (xr9) obj;
-                synchronized (xr9Var.b) {
-                    xr9Var.m = true;
-                    xr9Var.b.notifyAll();
+                et9 et9Var = (et9) obj;
+                synchronized (et9Var.b) {
+                    et9Var.m = true;
+                    et9Var.b.notifyAll();
                 }
                 return;
             default:
-                ((SurfaceTextureHelper) obj).lambda$new$0(surfaceTexture);
+                SurfaceTextureHelper.d((SurfaceTextureHelper) obj, surfaceTexture);
                 return;
         }
     }

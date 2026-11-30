@@ -5,12 +5,12 @@ import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.FragmentContextView;
 public final class a91 extends FragmentContextView {
-    public final byte X0 = 1;
+    public final byte X0 = 0;
     public final e Y0;
 
-    public a91(k2c k2cVar, Context context, k2c k2cVar2) {
-        super(context, k2cVar2, null, false, null);
-        this.Y0 = k2cVar;
+    public a91(r3c r3cVar, Context context, r3c r3cVar2) {
+        super(context, r3cVar2, null, false, null);
+        this.Y0 = r3cVar;
     }
 
     @Override
@@ -21,27 +21,27 @@ public final class a91 extends FragmentContextView {
         switch (b) {
             case 0:
                 k91 k91Var = (k91) eVar;
-                gk3 gk3Var = k91Var.I;
+                jk3 jk3Var = k91Var.I;
                 FrameLayout frameLayout = k91Var.J;
                 if (i == 0) {
                     z = true;
                 }
-                gk3Var.j(frameLayout, z, true);
+                jk3Var.j(frameLayout, z, true);
                 return;
             default:
-                k2c k2cVar = (k2c) eVar;
-                gk3 gk3Var2 = k2cVar.V0;
-                FrameLayout frameLayout2 = k2cVar.G0;
+                r3c r3cVar = (r3c) eVar;
+                jk3 jk3Var2 = r3cVar.V0;
+                FrameLayout frameLayout2 = r3cVar.G0;
                 if (i == 0) {
                     z = true;
                 }
-                gk3Var2.j(frameLayout2, z, true);
+                jk3Var2.j(frameLayout2, z, true);
                 return;
         }
     }
 
-    public a91(k91 k91Var, Context context, k91 k91Var2, y81 y81Var, kqb kqbVar) {
-        super(context, k91Var2, y81Var, false, kqbVar);
+    public a91(k91 k91Var, Context context, k91 k91Var2, y81 y81Var, trb trbVar) {
+        super(context, k91Var2, y81Var, false, trbVar);
         this.Y0 = k91Var;
     }
 }

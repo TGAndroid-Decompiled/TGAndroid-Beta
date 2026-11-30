@@ -1,50 +1,21 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-public final class rof extends AbstractList implements RandomAccess, fnf {
-    public final dnf a;
+import java.io.Serializable;
+public enum rof {
+    VOID(Void.class, null),
+    INT(Integer.class, 0),
+    LONG(Long.class, 0L),
+    FLOAT(Float.class, Float.valueOf(0.0f)),
+    DOUBLE(Double.class, Double.valueOf(0.0d)),
+    BOOLEAN(Boolean.class, Boolean.FALSE),
+    STRING(String.class, ""),
+    BYTE_STRING(cnf.class, cnf.c),
+    ENUM(Integer.class, null),
+    MESSAGE(Object.class, null);
+    
+    public final Class a;
 
-    public rof(dnf dnfVar) {
-        this.a = dnfVar;
-    }
-
-    @Override
-    public final Object b(int i) {
-        return this.a.b.get(i);
-    }
-
-    @Override
-    public final Object get(int i) {
-        return this.a.get(i);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new tjd(this);
-    }
-
-    @Override
-    public final ListIterator listIterator(int i) {
-        return new s6e(this, i);
-    }
-
-    @Override
-    public final int size() {
-        return this.a.b.size();
-    }
-
-    @Override
-    public final List zzh() {
-        return DesugarCollections.unmodifiableList(this.a.b);
-    }
-
-    @Override
-    public final fnf zzd() {
-        return this;
+    rof(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

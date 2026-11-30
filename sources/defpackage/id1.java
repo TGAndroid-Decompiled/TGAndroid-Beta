@@ -4,16 +4,16 @@ import android.os.Bundle;
 import com.google.android.gms.cast.CastDevice;
 import java.util.Arrays;
 import java.util.UUID;
-public final class id1 implements vn {
+public final class id1 implements wn {
     public final CastDevice a;
-    public final hpf b;
+    public final zqf b;
     public final Bundle c;
     public final String d = UUID.randomUUID().toString();
 
-    public id1(vy6 vy6Var) {
-        this.a = (CastDevice) vy6Var.b;
-        this.b = (hpf) vy6Var.c;
-        this.c = (Bundle) vy6Var.d;
+    public id1(wz6 wz6Var) {
+        this.a = (CastDevice) wz6Var.b;
+        this.b = (zqf) wz6Var.c;
+        this.c = (Bundle) wz6Var.d;
     }
 
     public final boolean equals(java.lang.Object r8) {

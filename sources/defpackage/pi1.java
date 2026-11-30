@@ -19,25 +19,25 @@ public final class pi1 implements Runnable {
         kj1 kj1Var = this.b;
         switch (b) {
             case 0:
-                n01.u(kj1Var.getContext(), sc6.M0(2131748150, null));
+                n01.u(kj1Var.getContext(), xd6.M0(2131748150, null));
                 return;
             case 1:
-                n01.u(kj1Var.getContext(), sc6.M0(2131748116, null));
+                n01.u(kj1Var.getContext(), xd6.M0(2131748116, null));
                 return;
             case 2:
-                hcc hccVar = kj1Var.X0;
-                if (hccVar != null) {
+                odc odcVar = kj1Var.X0;
+                if (odcVar != null) {
                     boolean z3 = kj1Var.f0;
                     if (kj1Var.R0 != -1) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    ccc cccVar = hccVar.g3;
+                    jdc jdcVar = odcVar.g3;
                     if (z == kj1Var.a1.a()) {
                         z2 = true;
                     }
-                    cccVar.O(z2);
+                    jdcVar.O(z2);
                     if (z3 && kj1Var.R0 != -1) {
                         kj1Var.a();
                         return;
@@ -59,10 +59,10 @@ public final class pi1 implements Runnable {
                 return;
             default:
                 int i = kj1Var.o0;
-                gl.r(kj1Var.s1);
+                hl.r(kj1Var.s1);
                 if (kj1Var.j1 != kj1Var.k1) {
                     TLRPC.TL_channels_restrictSponsoredMessages tL_channels_restrictSponsoredMessages = new TLRPC.TL_channels_restrictSponsoredMessages();
-                    tL_channels_restrictSponsoredMessages.channel = ce7.s1(i).h1(-kj1Var.p0);
+                    tL_channels_restrictSponsoredMessages.channel = ef7.s1(i).h1(-kj1Var.p0);
                     tL_channels_restrictSponsoredMessages.restricted = kj1Var.j1;
                     ConnectionsManager.getInstance(i).sendRequest(tL_channels_restrictSponsoredMessages, new ti1(kj1Var, (byte) 0));
                     return;

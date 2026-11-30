@@ -1,58 +1,41 @@
 package defpackage;
 
-import android.graphics.RectF;
-public final class sfc {
-    public final RectF e = new RectF();
-    public final rfc a = new rfc(0.0f);
-    public final rfc b = new rfc(0.0f);
-    public final rfc c = new rfc(0.0f);
-    public final rfc d = new rfc(0.0f);
+import android.os.Parcel;
+import android.os.Parcelable;
+public enum sfc implements Parcelable {
+    USER_VERIFICATION_REQUIRED("required"),
+    USER_VERIFICATION_PREFERRED("preferred"),
+    USER_VERIFICATION_DISCOURAGED("discouraged");
+    
+    public static final Parcelable.Creator<sfc> CREATOR = new rid((byte) 21);
+    public final String a;
 
-    public final boolean a(float f) {
-        boolean z;
-        boolean z2;
-        boolean a = this.a.a(f);
-        if (!this.b.a(f) && !a) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (!this.c.a(f) && !z) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        if (this.d.a(f) || z2) {
-            return true;
-        }
-        return false;
+    sfc(String str) {
+        this.a = str;
     }
 
-    public final boolean b(float f, float f2, float f3, float f4) {
-        if (!this.a.b(f) && !this.b.b(f2) && !this.c.b(f3) && !this.d.b(f4)) {
-            return false;
+    public static sfc a(String str) {
+        sfc[] values;
+        for (sfc sfcVar : values()) {
+            if (str.equals(sfcVar.a)) {
+                return sfcVar;
+            }
         }
-        return true;
+        throw new Exception(uv6.o("User verification requirement ", str, " not supported"));
     }
 
-    public final void c(boolean z) {
-        this.a.c(z);
-        this.b.c(z);
-        this.c.c(z);
-        this.d.c(z);
+    @Override
+    public final int describeContents() {
+        return 0;
     }
 
-    public final void d(float f, float f2, float f3, float f4) {
-        this.a.d(f);
-        this.b.d(f2);
-        this.c.d(f3);
-        this.d.d(f4);
+    @Override
+    public final String toString() {
+        return this.a;
     }
 
-    public final void e(float f, float f2, float f3, float f4) {
-        this.a.c = f;
-        this.b.c = f2;
-        this.c.c = f3;
-        this.d.c = f4;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

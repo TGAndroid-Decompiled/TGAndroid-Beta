@@ -1,31 +1,56 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class ctc extends auc {
-    public final otc m0;
+import android.graphics.SurfaceTexture;
+import android.widget.ImageView;
+public final class ctc extends yvc {
+    public final byte E = 0;
+    public final Object F;
 
-    public ctc(otc otcVar, Context context) {
-        super(context);
-        this.m0 = otcVar;
+    public ctc(pxc pxcVar, Context context, zoc zocVar) {
+        super(context, zocVar, 0);
+        this.F = pxcVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, 0);
-        otc otcVar = this.m0;
-        if (otcVar.r > 0 && getMeasuredHeight() > otcVar.r) {
-            int paddingRight = getPaddingRight() + getPaddingLeft();
-            int paddingBottom = getPaddingBottom() + getPaddingTop();
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, otcVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), 1073741824), 0);
+    public final void a() {
+        byte b = this.E;
+        Object obj = this.F;
+        switch (b) {
+            case 0:
+                dtc dtcVar = (dtc) obj;
+                dtcVar.o = true;
+                setPaused(true);
+                setVisibility(8);
+                dtcVar.a.invalidate();
+                return;
+            default:
+                setPaused(true);
+                setVisibility(8);
+                ((pxc) obj).a.setVisibility(0);
+                return;
         }
     }
 
     @Override
-    public final void setStickerStyle(float[] fArr) {
-        super.setStickerStyle(fArr);
-        otc otcVar = this.m0;
-        otcVar.X0(otcVar.A0);
-        otcVar.Y0(fArr);
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        switch (this.E) {
+            case 1:
+                ImageView imageView = ((pxc) this.F).a;
+                super.onSurfaceTextureUpdated(surfaceTexture);
+                if (this.n && imageView.getVisibility() == 0) {
+                    imageView.setVisibility(4);
+                    return;
+                }
+                return;
+            default:
+                super.onSurfaceTextureUpdated(surfaceTexture);
+                return;
+        }
+    }
+
+    public ctc(dtc dtcVar, Context context, zsc zscVar) {
+        super(context, zscVar, 2);
+        this.F = dtcVar;
     }
 }

@@ -4,14 +4,14 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 public final class pz extends BroadcastReceiver {
-    public final w64 a;
-    public final njb b;
-    public final si4 c;
+    public final y64 a;
+    public final ukb b;
+    public final zi4 c;
 
-    public pz(si4 si4Var, njb njbVar, w64 w64Var) {
-        this.c = si4Var;
-        this.b = njbVar;
-        this.a = w64Var;
+    public pz(zi4 zi4Var, ukb ukbVar, y64 y64Var) {
+        this.c = zi4Var;
+        this.b = ukbVar;
+        this.a = y64Var;
     }
 
     @Override

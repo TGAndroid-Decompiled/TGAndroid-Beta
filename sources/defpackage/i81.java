@@ -10,7 +10,7 @@ import android.widget.FrameLayout;
 import org.telegram.messenger.ImageReceiver;
 public final class i81 extends FrameLayout {
     public static final int E = 0;
-    public final qoa a;
+    public final xpa a;
     public int b;
     public int c;
     public int d;
@@ -19,7 +19,7 @@ public final class i81 extends FrameLayout {
     public int h;
     public SparseArray n;
     public SparseArray r;
-    public final hk4 s;
+    public final bj4 s;
     public final SparseArray w;
     public final SparseArray x;
     public final l81 y;
@@ -32,25 +32,25 @@ public final class i81 extends FrameLayout {
         this.w = new SparseArray();
         this.x = new SparseArray();
         setWillNotDraw(false);
-        qoa qoaVar = new qoa(context);
-        this.a = qoaVar;
+        xpa xpaVar = new xpa(context);
+        this.a = xpaVar;
         if (l81Var.f0 == 0 && l81Var.e0) {
-            qoaVar.setOnLongClickListener(new ys(this, (byte) 1));
-            qoaVar.setOnClickListener(new g6(this, (byte) 2));
+            xpaVar.setOnLongClickListener(new ys(this, (byte) 1));
+            xpaVar.setOnClickListener(new g6(this, (byte) 2));
         }
-        int i = pqb.i6;
-        hf0 f0 = pqb.f0(pqb.w0(null, i, false), 2, -1);
-        jrb M = nrb.M(i);
-        qoaVar.setBackground(f0);
-        nrb.j(qoaVar, f0, null, M, null);
-        qoaVar.setTextSize(15);
-        qoaVar.setTypeface(gl.o());
-        qoaVar.setGravity(17);
-        nrb.W(qoaVar, pqb.G6, null);
-        addView(qoaVar, que.d(-1, 28.0f, 0, 0.0f, 12.0f, 0.0f, 4.0f));
-        hk4 hk4Var = new hk4(context, new g81(this, context));
-        this.s = hk4Var;
-        ((GestureDetector) hk4Var.b).setIsLongpressEnabled(l81Var.f0 == 0);
+        int i = xrb.i6;
+        hf0 f0 = xrb.f0(xrb.w0(null, i, false), 2, -1);
+        rsb M = vsb.M(i);
+        xpaVar.setBackground(f0);
+        vsb.j(xpaVar, f0, null, M, null);
+        xpaVar.setTextSize(15);
+        xpaVar.setTypeface(hl.o());
+        xpaVar.setGravity(17);
+        vsb.W(xpaVar, xrb.G6, null);
+        addView(xpaVar, rwe.d(-1, 28.0f, 0, 0.0f, 12.0f, 0.0f, 4.0f));
+        bj4 bj4Var = new bj4(context, new g81(this, context));
+        this.s = bj4Var;
+        ((GestureDetector) bj4Var.b).setIsLongpressEnabled(l81Var.f0 == 0);
     }
 
     public final void a(int i, int i2, int i3, boolean z, boolean z2) {
@@ -94,7 +94,7 @@ public final class i81 extends FrameLayout {
         sparseArray2.put(i, obj);
         if (z2) {
             ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(300L);
-            duration.setInterpolator(nt3.e);
+            duration.setInterpolator(rt3.e);
             final float f10 = f4;
             final float f11 = f;
             final float f12 = f2;
@@ -105,15 +105,15 @@ public final class i81 extends FrameLayout {
                     float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
                     float f14 = f10;
                     float f15 = f11;
-                    float A = me4.A(f14, f15, floatValue, f15);
+                    float A = se4.A(f14, f15, floatValue, f15);
                     k81 k81Var2 = obj;
                     k81Var2.a = A;
                     float f16 = f5;
                     float f17 = f12;
-                    k81Var2.b = me4.A(f16, f17, floatValue, f17);
+                    k81Var2.b = se4.A(f16, f17, floatValue, f17);
                     float f18 = f13;
                     float f19 = f3;
-                    k81Var2.c = me4.A(f18, f19, floatValue, f19);
+                    k81Var2.c = se4.A(f18, f19, floatValue, f19);
                     i81.this.invalidate();
                 }
             });
@@ -134,9 +134,9 @@ public final class i81 extends FrameLayout {
                 j81 j81Var = (j81) this.n.get(i, null);
                 if (j81Var != null) {
                     float f2 = j81Var.m;
-                    j81Var.l = me4.A(j81Var.n, f2, f, f2);
+                    j81Var.l = se4.A(j81Var.n, f2, f, f2);
                     float f3 = j81Var.j;
-                    j81Var.i = me4.A(j81Var.k, f3, f, f3);
+                    j81Var.i = se4.A(j81Var.k, f3, f, f3);
                 }
             }
         }
@@ -195,7 +195,7 @@ public final class i81 extends FrameLayout {
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M((this.f * 52) + 44), 1073741824));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M((this.f * 52) + 44), 1073741824));
     }
 
     @Override

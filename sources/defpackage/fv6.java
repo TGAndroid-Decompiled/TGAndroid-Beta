@@ -1,174 +1,114 @@
 package defpackage;
 
-import android.os.Looper;
-import android.util.SparseIntArray;
-import com.google.android.gms.cast.MediaInfo;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import j$.util.DesugarCollections;
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
+import android.os.Bundle;
 public final class fv6 {
-    public long b;
-    public final dc9 c;
-    public final qif f;
-    public BasePendingResult k;
-    public BasePendingResult l;
-    public final Set m = DesugarCollections.synchronizedSet(new HashSet());
-    public final mf6 a = new mf6("MediaQueue", null);
-    public ArrayList d = new ArrayList();
-    public final SparseIntArray e = new SparseIntArray();
-    public final ArrayList g = new ArrayList();
-    public final ArrayDeque h = new ArrayDeque(20);
-    public final jb9 i = new jb9(Looper.getMainLooper(), (byte) 3);
-    public final ex3 j = new ex3(this, (byte) 4);
+    public static final fv6 f = new fv6(new ev6());
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public final long a;
+    public final long b;
+    public final long c;
+    public final float d;
+    public final float e;
 
-    public fv6(dc9 dc9Var) {
-        this.c = dc9Var;
-        dc9Var.p(new pif(this, (byte) 1));
-        this.f = new qif(this);
-        this.b = d();
-        c();
+    static {
+        String str = egc.a;
+        g = "0";
+        h = "1";
+        i = "2";
+        j = "3";
+        k = "4";
     }
 
-    public static void a(fv6 fv6Var) {
-        SparseIntArray sparseIntArray = fv6Var.e;
-        sparseIntArray.clear();
-        for (int i = 0; i < fv6Var.d.size(); i++) {
-            sparseIntArray.put(((Integer) fv6Var.d.get(i)).intValue(), i);
-        }
+    public fv6(ev6 ev6Var) {
+        long j2 = ev6Var.a;
+        long j3 = ev6Var.b;
+        long j4 = ev6Var.c;
+        float f2 = ev6Var.d;
+        float f3 = ev6Var.e;
+        this.a = j2;
+        this.b = j3;
+        this.c = j4;
+        this.d = f2;
+        this.e = f3;
     }
 
-    public final void b() {
-        h();
-        this.d.clear();
-        this.e.clear();
-        this.f.evictAll();
-        this.g.clear();
-        this.i.removeCallbacks(this.j);
-        this.h.clear();
-        BasePendingResult basePendingResult = this.l;
-        if (basePendingResult != null) {
-            basePendingResult.c();
-            this.l = null;
-        }
-        BasePendingResult basePendingResult2 = this.k;
-        if (basePendingResult2 != null) {
-            basePendingResult2.c();
-            this.k = null;
-        }
-        f();
-        e();
+    public final ev6 a() {
+        ?? obj = new Object();
+        obj.a = this.a;
+        obj.b = this.b;
+        obj.c = this.c;
+        obj.d = this.d;
+        obj.e = this.e;
+        return obj;
     }
 
-    public final void c() {
-        BasePendingResult basePendingResult;
-        BasePendingResult basePendingResult2;
-        vye.e("Must be called from the main thread.");
-        if (this.b != 0 && (basePendingResult = this.l) == null) {
-            if (basePendingResult != null) {
-                basePendingResult.c();
-                this.l = null;
-            }
-            BasePendingResult basePendingResult3 = this.k;
-            if (basePendingResult3 != null) {
-                basePendingResult3.c();
-                this.k = null;
-            }
-            dc9 dc9Var = this.c;
-            dc9Var.getClass();
-            vye.e("Must be called from the main thread.");
-            if (!dc9Var.w()) {
-                basePendingResult2 = dc9.t();
-            } else {
-                ndd nddVar = new ndd(dc9Var);
-                dc9.x(nddVar);
-                basePendingResult2 = nddVar;
-            }
-            this.l = basePendingResult2;
-            basePendingResult2.i(new ycf(this, (byte) 0));
+    public final Bundle b() {
+        Bundle bundle = new Bundle();
+        fv6 fv6Var = f;
+        long j2 = fv6Var.a;
+        long j3 = this.a;
+        if (j3 != j2) {
+            bundle.putLong(g, j3);
         }
+        long j4 = fv6Var.b;
+        long j5 = this.b;
+        if (j5 != j4) {
+            bundle.putLong(h, j5);
+        }
+        long j6 = fv6Var.c;
+        long j7 = this.c;
+        if (j7 != j6) {
+            bundle.putLong(i, j7);
+        }
+        float f2 = fv6Var.d;
+        float f3 = this.d;
+        if (f3 != f2) {
+            bundle.putFloat(j, f3);
+        }
+        float f4 = fv6Var.e;
+        float f5 = this.e;
+        if (f5 != f4) {
+            bundle.putFloat(k, f5);
+        }
+        return bundle;
     }
 
-    public final long d() {
-        int i;
-        n17 e = this.c.e();
-        if (e != null) {
-            MediaInfo mediaInfo = e.a;
-            if (mediaInfo == null) {
-                i = -1;
-            } else {
-                i = mediaInfo.b;
-            }
-            int i2 = e.e;
-            int i3 = e.f;
-            int i4 = e.x;
-            if (i2 == 1) {
-                if (i3 != 1) {
-                    if (i3 != 2) {
-                        if (i3 != 3) {
-                            return 0L;
-                        }
-                    } else if (i != 2) {
-                        return 0L;
-                    }
-                }
-                if (i4 == 0) {
-                    return 0L;
-                }
-            }
-            return e.b;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return 0L;
+        if (!(obj instanceof fv6)) {
+            return false;
+        }
+        fv6 fv6Var = (fv6) obj;
+        if (this.a == fv6Var.a && this.b == fv6Var.b && this.c == fv6Var.c && this.d == fv6Var.d && this.e == fv6Var.e) {
+            return true;
+        }
+        return false;
     }
 
-    public final void e() {
-        synchronized (this.m) {
-            Iterator it = this.m.iterator();
-            if (it.hasNext()) {
-                if (it.next() == null) {
-                    throw null;
-                }
-                throw new ClassCastException();
-            }
+    public final int hashCode() {
+        int i2;
+        long j2 = this.a;
+        long j3 = this.b;
+        long j4 = this.c;
+        int i3 = ((((((int) (j2 ^ (j2 >>> 32))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31) + ((int) (j4 ^ (j4 >>> 32)))) * 31;
+        float f2 = this.d;
+        int i4 = 0;
+        if (f2 != 0.0f) {
+            i2 = Float.floatToIntBits(f2);
+        } else {
+            i2 = 0;
         }
-    }
-
-    public final void f() {
-        synchronized (this.m) {
-            Iterator it = this.m.iterator();
-            if (it.hasNext()) {
-                if (it.next() == null) {
-                    throw null;
-                }
-                throw new ClassCastException();
-            }
+        int i5 = (i3 + i2) * 31;
+        float f3 = this.e;
+        if (f3 != 0.0f) {
+            i4 = Float.floatToIntBits(f3);
         }
-    }
-
-    public final void g() {
-        synchronized (this.m) {
-            Iterator it = this.m.iterator();
-            if (it.hasNext()) {
-                if (it.next() == null) {
-                    throw null;
-                }
-                throw new ClassCastException();
-            }
-        }
-    }
-
-    public final void h() {
-        synchronized (this.m) {
-            Iterator it = this.m.iterator();
-            if (it.hasNext()) {
-                if (it.next() == null) {
-                    throw null;
-                }
-                throw new ClassCastException();
-            }
-        }
+        return i5 + i4;
     }
 }

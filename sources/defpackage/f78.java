@@ -1,218 +1,181 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.graphics.RectF;
-import android.text.Spannable;
-import android.text.TextPaint;
-import android.view.Menu;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.NumberTextView;
-public final class f78 extends ChatActivityEnterView {
-    public ValueAnimator Y7;
-    public int Z7;
-    public int a8;
-    public int b8;
-    public final m88 c8;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.e;
+public final class f78 extends FrameLayout implements qrb {
+    public final TextView a;
+    public mob b;
+    public final ul c;
+    public final g78 d;
 
-    public f78(m88 m88Var, Activity activity, m88 m88Var2, pu0 pu0Var) {
-        super(activity, m88Var2, null, true, pu0Var);
-        this.c8 = m88Var;
-    }
-
-    @Override
-    public final void D2(int i, boolean z) {
-        super.D2(i, z);
-        X2();
-    }
-
-    @Override
-    public final boolean E1() {
-        long messageMinPrice;
+    public f78(g78 g78Var, Context context) {
+        super(context);
         int i;
         int i2;
-        if (this.p2.getAlpha() < 0.5f) {
-            o1();
-            return false;
-        }
-        m88 m88Var = this.c8;
-        if (m88Var.y1.f) {
-            long j = m88Var.u3;
-            messageMinPrice = m88Var.getMessageMinPrice();
-            long max = Math.max(j, messageMinPrice);
-            TLRPC.TL_textWithEntities textWithEntities = getTextWithEntities();
-            CharSequence j0 = y57.j0(textWithEntities, false, false, new TextPaint());
-            int length = j0.length();
-            int[] iArr = ce7.s1(m88Var.m2).U3;
-            if (iArr != null && iArr.length > 2) {
-                i = iArr[2];
+        this.d = g78Var;
+        int i3 = xrb.d6;
+        n78 n78Var = g78Var.q0;
+        vsb.h(i3, n78Var.getResourceProvider(), this);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextSize(1, 16.0f);
+        vsb.X(textView, xrb.G6, n78Var.getResourceProvider());
+        boolean z = g78Var.n0;
+        boolean z2 = n78Var.a;
+        if (z) {
+            if (z2) {
+                i2 = 2131752270;
             } else {
-                i = 400;
+                i2 = 2131743377;
             }
-            if (length > i) {
-                NumberTextView numberTextView = this.c0;
-                if (numberTextView != null) {
-                    gl.B3(3.5f, numberTextView, null);
-                    try {
-                        this.c0.performHapticFeedback(3, 2);
-                    } catch (Exception unused) {
-                    }
-                }
-                return false;
-            }
-            if (!m88Var.v0(true)) {
-                if (j0 instanceof Spannable) {
-                    Spannable spannable = (Spannable) j0;
-                    i2 = ((gm[]) spannable.getSpans(0, j0.length(), gm.class)).length + ((vv3[]) spannable.getSpans(0, j0.length(), vv3.class)).length;
-                } else {
-                    i2 = 0;
-                }
-                int i3 = (int) max;
-                if (i2 > ch5.b(m88Var.m2, i3, 2) || j0.length() > ch5.b(m88Var.m2, i3, 1)) {
-                    m88Var.H0();
-                    return false;
-                }
-            }
-            m88Var.v0.n(textWithEntities, max);
-            this.F0.setText("");
-            gl.u1(this);
-            m88Var.u3 = 0L;
-            m88Var.h0(true);
-            P(true);
-            return true;
-        }
-        return super.E1();
-    }
-
-    @Override
-    public final void F0(Menu menu) {
-        cv1.D6(menu, null, false, !this.c8.y1.f, true, true);
-    }
-
-    @Override
-    public final boolean F1(boolean z, int i, int i2, long j, boolean z2) {
-        m88 m88Var = this.c8;
-        if (ce7.s1(m88Var.m2).x2()) {
-            i5.b(m88Var.m2);
-            return false;
-        }
-        return super.F1(z, i, i2, j, z2);
-    }
-
-    @Override
-    public final void I2(boolean z) {
-        boolean z2;
-        m88 m88Var = this.c8;
-        if (!m88Var.p1 && !m88Var.q1) {
-            z2 = false;
+            textView.setText(xd6.M0(i2, null));
         } else {
-            z2 = true;
-        }
-        J2(z2, z);
-    }
-
-    @Override
-    public final void S1(float f, float f2, float f3, boolean z) {
-        LinearLayout linearLayout = this.c8.Q1;
-        if (linearLayout != null) {
-            linearLayout.setTranslationX((1.0f - f3) * f);
-        }
-        super.S1(f, f2, f3, z);
-    }
-
-    public final void X2() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f78.X2():void");
-    }
-
-    @Override
-    public final void Y0() {
-        X2();
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        float f;
-        TextView textView;
-        TextView textView2;
-        if (!isEnabled()) {
-            RectF rectF = gl.P;
-            float width = getWidth();
-            m88 m88Var = this.c8;
-            if (m88Var.S1 != null) {
-                f = this.E * 1.5f;
+            if (z2) {
+                i = 2131752283;
             } else {
-                f = 0.0f;
+                i = 2131743380;
             }
-            rectF.set(0.0f, 0.0f, width + f, getHeight());
-            boolean contains = rectF.contains(motionEvent.getX(), motionEvent.getY());
-            if (motionEvent.getAction() == 0) {
-                if (contains && (textView2 = m88Var.S1) != null) {
-                    textView2.setPressed(true);
-                }
-            } else if (motionEvent.getAction() == 1) {
-                TextView textView3 = m88Var.S1;
-                if (textView3 != null) {
-                    if (contains && textView3.isPressed()) {
-                        m88Var.Y0();
-                    }
-                    m88Var.S1.setPressed(false);
-                }
-            } else if (motionEvent.getAction() == 3 && (textView = m88Var.S1) != null) {
-                textView.setPressed(false);
+            textView.setText(xd6.M0(i, null));
+        }
+        addView(textView, rwe.d(-1, -2.0f, 23, 20.0f, 0.0f, 20.0f, 0.0f));
+        this.c = new ul(hl.M(24.0f), 13, this, false);
+    }
+
+    public final int a() {
+        int i;
+        ve7 ve7Var;
+        ue7 d;
+        int i2;
+        trb trbVar;
+        trb trbVar2;
+        trb trbVar3;
+        trb trbVar4;
+        g78 g78Var = this.d;
+        n78 n78Var = g78Var.q0;
+        int i3 = g78Var.h;
+        if (i3 < 0) {
+            int i4 = xrb.s8;
+            if (hl.B(n78Var.getThemedColor(i4)) > 0.8f) {
+                int i5 = xrb.n6;
+                trbVar4 = ((e) n78Var).resourceProvider;
+                return xrb.v0(i5, trbVar4);
+            } else if (hl.B(n78Var.getThemedColor(i4)) < 0.2f) {
+                int i6 = xrb.A8;
+                trbVar3 = ((e) n78Var).resourceProvider;
+                return xrb.p1(0.5f, xrb.v0(i6, trbVar3));
+            } else {
+                int i7 = xrb.d6;
+                trbVar = ((e) n78Var).resourceProvider;
+                int v0 = xrb.v0(i7, trbVar);
+                trbVar2 = ((e) n78Var).resourceProvider;
+                return xrb.v(v0, xrb.p1(0.7f, n78.y0(xrb.v0(i4, trbVar2))));
             }
-            TextView textView4 = m88Var.S1;
-            if (textView4 == null || !textView4.isPressed()) {
-                return false;
+        } else if (i3 < 7) {
+            return n78Var.getThemedColor(xrb.r8[i3]);
+        } else {
+            if (g78Var.n0) {
+                i2 = ((e) n78Var).currentAccount;
+                ve7Var = ef7.s1(i2).F3;
+            } else {
+                i = ((e) n78Var).currentAccount;
+                ve7Var = ef7.s1(i).G3;
             }
-            return true;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean g2(Runnable runnable) {
-        this.c8.d0(runnable);
-        return true;
-    }
-
-    @Override
-    public final int getMessagesCount() {
-        if (this.c8.y1.f) {
-            return 1;
-        }
-        return super.getMessagesCount();
-    }
-
-    @Override
-    public final long getStarsPrice() {
-        long messageMinPrice;
-        m88 m88Var = this.c8;
-        if (m88Var.y1.f) {
-            messageMinPrice = m88Var.getMessageMinPrice();
-            return Math.max(messageMinPrice, m88Var.u3);
-        }
-        return super.getStarsPrice();
-    }
-
-    @Override
-    public final void h1(int i, int i2) {
-        m88 m88Var = this.c8;
-        if (m88Var.L1 != null) {
-            this.c4 = true;
-            this.a8 = this.F0.getMeasuredHeight();
-            this.b8 = this.F0.getScrollY();
-            invalidate();
-            m88Var.invalidate();
-            this.Z7 = m88Var.L1.getBackgroundTop();
+            if (ve7Var != null && (d = ve7Var.d(g78Var.h)) != null) {
+                return d.f();
+            }
+            return n78Var.getThemedColor(xrb.r8[0]);
         }
     }
 
+    public final void b(boolean z) {
+        int i;
+        g78 g78Var = this.d;
+        long j = g78Var.n;
+        int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        ul ulVar = this.c;
+        if (i2 != 0) {
+            ulVar.j(j, z);
+            this.b = null;
+            return;
+        }
+        ulVar.g(null, z);
+        if (this.b == null) {
+            if (g78Var.q0.a) {
+                i = 2131752269;
+            } else {
+                i = 2131743376;
+            }
+            this.b = new mob(xd6.M0(i, null), 16.0f, null);
+        }
+    }
+
+    public final void c() {
+        int width;
+        int width2;
+        boolean z = xd6.a0;
+        ul ulVar = this.c;
+        if (z) {
+            width = hl.M(21.0f);
+        } else {
+            width = (getWidth() - ulVar.s) - hl.M(21.0f);
+        }
+        int height = getHeight();
+        int i = ulVar.s;
+        int i2 = ulVar.s;
+        int i3 = (height - i) / 2;
+        if (xd6.a0) {
+            width2 = hl.M(21.0f) + i2;
+        } else {
+            width2 = getWidth() - hl.M(21.0f);
+        }
+        ulVar.setBounds(width, i3, width2, (getHeight() + i2) / 2);
+    }
+
     @Override
-    public final boolean w() {
-        return this.c8.v0(true);
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        c();
+        Integer valueOf = Integer.valueOf(a());
+        ul ulVar = this.c;
+        ulVar.k(valueOf);
+        mob mobVar = this.b;
+        if (mobVar != null) {
+            mobVar.c((getMeasuredWidth() - this.b.j()) - hl.M(19.0f), getMeasuredHeight() / 2.0f, 1.0f, this.d.q0.getThemedColor(xrb.q6), canvas);
+        } else {
+            ulVar.draw(canvas);
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c.a();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c.b();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(50.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        n78 n78Var = this.d.q0;
+        setBackgroundColor(n78Var.getThemedColor(xrb.d6));
+        this.a.setTextColor(n78Var.getThemedColor(xrb.G6));
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

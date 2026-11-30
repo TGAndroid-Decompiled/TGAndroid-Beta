@@ -3,7 +3,7 @@ package defpackage;
 import android.view.KeyEvent;
 import android.view.View;
 import org.telegram.ui.o;
-public final class ws implements dg8, b99, k8 {
+public final class ws implements lh8, ha9, k8 {
     public final o a;
 
     public ws(o oVar) {
@@ -18,7 +18,7 @@ public final class ws implements dg8, b99, k8 {
     }
 
     @Override
-    public final boolean e(int i, View view) {
+    public final boolean d(int i, View view) {
         if (view instanceof iv) {
             zw zwVar = ((iv) view).n;
             this.a.X(zwVar.a.articles.get(zwVar.b).url);
@@ -28,7 +28,7 @@ public final class ws implements dg8, b99, k8 {
     }
 
     @Override
-    public final void o(KeyEvent keyEvent) {
+    public final void q(KeyEvent keyEvent) {
         o oVar;
         m8 m8Var;
         if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = (oVar = this.a).I) != null && m8Var.isShowing()) {

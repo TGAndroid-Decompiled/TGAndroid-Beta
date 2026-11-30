@@ -1,10 +1,12 @@
 package defpackage;
+public final class ri4 {
+    public final String a;
+    public final long b;
+    public final long c;
 
-import java.io.Serializable;
-import java.util.Comparator;
-public final class ri4 implements Comparator, Serializable {
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        return Float.compare(((qi4) obj).c, ((qi4) obj2).c);
+    public ri4(long j, long j2, String str) {
+        this.a = str;
+        this.b = j;
+        this.c = j2;
     }
 }

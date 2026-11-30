@@ -16,7 +16,7 @@ public interface nz0 {
 
     long h();
 
-    vg i(rz0 rz0Var, qz0 qz0Var);
+    wg i(rz0 rz0Var, qz0 qz0Var);
 
     mz0 j(Runnable runnable, long j);
 }

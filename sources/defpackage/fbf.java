@@ -1,33 +1,21 @@
 package defpackage;
-public final class fbf extends imf {
-    private static final fbf zzb;
-    private int zzd;
-    private int zze;
+public abstract class fbf {
+    public static d8f a;
 
-    static {
-        ?? imfVar = new imf();
-        zzb = imfVar;
-        imf.e(fbf.class, imfVar);
+    public static int a(int i) {
+        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
     }
 
-    @Override
-    public final Object h(int i, imf imfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new hmf(zzb);
-                }
-                return new imf();
+    public static synchronized laf b(q9f q9fVar) {
+        laf lafVar;
+        synchronized (fbf.class) {
+            d8f d8fVar = a;
+            if (d8fVar == null) {
+                d8fVar = new d8f((byte) 1);
+                a = d8fVar;
             }
-            return new fof(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", pmf.r});
+            lafVar = (laf) d8fVar.c(q9fVar);
         }
-        return (byte) 1;
+        return lafVar;
     }
 }

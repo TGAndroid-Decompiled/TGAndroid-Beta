@@ -41,22 +41,21 @@ public class VoIPPermissionActivity extends Activity {
                 }
                 requestPermissions(strArr, i);
             } catch (Exception e) {
-                yc4.g(e, true);
+                ed4.g(e, true);
             }
         }
     }
 
     @Override
     public final void onRequestPermissionsResult(int i, String[] strArr, int[] iArr) {
-        boolean z;
         if (i != 101 && i != 102) {
             return;
         }
+        boolean z = false;
         int i2 = 0;
         while (true) {
             if (i2 < iArr.length) {
                 if (iArr[i2] != 0) {
-                    z = false;
                     break;
                 }
                 i2++;
@@ -79,7 +78,7 @@ public class VoIPPermissionActivity extends Activity {
             } else {
                 VoIPPreNotificationService.decline(this, 1);
             }
-            pnc.h(this, new snc(this, (byte) 0), i);
+            yoc.h(this, new zoc(this, (byte) 2), i);
         } else {
             finish();
         }

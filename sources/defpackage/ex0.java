@@ -23,7 +23,7 @@ public final class ex0 extends lx0 {
         try {
             return super.drawChild(canvas, view, j);
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
             return true;
         }
     }

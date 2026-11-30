@@ -1,5 +1,5 @@
 package defpackage;
-public final class f90 extends c03 {
+public final class f90 extends d03 {
     public final Double a;
     public final int b;
     public final boolean c;
@@ -20,11 +20,11 @@ public final class f90 extends c03 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof c03) {
-            c03 c03Var = (c03) obj;
+        if (obj instanceof d03) {
+            d03 d03Var = (d03) obj;
             Double d = this.a;
-            if (d != null ? d.equals(((f90) c03Var).a) : ((f90) c03Var).a == null) {
-                f90 f90Var = (f90) c03Var;
+            if (d != null ? d.equals(((f90) d03Var).a) : ((f90) d03Var).a == null) {
+                f90 f90Var = (f90) d03Var;
                 if (this.b == f90Var.b && this.c == f90Var.c && this.d == f90Var.d && this.e == f90Var.e && this.f == f90Var.f) {
                     return true;
                 }
@@ -65,6 +65,6 @@ public final class f90 extends c03 {
         sb.append(", ramUsed=");
         sb.append(this.e);
         sb.append(", diskUsed=");
-        return uv6.p(sb, this.f, "}");
+        return uv6.q(sb, this.f, "}");
     }
 }

@@ -1,49 +1,27 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class hs5 implements Iterator {
-    public final int a;
-    public final int b;
-    public boolean c;
-    public int d;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.inputmethod.InputConnection;
+import android.view.inputmethod.InputConnectionWrapper;
+import android.view.inputmethod.InputContentInfo;
+public final class hs5 extends InputConnectionWrapper {
+    public final js5 a;
 
-    public hs5(int i, int i2, int i3) {
-        this.a = i3;
-        this.b = i2;
-        boolean z = false;
-        if (i3 <= 0 ? i >= i2 : i <= i2) {
-            z = true;
+    public hs5(InputConnection inputConnection, js5 js5Var) {
+        super(inputConnection, false);
+        this.a = js5Var;
+    }
+
+    @Override
+    public final boolean commitContent(InputContentInfo inputContentInfo, int i, Bundle bundle) {
+        bj4 bj4Var = null;
+        if (inputContentInfo != null && Build.VERSION.SDK_INT >= 25) {
+            bj4Var = new bj4(new ks5(inputContentInfo), (byte) 8);
         }
-        this.c = z;
-        this.d = z ? i : i2;
-    }
-
-    @Override
-    public final boolean hasNext() {
-        return this.c;
-    }
-
-    @Override
-    public final Object next() {
-        return Integer.valueOf(nextInt());
-    }
-
-    public final int nextInt() {
-        int i = this.d;
-        if (i == this.b) {
-            if (this.c) {
-                this.c = false;
-                return i;
-            }
-            kr5.n();
-            return 0;
+        if (this.a.e(bj4Var, i, bundle)) {
+            return true;
         }
-        this.d = this.a + i;
-        return i;
-    }
-
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+        return super.commitContent(inputContentInfo, i, bundle);
     }
 }

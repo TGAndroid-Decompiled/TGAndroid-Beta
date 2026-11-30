@@ -3,38 +3,42 @@ package defpackage;
 import android.animation.ValueAnimator;
 public final class hc5 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final kc5 b;
+    public final mc5 b;
 
-    public hc5(kc5 kc5Var, byte b) {
+    public hc5(mc5 mc5Var, byte b) {
         this.a = b;
-        this.b = kc5Var;
+        this.b = mc5Var;
     }
 
     @Override
     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float f;
+        boolean z;
         byte b = this.a;
-        kc5 kc5Var = this.b;
+        mc5 mc5Var = this.b;
         switch (b) {
             case 0:
-                kc5Var.J0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kc5Var.invalidate();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mc5Var.a0 = floatValue;
+                mc5Var.b0.setAlpha(floatValue);
+                mc5Var.a.invalidate();
                 return;
             default:
-                kc5Var.getClass();
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kc5Var.c = floatValue;
-                ha5 ha5Var = kc5Var.k0;
-                ha5Var.u3.setAlpha(1.0f - floatValue);
-                b95 b95Var = ha5Var.H1;
-                if (b95Var.getTag() != null) {
-                    f = 1.0f;
+                ic5 ic5Var = mc5Var.a;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (floatValue2 < 0.5f) {
+                    z = false;
                 } else {
-                    f = 0.0f;
+                    floatValue2 -= 1.0f;
+                    z = true;
                 }
-                b95Var.setAlpha((1.0f - ha5Var.T3.c) * f);
-                ha5Var.z1(ha5Var.s2);
-                kc5Var.j();
+                if (z && !mc5Var.I0) {
+                    mc5Var.x0.setAlpha(1.0f);
+                    mc5Var.I0 = true;
+                    ic5Var.d.a();
+                }
+                float f = floatValue2 * 180.0f;
+                mc5Var.x0.setRotationY(f);
+                ic5Var.d.setRotationY(f);
                 return;
         }
     }

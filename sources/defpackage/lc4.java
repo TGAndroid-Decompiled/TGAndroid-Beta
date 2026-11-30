@@ -1,6 +1,56 @@
 package defpackage;
-public final class lc4 implements ec4 {
+
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.TLRPC;
+public final class lc4 implements Runnable {
+    public final zc4 a;
+    public final jc4[] b;
+    public final TLRPC.Document c;
+    public final mp5 d;
+    public final Object e;
+    public final int f;
+    public final kc4 h;
+    public final long n;
+    public final boolean r;
+    public final int s;
+    public final CountDownLatch w;
+
+    public lc4(zc4 zc4Var, jc4[] jc4VarArr, TLRPC.Document document, mp5 mp5Var, Object obj, int i, kc4 kc4Var, long j, boolean z, int i2, CountDownLatch countDownLatch) {
+        this.a = zc4Var;
+        this.b = jc4VarArr;
+        this.c = document;
+        this.d = mp5Var;
+        this.e = obj;
+        this.f = i;
+        this.h = kc4Var;
+        this.n = j;
+        this.r = z;
+        this.s = i2;
+        this.w = countDownLatch;
+    }
+
     @Override
-    public final void a() {
+    public final void run() {
+        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated;
+        long j;
+        TLRPC.Document document = this.c;
+        mp5 mp5Var = this.d;
+        String str = null;
+        if (document == null && mp5Var != null) {
+            tL_fileLocationToBeDeprecated = mp5Var.f;
+        } else {
+            tL_fileLocationToBeDeprecated = null;
+        }
+        if (document == null && mp5Var != null) {
+            str = "mp4";
+        }
+        String str2 = str;
+        if (document == null && mp5Var != null) {
+            j = mp5Var.r;
+        } else {
+            j = 0;
+        }
+        this.b[0] = this.a.Z(document, null, null, tL_fileLocationToBeDeprecated, mp5Var, this.e, str2, j, this.f, this.h, this.n, this.r, this.s);
+        this.w.countDown();
     }
 }

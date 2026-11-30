@@ -1,25 +1,36 @@
 package defpackage;
 
-import java.io.FileInputStream;
-import java.nio.channels.FileLock;
-public final class jk7 extends jx2 {
-    public hl7 a;
-    public FileInputStream b;
-    public FileLock c;
-    public boolean d;
-    public Object e;
-    public final kk7 f;
-    public int h;
+import j$.util.Objects;
+public final class jk7 {
+    public final n5c a;
+    public final w5c b;
+    public final v5c c;
+    public final dac d;
+    public final boolean e;
+    public final boolean f;
+    public int g;
+    public np4 h;
 
-    public jk7(kk7 kk7Var, ix2 ix2Var) {
-        super(ix2Var);
-        this.f = kk7Var;
-    }
-
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.e = obj;
-        this.h |= Integer.MIN_VALUE;
-        return this.f.e(null, this);
+    public jk7(n5c n5cVar, w5c w5cVar, v5c v5cVar) {
+        boolean z;
+        dac dacVar;
+        this.a = n5cVar;
+        this.b = w5cVar;
+        this.c = v5cVar;
+        int i = n5cVar.b;
+        np4 np4Var = n5cVar.g;
+        if (i == 2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.e = z;
+        this.f = Objects.equals(np4Var.t, "application/x-itut-t35");
+        if ("audio/true-hd".equals(np4Var.t)) {
+            dacVar = new dac();
+        } else {
+            dacVar = null;
+        }
+        this.d = dacVar;
     }
 }

@@ -1,159 +1,96 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.TextureView;
 import android.view.View;
-import android.view.ViewParent;
-public final class frb extends l99 {
-    public final byte f3;
+import java.util.ArrayList;
+public final class frb extends TextureView {
+    public static Boolean f;
+    public drb a;
+    public final nn b;
+    public final ArrayList c;
+    public Runnable d;
+    public boolean e;
 
-    public frb(Context context) {
+    public frb(Context context, Runnable runnable) {
         super(context);
-        this.f3 = (byte) 12;
+        this.b = new nn(this, (byte) 1);
+        this.c = new ArrayList();
+        this.d = runnable;
+        setOpaque(false);
+        setSurfaceTextureListener(new zt5(this, (byte) 5));
     }
 
-    @Override
-    public final Integer Z0(int i) {
-        switch (this.f3) {
-            case 1:
-                return 0;
-            case 2:
-                return 0;
-            case 5:
-                return 0;
-            case 8:
-                return 0;
-            case 13:
-                return 0;
-            default:
-                return super.Z0(i);
+    public static void b(Runnable runnable) {
+        if (runnable == null) {
+            return;
+        }
+        if (Thread.currentThread() != Looper.getMainLooper().getThread()) {
+            hl.d3(runnable);
+        } else {
+            runnable.run();
         }
     }
 
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.f3) {
-            case 0:
-                if (getParent() != null && getParent().getParent() != null) {
-                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+    public static boolean c() {
+        Boolean bool = f;
+        if (bool == null) {
+            bool = Boolean.valueOf(ef7.e1().getBoolean("nothanos", false));
+            f = bool;
+        }
+        if (bool != null && bool.booleanValue()) {
+            return false;
+        }
+        return true;
+    }
+
+    public final void a(View view) {
+        int i = 0;
+        int i2 = 0;
+        boolean z = false;
+        while (true) {
+            ArrayList arrayList = this.c;
+            if (i2 >= arrayList.size()) {
+                break;
+            }
+            erb erbVar = (erb) arrayList.get(i2);
+            if (erbVar.a == view) {
+                Runnable runnable = erbVar.d;
+                if (runnable != null) {
+                    b(runnable);
+                    erbVar.d = null;
                 }
-                return super.onInterceptTouchEvent(motionEvent);
-            case 6:
-                if (getParent() != null && getParent().getParent() != null) {
-                    ViewParent parent = getParent().getParent();
-                    boolean z = true;
-                    if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
-                        z = false;
+                arrayList.remove(i2);
+                i2--;
+                z = true;
+            }
+            i2++;
+        }
+        if (!z) {
+            drb drbVar = this.a;
+            ArrayList arrayList2 = drbVar.X;
+            if (drbVar.b.get()) {
+                Handler handler = drbVar.getHandler();
+                if (handler == null) {
+                    while (i < arrayList2.size()) {
+                        crb crbVar = (crb) arrayList2.get(i);
+                        if (crbVar.a.contains(view)) {
+                            Runnable runnable2 = crbVar.f;
+                            if (runnable2 != null) {
+                                b(runnable2);
+                                crbVar.f = null;
+                            }
+                            arrayList2.remove(i);
+                            i--;
+                        }
+                        i++;
                     }
-                    parent.requestDisallowInterceptTouchEvent(z);
-                }
-                return super.onInterceptTouchEvent(motionEvent);
-            case 11:
-                if (getParent() != null && getParent().getParent() != null) {
-                    ViewParent parent2 = getParent().getParent();
-                    boolean z2 = true;
-                    if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
-                        z2 = false;
-                    }
-                    parent2.requestDisallowInterceptTouchEvent(z2);
-                }
-                return super.onInterceptTouchEvent(motionEvent);
-            case 14:
-                if (getParent() != null && getParent().getParent() != null) {
-                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
-                }
-                return super.onInterceptTouchEvent(motionEvent);
-            default:
-                return super.onInterceptTouchEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.f3) {
-            case 4:
-                int size = View.MeasureSpec.getSize(i2);
-                int b = (getAdapter().b() * gl.M(50.0f)) + gl.M(4.0f);
-                if (b <= size) {
-                    size = b;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, 1073741824));
-                return;
-            case 9:
-                int size2 = View.MeasureSpec.getSize(i2);
-                int b2 = (getAdapter().b() * gl.M(50.0f)) + gl.M(4.0f);
-                if (b2 <= size2) {
-                    size2 = b2;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.f3) {
-            case 12:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                return super.onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        switch (this.f3) {
-            case 3:
-                rect.bottom = gl.M(60.0f) + rect.bottom;
-                return super.requestChildRectangleOnScreen(view, rect, z);
-            case 10:
-                rect.bottom = gl.M(60.0f) + rect.bottom;
-                return super.requestChildRectangleOnScreen(view, rect, z);
-            default:
-                return super.requestChildRectangleOnScreen(view, rect, z);
-        }
-    }
-
-    @Override
-    public final boolean requestFocus(int i, Rect rect) {
-        switch (this.f3) {
-            case 7:
-                return false;
-            default:
-                return super.requestFocus(i, rect);
-        }
-    }
-
-    @Override
-    public final void u0(View view, View view2) {
-        switch (this.f3) {
-            case 3:
-                if (view instanceof bk8) {
-                    super.u0(view, view2);
                     return;
                 }
-                return;
-            case 10:
-                if (view instanceof bk8) {
-                    super.u0(view, view2);
-                    return;
-                }
-                return;
-            default:
-                super.u0(view, view2);
-                return;
+                handler.sendMessage(handler.obtainMessage(5, view));
+            }
         }
-    }
-
-    public frb(Context context, kqb kqbVar, byte b) {
-        super(context, kqbVar);
-        this.f3 = b;
     }
 }

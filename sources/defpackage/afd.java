@@ -1,76 +1,26 @@
 package defpackage;
+public final class afd extends oof {
+    public final transient Object[] h;
+    public final transient boolean n;
+    public final transient boolean r;
 
-import java.util.Map;
-public final class afd extends n3 {
-    public final Object b;
-    public int c;
-    public final up2 d;
-
-    public afd(up2 up2Var, int i) {
-        super((byte) 2, false);
-        this.d = up2Var;
-        Object[] objArr = up2Var.d;
-        objArr.getClass();
-        this.b = objArr[i];
-        this.c = i;
-    }
-
-    public final void a() {
-        int i = this.c;
-        Object obj = this.b;
-        up2 up2Var = this.d;
-        if (i != -1 && i < up2Var.size()) {
-            int i2 = this.c;
-            Object[] objArr = up2Var.d;
-            objArr.getClass();
-            if (c9f.a(obj, objArr[i2])) {
-                return;
-            }
-        }
-        Object obj2 = up2.w;
-        this.c = up2Var.s(obj);
+    public afd(int i, Object[] objArr) {
+        super((byte) 3);
+        this.h = objArr;
+        this.n = i;
+        this.r = true;
     }
 
     @Override
-    public final Object getKey() {
-        return this.b;
+    public final Object get(int i) {
+        icf.a(i, this.r ? 1 : 0);
+        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
+        obj.getClass();
+        return obj;
     }
 
     @Override
-    public final Object getValue() {
-        up2 up2Var = this.d;
-        Map m = up2Var.m();
-        if (m != null) {
-            return m.get(this.b);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            return null;
-        }
-        Object[] objArr = up2Var.e;
-        objArr.getClass();
-        return objArr[i];
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        up2 up2Var = this.d;
-        Map m = up2Var.m();
-        Object obj2 = this.b;
-        if (m != null) {
-            return m.put(obj2, obj);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            up2Var.put(obj2, obj);
-            return null;
-        }
-        Object[] objArr = up2Var.e;
-        objArr.getClass();
-        Object obj3 = objArr[i];
-        objArr[i] = obj;
-        return obj3;
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

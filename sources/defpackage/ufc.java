@@ -1,59 +1,25 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class ufc extends c4 {
-    public static final Parcelable.Creator<ufc> CREATOR = new exd((byte) 7);
-    public final String a;
-    public final String b;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class ufc extends tr4 {
+    public final l7 L;
+    public final vfc M;
 
-    public ufc(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
-
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            String str = this.a;
-            if (str != null) {
-                jSONObject.put("adTagUrl", str);
-            }
-            String str2 = this.b;
-            if (str2 != null) {
-                jSONObject.put("adsResponse", str2);
-            }
-        } catch (JSONException unused) {
-        }
-        return jSONObject;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ufc)) {
-            return false;
-        }
-        ufc ufcVar = (ufc) obj;
-        if (sd1.d(this.a, ufcVar.a) && sd1.d(this.b, ufcVar.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+    public ufc(vfc vfcVar, Context context, trb trbVar) {
+        super(context, trbVar);
+        this.M = vfcVar;
+        l7 l7Var = this.r;
+        this.L = l7Var;
+        l7Var.setImeOptions(268435459);
+        l7Var.setHint(xd6.M0(2131742983, null));
+        l7Var.addTextChangedListener(new xj6(this, (byte) 22));
+        l7Var.setOnEditorActionListener(new j(this, (byte) 28));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.l(parcel, 2, this.a);
-        a1f.l(parcel, 3, this.b);
-        a1f.s(parcel, r);
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        this.M.F0(motionEvent, this.L);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 }

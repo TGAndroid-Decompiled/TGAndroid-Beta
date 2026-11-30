@@ -30,7 +30,7 @@ public final class mc0 {
         this.l = str;
     }
 
-    public static mc0 a(b08 b08Var) {
+    public static mc0 a(i18 i18Var) {
         String str;
         int i;
         int i2;
@@ -42,34 +42,34 @@ public final class mc0 {
         int i7;
         int i8;
         try {
-            b08Var.O(4);
-            int A = (b08Var.A() & 3) + 1;
+            i18Var.O(4);
+            int A = (i18Var.A() & 3) + 1;
             if (A != 3) {
                 ArrayList arrayList = new ArrayList();
-                int A2 = b08Var.A() & 31;
+                int A2 = i18Var.A() & 31;
                 for (int i9 = 0; i9 < A2; i9++) {
-                    int H = b08Var.H();
-                    int i10 = b08Var.b;
-                    b08Var.O(H);
-                    byte[] bArr = b08Var.a;
+                    int H = i18Var.H();
+                    int i10 = i18Var.b;
+                    i18Var.O(H);
+                    byte[] bArr = i18Var.a;
                     byte[] bArr2 = new byte[H + 4];
-                    System.arraycopy(al2.a, 0, bArr2, 0, 4);
+                    System.arraycopy(bl2.a, 0, bArr2, 0, 4);
                     System.arraycopy(bArr, i10, bArr2, 4, H);
                     arrayList.add(bArr2);
                 }
-                int A3 = b08Var.A();
+                int A3 = i18Var.A();
                 for (int i11 = 0; i11 < A3; i11++) {
-                    int H2 = b08Var.H();
-                    int i12 = b08Var.b;
-                    b08Var.O(H2);
-                    byte[] bArr3 = b08Var.a;
+                    int H2 = i18Var.H();
+                    int i12 = i18Var.b;
+                    i18Var.O(H2);
+                    byte[] bArr3 = i18Var.a;
                     byte[] bArr4 = new byte[H2 + 4];
-                    System.arraycopy(al2.a, 0, bArr4, 0, 4);
+                    System.arraycopy(bl2.a, 0, bArr4, 0, 4);
                     System.arraycopy(bArr3, i12, bArr4, 4, H2);
                     arrayList.add(bArr4);
                 }
                 if (A2 > 0) {
-                    ql7 k = oid.k(4, ((byte[]) arrayList.get(0)).length, (byte[]) arrayList.get(0));
+                    sm7 k = hkd.k(4, ((byte[]) arrayList.get(0)).length, (byte[]) arrayList.get(0));
                     int i13 = k.e;
                     int i14 = k.f;
                     int i15 = k.p;
@@ -80,7 +80,7 @@ public final class mc0 {
                     int i19 = k.a;
                     int i20 = k.b;
                     int i21 = k.c;
-                    byte[] bArr5 = al2.a;
+                    byte[] bArr5 = bl2.a;
                     str = String.format("avc1.%02X%02X%02X", Integer.valueOf(i19), Integer.valueOf(i20), Integer.valueOf(i21));
                     i6 = i18;
                     f = f2;
@@ -107,7 +107,7 @@ public final class mc0 {
             }
             throw new IllegalStateException();
         } catch (ArrayIndexOutOfBoundsException e) {
-            throw e08.a("Error parsing AVC config", e);
+            throw l18.a("Error parsing AVC config", e);
         }
     }
 }

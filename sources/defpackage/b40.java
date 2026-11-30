@@ -4,7 +4,7 @@ import android.media.AudioTrack;
 public final class b40 {
     public final a40 a;
     public final int b;
-    public final t05 c;
+    public final o15 c;
     public byte d;
     public long e;
     public int f;
@@ -12,10 +12,10 @@ public final class b40 {
     public long h;
     public long i;
 
-    public b40(AudioTrack audioTrack, t05 t05Var) {
+    public b40(AudioTrack audioTrack, o15 o15Var) {
         this.a = new a40(audioTrack);
         this.b = audioTrack.getSampleRate();
-        this.c = t05Var;
+        this.c = o15Var;
         a(0);
     }
 
@@ -28,7 +28,7 @@ public final class b40 {
                         this.f = 500000;
                         return;
                     } else {
-                        wtb.g();
+                        llb.c();
                         return;
                     }
                 }

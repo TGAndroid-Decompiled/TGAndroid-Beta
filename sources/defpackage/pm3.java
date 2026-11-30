@@ -1,83 +1,69 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.HashMap;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Dictation.DictationAsr;
-public final class pm3 implements Runnable {
-    public final byte a = 1;
-    public final float[] b;
-    public final zm3 c;
-    public final j5c d;
-    public final boolean[] e;
+import org.telegram.tgnet.tl.TL_aicompose;
+public final class pm3 {
+    public static final om3 c = new om3(null, 0, null, true);
+    public final int a;
+    public int b = -1;
 
-    public pm3(float[] fArr, zm3 zm3Var, j5c j5cVar, boolean[] zArr) {
-        this.b = fArr;
-        this.c = zm3Var;
-        this.d = j5cVar;
-        this.e = zArr;
-    }
-
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                boolean[] zArr = this.e;
-                zm3 zm3Var = this.c;
-                j5c j5cVar = this.d;
-                float[] fArr = this.b;
-                xm3[] xm3VarArr = DictationAsr.a;
-                if (!zArr[0]) {
-                    if (zm3Var == null) {
-                        y57 y57Var = j5cVar.b;
-                        Integer valueOf = Integer.valueOf(l5c.s(y57Var));
-                        int i = y57Var.K1;
-                        l5c.S.remove(valueOf);
-                        l5c.T.remove(valueOf);
-                        HashMap hashMap = l5c.Q;
-                        if (hashMap != null) {
-                            hashMap.remove(valueOf);
-                        }
-                        if (g11.a) {
-                            yc4.b("local transcription of msg_id=" + y57Var.e1() + ": unknown language, no words");
-                        }
-                        TLRPC.Message message = y57Var.k;
-                        message.voiceTranscription = "";
-                        message.voiceTranscriptionWords = null;
-                        message.voiceTranscriptionLocal = true;
-                        message.voiceTranscriptionFinal = true;
-                        message.voiceTranscriptionOpen = true;
-                        message.voiceTranscriptionId = 0L;
-                        l5c.r(y57Var);
-                        ep7 f = ep7.f(i);
-                        Boolean bool = Boolean.TRUE;
-                        f.k(116, y57Var, null, null, bool, bool);
-                        return;
-                    }
-                    DictationAsr.k0((xm3) zm3Var.b, false, new sm3(zArr, zm3Var, j5cVar, fArr));
-                    return;
-                }
-                return;
-            default:
-                float[] fArr2 = this.b;
-                zm3 zm3Var2 = this.c;
-                j5c j5cVar2 = this.d;
-                boolean[] zArr2 = this.e;
-                try {
-                    DictationAsr.f0(fArr2, zm3Var2, j5cVar2, zArr2);
-                    return;
-                } catch (Throwable th) {
-                    Log.e("Dictation", "tinyasr: transcription failed", th);
-                    gl.d3(new om3(zArr2, j5cVar2, (byte) 1));
-                    return;
-                }
+    public pm3(int i) {
+        this.a = i;
+        try {
+            ef7.s1(i).Q1().b();
+        } catch (Exception unused) {
         }
     }
 
-    public pm3(boolean[] zArr, zm3 zm3Var, j5c j5cVar, float[] fArr) {
-        this.e = zArr;
-        this.c = zm3Var;
-        this.d = j5cVar;
-        this.b = fArr;
+    public final void a(om3 om3Var, String str, nm3 nm3Var) {
+        b();
+        boolean z = om3Var.d;
+        TL_aicompose.AiComposeTone aiComposeTone = om3Var.c;
+        if (!z && aiComposeTone == null && om3Var.e == null) {
+            hl.d3(new lh3(nm3Var, (byte) 14));
+            return;
+        }
+        long currentTimeMillis = System.currentTimeMillis();
+        TLRPC.TL_messages_composeMessageWithAI tL_messages_composeMessageWithAI = new TLRPC.TL_messages_composeMessageWithAI();
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        tL_textWithEntities.text = str;
+        tL_messages_composeMessageWithAI.text = tL_textWithEntities;
+        String str2 = om3Var.e;
+        if (str2 != null) {
+            tL_messages_composeMessageWithAI.translate_to_lang = str2;
+        } else if (om3Var.d) {
+            tL_messages_composeMessageWithAI.tone = TL_aicompose.InputAiComposeTone.fromDefault("voice");
+        } else {
+            tL_messages_composeMessageWithAI.tone = TL_aicompose.InputAiComposeTone.from(aiComposeTone);
+        }
+        boolean[] zArr = new boolean[1];
+        hl.e3(new nv2(this, zArr, nm3Var, (byte) 10), 25000L);
+        this.b = ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_messages_composeMessageWithAI, new ic((byte) 0), new mm3(this, zArr, currentTimeMillis, nm3Var));
+    }
+
+    public final void b() {
+        if (this.b >= 0) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.b, true);
+            this.b = -1;
+        }
+    }
+
+    public final ArrayList c() {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = ef7.s1(this.a).Q1().b;
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
+            if (aiComposeTone != null && !TextUtils.isEmpty(aiComposeTone.title)) {
+                arrayList.add(new om3(aiComposeTone.title, aiComposeTone.emoji_id, aiComposeTone, false));
+            }
+        }
+        return arrayList;
     }
 }

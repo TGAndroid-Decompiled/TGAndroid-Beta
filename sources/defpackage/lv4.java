@@ -1,48 +1,54 @@
 package defpackage;
 
-import j$.util.Objects;
 import java.util.Arrays;
-public final class lv4 extends vm5 {
-    public final String b;
+public final class lv4 {
+    public final byte a;
+    public final int b;
     public final String c;
-    public final String d;
-    public final byte[] e;
+    public final ou4 d;
+    public ou4[] e;
+    public int f;
+    public int g = -1;
 
-    public lv4(String str, byte[] bArr, String str2, String str3) {
-        super("GEOB");
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-        this.e = bArr;
+    public lv4(int i, int i2, String str, ou4 ou4Var, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = ou4Var;
+        this.e = new ou4[Math.max(1, i3)];
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && lv4.class == obj.getClass()) {
-                lv4 lv4Var = (lv4) obj;
-                if (Objects.equals(this.b, lv4Var.b) && this.c.equals(lv4Var.c) && this.d.equals(lv4Var.d) && Arrays.equals(this.e, lv4Var.e)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final void a(ou4 ou4Var) {
+        if (ou4Var.c && this.g < 0) {
+            this.g = this.f;
         }
-        return true;
+        int i = this.f;
+        ou4[] ou4VarArr = this.e;
+        if (i == ou4VarArr.length) {
+            ou4VarArr = (ou4[]) Arrays.copyOf(ou4VarArr, i << 1);
+            this.e = ou4VarArr;
+        }
+        int i2 = this.f;
+        this.f = i2 + 1;
+        ou4VarArr[i2] = ou4Var;
     }
 
-    public final int hashCode() {
+    public final lu4 b(boolean z) {
+        ou4[] ou4VarArr;
         int i;
-        String str = this.b;
-        if (str != null) {
-            i = str.hashCode();
+        int i2;
+        if (z && (i = this.g) > 0 && i < (i2 = this.f)) {
+            ou4[] ou4VarArr2 = this.e;
+            ou4VarArr = nv4.d(ou4VarArr2, i, ou4VarArr2, i, i2);
         } else {
-            i = 0;
+            int i3 = this.f;
+            ou4[] ou4VarArr3 = this.e;
+            if (i3 == ou4VarArr3.length) {
+                ou4VarArr = ou4VarArr3;
+            } else {
+                ou4VarArr = (ou4[]) Arrays.copyOf(ou4VarArr3, i3);
+            }
         }
-        return Arrays.hashCode(this.e) + ks2.j(ks2.j((527 + i) * 31, 31, this.c), 31, this.d);
-    }
-
-    @Override
-    public final String toString() {
-        return this.a + ": mimeType=" + this.b + ", filename=" + this.c + ", description=" + this.d;
+        return new lu4(this.a, this.b, this.c, this.d, ou4VarArr);
     }
 }

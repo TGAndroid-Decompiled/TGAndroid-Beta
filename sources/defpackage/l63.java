@@ -1,24 +1,139 @@
 package defpackage;
-public final class l63 {
-    public final int[] a;
-    public final int b;
-    public final byte c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final ip4 i;
 
-    public l63(int i, int i2, int[] iArr, int i3, int i4, int i5, int i6, int i7, ip4 ip4Var) {
-        this.b = i;
-        this.a = iArr;
-        this.c = i2;
-        this.e = i3;
-        this.f = i4;
-        this.g = i5;
-        this.h = i6;
-        this.d = i7;
-        this.i = ip4Var;
+import android.net.Uri;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedList;
+import java.util.List;
+public final class l63 implements jh4 {
+    public final long a;
+    public final long b;
+    public final long c;
+    public final boolean d;
+    public final long e;
+    public final long f;
+    public final long g;
+    public final long h;
+    public final j5 i;
+    public final ev6 j;
+    public final iz8 k;
+    public final List l;
+    public final sq5 m;
+
+    public l63(long j, long j2, long j3, boolean z, long j4, long j5, long j6, long j7, iz8 iz8Var, j5 j5Var, ev6 ev6Var, ArrayList arrayList, List list) {
+        sq5 q;
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
+        this.d = z;
+        this.e = j4;
+        this.f = j5;
+        this.g = j6;
+        this.h = j7;
+        this.k = iz8Var;
+        this.i = j5Var;
+        this.j = ev6Var;
+        this.l = arrayList;
+        if (list == null) {
+            qq5 qq5Var = sq5.b;
+            q = yc9.e;
+        } else {
+            q = sq5.q(list);
+        }
+        this.m = q;
+        if (list != null && !list.isEmpty()) {
+            Uri uri = ((fe6) wue.b(list)).a;
+        }
+    }
+
+    @Override
+    public final Object a(List list) {
+        long j;
+        int i;
+        long j2;
+        LinkedList linkedList = new LinkedList(list);
+        Collections.sort(linkedList);
+        linkedList.add(new qgb(-1, -1, -1));
+        ArrayList arrayList = new ArrayList();
+        long j3 = 0;
+        int i2 = 0;
+        while (true) {
+            j = -9223372036854775807L;
+            if (i2 >= this.l.size()) {
+                break;
+            }
+            qgb qgbVar = (qgb) linkedList.peek();
+            qgbVar.getClass();
+            if (qgbVar.a != i2) {
+                long c = c(i2);
+                if (c != -9223372036854775807L) {
+                    j3 += c;
+                }
+            } else {
+                aa8 b = b(i2);
+                List list2 = b.c;
+                qgb qgbVar2 = (qgb) linkedList.poll();
+                qgbVar2.getClass();
+                int i3 = qgbVar2.a;
+                ArrayList arrayList2 = new ArrayList();
+                while (true) {
+                    int i4 = qgbVar2.b;
+                    fa faVar = (fa) list2.get(i4);
+                    List list3 = faVar.c;
+                    ArrayList arrayList3 = new ArrayList();
+                    while (true) {
+                        arrayList3.add((lf9) list3.get(qgbVar2.c));
+                        qgbVar2 = (qgb) linkedList.poll();
+                        qgbVar2.getClass();
+                        i = qgbVar2.a;
+                        j2 = j3;
+                        if (i != i3 || qgbVar2.b != i4) {
+                            break;
+                        }
+                        j3 = j2;
+                    }
+                    arrayList2.add(new fa(faVar.a, faVar.b, arrayList3, faVar.d, faVar.e, faVar.f));
+                    if (i != i3) {
+                        break;
+                    }
+                    j3 = j2;
+                }
+                linkedList.addFirst(qgbVar2);
+                arrayList.add(new aa8(b.a, b.b - j2, arrayList2, b.d));
+                j3 = j2;
+            }
+            i2++;
+        }
+        long j4 = j3;
+        long j5 = this.b;
+        if (j5 != -9223372036854775807L) {
+            j = j5 - j4;
+        }
+        return new l63(this.a, j, this.c, this.d, this.e, this.f, this.g, this.h, this.k, this.i, this.j, arrayList, this.m);
+    }
+
+    public final aa8 b(int i) {
+        return (aa8) this.l.get(i);
+    }
+
+    public final long c(int i) {
+        long j;
+        long j2;
+        List list = this.l;
+        if (i == list.size() - 1) {
+            j = this.b;
+            if (j == -9223372036854775807L) {
+                return -9223372036854775807L;
+            }
+            j2 = ((aa8) list.get(i)).b;
+        } else {
+            j = ((aa8) list.get(i + 1)).b;
+            j2 = ((aa8) list.get(i)).b;
+        }
+        return j - j2;
+    }
+
+    public final long d(int i) {
+        return egc.T(c(i));
     }
 }

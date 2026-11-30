@@ -1,81 +1,147 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class qk3 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final Object c;
-    public final boolean d;
-    public final Object e;
-    public final Object f;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.a;
+public final class qk3 extends FrameLayout {
+    public boolean a;
+    public final rk3 b;
 
-    public qk3(int i, String str, boolean z, TLRPC.WallPaper wallPaper, s62 s62Var) {
-        this.a = (byte) 7;
-        this.b = i;
-        this.f = str;
-        this.d = z;
-        this.c = wallPaper;
-        this.e = s62Var;
+    public qk3(rk3 rk3Var, Context context) {
+        super(context);
+        this.b = rk3Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qk3.run():void");
-    }
-
-    public qk3(uz6 uz6Var, vz6 vz6Var, int i, tz6 tz6Var, boolean z) {
-        this.a = (byte) 2;
-        this.f = uz6Var;
-        this.c = vz6Var;
-        this.b = i;
-        this.e = tz6Var;
-        this.d = z;
-    }
-
-    public qk3(ce7 ce7Var, TLRPC.Chat chat, boolean z, int i, vm1 vm1Var) {
-        this.a = (byte) 3;
-        this.f = ce7Var;
-        this.c = chat;
-        this.d = z;
-        this.b = i;
-        this.e = vm1Var;
-    }
-
-    public qk3(kz7 kz7Var, h38 h38Var, int i, boolean z, xq5 xq5Var) {
-        this.a = (byte) 4;
-        this.f = kz7Var;
-        this.c = h38Var;
-        this.b = i;
-        this.d = z;
-        this.e = xq5Var;
-    }
-
-    public qk3(eaa eaaVar, TLObject tLObject, p9a p9aVar, boolean z, int i) {
-        this.a = (byte) 5;
-        this.f = eaaVar;
-        this.e = tLObject;
-        this.c = p9aVar;
-        this.d = z;
-        this.b = i;
-    }
-
-    public qk3(ccc cccVar, int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject, byte b) {
-        this.a = b;
-        this.f = cccVar;
-        this.b = i;
-        this.c = tL_messages_searchGlobal;
-        this.d = z;
-        this.e = tLObject;
-    }
-
-    public qk3(boolean z, int i, String str, ImageReceiver imageReceiver, boolean[] zArr) {
-        this.a = (byte) 6;
-        this.d = z;
-        this.b = i;
-        this.f = str;
-        this.c = imageReceiver;
-        this.e = zArr;
+    public final void onMeasure(int i, int i2) {
+        boolean z;
+        int i3;
+        int i4;
+        float f;
+        int i5;
+        int i6;
+        float f2;
+        rk3 rk3Var = this.b;
+        int size = rk3Var.N.size();
+        int i7 = rk3Var.r;
+        int i8 = 0;
+        if (i7 == 0 && rk3Var.h == 0 && ef7.s1(rk3Var.G).R.f(2305843009213693953L) != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        View view = (View) getParent();
+        if (view instanceof sl0) {
+            i3 = ((sl0) view).f3;
+        } else {
+            i3 = 0;
+        }
+        boolean z2 = rk3Var.K;
+        int paddingTop = view.getPaddingTop();
+        int paddingBottom = view.getPaddingBottom();
+        int i9 = paddingTop - i3;
+        if (i7 == 1 && size == 1 && ((pk3) rk3Var.N.get(0)).a == 19) {
+            i4 = View.MeasureSpec.getSize(i2);
+            if (i4 == 0) {
+                i4 = view.getMeasuredHeight();
+            }
+            if (i4 == 0) {
+                i4 = (hl.q.y - a.getCurrentActionBarHeight()) - hl.m;
+            }
+            if (rk3Var.S.L) {
+                i4 += hl.M(81.0f);
+            }
+        } else {
+            if (size != 0 && (i9 != 0 || z)) {
+                int size2 = View.MeasureSpec.getSize(i2);
+                if (size2 == 0) {
+                    size2 = view.getMeasuredHeight();
+                }
+                if (size2 == 0) {
+                    size2 = (hl.q.y - a.getCurrentActionBarHeight()) - hl.m;
+                }
+                int i10 = size2 - i3;
+                if (qia.l1) {
+                    f = 76.0f;
+                } else {
+                    f = 70.0f;
+                }
+                int M = hl.M(f);
+                int i11 = 0;
+                for (int i12 = 0; i12 < size; i12++) {
+                    int i13 = ((pk3) rk3Var.N.get(i12)).a;
+                    ArrayList arrayList = rk3Var.N;
+                    if (i13 == 0) {
+                        if (((pk3) arrayList.get(i12)).f && !z2) {
+                            if (qia.l1) {
+                                f2 = 86.0f;
+                            } else {
+                                f2 = 91.0f;
+                            }
+                            i11 += hl.M(f2);
+                        }
+                        i11 += M;
+                    } else {
+                        if (((pk3) arrayList.get(i12)).a != 1) {
+                        }
+                        i11 += M;
+                    }
+                }
+                int i14 = (size - 1) + i11;
+                ArrayList arrayList2 = rk3Var.d;
+                if (arrayList2 != null) {
+                    i14 = jl9.v(52.0f, (rk3Var.d.size() - 1) + (hl.M(58.0f) * arrayList2.size()), i14);
+                }
+                if (z) {
+                    i5 = M + 1;
+                } else {
+                    i5 = 0;
+                }
+                if (i14 < i10) {
+                    i4 = ((i10 - i14) + i5) - paddingBottom;
+                    if (i9 != 0) {
+                        i4 -= hl.m;
+                        if (!z2) {
+                            if (!rk3Var.T) {
+                                i4 -= a.getCurrentActionBarHeight();
+                                if (getParent() instanceof ck3) {
+                                    i6 = ((ck3) getParent()).A3;
+                                    i4 -= i6;
+                                }
+                            }
+                        }
+                        i4 -= i9;
+                    }
+                } else {
+                    int i15 = i14 - i10;
+                    if (i15 < i5) {
+                        i4 = (i5 - i15) - paddingBottom;
+                        if (i9 != 0) {
+                            i4 -= hl.m;
+                            if (!z2) {
+                                if (!rk3Var.T) {
+                                    i4 -= a.getCurrentActionBarHeight();
+                                    if (getParent() instanceof ck3) {
+                                        i6 = ((ck3) getParent()).A3;
+                                        i4 -= i6;
+                                    }
+                                }
+                            }
+                            i4 -= i9;
+                        }
+                    }
+                }
+            }
+            i4 = 0;
+        }
+        if (i4 >= 0) {
+            i8 = i4;
+        }
+        if (rk3Var.T) {
+            i8 += hl.M(1000.0f);
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i8, 1073741824));
     }
 }

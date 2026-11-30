@@ -1,29 +1,24 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class z57 extends y57 {
-    public final byte u3;
-    public final c67 v3;
+import android.graphics.Path;
+import android.graphics.Rect;
+public final class z57 {
+    Path a = new Path();
+    public final Rect b = new Rect();
+    public boolean c;
+    public boolean d;
 
-    public z57(c67 c67Var, int i, TLRPC.TL_message tL_message, int i2) {
-        super(i, tL_message, true, false);
-        this.v3 = c67Var;
-        this.u3 = i2;
-    }
-
-    @Override
-    public final boolean m5() {
-        if (this.v3.k) {
-            return false;
+    public final boolean a(Rect rect, boolean z, boolean z2) {
+        boolean z3;
+        Rect rect2 = this.b;
+        if (!rect2.isEmpty() && rect2.top == rect.top && rect2.bottom == rect.bottom && rect2.right == rect.right && rect2.left == rect.left && this.c == z2 && this.d == z && z2 && z) {
+            z3 = false;
+        } else {
+            z3 = true;
         }
-        return super.m5();
-    }
-
-    @Override
-    public final void n0(TLRPC.User user) {
-        super.n0(user);
-        if (this.u3 == 2) {
-            this.v3.b(this);
-        }
+        this.c = z2;
+        this.d = z;
+        rect2.set(rect);
+        return z3;
     }
 }

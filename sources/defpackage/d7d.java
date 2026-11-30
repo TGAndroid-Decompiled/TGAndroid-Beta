@@ -1,94 +1,58 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Set;
-public final class d7d extends y6d implements Set, j$.util.Set {
-    public static final Object[] w;
-    public static final d7d x;
-    public transient c7d n;
-    public final transient Object[] r;
-    public final transient Object[] s;
+import android.view.View;
+import android.view.Window;
+import android.view.WindowInsetsController;
+public class d7d extends u7f {
+    public final WindowInsetsController a;
+    public final Window b;
 
-    static {
-        Object[] objArr = new Object[0];
-        w = objArr;
-        x = new d7d(objArr, objArr);
-    }
-
-    public d7d(Object[] objArr, Object[] objArr2) {
-        super((byte) 0);
-        this.r = objArr;
-        this.s = objArr2;
+    public d7d(Window window, es8 es8Var) {
+        this.a = window.getInsetsController();
+        this.b = window;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj != null) {
-            int length = this.s.length;
-            return false;
+    public final void a() {
+        this.a.hide(519);
+    }
+
+    @Override
+    public final void b() {
+        g(16);
+        this.a.setSystemBarsAppearance(0, 16);
+    }
+
+    @Override
+    public final void c(boolean z) {
+        if (z) {
+            f(8192);
+            this.a.setSystemBarsAppearance(8, 8);
+            return;
         }
-        return false;
+        g(8192);
+        this.a.setSystemBarsAppearance(0, 8);
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (set.size() == 0) {
-                    if (containsAll(set)) {
-                        return true;
-                    }
-                    return false;
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
+    public void d() {
+        this.b.getDecorView().setTag(356039078, 2);
+        g(2048);
+        f(4096);
     }
 
     @Override
-    public final int h(Object[] objArr) {
-        System.arraycopy(this.r, 0, objArr, 0, 0);
-        return 0;
+    public final void e() {
+        this.a.show(519);
     }
 
-    @Override
-    public final int hashCode() {
-        return 0;
+    public final void f(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
     }
 
-    @Override
-    public final int i() {
-        return 0;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        c7d c7dVar = this.n;
-        if (c7dVar == null) {
-            z6d z6dVar = b7d.n;
-            c7dVar = c7d.s;
-            this.n = c7dVar;
-        }
-        return c7dVar.listIterator(0);
-    }
-
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.r;
-    }
-
-    @Override
-    public final int size() {
-        return 0;
+    public final void g(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
     }
 }

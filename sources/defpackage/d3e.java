@@ -1,17 +1,9 @@
 package defpackage;
-public final class d3e implements us7 {
-    public static final d3e a = new Object();
-
-    static {
-        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
+public abstract class d3e {
+    public static final Object a(Object obj) {
+        if (obj instanceof iq2) {
+            return e2f.a(((iq2) obj).a);
         }
-        throw new ClassCastException();
+        return obj;
     }
 }

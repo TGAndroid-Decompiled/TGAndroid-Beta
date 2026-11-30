@@ -1,20 +1,27 @@
 package defpackage;
 
-import android.app.Activity;
-public final class qz9 extends cg5 {
-    public final kj3 f0;
+import android.view.View;
+public final class qz9 implements View.OnClickListener {
+    public final ox0 a;
 
-    public qz9(kj3 kj3Var, l99 l99Var, Activity activity, int i) {
-        super(l99Var, activity, i);
-        this.f0 = kj3Var;
+    public qz9(ox0 ox0Var) {
+        this.a = ox0Var;
     }
 
     @Override
-    public final void O(boolean z) {
-        super.O(z);
-        mz9 mz9Var = this.f0.v0;
-        mz9Var.e(false, z);
-        mz9Var.d.setText(sc6.M0(2131747890, null));
-        mz9Var.e.setVisibility(8);
+    public final void onClick(View view) {
+        rz9 rz9Var = (rz9) this.a.d;
+        for (int i = 0; i < rz9Var.e.size(); i++) {
+            a77 a77Var = (a77) rz9Var.e.get(i);
+            boolean z = rz9Var.I;
+            int i2 = wec.t0;
+            if (z) {
+                zc4.H(k5.a(i2).a).g(a77Var.F0());
+            } else {
+                zc4.H(k5.a(i2).a).Y(a77Var.F0(), a77Var, 0, 0);
+                yq3.q(rz9Var.d).y();
+            }
+        }
+        rz9Var.d(true);
     }
 }

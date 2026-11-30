@@ -1,5 +1,5 @@
 package defpackage;
-public final class c90 extends xz2 {
+public final class c90 extends yz2 {
     public final long a;
     public final String b;
     public final String c;
@@ -18,8 +18,8 @@ public final class c90 extends xz2 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof xz2) {
-            c90 c90Var = (c90) ((xz2) obj);
+        if (obj instanceof yz2) {
+            c90 c90Var = (c90) ((yz2) obj);
             if (this.a == c90Var.a && this.b.equals(c90Var.b)) {
                 String str = c90Var.c;
                 String str2 = this.c;
@@ -57,6 +57,6 @@ public final class c90 extends xz2 {
         sb.append(", offset=");
         sb.append(this.d);
         sb.append(", importance=");
-        return ck9.l(sb, this.e, "}");
+        return jl9.k(sb, this.e, "}");
     }
 }

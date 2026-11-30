@@ -1,103 +1,189 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-public final class cg6 implements Runnable {
-    public final byte a;
-    public final ig6 b;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class cg6 extends t44 {
+    public final uf6 s0;
+    public boolean t0;
+    public int u0;
+    public int v0;
+    public TLRPC.MessageMedia w0;
+    public TL_stories.MediaArea x0;
 
-    public cg6(ig6 ig6Var, byte b) {
-        this.a = b;
-        this.b = ig6Var;
+    public cg6(Context context, PointF pointF, int i, TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea, float f, int i2) {
+        super(context, pointF);
+        uf6 uf6Var = new uf6(context, f);
+        this.s0 = uf6Var;
+        uf6Var.setMaxWidth(i2);
+        r(i, messageMedia, mediaArea);
+        uf6Var.e(0, this.u0);
+        addView(uf6Var, rwe.e(-2, -2, 51));
+        setClipChildren(false);
+        setClipToPadding(false);
+        k();
+    }
+
+    public static String q(double d) {
+        String str;
+        String str2;
+        String str3;
+        double abs = Math.abs(d);
+        double floor = Math.floor(abs);
+        String str4 = "";
+        String k = jl9.k(new StringBuilder(""), (int) floor, "°");
+        double floor2 = Math.floor((abs - floor) * 60.0d);
+        StringBuilder sb = new StringBuilder(k);
+        if (floor2 > 0.0d) {
+            str = "";
+        } else {
+            str = "0";
+        }
+        sb.append(str);
+        if (floor2 >= 10.0d) {
+            str2 = "";
+        } else {
+            str2 = "0";
+        }
+        sb.append(str2);
+        String k2 = jl9.k(sb, (int) floor2, "'");
+        double floor3 = Math.floor(Math.floor(floor2) * 60.0d);
+        StringBuilder sb2 = new StringBuilder(k2);
+        if (floor3 > 0.0d) {
+            str3 = "";
+        } else {
+            str3 = "0";
+        }
+        sb2.append(str3);
+        if (floor3 < 10.0d) {
+            str4 = "0";
+        }
+        sb2.append(str4);
+        return jl9.k(sb2, (int) floor3, "\"");
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        int i2 = 0;
-        r4 = false;
-        r4 = false;
-        boolean z = false;
-        ig6 ig6Var = this.b;
-        switch (b) {
-            case 0:
-                ig6Var.o();
-                return;
-            case 1:
-                ig6Var.postDelayed(new cg6(ig6Var, (byte) 2), 150L);
-                cg6 cg6Var = ig6Var.T;
-                ig6Var.removeCallbacks(cg6Var);
-                ig6Var.postDelayed(cg6Var, 3000L);
-                ig6Var.S = true;
-                return;
-            case 2:
-                gg6 gg6Var = ig6Var.a;
-                gg6Var.e = false;
-                gg6Var.f[0].requestFocus();
-                while (true) {
-                    xk2[] xk2VarArr = gg6Var.f;
-                    if (i < xk2VarArr.length) {
-                        xk2VarArr[i].A(0.0f);
-                        i++;
-                    } else {
-                        return;
-                    }
-                }
-            case 3:
-                ig6Var.postDelayed(new cg6(ig6Var, (byte) 5), 150L);
-                return;
-            case 4:
-                hg6 hg6Var = ig6Var.R;
-                ig6Var.S = false;
-                int i3 = 0;
-                while (true) {
-                    xk2[] xk2VarArr2 = ig6Var.a.f;
-                    if (i3 < xk2VarArr2.length) {
-                        xk2VarArr2[i3].A(0.0f);
-                        i3++;
-                    } else if (hg6Var.getCurrentView() != ig6Var.e) {
-                        hg6Var.showNext();
-                        FrameLayout frameLayout = ig6Var.h;
-                        if (ig6Var.f.getVisibility() != 0 && ig6Var.a0.G != 3 && !ig6Var.Q) {
-                            z = true;
-                        }
-                        gl.U3(frameLayout, z, 1.0f, true, true);
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                break;
-            case 5:
-                gg6 gg6Var2 = ig6Var.a;
-                gg6Var2.e = false;
-                gg6Var2.f[0].requestFocus();
-                while (true) {
-                    xk2[] xk2VarArr3 = gg6Var2.f;
-                    if (i2 < xk2VarArr3.length) {
-                        xk2VarArr3[i2].A(0.0f);
-                        i2++;
-                    } else {
-                        return;
-                    }
-                }
-            case 6:
-                ig6Var.p(true);
-                return;
-            case 7:
-                ig6Var.q();
-                return;
-            default:
-                m49 m49Var = ig6Var.x;
-                m49Var.getAnimatedDrawable().I(0, false, false);
-                m49Var.d();
-                gg6 gg6Var3 = ig6Var.a;
-                if (gg6Var3 != null && gg6Var3.f != null) {
-                    gg6Var3.setText("");
-                    gg6Var3.f[0].requestFocus();
-                    return;
-                }
-                return;
+    public final s44 a() {
+        return new bg6(this, getContext());
+    }
+
+    public int getColor() {
+        return this.u0;
+    }
+
+    @Override
+    public float getMaxScale() {
+        return 1.5f;
+    }
+
+    @Override
+    public o99 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new Object();
         }
+        float scaleX = viewGroup.getScaleX();
+        float scale = getScale();
+        float M = (hl.M(64.0f) / scaleX) + (scale * getMeasuredWidth());
+        float scale2 = getScale();
+        float M2 = (hl.M(64.0f) / scaleX) + (scale2 * getMeasuredHeight());
+        float e = jl9.e(M, 2.0f, getPositionX(), scaleX);
+        return new o99(e, jl9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
+    }
+
+    @Override
+    public float getStickyPaddingBottom() {
+        return this.s0.K;
+    }
+
+    @Override
+    public float getStickyPaddingLeft() {
+        return this.s0.J;
+    }
+
+    @Override
+    public float getStickyPaddingRight() {
+        return this.s0.J;
+    }
+
+    @Override
+    public float getStickyPaddingTop() {
+        return this.s0.K;
+    }
+
+    public int getType() {
+        return this.v0;
+    }
+
+    public int getTypesCount() {
+        return this.s0.getTypesCount() - (!this.t0 ? 1 : 0);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        k();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        k();
+    }
+
+    public final void r(int i, TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea) {
+        String str;
+        String str2;
+        String str3;
+        this.w0 = messageMedia;
+        this.x0 = mediaArea;
+        String str4 = null;
+        if (messageMedia instanceof TLRPC.TL_messageMediaGeo) {
+            TLRPC.GeoPoint geoPoint = messageMedia.geo;
+            double d = geoPoint.lat;
+            double d2 = geoPoint._long;
+            StringBuilder sb = new StringBuilder(q(d));
+            if (d > 0.0d) {
+                str2 = "N";
+            } else {
+                str2 = "S";
+            }
+            sb.append(str2);
+            sb.append(" ");
+            sb.append(q(d2));
+            if (d2 > 0.0d) {
+                str3 = "E";
+            } else {
+                str3 = "W";
+            }
+            sb.append(str3);
+            str = sb.toString();
+        } else if (messageMedia instanceof TLRPC.TL_messageMediaVenue) {
+            String upperCase = messageMedia.title.toUpperCase();
+            str4 = ((TLRPC.TL_messageMediaVenue) messageMedia).emoji;
+            str = upperCase;
+        } else {
+            str = "";
+        }
+        uf6 uf6Var = this.s0;
+        uf6Var.d(i, str4);
+        uf6Var.setText(str);
+        m();
+    }
+
+    public void setColor(int i) {
+        this.t0 = true;
+        this.u0 = i;
+    }
+
+    public void setMaxWidth(int i) {
+        this.s0.setMaxWidth(i);
+    }
+
+    public void setType(int i) {
+        this.v0 = i;
+        this.s0.e(i, this.u0);
     }
 }

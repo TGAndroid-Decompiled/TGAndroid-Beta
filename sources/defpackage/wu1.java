@@ -7,48 +7,48 @@ import java.util.List;
 import java.util.Random;
 import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
-public final class wu1 implements ResultCallback, ed {
+public final class wu1 implements ResultCallback, fd {
     public final int a;
     public final boolean b;
     public final Object c;
     public final Object d;
     public final Object e;
 
-    public wu1(av1 av1Var, nz3 nz3Var, boolean z, pi7 pi7Var, int i) {
+    public wu1(av1 av1Var, qz3 qz3Var, boolean z, sj7 sj7Var, int i) {
         this.c = av1Var;
-        this.d = nz3Var;
+        this.d = qz3Var;
         this.b = z;
-        this.e = pi7Var;
+        this.e = sj7Var;
         this.a = i;
     }
 
     @Override
     public final void onComplete(Object obj) {
         av1 av1Var = (av1) this.c;
-        nz3 nz3Var = (nz3) this.d;
-        pi7 pi7Var = (pi7) this.e;
+        qz3 qz3Var = (qz3) this.d;
+        sj7 sj7Var = (sj7) this.e;
         Pair pair = (Pair) obj;
         if (pair != null) {
             long longValue = ((Long) pair.first).longValue();
-            Bitmap bitmap = ((vxc) pair.second).a;
-            nz3 nz3Var2 = av1Var.f;
-            if (nz3Var2 != null && longValue == nz3Var2.h(av1Var.q ? 1 : 0) && bitmap != null) {
+            Bitmap bitmap = ((nzc) pair.second).a;
+            qz3 qz3Var2 = av1Var.f;
+            if (qz3Var2 != null && longValue == qz3Var2.h(av1Var.q ? 1 : 0) && bitmap != null) {
                 ValueAnimator valueAnimator = av1Var.i;
                 if (valueAnimator != null) {
                     valueAnimator.cancel();
                 }
-                int i = nz3Var.j(this.b ? 1 : 0).settings.intensity;
-                List list = ((vxc) pair.second).b;
-                pi7Var.R = list;
-                long j = av1Var.G.pb;
+                int i = qz3Var.j(this.b ? 1 : 0).settings.intensity;
+                List list = ((nzc) pair.second).b;
+                sj7Var.R = list;
+                long j = av1Var.G.qb;
                 if (list != null) {
-                    pi7Var.S = new Random(j).nextInt(pi7Var.R.size());
+                    sj7Var.S = new Random(j).nextInt(sj7Var.R.size());
                 }
-                pi7Var.r(i, bitmap);
-                pi7Var.s(this.a);
+                sj7Var.r(i, bitmap);
+                sj7Var.s(this.a);
                 ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
                 av1Var.i = ofFloat;
-                ofFloat.addUpdateListener(new vu1(pi7Var, (byte) 2));
+                ofFloat.addUpdateListener(new vu1(sj7Var, (byte) 2));
                 av1Var.i.setDuration(250L);
                 av1Var.i.start();
             }
@@ -56,18 +56,18 @@ public final class wu1 implements ResultCallback, ed {
     }
 
     @Override
-    public final void w(hd hdVar, int i) {
+    public final void u(id idVar, int i) {
         String charSequence;
-        z84 z84Var = (z84) this.c;
-        v84 v84Var = (v84) this.d;
-        y57 y57Var = (y57) this.e;
-        if (v84Var.getText().toString().length() > this.a) {
-            gl.A3(v84Var);
+        b94 b94Var = (b94) this.c;
+        x84 x84Var = (x84) this.d;
+        a77 a77Var = (a77) this.e;
+        if (x84Var.getText().toString().length() > this.a) {
+            hl.A3(x84Var);
             return;
         }
         TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        CharSequence[] charSequenceArr = {v84Var.getText()};
-        tL_textWithEntities.entities = ot6.d0(z84Var.a).Y(charSequenceArr, true, true);
+        CharSequence[] charSequenceArr = {x84Var.getText()};
+        tL_textWithEntities.entities = qu6.d0(b94Var.a).Y(charSequenceArr, true, true);
         CharSequence charSequence2 = charSequenceArr[0];
         if (charSequence2 == null) {
             charSequence = "";
@@ -75,19 +75,19 @@ public final class wu1 implements ResultCallback, ed {
             charSequence = charSequence2.toString();
         }
         tL_textWithEntities.text = charSequence;
-        z84Var.a(y57Var, tL_textWithEntities, this.b);
-        hdVar.dismiss();
+        b94Var.a(a77Var, tL_textWithEntities, this.b);
+        idVar.dismiss();
     }
 
     @Override
     public final void onError(TLRPC.TL_error tL_error) {
     }
 
-    public wu1(z84 z84Var, v84 v84Var, int i, y57 y57Var, boolean z) {
-        this.c = z84Var;
-        this.d = v84Var;
+    public wu1(b94 b94Var, x84 x84Var, int i, a77 a77Var, boolean z) {
+        this.c = b94Var;
+        this.d = x84Var;
         this.a = i;
-        this.e = y57Var;
+        this.e = a77Var;
         this.b = z;
     }
 

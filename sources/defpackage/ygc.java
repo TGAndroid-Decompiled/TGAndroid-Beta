@@ -1,26 +1,43 @@
 package defpackage;
+public final class ygc {
+    public float a;
+    public float b;
+    public float c;
 
-import org.telegram.messenger.voip.VideoCapturerDevice;
-public final class ygc implements Runnable {
-    public final byte a;
-    public final VideoCapturerDevice b;
-
-    public ygc(VideoCapturerDevice videoCapturerDevice, byte b) {
-        this.a = b;
-        this.b = videoCapturerDevice;
+    public ygc(float f) {
+        d(f);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        VideoCapturerDevice videoCapturerDevice = this.b;
-        switch (b) {
-            case 0:
-                videoCapturerDevice.lambda$onDestroy$8();
-                return;
-            default:
-                videoCapturerDevice.lambda$onDestroy$9();
-                return;
+    public final boolean a(float f) {
+        float f2 = this.b;
+        float A = se4.A(this.c, f2, f, f2);
+        if (this.a != A) {
+            this.a = A;
+            return true;
         }
+        return false;
+    }
+
+    public final boolean b(float f) {
+        if (this.c != f) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void c(boolean z) {
+        if (z) {
+            float f = this.c;
+            this.a = f;
+            this.b = f;
+            return;
+        }
+        this.b = this.a;
+    }
+
+    public final void d(float f) {
+        this.b = f;
+        this.c = f;
+        this.a = f;
     }
 }

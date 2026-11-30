@@ -6,7 +6,7 @@ import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Shader;
 import org.telegram.tgnet.TLRPC;
-public final class rl1 implements zec {
+public final class rl1 implements ggc {
     public final byte a;
     public final cv1 b;
 
@@ -23,31 +23,31 @@ public final class rl1 implements zec {
         switch (b) {
             case 0:
                 Bitmap bitmap = (Bitmap) obj;
-                k05 k05Var = cv1Var.Q8;
-                k05Var.a((Bitmap) obj2);
-                uk0.c(k05Var, cv1Var.fragmentView);
-                cv1Var.R8.d();
+                f15 f15Var = cv1Var.R8;
+                f15Var.a((Bitmap) obj2);
+                uk0.c(f15Var, cv1Var.fragmentView);
+                cv1Var.S8.d();
                 return;
             case 1:
-                cv1Var.S8 = (Bitmap) obj;
+                cv1Var.T8 = (Bitmap) obj;
                 Paint paint = new Paint(1);
-                cv1Var.U8 = paint;
-                Bitmap bitmap2 = cv1Var.S8;
+                cv1Var.V8 = paint;
+                Bitmap bitmap2 = cv1Var.T8;
                 Shader.TileMode tileMode = Shader.TileMode.CLAMP;
                 BitmapShader bitmapShader = new BitmapShader(bitmap2, tileMode, tileMode);
-                cv1Var.T8 = bitmapShader;
+                cv1Var.U8 = bitmapShader;
                 paint.setShader(bitmapShader);
-                cv1Var.V8 = new Matrix();
-                k05 k05Var2 = cv1Var.Q8;
-                k05Var2.a((Bitmap) obj2);
-                uk0.c(k05Var2, cv1Var.fragmentView);
-                cv1Var.R8.d();
+                cv1Var.W8 = new Matrix();
+                f15 f15Var2 = cv1Var.R8;
+                f15Var2.a((Bitmap) obj2);
+                uk0.c(f15Var2, cv1Var.fragmentView);
+                cv1Var.S8.d();
                 return;
             case 2:
                 Boolean bool = (Boolean) obj;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
                 boolean z = false;
-                cv1Var.Rc = false;
+                cv1Var.Uc = false;
                 if (!cv1Var.isFinished && e31.a(cv1Var)) {
                     z = true;
                 }
@@ -57,7 +57,7 @@ public final class rl1 implements zec {
                     Y = e31.Y();
                 }
                 if (bool.booleanValue()) {
-                    Y.I(2131623990, sc6.M0(2131747842, null), sc6.M0(2131747843, null)).j();
+                    Y.I(2131623990, xd6.M0(2131747842, null), xd6.M0(2131747843, null)).j();
                 } else {
                     Y.Z(tL_error).j();
                 }
@@ -67,10 +67,10 @@ public final class rl1 implements zec {
                 }
                 return;
             case 3:
-                cv1Var.z8((Integer) obj, (Boolean) obj2);
+                cv1Var.y8((Integer) obj, (Boolean) obj2);
                 return;
             default:
-                cv1Var.A8((Long) obj, (Boolean) obj2);
+                cv1Var.z8((Long) obj, (Boolean) obj2);
                 return;
         }
     }

@@ -1,42 +1,73 @@
 package defpackage;
-public final class h86 extends y1 {
-    public final f86 a;
-    public boolean b;
-    public int c;
 
-    public h86(f86 f86Var) {
-        this.a = f86Var;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_update;
+import org.telegram.ui.LaunchActivity;
+public final class h86 extends te5 {
+    public h86(k86 k86Var, Bundle bundle) {
+        super(bundle);
     }
 
     @Override
-    public final boolean b(hk0 hk0Var) {
-        if (!(hk0Var instanceof m86)) {
-            return false;
+    public final void q0(HashSet hashSet) {
+        if (hashSet.size() == 1) {
+            TLRPC.User X1 = getMessagesController().X1((Long) hashSet.iterator().next());
+            TLRPC.UserFull Y1 = getMessagesController().Y1(X1.id);
+            if (Y1 == null) {
+                TLRPC.TL_users_getFullUser tL_users_getFullUser = new TLRPC.TL_users_getFullUser();
+                tL_users_getFullUser.id = getMessagesController().o1(X1.id);
+                getConnectionsManager().sendRequest(tL_users_getFullUser, new yw3(this, X1, (byte) 17));
+                return;
+            }
+            yoc.m(X1, false, Y1.video_calls_available, getParentActivity(), Y1, getAccountInstance());
+        } else {
+            TL_phone.createConferenceCall createconferencecall = new TL_phone.createConferenceCall();
+            createconferencecall.random_id = Utilities.b.nextInt();
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(createconferencecall, new yw3(this, hashSet, (byte) 18));
         }
-        if (this.b && this.c == 1) {
-            this.b = false;
+        finishFragment();
+    }
+
+    public final void y0(TLObject tLObject, HashSet hashSet, TLRPC.TL_error tL_error) {
+        int i = 0;
+        if (tLObject instanceof TLRPC.Updates) {
+            TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+            ef7.s1(this.currentAccount).j4(updates.users, false);
+            ef7.s1(this.currentAccount).c4(updates.chats, false);
+            ArrayList z0 = ef7.z0(updates, TL_update.TL_updateGroupCall.class);
+            int size = z0.size();
+            TLRPC.GroupCall groupCall = null;
+            while (i < size) {
+                Object obj = z0.get(i);
+                i++;
+                groupCall = ((TL_update.TL_updateGroupCall) obj).call;
+            }
+            if (LaunchActivity.H1 != null && groupCall != null) {
+                TLRPC.TL_inputGroupCall tL_inputGroupCall = new TLRPC.TL_inputGroupCall();
+                tL_inputGroupCall.id = groupCall.id;
+                tL_inputGroupCall.access_hash = groupCall.access_hash;
+                yoc.g(LaunchActivity.H1, this.currentAccount, tL_inputGroupCall, false, groupCall, hashSet);
+            }
+        } else if (tLObject instanceof TL_phone.groupCall) {
+            TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
+            ef7.s1(this.currentAccount).j4(groupcall.users, false);
+            ef7.s1(this.currentAccount).c4(groupcall.chats, false);
+            if (LaunchActivity.H1 != null) {
+                TLRPC.TL_inputGroupCall tL_inputGroupCall2 = new TLRPC.TL_inputGroupCall();
+                TLRPC.GroupCall groupCall2 = groupcall.call;
+                tL_inputGroupCall2.id = groupCall2.id;
+                tL_inputGroupCall2.access_hash = groupCall2.access_hash;
+                yoc.g(LaunchActivity.H1, this.currentAccount, tL_inputGroupCall2, false, groupCall2, hashSet);
+            }
+        } else if (tL_error != null) {
+            k86.d().g0(tL_error, false);
         }
-        return true;
-    }
-
-    @Override
-    public final hk0 e() {
-        return this.a;
-    }
-
-    @Override
-    public final boolean f() {
-        return true;
-    }
-
-    @Override
-    public final zk2 h(wp3 wp3Var) {
-        if (wp3Var.h) {
-            this.b = true;
-            this.c = 0;
-        } else if (this.b) {
-            this.c++;
-        }
-        return zk2.a(wp3Var.b);
     }
 }

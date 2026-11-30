@@ -1,69 +1,30 @@
 package defpackage;
-public final class pu9 extends jx2 implements kn4 {
-    public final kn4 a;
-    public final vx2 b;
-    public final int c;
-    public vx2 d;
-    public ix2 e;
 
-    public pu9(kn4 kn4Var, vx2 vx2Var) {
-        super(gq2.c, d34.a);
-        this.a = kn4Var;
-        this.b = vx2Var;
-        this.c = ((Number) vx2Var.fold(0, new gn2((byte) 5))).intValue();
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class pu9 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final vu9 b;
+
+    public pu9(vu9 vu9Var, byte b) {
+        this.a = b;
+        this.b = vu9Var;
     }
 
     @Override
-    public final Object c(Object obj, ix2 ix2Var) {
-        try {
-            Object d = d(ix2Var, obj);
-            if (d == ey2.a) {
-                return d;
-            }
-            return xbc.a;
-        } catch (Throwable th) {
-            this.d = new er3(ix2Var.getContext(), th);
-            throw th;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        vu9 vu9Var = this.b;
+        switch (b) {
+            case 0:
+                vu9Var.Y = null;
+                return;
+            case 1:
+                vu9Var.V = null;
+                return;
+            default:
+                vu9Var.p0 = null;
+                return;
         }
-    }
-
-    public final java.lang.Object d(defpackage.ix2 r14, java.lang.Object r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pu9.d(ix2, java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final fy2 getCallerFrame() {
-        ix2 ix2Var = this.e;
-        if (ix2Var instanceof fy2) {
-            return (fy2) ix2Var;
-        }
-        return null;
-    }
-
-    @Override
-    public final vx2 getContext() {
-        vx2 vx2Var = this.d;
-        if (vx2Var == null) {
-            return d34.a;
-        }
-        return vx2Var;
-    }
-
-    @Override
-    public final StackTraceElement getStackTraceElement() {
-        return null;
-    }
-
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        Throwable a = rg9.a(obj);
-        if (a != null) {
-            this.d = new er3(getContext(), a);
-        }
-        ix2 ix2Var = this.e;
-        if (ix2Var != null) {
-            ix2Var.resumeWith(obj);
-        }
-        return ey2.a;
     }
 }

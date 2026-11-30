@@ -28,7 +28,7 @@ public abstract class DictationLid {
         long j2;
         Context applicationContext = context.getApplicationContext();
         File file = new File(applicationContext.getFilesDir(), "tinylid.bin");
-        if (System.currentTimeMillis() - ce7.e1().getLong("tinylid_checked", 0L) > 3600000) {
+        if (System.currentTimeMillis() - ef7.e1().getLong("tinylid_checked", 0L) > 3600000) {
             z = true;
         } else {
             z = false;
@@ -38,11 +38,11 @@ public abstract class DictationLid {
             if (file2.exists()) {
                 e = true;
                 g = true;
-                a.execute(new tn3(file2, (byte) 1));
+                a.execute(new wn3(file2, (byte) 1));
             }
         }
-        if (file.exists() || ao3.b()) {
-            boolean i2 = ao3.i(ao3.f(ao3.a(), "tinylid"), file);
+        if (file.exists() || do3.b()) {
+            boolean i2 = do3.i(do3.f(do3.a(), "tinylid"), file);
             if (!file.exists() || z || i2) {
                 if (i2 && a.r()) {
                     z2 = true;
@@ -56,7 +56,7 @@ public abstract class DictationLid {
                 h = z2;
                 File file3 = new File(applicationContext.getFilesDir(), "tinylid.bin");
                 if (!file3.exists()) {
-                    TLRPC.TL_transcriptionModel f2 = ao3.f(ao3.a(), "tinylid");
+                    TLRPC.TL_transcriptionModel f2 = do3.f(do3.a(), "tinylid");
                     if (f2 != null) {
                         j2 = f2.document.size;
                     } else {
@@ -65,13 +65,13 @@ public abstract class DictationLid {
                     DictationAsr.h.putIfAbsent("tinylid.bin", new long[]{0, Math.max(j2, 4400000L)});
                     DictationAsr.o();
                 }
-                b.execute(new tn3(file3, (byte) 0));
+                b.execute(new wn3(file3, (byte) 0));
             }
         }
     }
 
     public static void b() {
-        ce7.e1().edit().remove("tinylid_lang").apply();
+        ef7.e1().edit().remove("tinylid_lang").apply();
     }
 
     public static void c() {
@@ -82,7 +82,7 @@ public abstract class DictationLid {
         }
     }
 
-    public static void d(int i2, vn3 vn3Var, String str, byte[] bArr) {
+    public static void d(int i2, yn3 yn3Var, String str, byte[] bArr) {
         long j2 = c;
         if (j2 == 0) {
             return;
@@ -91,7 +91,7 @@ public abstract class DictationLid {
         byte[] k = k(bArr);
         int length = k.length / 32;
         if (length < i2) {
-            gl.d3(new rl3(vn3Var, length, (byte) 1));
+            hl.d3(new tl3(yn3Var, length, (byte) 1));
             return;
         }
         float[] fArr = new float[d.length];
@@ -99,7 +99,7 @@ public abstract class DictationLid {
         if (nativePredict && str != null && !str.isEmpty()) {
             nativeRestrict(j2, fArr, str);
         }
-        gl.d3(new un3(vn3Var, nativePredict, fArr, SystemClock.elapsedRealtime() - elapsedRealtime, length));
+        hl.d3(new xn3(yn3Var, nativePredict, fArr, SystemClock.elapsedRealtime() - elapsedRealtime, length));
     }
 
     public static float[] e(byte[] bArr, int[] iArr) {
@@ -173,16 +173,16 @@ public abstract class DictationLid {
         return 0.5f;
     }
 
-    public static void i(int i2, vn3 vn3Var, String str, byte[] bArr) {
+    public static void i(int i2, yn3 yn3Var, String str, byte[] bArr) {
         if (c == 0) {
             return;
         }
-        a.execute(new kq6(bArr, i2, vn3Var, str, (byte) 22));
+        a.execute(new nr6(bArr, i2, yn3Var, str, (byte) 22));
     }
 
     public static void j(String str) {
-        if (str != null && !str.equals(ce7.e1().getString("tinylid_lang", null))) {
-            ce7.e1().edit().putString("tinylid_lang", str).apply();
+        if (str != null && !str.equals(ef7.e1().getString("tinylid_lang", null))) {
+            ef7.e1().edit().putString("tinylid_lang", str).apply();
         }
     }
 
@@ -236,7 +236,7 @@ public abstract class DictationLid {
         return bArr2;
     }
 
-    public static wn3 l(float f2, float[] fArr) {
+    public static zn3 l(float f2, float[] fArr) {
         boolean z;
         String[] strArr = d;
         if (fArr != null && strArr != null && strArr.length == fArr.length) {
@@ -257,7 +257,7 @@ public abstract class DictationLid {
             if (z && f3 >= f2) {
                 z2 = true;
             }
-            return new wn3(str, f3, z2);
+            return new zn3(str, f3, z2);
         }
         return null;
     }

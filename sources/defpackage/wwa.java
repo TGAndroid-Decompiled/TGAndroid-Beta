@@ -1,79 +1,58 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stars;
-public final class wwa {
-    public final gxa a;
-    public bxa b;
-    public bxa c;
-    public bxa d;
-    public swa h;
-    public swa i;
-    public swa j;
-    public swa k;
-    public TL_stars.TL_starGiftUnique l;
-    public long m;
-    public vta r;
-    public vta s;
-    public float t;
-    public boolean u;
-    public boolean v;
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public final ArrayList g = new ArrayList();
-    public float n = 0.0f;
-    public boolean o = false;
-    public boolean p = false;
-    public boolean q = false;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class wwa extends AnimatorListenerAdapter {
+    public final byte a;
+    public final x68 b;
+    public final sya c;
 
-    public wwa(gxa gxaVar) {
-        this.a = gxaVar;
-        gxaVar.c.addOnAttachStateChangeListener(new wc(this, (byte) 20));
+    public wwa(sya syaVar, int i, x68 x68Var) {
+        this.c = syaVar;
+        this.a = i;
+        this.b = x68Var;
     }
 
-    public final void a() {
-        this.o = false;
-        this.a.c.c();
-        swa swaVar = this.h;
-        if (swaVar != null) {
-            swaVar.a();
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        int i2;
+        int i3;
+        sya syaVar = this.c;
+        syaVar.P1();
+        cxa cxaVar = syaVar.b2;
+        int i4 = 8;
+        byte b = this.a;
+        if (b == 0) {
+            i = 0;
+        } else {
+            i = 8;
         }
-        swa swaVar2 = this.i;
-        if (swaVar2 != null) {
-            swaVar2.a();
+        cxaVar.setVisibility(i);
+        cxa cxaVar2 = syaVar.n2;
+        if (b == 1) {
+            i2 = 0;
+        } else {
+            i2 = 8;
         }
-        swa swaVar3 = this.j;
-        if (swaVar3 != null) {
-            swaVar3.a();
+        cxaVar2.setVisibility(i2);
+        cxa cxaVar3 = syaVar.w2;
+        if (b == 2) {
+            i3 = 0;
+        } else {
+            i3 = 8;
         }
-        swa swaVar4 = this.k;
-        if (swaVar4 != null) {
-            swaVar4.a();
+        cxaVar3.setVisibility(i3);
+        cxa cxaVar4 = syaVar.y2;
+        if (b == 3) {
+            i4 = 0;
         }
-        c();
-    }
-
-    public final void b() {
-        if (this.o && !this.v) {
-            this.v = true;
-            gl.d3(new qwa(this, (byte) 1));
+        cxaVar4.setVisibility(i4);
+        syaVar.C2();
+        syaVar.X2 = null;
+        x68 x68Var = this.b;
+        if (x68Var != null) {
+            x68Var.run();
         }
-    }
-
-    public final void c() {
-        if (this.o) {
-            return;
-        }
-        ArrayList arrayList = this.e;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((uwa) obj).a();
-        }
-        arrayList.clear();
-        this.f.clear();
-        this.g.clear();
     }
 }

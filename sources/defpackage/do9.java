@@ -1,87 +1,236 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
 import android.view.View;
-import j$.util.Objects;
-import java.util.LinkedHashSet;
+import android.view.ViewConfiguration;
+import android.widget.OverScroller;
 import org.telegram.tgnet.tl.TL_iv;
-public final class do9 extends sac {
-    public static final int b = 0;
+public final class do9 extends sn9 {
+    public final TL_iv.pageBlockMath Z;
+    public final Bitmap a0;
+    public final int b0;
+    public final int c0;
+    public final int d0;
+    public final int e0;
+    public final int f0;
+    public int g0;
+    public float h0;
+    public int i0;
+    public boolean j0;
+    public int k0;
+    public final Paint l0;
+    public int m0;
+    public int n0;
+    public VelocityTracker o0;
+    public OverScroller p0;
+    public final wk7 q0;
 
-    static {
-        sac.h(new sac());
+    public do9(wo9 wo9Var, Rect rect, int i, TL_iv.pageBlockMath pageblockmath) {
+        super(wo9Var, rect, i);
+        v16 v16Var;
+        this.l0 = new Paint(3);
+        this.q0 = new wk7(this, (byte) 18);
+        this.Z = pageblockmath;
+        int i2 = this.c;
+        this.d0 = i2;
+        if (!TextUtils.isEmpty(pageblockmath.source)) {
+            v16Var = v16.a(pageblockmath.source, hl.M(wo9Var.M + 4), false);
+        } else {
+            v16Var = null;
+        }
+        if (v16Var != null) {
+            this.a0 = v16Var.a;
+            this.b0 = v16Var.b;
+            this.c0 = v16Var.c;
+        }
+        int M = this.b0 + (hl.M(0.0f) << 1);
+        this.e0 = M;
+        this.f0 = Math.max(0, M - i2);
     }
 
     @Override
-    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
-        boolean z2;
-        fo9 fo9Var = (fo9) view;
-        mk0 mk0Var = (mk0) tacVar.H;
-        fk9 fk9Var = (fk9) tacVar.I;
-        ho9 ho9Var = fo9Var.w;
-        boolean z3 = true;
-        if (fo9Var.a != mk0Var) {
-            z2 = true;
-        } else {
-            z2 = false;
+    public final int J() {
+        Rect rect = this.b;
+        return rect.top + this.c0 + (hl.M(8.0f) << 1) + rect.bottom;
+    }
+
+    @Override
+    public final int K() {
+        return L();
+    }
+
+    @Override
+    public final int L() {
+        Rect rect = this.b;
+        return Math.min(this.d0, this.e0) + rect.left + rect.right;
+    }
+
+    @Override
+    public final boolean R() {
+        if (!this.j0) {
+            OverScroller overScroller = this.p0;
+            if (overScroller == null || overScroller.isFinished()) {
+                return false;
+            }
+            return true;
         }
-        fo9Var.a = mk0Var;
-        fo9Var.F = fk9Var;
-        fo9Var.E = sc6.a0;
-        fo9Var.c(mk0Var);
-        TL_iv.PageBlock pageBlock = mk0Var.b;
-        if (!(pageBlock instanceof TL_iv.pageBlockTable)) {
+        return true;
+    }
+
+    @Override
+    public final void X(Canvas canvas) {
+        int i;
+        float f;
+        Canvas canvas2;
+        int i2;
+        int i3;
+        Bitmap bitmap = this.a0;
+        if (bitmap == null) {
             return;
         }
-        plb plbVar = new plb((TL_iv.pageBlockTable) pageBlock);
-        fo9Var.G = plbVar;
-        ho9Var.setModel(plbVar);
-        LinkedHashSet linkedHashSet = fo9Var.I;
-        Objects.requireNonNull(linkedHashSet);
-        ho9Var.setSelectionProvider(new ud9(linkedHashSet, (byte) 10));
-        fo9Var.A();
-        mi9 mi9Var = fo9Var.r;
-        mk0 mk0Var2 = fo9Var.a;
-        if (mk0Var2 != null) {
-            TL_iv.PageBlock pageBlock2 = mk0Var2.b;
-            if (pageBlock2 instanceof TL_iv.pageBlockTable) {
-                TL_iv.pageBlockTable pageblocktable = (TL_iv.pageBlockTable) pageBlock2;
-                TL_iv.RichText richText = pageblocktable.title;
-                if (richText == null) {
-                    richText = new TL_iv.textEmpty();
-                    pageblocktable.title = richText;
+        wo9 wo9Var = this.a;
+        boolean D = wo9Var.D();
+        cn3 cn3Var = wo9Var.z;
+        if (D) {
+            i = xrb.Wc;
+        } else {
+            i = xrb.Vc;
+        }
+        int v0 = xrb.v0(i, wo9Var.D);
+        Paint paint = this.l0;
+        paint.setColor(v0);
+        int M = this.c0 + (hl.M(8.0f) << 1);
+        int i4 = this.f0;
+        Rect rect = this.b;
+        if (i4 > 0) {
+            f = 0.0f;
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(-wo9Var.S, 0.0f, ((wo9Var.C + wo9Var.T) - rect.left) - rect.right, M, 255, 31);
+            canvas2.save();
+            canvas2.translate(hl.M(0.0f) - this.g0, hl.M(8.0f));
+        } else {
+            f = 0.0f;
+            canvas2 = canvas;
+            canvas2.save();
+            canvas2.translate(((wo9Var.C / 2.0f) - rect.left) - (this.b0 / 2.0f), hl.M(8.0f));
+        }
+        float f2 = f;
+        canvas2.drawBitmap(bitmap, f2, f2, paint);
+        if (i4 > 0) {
+            canvas2.restore();
+            RectF rectF = hl.P;
+            float f3 = M;
+            rectF.set(-wo9Var.S, f2, hl.M(12.0f) + i2, f3);
+            cn3Var.r(canvas2, rectF, 0, 1.0f);
+            rectF.set(i3 - hl.M(12.0f), f2, ((wo9Var.C + wo9Var.T) - rect.left) - rect.right, f3);
+            cn3Var.r(canvas2, rectF, 2, 1.0f);
+        }
+        canvas2.restore();
+    }
+
+    @Override
+    public final boolean Z(MotionEvent motionEvent) {
+        VelocityTracker velocityTracker;
+        View view;
+        int i = 0;
+        int i2 = this.f0;
+        if (i2 > 0) {
+            int actionMasked = motionEvent.getActionMasked();
+            if (actionMasked == 0) {
+                if (this.k0 == 0 && (view = this.Y) != null) {
+                    ViewConfiguration viewConfiguration = ViewConfiguration.get(view.getContext());
+                    this.k0 = viewConfiguration.getScaledTouchSlop();
+                    this.m0 = viewConfiguration.getScaledMinimumFlingVelocity();
+                    this.n0 = viewConfiguration.getScaledMaximumFlingVelocity();
                 }
-                String l = uo9.l(richText);
-                SpannableStringBuilder r = uo9.r(pageblocktable.title, null, true);
-                mk0 mk0Var3 = fo9Var.a;
-                if (!mk0Var3.s) {
-                    mk0Var3.s = true;
-                    if (r.length() != 0 && (uo9.q(0, r.length(), r) & 1) == 0) {
-                        z3 = false;
+                OverScroller overScroller = this.p0;
+                if (overScroller == null && this.Y != null) {
+                    overScroller = new OverScroller(this.Y.getContext());
+                    this.p0 = overScroller;
+                }
+                if (overScroller != null && !overScroller.isFinished()) {
+                    this.p0.forceFinished(true);
+                }
+                this.h0 = motionEvent.getX();
+                this.i0 = this.g0;
+                this.j0 = false;
+                VelocityTracker velocityTracker2 = this.o0;
+                if (velocityTracker2 == null) {
+                    this.o0 = VelocityTracker.obtain();
+                } else {
+                    velocityTracker2.clear();
+                }
+                this.o0.addMovement(motionEvent);
+                return true;
+            } else if (actionMasked == 2) {
+                VelocityTracker velocityTracker3 = this.o0;
+                if (velocityTracker3 != null) {
+                    velocityTracker3.addMovement(motionEvent);
+                }
+                float x = motionEvent.getX() - this.h0;
+                if (!this.j0 && Math.abs(x) > this.k0) {
+                    this.j0 = true;
+                    b0(true);
+                }
+                if (this.j0) {
+                    int i3 = (int) (this.i0 - x);
+                    if (i3 >= 0) {
+                        i = i3;
                     }
-                    mk0Var3.r = z3;
+                    if (i <= i2) {
+                        i2 = i;
+                    }
+                    if (i2 != this.g0) {
+                        this.g0 = i2;
+                        View view2 = this.Y;
+                        if (view2 != null) {
+                            view2.invalidate();
+                            return true;
+                        }
+                    }
+                    return true;
                 }
-                mi9Var.setAutoBold(fo9Var.a.r);
-                if (z2 || !String.valueOf(mi9Var.getText()).equals(l)) {
-                    mi9Var.setTextSilently(yv3.m(r, mi9Var.getPaint().getFontMetricsInt(), false, null, 0));
-                    mi9Var.f();
+            } else if (actionMasked == 1 || actionMasked == 3) {
+                boolean z = this.j0;
+                this.j0 = false;
+                if (z) {
+                    b0(false);
+                    if (actionMasked == 1 && (velocityTracker = this.o0) != null && this.p0 != null && this.Y != null) {
+                        velocityTracker.addMovement(motionEvent);
+                        this.o0.computeCurrentVelocity(1000, this.n0);
+                        float f = -this.o0.getXVelocity();
+                        if (Math.abs(f) > this.m0) {
+                            this.p0.fling(this.g0, 0, (int) f, 0, 0, this.f0, 0, 0);
+                            this.Y.postOnAnimation(this.q0);
+                        }
+                    }
+                }
+                VelocityTracker velocityTracker4 = this.o0;
+                if (velocityTracker4 != null) {
+                    velocityTracker4.recycle();
+                    this.o0 = null;
+                }
+                if (z || actionMasked == 1) {
+                    return true;
                 }
             }
         }
-        fo9Var.updateColors();
-        fo9Var.x.requestLayout();
-    }
-
-    @Override
-    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
-        fo9 fo9Var = new fo9(context, kqbVar);
-        fo9Var.setBackground(new dj9(pqb.v0(pqb.d6, kqbVar)));
-        return fo9Var;
-    }
-
-    @Override
-    public final boolean f() {
         return false;
+    }
+
+    @Override
+    public final void m(SpannableStringBuilder spannableStringBuilder) {
+        TL_iv.pageBlockMath pageblockmath = this.Z;
+        if (pageblockmath != null && !TextUtils.isEmpty(pageblockmath.source)) {
+            spannableStringBuilder.append((CharSequence) pageblockmath.source);
+        }
     }
 }

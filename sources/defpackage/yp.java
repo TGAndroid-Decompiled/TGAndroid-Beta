@@ -6,7 +6,7 @@ import android.util.Log;
 import android.widget.ListAdapter;
 import androidx.appcompat.app.AlertController$RecycleListView;
 public final class yp implements eq, DialogInterface.OnClickListener {
-    public id a;
+    public jd a;
     public zp b;
     public CharSequence c;
     public final fq d;
@@ -17,9 +17,9 @@ public final class yp implements eq, DialogInterface.OnClickListener {
 
     @Override
     public final boolean a() {
-        id idVar = this.a;
-        if (idVar != null) {
-            return idVar.isShowing();
+        jd jdVar = this.a;
+        if (jdVar != null) {
+            return jdVar.isShowing();
         }
         return false;
     }
@@ -36,9 +36,9 @@ public final class yp implements eq, DialogInterface.OnClickListener {
 
     @Override
     public final void dismiss() {
-        id idVar = this.a;
-        if (idVar != null) {
-            idVar.dismiss();
+        jd jdVar = this.a;
+        if (jdVar != null) {
+            jdVar.dismiss();
             this.a = null;
         }
     }
@@ -79,19 +79,19 @@ public final class yp implements eq, DialogInterface.OnClickListener {
             return;
         }
         fq fqVar = this.d;
-        dd ddVar = new dd(fqVar.getPopupContext(), (byte) 0);
-        pc pcVar = (pc) ddVar.c;
+        ed edVar = new ed(fqVar.getPopupContext(), (byte) 0);
+        qc qcVar = (qc) edVar.c;
         CharSequence charSequence = this.c;
         if (charSequence != null) {
-            pcVar.d = charSequence;
+            qcVar.d = charSequence;
         }
         zp zpVar = this.b;
         int selectedItemPosition = fqVar.getSelectedItemPosition();
-        pcVar.i = zpVar;
-        pcVar.j = this;
-        pcVar.m = selectedItemPosition;
-        pcVar.l = true;
-        id a0 = ddVar.a0();
+        qcVar.i = zpVar;
+        qcVar.j = this;
+        qcVar.m = selectedItemPosition;
+        qcVar.l = true;
+        jd a0 = edVar.a0();
         this.a = a0;
         AlertController$RecycleListView alertController$RecycleListView = a0.f.e;
         wp.d(alertController$RecycleListView, i);

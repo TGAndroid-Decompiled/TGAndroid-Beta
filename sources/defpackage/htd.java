@@ -1,17 +1,18 @@
 package defpackage;
-public final class htd implements us7 {
-    public static final htd a = new Object();
 
-    static {
-        mqb.y(mqb.o(yfd.class, new red(1)));
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class htd extends jn5 {
+    public final Boolean b;
+    public final TaskCompletionSource c;
+
+    public htd(Boolean bool, TaskCompletionSource taskCompletionSource) {
+        this.b = bool;
+        this.c = taskCompletionSource;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void T(Status status) {
+        n4f.a(status, this.b, this.c);
     }
 }

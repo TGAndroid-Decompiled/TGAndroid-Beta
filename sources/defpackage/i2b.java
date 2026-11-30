@@ -1,22 +1,22 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.ui.ProfileActivity;
-public final class i2b extends ProfileActivity {
-    public final boolean b7;
-    public final s2b c7;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class i2b extends ClickableSpan {
+    public final l1b a;
 
-    public i2b(s2b s2bVar, Bundle bundle, boolean z) {
-        super(bundle, null);
-        this.c7 = s2bVar;
-        this.b7 = z;
+    public i2b(l1b l1bVar) {
+        this.a = l1bVar;
     }
 
     @Override
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (!this.b7) {
-            this.c7.show();
-        }
+    public final void onClick(View view) {
+        this.a.run();
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

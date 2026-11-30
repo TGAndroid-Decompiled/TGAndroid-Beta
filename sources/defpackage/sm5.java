@@ -1,4 +1,40 @@
 package defpackage;
+
+import org.telegram.tgnet.TLRPC;
 public interface sm5 {
-    boolean d(int i, int i2, int i3, int i4, int i5);
+    boolean a();
+
+    void b(boolean z, boolean z2);
+
+    void c(TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
+
+    float getAlpha();
+
+    float getCheckBoxTranslation();
+
+    float getDeltaBottom();
+
+    int getHeight();
+
+    int getMeasuredHeight();
+
+    a77 getMessageObject();
+
+    float getPivotX();
+
+    float getScaleX();
+
+    float getScaleY();
+
+    float getSlidingOffsetX();
+
+    float getX();
+
+    float getY();
+
+    boolean j();
+
+    boolean m();
+
+    boolean n();
 }

@@ -1,6 +1,6 @@
 package defpackage;
-public abstract class faf {
-    public static int a(int i) {
-        return (i >>> 1) ^ (-(i & 1));
+public final class faf extends IllegalArgumentException {
+    public faf(int r3, int r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.faf.<init>(int, int):void");
     }
 }

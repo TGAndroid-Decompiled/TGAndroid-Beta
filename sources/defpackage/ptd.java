@@ -1,11 +1,17 @@
 package defpackage;
+public final class ptd implements cu7 {
+    public static final ptd a = new Object();
 
-import com.google.android.gms.common.api.Status;
-public abstract class ptd {
-    public static zn a(Status status) {
-        if (status.c != null) {
-            return new zn(status);
+    static {
+        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
-        return new zn(status);
+        throw new ClassCastException();
     }
 }

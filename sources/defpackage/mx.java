@@ -1,4 +1,4 @@
 package defpackage;
 public interface mx {
-    a96 apply(Object obj);
+    da6 apply(Object obj);
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public interface nr4 {
+public final class nr4 extends mr4 {
 }

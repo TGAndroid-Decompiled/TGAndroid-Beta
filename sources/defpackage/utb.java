@@ -1,10 +1,19 @@
 package defpackage;
-public final class utb {
-    public final Object[] a;
-    public final rx2[] b;
 
-    public utb(int i, vx2 vx2Var) {
-        this.a = new Object[i];
-        this.b = new rx2[i];
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class utb extends AnimatorListenerAdapter {
+    public final nub a;
+
+    public utb(nub nubVar) {
+        this.a = nubVar;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        nub nubVar = this.a;
+        if (nubVar.Y0 == null) {
+            nubVar.L0[0].setVisibility(4);
+        }
     }
 }

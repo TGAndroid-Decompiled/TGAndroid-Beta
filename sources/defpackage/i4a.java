@@ -1,15 +1,21 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.view.View;
-public final class i4a implements View.OnLayoutChangeListener {
-    public final m4a a;
-
-    public i4a(m4a m4aVar) {
-        this.a = m4aVar;
-    }
+import android.widget.FrameLayout;
+public final class i4a extends FrameLayout {
+    public FrameLayout a;
+    public si b;
+    public zn8 c;
+    public String d;
+    public ValueAnimator e;
+    public float f;
+    public Boolean h;
+    public ValueAnimator n;
 
     @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        this.a.b1();
+    public final void onMeasure(int i, int i2) {
+        setPadding(hl.M(5.0f), hl.M(8.0f), hl.M(5.0f), hl.M(8.0f));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + hl.M(44.0f), 1073741824));
     }
 }

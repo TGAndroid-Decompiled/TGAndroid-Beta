@@ -1,5 +1,5 @@
 package defpackage;
-public final class vx implements ty8 {
+public final class vx implements c09 {
     public final byte a;
 
     public vx(int i) {
@@ -8,15 +8,15 @@ public final class vx implements ty8 {
 
     @Override
     public final Class annotationType() {
-        return ty8.class;
+        return c09.class;
     }
 
     @Override
     public final boolean equals(Object obj) {
         if (this != obj) {
-            if (obj instanceof ty8) {
-                ty8 ty8Var = (ty8) obj;
-                if (this.a == ty8Var.tag() && sy8.a.equals(ty8Var.intEncoding())) {
+            if (obj instanceof c09) {
+                c09 c09Var = (c09) obj;
+                if (this.a == c09Var.tag() && b09.a.equals(c09Var.intEncoding())) {
                     return true;
                 }
                 return false;
@@ -28,12 +28,12 @@ public final class vx implements ty8 {
 
     @Override
     public final int hashCode() {
-        return (this.a ^ 14552422) + (sy8.a.hashCode() ^ 2041407134);
+        return (this.a ^ 14552422) + (b09.a.hashCode() ^ 2041407134);
     }
 
     @Override
-    public final sy8 intEncoding() {
-        return sy8.a;
+    public final b09 intEncoding() {
+        return b09.a;
     }
 
     @Override
@@ -43,6 +43,6 @@ public final class vx implements ty8 {
 
     @Override
     public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + sy8.a + ')';
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + b09.a + ')';
     }
 }

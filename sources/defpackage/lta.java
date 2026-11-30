@@ -1,9 +1,4 @@
 package defpackage;
-
-import android.view.View;
-public final class lta extends ic3 {
-    @Override
-    public final float A(View view) {
-        return 0.3f;
-    }
+public interface lta {
+    void e(hta htaVar, float f, float f2);
 }

@@ -1,142 +1,153 @@
 package defpackage;
 
-import android.media.session.MediaSession;
-import android.os.Bundle;
+import android.app.PendingIntent;
+import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.ArrayList;
-public final class gt2 {
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public static final String p;
-    public static final String q;
-    public static final String r;
-    public static final String s;
-    public static final String t;
-    public static final String u;
-    public static final String v;
-    public static final String w;
-    public static final String x;
-    public static final String y;
-    public final w07 a;
-    public final vba b;
-    public final bi8 c;
-    public final bi8 d;
-    public final Bundle e;
-    public final Bundle f;
-    public final mi8 g;
-    public final op5 h;
-    public final op5 i;
-    public final MediaSession.Token j;
-    public final rb9 k;
+import java.util.Arrays;
+public final class gt2 extends c4 {
+    public final int a;
+    public final int b;
+    public final PendingIntent c;
+    public final String d;
+    public final Integer e;
+    public static final gt2 f = new gt2(0, null, null);
+    public static final Parcelable.Creator<gt2> CREATOR = new bed((byte) 2);
 
-    static {
-        String str = xec.a;
-        l = "0";
-        m = "1";
-        n = "2";
-        o = "9";
-        p = "e";
-        q = "d";
-        r = "3";
-        s = "4";
-        t = "5";
-        u = "6";
-        v = "b";
-        w = "7";
-        x = "8";
-        y = "c";
+    public gt2(int i, int i2, PendingIntent pendingIntent, String str, Integer num) {
+        this.a = i;
+        this.b = i2;
+        this.c = pendingIntent;
+        this.d = str;
+        this.e = num;
     }
 
-    public gt2(w07 w07Var, op5 op5Var, op5 op5Var2, rb9 rb9Var, vba vbaVar, bi8 bi8Var, bi8 bi8Var2, Bundle bundle, Bundle bundle2, mi8 mi8Var, MediaSession.Token token) {
-        this.a = w07Var;
-        this.h = op5Var;
-        this.i = op5Var2;
-        this.k = rb9Var;
-        this.b = vbaVar;
-        this.c = bi8Var;
-        this.d = bi8Var2;
-        this.e = bundle;
-        this.f = bundle2;
-        this.g = mi8Var;
-        this.j = token;
+    public static String d(int i) {
+        if (i != 99) {
+            if (i != 1500) {
+                switch (i) {
+                    case -1:
+                        return "UNKNOWN";
+                    case 0:
+                        return "SUCCESS";
+                    case 1:
+                        return "SERVICE_MISSING";
+                    case 2:
+                        return "SERVICE_VERSION_UPDATE_REQUIRED";
+                    case 3:
+                        return "SERVICE_DISABLED";
+                    case 4:
+                        return "SIGN_IN_REQUIRED";
+                    case 5:
+                        return "INVALID_ACCOUNT";
+                    case 6:
+                        return "RESOLUTION_REQUIRED";
+                    case 7:
+                        return "NETWORK_ERROR";
+                    case 8:
+                        return "INTERNAL_ERROR";
+                    case 9:
+                        return "SERVICE_INVALID";
+                    case 10:
+                        return "DEVELOPER_ERROR";
+                    case 11:
+                        return "LICENSE_CHECK_FAILED";
+                    default:
+                        switch (i) {
+                            case 13:
+                                return "CANCELED";
+                            case 14:
+                                return "TIMEOUT";
+                            case 15:
+                                return "INTERRUPTED";
+                            case 16:
+                                return "API_UNAVAILABLE";
+                            case 17:
+                                return "SIGN_IN_FAILED";
+                            case 18:
+                                return "SERVICE_UPDATING";
+                            case 19:
+                                return "SERVICE_MISSING_PERMISSION";
+                            case 20:
+                                return "RESTRICTED_PROFILE";
+                            case 21:
+                                return "API_VERSION_UPDATE_REQUIRED";
+                            case 22:
+                                return "RESOLUTION_ACTIVITY_NOT_FOUND";
+                            case 23:
+                                return "API_DISABLED";
+                            case 24:
+                                return "API_DISABLED_FOR_CONNECTION";
+                            case 25:
+                                return "API_INSTALL_REQUIRED";
+                            default:
+                                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
+                                sb.append("UNKNOWN_ERROR_CODE(");
+                                sb.append(i);
+                                sb.append(")");
+                                return sb.toString();
+                        }
+                }
+            }
+            return "DRIVE_EXTERNAL_STORAGE_REQUIRED";
+        }
+        return "UNFINISHED";
     }
 
-    public final Bundle a(int i) {
-        Bundle bundle = new Bundle();
-        bundle.putInt(l, 1011001300);
-        bundle.putBinder(m, this.a);
-        bundle.putParcelable(n, null);
-        op5 op5Var = this.h;
-        boolean isEmpty = op5Var.isEmpty();
-        String str = o;
-        if (!isEmpty) {
-            ArrayList<? extends Parcelable> arrayList = new ArrayList<>(op5Var.size());
-            int size = op5Var.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = op5Var.get(i2);
-                i2++;
-                arrayList.add(((kn2) obj).j(i));
-            }
-            bundle.putParcelableArrayList(str, arrayList);
+    public final boolean b() {
+        if (this.b != 0 && this.c != null) {
+            return true;
         }
-        op5 op5Var2 = this.i;
-        if (!op5Var2.isEmpty()) {
-            if (i >= 7) {
-                ArrayList<? extends Parcelable> arrayList2 = new ArrayList<>(op5Var2.size());
-                int size2 = op5Var2.size();
-                int i3 = 0;
-                while (i3 < size2) {
-                    Object obj2 = op5Var2.get(i3);
-                    i3++;
-                    arrayList2.add(((kn2) obj2).j(i));
-                }
-                bundle.putParcelableArrayList(p, arrayList2);
-            } else {
-                rb9 f = kn2.f(op5Var2);
-                ArrayList<? extends Parcelable> arrayList3 = new ArrayList<>(f.d);
-                mp5 listIterator = f.listIterator(0);
-                while (listIterator.hasNext()) {
-                    arrayList3.add(((kn2) listIterator.next()).j(i));
-                }
-                bundle.putParcelableArrayList(str, arrayList3);
-            }
+        return false;
+    }
+
+    public final boolean c() {
+        if (this.b == 0) {
+            return true;
         }
-        rb9 rb9Var = this.k;
-        if (!rb9Var.isEmpty()) {
-            ArrayList<? extends Parcelable> arrayList4 = new ArrayList<>(rb9Var.d);
-            mp5 listIterator2 = rb9Var.listIterator(0);
-            while (listIterator2.hasNext()) {
-                arrayList4.add(((kn2) listIterator2.next()).j(i));
-            }
-            bundle.putParcelableArrayList(q, arrayList4);
+        return false;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        vba vbaVar = this.b;
-        vbaVar.getClass();
-        Bundle bundle2 = new Bundle();
-        ArrayList<? extends Parcelable> arrayList5 = new ArrayList<>();
-        mcc n2 = vbaVar.a.n();
-        while (n2.hasNext()) {
-            arrayList5.add(((uba) n2.next()).a());
+        if (!(obj instanceof gt2)) {
+            return false;
         }
-        bundle2.putParcelableArrayList(vba.c, arrayList5);
-        bundle.putBundle(r, bundle2);
-        String str2 = s;
-        bi8 bi8Var = this.c;
-        bundle.putBundle(str2, bi8Var.b());
-        String str3 = t;
-        bi8 bi8Var2 = this.d;
-        bundle.putBundle(str3, bi8Var2.b());
-        bundle.putBundle(u, this.e);
-        bundle.putBundle(v, this.f);
-        bundle.putBundle(w, this.g.e(lwe.a(bi8Var, bi8Var2), false, false).f(i));
-        bundle.putInt(x, 10);
-        MediaSession.Token token = this.j;
-        if (token != null) {
-            bundle.putParcelable(y, token);
+        gt2 gt2Var = (gt2) obj;
+        if (this.b == gt2Var.b && nze.a(this.c, gt2Var.c) && nze.a(this.d, gt2Var.d) && nze.a(this.e, gt2Var.e)) {
+            return true;
         }
-        return bundle;
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), this.c, this.d, this.e});
+    }
+
+    public final String toString() {
+        wn4 wn4Var = new wn4(this);
+        wn4Var.a(d(this.b), "statusCode");
+        wn4Var.a(this.c, "resolution");
+        wn4Var.a(this.d, "message");
+        wn4Var.a(this.e, "clientMethodKey");
+        return wn4Var.toString();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        u2f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        u2f.k(parcel, 3, this.c, i);
+        u2f.l(parcel, 4, this.d);
+        u2f.i(parcel, 5, this.e);
+        u2f.s(parcel, r);
+    }
+
+    public gt2(int i, PendingIntent pendingIntent, String str) {
+        this(1, i, pendingIntent, str, null);
     }
 }

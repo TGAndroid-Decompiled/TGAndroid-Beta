@@ -2,23 +2,23 @@ package defpackage;
 public final class p90 {
     public final Integer a;
     public final Object b;
-    public final uo8 c;
+    public final cq8 c;
     public final ja0 d;
 
-    public p90(Integer num, Object obj, uo8 uo8Var, ja0 ja0Var) {
+    public p90(Integer num, Object obj, cq8 cq8Var, ja0 ja0Var) {
         this.a = num;
         if (obj != null) {
             this.b = obj;
-            this.c = uo8Var;
+            this.c = cq8Var;
             this.d = ja0Var;
             return;
         }
-        m6d.h("Null payload");
+        p4d.j("Null payload");
         throw null;
     }
 
     public static p90 a(Object obj) {
-        return new p90(null, obj, uo8.a, null);
+        return new p90(null, obj, cq8.a, null);
     }
 
     public final boolean equals(Object obj) {

@@ -1,27 +1,63 @@
 package defpackage;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class bg2 implements jd5 {
-    public final pd5 a;
-    public final kg2 b;
+public final class bg2 implements eg2 {
+    public final lg2 a;
 
-    public bg2(kg2 kg2Var, pd5 pd5Var) {
-        this.b = kg2Var;
-        this.a = pd5Var;
+    public bg2(lg2 lg2Var) {
+        this.a = lg2Var;
     }
 
     @Override
-    public final void d(TLRPC.User user) {
-        this.b.w0(user.id, null, null, null, "", true, 0, false);
+    public final void a(TLRPC.User user) {
+        this.a.v0(user);
     }
 
     @Override
-    public final void f(int i, ArrayList arrayList) {
-        if (this.a.getParentActivity() == null) {
-            return;
+    public final void b(long j) {
+        lg2 lg2Var = this.a;
+        ef7 messagesController = lg2Var.getMessagesController();
+        ArrayList arrayList = lg2Var.F;
+        ik6 ik6Var = lg2Var.K;
+        TLRPC.User X1 = messagesController.X1(Long.valueOf(j));
+        if (X1 != null) {
+            hl.e3(new ma2(this, X1, (byte) 16), 200L);
         }
-        kg2 kg2Var = this.b;
-        kg2Var.getMessagesController().l(kg2Var.n, kg2Var, arrayList, i, new gw(this, (byte) 6), new y42((byte) 1), null);
+        if (ik6Var.f(j) == null) {
+            fg2 z0 = lg2Var.z0();
+            TLRPC.TL_channelParticipantAdmin tL_channelParticipantAdmin = new TLRPC.TL_channelParticipantAdmin();
+            TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+            tL_channelParticipantAdmin.peer = tL_peerUser;
+            tL_peerUser.user_id = X1.id;
+            tL_channelParticipantAdmin.date = lg2Var.getConnectionsManager().getCurrentTime();
+            tL_channelParticipantAdmin.promoted_by = wec.h(lg2Var.getAccountInstance().a).n;
+            arrayList.add(tL_channelParticipantAdmin);
+            ik6Var.k(X1.id, tL_channelParticipantAdmin);
+            Collections.sort(arrayList, new ta((byte) 26));
+            lg2Var.C0(z0);
+        }
+    }
+
+    @Override
+    public final void c(long j, TLObject tLObject) {
+        if (tLObject != null) {
+            lg2 lg2Var = this.a;
+            ik6 ik6Var = lg2Var.K;
+            ArrayList arrayList = lg2Var.F;
+            if (ik6Var.f(j) == null) {
+                fg2 z0 = lg2Var.z0();
+                arrayList.add(tLObject);
+                lg2Var.K.k(j, tLObject);
+                Collections.sort(arrayList, new ta((byte) 26));
+                lg2Var.C0(z0);
+            }
+        }
+    }
+
+    @Override
+    public final void d(long j) {
     }
 }

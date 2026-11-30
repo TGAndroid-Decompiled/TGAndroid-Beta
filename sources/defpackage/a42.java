@@ -6,41 +6,41 @@ import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import org.telegram.ui.ActionBar.e;
 public final class a42 extends k12 {
-    public final x24 n;
-    public final l99 r;
-    public final a66 s;
+    public final a34 n;
+    public final ra9 r;
+    public final e76 s;
     public final HorizontalScrollView w;
     public final boolean x;
 
-    public a42(s12 s12Var, Context context, kqb kqbVar, boolean z) {
-        super(s12Var, kqbVar, context);
+    public a42(s12 s12Var, Context context, trb trbVar, boolean z) {
+        super(s12Var, trbVar, context);
         this.x = z;
         this.f = true;
         e eVar = s12Var.Z1;
         boolean z2 = !z ? 1 : 0;
-        x24 x24Var = new x24(eVar, z2, z, false, getContext(), true, null, null, false, kqbVar, false, true);
-        this.n = x24Var;
-        x24Var.x0 = false;
-        x24Var.H(z2, z, false, false);
-        x24Var.o2 = true;
-        n04 n04Var = x24Var.y;
-        if (n04Var != null) {
-            n04Var.setVisibility(8);
+        a34 a34Var = new a34(eVar, z2, z, false, getContext(), true, null, null, false, trbVar, false, true);
+        this.n = a34Var;
+        a34Var.x0 = false;
+        a34Var.H(z2, z, false, false);
+        a34Var.o2 = true;
+        q04 q04Var = a34Var.y;
+        if (q04Var != null) {
+            q04Var.setVisibility(8);
         }
-        x24Var.p2 = true;
-        ImageView imageView = x24Var.E;
+        a34Var.p2 = true;
+        ImageView imageView = a34Var.E;
         if (imageView != null) {
             imageView.setVisibility(8);
         }
-        x24Var.S2 = true;
-        addView(x24Var, que.c(-1.0f, -1));
-        HorizontalScrollView x = x24Var.x(z2 ? 1 : 0);
-        this.w = x;
-        l99 w = x24Var.w(z2 ? 1 : 0);
-        this.r = w;
-        w.j(new y(this, (byte) 20));
-        this.s = (a66) w.getLayoutManager();
-        x.setTranslationY(Math.max(0, getCurrentItemTop()));
+        a34Var.S2 = true;
+        addView(a34Var, rwe.c(-1.0f, -1));
+        HorizontalScrollView w = a34Var.w(z2 ? 1 : 0);
+        this.w = w;
+        ra9 v = a34Var.v(z2 ? 1 : 0);
+        this.r = v;
+        v.j(new y(this, (byte) 20));
+        this.s = (e76) v.getLayoutManager();
+        w.setTranslationY(Math.max(0, getCurrentItemTop()));
     }
 
     @Override
@@ -62,7 +62,7 @@ public final class a42 extends k12 {
         } else {
             i = 2131745378;
         }
-        x10Var.setTitle(sc6.M0(i, null));
+        x10Var.setTitle(xd6.M0(i, null));
         this.s.g1(0, 0);
     }
 
@@ -73,25 +73,25 @@ public final class a42 extends k12 {
 
     @Override
     public int getCurrentItemTop() {
-        l99 l99Var = this.r;
-        if (l99Var.getChildCount() <= 0) {
-            l99Var.setTopGlowOffset(l99Var.getPaddingTop());
+        ra9 ra9Var = this.r;
+        if (ra9Var.getChildCount() <= 0) {
+            ra9Var.setTopGlowOffset(ra9Var.getPaddingTop());
             return Integer.MAX_VALUE;
         }
-        View childAt = l99Var.getChildAt(0);
-        v89 v89Var = (v89) l99Var.H(childAt);
-        int top = childAt.getTop() - gl.M(36.0f);
-        int M = gl.M(7.0f);
-        if (top < gl.M(7.0f) || v89Var == null || v89Var.b() != 0) {
+        View childAt = ra9Var.getChildAt(0);
+        ba9 ba9Var = (ba9) ra9Var.H(childAt);
+        int top = childAt.getTop() - hl.M(36.0f);
+        int M = hl.M(7.0f);
+        if (top < hl.M(7.0f) || ba9Var == null || ba9Var.b() != 0) {
             top = M;
         }
-        l99Var.setTopGlowOffset(top);
+        ra9Var.setTopGlowOffset(top);
         return top;
     }
 
     @Override
     public int getFirstOffset() {
-        return gl.M(56.0f) + getListTopPadding();
+        return hl.M(56.0f) + getListTopPadding();
     }
 
     @Override
@@ -110,8 +110,8 @@ public final class a42 extends k12 {
         this.w.setTranslationY(Math.max(0, getCurrentItemTop()));
     }
 
-    public void setDelegate(y14 y14Var) {
-        this.n.setDelegate(y14Var);
+    public void setDelegate(b24 b24Var) {
+        this.n.setDelegate(b24Var);
     }
 
     @Override

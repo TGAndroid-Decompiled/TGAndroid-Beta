@@ -7,7 +7,7 @@ import j$.util.DesugarCollections;
 import java.util.ArrayList;
 import java.util.Arrays;
 public final class wr extends c4 {
-    public static final Parcelable.Creator<wr> CREATOR = new wnd((byte) 27);
+    public static final Parcelable.Creator<wr> CREATOR = new opd((byte) 27);
     public final String a;
     public final String b;
     public final ArrayList c;
@@ -57,28 +57,28 @@ public final class wr extends c4 {
             size = arrayList.size();
         }
         String valueOf = String.valueOf(this.e);
-        StringBuilder l = mqb.l("applicationId: ", this.a, ", name: ", this.b, ", namespaces.count: ");
-        l.append(size);
-        l.append(", senderAppIdentifier: ");
-        l.append(this.d);
-        l.append(", senderAppLaunchUrl: ");
-        uv6.u(l, valueOf, ", iconUrl: ", this.f, ", type: ");
-        l.append(this.h);
-        return l.toString();
+        StringBuilder m = irb.m("applicationId: ", this.a, ", name: ", this.b, ", namespaces.count: ");
+        m.append(size);
+        m.append(", senderAppIdentifier: ");
+        m.append(this.d);
+        m.append(", senderAppLaunchUrl: ");
+        uv6.v(m, valueOf, ", iconUrl: ", this.f, ", type: ");
+        m.append(this.h);
+        return m.toString();
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.l(parcel, 2, this.a);
-        a1f.l(parcel, 3, this.b);
-        a1f.n(parcel, 5, DesugarCollections.unmodifiableList(this.c));
-        a1f.l(parcel, 6, this.d);
-        a1f.k(parcel, 7, this.e, i);
-        a1f.l(parcel, 8, this.f);
-        a1f.l(parcel, 9, this.h);
-        a1f.a(parcel, 10, this.n);
-        a1f.a(parcel, 11, this.r);
-        a1f.s(parcel, r);
+        int r = u2f.r(parcel, 20293);
+        u2f.l(parcel, 2, this.a);
+        u2f.l(parcel, 3, this.b);
+        u2f.n(parcel, 5, DesugarCollections.unmodifiableList(this.c));
+        u2f.l(parcel, 6, this.d);
+        u2f.k(parcel, 7, this.e, i);
+        u2f.l(parcel, 8, this.f);
+        u2f.l(parcel, 9, this.h);
+        u2f.a(parcel, 10, this.n);
+        u2f.a(parcel, 11, this.r);
+        u2f.s(parcel, r);
     }
 }

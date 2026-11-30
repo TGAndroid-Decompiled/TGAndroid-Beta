@@ -1,34 +1,65 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-public final class y82 extends gm {
-    public final Bitmap a;
+import android.app.Activity;
+import android.text.SpannableString;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class y82 extends f5a {
+    public boolean f2;
+    public final a92 g2;
 
-    public y82(z82 z82Var) {
-        super(-1L, (Paint.FontMetricsInt) null);
-        Bitmap createBitmap = Bitmap.createBitmap(gl.M(24.0f), gl.M(24.0f), Bitmap.Config.ARGB_8888);
-        this.a = createBitmap;
-        Drawable mutate = z82Var.getParentActivity().getResources().getDrawable(2131232778).mutate();
-        mutate.setBounds(0, 0, gl.M(24.0f), gl.M(24.0f));
-        mutate.draw(new Canvas(createBitmap));
+    public y82(a92 a92Var, a92 a92Var2, Activity activity, trb trbVar, int i) {
+        super(a92Var2, activity, false, null, 6, false, trbVar, 16, i);
+        this.g2 = a92Var;
+        this.f2 = true;
+        setDrawBackground(false);
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-        canvas.save();
-        canvas.translate(f, ((i3 + i5) / 2.0f) - gl.M(12.0f));
-        float f2 = this.extraScale;
-        canvas.scale(f2, f2, f + gl.M(12.0f), gl.M(12.0f));
-        canvas.drawBitmap(this.a, 0.0f, 0.0f, (Paint) null);
-        canvas.restore();
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        a92 a92Var = this.g2;
+        int i = a92Var.O;
+        ArrayList arrayList = a92Var.J;
+        LinkedHashMap linkedHashMap = a92Var.I;
+        if (linkedHashMap.containsKey(l)) {
+            arrayList.remove(l);
+            hm hmVar = (hm) linkedHashMap.remove(l);
+            hmVar.setRemoved(new gy1(this, hmVar, (byte) 24));
+            a92Var.b0(hmVar);
+            a92Var.b.x(l, true);
+            a92Var.d0(false);
+        } else if (linkedHashMap.size() - (linkedHashMap.containsKey(-1L) ? 1 : 0) >= i) {
+            e31.b0(a92Var).t(xd6.G(i, "ReactionMaxCountError", new Object[0]), null).j();
+        } else {
+            try {
+                int editTextSelectionEnd = a92Var.h.getEditTextSelectionEnd();
+                SpannableString spannableString = new SpannableString("b");
+                hm e = n89.e(document, l, a92Var.h.getFontMetricsInt());
+                e.cacheType = wl.f();
+                e.setAdded();
+                arrayList.add(xxe.b(editTextSelectionEnd, 0, arrayList.size()), l);
+                linkedHashMap.put(l, e);
+                spannableString.setSpan(e, 0, spannableString.length(), 33);
+                a92Var.h.getText().insert(editTextSelectionEnd, spannableString);
+                a92Var.h.setSelection(editTextSelectionEnd + spannableString.length());
+                a92Var.b.x(l, true);
+                a92Var.d0(true);
+                a92Var.b0(e);
+            } catch (Exception e2) {
+                ed4.g(e2, true);
+            }
+        }
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return gl.M(5.0f) + super.getSize(paint, charSequence, i, i2, fontMetricsInt);
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.f2) {
+            this.f2 = false;
+            this.g2.b.r(null);
+        }
     }
 }

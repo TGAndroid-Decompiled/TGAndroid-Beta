@@ -1,127 +1,69 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class rcc extends tcc {
-    public final byte b;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class rcc implements Runnable {
+    public final byte a;
+    public final scc b;
+    public final TLObject c;
+    public final j61 d;
+    public final TLRPC.TL_error e;
 
-    public rcc(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    public rcc(scc sccVar, TLObject tLObject, j61 j61Var, TLRPC.TL_error tL_error) {
+        this.a = (byte) 1;
+        this.b = sccVar;
+        this.c = tLObject;
+        this.d = j61Var;
+        this.e = tL_error;
     }
 
     @Override
-    public final boolean a(long j, Object obj) {
-        switch (this.b) {
+    public final void run() {
+        byte b = this.a;
+        boolean z = true;
+        TLRPC.TL_error tL_error = this.e;
+        TLObject tLObject = this.c;
+        j61 j61Var = this.d;
+        scc sccVar = this.b;
+        switch (b) {
             case 0:
-                if (ucc.g) {
-                    return ucc.e(j, obj);
+                tcc tccVar = sccVar.i;
+                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
+                    tccVar.getClass();
+                    z = false;
                 }
-                if (((byte) ((ucc.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
-                    return true;
+                j61Var.a(Boolean.valueOf(z));
+                tccVar.getClass();
+                return;
+            case 1:
+                tcc tccVar2 = sccVar.i;
+                boolean z2 = tLObject instanceof TLRPC.Updates;
+                if (z2) {
+                    ef7.s1(tccVar2.a).Y3((TLRPC.Updates) tLObject, false);
                 }
-                return false;
-            default:
-                if (ucc.g) {
-                    return ucc.e(j, obj);
+                z31.a(tccVar2.a).b();
+                if (!z2 || tL_error != null) {
+                    z = false;
                 }
-                if (((byte) ((ucc.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
-                    return true;
-                }
-                return false;
-        }
-    }
-
-    @Override
-    public final double b(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-        }
-    }
-
-    @Override
-    public final float c(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-        }
-    }
-
-    @Override
-    public final void d(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (ucc.g) {
-                    ucc.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    ucc.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (ucc.g) {
-                    ucc.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    ucc.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void e(long j, Object obj, byte b) {
-        switch (this.b) {
-            case 0:
-                if (ucc.g) {
-                    ucc.k(j, obj, b);
-                    return;
-                } else {
-                    ucc.l(j, obj, b);
-                    return;
-                }
-            default:
-                if (ucc.g) {
-                    ucc.k(j, obj, b);
-                    return;
-                } else {
-                    ucc.l(j, obj, b);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void f(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                j61Var.a(Boolean.valueOf(z));
                 return;
             default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                tcc tccVar3 = sccVar.i;
+                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
+                    tccVar3.getClass();
+                    z = false;
+                }
+                j61Var.a(Boolean.valueOf(z));
+                tccVar3.getClass();
                 return;
         }
     }
 
-    @Override
-    public final void g(Object obj, long j, float f) {
-        switch (this.b) {
-            case 0:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-        }
-    }
-
-    @Override
-    public final boolean i() {
-        byte b = this.b;
-        return false;
+    public rcc(scc sccVar, j61 j61Var, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = sccVar;
+        this.d = j61Var;
+        this.c = tLObject;
+        this.e = tL_error;
     }
 }

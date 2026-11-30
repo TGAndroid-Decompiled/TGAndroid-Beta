@@ -1,19 +1,21 @@
 package defpackage;
-public final class hc9 extends jx2 {
-    public hl7 a;
-    public Object b;
-    public final ic9 c;
-    public int d;
+public abstract class hc9 {
+    public static final ic9 a;
 
-    public hc9(ic9 ic9Var, jx2 jx2Var) {
-        super(jx2Var);
-        this.c = ic9Var;
+    static {
+        ?? r0 = 0;
+        try {
+            r0 = (ic9) Class.forName("kotlin.reflect.jvm.internal.ReflectionFactoryImpl").newInstance();
+        } catch (ClassCastException | ClassNotFoundException | IllegalAccessException | InstantiationException unused) {
+        }
+        if (r0 == 0) {
+            r0 = new Object();
+        }
+        a = r0;
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= Integer.MIN_VALUE;
-        return this.c.a(this);
+    public static ti2 a(Class cls) {
+        a.getClass();
+        return new ti2(cls);
     }
 }

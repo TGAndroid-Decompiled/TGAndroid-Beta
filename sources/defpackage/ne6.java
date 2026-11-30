@@ -1,65 +1,49 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class ne6 extends FrameLayout implements hqb {
-    public final kqb a;
-    public final FrameLayout b;
-    public int c;
-    public boolean d;
+import org.telegram.messenger.a;
+public final class ne6 implements Runnable {
+    public final byte a;
+    public final df6 b;
+    public final am5 c;
 
-    public ne6(Context context, kqb kqbVar) {
-        super(context);
-        this.a = kqbVar;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        frameLayout.setBackground(gqb.e(pqb.v0(pqb.Fi, kqbVar), 8.0f));
-        addView(frameLayout, que.d(-1, 48.0f, 51, 16.0f, 10.0f, 16.0f, 0.0f));
-        qoa qoaVar = new qoa(context);
-        qoaVar.setPadding(gl.M(34.0f), 0, gl.M(34.0f), 0);
-        qoaVar.setGravity(17);
-        qoaVar.setDrawablePadding(gl.M(8.0f));
-        nrb.W(qoaVar, pqb.Ji, kqbVar);
-        qoaVar.setTextSize(14);
-        qoaVar.l(sc6.M0(2131751393, null), false);
-        qoaVar.setLeftDrawable(2131231109);
-        qoaVar.setTypeface(gl.o());
-        frameLayout.addView(qoaVar, que.c(-1.0f, -1));
-        frameLayout.setOutlineProvider(pkc.b);
-        frameLayout.setClipToOutline(true);
-        g1f.b(frameLayout, 0.02f, 1.2f);
+    public ne6(df6 df6Var, am5 am5Var, byte b) {
+        this.a = b;
+        this.b = df6Var;
+        this.c = am5Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(73.0f), 1073741824));
-    }
-
-    public void setOnButtonClick(View.OnClickListener onClickListener) {
-        this.b.setOnClickListener(onClickListener);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            int v0 = pqb.v0(pqb.Fi, this.a);
-            FrameLayout frameLayout = this.b;
-            if (frameLayout != null && (v0 != this.c || this.d != pqb.I.o())) {
-                this.d = pqb.I.o();
-                this.c = v0;
-                pqb.F1(frameLayout.getBackground(), v0, false);
-                pqb.F1(frameLayout.getBackground(), gqb.b(v0), true);
-                frameLayout.invalidate();
-            }
-            invalidate();
-        } catch (Exception e) {
-            yc4.g(e, true);
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                df6 df6Var = this.b;
+                am5 am5Var = this.c;
+                if (df6Var.H != null && df6Var.getParentActivity() != null) {
+                    try {
+                        ((km2) am5Var).w();
+                        ((o8f) a.j()).initializeMaps(a.b);
+                        ((km2) df6Var.H).n(new gw(df6Var, (byte) 9));
+                        df6Var.x0 = true;
+                        if (df6Var.y0) {
+                            ((km2) df6Var.H).A();
+                            return;
+                        }
+                        return;
+                    } catch (Exception e) {
+                        ed4.g(e, true);
+                        return;
+                    }
+                }
+                return;
+            default:
+                df6 df6Var2 = this.b;
+                am5 am5Var2 = this.c;
+                try {
+                    ((km2) am5Var2).w();
+                } catch (Exception unused) {
+                }
+                hl.d3(new ne6(df6Var2, am5Var2, (byte) 0));
+                return;
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

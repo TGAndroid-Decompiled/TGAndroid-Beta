@@ -1,18 +1,28 @@
 package defpackage;
-public final class pp3 extends jw5 {
-    public final op3 e;
 
-    public pp3(op3 op3Var) {
-        this.e = op3Var;
+import android.view.DisplayCutout;
+public final class pp3 {
+    public final DisplayCutout a;
+
+    public pp3(DisplayCutout displayCutout) {
+        this.a = displayCutout;
     }
 
-    @Override
-    public final boolean k() {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && pp3.class == obj.getClass()) {
+            return this.a.equals(((pp3) obj).a);
+        }
         return false;
     }
 
-    @Override
-    public final void l(Throwable th) {
-        this.e.dispose();
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "DisplayCutoutCompat{" + this.a + "}";
     }
 }

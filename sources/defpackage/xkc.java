@@ -1,15 +1,18 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class xkc {
-    public final e a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public float f;
+import android.view.View;
+import android.view.WindowInsets;
+public abstract class xkc {
+    public static WindowInsets a(View view, WindowInsets windowInsets) {
+        int i = jlc.a;
+        return view.dispatchApplyWindowInsets(windowInsets);
+    }
 
-    public xkc(e eVar) {
-        this.a = eVar;
+    public static WindowInsets b(View view, WindowInsets windowInsets) {
+        return view.onApplyWindowInsets(windowInsets);
+    }
+
+    public static void c(View view) {
+        view.requestApplyInsets();
     }
 }

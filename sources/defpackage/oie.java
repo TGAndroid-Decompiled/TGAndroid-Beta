@@ -1,20 +1,17 @@
 package defpackage;
-public interface oie {
-    void a(Object obj, byte[] bArr, int i, int i2, um6 um6Var);
+public final class oie implements cu7 {
+    public static final oie a = new Object();
 
-    boolean b(p9e p9eVar, p9e p9eVar2);
+    static {
+        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
 
-    int c(p9e p9eVar);
-
-    boolean d(Object obj);
-
-    int e(p9e p9eVar);
-
-    void f(Object obj, ltd ltdVar);
-
-    p9e zze();
-
-    void zzf(Object obj);
-
-    void zzg(Object obj, Object obj2);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

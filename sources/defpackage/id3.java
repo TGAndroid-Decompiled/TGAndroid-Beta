@@ -1,20 +1,38 @@
 package defpackage;
-public final class id3 extends yo {
-    public final byte c;
 
-    @Override
-    public final int h(int i, int i2) {
-        switch (this.c) {
-            case 1:
-                return i % i2;
-            default:
-                return super.h(i, i2);
-        }
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
+public final class id3 implements ThreadFactory {
+    public final byte a;
+    public final Object b;
+
+    public id3() {
+        this.a = (byte) 0;
+        this.b = new AtomicInteger(0);
     }
 
     @Override
-    public final int i(int i) {
-        byte b = this.c;
-        return 1;
+    public final Thread newThread(Runnable runnable) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                Thread thread = new Thread(runnable);
+                thread.setName("arch_disk_io_" + ((AtomicInteger) obj).getAndIncrement());
+                return thread;
+            case 1:
+                Thread newThread = Executors.defaultThreadFactory().newThread(new c64(runnable, (byte) 0));
+                newThread.setName("awaitEvenIfOnMainThread task continuation executor" + ((AtomicLong) obj).getAndIncrement());
+                return newThread;
+            default:
+                return ((ThreadFactory) obj).newThread(new gw9(runnable, (byte) 4));
+        }
+    }
+
+    public id3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

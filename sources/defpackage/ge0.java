@@ -14,24 +14,24 @@ public final class ge0 {
     public final Object e;
     public Object f;
 
-    public ge0(jj2 jj2Var, byte[] bArr) {
-        this.f = jj2Var;
-        this.a = jj2Var.e;
-        this.c = jj2Var.d;
-        this.d = jj2Var.f;
+    public ge0(kj2 kj2Var, byte[] bArr) {
+        this.f = kj2Var;
+        this.a = kj2Var.e;
+        this.c = kj2Var.d;
+        this.d = kj2Var.f;
         ?? obj = new Object();
         obj.a = 0L;
         obj.b = 0L;
         obj.c = 0;
-        if (mke.a == null) {
-            synchronized (wce.a) {
-                if (mke.a == null) {
-                    mke.a = new mke[0];
+        if (eme.a == null) {
+            synchronized (qee.a) {
+                if (eme.a == null) {
+                    eme.a = new eme[0];
                 }
             }
         }
-        obj.d = mke.a;
-        byte[] bArr2 = kmd.b;
+        obj.d = eme.a;
+        byte[] bArr2 = uqd.b;
         obj.e = bArr2;
         obj.f = bArr2;
         obj.h = "";
@@ -40,14 +40,14 @@ public final class ge0 {
         obj.s = 180000L;
         obj.w = bArr2;
         obj.x = "";
-        obj.y = kmd.a;
+        obj.y = uqd.a;
         obj.E = false;
         this.e = obj;
         this.b = false;
-        obj.E = wcd.a(jj2Var.a);
-        jj2Var.h.getClass();
+        obj.E = oed.a(kj2Var.a);
+        kj2Var.h.getClass();
         obj.a = System.currentTimeMillis();
-        jj2Var.h.getClass();
+        kj2Var.h.getClass();
         obj.b = SystemClock.elapsedRealtime();
         obj.s = TimeZone.getDefault().getOffset(obj.a) / 1000;
         obj.f = bArr;

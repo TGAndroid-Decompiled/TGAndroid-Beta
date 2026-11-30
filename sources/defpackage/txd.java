@@ -1,17 +1,42 @@
 package defpackage;
-public final class txd implements us7 {
-    public static final txd a = new Object();
 
-    static {
-        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)), 3)), 4)));
+import android.graphics.Bitmap;
+import android.os.Parcel;
+import android.os.RemoteException;
+public abstract class txd {
+    public static vqe a;
+
+    public static rq9 a(Bitmap bitmap) {
+        try {
+            vqe vqeVar = a;
+            r0f.i(vqeVar, "IBitmapDescriptorFactory is not initialized");
+            efe efeVar = (efe) vqeVar;
+            Parcel R = efeVar.R();
+            ypd.b(R, bitmap);
+            Parcel Q = efeVar.Q(R, 6);
+            dn5 T = eu7.T(Q.readStrongBinder());
+            Q.recycle();
+            return new rq9(T);
+        } catch (RemoteException e) {
+            p4d.k(e);
+            return null;
+        }
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
+    public static rq9 b(int i) {
+        try {
+            vqe vqeVar = a;
+            r0f.i(vqeVar, "IBitmapDescriptorFactory is not initialized");
+            efe efeVar = (efe) vqeVar;
+            Parcel R = efeVar.R();
+            R.writeInt(i);
+            Parcel Q = efeVar.Q(R, 1);
+            dn5 T = eu7.T(Q.readStrongBinder());
+            Q.recycle();
+            return new rq9(T);
+        } catch (RemoteException e) {
+            p4d.k(e);
+            return null;
         }
-        throw new ClassCastException();
     }
 }

@@ -1,55 +1,37 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.messenger.BackupAgent;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class k97 implements Runnable {
-    public final byte a;
-    public final TLObject b;
+public final class k97 {
+    public final oj a;
+    public final long b;
 
-    public k97(TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = tLObject;
+    public k97(oj ojVar, long j) {
+        this.a = ojVar;
+        this.b = j;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        TLObject tLObject = this.b;
-        switch (b) {
-            case 0:
-                if (tLObject instanceof TLRPC.TL_auth_loggedOut) {
-                    TLRPC.TL_auth_loggedOut tL_auth_loggedOut = (TLRPC.TL_auth_loggedOut) tLObject;
-                    if (tL_auth_loggedOut.future_auth_token != null) {
-                        SharedPreferences sharedPreferences = a.b.getSharedPreferences("saved_tokens", 0);
-                        int i = sharedPreferences.getInt("count", 0);
-                        SerializedData serializedData = new SerializedData(tL_auth_loggedOut.getObjectSize());
-                        tL_auth_loggedOut.serializeToStream(serializedData);
-                        sharedPreferences.edit().putString(ck9.k(i, "log_out_token_"), Utilities.f(serializedData.toByteArray())).putInt("count", i + 1).apply();
-                        BackupAgent.a();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (tLObject instanceof TLRPC.TL_help_passportConfig) {
-                    TLRPC.TL_help_passportConfig tL_help_passportConfig = (TLRPC.TL_help_passportConfig) tLObject;
-                    String str = tL_help_passportConfig.countries_langs.data;
-                    int i2 = tL_help_passportConfig.hash;
-                    kha.g0 = null;
-                    kha.f0 = str;
-                    kha.h0 = i2;
-                    kha.x();
-                    kha.n();
-                    return;
-                }
-                kha.n();
-                return;
+    public static k97 a() {
+        return new k97(oj.h(0L, pj.a), 0L);
+    }
+
+    public static k97 b(TLRPC.SuggestedPost suggestedPost) {
+        if (suggestedPost == null) {
+            return a();
         }
+        return new k97(oj.m(suggestedPost.price), suggestedPost.schedule_date);
+    }
+
+    public final TLRPC.SuggestedPost c() {
+        TLRPC.SuggestedPost suggestedPost = new TLRPC.SuggestedPost();
+        oj ojVar = this.a;
+        if (ojVar != null && !ojVar.l()) {
+            suggestedPost.price = ojVar.q();
+        }
+        long j = this.b;
+        if (j > 0) {
+            suggestedPost.schedule_date = (int) j;
+            suggestedPost.flags |= 1;
+        }
+        return suggestedPost;
     }
 }

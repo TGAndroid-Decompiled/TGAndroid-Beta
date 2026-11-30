@@ -1,29 +1,26 @@
 package defpackage;
-public final class k62 implements Runnable {
+public final class k62 implements ngc {
     public final byte a;
-    public final g72 b;
+    public final h72 b;
     public final int c;
 
-    public k62(g72 g72Var, int i, byte b) {
+    public k62(h72 h72Var, int i, byte b) {
         this.a = b;
-        this.b = g72Var;
+        this.b = h72Var;
         this.c = i;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
         int i = this.c;
-        g72 g72Var = this.b;
+        h72 h72Var = this.b;
         switch (b) {
             case 0:
-                g72Var.g0(i, null);
-                return;
-            case 1:
-                g72Var.c0(i);
+                h72Var.h0(i, (kk8) obj);
                 return;
             default:
-                g72Var.g0(i, null);
+                h72Var.h0(i, new pk8((String) obj));
                 return;
         }
     }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class ka0 extends jp9 {
+public final class ka0 extends qq9 {
     public final String b;
     public final String c;
     public final String d;
@@ -17,20 +17,20 @@ public final class ka0 extends jp9 {
                     this.f = j;
                     return;
                 }
-                m6d.h("Null variantId");
+                p4d.j("Null variantId");
                 throw null;
             }
-            m6d.h("Null parameterKey");
+            p4d.j("Null parameterKey");
             throw null;
         }
-        m6d.h("Null rolloutId");
+        p4d.j("Null rolloutId");
         throw null;
     }
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof jp9) {
-                ka0 ka0Var = (ka0) ((jp9) obj);
+            if (obj instanceof qq9) {
+                ka0 ka0Var = (ka0) ((qq9) obj);
                 if (this.b.equals(ka0Var.b) && this.c.equals(ka0Var.c) && this.d.equals(ka0Var.d) && this.e.equals(ka0Var.e) && this.f == ka0Var.f) {
                     return true;
                 }
@@ -56,6 +56,6 @@ public final class ka0 extends jp9 {
         sb.append(", variantId=");
         sb.append(this.e);
         sb.append(", templateVersion=");
-        return uv6.p(sb, this.f, "}");
+        return uv6.q(sb, this.f, "}");
     }
 }

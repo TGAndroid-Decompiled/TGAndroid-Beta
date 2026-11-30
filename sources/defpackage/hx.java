@@ -27,9 +27,9 @@ public final class hx implements Runnable {
                 }
                 return;
             default:
-                cs7 cs7Var = (cs7) obj;
-                cs7Var.a(this.b);
-                cs7Var.postDelayed(this, cs7Var.N);
+                kt7 kt7Var = (kt7) obj;
+                kt7Var.a(this.b);
+                kt7Var.postDelayed(this, kt7Var.N);
                 return;
         }
     }

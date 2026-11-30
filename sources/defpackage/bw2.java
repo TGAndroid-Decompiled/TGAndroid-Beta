@@ -1,3 +1,3 @@
 package defpackage;
-public final class bw2 extends t73 {
+public interface bw2 {
 }

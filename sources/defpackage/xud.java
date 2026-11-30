@@ -1,13 +1,17 @@
 package defpackage;
-public final class xud {
-    public final x0e a;
-    public final z54 b;
-    public final nbf c;
+public final class xud implements cu7 {
+    public static final xud a = new Object();
 
-    public xud(x0e x0eVar, z54 z54Var) {
-        nbf c = zcf.c();
-        this.a = x0eVar;
-        this.b = z54Var;
-        this.c = c;
+    static {
+        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

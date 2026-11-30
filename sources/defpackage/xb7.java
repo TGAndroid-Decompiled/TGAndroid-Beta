@@ -1,103 +1,695 @@
 package defpackage;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.SurfaceTexture;
+import android.net.Uri;
+import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.TextView;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.concurrent.CountDownLatch;
+import org.json.JSONObject;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.camera.CameraSession;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_aicompose;
+import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 public final class xb7 implements Runnable {
     public final byte a;
-    public final ce7 b;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public xb7(ce7 ce7Var, byte b) {
+    public xb7(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
         this.a = b;
-        this.b = ce7Var;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
     }
 
     @Override
     public final void run() {
+        boolean z;
+        ConcurrentHashMap concurrentHashMap;
+        boolean z2;
+        TLRPC.User user;
+        ef7 ef7Var;
+        e31 Y;
+        SpannableStringBuilder T2;
+        SpannableStringBuilder T22;
+        boolean z3;
+        rv0 rv0Var;
+        TLRPC.TL_webPage tL_webPage;
+        boolean z4;
         byte b = this.a;
-        ce7 ce7Var = this.b;
+        TLRPC.User user2 = null;
+        boolean z5 = true;
+        boolean z6 = false;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
+        Object obj4 = this.b;
         switch (b) {
             case 0:
-                ce7Var.p3();
+                ef7 ef7Var2 = (ef7) obj4;
+                TLRPC.updates_Difference updates_difference = (TLRPC.updates_Difference) obj3;
+                ik6 ik6Var = (ik6) obj2;
+                ik6 ik6Var2 = (ik6) obj;
+                if (!updates_difference.new_messages.isEmpty() || !updates_difference.new_encrypted_messages.isEmpty()) {
+                    ik6 ik6Var3 = new ik6();
+                    for (int i = 0; i < updates_difference.new_encrypted_messages.size(); i++) {
+                        ArrayList g = ef7Var2.getSecretChatHelper().g(updates_difference.new_encrypted_messages.get(i));
+                        if (g != null && !g.isEmpty()) {
+                            updates_difference.new_messages.addAll(g);
+                        }
+                    }
+                    lp5.S(updates_difference.new_messages);
+                    ArrayList arrayList = new ArrayList();
+                    long e = ef7Var2.getUserConfig().e();
+                    int i2 = 0;
+                    while (i2 < updates_difference.new_messages.size()) {
+                        TLRPC.Message message = updates_difference.new_messages.get(i2);
+                        if (!(message instanceof TLRPC.TL_messageEmpty)) {
+                            a77.B0(message);
+                            if (!ig3.B(message.dialog_id)) {
+                                TLRPC.MessageAction messageAction = message.action;
+                                if ((messageAction instanceof TLRPC.TL_messageActionChatDeleteUser) && (user = (TLRPC.User) ik6Var.f(messageAction.user_id)) != null && user.bot) {
+                                    message.reply_markup = new TLRPC.TL_replyKeyboardHide();
+                                    message.flags |= 64;
+                                }
+                                TLRPC.MessageAction messageAction2 = message.action;
+                                if (!(messageAction2 instanceof TLRPC.TL_messageActionChatMigrateTo) && !(messageAction2 instanceof TLRPC.TL_messageActionChannelCreate)) {
+                                    if (message.out) {
+                                        concurrentHashMap = ef7Var2.Q;
+                                    } else {
+                                        concurrentHashMap = ef7Var2.P;
+                                    }
+                                    Integer num = (Integer) concurrentHashMap.get(Long.valueOf(message.dialog_id));
+                                    if (num == null) {
+                                        num = Integer.valueOf(ef7Var2.getMessagesStorage().U(message.dialog_id, message.out));
+                                        concurrentHashMap.put(Long.valueOf(message.dialog_id), num);
+                                    }
+                                    if (num.intValue() < message.id) {
+                                        z2 = true;
+                                    } else {
+                                        z2 = false;
+                                    }
+                                    message.unread = z2;
+                                    z = false;
+                                } else {
+                                    z = z6;
+                                    message.unread = z;
+                                    message.media_unread = z;
+                                }
+                            } else {
+                                z = z6;
+                            }
+                            long j = message.dialog_id;
+                            if (j == e) {
+                                message.unread = z;
+                                message.media_unread = z;
+                                message.out = true;
+                            }
+                            boolean contains = ef7Var2.l0.contains(Long.valueOf(j));
+                            a77 a77Var = new a77(ef7Var2.currentAccount, message, ik6Var, ik6Var2, contains, contains);
+                            TLRPC.Message message2 = a77Var.k;
+                            if ((!message2.out || message2.from_scheduled) && a77Var.E4()) {
+                                arrayList.add(a77Var);
+                            }
+                            ArrayList arrayList2 = (ArrayList) ik6Var3.f(message.dialog_id);
+                            if (arrayList2 == null) {
+                                arrayList2 = new ArrayList();
+                                ik6Var3.k(message.dialog_id, arrayList2);
+                            }
+                            arrayList2.add(a77Var);
+                        }
+                        i2++;
+                        z6 = false;
+                    }
+                    ef7Var2.getMessagesStorage().a.c(new t07(ef7Var2, arrayList, updates_difference, ik6Var3));
+                    ef7Var2.getSecretChatHelper().m();
+                }
+                if (!updates_difference.other_updates.isEmpty()) {
+                    ef7Var = ef7Var2;
+                    ef7Var.X3(updates_difference.other_updates, updates_difference.users, updates_difference.chats, true, 0);
+                } else {
+                    ef7Var = ef7Var2;
+                }
+                if (updates_difference instanceof TLRPC.TL_updates_difference) {
+                    ef7Var.Y1 = false;
+                    ef7Var.getMessagesStorage().M1(updates_difference.state.seq);
+                    ef7Var.getMessagesStorage().J1(updates_difference.state.date);
+                    ef7Var.getMessagesStorage().K1(updates_difference.state.pts);
+                    ef7Var.getMessagesStorage().L1(updates_difference.state.qts);
+                    ed4.b("received difference: isUpdating = false");
+                    ef7Var.getConnectionsManager().setIsUpdating(false);
+                    for (int i3 = 0; i3 < 3; i3++) {
+                        ef7Var.Z3(i3, 1);
+                    }
+                } else if (updates_difference instanceof TLRPC.TL_updates_differenceSlice) {
+                    ef7Var.getMessagesStorage().J1(updates_difference.intermediate_state.date);
+                    ef7Var.getMessagesStorage().K1(updates_difference.intermediate_state.pts);
+                    ef7Var.getMessagesStorage().L1(updates_difference.intermediate_state.qts);
+                } else if (updates_difference instanceof TLRPC.TL_updates_differenceEmpty) {
+                    ef7Var.Y1 = false;
+                    ef7Var.getMessagesStorage().M1(updates_difference.seq);
+                    ef7Var.getMessagesStorage().J1(updates_difference.date);
+                    ef7Var.getConnectionsManager().setIsUpdating(false);
+                    ed4.b("received differenceEmpty: isUpdating = false");
+                    for (int i4 = 0; i4 < 3; i4++) {
+                        ef7Var.Z3(i4, 1);
+                    }
+                }
+                uh7 messagesStorage = ef7Var.getMessagesStorage();
+                uh7 messagesStorage2 = ef7Var.getMessagesStorage();
+                messagesStorage2.I();
+                int i5 = messagesStorage2.w;
+                uh7 messagesStorage3 = ef7Var.getMessagesStorage();
+                messagesStorage3.I();
+                int i6 = messagesStorage3.r;
+                uh7 messagesStorage4 = ef7Var.getMessagesStorage();
+                messagesStorage4.I();
+                int i7 = messagesStorage4.n;
+                uh7 messagesStorage5 = ef7Var.getMessagesStorage();
+                messagesStorage5.I();
+                messagesStorage.B1(i5, i6, i7, messagesStorage5.s);
+                if (g11.a) {
+                    StringBuilder sb = new StringBuilder("received difference with date = ");
+                    uh7 messagesStorage6 = ef7Var.getMessagesStorage();
+                    messagesStorage6.I();
+                    sb.append(messagesStorage6.n);
+                    sb.append(" pts = ");
+                    uh7 messagesStorage7 = ef7Var.getMessagesStorage();
+                    messagesStorage7.I();
+                    sb.append(messagesStorage7.r);
+                    sb.append(" seq = ");
+                    uh7 messagesStorage8 = ef7Var.getMessagesStorage();
+                    messagesStorage8.I();
+                    sb.append(messagesStorage8.w);
+                    sb.append(" messages = ");
+                    sb.append(updates_difference.new_messages.size());
+                    sb.append(" users = ");
+                    sb.append(updates_difference.users.size());
+                    sb.append(" chats = ");
+                    sb.append(updates_difference.chats.size());
+                    sb.append(" other updates = ");
+                    sb.append(updates_difference.other_updates.size());
+                    ed4.b(sb.toString());
+                    return;
+                }
                 return;
             case 1:
-                ce7Var.p3();
+                ef7 ef7Var3 = (ef7) obj4;
+                jj.c0(ef7Var3.currentAccount, (TLRPC.TL_error) obj3, (e) obj2, (TLRPC.TL_messages_createChat) obj, new Object[0]);
+                ef7Var3.getNotificationCenter().k(30, new Object[0]);
                 return;
             case 2:
-                ce7Var.getMessagesStorage().u1(false);
-                gl.d3(new xb7(ce7Var, (byte) 10));
+                ef7 ef7Var4 = (ef7) obj4;
+                jj.c0(ef7Var4.currentAccount, (TLRPC.TL_error) obj3, (e) obj2, (TLRPC.TL_channels_createChannel) obj, new Object[0]);
+                ef7Var4.getNotificationCenter().k(30, new Object[0]);
                 return;
             case 3:
-                ce7Var.getNotificationCenter().k(2, 8192);
+                jj.c0(((ef7) obj4).currentAccount, (TLRPC.TL_error) obj3, (e) obj2, (TLRPC.TL_messages_editChatAdmin) obj, Boolean.FALSE);
                 return;
             case 4:
-                ce7Var.X1 = false;
+                gaa gaaVar = (gaa) obj;
+                if (wp0.b(((kba) obj4).currentAccount).a((TLRPC.TL_messages_forwardMessages) obj3, (ArrayList) obj2, gaaVar)) {
+                    gaaVar.run();
+                    return;
+                }
                 return;
             case 5:
-                ce7Var.getNotificationCenter().k(2, 8192);
+                String str = "https://t.me/addstyle/" + ((TL_aicompose.TL_aiComposeTone) obj3).slug;
+                new w((b1) obj4, (Context) obj2, str, str, (trb) obj).show();
                 return;
             case 6:
-                ce7Var.getNotificationCenter().k(2, 8192);
+                int[] iArr = (int[]) obj4;
+                int[] iArr2 = (int[]) obj3;
+                String[] strArr = (String[]) obj2;
+                ?? r9 = (TextView) obj;
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                spannableStringBuilder.append((CharSequence) xd6.M0(2131748252, null));
+                spannableStringBuilder.append((CharSequence) " ");
+                int length = spannableStringBuilder.length();
+                int i8 = 0;
+                while (true) {
+                    if (i8 < iArr.length) {
+                        if (iArr2[0] == iArr[i8]) {
+                            spannableStringBuilder.append((CharSequence) strArr[i8]);
+                            spannableStringBuilder.setSpan(new xbc(hl.o()), length, spannableStringBuilder.length(), 33);
+                        } else {
+                            i8++;
+                        }
+                    }
+                }
+                spannableStringBuilder.append((CharSequence) " v");
+                if (wec.h(wec.t0).p()) {
+                    gn2 gn2Var = new gn2(2131230876, 0);
+                    gn2Var.H = 0.7f;
+                    gn2Var.r = hl.M(-1.33f);
+                    gn2Var.s = hl.M(0.0f);
+                    gn2Var.x = 0.75f;
+                    spannableStringBuilder.setSpan(gn2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
+                } else {
+                    gn2 gn2Var2 = new gn2(2131231983, 0);
+                    gn2Var2.H = 0.7f;
+                    gn2Var2.r = hl.M(-1.33f);
+                    gn2Var2.s = hl.M(0.0f);
+                    gn2Var2.x = 0.75f;
+                    spannableStringBuilder.setSpan(gn2Var2, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
+                }
+                r9.setText(spannableStringBuilder);
                 return;
             case 7:
-                ce7Var.G(true);
+                ij ijVar = (ij) obj4;
+                sa saVar = (sa) obj3;
+                id[] idVarArr = (id[]) obj2;
+                View view = (View) obj;
+                String trim = ijVar.getText().toString().trim();
+                Uri parse = Uri.parse(trim);
+                if (parse == null || parse.getHost() == null) {
+                    parse = Uri.parse("https://" + trim);
+                }
+                if (parse != null && parse.getHost() != null) {
+                    String lowerCase = parse.getHost().toLowerCase();
+                    if (lowerCase.startsWith("www.")) {
+                        lowerCase = lowerCase.substring(4);
+                    }
+                    saVar.a(lowerCase);
+                    id idVar = idVarArr[0];
+                    if (idVar != null) {
+                        idVar.dismiss();
+                    }
+                    if (view != null) {
+                        view.requestFocus();
+                        return;
+                    }
+                    return;
+                }
+                hl.A3(ijVar);
                 return;
             case 8:
-                ce7Var.X1 = false;
+                boolean[] zArr = (boolean[]) obj4;
+                z41[] z41VarArr = (z41[]) obj3;
+                y09 y09Var = (y09) obj2;
+                LaunchActivity launchActivity = (LaunchActivity) obj;
+                if (!zArr[0]) {
+                    ju6 ju6Var = new ju6(zArr, z41VarArr, y09Var, (byte) 8);
+                    SharedPreferences e1 = ef7.e1();
+                    if (e1.getBoolean("proxycheckstatusip", false)) {
+                        ju6Var.run();
+                        return;
+                    }
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(launchActivity);
+                    String M0 = xd6.M0(2131746327, null);
+                    id idVar2 = alertDialog$Builder.a;
+                    idVar2.S = M0;
+                    idVar2.U = xd6.M0(2131746326, null);
+                    alertDialog$Builder.j(xd6.M0(2131746464, null), new o(e1, ju6Var, (byte) 11));
+                    tn8.y(null, 2131752562, alertDialog$Builder, null);
+                    return;
+                }
                 return;
             case 9:
-                ce7Var.L(true);
-                return;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj4;
+                ngc ngcVar = (ngc) obj3;
+                TLObject tLObject = (TLObject) obj2;
+                ngc ngcVar2 = (ngc) obj;
+                if (tL_error != null) {
+                    ngcVar.a(tL_error);
+                    return;
+                } else if (tLObject instanceof TLRPC.payments_GiveawayInfo) {
+                    ngcVar2.a((TLRPC.payments_GiveawayInfo) tLObject);
+                    return;
+                } else {
+                    return;
+                }
             case 10:
-                ce7Var.getMessagesController().h5(null);
-                ce7Var.getNotificationCenter().k(3, Boolean.TRUE);
+                lo0 lo0Var = (lo0) obj4;
+                CountDownLatch countDownLatch = (CountDownLatch) obj3;
+                TLObject tLObject2 = (TLObject) obj2;
+                bo0 bo0Var = (bo0) obj;
+                ArrayList arrayList3 = lo0Var.Y;
+                if (countDownLatch != null) {
+                    countDownLatch.countDown();
+                }
+                if (tLObject2 != null) {
+                    lo0Var.m0 = (byte) 20;
+                    TL_stories.TL_premium_boostsList tL_premium_boostsList = (TL_stories.TL_premium_boostsList) tLObject2;
+                    ef7.s1(lo0Var.T).j4(tL_premium_boostsList.users, false);
+                    lo0Var.l0 = tL_premium_boostsList.next_offset;
+                    arrayList3.addAll(tL_premium_boostsList.boosts);
+                    int size = arrayList3.size();
+                    int i9 = 0;
+                    int i10 = 0;
+                    while (i10 < size) {
+                        Object obj5 = arrayList3.get(i10);
+                        i10++;
+                        int i11 = ((TL_stories.Boost) obj5).multiplier;
+                        if (i11 <= 0) {
+                            i11 = 1;
+                        }
+                        i9 += i11;
+                    }
+                    lo0Var.c0 = Math.max(0, tL_premium_boostsList.count - i9);
+                    lo0Var.b0 = (TextUtils.isEmpty(tL_premium_boostsList.next_offset) || lo0Var.c0 <= 0) ? false : false;
+                    lo0Var.o0 = tL_premium_boostsList.count;
+                    if (bo0Var != null) {
+                        bo0Var.run();
+                        return;
+                    }
+                    return;
+                }
                 return;
             case 11:
-                ce7Var.getNotificationCenter().k(2, 8192);
+                lo0 lo0Var2 = (lo0) obj4;
+                CountDownLatch countDownLatch2 = (CountDownLatch) obj3;
+                TLObject tLObject3 = (TLObject) obj2;
+                bo0 bo0Var2 = (bo0) obj;
+                ArrayList arrayList4 = lo0Var2.X;
+                if (countDownLatch2 != null) {
+                    countDownLatch2.countDown();
+                }
+                if (tLObject3 != null) {
+                    lo0Var2.n0 = (byte) 20;
+                    TL_stories.TL_premium_boostsList tL_premium_boostsList2 = (TL_stories.TL_premium_boostsList) tLObject3;
+                    ef7.s1(lo0Var2.T).j4(tL_premium_boostsList2.users, false);
+                    lo0Var2.k0 = tL_premium_boostsList2.next_offset;
+                    arrayList4.addAll(tL_premium_boostsList2.boosts);
+                    int size2 = arrayList4.size();
+                    int i12 = 0;
+                    int i13 = 0;
+                    while (i13 < size2) {
+                        Object obj6 = arrayList4.get(i13);
+                        i13++;
+                        int i14 = ((TL_stories.Boost) obj6).multiplier;
+                        if (i14 <= 0) {
+                            i14 = 1;
+                        }
+                        i12 += i14;
+                    }
+                    lo0Var2.a0 = Math.max(0, tL_premium_boostsList2.count - i12);
+                    lo0Var2.Z = (TextUtils.isEmpty(tL_premium_boostsList2.next_offset) || lo0Var2.a0 <= 0) ? false : false;
+                    lo0Var2.p0 = tL_premium_boostsList2.count;
+                    if (bo0Var2 != null) {
+                        bo0Var2.run();
+                        return;
+                    }
+                    return;
+                }
                 return;
             case 12:
-                ce7Var.getNotificationCenter().k(2, 4);
+                TLObject tLObject4 = (TLObject) obj4;
+                ArrayList arrayList5 = (ArrayList) obj3;
+                String str2 = (String) obj2;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj;
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    Y = e31.b0(S);
+                } else {
+                    Y = e31.Y();
+                }
+                if (tLObject4 instanceof TLRPC.TL_boolTrue) {
+                    if (arrayList5.size() == 1) {
+                        T22 = hl.T2(xd6.a0(null, null, 2131753044, jfc.r((TLRPC.User) arrayList5.get(0)), str2));
+                    } else {
+                        T22 = hl.T2(xd6.G(arrayList5.size(), "BotInviteDoneMany", str2));
+                    }
+                    Y.V(arrayList5, T22, null, null).j();
+                    return;
+                }
+                if (tL_error2 != null) {
+                    if ("BOT_INVITE_ALREADY_STARTED".equals(tL_error2.text)) {
+                        if (arrayList5.size() == 1) {
+                            T2 = hl.T2(xd6.a0(null, null, 2131753040, jfc.r((TLRPC.User) arrayList5.get(0)), str2));
+                        } else {
+                            T2 = hl.T2(xd6.a0(null, null, 2131753039, str2));
+                        }
+                        Y.t(T2, null).j();
+                        return;
+                    }
+                    String str3 = tL_error2.text;
+                    if (str3 != null && !str3.startsWith("BOT_INVITE_")) {
+                        Y.Z(tL_error2).j();
+                        return;
+                    }
+                }
+                Y.t(hl.T2(xd6.a0(null, null, 2131753038, str2)), null).j();
                 return;
             case 13:
-                ce7Var.I1.clear();
-                ce7Var.J1.b();
-                ce7Var.K1.clear();
-                ce7Var.L1.clear();
-                ce7Var.V0.clear();
-                ce7Var.W0.clear();
-                ce7Var.X0.clear();
-                ce7Var.S0.b();
-                ce7Var.T0.b();
-                ce7Var.Y0 = 0L;
-                ce7Var.Z0 = 0L;
-                ce7Var.a1 = 0L;
-                ce7Var.l0.clear();
-                ce7Var.m0.clear();
-                ce7Var.Y1 = false;
-                ce7Var.f2 = null;
-                ce7Var.g2 = null;
+                zs0 zs0Var = (zs0) obj4;
+                TLObject tLObject5 = (TLObject) obj3;
+                String str4 = (String) obj2;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj;
+                oz ozVar = zs0Var.n;
+                at0 at0Var = zs0Var.r;
+                if (!at0Var.P) {
+                    zs0Var.e = false;
+                    if (tLObject5 instanceof TL_stars.StarsStatus) {
+                        TL_stars.StarsStatus starsStatus = (TL_stars.StarsStatus) tLObject5;
+                        ef7.s1(at0.k0(at0Var)).j4(starsStatus.users, false);
+                        ef7.s1(at0.a0(at0Var)).c4(starsStatus.chats, false);
+                        if ((starsStatus.flags & 1) != 0 && starsStatus.next_offset != null) {
+                            z3 = true;
+                        } else {
+                            z3 = false;
+                        }
+                        if (z3 && TextUtils.equals(str4, starsStatus.next_offset)) {
+                            zs0Var.h = true;
+                        } else {
+                            zs0Var.b.addAll(starsStatus.history);
+                            zs0Var.d = starsStatus.next_offset;
+                            zs0Var.f = !z3;
+                        }
+                    } else {
+                        zs0Var.h = true;
+                        if (tL_error3 != null) {
+                            e31.e0(tL_error3);
+                        }
+                    }
+                    zs0Var.c.g3.O(false);
+                    zs0Var.removeCallbacks(ozVar);
+                    zs0Var.post(ozVar);
+                    return;
+                }
                 return;
             case 14:
-                yc4.b("cleanup: isUpdating = false");
-                ce7Var.getConnectionsManager().setIsUpdating(false);
-                ce7Var.N0.b();
-                ce7Var.O0.clear();
-                ce7Var.Q0.b();
-                ce7Var.P0.clear();
-                ce7Var.q0.clear();
-                ce7Var.r0.b();
-                ce7Var.s0.clear();
-                ce7Var.t0.b();
+                nx0 nx0Var = (nx0) obj2;
+                qt0 qt0Var = (qt0) obj;
+                ((d51) obj4).setLoading(false);
+                if (((TLObject) obj3) instanceof TLRPC.TL_boolTrue) {
+                    nx0Var.dismiss();
+                    qt0Var.a(Boolean.FALSE);
+                    return;
+                }
                 return;
             case 15:
-                ce7Var.getNotificationCenter().k(189, new Object[0]);
-                ce7Var.getNotificationCenter().k(185, new Object[0]);
-                ce7Var.getNotificationCenter().k(3, new Object[0]);
+                nv0 nv0Var = (nv0) obj4;
+                pv0 pv0Var = (pv0) obj3;
+                String str5 = (String) obj2;
+                JSONObject jSONObject = (JSONObject) obj;
+                if (nv0Var.c && ((rv0Var = nv0Var.R) == null || !rv0Var.m(pv0Var))) {
+                    ed4.b("notifyEvent " + str5 + " dropped after document change");
+                    return;
+                }
+                nv0Var.c("window.Telegram.WebView.receiveEvent('" + str5 + "', " + jSONObject + ");");
                 return;
             case 16:
-                ce7Var.u4();
+                s41 s41Var = (s41) obj4;
+                TLObject tLObject6 = (TLObject) obj3;
+                TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) obj2;
+                iw1 iw1Var = (iw1) obj;
+                ArrayList arrayList6 = s41Var.b;
+                if (tLObject6 instanceof TL_account.TL_businessChatLink) {
+                    TL_account.TL_businessChatLink tL_businessChatLink2 = (TL_account.TL_businessChatLink) tLObject6;
+                    int indexOf = arrayList6.indexOf(tL_businessChatLink);
+                    if (indexOf != -1) {
+                        arrayList6.set(indexOf, tL_businessChatLink2);
+                        lq7.f(s41Var.a).k(126, new Object[0]);
+                        if (iw1Var != null) {
+                            iw1Var.run();
+                        }
+                        s41Var.f();
+                        return;
+                    }
+                    return;
+                }
                 return;
             case 17:
-                ce7Var.getNotificationCenter().k(2, 4);
+                s61 s61Var = (s61) obj4;
+                ((st) obj3).f(((float[]) obj2)[0]);
+                if (((boolean[]) obj)[0]) {
+                    s61Var.d.z0(true);
+                    return;
+                }
+                return;
+            case 18:
+                s61 s61Var2 = (s61) obj4;
+                long[] jArr = (long[]) obj2;
+                r61 r61Var = (r61) obj;
+                if (!((boolean[]) obj3)[0]) {
+                    jArr[0] = System.currentTimeMillis();
+                    s61Var2.d.showDialog(r61Var);
+                    return;
+                }
+                return;
+            case 19:
+                ((l81) obj4).v0((TLRPC.TL_error) obj3, (TLObject) obj2, (Calendar) obj);
+                return;
+            case 20:
+                CameraController.lambda$openRound$9((CameraSession) obj4, (Runnable) obj3, (SurfaceTexture) obj2, (Runnable) obj);
+                return;
+            case 21:
+                CameraController.lambda$close$5((Runnable) obj4, (CameraSession) obj3, (CountDownLatch) obj2, (Runnable) obj);
+                return;
+            case 22:
+                ((xe1) obj4).i0((id) obj3, (TLRPC.TL_error) obj2, (TL_account.updateUsername) obj);
+                return;
+            case 23:
+                ((pg1) obj4).G0((Context) obj3, (TLRPC.User) obj2, (TL_payments.connectedBotStarRef) obj);
+                return;
+            case 24:
+                TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) obj4;
+                hl.g(connectedbotstarref.url);
+                new e31(((nx0) obj3).F, (trb) obj2).I(2131623994, xd6.M0(2131754318, null), hl.T2(xd6.a0(null, null, 2131754319, cc.I0(connectedbotstarref.commission_permille), jfc.r((TLRPC.User) obj)))).j();
+                return;
+            case 25:
+                vg1 vg1Var = (vg1) obj4;
+                CountDownLatch countDownLatch3 = (CountDownLatch) obj3;
+                TLObject tLObject7 = (TLObject) obj2;
+                sg1 sg1Var = (sg1) obj;
+                ArrayList arrayList7 = vg1Var.h;
+                if (countDownLatch3 != null) {
+                    countDownLatch3.countDown();
+                }
+                if (tLObject7 != null) {
+                    vg1Var.N = (byte) 20;
+                    TL_stories.TL_premium_boostsList tL_premium_boostsList3 = (TL_stories.TL_premium_boostsList) tLObject7;
+                    ef7.s1(vg1Var.b).j4(tL_premium_boostsList3.users, false);
+                    vg1Var.K = tL_premium_boostsList3.next_offset;
+                    arrayList7.addAll(tL_premium_boostsList3.boosts);
+                    int size3 = arrayList7.size();
+                    int i15 = 0;
+                    int i16 = 0;
+                    while (i16 < size3) {
+                        Object obj7 = arrayList7.get(i16);
+                        i16++;
+                        int i17 = ((TL_stories.Boost) obj7).multiplier;
+                        if (i17 <= 0) {
+                            i17 = 1;
+                        }
+                        i15 += i17;
+                    }
+                    vg1Var.s = Math.max(0, tL_premium_boostsList3.count - i15);
+                    vg1Var.r = (TextUtils.isEmpty(tL_premium_boostsList3.next_offset) || vg1Var.s <= 0) ? false : false;
+                    vg1Var.P = tL_premium_boostsList3.count;
+                    if (sg1Var != null) {
+                        sg1Var.run();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 26:
+                vg1 vg1Var2 = (vg1) obj4;
+                CountDownLatch countDownLatch4 = (CountDownLatch) obj3;
+                TLObject tLObject8 = (TLObject) obj2;
+                sg1 sg1Var2 = (sg1) obj;
+                ArrayList arrayList8 = vg1Var2.n;
+                if (countDownLatch4 != null) {
+                    countDownLatch4.countDown();
+                }
+                if (tLObject8 != null) {
+                    vg1Var2.M = (byte) 20;
+                    TL_stories.TL_premium_boostsList tL_premium_boostsList4 = (TL_stories.TL_premium_boostsList) tLObject8;
+                    ef7.s1(vg1Var2.b).j4(tL_premium_boostsList4.users, false);
+                    vg1Var2.L = tL_premium_boostsList4.next_offset;
+                    arrayList8.addAll(tL_premium_boostsList4.boosts);
+                    int size4 = arrayList8.size();
+                    int i18 = 0;
+                    int i19 = 0;
+                    while (i19 < size4) {
+                        Object obj8 = arrayList8.get(i19);
+                        i19++;
+                        int i20 = ((TL_stories.Boost) obj8).multiplier;
+                        if (i20 <= 0) {
+                            i20 = 1;
+                        }
+                        i18 += i20;
+                    }
+                    vg1Var2.x = Math.max(0, tL_premium_boostsList4.count - i18);
+                    vg1Var2.w = (TextUtils.isEmpty(tL_premium_boostsList4.next_offset) || vg1Var2.x <= 0) ? false : false;
+                    vg1Var2.O = tL_premium_boostsList4.count;
+                    if (sg1Var2 != null) {
+                        sg1Var2.run();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 27:
+                cv1 cv1Var = (cv1) obj4;
+                e eVar = (e) obj3;
+                a77 a77Var2 = (a77) obj2;
+                zm5 zm5Var = (zm5) obj;
+                if (eVar instanceof hq7) {
+                    cv1Var.getNotificationCenter().n((hq7) eVar, 4);
+                }
+                cv1Var.getNotificationCenter().k(4, new Object[0]);
+                Bundle bundle = new Bundle();
+                bundle.putLong("chat_id", a77Var2.k.action.channel_id);
+                ((ActionBarLayout) zm5Var).b(zm5Var.getFragmentStack().size() - 1, new cv1(bundle));
+                eVar.finishFragment();
+                return;
+            case 28:
+                cv1 cv1Var2 = (cv1) obj4;
+                TLObject tLObject9 = (TLObject) obj2;
+                hu0 hu0Var = (hu0) obj;
+                ((eq1) obj3).c(false);
+                if (tLObject9 instanceof TLRPC.TL_contacts_resolvedPeer) {
+                    TLRPC.TL_contacts_resolvedPeer tL_contacts_resolvedPeer = (TLRPC.TL_contacts_resolvedPeer) tLObject9;
+                    cv1Var2.getMessagesController().j4(tL_contacts_resolvedPeer.users, false);
+                    cv1Var2.getMessagesController().c4(tL_contacts_resolvedPeer.chats, false);
+                    long n = ig3.n(tL_contacts_resolvedPeer.peer);
+                    if (n >= 0) {
+                        user2 = cv1Var2.getMessagesController().X1(Long.valueOf(n));
+                    }
+                }
+                hu0Var.a(user2);
                 return;
             default:
-                ce7Var.c2 = false;
+                cv1 cv1Var3 = (cv1) obj4;
+                a77 a77Var3 = (a77) obj3;
+                id idVar3 = (id) obj2;
+                boolean[] zArr2 = (boolean[]) obj;
+                try {
+                    tL_webPage = kn6.d(a77Var3);
+                } catch (Throwable th) {
+                    ed4.g(th, true);
+                    tL_webPage = null;
+                    user2 = th;
+                }
+                if (user2 == null && tL_webPage != null) {
+                    z4 = true;
+                } else {
+                    z4 = false;
+                }
+                hl.d3(new qaa(cv1Var3, idVar3, zArr2, z4, a77Var3, tL_webPage));
                 return;
         }
     }

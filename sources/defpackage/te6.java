@@ -1,28 +1,50 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-public final class te6 extends c4 implements sg9 {
-    public static final Parcelable.Creator<te6> CREATOR = new jcd((byte) 3);
-    public final Status a;
-    public final ue6 b;
+import android.content.Context;
+import java.util.ArrayList;
+public final class te6 extends ef6 {
+    public boolean e0;
+    public final df6 f0;
 
-    public te6(Status status, ue6 ue6Var) {
-        this.a = status;
-        this.b = ue6Var;
+    public te6(df6 df6Var, Context context, int i, long j, trb trbVar, boolean z, boolean z2) {
+        super(context, i, j, false, trbVar, false, z, z2);
+        this.f0 = df6Var;
+        this.e0 = true;
     }
 
     @Override
-    public final Status a() {
-        return this.a;
+    public final void J() {
+        this.f0.A0(null);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.k(parcel, 1, this.a, i);
-        a1f.k(parcel, 2, this.b, i);
-        a1f.s(parcel, r);
+    public final void N(ArrayList arrayList) {
+        int i;
+        df6 df6Var = this.f0;
+        a77 a77Var = df6Var.J0;
+        if (a77Var != null && a77Var.C3()) {
+            int i2 = 0;
+            if (arrayList != null) {
+                i = 0;
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    ye6 ye6Var = (ye6) arrayList.get(i3);
+                    if (ye6Var != null && !jfc.D(ye6Var.c)) {
+                        i++;
+                    }
+                }
+            } else {
+                i = 0;
+            }
+            if (this.e0 && i == 1) {
+                df6Var.q0 = ((ye6) arrayList.get(0)).a;
+            }
+            this.e0 = false;
+            kpa kpaVar = df6Var.W;
+            if (i != 1) {
+                i2 = 8;
+            }
+            kpaVar.setVisibility(i2);
+        }
+        super.N(arrayList);
     }
 }

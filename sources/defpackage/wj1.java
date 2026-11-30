@@ -1,20 +1,20 @@
 package defpackage;
 
 import java.util.Arrays;
-public final class wj1 extends vm5 {
+public final class wj1 extends zn5 {
     public final String b;
     public final boolean c;
     public final boolean d;
     public final String[] e;
-    public final vm5[] f;
+    public final zn5[] f;
 
-    public wj1(String str, boolean z, boolean z2, String[] strArr, vm5[] vm5VarArr) {
+    public wj1(String str, boolean z, boolean z2, String[] strArr, zn5[] zn5VarArr) {
         super("CTOC");
         this.b = str;
         this.c = z;
         this.d = z2;
         this.e = strArr;
-        this.f = vm5VarArr;
+        this.f = zn5VarArr;
     }
 
     public final boolean equals(Object obj) {

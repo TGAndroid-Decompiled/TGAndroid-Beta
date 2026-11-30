@@ -7,7 +7,7 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
 import org.telegram.messenger.Utilities;
-public final class gz1 extends jh5 {
+public final class gz1 extends ni5 {
     public final RectF X0;
     private final Path Y0;
     private final Path Z0;
@@ -28,10 +28,10 @@ public final class gz1 extends jh5 {
         this.b1 = -1.0f;
         this.c1 = -1.0f;
         this.e1 = -1;
-        this.f1 = gl.O(7.0f);
+        this.f1 = hl.O(7.0f);
         this.g1 = new Paint(1);
-        this.E = gl.O(8.0f);
-        this.F = gl.O(7.0f);
+        this.E = hl.O(8.0f);
+        this.F = hl.O(7.0f);
     }
 
     public static void A(Path path, float f, float f2, float f3, float f4, float f5, float f6, float f7) {
@@ -59,36 +59,36 @@ public final class gz1 extends jh5 {
         RectF rectF = this.X0;
         path.computeBounds(rectF, true);
         rectF.right -= this.f1;
-        if (rectF.height() < gl.O(44.0f)) {
+        if (rectF.height() < hl.O(44.0f)) {
             O = Math.round(rectF.height() * 0.36f);
         } else {
-            O = gl.O(7.0f);
+            O = hl.O(7.0f);
         }
         if (Math.abs(O - this.f1) > 0.5f) {
             this.f1 = O;
-            float f2 = O / gl.p;
-            this.E = gl.O(8.0f);
-            this.F = gl.O(f2);
+            float f2 = O / hl.p;
+            this.E = hl.O(8.0f);
+            this.F = hl.O(f2);
             p(0.0f, this.d1 + 0.01f);
             this.a1 = -1.0f;
             invalidate();
             return;
         }
-        float i = Utilities.i(this.d1, rectF.bottom - gl.O(8.0f), gl.O(8.0f) + rectF.top) - rectF.top;
+        float i = Utilities.i(this.d1, rectF.bottom - hl.O(8.0f), hl.O(8.0f) + rectF.top) - rectF.top;
         if (Math.abs(rectF.width() - this.a1) > 0.5f || Math.abs(rectF.height() - this.b1) > 0.5f || Math.abs(i - this.c1) > 0.5f) {
             float width = rectF.width();
             float height = rectF.height();
             this.a1 = width;
             this.b1 = height;
             this.c1 = i;
-            if (height < gl.O(44.0f)) {
+            if (height < hl.O(44.0f)) {
                 float f3 = height / 2.0f;
                 float f4 = this.f1;
-                float O2 = gl.O(7.0f);
-                float O3 = gl.O(4.0f);
+                float O2 = hl.O(7.0f);
+                float O3 = hl.O(4.0f);
                 double d = f3;
                 double d2 = O3;
-                float O4 = ((f4 + width) - gl.O(2.0f)) + ((float) ((d2 / Math.sin(Math.atan2(f4, d))) - d2));
+                float O4 = ((f4 + width) - hl.O(2.0f)) + ((float) ((d2 / Math.sin(Math.atan2(f4, d))) - d2));
                 float f5 = O4 - width;
                 float hypot = (float) Math.hypot(f5, d);
                 float f6 = f5 / hypot;
@@ -104,11 +104,11 @@ public final class gz1 extends jh5 {
                 path2.arcTo(0.0f, 0.0f, f3 * 2.0f, height, 90.0f, 180.0f, false);
                 path2.close();
             } else {
-                float O5 = gl.O(8.0f);
-                float O6 = gl.O(7.0f);
-                float min = Math.min(height / 2.0f, gl.O(18.0f));
+                float O5 = hl.O(8.0f);
+                float O6 = hl.O(7.0f);
+                float min = Math.min(height / 2.0f, hl.O(18.0f));
                 float f9 = i - O5;
-                float max = Math.max(gl.O(4.0f), Math.min(min, Math.min(f9, (height - i) - O5)));
+                float max = Math.max(hl.O(4.0f), Math.min(min, Math.min(f9, (height - i) - O5)));
                 Path path3 = this.Y0;
                 path3.rewind();
                 path3.moveTo(min, 0.0f);
@@ -119,10 +119,10 @@ public final class gz1 extends jh5 {
                 float f11 = height - max;
                 float min2 = Math.min(f11, i + O5);
                 path3.lineTo(width, max2);
-                float O7 = gl.O(2.0f);
-                float O8 = gl.O(1.5f);
+                float O7 = hl.O(2.0f);
+                float O8 = hl.O(1.5f);
                 double d3 = O7;
-                float O9 = ((O6 + width) - gl.O(2.0f)) + ((float) ((d3 / Math.sin(Math.atan2(O5, O6))) - d3));
+                float O9 = ((O6 + width) - hl.O(2.0f)) + ((float) ((d3 / Math.sin(Math.atan2(O5, O6))) - d3));
                 float f12 = O9 - width;
                 double d4 = f12;
                 float f13 = i - max2;

@@ -1,92 +1,159 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
+import android.net.Uri;
+import java.io.File;
+import java.net.URLEncoder;
 import org.telegram.messenger.Utilities;
-public final class ijc extends View implements ml4 {
-    public Paint a;
-    public Paint b;
-    public gn c;
-    public boolean d;
-    public lm e;
+import org.telegram.tgnet.TLRPC;
+public final class ijc {
+    public int a;
+    public boolean b;
+    public long c;
+    public Uri d;
+    public long e;
+    public Uri f;
+    public TLRPC.Document g;
+    public TLRPC.Document h;
+    public int i;
+    public int j;
+    public long k;
+    public double l;
+    public String m;
 
-    public final void a(long j, boolean z) {
-        long j2 = j % 60;
-        long j3 = (j - j2) / 60;
-        StringBuilder sb = new StringBuilder(5);
-        if (j3 < 10) {
-            sb.append('0');
+    public static Uri a(int i, int i2, TLRPC.Document document) {
+        StringBuilder l = jl9.l(i, "?account=", "&id=");
+        l.append(document.id);
+        l.append("&hash=");
+        l.append(document.access_hash);
+        l.append("&dc=");
+        l.append(document.dc_id);
+        l.append("&size=");
+        l.append(document.size);
+        l.append("&mime=");
+        l.append(URLEncoder.encode(document.mime_type, "UTF-8"));
+        l.append("&rid=");
+        l.append(i2);
+        l.append("&name=");
+        l.append(URLEncoder.encode(zc4.C(document), "UTF-8"));
+        l.append("&reference=");
+        byte[] bArr = document.file_reference;
+        if (bArr == null) {
+            bArr = new byte[0];
         }
-        sb.append(j3);
-        sb.append(':');
-        if (j2 < 10) {
-            sb.append('0');
-        }
-        sb.append(j2);
-        this.c.t(sb, z, true);
+        l.append(Utilities.f(bArr));
+        String sb = l.toString();
+        return Uri.parse("tg://" + zc4.s(null, document) + sb);
     }
 
-    public final void b(boolean z, boolean z2) {
-        float f;
-        this.d = z;
-        if (!z2) {
-            lm lmVar = this.e;
-            if (z) {
-                f = 1.0f;
+    public static ijc d(int i, TLRPC.Document document, TLRPC.Document document2, int i2, boolean z) {
+        TLRPC.TL_documentAttributeVideo tL_documentAttributeVideo;
+        String str;
+        String str2;
+        ?? obj = new Object();
+        int i3 = 0;
+        while (true) {
+            if (i3 < document.attributes.size()) {
+                TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i3);
+                if (documentAttribute instanceof TLRPC.TL_documentAttributeVideo) {
+                    tL_documentAttributeVideo = (TLRPC.TL_documentAttributeVideo) documentAttribute;
+                    break;
+                }
+                i3++;
             } else {
-                f = 0.0f;
+                tL_documentAttributeVideo = null;
+                break;
             }
-            lmVar.e(true, f);
         }
-        invalidate();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        Paint paint = this.b;
-        gn gnVar = this.c;
-        super.onDraw(canvas);
-        lm lmVar = this.e;
-        if (this.d) {
-            f = 1.0f;
+        if (tL_documentAttributeVideo != null && (str2 = tL_documentAttributeVideo.video_codec) != null) {
+            str = str2.toLowerCase();
         } else {
-            f = 0.0f;
+            str = null;
         }
-        float e = lmVar.e(false, f);
-        float M = gl.M(12.66f) * e;
-        float c = gnVar.c() + M;
-        RectF rectF = gl.P;
-        rectF.set(((getWidth() - c) / 2.0f) - gl.M(8.0f), gl.M(18.0f), ((getWidth() + c) / 2.0f) + gl.M(8.0f), gl.M(40.0f));
-        canvas.drawRoundRect(rectF, gl.M(18.0f), gl.M(18.0f), this.a);
-        if (e > 0.0f) {
-            paint.setAlpha((int) (Utilities.i((((float) Math.sin((((float) (System.currentTimeMillis() % 2000)) / 1000.0f) * 3.141592653589793d)) / 4.0f) + 0.75f, 1.0f, 0.0f) * 255.0f));
-            invalidate();
-            canvas.drawCircle(rectF.left + gl.M(10.66f), rectF.centerY(), gl.M(4.0f) * e, paint);
+        obj.a = i;
+        obj.g = document;
+        obj.c = document.id;
+        obj.d = a(i, i2, document);
+        if (document2 != null) {
+            obj.h = document2;
+            obj.e = document2.id;
+            obj.f = a(i, i2, document2);
+            zc4.H(i);
+            File K = zc4.K(document2, null, false, z);
+            if (K != null && K.exists()) {
+                obj.f = Uri.fromFile(K);
+            } else {
+                zc4.H(i);
+                File K2 = zc4.K(document2, null, true, z);
+                if (K2 != null && K2.exists()) {
+                    obj.f = Uri.fromFile(K2);
+                }
+            }
         }
-        gnVar.setBounds((int) (rectF.left + M), ((int) rectF.top) - gl.M(1.0f), (int) rectF.right, (int) rectF.bottom);
-        gnVar.draw(canvas);
+        obj.m = str;
+        long j = document.size;
+        obj.k = j;
+        if (tL_documentAttributeVideo != null) {
+            double d = tL_documentAttributeVideo.duration;
+            obj.i = tL_documentAttributeVideo.w;
+            obj.j = tL_documentAttributeVideo.h;
+            obj.l = j / d;
+        }
+        zc4.H(i);
+        File K3 = zc4.K(document, null, false, z);
+        if (K3 != null && K3.exists()) {
+            obj.d = Uri.fromFile(K3);
+            return obj;
+        }
+        zc4.H(i);
+        File K4 = zc4.K(document, null, true, z);
+        if (K4 != null && K4.exists()) {
+            obj.d = Uri.fromFile(K4);
+        }
+        return obj;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(45.0f), 1073741824));
-    }
-
-    @Override
-    public void setInvert(float f) {
-        this.a.setColor(en2.f(f, 1056964608, 268435456));
-        this.c.u(en2.f(f, -1, -16777216));
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (this.c != drawable && !super.verifyDrawable(drawable)) {
-            return false;
+    public final boolean b() {
+        Uri uri = this.d;
+        if (uri != null && "file".equalsIgnoreCase(uri.getScheme())) {
+            return true;
         }
-        return true;
+        return false;
+    }
+
+    public final boolean c() {
+        Uri uri = this.f;
+        if (uri != null && "file".equalsIgnoreCase(uri.getScheme())) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void e(boolean z) {
+        if (!b() && this.g != null) {
+            zc4.H(this.a);
+            File K = zc4.K(this.g, null, false, z);
+            if (K != null && K.exists()) {
+                this.d = Uri.fromFile(K);
+            } else {
+                zc4.H(this.a);
+                File K2 = zc4.K(this.g, null, true, z);
+                if (K2 != null && K2.exists()) {
+                    this.d = Uri.fromFile(K2);
+                }
+            }
+        }
+        if (!c() && this.h != null) {
+            zc4.H(this.a);
+            File K3 = zc4.K(this.h, null, false, z);
+            if (K3 != null && K3.exists()) {
+                this.f = Uri.fromFile(K3);
+                return;
+            }
+            zc4.H(this.a);
+            File K4 = zc4.K(this.h, null, true, z);
+            if (K4 != null && K4.exists()) {
+                this.f = Uri.fromFile(K4);
+            }
+        }
     }
 }

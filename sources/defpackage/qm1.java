@@ -20,11 +20,11 @@ public final class qm1 implements Runnable {
                 zArr[0] = true;
                 return;
             case 1:
-                xm3[] xm3VarArr = DictationAsr.a;
+                an3[] an3VarArr = DictationAsr.a;
                 zArr[0] = true;
                 return;
             case 2:
-                xm3[] xm3VarArr2 = DictationAsr.a;
+                an3[] an3VarArr2 = DictationAsr.a;
                 zArr[0] = true;
                 return;
             case 3:
@@ -44,7 +44,7 @@ public final class qm1 implements Runnable {
                 return;
             case 8:
                 if (!zArr[0]) {
-                    SharedPreferences e1 = ce7.e1();
+                    SharedPreferences e1 = ef7.e1();
                     e1.edit().putInt("showchattagsinfo", e1.getInt("showchattagsinfo", 3) - 1).apply();
                     zArr[0] = true;
                     return;

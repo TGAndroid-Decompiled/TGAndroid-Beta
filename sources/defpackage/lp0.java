@@ -25,19 +25,19 @@ public final class lp0 {
     public final mp0 n;
 
     public lp0(mp0 mp0Var, String str, String str2) {
-        String y;
+        String o;
         this.n = mp0Var;
         this.b = str;
         this.c = str2;
-        TLRPC.User X1 = ce7.s1(mp0Var.b).X1(Long.valueOf(mp0Var.c));
+        TLRPC.User X1 = ef7.s1(mp0Var.b).X1(Long.valueOf(mp0Var.c));
         DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str));
-        request.setTitle(cec.r(X1));
+        request.setTitle(jfc.r(X1));
         if (TextUtils.isEmpty(str2)) {
-            y = "Downloading file...";
+            o = "Downloading file...";
         } else {
-            y = me4.y("Downloading ", str2, "...");
+            o = uv6.o("Downloading ", str2, "...");
         }
-        request.setDescription(y);
+        request.setDescription(o);
         request.setNotificationVisibility(0);
         request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, str2);
         this.a = Long.valueOf(mp0Var.d.enqueue(request));

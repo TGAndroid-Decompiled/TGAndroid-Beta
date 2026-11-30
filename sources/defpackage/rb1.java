@@ -16,7 +16,7 @@ public final class rb1 extends Drawable {
     public final qb1 c;
     public final qb1 d;
     public boolean e;
-    public final lm f;
+    public final mm f;
     private final Path g;
     public final byte h;
     public float i;
@@ -45,8 +45,8 @@ public final class rb1 extends Drawable {
         this.d = qb1Var2;
         this.e = false;
         fv0 fv0Var = new fv0(this, (byte) 19);
-        t43 t43Var = t43.h;
-        this.f = new lm(fv0Var, 350L, t43Var, 0);
+        v43 v43Var = v43.h;
+        this.f = new mm(fv0Var, 350L, v43Var, 0);
         this.g = new Path();
         this.i = 21.0f;
         this.s = new float[12];
@@ -56,15 +56,15 @@ public final class rb1 extends Drawable {
         this.w = 1831565813;
         this.h = i;
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(gl.O(1.66f));
+        paint.setStrokeWidth(hl.O(1.66f));
         paint.setStrokeCap(Paint.Cap.ROUND);
-        qb1Var.n(0.3f, 250L, t43Var);
-        qb1Var.x(gl.o1("fonts/num.otf"));
-        qb1Var.w(gl.O(12.0f));
+        qb1Var.n(0.3f, 250L, v43Var);
+        qb1Var.x(hl.o1("fonts/num.otf"));
+        qb1Var.w(hl.O(12.0f));
         qb1Var.b = 17;
-        qb1Var2.n(0.3f, 250L, t43Var);
-        qb1Var2.x(gl.o1("fonts/num.otf"));
-        qb1Var2.w(gl.O(12.0f));
+        qb1Var2.n(0.3f, 250L, v43Var);
+        qb1Var2.x(hl.o1("fonts/num.otf"));
+        qb1Var2.w(hl.O(12.0f));
         qb1Var2.b = 17;
         g(-1, -15033089, -1);
     }
@@ -117,8 +117,8 @@ public final class rb1 extends Drawable {
     }
 
     public final void e(float f) {
-        this.d.w(gl.O(f));
-        this.c.w(gl.O(f));
+        this.d.w(hl.O(f));
+        this.c.w(hl.O(f));
     }
 
     public final void f(int i, boolean z, boolean z2) {
@@ -126,15 +126,15 @@ public final class rb1 extends Drawable {
         this.c.t(String.valueOf(i), z2, true);
         this.d.t(String.valueOf(i), z2, true);
         boolean z4 = this.p;
-        lm lmVar = this.f;
+        mm mmVar = this.f;
         if (z4 && z2 && z != this.e) {
             this.q = SystemClock.uptimeMillis();
             this.r = z;
             if (z) {
                 for (int i2 = 0; i2 < 12; i2++) {
                     this.s[i2] = (float) Math.toRadians((((c() * 2.0f) - 1.0f) * 12.0f) + ((i2 * 360.0f) / 12.0f));
-                    this.t[i2] = gl.O((c() * 5.0f) + 7.0f);
-                    this.u[i2] = gl.O((c() * 0.8f) + 1.0f) / 2.0f;
+                    this.t[i2] = hl.O((c() * 5.0f) + 7.0f);
+                    this.u[i2] = hl.O((c() * 0.8f) + 1.0f) / 2.0f;
                     if ((i2 & 1) == 1) {
                         z3 = true;
                     } else {
@@ -144,7 +144,7 @@ public final class rb1 extends Drawable {
                 }
             }
             this.e = z;
-            lmVar.f(z, true);
+            mmVar.f(z, true);
             invalidateSelf();
             return;
         }
@@ -153,7 +153,7 @@ public final class rb1 extends Drawable {
         }
         this.e = z;
         if (!z2) {
-            lmVar.f(z, true);
+            mmVar.f(z, true);
         }
         invalidateSelf();
     }
@@ -168,12 +168,12 @@ public final class rb1 extends Drawable {
 
     @Override
     public final int getIntrinsicHeight() {
-        return gl.M(24.0f);
+        return hl.M(24.0f);
     }
 
     @Override
     public final int getIntrinsicWidth() {
-        return gl.M(24.0f);
+        return hl.M(24.0f);
     }
 
     @Override
@@ -189,14 +189,14 @@ public final class rb1 extends Drawable {
     }
 
     @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
     public final void setBounds(int i, int i2, int i3, int i4) {
         super.setBounds(i, i2, i3, i4);
         this.n = getBounds().centerX();
         this.o = getBounds().centerY();
-    }
-
-    @Override
-    public final void setAlpha(int i) {
     }
 
     @Override

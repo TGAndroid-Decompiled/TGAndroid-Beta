@@ -1,56 +1,59 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public final class cp5 implements a96 {
-    public static final cp5 b = new cp5(null);
-    public static final l36 c = new l36(cp5.class, (byte) 0);
-    public final Object a;
+import android.os.AsyncTask;
+import android.os.SystemClock;
+import java.io.File;
+import java.io.RandomAccessFile;
+import org.telegram.messenger.Utilities;
+public final class cp5 extends AsyncTask {
+    public final String a;
+    public final File b;
+    public final String c;
+    public int d;
+    public RandomAccessFile e = null;
+    public boolean f = true;
+    public long g;
+    public final int h;
+    public final lp5 i;
 
-    public cp5(Object obj) {
-        this.a = obj;
+    public cp5(lp5 lp5Var, String str, File file, String str2, int i) {
+        this.i = lp5Var;
+        this.a = str;
+        this.b = file;
+        this.c = str2;
+        this.h = i;
     }
 
-    @Override
-    public final void b(Runnable runnable, Executor executor) {
-        try {
-            executor.execute(runnable);
-        } catch (Exception e) {
-            Logger a = c.a();
-            Level level = Level.SEVERE;
-            a.log(level, "RuntimeException while executing runnable " + runnable + " with executor " + executor, (Throwable) e);
+    public final void a(long j, long j2) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (j != j2) {
+            long j3 = this.g;
+            if (j3 != 0 && j3 >= elapsedRealtime - 100) {
+                return;
+            }
         }
+        this.g = elapsedRealtime;
+        Utilities.d.c(new bp5(this, j, j2, (byte) 0));
     }
 
     @Override
-    public final boolean cancel(boolean z) {
-        return false;
+    public final java.lang.Object doInBackground(java.lang.Object[] r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cp5.doInBackground(java.lang.Object[]):java.lang.Object");
     }
 
     @Override
-    public final Object get(long j, TimeUnit timeUnit) {
-        timeUnit.getClass();
-        return this.a;
+    public final void onCancelled() {
+        hl.d3(new uc4(this.i, this, 2, (byte) 4));
     }
 
     @Override
-    public final boolean isCancelled() {
-        return false;
-    }
-
-    @Override
-    public final boolean isDone() {
-        return true;
-    }
-
-    public final String toString() {
-        return super.toString() + "[status=SUCCESS, result=[" + this.a + "]]";
-    }
-
-    @Override
-    public final Object get() {
-        return this.a;
+    public final void onPostExecute(Object obj) {
+        int i;
+        if (((Boolean) obj).booleanValue()) {
+            i = 2;
+        } else {
+            i = 1;
+        }
+        hl.d3(new uc4(this.i, this, i, (byte) 4));
     }
 }

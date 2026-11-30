@@ -1,5 +1,5 @@
 package defpackage;
-public final class e12 extends gb {
+public final class e12 extends hb {
     public final f12 x;
 
     public e12(f12 f12Var, f12 f12Var2) {
@@ -9,19 +9,19 @@ public final class e12 extends gb {
 
     @Override
     public final boolean b() {
-        x24 x24Var;
-        s12 s12Var = this.x.l0;
+        a34 a34Var;
+        s12 s12Var = this.x.r0;
         if ((!s12Var.J || s12Var.r2) && s12Var.p3) {
             k12 k12Var = s12Var.v2;
             if (k12Var == s12Var.g2 || k12Var == s12Var.h2 || s12Var.V0().m()) {
                 k12 k12Var2 = s12Var.v2;
-                g72 g72Var = s12Var.g2;
-                if (k12Var2 != g72Var || ((x24Var = g72Var.F) != null && x24Var.getVisibility() == 0)) {
+                h72 h72Var = s12Var.g2;
+                if (k12Var2 != h72Var || ((a34Var = h72Var.F) != null && a34Var.getVisibility() == 0)) {
                     k12 k12Var3 = s12Var.v2;
-                    g72 g72Var2 = s12Var.h2;
-                    if (k12Var3 == g72Var2) {
-                        x24 x24Var2 = g72Var2.F;
-                        if (x24Var2 != null && x24Var2.getVisibility() == 0) {
+                    h72 h72Var2 = s12Var.h2;
+                    if (k12Var3 == h72Var2) {
+                        a34 a34Var2 = h72Var2.F;
+                        if (a34Var2 != null && a34Var2.getVisibility() == 0) {
                             return false;
                         }
                         return true;
@@ -40,7 +40,7 @@ public final class e12 extends gb {
     public final void e(float f, float f2, boolean z) {
         float f3;
         f12 f12Var = this.x;
-        s12 s12Var = f12Var.l0;
+        s12 s12Var = f12Var.r0;
         s12Var.i4 = f;
         float f4 = s12Var.a4;
         float f5 = 0.0f;
@@ -50,7 +50,7 @@ public final class e12 extends gb {
             } else {
                 f3 = 1.0f - f2;
             }
-            f = me4.A(f4, s12Var.b4, f3, f);
+            f = se4.A(f4, s12Var.b4, f3, f);
             s12Var.i4 = f;
         }
         s12Var.U2.setTranslationY(f);
@@ -63,9 +63,9 @@ public final class e12 extends gb {
         if (r7Var2 != null) {
             r7Var2.setTranslationY(s12Var.X2.getTranslationY());
         }
-        jh5 jh5Var = s12Var.a3;
-        if (jh5Var != null) {
-            jh5Var.setTranslationY(s12Var.X2.getTranslationY());
+        ni5 ni5Var = s12Var.a3;
+        if (ni5Var != null) {
+            ni5Var.setTranslationY(s12Var.X2.getTranslationY());
         }
         s12Var.c3.setTranslationY(s12Var.i4);
         s12Var.L1(0);
@@ -86,13 +86,13 @@ public final class e12 extends gb {
     @Override
     public final void f() {
         int i;
-        s12 s12Var = this.x.l0;
+        s12 s12Var = this.x.r0;
         s12Var.I1(s12Var.v2, 0);
         s12Var.Z3 = s12Var.Y3[0];
-        s12Var.v2.z();
+        s12Var.v2.y();
         if ((s12Var.v2 instanceof o22) && !s12Var.A3) {
             if (s12Var.d) {
-                i = gl.M(84.0f);
+                i = hl.M(84.0f);
             } else {
                 i = 0;
             }
@@ -106,7 +106,7 @@ public final class e12 extends gb {
     public final void g(int i, boolean z) {
         int i2;
         f12 f12Var = this.x;
-        s12 s12Var = f12Var.l0;
+        s12 s12Var = f12Var.r0;
         int i3 = s12Var.Z3;
         if (i3 > 0 && i3 != (i2 = s12Var.Y3[0]) && (z || s12Var.v2 == s12Var.q2)) {
             s12Var.a4 = i3;
@@ -123,6 +123,6 @@ public final class e12 extends gb {
                 p02Var.setVisibility(0);
             }
         }
-        s12Var.v2.A(i, z);
+        s12Var.v2.z(i, z);
     }
 }

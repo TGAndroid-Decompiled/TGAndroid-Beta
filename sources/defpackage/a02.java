@@ -6,7 +6,7 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class a02 implements ed, ed9, b99, pz4, nl0, oz4, m7, w42, f72, gj, z12 {
+public final class a02 implements fd, le9, ha9, k05, nl0, j05, m7, w42, g72, hj, z12 {
     public final byte a;
     public final s12 b;
 
@@ -16,8 +16,8 @@ public final class a02 implements ed, ed9, b99, pz4, nl0, oz4, m7, w42, f72, gj,
     }
 
     @Override
-    public final void a(org.telegram.tgnet.TLRPC.MessageMedia r87, android.text.Editable r88, defpackage.kj8 r89, java.util.ArrayList r90, final boolean r91, final int r92, final long r93) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a02.a(org.telegram.tgnet.TLRPC$MessageMedia, android.text.Editable, kj8, java.util.ArrayList, boolean, int, long):void");
+    public final void a(org.telegram.tgnet.TLRPC.MessageMedia r87, android.text.Editable r88, defpackage.tk8 r89, java.util.ArrayList r90, final boolean r91, final int r92, final long r93) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a02.a(org.telegram.tgnet.TLRPC$MessageMedia, android.text.Editable, tk8, java.util.ArrayList, boolean, int, long):void");
     }
 
     @Override
@@ -38,45 +38,7 @@ public final class a02 implements ed, ed9, b99, pz4, nl0, oz4, m7, w42, f72, gj,
     }
 
     @Override
-    public final void d(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
-        Editable editable2;
-        s12 s12Var = this.b;
-        z12 z12Var = s12Var.S1;
-        if (z12Var != null) {
-            z12Var.d(arrayList, editable, z, i, i2, j, z2, j2);
-            return;
-        }
-        e eVar = s12Var.Z1;
-        if (eVar != null && (eVar instanceof cv1)) {
-            cv1 cv1Var = (cv1) eVar;
-            if (cv1Var.q5()) {
-                cv1Var.E6(editable, null);
-                k5 accountInstance = cv1Var.getAccountInstance();
-                if (editable != null) {
-                    editable2 = editable;
-                } else {
-                    editable2 = null;
-                }
-                long j3 = cv1Var.l6;
-                y57 y57Var = cv1Var.F5;
-                y57 y57Var2 = cv1Var.m4;
-                y57 y57Var3 = cv1Var.H5;
-                n7a W6 = cv1Var.W6();
-                dp3 dp3Var = eaa.J;
-                new Thread(new z7a(null, arrayList, j3, accountInstance, editable2, false, null, y57Var3, y57Var, y57Var2, z, i, i2, null, W6, j, z2, j2, null)).start();
-                cv1Var.D4();
-                return;
-            }
-            return;
-        }
-        q12 q12Var = s12Var.W3;
-        if (q12Var != null) {
-            q12Var.f0(arrayList, editable, z, i, i2, j, z2, j2);
-        }
-    }
-
-    @Override
-    public final boolean e(int i, View view) {
+    public final boolean d(int i, View view) {
         TLRPC.User user;
         if (view instanceof l12) {
             l12 l12Var = (l12) view;
@@ -91,44 +53,91 @@ public final class a02 implements ed, ed9, b99, pz4, nl0, oz4, m7, w42, f72, gj,
     }
 
     @Override
-    public final void f(fd9 fd9Var) {
+    public final void e(me9 me9Var) {
         this.b.e1();
     }
 
     @Override
-    public final void g(int i) {
-        this.b.U2.getActionBarMenuOnItemClick().b(i);
+    public final void f(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+        Editable editable2;
+        s12 s12Var = this.b;
+        z12 z12Var = s12Var.S1;
+        if (z12Var != null) {
+            z12Var.f(arrayList, editable, z, i, i2, j, z2, j2);
+            return;
+        }
+        e eVar = s12Var.Z1;
+        if (eVar != null && (eVar instanceof cv1)) {
+            cv1 cv1Var = (cv1) eVar;
+            if (cv1Var.q5()) {
+                cv1Var.E6(editable, null);
+                k5 accountInstance = cv1Var.getAccountInstance();
+                if (editable != null) {
+                    editable2 = editable;
+                } else {
+                    editable2 = null;
+                }
+                long j3 = cv1Var.l6;
+                a77 a77Var = cv1Var.F5;
+                a77 a77Var2 = cv1Var.m4;
+                a77 a77Var3 = cv1Var.H5;
+                u8a W6 = cv1Var.W6();
+                gp3 gp3Var = kba.J;
+                new Thread(new g9a(null, arrayList, j3, accountInstance, editable2, false, null, a77Var3, a77Var, a77Var2, z, i, i2, null, W6, j, z2, j2, null)).start();
+                cv1Var.D4();
+                return;
+            }
+            return;
+        }
+        q12 q12Var = s12Var.W3;
+        if (q12Var != null) {
+            q12Var.z0(arrayList, editable, z, i, i2, j, z2, j2);
+        }
     }
 
     @Override
-    public final int h() {
-        return pqb.v0(pqb.d6, this.b.J0);
+    public final int g() {
+        return xrb.v0(xrb.d6, this.b.J0);
     }
 
     @Override
-    public final int k(kqb kqbVar, boolean z) {
+    public final void j(int i) {
+        s12 s12Var = this.b;
+        gr3 gr3Var = s12Var.C4;
+        if (Build.VERSION.SDK_INT >= 31 && gr3Var != null) {
+            if (uxd.a(i, 4)) {
+                x05 e = s12Var.X0.e();
+                e.b(s12Var.b.getY(), s12Var.b.getWidth(), s12Var.b.getY() + s12Var.b.getHeight());
+                gr3Var.h(e);
+            }
+            gr3Var.e(s12Var.F4, s12Var.b.getWidth(), s12Var.b.getHeight());
+        }
+    }
+
+    @Override
+    public final int k(trb trbVar, boolean z) {
         float f;
         int i;
         byte b = this.a;
         s12 s12Var = this.b;
         switch (b) {
             case 4:
-                if (l96.e(262144)) {
+                if (oa6.e(262144)) {
                     f = 0.85f;
                 } else {
                     f = 0.76f;
                 }
                 if (z) {
-                    i = pqb.a7;
+                    i = xrb.a7;
                 } else {
-                    i = pqb.i5;
+                    i = xrb.i5;
                 }
-                int v0 = pqb.v0(i, kqbVar);
-                int v02 = pqb.v0(pqb.d6, kqbVar);
+                int v0 = xrb.v0(i, trbVar);
+                int v02 = xrb.v0(xrb.d6, trbVar);
                 if (s12Var.j4) {
-                    return en2.f(0.75f, v02, s12Var.k4);
+                    return fn2.f(0.75f, v02, s12Var.k4);
                 }
-                return awd.m(f, v0, v02);
+                return cyd.m(f, v0, v02);
             case 5:
                 if (s12Var.j4) {
                     return 0;
@@ -147,7 +156,7 @@ public final class a02 implements ed, ed9, b99, pz4, nl0, oz4, m7, w42, f72, gj,
                 return 352321535;
             default:
                 if (s12Var.j4) {
-                    if (gl.B(s12Var.k4) <= 0.72f) {
+                    if (hl.B(s12Var.k4) <= 0.72f) {
                         return 1090519039;
                     }
                 } else if (z) {
@@ -158,21 +167,12 @@ public final class a02 implements ed, ed9, b99, pz4, nl0, oz4, m7, w42, f72, gj,
     }
 
     @Override
-    public final void q(int i) {
-        s12 s12Var = this.b;
-        dr3 dr3Var = s12Var.C4;
-        if (Build.VERSION.SDK_INT >= 31 && dr3Var != null) {
-            if (svd.a(i, 4)) {
-                c05 e = s12Var.X0.e();
-                e.b(s12Var.b.getY(), s12Var.b.getWidth(), s12Var.b.getY() + s12Var.b.getHeight());
-                dr3Var.h(e);
-            }
-            dr3Var.e(s12Var.F4, s12Var.b.getWidth(), s12Var.b.getHeight());
-        }
+    public final void m(int i) {
+        this.b.U2.getActionBarMenuOnItemClick().b(i);
     }
 
     @Override
-    public final void w(hd hdVar, int i) {
+    public final void u(id idVar, int i) {
         s12 s12Var = this.b;
         s12Var.A4 = true;
         s12Var.dismiss();

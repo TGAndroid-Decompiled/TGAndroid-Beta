@@ -1,46 +1,17 @@
 package defpackage;
-public final class epd extends lpd {
-    public final transient int r;
-    public final transient int s;
-    public final lpd w;
+public final class epd implements cu7 {
+    public static final epd a = new Object();
 
-    public epd(lpd lpdVar, int i, int i2) {
-        super((byte) 4);
-        this.w = lpdVar;
-        this.r = i;
-        this.s = i2;
+    static {
+        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)));
     }
 
     @Override
-    public final Object get(int i) {
-        a8f.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override
-    public final lpd subList(int i, int i2) {
-        a8f.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

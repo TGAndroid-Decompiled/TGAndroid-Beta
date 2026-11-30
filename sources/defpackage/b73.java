@@ -1,20 +1,52 @@
 package defpackage;
-public enum b73 implements es7 {
-    COLLECTION_UNKNOWN(0),
-    COLLECTION_SDK_NOT_INSTALLED(1),
-    COLLECTION_ENABLED(2),
-    COLLECTION_DISABLED(3),
-    COLLECTION_DISABLED_REMOTE(4),
-    COLLECTION_SAMPLED(5);
-    
-    public final byte a;
 
-    b73(int i) {
-        this.a = i;
+import android.content.SharedPreferences;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class b73 {
+    public final SharedPreferences a;
+    public final mj4 b;
+    public final Object c;
+    public TaskCompletionSource d;
+    public boolean e;
+    public boolean f;
+    public Boolean g;
+    public final TaskCompletionSource h;
+
+    public b73(defpackage.mj4 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b73.<init>(mj4):void");
     }
 
-    @Override
-    public final int a() {
-        return this.a;
+    public final synchronized boolean a() {
+        boolean z;
+        String str;
+        String str2;
+        Boolean bool = this.g;
+        if (bool != null) {
+            z = bool.booleanValue();
+        } else {
+            try {
+                z = this.b.h();
+            } catch (IllegalStateException unused) {
+                z = false;
+            }
+        }
+        if (z) {
+            str = "ENABLED";
+        } else {
+            str = "DISABLED";
+        }
+        if (this.g == null) {
+            str2 = "global Firebase setting";
+        } else if (this.f) {
+            str2 = "firebase_crashlytics_collection_enabled manifest flag";
+        } else {
+            str2 = "API";
+        }
+        String j = b00.j("Crashlytics automatic data collection ", str, " by ", str2, ".");
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", j, null);
+        }
+        return z;
     }
 }

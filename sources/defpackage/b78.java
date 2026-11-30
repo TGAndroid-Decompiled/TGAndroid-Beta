@@ -1,37 +1,50 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-public final class b78 extends in2 {
-    public final byte E;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+public final class b78 extends qub {
+    public final byte I = 1;
 
-    public b78(Drawable drawable, Drawable drawable2, int i, int i2) {
-        super(drawable, drawable2, i, i2);
-        this.E = (byte) 3;
+    public b78(Context context, zm5 zm5Var, int i) {
+        super(context, zm5Var, i);
+    }
+
+    public final void b(Canvas canvas) {
+        super.draw(canvas);
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.E;
+    public final void draw(Canvas canvas) {
+        switch (this.I) {
+            case 0:
+                if (canvas.isHardwareAccelerated()) {
+                    super.draw(canvas);
+                    return;
+                } else {
+                    xlc.a(canvas, this, new uk7(this, (byte) 11));
+                    return;
+                }
+            default:
+                super.draw(canvas);
+                return;
+        }
     }
 
-    public b78(Drawable drawable, Drawable drawable2, byte b) {
-        super(drawable, drawable2);
-        this.E = b;
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.I) {
+            case 1:
+                if (getParent() != null && getParent().getParent() != null) {
+                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+                }
+                return super.onInterceptTouchEvent(motionEvent);
+            default:
+                return super.onInterceptTouchEvent(motionEvent);
+        }
     }
 
-    private final void a(ColorFilter colorFilter) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
-    }
-
-    private final void d(ColorFilter colorFilter) {
-    }
-
-    private final void e(ColorFilter colorFilter) {
+    public b78(Context context, zm5 zm5Var, int i, long j, trb trbVar) {
+        super(context, zm5Var, i, j, trbVar);
     }
 }

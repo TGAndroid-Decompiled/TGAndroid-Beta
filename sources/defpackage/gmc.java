@@ -1,170 +1,138 @@
 package defpackage;
 
-import android.graphics.Matrix;
-import android.opengl.EGL14;
-import android.opengl.EGLSurface;
-import android.opengl.GLES20;
-import org.webrtc.GlUtil;
-import org.webrtc.Logging;
-import org.webrtc.VideoFrame;
-public final class gmc implements Runnable {
-    public final byte a;
-    public final jmc b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.ActionBar.e;
+public final class gmc extends umc {
+    public boolean W;
+    private final Path a0;
+    public final hmc b0;
 
-    public gmc(jmc jmcVar, byte b) {
-        this.a = b;
-        this.b = jmcVar;
+    public gmc(hmc hmcVar, Context context) {
+        super(context, null);
+        this.b0 = hmcVar;
+        this.a0 = new Path();
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        boolean z2;
-        int rotatedWidth;
-        int rotatedHeight;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        boolean z3;
-        EGLSurface eGLSurface;
-        byte b = this.a;
-        jmc jmcVar = this.b;
-        switch (b) {
-            case 0:
-                synchronized (jmcVar.y) {
-                    VideoFrame videoFrame = jmcVar.E;
-                    if (videoFrame != null) {
-                        jmcVar.E = null;
-                        emc emcVar = jmcVar.r;
-                        if (emcVar != null && emcVar.hasSurface()) {
-                            synchronized (jmcVar.f) {
-                                long j = jmcVar.n;
-                                if (j != Long.MAX_VALUE) {
-                                    if (j > 0) {
-                                        long nanoTime = System.nanoTime();
-                                        long j2 = jmcVar.h;
-                                        if (nanoTime >= j2) {
-                                            long j3 = j2 + jmcVar.n;
-                                            jmcVar.h = j3;
-                                            jmcVar.h = Math.max(j3, nanoTime);
-                                        }
-                                    }
-                                    z = true;
-                                }
-                                z = false;
-                            }
-                            System.nanoTime();
-                            if (Math.abs(jmcVar.I) != 90 && Math.abs(jmcVar.I) != 270) {
-                                z2 = false;
-                            } else {
-                                z2 = true;
-                            }
-                            if (z2) {
-                                rotatedWidth = videoFrame.getRotatedHeight();
-                            } else {
-                                rotatedWidth = videoFrame.getRotatedWidth();
-                            }
-                            float f5 = rotatedWidth;
-                            if (z2) {
-                                rotatedHeight = videoFrame.getRotatedWidth();
-                            } else {
-                                rotatedHeight = videoFrame.getRotatedHeight();
-                            }
-                            float f6 = f5 / rotatedHeight;
-                            synchronized (jmcVar.F) {
-                                f = jmcVar.G;
-                                if (f == 0.0f) {
-                                    f = f6;
-                                }
-                            }
-                            if (f6 > f) {
-                                f3 = f / f6;
-                                f2 = 1.0f;
-                            } else {
-                                f2 = f6 / f;
-                                f3 = 1.0f;
-                            }
-                            jmcVar.x.reset();
-                            jmcVar.x.preTranslate(0.5f, 0.5f);
-                            jmcVar.x.preRotate(jmcVar.I);
-                            Matrix matrix = jmcVar.x;
-                            if (jmcVar.H) {
-                                f4 = -1.0f;
-                            } else {
-                                f4 = 1.0f;
-                            }
-                            matrix.preScale(f4, 1.0f);
-                            jmcVar.x.preScale(f3, f2);
-                            jmcVar.x.preTranslate(-0.5f, -0.5f);
-                            if (z) {
-                                try {
-                                    try {
-                                        jmcVar.s.a(videoFrame, jmcVar.w, jmcVar.x, jmcVar.r.surfaceWidth(), jmcVar.r.surfaceHeight(), z2, false);
-                                        emc emcVar2 = jmcVar.r;
-                                        EGLSurface eGLSurface2 = emcVar2.e;
-                                        if (eGLSurface2 != EGL14.EGL_NO_SURFACE) {
-                                            z3 = true;
-                                        } else {
-                                            z3 = false;
-                                        }
-                                        if (z3) {
-                                            emcVar2.c(eGLSurface2);
-                                            jmcVar.s.a(videoFrame, jmcVar.w, jmcVar.x, jmcVar.r.surfaceWidth(), jmcVar.r.surfaceHeight(), z2, true);
-                                            jmcVar.r.e(true);
-                                            jmcVar.r.makeCurrent();
-                                        }
-                                        System.nanoTime();
-                                        jmcVar.r.e(false);
-                                        if (!jmcVar.a) {
-                                            jmcVar.a = true;
-                                            gl.d3(new ibb((qpb) jmcVar, (byte) 20));
-                                        }
-                                    } catch (GlUtil.GlOutOfMemoryException e) {
-                                        Logging.e("VoIPEglRenderer", jmcVar.b + "Error while drawing frame", e);
-                                        jmcVar.w.d();
-                                        gpc gpcVar = jmcVar.s;
-                                        fpc fpcVar = gpcVar.d;
-                                        fpcVar.a = null;
-                                        int[] iArr = fpcVar.b;
-                                        if (iArr != null) {
-                                            GLES20.glDeleteTextures(3, iArr, 0);
-                                            fpcVar.b = null;
-                                        }
-                                        gpcVar.e = null;
-                                        jmcVar.J.release();
-                                    }
-                                } finally {
-                                    videoFrame.release();
-                                }
-                            }
-                            jmcVar.d(z);
-                            return;
-                        }
-                        jmcVar.c("Dropping frame - No surface");
-                        return;
-                    }
-                    return;
-                }
-            default:
-                emc emcVar3 = jmcVar.r;
-                if (emcVar3 != null && emcVar3.hasSurface()) {
-                    jmcVar.c("clearSurface");
-                    GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-                    GLES20.glClear(16384);
-                    jmcVar.r.e(false);
-                }
-                emc emcVar4 = jmcVar.r;
-                if (emcVar4 != null && (eGLSurface = emcVar4.e) != EGL14.EGL_NO_SURFACE) {
-                    emcVar4.c(eGLSurface);
-                    jmcVar.c("clearSurface in background");
-                    GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-                    GLES20.glClear(16384);
-                    jmcVar.r.e(true);
-                    jmcVar.r.makeCurrent();
-                    return;
-                }
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.W) {
+            this.a0.rewind();
+            float O = hl.O(24.0f);
+            RectF rectF = hl.P;
+            rectF.set(0.0f, hl.m, getWidth(), getHeight());
+            this.a0.addRoundRect(rectF, O, O, Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.a0);
         }
+        super.dispatchDraw(canvas);
+        if (this.W) {
+            canvas.restore();
+        }
+    }
+
+    @Override
+    public final boolean g(MotionEvent motionEvent) {
+        e b0 = ((ol6) this.b0).b0();
+        if (!(b0 instanceof nl6)) {
+            return false;
+        }
+        return ((nl6) b0).V(motionEvent, false);
+    }
+
+    @Override
+    public float getAvailableTranslationX() {
+        return getMeasuredWidth();
+    }
+
+    @Override
+    public long getManualScrollDuration() {
+        return 320L;
+    }
+
+    @Override
+    public final boolean i(MotionEvent motionEvent) {
+        e b0 = ((ol6) this.b0).b0();
+        if (b0 instanceof nl6) {
+            return ((nl6) b0).V(motionEvent, true);
+        }
+        return false;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+    }
+
+    @Override
+    public void setLayoutParams(ViewGroup.LayoutParams layoutParams) {
+        super.setLayoutParams(layoutParams);
+    }
+
+    public void setTabletLayout(boolean z) {
+        if (this.W == z) {
+            return;
+        }
+        this.W = z;
+        invalidate();
+    }
+
+    @Override
+    public final void t(View view, View view2, int i, int i2) {
+        this.b0.Y();
+    }
+
+    @Override
+    public final void v() {
+        gk3 gk3Var;
+        hmc hmcVar = this.b0;
+        ol6 ol6Var = (ol6) hmcVar;
+        if (ol6Var.J != null) {
+            ol6Var.t0(ol6Var.c.getCurrentPosition(), true);
+            ol6Var.u0(false, 0.0f);
+        }
+        ol6Var.c0();
+        gmc gmcVar = ol6Var.c;
+        if (gmcVar != null) {
+            int currentPosition = gmcVar.getCurrentPosition();
+            ol6Var.h0(true);
+            if (currentPosition != 3) {
+                ol6Var.a0(3);
+            }
+            Integer num = ol6Var.M;
+            if (num != null && currentPosition == ol6Var.w && (gk3Var = ol6Var.N) != null) {
+                gk3Var.P4(num.intValue());
+                ol6Var.M = null;
+            }
+        }
+        if (ol6Var.y) {
+            ol6Var.y = false;
+            hl.d3(new jl6(ol6Var, (byte) 6));
+        }
+        hmcVar.Y();
+    }
+
+    @Override
+    public final void x(boolean z) {
+        hmc hmcVar = this.b0;
+        ol6 ol6Var = (ol6) hmcVar;
+        boolean z2 = !z;
+        if (ol6Var.J != null) {
+            float positionAnimated = ol6Var.c.getPositionAnimated();
+            ol6Var.u0(z2, positionAnimated);
+            if (!z) {
+                ol6Var.t0(Math.round(positionAnimated), true);
+            }
+        }
+        ol6Var.i0();
+        ol6Var.c0();
+        ol6Var.b.invalidate();
+        hmcVar.Y();
+        hmcVar.checkSystemBarColors();
     }
 }

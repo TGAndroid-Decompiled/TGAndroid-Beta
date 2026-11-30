@@ -1,94 +1,170 @@
 package defpackage;
-public abstract class vof {
-    public static final bjd a;
+
+import j$.util.DesugarCollections;
+import java.nio.charset.Charset;
+import java.util.AbstractList;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
+import java.util.RandomAccess;
+public final class vof extends qmf implements RandomAccess, xof {
+    public final List b;
 
     static {
-        if (tof.e && tof.d) {
-            int i = alf.a;
-        }
-        a = new bjd((byte) 4);
+        new vof();
     }
 
-    public static int a(byte[] bArr, int i, int i2) {
-        int i3;
-        int i4 = i2 - i;
-        int i5 = bArr[i - 1];
-        if (i4 != 0) {
-            if (i4 != 1) {
-                if (i4 == 2) {
-                    int i6 = bArr[i];
-                    int i7 = bArr[i + 1];
-                    if (i5 <= -12 && i6 <= -65 && i7 <= -65) {
-                        i3 = i7 << 16;
-                        i5 ^= i6 << 8;
-                    } else {
-                        return -1;
-                    }
-                } else {
-                    kr5.f();
-                    return 0;
-                }
+    public vof(int i) {
+        super(true);
+        ArrayList arrayList = new ArrayList(i);
+        this.b = arrayList;
+    }
+
+    @Override
+    public final void add(int i, Object obj) {
+        h();
+        this.b.add(i, (String) obj);
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override
+    public final boolean addAll(int i, Collection collection) {
+        h();
+        if (collection instanceof xof) {
+            collection = ((xof) collection).zzh();
+        }
+        boolean addAll = this.b.addAll(i, collection);
+        ((AbstractList) this).modCount++;
+        return addAll;
+    }
+
+    @Override
+    public final Object b(int i) {
+        return this.b.get(i);
+    }
+
+    @Override
+    public final void clear() {
+        h();
+        this.b.clear();
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override
+    public final String get(int i) {
+        String str;
+        List list = this.b;
+        Object obj = list.get(i);
+        if (obj instanceof String) {
+            return (String) obj;
+        }
+        if (obj instanceof cnf) {
+            cnf cnfVar = (cnf) obj;
+            Charset charset = jof.a;
+            if (cnfVar.j() == 0) {
+                str = "";
             } else {
-                int i8 = bArr[i];
-                if (i5 <= -12 && i8 <= -65) {
-                    i3 = i8 << 8;
-                } else {
-                    return -1;
-                }
+                str = new String(cnfVar.b, 0, cnfVar.j(), charset);
             }
-            return i5 ^ i3;
-        } else if (i5 <= -12) {
-            return i5;
-        } else {
-            return -1;
+            int j = cnfVar.j();
+            byte[] bArr = cnfVar.b;
+            nqf.a.getClass();
+            if (tkd.b(j, bArr)) {
+                list.set(i, str);
+            }
+            return str;
         }
+        byte[] bArr2 = (byte[]) obj;
+        String str2 = new String(bArr2, jof.a);
+        tkd tkdVar = nqf.a;
+        int length = bArr2.length;
+        tkdVar.getClass();
+        if (tkd.b(length, bArr2)) {
+            list.set(i, str2);
+        }
+        return str2;
     }
 
-    public static int b(java.lang.String r9, byte[] r10, int r11, int r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vof.b(java.lang.String, byte[], int, int):int");
+    @Override
+    public final Object remove(int i) {
+        h();
+        Object remove = this.b.remove(i);
+        ((AbstractList) this).modCount++;
+        if (remove instanceof String) {
+            return (String) remove;
+        }
+        if (remove instanceof cnf) {
+            cnf cnfVar = (cnf) remove;
+            Charset charset = jof.a;
+            if (cnfVar.j() == 0) {
+                return "";
+            }
+            return new String(cnfVar.b, 0, cnfVar.j(), charset);
+        }
+        return new String((byte[]) remove, jof.a);
     }
 
-    public static int c(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length && str.charAt(i) < 128) {
-            i++;
+    @Override
+    public final Object set(int i, Object obj) {
+        h();
+        Object obj2 = this.b.set(i, (String) obj);
+        if (obj2 instanceof String) {
+            return (String) obj2;
         }
-        int i2 = length;
-        while (true) {
-            if (i >= length) {
-                break;
+        if (obj2 instanceof cnf) {
+            cnf cnfVar = (cnf) obj2;
+            Charset charset = jof.a;
+            if (cnfVar.j() == 0) {
+                return "";
             }
-            char charAt = str.charAt(i);
-            if (charAt < 2048) {
-                i2 += (127 - charAt) >>> 31;
-                i++;
-            } else {
-                int length2 = str.length();
-                int i3 = 0;
-                while (i < length2) {
-                    char charAt2 = str.charAt(i);
-                    if (charAt2 < 2048) {
-                        i3 += (127 - charAt2) >>> 31;
-                    } else {
-                        i3 += 2;
-                        if (charAt2 >= 55296 && charAt2 <= 57343) {
-                            if (Character.codePointAt(str, i) >= 65536) {
-                                i++;
-                            } else {
-                                throw new uof(i, length2);
-                            }
-                        }
-                    }
-                    i++;
-                }
-                i2 += i3;
-            }
+            return new String(cnfVar.b, 0, cnfVar.j(), charset);
         }
-        if (i2 >= length) {
-            return i2;
+        return new String((byte[]) obj2, jof.a);
+    }
+
+    @Override
+    public final int size() {
+        return this.b.size();
+    }
+
+    @Override
+    public final xof zzd() {
+        if (this.a) {
+            return new jqf(this);
         }
-        m6d.g(i2 + 4294967296L);
-        return 0;
+        return this;
+    }
+
+    @Override
+    public final iof zzg(int i) {
+        List list = this.b;
+        if (i >= list.size()) {
+            ArrayList arrayList = new ArrayList(i);
+            arrayList.addAll(list);
+            return new vof(arrayList);
+        }
+        vd8.d();
+        return null;
+    }
+
+    @Override
+    public final List zzh() {
+        return DesugarCollections.unmodifiableList(this.b);
+    }
+
+    public vof(ArrayList arrayList) {
+        super(true);
+        this.b = arrayList;
+    }
+
+    public vof() {
+        super(false);
+        this.b = Collections.EMPTY_LIST;
+    }
+
+    @Override
+    public final boolean addAll(Collection collection) {
+        return addAll(this.b.size(), collection);
     }
 }

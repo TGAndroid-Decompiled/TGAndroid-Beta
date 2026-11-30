@@ -1,60 +1,45 @@
 package defpackage;
 
-import android.view.View;
-public final class uta implements View.OnClickListener {
-    public final byte a;
-    public final kxa b;
-    public final int c;
+import android.graphics.PointF;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class uta {
+    public static final Pattern a = Pattern.compile("\\{([^}]*)\\}");
+    public static final Pattern b;
+    public static final Pattern c;
+    public static final Pattern d;
 
-    public uta(kxa kxaVar, int i, byte b) {
-        this.a = b;
-        this.b = kxaVar;
-        this.c = i;
+    static {
+        String str = egc.a;
+        Locale locale = Locale.US;
+        b = Pattern.compile(String.format(locale, "\\\\pos\\((%1$s),(%1$s)\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
+        c = Pattern.compile(String.format(locale, "\\\\move\\(%1$s,%1$s,(%1$s),(%1$s)(?:,%1$s,%1$s)?\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
+        d = Pattern.compile("\\\\an(\\d+)");
     }
 
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        int i = -1;
-        int i2 = this.c;
-        kxa kxaVar = this.b;
-        switch (b) {
-            case 0:
-                kxaVar.P2 = i2;
-                tva tvaVar = kxaVar.U1;
-                int currentPosition = tvaVar.getCurrentPosition();
-                if (i2 > kxaVar.x1()) {
-                    i = 1;
-                }
-                tvaVar.F(currentPosition + i);
-                return;
-            case 1:
-                kxaVar.P2 = i2;
-                tva tvaVar2 = kxaVar.U1;
-                int currentPosition2 = tvaVar2.getCurrentPosition();
-                if (i2 > kxaVar.x1()) {
-                    i = 1;
-                }
-                tvaVar2.F(currentPosition2 + i);
-                return;
-            case 2:
-                kxaVar.P2 = i2;
-                tva tvaVar3 = kxaVar.U1;
-                int currentPosition3 = tvaVar3.getCurrentPosition();
-                if (i2 > kxaVar.x1()) {
-                    i = 1;
-                }
-                tvaVar3.F(currentPosition3 + i);
-                return;
-            default:
-                kxaVar.P2 = i2;
-                tva tvaVar4 = kxaVar.U1;
-                int currentPosition4 = tvaVar4.getCurrentPosition();
-                if (i2 > kxaVar.x1()) {
-                    i = 1;
-                }
-                tvaVar4.F(currentPosition4 + i);
-                return;
+    public static PointF a(String str) {
+        String group;
+        String group2;
+        Matcher matcher = b.matcher(str);
+        Matcher matcher2 = c.matcher(str);
+        boolean find = matcher.find();
+        boolean find2 = matcher2.find();
+        if (find) {
+            if (find2) {
+                xjd.e("SsaStyle.Overrides", "Override has both \\pos(x,y) and \\move(x1,y1,x2,y2); using \\pos values. override='" + str + "'");
+            }
+            group = matcher.group(1);
+            group2 = matcher.group(2);
+        } else if (find2) {
+            group = matcher2.group(1);
+            group2 = matcher2.group(2);
+        } else {
+            return null;
         }
+        group.getClass();
+        float parseFloat = Float.parseFloat(group.trim());
+        group2.getClass();
+        return new PointF(parseFloat, Float.parseFloat(group2.trim()));
     }
 }

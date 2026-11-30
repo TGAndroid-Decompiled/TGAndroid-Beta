@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.ArrayDeque;
-public abstract class fe1 implements zgb {
+public abstract class fe1 implements gib {
     public final ArrayDeque a = new ArrayDeque();
     public final ArrayDeque b;
     public final ArrayDeque c;
@@ -12,14 +12,14 @@ public abstract class fe1 implements zgb {
 
     public fe1() {
         for (int i = 0; i < 10; i++) {
-            this.a.add(new ehb());
+            this.a.add(new lib());
         }
         this.b = new ArrayDeque();
         for (int i2 = 0; i2 < 2; i2++) {
             ArrayDeque arrayDeque = this.b;
-            td1 td1Var = new td1(this, (byte) 1);
+            ce1 ce1Var = new ce1(this, (byte) 0);
             ?? obj = new Object();
-            obj.c = td1Var;
+            obj.c = ce1Var;
             arrayDeque.add(obj);
         }
         this.c = new ArrayDeque();
@@ -44,7 +44,7 @@ public abstract class fe1 implements zgb {
         } else {
             z = false;
         }
-        yye.p(z);
+        u0f.p(z);
         ArrayDeque arrayDeque = this.a;
         if (arrayDeque.isEmpty()) {
             return null;
@@ -57,14 +57,14 @@ public abstract class fe1 implements zgb {
     @Override
     public final void e(Object obj) {
         boolean z;
-        ehb ehbVar = (ehb) obj;
-        if (ehbVar == this.d) {
+        lib libVar = (lib) obj;
+        if (libVar == this.d) {
             z = true;
         } else {
             z = false;
         }
-        yye.f(z);
-        de1 de1Var = (de1) ehbVar;
+        u0f.f(z);
+        de1 de1Var = (de1) libVar;
         if (!de1Var.isEndOfStream()) {
             long j = de1Var.e;
             if (j != Long.MIN_VALUE) {
@@ -83,7 +83,7 @@ public abstract class fe1 implements zgb {
         this.d = null;
     }
 
-    public abstract t05 f();
+    public abstract o15 f();
 
     @Override
     public void flush() {
@@ -98,7 +98,7 @@ public abstract class fe1 implements zgb {
                 break;
             }
             de1 de1Var = (de1) arrayDeque2.poll();
-            String str = xec.a;
+            String str = egc.a;
             de1Var.clear();
             arrayDeque.add(de1Var);
         }
@@ -113,7 +113,7 @@ public abstract class fe1 implements zgb {
     public abstract void g(de1 de1Var);
 
     @Override
-    public fhb c() {
+    public mib c() {
         ArrayDeque arrayDeque = this.b;
         if (arrayDeque.isEmpty()) {
             return null;
@@ -121,29 +121,29 @@ public abstract class fe1 implements zgb {
         while (true) {
             ArrayDeque arrayDeque2 = this.c;
             if (!arrayDeque2.isEmpty()) {
-                String str = xec.a;
+                String str = egc.a;
                 if (((de1) arrayDeque2.peek()).e <= this.e) {
                     de1 de1Var = (de1) arrayDeque2.poll();
                     boolean isEndOfStream = de1Var.isEndOfStream();
                     ArrayDeque arrayDeque3 = this.a;
                     if (isEndOfStream) {
-                        fhb fhbVar = (fhb) arrayDeque.pollFirst();
-                        fhbVar.addFlag(4);
+                        mib mibVar = (mib) arrayDeque.pollFirst();
+                        mibVar.addFlag(4);
                         de1Var.clear();
                         arrayDeque3.add(de1Var);
-                        return fhbVar;
+                        return mibVar;
                     }
                     g(de1Var);
                     if (i()) {
-                        t05 f = f();
-                        fhb fhbVar2 = (fhb) arrayDeque.pollFirst();
+                        o15 f = f();
+                        mib mibVar2 = (mib) arrayDeque.pollFirst();
                         long j = de1Var.e;
-                        fhbVar2.timeUs = j;
-                        fhbVar2.a = f;
-                        fhbVar2.b = j;
+                        mibVar2.timeUs = j;
+                        mibVar2.a = f;
+                        mibVar2.b = j;
                         de1Var.clear();
                         arrayDeque3.add(de1Var);
-                        return fhbVar2;
+                        return mibVar2;
                     }
                     de1Var.clear();
                     arrayDeque3.add(de1Var);

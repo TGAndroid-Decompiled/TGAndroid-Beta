@@ -1,32 +1,22 @@
 package defpackage;
+public final class ts9 {
+    public static final ts9 a;
+    public static final ts9 b;
+    public static final ts9[] c;
 
-import android.view.Surface;
-public final class ts9 implements zt9 {
-    public final us9 a;
-    public final zt9 b;
-
-    public ts9(us9 us9Var, zt9 zt9Var) {
-        this.a = us9Var;
-        this.b = zt9Var;
+    static {
+        ?? r0 = new Enum("FRONT", 0);
+        a = r0;
+        ?? r1 = new Enum("BACK", 1);
+        b = r1;
+        c = new ts9[]{r0, r1};
     }
 
-    @Override
-    public final void a(int i, int i2) {
-        if (this.a.W != i || this.a.X != i2) {
-            this.a.W = i;
-            this.a.X = i2;
-            gl.d3(new d89(this, (byte) 22));
-        }
-        this.b.a(i, i2);
+    public static ts9 valueOf(String str) {
+        return (ts9) Enum.valueOf(ts9.class, str);
     }
 
-    @Override
-    public final boolean b() {
-        return this.b.b();
-    }
-
-    @Override
-    public final Surface getSurface() {
-        return this.b.getSurface();
+    public static ts9[] values() {
+        return (ts9[]) c.clone();
     }
 }

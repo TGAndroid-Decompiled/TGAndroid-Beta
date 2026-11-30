@@ -1,75 +1,45 @@
 package defpackage;
-public final class znf implements gof {
-    public final wkf a;
-    public final qof b;
+public abstract class znf implements Cloneable {
+    public final aof a;
+    public aof b;
 
-    public znf(qof qofVar, bmf bmfVar, wkf wkfVar) {
-        this.b = qofVar;
-        this.a = wkfVar;
-    }
-
-    @Override
-    public final void a(Object obj) {
-        this.b.getClass();
-        pof pofVar = ((imf) obj).zzc;
-        if (pofVar.d) {
-            pofVar.d = false;
+    public znf(aof aofVar) {
+        this.a = aofVar;
+        if (!aofVar.g()) {
+            this.b = (aof) aofVar.h(4, null);
+        } else {
+            wd6.i("Default instance must be immutable.");
+            throw null;
         }
-        obj.getClass();
-        throw new ClassCastException();
     }
 
-    @Override
-    public final boolean b(imf imfVar, imf imfVar2) {
-        this.b.getClass();
-        if (!imfVar.zzc.equals(imfVar2.zzc)) {
-            return false;
+    public final defpackage.aof a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.znf.a():aof");
+    }
+
+    public final aof b() {
+        boolean g = this.b.g();
+        aof aofVar = this.b;
+        if (!g) {
+            return aofVar;
         }
-        return true;
+        aofVar.getClass();
+        vpf.c.a(aofVar.getClass()).a(aofVar);
+        aofVar.d();
+        return this.b;
     }
 
-    @Override
-    public final void c(Object obj, Object obj2) {
-        hof.o(this.b, obj, obj2);
-    }
-
-    @Override
-    public final int d(imf imfVar) {
-        this.b.getClass();
-        pof pofVar = imfVar.zzc;
-        int i = pofVar.c;
-        if (i == -1) {
-            pofVar.c = 0;
-            return 0;
+    public final void c() {
+        if (!this.b.g()) {
+            aof aofVar = (aof) this.a.h(4, null);
+            vpf.c.a(aofVar.getClass()).c(aofVar, this.b);
+            this.b = aofVar;
         }
-        return i;
     }
 
-    @Override
-    public final int e(imf imfVar) {
-        this.b.getClass();
-        imfVar.zzc.getClass();
-        return 506991;
-    }
-
-    @Override
-    public final boolean f(Object obj) {
-        ks2.u(obj);
-        throw null;
-    }
-
-    @Override
-    public final void g(Object obj, ltd ltdVar) {
-        ks2.u(obj);
-        throw null;
-    }
-
-    @Override
-    public final imf zzc() {
-        wkf wkfVar = this.a;
-        if (wkfVar instanceof imf) {
-            return (imf) ((imf) wkfVar).h(4, null);
-        }
-        return ((hmf) ((imf) wkfVar).h(5, null)).b();
+    public final Object clone() {
+        znf znfVar = (znf) this.a.h(5, null);
+        znfVar.b = b();
+        return znfVar;
     }
 }

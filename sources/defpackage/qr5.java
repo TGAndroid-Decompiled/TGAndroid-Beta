@@ -1,35 +1,33 @@
 package defpackage;
+public final class qr5 extends sq5 {
+    public final br5 c;
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.Components.r;
-public final class qr5 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final r b;
-
-    public qr5(r rVar, byte b) {
-        this.a = b;
-        this.b = rVar;
+    public qr5(br5 br5Var) {
+        this.c = br5Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        r rVar = this.b;
-        switch (b) {
+    public final Object get(int i) {
+        br5 br5Var = this.c;
+        switch (br5Var.d) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue() * rVar.getMeasuredHeight() * 0.5f;
-                rVar.z0 = floatValue;
-                rVar.w.setTranslationY(floatValue + rVar.y0);
-                return;
+                zt7 zt7Var = ((ed9) br5Var.e).e;
+                u0f.j(i, zt7Var.c);
+                return new yt7(zt7Var, i);
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rVar.B0 = floatValue2;
-                tr9 tr9Var = rVar.Q;
-                if (tr9Var != null) {
-                    tr9Var.y(floatValue2);
-                    return;
-                }
-                return;
+                zt7 zt7Var2 = ((ed9) br5Var.e).e;
+                u0f.j(i, zt7Var2.c);
+                return zt7Var2.a[i];
         }
+    }
+
+    @Override
+    public final boolean m() {
+        return this.c.m();
+    }
+
+    @Override
+    public final int size() {
+        return this.c.size();
     }
 }

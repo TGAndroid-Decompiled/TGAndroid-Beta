@@ -22,35 +22,35 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.l;
 import org.telegram.ui.Components.r;
-public final class qt1 extends jpa {
-    public int g0;
-    public int h0;
-    public int i0;
-    public final ArrayList j0;
-    public final ArrayList k0;
-    public final ArrayList l0;
-    public final ArrayList m0;
-    public Paint n0;
+public final class qt1 extends rqa {
+    public long A0;
+    public boolean B0;
+    public ColorDrawable C0;
+    public final cv1 D0;
+    public int m0;
+    public int n0;
     public int o0;
-    public final ot1 p0;
-    public final ot1 q0;
-    public final RectF r0;
-    public float s0;
-    public float t0;
-    public long u0;
-    public boolean v0;
-    public ColorDrawable w0;
-    public final cv1 x0;
+    public final ArrayList p0;
+    public final ArrayList q0;
+    public final ArrayList r0;
+    public final ArrayList s0;
+    public Paint t0;
+    public int u0;
+    public final ot1 v0;
+    public final ot1 w0;
+    public final RectF x0;
+    public float y0;
+    public float z0;
 
-    public qt1(cv1 cv1Var, Context context, vl5 vl5Var) {
-        super(context, vl5Var);
-        this.x0 = cv1Var;
-        this.g0 = 0;
-        this.j0 = new ArrayList();
-        this.k0 = new ArrayList();
-        this.l0 = new ArrayList();
-        this.m0 = new ArrayList();
-        this.p0 = new xj5(this) {
+    public qt1(cv1 cv1Var, Context context, zm5 zm5Var) {
+        super(context, zm5Var);
+        this.D0 = cv1Var;
+        this.m0 = 0;
+        this.p0 = new ArrayList();
+        this.q0 = new ArrayList();
+        this.r0 = new ArrayList();
+        this.s0 = new ArrayList();
+        this.v0 = new bl5(this) {
             public final qt1 b;
 
             {
@@ -58,19 +58,19 @@ public final class qt1 extends jpa {
             }
 
             @Override
-            public final void a(hhb hhbVar, RectF rectF) {
+            public final void a(oib oibVar, RectF rectF) {
                 byte b = r2;
-                hhbVar.b = true;
+                oibVar.b = true;
             }
 
             @Override
-            public final void g(Canvas canvas, RectF rectF) {
+            public final void f(Canvas canvas, RectF rectF) {
                 switch (r2) {
                     case 0:
                         long uptimeMillis = SystemClock.uptimeMillis();
-                        cv1 cv1Var2 = this.b.x0;
+                        cv1 cv1Var2 = this.b.D0;
                         if (cv1Var2.A0.c1() && cv1Var2.A0.getOverScrollMode() != 2) {
-                            cv1Var2.A0.g(canvas, rectF);
+                            cv1Var2.A0.f(canvas, rectF);
                             return;
                         }
                         cv1Var2.A0.C1(canvas, rectF);
@@ -80,23 +80,23 @@ public final class qt1 extends jpa {
                             yq1 yq1Var = cv1Var2.A0;
                             if (i < childCount) {
                                 View childAt = yq1Var.getChildAt(i);
-                                if (!cv1Var2.Xa(childAt, rectF)) {
-                                    if (childAt instanceof ec2) {
+                                if (!cv1Var2.Wa(childAt, rectF)) {
+                                    if (childAt instanceof fc2) {
                                         canvas.save();
                                         canvas.translate(childAt.getX(), childAt.getY());
-                                        ec2 ec2Var = (ec2) childAt;
-                                        if (ec2Var.L0()) {
+                                        fc2 fc2Var = (fc2) childAt;
+                                        if (fc2Var.L0()) {
                                             canvas.save();
-                                            canvas.translate(0.0f, ec2Var.W);
-                                            ec2Var.M0(canvas, true, false);
+                                            canvas.translate(0.0f, fc2Var.W);
+                                            fc2Var.M0(canvas, true, false);
                                             canvas.restore();
                                         }
                                         canvas.restore();
                                         cv1Var2.A0.drawChild(canvas, childAt, uptimeMillis);
-                                        if (ec2Var.l2()) {
+                                        if (fc2Var.l2()) {
                                             canvas.save();
-                                            canvas.translate(ec2Var.getX(), ec2Var.getY());
-                                            ec2Var.i1(canvas);
+                                            canvas.translate(fc2Var.getX(), fc2Var.getY());
+                                            fc2Var.i1(canvas);
                                             canvas.restore();
                                         }
                                     } else {
@@ -122,18 +122,18 @@ public final class qt1 extends jpa {
                         break;
                     default:
                         qt1 qt1Var = this.b;
-                        cv1 cv1Var3 = qt1Var.x0;
-                        RectF rectF2 = qt1Var.r0;
+                        cv1 cv1Var3 = qt1Var.D0;
+                        RectF rectF2 = qt1Var.x0;
                         rectF2.set(rectF);
                         rectF2.intersect(0.0f, 0.0f, qt1Var.getWidth(), qt1Var.getHeight());
                         if (!rectF2.isEmpty()) {
-                            float f = cv1Var3.vd.e;
+                            float f = cv1Var3.yd.e;
                             int i2 = (int) ((1.0f - f) * 255.0f);
                             int i3 = (int) (255.0f * f);
                             if (f > 0.0f) {
-                                canvas.drawRect(rectF2, pqb.l0(pqb.p1(f * 0.85f, cv1Var3.getThemedColor(pqb.d6))));
+                                canvas.drawRect(rectF2, xrb.l0(xrb.p1(f * 0.85f, cv1Var3.getThemedColor(xrb.d6))));
                             }
-                            uk0.b(qt1Var.p0, canvas, rectF, cv1Var3.A0, qt1Var, i2);
+                            uk0.b(qt1Var.v0, canvas, rectF, cv1Var3.A0, qt1Var, i2);
                             fu fuVar = cv1Var3.a4;
                             if (fuVar != null) {
                                 uk0.b(fuVar, canvas, rectF, fuVar, qt1Var, i3);
@@ -145,7 +145,7 @@ public final class qt1 extends jpa {
                                     View childAt2 = cv1Var3.F1.getChildAt(i4);
                                     if ((childAt2 instanceof kv1) && childAt2.getVisibility() == 0) {
                                         qt1 qt1Var2 = ((kv1) childAt2).a.m1;
-                                        uk0.a(qt1Var2.q0, canvas, rectF, qt1Var2, qt1Var);
+                                        uk0.a(qt1Var2.w0, canvas, rectF, qt1Var2, qt1Var);
                                     }
                                 }
                                 return;
@@ -156,7 +156,7 @@ public final class qt1 extends jpa {
                 }
             }
         };
-        this.q0 = new xj5(this) {
+        this.w0 = new bl5(this) {
             public final qt1 b;
 
             {
@@ -164,19 +164,19 @@ public final class qt1 extends jpa {
             }
 
             @Override
-            public final void a(hhb hhbVar, RectF rectF) {
+            public final void a(oib oibVar, RectF rectF) {
                 byte b = r2;
-                hhbVar.b = true;
+                oibVar.b = true;
             }
 
             @Override
-            public final void g(Canvas canvas, RectF rectF) {
+            public final void f(Canvas canvas, RectF rectF) {
                 switch (r2) {
                     case 0:
                         long uptimeMillis = SystemClock.uptimeMillis();
-                        cv1 cv1Var2 = this.b.x0;
+                        cv1 cv1Var2 = this.b.D0;
                         if (cv1Var2.A0.c1() && cv1Var2.A0.getOverScrollMode() != 2) {
-                            cv1Var2.A0.g(canvas, rectF);
+                            cv1Var2.A0.f(canvas, rectF);
                             return;
                         }
                         cv1Var2.A0.C1(canvas, rectF);
@@ -186,23 +186,23 @@ public final class qt1 extends jpa {
                             yq1 yq1Var = cv1Var2.A0;
                             if (i < childCount) {
                                 View childAt = yq1Var.getChildAt(i);
-                                if (!cv1Var2.Xa(childAt, rectF)) {
-                                    if (childAt instanceof ec2) {
+                                if (!cv1Var2.Wa(childAt, rectF)) {
+                                    if (childAt instanceof fc2) {
                                         canvas.save();
                                         canvas.translate(childAt.getX(), childAt.getY());
-                                        ec2 ec2Var = (ec2) childAt;
-                                        if (ec2Var.L0()) {
+                                        fc2 fc2Var = (fc2) childAt;
+                                        if (fc2Var.L0()) {
                                             canvas.save();
-                                            canvas.translate(0.0f, ec2Var.W);
-                                            ec2Var.M0(canvas, true, false);
+                                            canvas.translate(0.0f, fc2Var.W);
+                                            fc2Var.M0(canvas, true, false);
                                             canvas.restore();
                                         }
                                         canvas.restore();
                                         cv1Var2.A0.drawChild(canvas, childAt, uptimeMillis);
-                                        if (ec2Var.l2()) {
+                                        if (fc2Var.l2()) {
                                             canvas.save();
-                                            canvas.translate(ec2Var.getX(), ec2Var.getY());
-                                            ec2Var.i1(canvas);
+                                            canvas.translate(fc2Var.getX(), fc2Var.getY());
+                                            fc2Var.i1(canvas);
                                             canvas.restore();
                                         }
                                     } else {
@@ -228,18 +228,18 @@ public final class qt1 extends jpa {
                         break;
                     default:
                         qt1 qt1Var = this.b;
-                        cv1 cv1Var3 = qt1Var.x0;
-                        RectF rectF2 = qt1Var.r0;
+                        cv1 cv1Var3 = qt1Var.D0;
+                        RectF rectF2 = qt1Var.x0;
                         rectF2.set(rectF);
                         rectF2.intersect(0.0f, 0.0f, qt1Var.getWidth(), qt1Var.getHeight());
                         if (!rectF2.isEmpty()) {
-                            float f = cv1Var3.vd.e;
+                            float f = cv1Var3.yd.e;
                             int i2 = (int) ((1.0f - f) * 255.0f);
                             int i3 = (int) (255.0f * f);
                             if (f > 0.0f) {
-                                canvas.drawRect(rectF2, pqb.l0(pqb.p1(f * 0.85f, cv1Var3.getThemedColor(pqb.d6))));
+                                canvas.drawRect(rectF2, xrb.l0(xrb.p1(f * 0.85f, cv1Var3.getThemedColor(xrb.d6))));
                             }
-                            uk0.b(qt1Var.p0, canvas, rectF, cv1Var3.A0, qt1Var, i2);
+                            uk0.b(qt1Var.v0, canvas, rectF, cv1Var3.A0, qt1Var, i2);
                             fu fuVar = cv1Var3.a4;
                             if (fuVar != null) {
                                 uk0.b(fuVar, canvas, rectF, fuVar, qt1Var, i3);
@@ -251,7 +251,7 @@ public final class qt1 extends jpa {
                                     View childAt2 = cv1Var3.F1.getChildAt(i4);
                                     if ((childAt2 instanceof kv1) && childAt2.getVisibility() == 0) {
                                         qt1 qt1Var2 = ((kv1) childAt2).a.m1;
-                                        uk0.a(qt1Var2.q0, canvas, rectF, qt1Var2, qt1Var);
+                                        uk0.a(qt1Var2.w0, canvas, rectF, qt1Var2, qt1Var);
                                     }
                                 }
                                 return;
@@ -262,18 +262,18 @@ public final class qt1 extends jpa {
                 }
             }
         };
-        this.r0 = new RectF();
+        this.x0 = new RectF();
         this.I = new pt1(this, this);
     }
 
     public void setNonNoveTranslation(float f) {
         a aVar;
         int i;
-        cv1 cv1Var = this.x0;
+        cv1 cv1Var = this.D0;
         cv1Var.m1.setTranslationY(f);
         aVar = ((e) cv1Var).actionBar;
         aVar.setTranslationY(0.0f);
-        is1 is1Var = cv1Var.Nb;
+        is1 is1Var = cv1Var.Qb;
         if (is1Var != null) {
             bs1 bs1Var = cv1Var.D1;
             if (bs1Var != null) {
@@ -283,18 +283,18 @@ public final class qt1 extends jpa {
             }
             is1Var.setTranslationY(i);
         }
-        jh5 jh5Var = cv1Var.L1;
-        if (jh5Var != null) {
-            jh5Var.setTranslationY(0.0f);
+        ni5 ni5Var = cv1Var.L1;
+        if (ni5Var != null) {
+            ni5Var.setTranslationY(0.0f);
         }
-        jh5 jh5Var2 = cv1Var.K1;
-        if (jh5Var2 != null) {
-            jh5Var2.setTranslationY(0.0f);
+        ni5 ni5Var2 = cv1Var.K1;
+        if (ni5Var2 != null) {
+            ni5Var2.setTranslationY(0.0f);
         }
         cv1Var.f1.setTranslationY(0.0f);
         cv1Var.R.setTranslationY(0.0f);
-        cv1Var.U9 = 0.0f;
         cv1Var.V9 = 0.0f;
+        cv1Var.W9 = 0.0f;
         cv1Var.m1.setBackgroundTranslation(0);
         r rVar = cv1Var.q3;
         if (rVar != null) {
@@ -308,7 +308,7 @@ public final class qt1 extends jpa {
             wk0Var.d.invalidate();
         }
         cv1Var.setFragmentPanTranslationOffset(0);
-        cv1Var.N7();
+        cv1Var.M7();
     }
 
     @Override
@@ -323,7 +323,7 @@ public final class qt1 extends jpa {
 
     @Override
     public final int Q() {
-        g41 g41Var = this.x0.Y1;
+        g41 g41Var = this.D0.Y1;
         if (g41Var != null && g41Var.isShowing()) {
             this.f = 0;
             return 0;
@@ -335,31 +335,31 @@ public final class qt1 extends jpa {
     public final void T(Drawable drawable) {
         boolean z;
         boolean z2;
-        cv1 cv1Var = this.x0;
-        wxc wxcVar = cv1Var.Y;
-        if (drawable instanceof pi7) {
-            ((pi7) drawable).o();
+        cv1 cv1Var = this.D0;
+        ozc ozcVar = cv1Var.Y;
+        if (drawable instanceof sj7) {
+            ((sj7) drawable).o();
         }
-        j05 c = wxcVar.c(drawable);
-        float B = gl.B(wxcVar.b(c));
-        float B2 = gl.B(wxcVar.a(c));
+        e15 c = ozcVar.c(drawable);
+        float B = hl.B(ozcVar.b(c));
+        float B2 = hl.B(ozcVar.a(c));
         int i = 0;
         if (B <= 0.721f) {
             z = true;
         } else {
             z = false;
         }
-        cv1Var.tc = z;
+        cv1Var.wc = z;
         if (B2 <= 0.9f) {
             z2 = true;
         } else {
             z2 = false;
         }
-        cv1Var.uc = z2;
+        cv1Var.xc = z2;
         cv1Var.N.a = c;
-        o05 o05Var = cv1Var.J;
-        if (o05Var != null) {
-            Iterator it = o05Var.w.iterator();
+        j15 j15Var = cv1Var.J;
+        if (j15Var != null) {
+            Iterator it = j15Var.w.iterator();
             while (it.hasNext()) {
                 hl0 hl0Var = ((jl0) it.next()).h0;
                 if (hl0Var != null) {
@@ -367,9 +367,9 @@ public final class qt1 extends jpa {
                 }
             }
         }
-        o05 o05Var2 = cv1Var.K;
-        if (o05Var2 != null) {
-            Iterator it2 = o05Var2.w.iterator();
+        j15 j15Var2 = cv1Var.K;
+        if (j15Var2 != null) {
+            Iterator it2 = j15Var2.w.iterator();
             while (it2.hasNext()) {
                 hl0 hl0Var2 = ((jl0) it2.next()).h0;
                 if (hl0Var2 != null) {
@@ -379,15 +379,15 @@ public final class qt1 extends jpa {
         }
         mz1 mz1Var = cv1Var.Z;
         if (mz1Var != null) {
-            if (cv1Var.T7()) {
-                i = cv1Var.getThemedColor(pqb.va);
+            if (cv1Var.S7()) {
+                i = cv1Var.getThemedColor(xrb.va);
             }
             mz1Var.setOverlayColor(i);
             cv1Var.Z.invalidate();
         }
-        ga2 ga2Var = cv1Var.U;
-        if (ga2Var != null) {
-            ga2Var.invalidate();
+        ha2 ha2Var = cv1Var.U;
+        if (ha2Var != null) {
+            ha2Var.invalidate();
         }
         cv1Var.m1.invalidate();
         Iterator it3 = cv1Var.F.iterator();
@@ -397,50 +397,50 @@ public final class qt1 extends jpa {
         cv1Var.checkSystemBarColors();
     }
 
-    public final void Y(Canvas canvas, float f, ec2 ec2Var, int i) {
+    public final void Y(Canvas canvas, float f, fc2 fc2Var, int i) {
         float f2;
         int save = canvas.save();
-        cv1 cv1Var = this.x0;
-        float x = ec2Var.getX() + cv1Var.A0.getLeft();
-        float y = ec2Var.getY() + cv1Var.A0.getY() + ec2Var.getPaddingTop();
-        if (ec2Var.a()) {
-            f2 = ec2Var.getAlpha();
+        cv1 cv1Var = this.D0;
+        float x = fc2Var.getX() + cv1Var.A0.getLeft();
+        float y = fc2Var.getY() + cv1Var.A0.getY() + fc2Var.getPaddingTop();
+        if (fc2Var.a()) {
+            f2 = fc2Var.getAlpha();
         } else {
             f2 = 1.0f;
         }
-        canvas.clipRect(cv1Var.A0.getLeft(), f, cv1Var.A0.getRight(), ((((cv1Var.A0.getY() + cv1Var.A0.getMeasuredHeight()) - cv1Var.Za) - cv1Var.w.e()) - cv1Var.pd) - gl.M(9.0f));
+        canvas.clipRect(cv1Var.A0.getLeft(), f, cv1Var.A0.getRight(), ((((cv1Var.A0.getY() + cv1Var.A0.getMeasuredHeight()) - cv1Var.ab) - cv1Var.w.e()) - cv1Var.sd) - hl.M(9.0f));
         canvas.translate(x, y);
         boolean z = true;
-        ec2Var.setInvalidatesParent(true);
+        fc2Var.setInvalidatesParent(true);
         if (i == 0) {
-            ec2Var.A1(f2, canvas, true);
+            fc2Var.A1(f2, canvas, true);
         } else if (i == 1) {
-            ec2Var.h1(canvas, f2);
+            fc2Var.h1(canvas, f2);
         } else if (i == 2) {
-            if (ec2Var.getCurrentPosition() == null || (ec2Var.getCurrentPosition().l & 1) != 0) {
+            if (fc2Var.getCurrentPosition() == null || (fc2Var.getCurrentPosition().l & 1) != 0) {
                 z = false;
             }
-            ec2Var.Q0(f2, canvas, z);
+            fc2Var.Q0(f2, canvas, z);
         } else if (i == 3) {
-            if (ec2Var.getCurrentPosition() == null || (ec2Var.getCurrentPosition().l & 1) != 0) {
+            if (fc2Var.getCurrentPosition() == null || (fc2Var.getCurrentPosition().l & 1) != 0) {
                 z = false;
             }
-            ec2Var.V0(canvas, f2);
+            fc2Var.V0(canvas, f2);
             if (!z) {
-                ec2Var.q1(canvas, f2, null);
+                fc2Var.q1(canvas, f2, null);
             }
-        } else if (i == 4 && ((ec2Var.getCurrentPosition() == null || (ec2Var.getCurrentPosition().l & 1) != 0) && cv1Var.d9 != null)) {
-            float f3 = (cv1Var.Y8 * cv1Var.b9) / 0.2f;
+        } else if (i == 4 && ((fc2Var.getCurrentPosition() == null || (fc2Var.getCurrentPosition().l & 1) != 0) && cv1Var.e9 != null)) {
+            float f3 = (cv1Var.Z8 * cv1Var.c9) / 0.2f;
             canvas.save();
-            ec2Var.u1(canvas, cv1Var.d9, f3, cv1Var.Z8);
+            fc2Var.u1(canvas, cv1Var.e9, f3, cv1Var.a9);
             canvas.restore();
             canvas.restore();
             canvas.save();
             canvas.translate(x, y);
-            ec2Var.v1(this, canvas, cv1Var.e9, cv1Var.d9, f3);
+            fc2Var.v1(this, canvas, cv1Var.f9, cv1Var.e9, f3);
             canvas.restore();
         }
-        ec2Var.setInvalidatesParent(false);
+        fc2Var.setInvalidatesParent(false);
         canvas.restoreToCount(save);
     }
 
@@ -450,8 +450,8 @@ public final class qt1 extends jpa {
 
     public final boolean a0(View view) {
         if (view != this.M) {
-            cv1 cv1Var = this.x0;
-            if (view != cv1Var.N2 && view != cv1Var.F1 && view != cv1Var.K9 && view != cv1Var.Z && view != cv1Var.Z3 && view != cv1Var.n0 && !(view instanceof foa)) {
+            cv1 cv1Var = this.D0;
+            if (view != cv1Var.N2 && view != cv1Var.F1 && view != cv1Var.L9 && view != cv1Var.Z && view != cv1Var.Z3 && view != cv1Var.n0 && !(view instanceof mpa)) {
                 return false;
             }
             return true;
@@ -463,7 +463,7 @@ public final class qt1 extends jpa {
     public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
         l lVar;
         int i2;
-        cv1 cv1Var = this.x0;
+        cv1 cv1Var = this.D0;
         pr1 pr1Var = cv1Var.a0;
         if (pr1Var != null && view == pr1Var.n0) {
             mz1 mz1Var = cv1Var.Z;
@@ -497,7 +497,7 @@ public final class qt1 extends jpa {
 
     @Override
     public final boolean dispatchGenericMotionEvent(MotionEvent motionEvent) {
-        cv1 cv1Var = this.x0;
+        cv1 cv1Var = this.D0;
         if (cv1Var.c4 != null && motionEvent.getActionMasked() == 8) {
             cv1Var.c4.f();
         }
@@ -507,12 +507,12 @@ public final class qt1 extends jpa {
     @Override
     public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
         ms1 ms1Var;
-        cv1 cv1Var = this.x0;
+        cv1 cv1Var = this.D0;
         vz1 vz1Var = cv1Var.c4;
         if (vz1Var != null) {
             vz1Var.f();
         }
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getAction() == 1 && (ms1Var = cv1Var.db) != null && ms1Var.s) {
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getAction() == 1 && (ms1Var = cv1Var.eb) != null && ms1Var.s) {
             ms1Var.a(true);
             return true;
         }
@@ -527,10 +527,10 @@ public final class qt1 extends jpa {
     @Override
     public final boolean drawChild(Canvas canvas, View view, long j) {
         float f;
-        cv1 cv1Var = this.x0;
-        e3c e3cVar = cv1Var.n0;
-        if (view != e3cVar && view != this.M && view != cv1Var.Z && !(view instanceof foa) && e3cVar != null) {
-            f = e3cVar.getProgress() * cv1Var.n0.getContentWidth();
+        cv1 cv1Var = this.D0;
+        l4c l4cVar = cv1Var.n0;
+        if (view != l4cVar && view != this.M && view != cv1Var.Z && !(view instanceof mpa) && l4cVar != null) {
+            f = l4cVar.getProgress() * cv1Var.n0.getContentWidth();
         } else {
             f = 0.0f;
         }
@@ -546,25 +546,25 @@ public final class qt1 extends jpa {
 
     @Override
     public float getBottomOffset() {
-        return this.x0.A0.getBottom();
+        return this.D0.A0.getBottom();
     }
 
     public cv1 getChatActivity() {
-        return this.x0;
+        return this.D0;
     }
 
     public Drawable getCompactBackground() {
-        int themedColor = this.x0.getThemedColor(pqb.ua);
-        ColorDrawable colorDrawable = this.w0;
+        int themedColor = this.D0.getThemedColor(xrb.ua);
+        ColorDrawable colorDrawable = this.C0;
         if (colorDrawable == null || colorDrawable.getColor() != themedColor) {
-            this.w0 = new ColorDrawable(themedColor);
+            this.C0 = new ColorDrawable(themedColor);
         }
-        return this.w0;
+        return this.C0;
     }
 
     @Override
     public int getKeyboardHeight() {
-        if (this.x0.nb) {
+        if (this.D0.ob) {
             return 0;
         }
         return super.getKeyboardHeight();
@@ -572,16 +572,16 @@ public final class qt1 extends jpa {
 
     @Override
     public float getListTranslationY() {
-        return this.x0.A0.getTranslationY();
+        return this.D0.A0.getTranslationY();
     }
 
     @Override
     public Drawable getNewDrawable() {
-        cv1 cv1Var = this.x0;
-        if (cv1Var.T7()) {
+        cv1 cv1Var = this.D0;
+        if (cv1Var.S7()) {
             return getCompactBackground();
         }
-        Drawable l = cv1Var.Ca.l();
+        Drawable l = cv1Var.Da.l();
         if (l != null) {
             return l;
         }
@@ -590,7 +590,7 @@ public final class qt1 extends jpa {
 
     @Override
     public boolean getNewDrawableMotion() {
-        TLRPC.WallPaper wallPaper = this.x0.Ca.g;
+        TLRPC.WallPaper wallPaper = this.D0.Da.g;
         if (wallPaper == null) {
             return super.getNewDrawableMotion();
         }
@@ -603,25 +603,25 @@ public final class qt1 extends jpa {
 
     @Override
     public int getScrollOffset() {
-        return this.x0.A0.computeVerticalScrollOffset();
+        return this.D0.A0.computeVerticalScrollOffset();
     }
 
     @Override
     public final void onAttachedToWindow() {
-        vl5 vl5Var;
-        vl5 vl5Var2;
-        vl5 vl5Var3;
+        zm5 zm5Var;
+        zm5 zm5Var2;
+        zm5 zm5Var3;
         yq1 yq1Var;
         super.onAttachedToWindow();
-        cv1 cv1Var = this.x0;
-        if (!cv1Var.nb) {
-            vl5Var = ((e) cv1Var).parentLayout;
-            if (vl5Var != null) {
-                vl5Var2 = ((e) cv1Var).parentLayout;
-                if (((ActionBarLayout) vl5Var2).b) {
-                    gb gbVar = this.I;
-                    vl5Var3 = ((e) cv1Var).parentLayout;
-                    gbVar.b = (FrameLayout) vl5Var3.getView().getParent().getParent().getParent().getParent();
+        cv1 cv1Var = this.D0;
+        if (!cv1Var.ob) {
+            zm5Var = ((e) cv1Var).parentLayout;
+            if (zm5Var != null) {
+                zm5Var2 = ((e) cv1Var).parentLayout;
+                if (((ActionBarLayout) zm5Var2).b) {
+                    hb hbVar = this.I;
+                    zm5Var3 = ((e) cv1Var).parentLayout;
+                    hbVar.b = (FrameLayout) zm5Var3.getView().getParent().getParent().getParent().getParent();
                 }
             }
         } else {
@@ -629,20 +629,20 @@ public final class qt1 extends jpa {
         }
         this.I.c();
         cv1Var.a0.setAdjustPanLayoutHelper(this.I);
-        y57 y57Var = MediaController.z().v0;
-        if (y57Var != null && ((y57Var.g4() || y57.K4(y57Var.k)) && y57Var.T == 0 && y57.B0(y57Var.k) == cv1Var.l6)) {
-            MediaController.z().t0(cv1Var.d6(false), cv1Var.L8, cv1Var.J8, true);
+        a77 a77Var = MediaController.z().v0;
+        if (a77Var != null && ((a77Var.g4() || a77.K4(a77Var.k)) && a77Var.T == 0 && a77.B0(a77Var.k) == cv1Var.l6)) {
+            MediaController.z().s0(cv1Var.d6(false), cv1Var.M8, cv1Var.K8, true);
         }
-        id2 id2Var = cv1Var.na;
-        if (id2Var != null) {
-            id2Var.G.I();
-            vl vlVar = id2Var.l0;
-            if (vlVar != null && (yq1Var = id2Var.b0) != null) {
-                vlVar.b(yq1Var);
+        jd2 jd2Var = cv1Var.oa;
+        if (jd2Var != null) {
+            jd2Var.G.I();
+            wl wlVar = jd2Var.l0;
+            if (wlVar != null && (yq1Var = jd2Var.b0) != null) {
+                wlVar.b(yq1Var);
             }
-            ep7.f(id2Var.f0).b(id2Var, 2);
+            lq7.f(jd2Var.f0).b(jd2Var, 2);
         }
-        cv1Var.Va.i();
+        cv1Var.Wa.i();
     }
 
     @Override
@@ -650,21 +650,21 @@ public final class qt1 extends jpa {
         yq1 yq1Var;
         super.onDetachedFromWindow();
         this.I.d();
-        cv1 cv1Var = this.x0;
-        id2 id2Var = cv1Var.na;
-        if (id2Var != null) {
-            ep7.f(id2Var.f0).n(id2Var, 2);
-            id2Var.G.K();
-            vl vlVar = id2Var.l0;
-            if (vlVar != null && (yq1Var = id2Var.b0) != null) {
-                vlVar.o(yq1Var);
+        cv1 cv1Var = this.D0;
+        jd2 jd2Var = cv1Var.oa;
+        if (jd2Var != null) {
+            lq7.f(jd2Var.f0).n(jd2Var, 2);
+            jd2Var.G.K();
+            wl wlVar = jd2Var.l0;
+            if (wlVar != null && (yq1Var = jd2Var.b0) != null) {
+                wlVar.o(yq1Var);
             }
-            id2Var.R = 0.0f;
-            id2Var.Q = 0L;
-            cv1Var.na = null;
+            jd2Var.R = 0.0f;
+            jd2Var.Q = 0L;
+            cv1Var.oa = null;
         }
-        cv1Var.Va.j();
-        gl.d3(new jc((byte) 17));
+        cv1Var.Wa.j();
+        hl.d3(new kc((byte) 17));
     }
 
     @Override
@@ -672,7 +672,7 @@ public final class qt1 extends jpa {
         cv1 cv1Var;
         b81 b81Var;
         if (getTag(67108867) == null) {
-            if (getTag(67108867) == null && (b81Var = (cv1Var = this.x0).N2) != null && b81Var.a() && cv1Var.N2.getTag() != null) {
+            if (getTag(67108867) == null && (b81Var = (cv1Var = this.D0).N2) != null && b81Var.a() && cv1Var.N2.getTag() != null) {
                 return;
             }
             super.onDraw(canvas);
@@ -692,14 +692,14 @@ public final class qt1 extends jpa {
     @Override
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
-        cv1 cv1Var = this.x0;
-        uk0.c(cv1Var.Q8, cv1Var.fragmentView);
-        cv1Var.R8.d();
+        cv1 cv1Var = this.D0;
+        uk0.c(cv1Var.R8, cv1Var.fragmentView);
+        cv1Var.S8.d();
     }
 
     @Override
     public final void requestLayout() {
-        if (this.x0.T4) {
+        if (this.D0.T4) {
             return;
         }
         super.requestLayout();
@@ -707,10 +707,10 @@ public final class qt1 extends jpa {
 
     @Override
     public final void setPadding(int i, int i2, int i3, int i4) {
-        cv1 cv1Var = this.x0;
-        cv1Var.T9 = i2;
-        cv1Var.N7();
-        cv1Var.P7();
+        cv1 cv1Var = this.D0;
+        cv1Var.U9 = i2;
+        cv1Var.M7();
+        cv1Var.O7();
     }
 
     @Override

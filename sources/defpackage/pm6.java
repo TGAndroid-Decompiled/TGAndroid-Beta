@@ -1,50 +1,149 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class pm6 extends vp4 {
-    public static final Object h = new Object();
-    public final Object f;
-    public final Object g;
+import java.nio.charset.Charset;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+public final class pm6 extends LinkedHashMap {
+    public static final pm6 b;
+    public boolean a = true;
 
-    public pm6(qub qubVar, Object obj, Object obj2) {
-        super(qubVar);
-        this.f = obj;
-        this.g = obj2;
+    static {
+        pm6 pm6Var = new pm6();
+        b = pm6Var;
+        pm6Var.a = false;
+    }
+
+    public final void b() {
+        if (this.a) {
+            return;
+        }
+        p4d.b();
+    }
+
+    public final pm6 c() {
+        if (isEmpty()) {
+            return new pm6();
+        }
+        ?? linkedHashMap = new LinkedHashMap(this);
+        linkedHashMap.a = true;
+        return linkedHashMap;
     }
 
     @Override
-    public final int b(Object obj) {
-        Object obj2;
-        if (h == obj && (obj2 = this.g) != null) {
-            obj = obj2;
-        }
-        return this.e.b(obj);
+    public final void clear() {
+        b();
+        super.clear();
     }
 
     @Override
-    public final nub f(int i, nub nubVar, boolean z) {
-        this.e.f(i, nubVar, z);
-        if (Objects.equals(nubVar.b, this.g) && z) {
-            nubVar.b = h;
+    public final Set entrySet() {
+        if (isEmpty()) {
+            return Collections.EMPTY_SET;
         }
-        return nubVar;
+        return super.entrySet();
     }
 
     @Override
-    public final Object l(int i) {
-        Object l = this.e.l(i);
-        if (Objects.equals(l, this.g)) {
-            return h;
+    public final boolean equals(Object obj) {
+        boolean equals;
+        if (obj instanceof Map) {
+            Map map = (Map) obj;
+            if (this != map) {
+                if (size() == map.size()) {
+                    for (Map.Entry entry : entrySet()) {
+                        if (map.containsKey(entry.getKey())) {
+                            Object value = entry.getValue();
+                            Object obj2 = map.get(entry.getKey());
+                            if ((value instanceof byte[]) && (obj2 instanceof byte[])) {
+                                equals = Arrays.equals((byte[]) value, (byte[]) obj2);
+                                continue;
+                            } else {
+                                equals = value.equals(obj2);
+                                continue;
+                            }
+                            if (!equals) {
+                                return false;
+                            }
+                        } else {
+                            return false;
+                        }
+                    }
+                    return true;
+                }
+                return false;
+            }
+            return true;
         }
-        return l;
+        return false;
     }
 
     @Override
-    public final pub m(int i, pub pubVar, long j) {
-        this.e.m(i, pubVar, j);
-        if (Objects.equals(pubVar.a, this.f)) {
-            pubVar.a = pub.p;
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        for (Map.Entry entry : entrySet()) {
+            Object key = entry.getKey();
+            int i2 = 1;
+            if (key instanceof byte[]) {
+                byte[] bArr = (byte[]) key;
+                int length = bArr.length;
+                Charset charset = st5.a;
+                hashCode = length;
+                for (byte b2 : bArr) {
+                    hashCode = (hashCode * 31) + b2;
+                }
+                if (hashCode == 0) {
+                    hashCode = 1;
+                }
+            } else {
+                hashCode = key.hashCode();
+            }
+            Object value = entry.getValue();
+            if (value instanceof byte[]) {
+                byte[] bArr2 = (byte[]) value;
+                int length2 = bArr2.length;
+                Charset charset2 = st5.a;
+                int i3 = length2;
+                for (byte b3 : bArr2) {
+                    i3 = (i3 * 31) + b3;
+                }
+                if (i3 != 0) {
+                    i2 = i3;
+                }
+            } else {
+                i2 = value.hashCode();
+            }
+            i += hashCode ^ i2;
         }
-        return pubVar;
+        return i;
+    }
+
+    @Override
+    public final Object put(Object obj, Object obj2) {
+        b();
+        Charset charset = st5.a;
+        obj.getClass();
+        obj2.getClass();
+        return super.put(obj, obj2);
+    }
+
+    @Override
+    public final void putAll(Map map) {
+        b();
+        for (Object obj : map.keySet()) {
+            Charset charset = st5.a;
+            obj.getClass();
+            map.get(obj).getClass();
+        }
+        super.putAll(map);
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        b();
+        return super.remove(obj);
     }
 }

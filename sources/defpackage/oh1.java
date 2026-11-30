@@ -17,7 +17,7 @@ public final class oh1 extends View {
     public boolean n;
     public final w41 r;
     public boolean s;
-    public final lm w;
+    public final mm w;
     public final ph1 x;
 
     public oh1(ph1 ph1Var, Activity activity) {
@@ -31,37 +31,37 @@ public final class oh1 extends View {
         this.e = new Path();
         this.f = new Path();
         this.r = new w41(this);
-        this.w = new lm(this, 0L, 320L, t43.h);
+        this.w = new mm(this, 0L, 320L, v43.h);
         paint.setStyle(Paint.Style.STROKE);
     }
 
-    public final void a(sd7 sd7Var) {
+    public final void a(ue7 ue7Var) {
         boolean o;
         boolean z;
-        kqb kqbVar = this.x.a;
-        if (kqbVar != null) {
-            o = kqbVar.a();
+        trb trbVar = this.x.a;
+        if (trbVar != null) {
+            o = trbVar.a();
         } else {
-            o = pqb.I.o();
+            o = xrb.I.o();
         }
         boolean z2 = false;
         Paint paint = this.c;
         Paint paint2 = this.b;
-        if (o && sd7Var.g() != sd7Var.f() && sd7Var.i() == sd7Var.f()) {
-            paint2.setColor(sd7Var.e(1, kqbVar));
-            paint.setColor(sd7Var.e(0, kqbVar));
+        if (o && ue7Var.g() != ue7Var.f() && ue7Var.i() == ue7Var.f()) {
+            paint2.setColor(ue7Var.e(1, trbVar));
+            paint.setColor(ue7Var.e(0, trbVar));
         } else {
-            paint2.setColor(sd7Var.e(0, kqbVar));
-            paint.setColor(sd7Var.e(1, kqbVar));
+            paint2.setColor(ue7Var.e(0, trbVar));
+            paint.setColor(ue7Var.e(1, trbVar));
         }
-        this.d.setColor(sd7Var.e(2, kqbVar));
-        if (sd7Var.g() != sd7Var.f()) {
+        this.d.setColor(ue7Var.e(2, trbVar));
+        if (ue7Var.g() != ue7Var.f()) {
             z = true;
         } else {
             z = false;
         }
         this.h = z;
-        if (sd7Var.i() != sd7Var.f()) {
+        if (ue7Var.i() != ue7Var.f()) {
             z2 = true;
         }
         this.n = z2;
@@ -81,27 +81,27 @@ public final class oh1 extends View {
         canvas.restore();
         if (this.n) {
             canvas.save();
-            RectF rectF = gl.P;
-            rectF.set((getMeasuredWidth() - gl.M(12.4f)) / 2.0f, (getMeasuredHeight() - gl.M(12.4f)) / 2.0f, (gl.M(12.4f) + getMeasuredWidth()) / 2.0f, (gl.M(12.4f) + getMeasuredHeight()) / 2.0f);
+            RectF rectF = hl.P;
+            rectF.set((getMeasuredWidth() - hl.M(12.4f)) / 2.0f, (getMeasuredHeight() - hl.M(12.4f)) / 2.0f, (hl.M(12.4f) + getMeasuredWidth()) / 2.0f, (hl.M(12.4f) + getMeasuredHeight()) / 2.0f);
             canvas.rotate(45.0f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-            canvas.drawRoundRect(rectF, gl.M(2.33f), gl.M(2.33f), this.d);
+            canvas.drawRoundRect(rectF, hl.M(2.33f), hl.M(2.33f), this.d);
             canvas.restore();
         }
         float d = this.w.d(this.s);
         if (d > 0.0f) {
-            float O = gl.O(2.0f);
+            float O = hl.O(2.0f);
             Paint paint = this.a;
             paint.setStrokeWidth(O);
-            canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, gl.S1((paint.getStrokeWidth() * 0.5f) + gl.M(20.0f), gl.M(20.0f) - (paint.getStrokeWidth() * 2.0f), d), paint);
+            canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, hl.S1((paint.getStrokeWidth() * 0.5f) + hl.M(20.0f), hl.M(20.0f) - (paint.getStrokeWidth() * 2.0f), d), paint);
         }
         canvas.restore();
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(gl.M(56.0f), gl.M(56.0f));
+        setMeasuredDimension(hl.M(56.0f), hl.M(56.0f));
         this.e.rewind();
-        this.e.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, gl.M(20.0f), Path.Direction.CW);
+        this.e.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, hl.M(20.0f), Path.Direction.CW);
         this.f.rewind();
         this.f.moveTo(getMeasuredWidth(), 0.0f);
         this.f.lineTo(getMeasuredWidth(), getMeasuredHeight());

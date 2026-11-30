@@ -22,7 +22,7 @@ public final class x20 implements ThreadFactory {
                 return new Thread(runnable, "AudioRecorderOutput");
             case 2:
                 ExecutorService executorService = DictationLid.a;
-                return new Thread(new mt2(runnable, (byte) 2), "DictationLid");
+                return new Thread(new nt2(runnable, (byte) 2), "DictationLid");
             case 3:
                 return new Thread(runnable, "GramWalletStorage");
             case 4:
@@ -30,9 +30,9 @@ public final class x20 implements ThreadFactory {
                 thread.setDaemon(true);
                 return thread;
             case 5:
-                return new Thread(runnable, "Lottie-" + j49.Q0.getAndIncrement());
+                return new Thread(runnable, "Lottie-" + p59.Q0.getAndIncrement());
             case 6:
-                return new Thread(runnable, "LottieLow-" + j49.R0.getAndIncrement());
+                return new Thread(runnable, "LottieLow-" + p59.R0.getAndIncrement());
             case 7:
                 return new Thread(runnable, "RoundVideoFiles");
             case 8:

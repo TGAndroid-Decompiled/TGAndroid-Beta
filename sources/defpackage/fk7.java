@@ -1,22 +1,40 @@
 package defpackage;
+public final class fk7 implements di7 {
+    public final int a;
 
-import java.io.FileOutputStream;
-public final class fk7 extends jx2 {
-    public FileOutputStream a;
-    public long b;
-    public Object c;
-    public final pde d;
-    public int e;
-
-    public fk7(pde pdeVar, ix2 ix2Var) {
-        super(ix2Var);
-        this.d = pdeVar;
+    public fk7(int i) {
+        this.a = i;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.h(null, this);
+    public final np4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if ((obj instanceof fk7) && this.a == ((fk7) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
+    }
+
+    public final String toString() {
+        return "Mp4AlternateGroup: " + this.a;
+    }
+
+    @Override
+    public final void b(rv6 rv6Var) {
     }
 }

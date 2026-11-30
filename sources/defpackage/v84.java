@@ -1,85 +1,102 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.view.ActionMode;
-import android.view.Menu;
-public final class v84 extends hu3 {
-    public final kl f2;
-    public int g2;
-    public final gn h2;
-    public final int i2;
-    public final kqb j2;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.util.Log;
+import android.util.SparseArray;
+import java.nio.ByteBuffer;
+import java.util.HashSet;
+public final class v84 extends o23 {
+    public final uh2 b;
+    public final rkd c;
+    public final Object d;
+    public boolean e;
 
-    public v84(Activity activity, kqb kqbVar, int i, kqb kqbVar2) {
-        super(activity, kqbVar);
-        this.i2 = i;
-        this.j2 = kqbVar2;
-        this.f2 = new kl(this);
-        gn gnVar = new gn(false, true, true);
-        this.h2 = gnVar;
-        gnVar.n(0.2f, 160L, t43.h);
-        gnVar.w(gl.M(15.33f));
-        gnVar.setCallback(this);
-        gnVar.b = 5;
+    public v84(rkd rkdVar) {
+        super((byte) 2);
+        this.b = new uh2((byte) 3);
+        this.d = new Object();
+        this.e = true;
+        this.c = rkdVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        super.dispatchDraw(canvas);
-        if (this.g2 < 0) {
-            i = pqb.p7;
-        } else {
-            i = pqb.P5;
-        }
-        int a = this.f2.a(pqb.v0(i, this.j2), false);
-        gn gnVar = this.h2;
-        gnVar.u(a);
-        gnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        gnVar.draw(canvas);
-    }
-
-    @Override
-    public final void o(ActionMode actionMode, Menu menu) {
-        if (menu.findItem(2131296493) != null) {
-            return;
-        }
-        menu.removeItem(16908341);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(sc6.M0(2131753656, null));
-        spannableStringBuilder.setSpan(new qac(gl.o()), 0, spannableStringBuilder.length(), 33);
-        menu.add(2131296498, 2131296493, 6, spannableStringBuilder);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(sc6.M0(2131748833, null));
-        spannableStringBuilder2.setSpan(new qac(gl.o1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
-        menu.add(2131296498, 2131296499, 7, spannableStringBuilder2);
-        menu.add(2131296498, 2131296500, 8, sc6.M0(2131751701, null));
-        menu.add(2131296498, 2131296505, 9, sc6.M0(2131746056, null));
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        String valueOf;
-        super.onTextChanged(charSequence, i, i2, i3);
-        gn gnVar = this.h2;
-        if (gnVar != null) {
-            this.g2 = this.i2 - charSequence.length();
-            gnVar.a();
-            if (this.g2 > 4) {
-                valueOf = "";
-            } else {
-                valueOf = String.valueOf(this.g2);
+    public final void d() {
+        super.d();
+        synchronized (this.d) {
+            if (!this.e) {
+                return;
             }
-            gnVar.t(valueOf, true, true);
+            this.c.l();
+            this.e = false;
         }
     }
 
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.h2 && !super.verifyDrawable(drawable)) {
-            return false;
+    public final void finalize() {
+        try {
+            synchronized (this.d) {
+                if (this.e) {
+                    Log.w("FaceDetector", "FaceDetector was not released with FaceDetector.release()");
+                    d();
+                }
+            }
+        } finally {
+            super.finalize();
         }
-        return true;
+    }
+
+    public final SparseArray h(cn3 cn3Var) {
+        ByteBuffer v;
+        t84[] n;
+        Bitmap bitmap = (Bitmap) cn3Var.d;
+        if (bitmap != null) {
+            int width = bitmap.getWidth();
+            int height = bitmap.getHeight();
+            int i = width * height;
+            v = ByteBuffer.allocateDirect(((((height + 1) / 2) * ((width + 1) / 2)) << 1) + i);
+            int i2 = i;
+            for (int i3 = 0; i3 < i; i3++) {
+                int i4 = i3 % width;
+                int i5 = i3 / width;
+                int pixel = bitmap.getPixel(i4, i5);
+                float red = Color.red(pixel);
+                float green = Color.green(pixel);
+                float blue = Color.blue(pixel);
+                v.put(i3, (byte) ((0.114f * blue) + (0.587f * green) + (0.299f * red)));
+                if (i5 % 2 == 0 && i4 % 2 == 0) {
+                    float i6 = ls2.i(blue, 0.5f, ((-0.331f) * green) + ((-0.169f) * red), 128.0f);
+                    float i7 = ls2.i(blue, -0.081f, (green * (-0.419f)) + (red * 0.5f), 128.0f);
+                    int i8 = i2 + 1;
+                    v.put(i2, (byte) i6);
+                    i2 += 2;
+                    v.put(i8, (byte) i7);
+                }
+            }
+        } else {
+            v = cn3Var.v();
+        }
+        synchronized (this.d) {
+            if (this.e) {
+                rkd rkdVar = this.c;
+                r0f.h(v);
+                n = rkdVar.n(v, amf.b(cn3Var));
+            } else {
+                throw new IllegalStateException("Cannot use detector after release()");
+            }
+        }
+        HashSet hashSet = new HashSet();
+        SparseArray sparseArray = new SparseArray(n.length);
+        int i9 = 0;
+        for (t84 t84Var : n) {
+            int i10 = t84Var.a;
+            i9 = Math.max(i9, i10);
+            if (hashSet.contains(Integer.valueOf(i10))) {
+                i10 = i9 + 1;
+                i9 = i10;
+            }
+            hashSet.add(Integer.valueOf(i10));
+            sparseArray.append(this.b.Z(i10), t84Var);
+        }
+        return sparseArray;
     }
 }

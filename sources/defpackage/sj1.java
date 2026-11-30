@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.concurrent.atomic.AtomicReferenceArray;
-public final class sj1 extends s1a {
+public final class sj1 extends z2a {
     public final a11 g;
     public final AtomicReferenceArray h;
 
@@ -17,8 +17,8 @@ public final class sj1 extends s1a {
     }
 
     @Override
-    public final void h(int r5, defpackage.vx2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sj1.h(int, vx2):void");
+    public final void h(int r5, defpackage.xx2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sj1.h(int, xx2):void");
     }
 
     public final boolean k(int i, Object obj, Object obj2) {
@@ -50,7 +50,7 @@ public final class sj1 extends s1a {
         this.h.set(i << 1, obj);
     }
 
-    public final void o(int i, px5 px5Var) {
-        this.h.set((i << 1) + 1, px5Var);
+    public final void o(int i, sy5 sy5Var) {
+        this.h.set((i << 1) + 1, sy5Var);
     }
 }

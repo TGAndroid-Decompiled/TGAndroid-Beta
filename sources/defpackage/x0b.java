@@ -1,40 +1,42 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class x0b implements View.OnClickListener {
-    public final byte a;
-    public final q1b b;
+import j$.util.Objects;
+import org.telegram.tgnet.TLRPC;
+public final class x0b {
+    public final long a;
+    public final int b;
 
-    public x0b(q1b q1bVar, byte b) {
-        this.a = b;
-        this.b = q1bVar;
+    public x0b(long j, int i) {
+        this.a = j;
+        this.b = i;
     }
 
-    @Override
-    public final void onClick(View view) {
-        e Q;
-        e Q2;
-        byte b = this.a;
-        q1b q1bVar = this.b;
-        switch (b) {
-            case 0:
-                if (q1bVar.e > 0 && (Q = LaunchActivity.Q()) != 0) {
-                    ?? obj = new Object();
-                    obj.a = true;
-                    Q.showAsSheet(new b2b(), obj);
-                    return;
-                }
-                return;
-            default:
-                if (q1bVar.e > 0 && (Q2 = LaunchActivity.Q()) != 0) {
-                    ?? obj2 = new Object();
-                    obj2.a = true;
-                    Q2.showAsSheet(new b2b(), obj2);
-                    return;
-                }
-                return;
+    public static x0b a(int i, long j) {
+        return new x0b(j, i);
+    }
+
+    public static x0b b(a77 a77Var) {
+        if (a77Var == null) {
+            return null;
         }
+        TLRPC.Message message = a77Var.k;
+        if (message != null && ((message.isThreadMessage || a77Var.k3()) && a77Var.k.fwd_from != null)) {
+            return new x0b(a77Var.Z0(), a77Var.k.fwd_from.saved_from_msg_id);
+        }
+        return new x0b(a77.B0(a77Var.k), a77Var.e1());
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof x0b) {
+            x0b x0bVar = (x0b) obj;
+            if (x0bVar.a == this.a && x0bVar.b == this.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Integer.valueOf(this.b));
     }
 }

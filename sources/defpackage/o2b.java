@@ -1,31 +1,95 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.LinearGradient;
-import android.graphics.Shader;
-public final class o2b extends AnimatorListenerAdapter {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final p2b e;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+public final class o2b extends zya {
+    public Paint[] r;
+    public final short s;
+    public final byte w;
 
-    public o2b(p2b p2bVar, int i, int i2, int i3, int i4) {
-        this.e = p2bVar;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+    public o2b(Context context, int i, int i2) {
+        super(context);
+        this.s = i;
+        this.w = i2;
+        c();
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        int f = en2.f(1.0f, this.a, this.b);
-        p2b p2bVar = this.e;
-        p2bVar.r = f;
-        p2bVar.s = en2.f(1.0f, this.c, this.d);
-        p2bVar.E = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{p2bVar.r, p2bVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        p2bVar.invalidate();
+    public final void a() {
+        int i;
+        int f;
+        float f2;
+        int i2;
+        int i3;
+        yya yyaVar = new yya(this.s);
+        this.a = yyaVar;
+        yyaVar.N = 105;
+        int i4 = 0;
+        yyaVar.L = false;
+        yyaVar.G = false;
+        yyaVar.J = true;
+        yyaVar.H = true;
+        yyaVar.I = false;
+        yyaVar.m = true;
+        yyaVar.h = true;
+        byte b = this.w;
+        if (b == 1) {
+            yyaVar.k = hl.M(24.0f);
+        }
+        if (b == 2) {
+            i = 40;
+        } else {
+            i = 20;
+        }
+        this.r = new Paint[i];
+        while (true) {
+            Paint[] paintArr = this.r;
+            if (i4 >= paintArr.length) {
+                break;
+            }
+            paintArr[i4] = new Paint(1);
+            if (b == 2) {
+                if (i4 >= 20) {
+                    f2 = (i4 - 20) / 19.0f;
+                    i2 = -1005568;
+                    i3 = -2062336;
+                } else if (i4 % 5 == 0) {
+                    f = -2340;
+                } else {
+                    f2 = i4 / 19.0f;
+                    i2 = -10645;
+                    i3 = -20165;
+                }
+                f = fn2.f(f2, i2, i3);
+            } else {
+                f = fn2.f(i4 / (this.r.length - 1), -371690, -14281);
+            }
+            this.r[i4].setColorFilter(new PorterDuffColorFilter(f, PorterDuff.Mode.SRC_IN));
+            i4++;
+        }
+        yya yyaVar2 = this.a;
+        yyaVar2.l = new u12(this, (byte) 9);
+        yyaVar2.r = (byte) 17;
+        yyaVar2.s = (byte) 18;
+        yyaVar2.t = (byte) 19;
+        if (b == 2) {
+            yyaVar2.M = true;
+            yyaVar2.r = (byte) 9;
+            yyaVar2.s = (byte) 11;
+            yyaVar2.t = (byte) 13;
+            yyaVar2.o = 1.6f;
+            yyaVar2.x = (short) 1400;
+            yyaVar2.y = (short) 1600;
+            yyaVar2.K = true;
+        }
+        yyaVar2.P = xrb.G6;
+        yyaVar2.c();
+    }
+
+    @Override
+    public final int getStarsRectWidth() {
+        return getMeasuredWidth();
     }
 }

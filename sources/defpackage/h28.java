@@ -1,152 +1,93 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-public final class h28 {
-    public final TLRPC.SecureValueType a;
-    public final boolean b;
-    public final int c;
-    public final z28 d;
+import android.content.Context;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class h28 extends FrameLayout {
+    public final ImageView a;
+    public final TextView b;
+    public final TextView c;
 
-    public h28(z28 z28Var, TLRPC.SecureValueType secureValueType, boolean z, int i) {
-        this.d = z28Var;
-        this.a = secureValueType;
-        this.b = z;
-        this.c = i;
+    public h28(Context context) {
+        super(context);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(2131231195);
+        addView(imageView, rwe.e(-1, -1, 119));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTypeface(hl.o());
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 26.0f);
+        textView.setGravity(17);
+        addView(textView, rwe.d(-1, -2.0f, 17, 0.0f, -5.33f, 0.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        textView2.setTypeface(hl.o());
+        textView2.setTextSize(1, 10.0f);
+        textView2.setTextColor(Integer.MAX_VALUE);
+        textView2.setGravity(17);
+        addView(textView2, rwe.d(-1, -2.0f, 17, 0.0f, 14.0f, 0.0f, 0.0f));
     }
 
-    public static TLRPC.InputSecureFile a(z0a z0aVar) {
-        if (z0aVar.d != null) {
-            TLRPC.TL_inputSecureFileUploaded tL_inputSecureFileUploaded = new TLRPC.TL_inputSecureFileUploaded();
-            TLRPC.TL_inputFile tL_inputFile = z0aVar.d;
-            tL_inputSecureFileUploaded.id = tL_inputFile.id;
-            tL_inputSecureFileUploaded.parts = tL_inputFile.parts;
-            tL_inputSecureFileUploaded.md5_checksum = tL_inputFile.md5_checksum;
-            tL_inputSecureFileUploaded.file_hash = z0aVar.f;
-            tL_inputSecureFileUploaded.secret = z0aVar.e;
-            return tL_inputSecureFileUploaded;
-        }
-        TLRPC.TL_inputSecureFile tL_inputSecureFile = new TLRPC.TL_inputSecureFile();
-        TLRPC.TL_secureFile tL_secureFile = z0aVar.b;
-        tL_inputSecureFile.id = tL_secureFile.id;
-        tL_inputSecureFile.access_hash = tL_secureFile.access_hash;
-        return tL_inputSecureFile;
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Button");
     }
 
-    public static void b(z0a z0aVar, TLRPC.TL_secureFile tL_secureFile) {
-        tc4.H(pdc.t0);
-        File J = tc4.J(z0aVar);
-        tc4.H(pdc.t0);
-        File J2 = tc4.J(tL_secureFile);
-        J.renameTo(J2);
-        ho5.z().O(z0aVar.b.dc_id + "_" + z0aVar.b.id, tL_secureFile.dc_id + "_" + tL_secureFile.id, null);
+    public void setImage(int i) {
+        ImageView imageView = this.a;
+        imageView.setVisibility(0);
+        this.b.setVisibility(8);
+        this.c.setVisibility(8);
+        imageView.setImageResource(i);
     }
 
-    public final void c(TLRPC.TL_secureRequiredType tL_secureRequiredType, String str, String str2, TLRPC.TL_secureRequiredType tL_secureRequiredType2, String str3, ArrayList arrayList, z0a z0aVar, ArrayList arrayList2, z0a z0aVar2, z0a z0aVar3, Runnable runnable, rn4 rn4Var) {
-        TLRPC.TL_inputSecureValue tL_inputSecureValue;
-        TLRPC.TL_securePlainPhone tL_securePlainPhone;
-        TLRPC.TL_inputSecureValue tL_inputSecureValue2;
-        int i;
-        boolean isEmpty = TextUtils.isEmpty(str2);
-        z28 z28Var = this.d;
-        if (!isEmpty) {
-            tL_inputSecureValue = new TLRPC.TL_inputSecureValue();
-            tL_inputSecureValue.type = tL_secureRequiredType.type;
-            tL_inputSecureValue.flags |= 1;
-            jm2 c1 = z28Var.c1(gl.h1(str2));
-            TLRPC.TL_secureData tL_secureData = new TLRPC.TL_secureData();
-            tL_inputSecureValue.data = tL_secureData;
-            tL_secureData.data = (byte[]) c1.d;
-            tL_secureData.data_hash = (byte[]) c1.e;
-            tL_secureData.secret = (byte[]) c1.b;
-        } else if (!TextUtils.isEmpty(str)) {
-            TLRPC.SecureValueType secureValueType = this.a;
-            if (secureValueType instanceof TLRPC.TL_secureValueTypeEmail) {
-                TLRPC.TL_securePlainEmail tL_securePlainEmail = new TLRPC.TL_securePlainEmail();
-                tL_securePlainEmail.email = str;
-                tL_securePlainPhone = tL_securePlainEmail;
-            } else if (secureValueType instanceof TLRPC.TL_secureValueTypePhone) {
-                TLRPC.TL_securePlainPhone tL_securePlainPhone2 = new TLRPC.TL_securePlainPhone();
-                tL_securePlainPhone2.phone = str;
-                tL_securePlainPhone = tL_securePlainPhone2;
-            } else {
-                return;
+    public void setNum(int i) {
+        String str;
+        this.a.setVisibility(8);
+        TextView textView = this.b;
+        textView.setVisibility(0);
+        TextView textView2 = this.c;
+        textView2.setVisibility(0);
+        textView.setText(String.valueOf(i));
+        if (i != 0) {
+            switch (i) {
+                case 2:
+                    str = "ABC";
+                    break;
+                case 3:
+                    str = "DEF";
+                    break;
+                case 4:
+                    str = "GHI";
+                    break;
+                case 5:
+                    str = "JKL";
+                    break;
+                case 6:
+                    str = "MNO";
+                    break;
+                case 7:
+                    str = "PQRS";
+                    break;
+                case 8:
+                    str = "TUV";
+                    break;
+                case 9:
+                    str = "WXYZ";
+                    break;
+                default:
+                    str = "";
+                    break;
             }
-            TLRPC.TL_inputSecureValue tL_inputSecureValue3 = new TLRPC.TL_inputSecureValue();
-            tL_inputSecureValue3.type = tL_secureRequiredType.type;
-            tL_inputSecureValue3.flags |= 32;
-            tL_inputSecureValue3.plain_data = tL_securePlainPhone;
-            tL_inputSecureValue = tL_inputSecureValue3;
         } else {
-            tL_inputSecureValue = null;
+            str = "+";
         }
-        boolean z = this.b;
-        if (!z && tL_inputSecureValue == null) {
-            if (rn4Var != null) {
-                rn4Var.Z(null, null);
-                return;
-            }
-            return;
-        }
-        if (tL_secureRequiredType2 != null) {
-            TLRPC.TL_inputSecureValue tL_inputSecureValue4 = new TLRPC.TL_inputSecureValue();
-            tL_inputSecureValue4.type = tL_secureRequiredType2.type;
-            if (!TextUtils.isEmpty(str3)) {
-                tL_inputSecureValue4.flags |= 1;
-                jm2 c12 = z28Var.c1(gl.h1(str3));
-                TLRPC.TL_secureData tL_secureData2 = new TLRPC.TL_secureData();
-                tL_inputSecureValue4.data = tL_secureData2;
-                tL_secureData2.data = (byte[]) c12.d;
-                tL_secureData2.data_hash = (byte[]) c12.e;
-                tL_secureData2.secret = (byte[]) c12.b;
-            }
-            if (z0aVar2 != null) {
-                tL_inputSecureValue4.front_side = a(z0aVar2);
-                tL_inputSecureValue4.flags |= 2;
-            }
-            if (z0aVar3 != null) {
-                tL_inputSecureValue4.reverse_side = a(z0aVar3);
-                tL_inputSecureValue4.flags |= 4;
-            }
-            if (z0aVar != null) {
-                tL_inputSecureValue4.selfie = a(z0aVar);
-                tL_inputSecureValue4.flags |= 8;
-            }
-            if (arrayList2 != null && !arrayList2.isEmpty()) {
-                tL_inputSecureValue4.flags |= 64;
-                int size = arrayList2.size();
-                for (int i2 = 0; i2 < size; i2++) {
-                    tL_inputSecureValue4.translation.add(a((z0a) arrayList2.get(i2)));
-                }
-            }
-            if (arrayList != null && !arrayList.isEmpty()) {
-                tL_inputSecureValue4.flags |= 16;
-                int size2 = arrayList.size();
-                for (int i3 = 0; i3 < size2; i3++) {
-                    tL_inputSecureValue4.files.add(a((z0a) arrayList.get(i3)));
-                }
-            }
-            if (z) {
-                tL_inputSecureValue = tL_inputSecureValue4;
-            } else {
-                tL_inputSecureValue2 = tL_inputSecureValue4;
-                TL_account.saveSecureValue savesecurevalue = new TL_account.saveSecureValue();
-                savesecurevalue.value = tL_inputSecureValue;
-                savesecurevalue.secure_secret_id = z28Var.c1;
-                i = ((e) z28Var).currentAccount;
-                ConnectionsManager.getInstance(i).sendRequest(savesecurevalue, new g28(this, rn4Var, str, savesecurevalue, tL_secureRequiredType2, tL_secureRequiredType, arrayList, z0aVar, z0aVar2, z0aVar3, arrayList2, str2, str3, runnable, this, tL_inputSecureValue2));
-            }
-        }
-        tL_inputSecureValue2 = null;
-        TL_account.saveSecureValue savesecurevalue2 = new TL_account.saveSecureValue();
-        savesecurevalue2.value = tL_inputSecureValue;
-        savesecurevalue2.secure_secret_id = z28Var.c1;
-        i = ((e) z28Var).currentAccount;
-        ConnectionsManager.getInstance(i).sendRequest(savesecurevalue2, new g28(this, rn4Var, str, savesecurevalue2, tL_secureRequiredType2, tL_secureRequiredType, arrayList, z0aVar, z0aVar2, z0aVar3, arrayList2, str2, str3, runnable, this, tL_inputSecureValue2));
+        textView2.setText(str);
     }
 }

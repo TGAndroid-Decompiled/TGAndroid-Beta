@@ -2,7 +2,7 @@ package defpackage;
 
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-public final class z81 extends da9 {
+public final class z81 extends kb9 {
     public boolean a;
     public final k91 b;
 
@@ -25,15 +25,15 @@ public final class z81 extends da9 {
         if (abs > 0) {
             int size = k91Var.c.g3.E.size();
             if (!k91Var.F && !k91Var.y && !arrayList.isEmpty() && K0 + abs >= size - 5) {
-                gl.d3(new a31(this, (h91) b00.g(1, arrayList), (byte) 6));
+                hl.d3(new a31(this, (h91) b00.g(1, arrayList), (byte) 6));
             }
         }
         if (i2 != 0 && this.a) {
-            wq4 wq4Var = k91Var.f;
+            br4 br4Var = k91Var.f;
             if (i2 < 0) {
                 z = true;
             }
-            wq4Var.e(z, true);
+            br4Var.e(z, true);
         }
         this.a = true;
     }

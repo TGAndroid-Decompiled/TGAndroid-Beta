@@ -1,62 +1,66 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.TableLayout;
-import android.widget.TextView;
-public final class ukb extends TableLayout {
-    public final kqb a;
-    public final wkb b;
+import android.os.Handler;
+import java.util.ArrayList;
+public final class ukb {
+    public static final ArrayList b = new ArrayList(50);
+    public final Handler a;
 
-    public ukb(wkb wkbVar, Context context, kqb kqbVar) {
-        super(context);
-        this.b = wkbVar;
-        this.a = kqbVar;
+    public ukb(Handler handler) {
+        this.a = handler;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Path path;
-        Path path2;
-        float f;
-        int left;
-        Path path3;
-        wkb wkbVar = this.b;
-        RectF rectF = wkbVar.w;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        path = wkbVar.s;
-        path.rewind();
-        path2 = wkbVar.s;
-        path2.addRoundRect(rectF, gl.M(6.0f), gl.M(6.0f), Path.Direction.CW);
-        super.dispatchDraw(canvas);
-        Paint paint = wkbVar.r;
-        paint.setColor(en2.f(0.1f, pqb.v0(pqb.d7, this.a), -1));
-        paint.setStrokeWidth(gl.M(1.0f));
-        float height = getHeight();
-        if (wkbVar.E.getVisibility() == 0) {
-            f = 5.0f;
+    public static tkb d() {
+        tkb tkbVar;
+        ArrayList arrayList = b;
+        synchronized (arrayList) {
+            if (arrayList.isEmpty()) {
+                tkbVar = new Object();
+            } else {
+                tkbVar = (tkb) arrayList.remove(arrayList.size() - 1);
+            }
+        }
+        return tkbVar;
+    }
+
+    public final tkb a(int i) {
+        tkb d = d();
+        d.a = this.a.obtainMessage(i);
+        return d;
+    }
+
+    public final tkb b(int i, int i2, int i3) {
+        tkb d = d();
+        d.a = this.a.obtainMessage(i, i2, i3);
+        return d;
+    }
+
+    public final tkb c(int i, Object obj) {
+        tkb d = d();
+        d.a = this.a.obtainMessage(i, obj);
+        return d;
+    }
+
+    public final void e(Runnable runnable) {
+        this.a.post(runnable);
+    }
+
+    public final void f() {
+        this.a.removeCallbacksAndMessages(null);
+    }
+
+    public final void g(int i) {
+        boolean z;
+        if (i != 0) {
+            z = true;
         } else {
-            f = 4.0f;
+            z = false;
         }
-        float f2 = height / f;
-        for (int i = 1; i <= 4; i++) {
-            float f3 = f2 * i;
-            canvas.drawLine(0.0f, f3, getWidth(), f3, paint);
-        }
-        boolean z = sc6.a0;
-        TextView textView = wkbVar.e;
-        if (z) {
-            left = textView.getRight();
-        } else {
-            left = textView.getLeft();
-        }
-        float f4 = left;
-        canvas.drawLine(f4, 0.0f, f4, getHeight(), paint);
-        paint.setStrokeWidth(gl.M(2.0f));
-        path3 = wkbVar.s;
-        canvas.drawPath(path3, paint);
+        u0f.f(z);
+        this.a.removeMessages(i);
+    }
+
+    public final void h(int i) {
+        this.a.sendEmptyMessage(i);
     }
 }

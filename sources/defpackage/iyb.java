@@ -1,35 +1,17 @@
 package defpackage;
-public enum iyb extends izb {
+public enum iyb extends p0c {
     public iyb() {
-        super("CommentEndDash", 47);
+        super("ScriptDataEndTagOpen", 17);
     }
 
     @Override
-    public final void c(swb swbVar, kk1 kk1Var) {
-        iwb iwbVar = swbVar.n;
-        char d = kk1Var.d();
-        hyb hybVar = izb.k0;
-        if (d != 0) {
-            if (d != '-') {
-                if (d != 65535) {
-                    StringBuilder sb = iwbVar.e;
-                    sb.append('-');
-                    sb.append(d);
-                    swbVar.c = hybVar;
-                    return;
-                }
-                swbVar.l(this);
-                swbVar.i();
-                swbVar.c = izb.a;
-                return;
-            }
-            swbVar.c = izb.m0;
+    public final void c(zxb zxbVar, kk1 kk1Var) {
+        if (kk1Var.o()) {
+            zxbVar.d(false);
+            zxbVar.c = p0c.I;
             return;
         }
-        swbVar.m(this);
-        StringBuilder sb2 = iwbVar.e;
-        sb2.append('-');
-        sb2.append((char) 65533);
-        swbVar.c = hybVar;
+        zxbVar.h("</");
+        zxbVar.c = p0c.f;
     }
 }

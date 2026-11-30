@@ -1,44 +1,33 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import android.util.Log;
-import android.widget.PopupWindow;
-import java.lang.reflect.Method;
-public final class b47 extends v86 implements m37 {
-    public static final Method U;
-    public kp9 T;
+import org.telegram.tgnet.TLRPC;
+public final class b47 extends yo {
+    public final h47 c;
 
-    static {
-        try {
-            if (Build.VERSION.SDK_INT <= 28) {
-                U = PopupWindow.class.getDeclaredMethod("setTouchModal", Boolean.TYPE);
+    public b47(h47 h47Var) {
+        this.c = h47Var;
+    }
+
+    @Override
+    public final int i(int i) {
+        h47 h47Var = this.c;
+        x37 x37Var = h47Var.f;
+        if (i != 0) {
+            int i2 = i - 1;
+            Object J = x37Var.J(i2);
+            if (J instanceof TLRPC.TL_inlineBotSwitchPM) {
+                return 100;
             }
-        } catch (NoSuchMethodException unused) {
-            Log.i("MenuPopupWindow", "Could not find method setTouchModal() on PopupWindow. Oh well.");
+            if (J instanceof TLRPC.Document) {
+                return 20;
+            }
+            if (x37Var.I() != null || x37Var.V != null) {
+                i = i2;
+            }
+            a47 a47Var = h47Var.d;
+            a47Var.z1();
+            return a47Var.R.get(i);
         }
-    }
-
-    @Override
-    public final void C(j37 j37Var, n37 n37Var) {
-        kp9 kp9Var = this.T;
-        if (kp9Var != null) {
-            kp9Var.C(j37Var, n37Var);
-        }
-    }
-
-    @Override
-    public final void k0(j37 j37Var, n37 n37Var) {
-        kp9 kp9Var = this.T;
-        if (kp9Var != null) {
-            kp9Var.k0(j37Var, n37Var);
-        }
-    }
-
-    @Override
-    public final fs3 o(Context context, boolean z) {
-        a47 a47Var = new a47(context, z);
-        a47Var.setHoverListener(this);
-        return a47Var;
+        return 100;
     }
 }

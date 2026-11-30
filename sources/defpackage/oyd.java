@@ -1,17 +1,56 @@
 package defpackage;
-public final class oyd implements us7 {
-    public static final oyd a = new Object();
 
-    static {
-        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)), 4)), 5)), 6)));
+import android.util.LongSparseArray;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public abstract class oyd {
+    public static boolean a;
+    public static boolean b;
+    public static ArrayList c;
+    public static LongSparseArray d;
+    public static ArrayList e;
+
+    public static ArrayList a(ngc ngcVar) {
+        boolean z;
+        if (ngcVar != null && !b) {
+            ArrayList arrayList = e;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                e = arrayList;
+            }
+            arrayList.add(ngcVar);
+            z = true;
+        } else {
+            z = false;
+        }
+        b();
+        if (z) {
+            return null;
+        }
+        return c;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
+    public static void b() {
+        if (!a && !b) {
+            a = true;
+            c = new ArrayList();
+            d = new LongSparseArray();
+            Utilities.e.c(new kc((byte) 12));
         }
-        throw new ClassCastException();
+    }
+
+    public static void c(o01 o01Var) {
+        if (o01Var != null && o01Var.d != null) {
+            b();
+            o01 o01Var2 = (o01) d.get(o01Var.a);
+            if (o01Var2 != null) {
+                o01Var2.d = o01Var.d;
+            } else {
+                c.add(o01Var);
+                d.put(o01Var.a, o01Var);
+            }
+            hl.r(new kc((byte) 11));
+            hl.e3(new kc((byte) 11), 1000L);
+        }
     }
 }

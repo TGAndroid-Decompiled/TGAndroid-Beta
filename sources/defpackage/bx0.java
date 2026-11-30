@@ -24,7 +24,7 @@ public final class bx0 implements ValueAnimator.AnimatorUpdateListener {
                 }
                 return;
             case 1:
-                nx0Var.e0();
+                nx0Var.f0();
                 return;
             case 2:
                 nx0Var.D0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
@@ -35,13 +35,13 @@ public final class bx0 implements ValueAnimator.AnimatorUpdateListener {
                 }
                 return;
             case 3:
-                nx0Var.e0();
+                nx0Var.f0();
                 return;
             case 4:
-                nx0Var.e0();
+                nx0Var.f0();
                 return;
             case 5:
-                nx0Var.e0();
+                nx0Var.f0();
                 return;
             default:
                 int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();

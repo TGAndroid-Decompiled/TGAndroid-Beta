@@ -4,13 +4,13 @@ import android.content.DialogInterface;
 public final class bn1 implements Runnable {
     public final byte a;
     public final cv1 b;
-    public final hd[] c;
+    public final id[] c;
     public final int d;
 
-    public bn1(cv1 cv1Var, hd[] hdVarArr, int i, byte b) {
+    public bn1(cv1 cv1Var, id[] idVarArr, int i, byte b) {
         this.a = b;
         this.b = cv1Var;
-        this.c = hdVarArr;
+        this.c = idVarArr;
         this.d = i;
     }
 
@@ -18,13 +18,13 @@ public final class bn1 implements Runnable {
     public final void run() {
         byte b = this.a;
         final int i = this.d;
-        hd[] hdVarArr = this.c;
+        id[] idVarArr = this.c;
         final cv1 cv1Var = this.b;
         switch (b) {
             case 0:
-                hd hdVar = hdVarArr[0];
-                if (hdVar != null) {
-                    hdVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                id idVar = idVarArr[0];
+                if (idVar != null) {
+                    idVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
                         @Override
                         public final void onCancel(DialogInterface dialogInterface) {
                             byte b2 = r3;
@@ -43,14 +43,14 @@ public final class bn1 implements Runnable {
                             }
                         }
                     });
-                    cv1Var.showDialog(hdVarArr[0]);
+                    cv1Var.showDialog(idVarArr[0]);
                     return;
                 }
                 return;
             case 1:
-                hd hdVar2 = hdVarArr[0];
-                if (hdVar2 != null) {
-                    hdVar2.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                id idVar2 = idVarArr[0];
+                if (idVar2 != null) {
+                    idVar2.setOnCancelListener(new DialogInterface.OnCancelListener() {
                         @Override
                         public final void onCancel(DialogInterface dialogInterface) {
                             byte b2 = r3;
@@ -69,14 +69,14 @@ public final class bn1 implements Runnable {
                             }
                         }
                     });
-                    cv1Var.showDialog(hdVarArr[0]);
+                    cv1Var.showDialog(idVarArr[0]);
                     return;
                 }
                 return;
             default:
-                hd hdVar3 = hdVarArr[0];
-                if (hdVar3 != null) {
-                    hdVar3.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                id idVar3 = idVarArr[0];
+                if (idVar3 != null) {
+                    idVar3.setOnCancelListener(new DialogInterface.OnCancelListener() {
                         @Override
                         public final void onCancel(DialogInterface dialogInterface) {
                             byte b2 = r3;
@@ -95,7 +95,7 @@ public final class bn1 implements Runnable {
                             }
                         }
                     });
-                    cv1Var.showDialog(hdVarArr[0]);
+                    cv1Var.showDialog(idVarArr[0]);
                     return;
                 }
                 return;

@@ -1,50 +1,23 @@
 package defpackage;
 
-import android.os.Bundle;
+import java.util.ArrayDeque;
 public final class et2 {
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public final int a;
-    public final int b;
-    public final String c;
-    public final int d;
-    public final Bundle e;
+    public final Object a;
+    public final wy0 b;
+    public bda d;
+    public jj8 e;
+    public boolean f;
+    public xvb h;
+    public d6c i;
+    public final ArrayDeque c = new ArrayDeque();
+    public jj8 g = jj8.b;
 
-    static {
-        String str = xec.a;
-        f = "0";
-        g = "1";
-        h = "2";
-        i = "3";
-        j = "4";
-        k = "5";
-    }
-
-    public et2(int i2, int i3, String str, int i4, Bundle bundle, int i5) {
-        this.a = i2;
-        this.b = i3;
-        this.c = str;
-        this.d = i4;
-        this.e = bundle;
-    }
-
-    public static et2 a(Bundle bundle) {
-        int i2 = bundle.getInt(f, 0);
-        int i3 = bundle.getInt(j, 0);
-        String string = bundle.getString(g);
-        string.getClass();
-        String str = h;
-        yye.f(bundle.containsKey(str));
-        int i4 = bundle.getInt(str);
-        Bundle bundle2 = bundle.getBundle(i);
-        int i5 = bundle.getInt(k, 0);
-        if (bundle2 == null) {
-            bundle2 = Bundle.EMPTY;
-        }
-        return new et2(i2, i3, string, i4, bundle2, i5);
+    public et2(Object obj, wy0 wy0Var, bda bdaVar, jj8 jj8Var, xvb xvbVar, d6c d6cVar) {
+        this.a = obj;
+        this.b = wy0Var;
+        this.d = bdaVar;
+        this.e = jj8Var;
+        this.h = xvbVar;
+        this.i = d6cVar;
     }
 }

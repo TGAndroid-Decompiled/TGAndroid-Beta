@@ -1,26 +1,16 @@
 package defpackage;
+public final class ly6 implements Runnable {
+    public final byte a;
+    public final my6 b;
 
-import android.media.session.MediaSessionManager;
-import android.text.TextUtils;
-public class ly6 extends ky6 {
-    @Override
-    public final vz6 c() {
-        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
-        ?? obj = new Object();
-        String packageName = currentControllerInfo.getPackageName();
-        if (packageName != null) {
-            if (!TextUtils.isEmpty(packageName)) {
-                obj.a = new yz6(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
-                return obj;
-            }
-            kr5.i("packageName should be nonempty");
-            return null;
-        }
-        m6d.h("package shouldn't be null");
-        return null;
+    public ly6(my6 my6Var, byte b) {
+        this.a = b;
+        this.b = my6Var;
     }
 
     @Override
-    public final void d(vz6 vz6Var) {
+    public final void run() {
+        byte b = this.a;
+        this.b.j();
     }
 }

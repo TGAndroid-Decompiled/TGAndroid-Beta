@@ -1,15 +1,19 @@
 package defpackage;
+
+import java.io.Serializable;
 public final class lv2 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final byte b;
     public final Object c;
     public final Object d;
+    public final Serializable e;
 
-    public lv2(Object obj, Object obj2, Object obj3, byte b) {
+    public lv2(byte b, int i, Serializable serializable, Object obj, Object obj2) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
+        this.e = serializable;
     }
 
     @Override

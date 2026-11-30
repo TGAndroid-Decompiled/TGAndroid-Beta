@@ -1,121 +1,30 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class sof extends tcc {
-    public final byte b;
-
-    public sof(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
-    }
-
-    @Override
-    public final double k(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                return Double.longBitsToDouble(unsafe.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(unsafe.getLong(obj, j));
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public final class sof extends k8d implements uof {
+    public final qof Z(eu7 eu7Var, apf apfVar) {
+        qof k8dVar;
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken(this.c);
+        int i = cqd.a;
+        obtain.writeStrongBinder(eu7Var);
+        obtain.writeInt(1);
+        apfVar.writeToParcel(obtain, 0);
+        Parcel T = T(obtain, 1);
+        IBinder readStrongBinder = T.readStrongBinder();
+        if (readStrongBinder == null) {
+            k8dVar = 0;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenter");
+            if (queryLocalInterface instanceof qof) {
+                k8dVar = (qof) queryLocalInterface;
+            } else {
+                k8dVar = new k8d(readStrongBinder, "com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenter", (byte) 8);
+            }
         }
-    }
-
-    @Override
-    public final float p(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                return Float.intBitsToFloat(unsafe.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(unsafe.getInt(obj, j));
-        }
-    }
-
-    @Override
-    public final void s(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (tof.g) {
-                    tof.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    tof.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (tof.g) {
-                    tof.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    tof.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void u(Object obj, long j, byte b) {
-        switch (this.b) {
-            case 0:
-                if (tof.g) {
-                    tof.c(obj, j, b);
-                    return;
-                } else {
-                    tof.d(obj, j, b);
-                    return;
-                }
-            default:
-                if (tof.g) {
-                    tof.c(obj, j, b);
-                    return;
-                } else {
-                    tof.d(obj, j, b);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void v(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-        }
-    }
-
-    @Override
-    public final void w(Object obj, long j, float f) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-        }
-    }
-
-    @Override
-    public final boolean x(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                if (tof.g) {
-                    return tof.j(obj, j);
-                }
-                return tof.k(obj, j);
-            default:
-                if (tof.g) {
-                    return tof.j(obj, j);
-                }
-                return tof.k(obj, j);
-        }
+        T.recycle();
+        return k8dVar;
     }
 }

@@ -38,10 +38,10 @@ public final class cc0 implements yt2 {
                 }
                 return;
             case 1:
-                gfc gfcVar = (gfc) obj2;
+                ngc ngcVar = (ngc) obj2;
                 gi0 gi0Var = (gi0) obj;
                 if (((gi0) obj3).a == 0) {
-                    gl.d3(new jn0(gfcVar, (byte) 0));
+                    hl.d3(new jn0(ngcVar, (byte) 0));
                     return;
                 }
                 return;
@@ -49,15 +49,15 @@ public final class cc0 implements yt2 {
                 tn0 tn0Var = (tn0) obj2;
                 gi0 gi0Var2 = (gi0) obj;
                 if (((gi0) obj3).a == 0) {
-                    gl.d3(new oz(tn0Var, (byte) 15));
+                    hl.d3(new oz(tn0Var, (byte) 15));
                     return;
                 }
                 return;
             case 3:
-                ((ndb) obj3).v0((y88) obj2, (Integer) obj);
+                ((ueb) obj3).v0((fa8) obj2, (Integer) obj);
                 return;
             case 4:
-                fw4 fw4Var = (fw4) obj2;
+                ax4 ax4Var = (ax4) obj2;
                 gi0 gi0Var3 = (gi0) obj;
                 int i = ((gi0) obj3).a;
                 if (i != 0) {
@@ -66,10 +66,10 @@ public final class cc0 implements yt2 {
                 if (!z) {
                     str = di0.i(i);
                 }
-                gl.d3(new zs6(fw4Var, z, str, (byte) 24));
+                hl.d3(new bu6(ax4Var, z, str, (byte) 24));
                 return;
             default:
-                ze2 ze2Var = (ze2) obj2;
+                af2 af2Var = (af2) obj2;
                 gi0 gi0Var4 = (gi0) obj;
                 int i2 = ((gi0) obj3).a;
                 if (i2 != 0) {
@@ -78,7 +78,7 @@ public final class cc0 implements yt2 {
                 if (!z) {
                     str = di0.i(i2);
                 }
-                gl.d3(new zs6(ze2Var, z, str, (byte) 25));
+                hl.d3(new bu6(af2Var, z, str, (byte) 25));
                 return;
         }
     }

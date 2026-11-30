@@ -1,18 +1,17 @@
 package defpackage;
-public enum ug7 implements ry8 {
-    UNKNOWN_OS(0),
-    ANDROID(1),
-    IOS(2),
-    WEB(3);
-    
+public final class ug7 implements Runnable {
     public final byte a;
+    public final uh7 b;
+    public final boolean c;
 
-    ug7(int i) {
-        this.a = i;
+    public ug7(uh7 uh7Var, boolean z, byte b) {
+        this.a = b;
+        this.b = uh7Var;
+        this.c = z;
     }
 
     @Override
-    public final int a() {
-        return this.a;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ug7.run():void");
     }
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class xv0 implements m22, kv4, ed {
+public final class xv0 implements m22, fw4, fd {
     public final xw0 a;
 
     public xv0(xw0 xw0Var) {
@@ -7,7 +7,7 @@ public final class xv0 implements m22, kv4, ed {
     }
 
     @Override
-    public final void e(boolean z) {
+    public final void d(boolean z) {
         xw0 xw0Var = this.a;
         if (xw0Var.f0 && z) {
             return;
@@ -16,10 +16,10 @@ public final class xv0 implements m22, kv4, ed {
     }
 
     @Override
-    public final Object j(Object obj) {
+    public final Object k(Object obj) {
         boolean z;
         Void r1 = (Void) obj;
-        if (this.a.f.getKeyboardHeight() >= gl.M(20.0f)) {
+        if (this.a.f.getKeyboardHeight() >= hl.M(20.0f)) {
             z = true;
         } else {
             z = false;
@@ -28,7 +28,7 @@ public final class xv0 implements m22, kv4, ed {
     }
 
     @Override
-    public final void w(hd hdVar, int i) {
+    public final void u(id idVar, int i) {
         this.a.m(false);
     }
 }

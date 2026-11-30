@@ -1,19 +1,108 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-public final class za6 implements RequestDelegate {
-    public final byte a;
-    public final ab6 b;
-    public final int c;
+import java.io.ByteArrayOutputStream;
+import org.telegram.ui.Dictation.DictationLid;
+public final class za6 {
+    public final int a;
+    public int c;
+    public en3 d;
+    public long e;
+    public long f;
+    public int g;
+    public int h;
+    public boolean i;
+    public String k;
+    public int l;
+    public String m;
+    public int n;
+    public int o;
+    public int r;
+    public int s;
+    public int t;
+    public boolean u;
+    public boolean v;
+    public int w;
+    public final ab6 x;
+    public final byte[] b = new byte[16000];
+    public String j = "";
+    public final ByteArrayOutputStream p = new ByteArrayOutputStream();
+    public final ByteArrayOutputStream q = new ByteArrayOutputStream();
 
-    public za6(ab6 ab6Var, int i, byte b) {
-        this.a = b;
-        this.b = ab6Var;
-        this.c = i;
+    public za6(ab6 ab6Var, int i) {
+        this.x = ab6Var;
+        this.a = i;
     }
 
-    @Override
-    public final void run(org.telegram.tgnet.TLObject r13, org.telegram.tgnet.TLRPC.TL_error r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.za6.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
+    public final void a() {
+        ByteArrayOutputStream byteArrayOutputStream = this.p;
+        if (this.s >= 0 && !this.u && this.d != null && DictationLid.c != 0) {
+            int size = byteArrayOutputStream.size();
+            if (size - this.t >= 16000) {
+                this.t = size;
+                this.u = true;
+                int i = this.r;
+                DictationLid.i(DictationLid.j[this.s], new wg(this, i, (byte) 12), null, byteArrayOutputStream.toByteArray());
+            }
+        }
+    }
+
+    public final void b() {
+        za6 za6Var;
+        if (!this.j.isEmpty()) {
+            za6Var = this;
+            hl.d3(new k61((Object) za6Var, this.f, (Object) this.j, true, (byte) 2));
+            za6Var.j = "";
+        } else {
+            za6Var = this;
+        }
+        ab6 ab6Var = za6Var.x;
+        long j = ab6Var.f;
+        ab6Var.f = 1 + j;
+        za6Var.f = j;
+        za6Var.q.reset();
+    }
+
+    public final void c(int i, int i2, byte[] bArr) {
+        ByteArrayOutputStream byteArrayOutputStream = this.q;
+        ByteArrayOutputStream byteArrayOutputStream2 = this.p;
+        if (this.s >= 0 && DictationLid.c != 0) {
+            if (byteArrayOutputStream2.size() > 1920000) {
+                this.s = -1;
+                byteArrayOutputStream2.reset();
+                byteArrayOutputStream.reset();
+                return;
+            }
+            byteArrayOutputStream2.write(bArr, i, i2);
+            byteArrayOutputStream.write(bArr, i, i2);
+        }
+    }
+
+    public final void d(int i, int i2, byte[] bArr) {
+        byte[] bArr2 = this.b;
+        if (i2 >= 16000) {
+            System.arraycopy(bArr, (i + i2) - 16000, bArr2, 0, 16000);
+            this.c = 16000;
+            return;
+        }
+        int min = Math.min(this.c, 16000 - i2);
+        System.arraycopy(bArr2, this.c - min, bArr2, 0, min);
+        System.arraycopy(bArr, i, bArr2, min, i2);
+        this.c = min + i2;
+    }
+
+    public final void e() {
+        int i;
+        this.r++;
+        this.p.reset();
+        this.q.reset();
+        if (this.x.c) {
+            i = 0;
+        } else {
+            i = -1;
+        }
+        this.s = i;
+        this.t = 0;
+        this.o = 0;
+        this.v = false;
     }
 }

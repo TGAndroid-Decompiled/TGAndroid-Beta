@@ -1,12 +1,12 @@
 package defpackage;
 public final class zd0 implements Runnable {
     public final byte a;
-    public final ko b;
+    public final sv4 b;
     public final Object c;
 
-    public zd0(ko koVar, Object obj, byte b) {
+    public zd0(sv4 sv4Var, Object obj, byte b) {
         this.a = b;
-        this.b = koVar;
+        this.b = sv4Var;
         this.c = obj;
     }
 
@@ -14,19 +14,19 @@ public final class zd0 implements Runnable {
     public final void run() {
         byte b = this.a;
         Object obj = this.c;
-        ko koVar = this.b;
+        sv4 sv4Var = this.b;
         switch (b) {
             case 0:
-                if (koVar.a == 0) {
-                    koVar.p(obj);
+                if (sv4Var.a == 0) {
+                    sv4Var.t(obj);
                     return;
                 }
                 return;
             default:
-                int i = koVar.a - 1;
-                koVar.a = i;
+                int i = sv4Var.a - 1;
+                sv4Var.a = i;
                 if (i == 0) {
-                    koVar.p(obj);
+                    sv4Var.t(obj);
                     return;
                 }
                 return;

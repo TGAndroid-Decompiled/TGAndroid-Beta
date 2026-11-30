@@ -1,6 +1,7 @@
 package defpackage;
-public interface yr3 {
-    public static final ma3 t = new ma3((byte) 24);
 
-    void release();
+import android.os.Handler;
+public final class yr3 {
+    public Handler a;
+    public as3 b;
 }

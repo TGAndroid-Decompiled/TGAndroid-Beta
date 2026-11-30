@@ -1,18 +1,17 @@
 package defpackage;
+public final class hy3 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class hy3 extends uy3 {
-    public final uy3 Q1;
-
-    public hy3(uy3 uy3Var, e eVar, Context context, kqb kqbVar, ArrayList arrayList) {
-        super(eVar, context, kqbVar, arrayList);
-        this.Q1 = uy3Var;
+    public hy3(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 
     @Override
-    public final void H0() {
-        this.Q1.dismiss();
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hy3.run():void");
     }
 }

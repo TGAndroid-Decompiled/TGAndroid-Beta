@@ -1,221 +1,67 @@
 package defpackage;
 
-import android.app.Activity;
-import android.os.Bundle;
-import android.util.Log;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.SQLite.SQLiteDatabase;
-public abstract class ks2 {
-    public static void A(SQLiteDatabase sQLiteDatabase, String str, String str2, String str3) {
-        sQLiteDatabase.executeFast(str).stepThis().dispose();
-        sQLiteDatabase.executeFast(str2).stepThis().dispose();
-        sQLiteDatabase.executeFast(str3).stepThis().dispose();
+import android.content.SharedPreferences;
+import org.telegram.tgnet.TLRPC;
+public final class ks2 extends is2 {
+    public final float d;
+    public final int e;
+    public volatile float f;
+
+    public ks2(String str, int i, float f) {
+        super(str);
+        this.d = f;
+        this.e = i;
+        this.f = f;
     }
 
-    public static void B(SQLiteDatabase sQLiteDatabase, String str, String str2, String str3, String str4) {
-        sQLiteDatabase.executeFast(str).stepThis().dispose();
-        sQLiteDatabase.executeFast(str2).stepThis().dispose();
-        sQLiteDatabase.executeFast(str3).stepThis().dispose();
-        sQLiteDatabase.executeFast(str4).stepThis().dispose();
-    }
-
-    public static void C(tr3 tr3Var, tr3 tr3Var2) {
-        if (tr3Var != tr3Var2) {
-            if (tr3Var2 != null) {
-                tr3Var2.d(null);
+    @Override
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        if (jSONValue instanceof TLRPC.TL_jsonNumber) {
+            float f = (float) ((TLRPC.TL_jsonNumber) jSONValue).value;
+            if (!Float.isNaN(f) && !Float.isInfinite(f)) {
+                float max = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, f));
+                if (max != this.f) {
+                    this.f = max;
+                    editor.putFloat(e(), max);
+                    return true;
+                }
+                return false;
             }
-            if (tr3Var != null) {
-                tr3Var.c(null);
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.e == 2) {
+            float f = this.f;
+            float f2 = this.d;
+            if (f != f2) {
+                this.f = f2;
+                editor.remove(e());
+                return true;
             }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            this.f = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, sharedPreferences.getFloat(e(), this.d)));
+        } catch (ClassCastException e) {
+            ed4.g(e, true);
+            this.f = this.d;
         }
     }
 
-    public static boolean a(int i, int i2, int i3) {
-        switch (i) {
-            case 1:
-                if (((i2 + i3) & 1) == 0) {
-                    return true;
-                }
-                return false;
-            case 2:
-                if ((i2 & 1) == 0) {
-                    return true;
-                }
-                return false;
-            case 3:
-                if (i3 % 3 == 0) {
-                    return true;
-                }
-                return false;
-            case 4:
-                if ((i2 + i3) % 3 == 0) {
-                    return true;
-                }
-                return false;
-            case 5:
-                if ((((i3 / 3) + (i2 / 2)) & 1) == 0) {
-                    return true;
-                }
-                return false;
-            case 6:
-                if ((i2 * i3) % 6 == 0) {
-                    return true;
-                }
-                return false;
-            case 7:
-                if ((i2 * i3) % 6 < 3) {
-                    return true;
-                }
-                return false;
-            default:
-                if (((((i2 * i3) % 3) + i2 + i3) & 1) == 0) {
-                    return true;
-                }
-                return false;
-        }
+    public final float f() {
+        return this.f;
     }
 
-    public static ls2 b() {
-        ?? es2Var = new es2();
-        es2Var.f = Integer.MIN_VALUE;
-        es2Var.g = Integer.MAX_VALUE;
-        return es2Var;
-    }
-
-    public static os2 c() {
-        ?? es2Var = new es2();
-        es2Var.e = Long.MIN_VALUE;
-        es2Var.f = Long.MAX_VALUE;
-        return es2Var;
-    }
-
-    public static qs2 d() {
-        ?? es2Var = new es2();
-        es2Var.d = Collections.EMPTY_SET;
-        return es2Var;
-    }
-
-    public static ws2 e() {
-        return new es2();
-    }
-
-    public static qs2 f() {
-        return new es2();
-    }
-
-    public static qs2 g() {
-        ?? es2Var = new es2();
-        es2Var.d = Collections.EMPTY_SET;
-        return es2Var;
-    }
-
-    public static byte h(int i) {
-        byte b = 1;
-        if (i != 1) {
-            b = 2;
-            if (i != 2) {
-                b = 3;
-                if (i != 3) {
-                    if (i == 4) {
-                        return (byte) 4;
-                    }
-                    throw null;
-                }
-            }
-        }
-        return b;
-    }
-
-    public static float i(float f, float f2, float f3, float f4) {
-        return (f * f2) + f3 + f4;
-    }
-
-    public static int j(int i, int i2, String str) {
-        return (str.hashCode() + i) * i2;
-    }
-
-    public static int k(int i, int i2, ArrayList arrayList) {
-        return i2 - (arrayList.size() + i);
-    }
-
-    public static Bundle l(String str, boolean z) {
-        Bundle bundle = new Bundle();
-        bundle.putBoolean(str, z);
-        return bundle;
-    }
-
-    public static LinearLayout m(Activity activity, int i) {
-        LinearLayout linearLayout = new LinearLayout(activity);
-        linearLayout.setOrientation(i);
-        return linearLayout;
-    }
-
-    public static String n(int i, int i2, String str) {
-        return str.substring(i2, str.length() - i);
-    }
-
-    public static String o(String str, StringBuilder sb) {
-        return str + ((Object) sb);
-    }
-
-    public static StringBuilder p(String str, int i, String str2, int i2, String str3) {
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(i);
-        sb.append(str2);
-        sb.append(i2);
-        sb.append(str3);
-        return sb;
-    }
-
-    public static void q() {
-    }
-
-    public static void r(float f, int i, int i2, TextView textView, String str) {
-        textView.setTextSize(i, f);
-        textView.setText(sc6.M0(i2, str));
-    }
-
-    public static void s(pk3 pk3Var, int i, ArrayList arrayList) {
-        arrayList.add(new nk3(pk3Var, i));
-    }
-
-    public static void t(TextView textView, int i, float f) {
-        textView.setTextSize(i, f);
-        textView.setTypeface(gl.o());
-    }
-
-    public static void u(Object obj) {
-        if (obj == null) {
-            return;
-        }
-        wtb.o();
-    }
-
-    public static void v(String str, int i, e31 e31Var, int i2, int i3) {
-        e31Var.Q(i2, i3, sc6.M0(i, str)).j();
-    }
-
-    public static void w(StringBuilder sb, int i, String str, int i2, String str2) {
-        sb.append(i);
-        sb.append(str);
-        sb.append(i2);
-        sb.append(str2);
-    }
-
-    public static void x(StringBuilder sb, String str, String str2) {
-        sb.append(str);
-        Log.d(str2, sb.toString());
-    }
-
-    public static void y(SQLiteDatabase sQLiteDatabase, String str) {
-        sQLiteDatabase.executeFast(str).stepThis().dispose();
-    }
-
-    public static void z(SQLiteDatabase sQLiteDatabase, String str, String str2) {
-        sQLiteDatabase.executeFast(str).stepThis().dispose();
-        sQLiteDatabase.executeFast(str2).stepThis().dispose();
+    public final String toString() {
+        return this.a + "=" + this.f;
     }
 }

@@ -164,7 +164,7 @@ public final class zq {
                 }
             }
         } else {
-            wtb.i("No available text sizes to choose from.");
+            llb.g("No available text sizes to choose from.");
             return 0;
         }
     }

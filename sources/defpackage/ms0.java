@@ -20,22 +20,22 @@ public final class ms0 implements Runnable {
             case 0:
                 ms0 ms0Var = at0Var.t0;
                 int currentTime = at0Var.getConnectionsManager().getCurrentTime();
-                tb tbVar = at0Var.b0;
+                ub ubVar = at0Var.b0;
                 if (at0Var.Z <= 0 && at0Var.Q <= currentTime) {
                     z = false;
                 } else {
                     z = true;
                 }
-                tbVar.setEnabled(z);
+                ubVar.setEnabled(z);
                 int i = at0Var.Q;
-                tb tbVar2 = at0Var.b0;
+                ub ubVar2 = at0Var.b0;
                 if (currentTime < i) {
-                    tbVar2.i(sc6.M0(2131752941, null), true, true);
+                    ubVar2.i(xd6.M0(2131752941, null), true, true);
                     if (at0Var.s0 == null) {
                         at0Var.s0 = new SpannableStringBuilder("l");
-                        fn2 fn2Var = new fn2(2131231983, 0);
-                        fn2Var.n = 1;
-                        at0Var.s0.setSpan(fn2Var, 0, 1, 33);
+                        gn2 gn2Var = new gn2(2131231983, 0);
+                        gn2Var.n = 1;
+                        at0Var.s0.setSpan(gn2Var, 0, 1, 33);
                     }
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
                     spannableStringBuilder.append((CharSequence) at0Var.s0).append((CharSequence) at0.w0(at0Var.Q - currentTime));
@@ -44,36 +44,36 @@ public final class ms0 implements Runnable {
                     if (w21Var != null) {
                         a21 a21Var = w21Var.e;
                         if ((a21Var instanceof d21) && a21Var.isAttachedToWindow()) {
-                            ck9.r(null, null, 2131752925, new Object[]{at0.w0(at0Var.Q - currentTime)}, ((d21) at0Var.k0.e).b);
+                            jl9.q(null, null, 2131752925, new Object[]{at0.w0(at0Var.Q - currentTime)}, ((d21) at0Var.k0.e).b);
                         }
                     }
-                    gl.r(ms0Var);
-                    gl.e3(ms0Var, 1000L);
+                    hl.r(ms0Var);
+                    hl.e3(ms0Var, 1000L);
                     return;
                 }
-                tbVar2.g(null, true);
-                tb tbVar3 = at0Var.b0;
+                ubVar2.g(null, true);
+                ub ubVar3 = at0Var.b0;
                 if (at0Var.Y) {
-                    H = sc6.M0(2131752942, null);
+                    H = xd6.M0(2131752942, null);
                 } else {
-                    H = sc6.H(' ', "BotStarsButtonWithdrawShort", (int) at0Var.Z);
+                    H = xd6.H(' ', "BotStarsButtonWithdrawShort", (int) at0Var.Z);
                 }
-                tbVar3.i(b2b.Y0(false, H, at0Var.d0), true, true);
+                ubVar3.i(h3b.Y0(false, H, at0Var.d0), true, true);
                 return;
             case 1:
-                at0Var.s0();
+                at0Var.t0();
                 return;
             case 2:
-                n01.u(at0Var.getParentActivity(), sc6.M0(2131752929, null));
+                n01.u(at0Var.getParentActivity(), xd6.M0(2131752929, null));
                 return;
             case 3:
-                at0Var.q0();
+                at0Var.r0();
                 return;
             case 4:
-                n01.u(at0Var.getParentActivity(), sc6.M0(2131753005, null));
+                n01.u(at0Var.getParentActivity(), xd6.M0(2131753005, null));
                 return;
             case 5:
-                n01.u(at0Var.getParentActivity(), sc6.M0(2131753025, null));
+                n01.u(at0Var.getParentActivity(), xd6.M0(2131753025, null));
                 return;
             default:
                 at0Var.c0.setLoading(false);

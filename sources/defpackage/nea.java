@@ -1,10 +1,10 @@
 package defpackage;
-public interface nea {
-    Object a(ix2 ix2Var);
 
-    Boolean b();
+import org.telegram.ui.SessionsActivity;
+public final class nea {
+    public final SessionsActivity a;
 
-    ls3 c();
-
-    Double d();
+    public nea(SessionsActivity sessionsActivity) {
+        this.a = sessionsActivity;
+    }
 }

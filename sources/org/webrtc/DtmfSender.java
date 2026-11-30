@@ -20,6 +20,10 @@ public class DtmfSender {
         this.lifecycleLock = new NativeLifecycleLock("DtmfSender", j);
     }
 
+    public static Integer e(long j) {
+        return lambda$interToneGap$4(j);
+    }
+
     public static Boolean lambda$canInsertDtmf$0(long j) {
         return Boolean.valueOf(DtmfSenderJni.get().canInsertDtmf(j));
     }
@@ -41,26 +45,26 @@ public class DtmfSender {
     }
 
     public boolean canInsertDtmf() {
-        return ((Boolean) this.lifecycleLock.call(new ma3((byte) 25))).booleanValue();
+        return ((Boolean) this.lifecycleLock.call(new pa3((byte) 27))).booleanValue();
     }
 
     public void dispose() {
-        this.lifecycleLock.dispose(new ma3((byte) 28));
+        this.lifecycleLock.dispose(new js3((byte) 0));
     }
 
     public int duration() {
-        return ((Integer) this.lifecycleLock.call(new ma3((byte) 27))).intValue();
+        return ((Integer) this.lifecycleLock.call(new pa3((byte) 29))).intValue();
     }
 
     public boolean insertDtmf(String str, int i, int i2) {
-        return ((Boolean) this.lifecycleLock.call((NativeLifecycleLock.NativePointerCallable<Object>) new gs3(i, i2, str))).booleanValue();
+        return ((Boolean) this.lifecycleLock.call((NativeLifecycleLock.NativePointerCallable<Object>) new ks3(i, i2, str))).booleanValue();
     }
 
     public int interToneGap() {
-        return ((Integer) this.lifecycleLock.call(new ma3((byte) 29))).intValue();
+        return ((Integer) this.lifecycleLock.call(new js3((byte) 1))).intValue();
     }
 
     public String tones() {
-        return (String) this.lifecycleLock.call(new ma3((byte) 26));
+        return (String) this.lifecycleLock.call(new pa3((byte) 28));
     }
 }

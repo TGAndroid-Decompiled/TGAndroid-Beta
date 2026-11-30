@@ -1,54 +1,52 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class bgd extends hfd {
-    public final transient ved r;
-    public final transient Object[] s;
-    public final transient int w;
+import android.content.Context;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import java.util.HashMap;
+public abstract class bgd {
+    public static final rg6 a = new rg6("CastDynamiteModule", null);
 
-    public bgd(ved vedVar, Object[] objArr, int i) {
-        super((byte) 2);
-        this.r = vedVar;
-        this.s = objArr;
-        this.w = i;
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.r.get(key))) {
-                return true;
+    public static ugd a(Context context, nd1 nd1Var, wld wldVar, HashMap hashMap) {
+        ugd k8dVar;
+        wgd b = b(context);
+        eu7 eu7Var = new eu7(context.getApplicationContext());
+        Parcel R = b.R();
+        ppd.d(R, eu7Var);
+        ppd.c(R, nd1Var);
+        ppd.d(R, wldVar);
+        R.writeMap(hashMap);
+        Parcel T = b.T(R, 1);
+        IBinder readStrongBinder = T.readStrongBinder();
+        int i = qgd.b;
+        if (readStrongBinder == null) {
+            k8dVar = 0;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ICastContext");
+            if (queryLocalInterface instanceof ugd) {
+                k8dVar = (ugd) queryLocalInterface;
+            } else {
+                k8dVar = new k8d(readStrongBinder, "com.google.android.gms.cast.framework.ICastContext", (byte) 3);
             }
         }
-        return false;
+        T.recycle();
+        return k8dVar;
     }
 
-    @Override
-    public final Iterator iterator() {
-        hed hedVar = this.n;
-        if (hedVar == null) {
-            hedVar = new xfd(this);
-            this.n = hedVar;
+    public static wgd b(Context context) {
+        try {
+            IBinder b = jt3.c(context, jt3.b, "com.google.android.gms.cast.framework.dynamite").b("com.google.android.gms.cast.framework.internal.CastDynamiteModuleImpl");
+            if (b == null) {
+                return null;
+            }
+            IInterface queryLocalInterface = b.queryLocalInterface("com.google.android.gms.cast.framework.internal.ICastDynamiteModule");
+            if (queryLocalInterface instanceof wgd) {
+                return (wgd) queryLocalInterface;
+            }
+            return new k8d(b, "com.google.android.gms.cast.framework.internal.ICastDynamiteModule", (byte) 3);
+        } catch (gt3 e) {
+            throw new Exception(e);
         }
-        return hedVar.listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        hed hedVar = this.n;
-        if (hedVar == null) {
-            hedVar = new xfd(this);
-            this.n = hedVar;
-        }
-        return hedVar.p(objArr);
-    }
-
-    @Override
-    public final int size() {
-        return this.w;
     }
 }

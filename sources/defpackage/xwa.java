@@ -1,41 +1,54 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class xwa extends Drawable {
-    public final float a;
-    public final Paint b;
+import android.content.Context;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stars;
+public final class xwa extends ClickableSpan {
+    public final boolean[] a;
+    public final int b;
+    public final Context c;
+    public final trb d;
+    public final long e;
+    public final String f;
+    public final String h;
 
-    public xwa(float f, int i) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.a = f;
-        paint.setColor(i);
+    public xwa(boolean[] zArr, int i, Context context, trb trbVar, long j, String str, String str2) {
+        this.a = zArr;
+        this.b = i;
+        this.c = context;
+        this.d = trbVar;
+        this.e = j;
+        this.f = str;
+        this.h = str2;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        RectF rectF = gl.P;
-        rectF.set(getBounds());
-        Paint paint = this.b;
-        float f = this.a;
-        canvas.drawRoundRect(rectF, f, f, paint);
-        gl.Q(canvas, rectF, f);
+    public final void onClick(View view) {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        int i = this.b;
+        f fVar = new f(zArr, i, this.c, this.d, (byte) 9);
+        long j = this.e;
+        int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        String str = this.f;
+        if (i2 != 0) {
+            fVar.a(Long.valueOf(j), str);
+            return;
+        }
+        TL_stars.getUniqueStarGift getuniquestargift = new TL_stars.getUniqueStarGift();
+        getuniquestargift.slug = this.h.concat("-1");
+        ConnectionsManager.getInstance(i).sendRequest(getuniquestargift, new bwa(fVar, str, (byte) 1));
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(textPaint.linkColor);
+        textPaint.setUnderlineText(false);
     }
 }

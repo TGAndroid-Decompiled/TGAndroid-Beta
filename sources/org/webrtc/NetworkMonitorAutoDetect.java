@@ -577,7 +577,7 @@ public class NetworkMonitorAutoDetect extends BroadcastReceiver implements Netwo
                     if (j == -1) {
                         j = NetworkMonitorAutoDetect.networkToNetId(network);
                     } else {
-                        uj4.l("Multiple connected networks of same type are not supported.");
+                        oj4.i("Multiple connected networks of same type are not supported.");
                         return 0L;
                     }
                 }

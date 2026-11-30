@@ -1,83 +1,46 @@
 package defpackage;
-
-import android.text.SpannableStringBuilder;
-import android.view.KeyEvent;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class s82 implements gfc {
+public final class s82 implements Runnable {
     public final byte a;
-    public final z82 b;
+    public final a92 b;
 
-    public s82(z82 z82Var, byte b) {
+    public s82(a92 a92Var, byte b) {
         this.a = b;
-        this.b = z82Var;
+        this.b = a92Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        gm[] gmVarArr;
-        lnb lnbVar;
-        long j;
+    public final void run() {
         byte b = this.a;
-        z82 z82Var = this.b;
+        a92 a92Var = this.b;
         switch (b) {
             case 0:
-                z82Var.X = (TL_stories.TL_premium_boostsStatus) obj;
-                if (!z82Var.I.keySet().equals(z82Var.K.keySet())) {
-                    z82Var.c0(false);
-                    return;
-                }
+                a92Var.h.requestFocus();
                 return;
             case 1:
-                Boolean bool = (Boolean) obj;
-                r82 r82Var = z82Var.b0;
-                if (!z82Var.e0()) {
-                    int editTextSelectionEnd = z82Var.h.getEditTextSelectionEnd();
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(z82Var.h.getText());
-                    for (gm gmVar : (gm[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), gm.class)) {
-                        if (spannableStringBuilder.getSpanEnd(gmVar) == editTextSelectionEnd) {
-                            z82Var.I.remove(Long.valueOf(gmVar.documentId));
-                            z82Var.J.remove(Long.valueOf(gmVar.documentId));
-                            z82Var.b.A(Long.valueOf(gmVar.documentId));
-                            if (gmVar.documentId == -1 && (lnbVar = z82Var.r) != null) {
-                                lnbVar.setChecked(false);
-                                z82Var.h.setMaxLength(z82Var.O);
-                            }
-                            if (bool.booleanValue()) {
-                                z82Var.h.dispatchKeyEvent(new KeyEvent(0, 67));
-                                gl.r(r82Var);
-                                gl.e3(r82Var, 350L);
-                                return;
-                            }
-                            gmVar.setRemoved(new ig7(z82Var, gmVar, editTextSelectionEnd, (byte) 17));
-                            z82Var.a0(gmVar);
-                            z82Var.c0(false);
-                            return;
-                        }
-                    }
-                    return;
-                }
+                a92Var.h.setFocusableInTouchMode(true);
                 return;
             case 2:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
-                if (!z82Var.isFinishing()) {
-                    z82Var.s.setLoading(false);
-                    if (tL_error.text.equals("CHAT_NOT_MODIFIED")) {
-                        z82Var.finishFragment();
-                        return;
-                    }
-                    gy1 gy1Var = new gy1(z82Var, tL_error, (byte) 23);
-                    if (z82Var.X == null) {
-                        j = 200;
-                    } else {
-                        j = 0;
-                    }
-                    gl.e3(gy1Var, j);
+                a92Var.finishFragment();
+                return;
+            case 3:
+                if (a92Var.Q && !a92Var.P) {
+                    a92Var.P = true;
+                    lq7.e().k(99, 512);
+                    a92Var.c.setVisibility(0);
+                    a92Var.c.setLayerType(2, null);
+                    a92Var.i0(a92Var.R.e);
+                    a92Var.R.a(true, true);
                     return;
                 }
                 return;
+            case 4:
+                n01.u(a92Var.getParentActivity(), "https://t.me/stickers");
+                return;
+            case 5:
+                n01.u(a92Var.getParentActivity(), xd6.M0(2131752373, null));
+                return;
             default:
-                z82Var.V = ((Integer) obj).intValue();
+                a92Var.d0(false);
                 return;
         }
     }

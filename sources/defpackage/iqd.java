@@ -1,15 +1,18 @@
 package defpackage;
-public final class iqd {
-    static {
-        int i = pmd.a;
-        Class cls = imd.a;
-        if (cls != null) {
-            try {
-                pmd pmdVar = (pmd) cls.getDeclaredMethod("getEmptyRegistry", null).invoke(null, null);
-                return;
-            } catch (Exception unused) {
+
+import android.os.Build;
+import android.util.Log;
+import j$.util.Objects;
+public final class iqd extends ClassLoader {
+    @Override
+    public final Class loadClass(String str, boolean z) {
+        if (Objects.equals(str, "com.google.android.gms.iid.MessengerCompat")) {
+            if (Log.isLoggable("CloudMessengerCompat", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("CloudMessengerCompat", 3))) {
+                Log.d("CloudMessengerCompat", "Using renamed FirebaseIidMessengerCompat class");
+                return owd.class;
             }
+            return owd.class;
         }
-        int i2 = pmd.a;
+        return super.loadClass(str, z);
     }
 }

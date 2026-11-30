@@ -1,45 +1,36 @@
 package defpackage;
 
-import android.location.Location;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-public final class n15 implements OnCompleteListener {
-    public final byte a;
-    public final yt2 b;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+public abstract class n15 extends FrameLayout {
+    public final LinearLayout a;
+    public float b;
+    public final Rect c;
+    public final Rect d;
+    public final Paint e;
 
-    public n15(yt2 yt2Var, byte b) {
-        this.a = b;
-        this.b = yt2Var;
+    public n15(Context context) {
+        super(context);
+        this.c = new Rect();
+        this.d = new Rect();
+        this.e = new Paint(1);
+        setPadding(hl.M(8.0f), hl.M(8.0f), hl.M(8.0f), hl.M(8.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.a = linearLayout;
+        linearLayout.setOrientation(0);
+        addView(linearLayout, rwe.c(-1.0f, -1));
     }
 
-    @Override
-    public final void onComplete(Task task) {
-        byte b = this.a;
-        yt2 yt2Var = this.b;
-        switch (b) {
-            case 0:
-                if (task.getException() == null) {
-                    yt2Var.accept((Location) task.getResult());
-                    return;
-                }
-                return;
-            default:
-                try {
-                    task.getResult(zn.class);
-                    yt2Var.accept(0);
-                    return;
-                } catch (zn e) {
-                    int statusCode = e.getStatusCode();
-                    if (statusCode != 6) {
-                        if (statusCode == 8502) {
-                            yt2Var.accept(2);
-                            return;
-                        }
-                        return;
-                    }
-                    yt2Var.accept(1);
-                    return;
-                }
-        }
+    public void setLensVisibility(float f) {
+        this.b = f;
+        int M = hl.M(f * 7.0f);
+        Rect rect = this.c;
+        Rect rect2 = this.d;
+        rect2.set(rect);
+        int i = -M;
+        rect2.inset(i, i);
     }
 }

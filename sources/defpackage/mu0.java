@@ -51,7 +51,7 @@ public final class mu0 implements DialogInterface.OnDismissListener {
                     nx0Var.dismiss();
                     nx0VarArr[0] = null;
                 }
-                ps7.a = null;
+                xt7.a = null;
                 nx0 nx0Var2 = nx0VarArr2[0];
                 if (nx0Var2 != null) {
                     nx0Var2.dismiss();
@@ -60,13 +60,13 @@ public final class mu0 implements DialogInterface.OnDismissListener {
                 }
                 return;
             case 2:
-                gfc gfcVar = (gfc) obj3;
+                ngc ngcVar = (ngc) obj3;
                 boolean[] zArr2 = (boolean[]) obj2;
-                zec zecVar = (zec) obj;
-                if (gfcVar != null && !zArr[0]) {
-                    gfcVar.a(Boolean.FALSE);
+                ggc ggcVar = (ggc) obj;
+                if (ngcVar != null && !zArr[0]) {
+                    ngcVar.a(Boolean.FALSE);
                     if (!zArr2[0]) {
-                        zecVar.a("cancelled", 0L);
+                        ggcVar.a("cancelled", 0L);
                         zArr2[0] = true;
                         return;
                     }
@@ -74,13 +74,13 @@ public final class mu0 implements DialogInterface.OnDismissListener {
                 }
                 return;
             default:
-                gfc gfcVar2 = (gfc) obj3;
+                ngc ngcVar2 = (ngc) obj3;
                 boolean[] zArr3 = (boolean[]) obj2;
-                gfc gfcVar3 = (gfc) obj;
-                if (gfcVar2 != null && !zArr[0]) {
-                    gfcVar2.a(Boolean.FALSE);
-                    if (!zArr3[0] && gfcVar3 != null) {
-                        gfcVar3.a("cancelled");
+                ngc ngcVar3 = (ngc) obj;
+                if (ngcVar2 != null && !zArr[0]) {
+                    ngcVar2.a(Boolean.FALSE);
+                    if (!zArr3[0] && ngcVar3 != null) {
+                        ngcVar3.a("cancelled");
                         zArr3[0] = true;
                         return;
                     }
@@ -90,9 +90,9 @@ public final class mu0 implements DialogInterface.OnDismissListener {
         }
     }
 
-    public mu0(wza wzaVar, gfc gfcVar, boolean[] zArr, boolean[] zArr2, Object obj, byte b) {
+    public mu0(e1b e1bVar, ngc ngcVar, boolean[] zArr, boolean[] zArr2, Object obj, byte b) {
         this.a = b;
-        this.c = gfcVar;
+        this.c = ngcVar;
         this.b = zArr;
         this.d = zArr2;
         this.e = obj;

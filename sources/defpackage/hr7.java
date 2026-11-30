@@ -1,32 +1,29 @@
 package defpackage;
 
-import java.util.function.ToDoubleFunction;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class hr7 implements ToDoubleFunction {
-    public final byte a;
+import android.os.Bundle;
+public abstract class hr7 {
+    public yq7 a;
+    public CharSequence b;
+    public CharSequence c;
+    public boolean d = false;
 
-    public hr7(byte b) {
-        this.a = b;
+    public void a(Bundle bundle) {
+        if (this.d) {
+            bundle.putCharSequence("android.summaryText", this.c);
+        }
+        CharSequence charSequence = this.b;
+        if (charSequence != null) {
+            bundle.putCharSequence("android.title.big", charSequence);
+        }
+        String c = c();
+        if (c != null) {
+            bundle.putString("androidx.core.app.extra.COMPAT_TEMPLATE", c);
+        }
     }
 
-    @Override
-    public final double applyAsDouble(Object obj) {
-        switch (this.a) {
-            case 0:
-                return ((TLRPC.TL_topPeer) obj).rating;
-            case 1:
-                return ((TLRPC.TL_topPeer) obj).rating;
-            case 2:
-                return ((TLRPC.TL_topPeer) obj).rating;
-            case 3:
-                return sta.a1((TL_stars.starGiftAttributeBackdrop) obj);
-            case 4:
-                return sta.a1((TL_stars.starGiftAttributePattern) obj);
-            case 5:
-                return sta.a1((TL_stars.starGiftAttributeModel) obj);
-            default:
-                return ((sic) obj).a;
-        }
+    public abstract void b(r31 r31Var);
+
+    public String c() {
+        return null;
     }
 }

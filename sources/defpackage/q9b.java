@@ -1,153 +1,156 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.text.SpannableStringBuilder;
-import android.view.View;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
-public final class q9b {
-    public static CharSequence[] y;
-    public int a;
-    public Long b;
-    public Integer c;
-    public Integer d;
-    public boolean e;
-    public TLRPC.Document g;
-    public SpannableStringBuilder k;
-    public String l;
-    public boolean m;
-    public enb n;
-    public enb o;
-    public boolean p;
-    public boolean q;
-    public View r;
-    public Runnable s;
-    public int x;
-    public boolean f = true;
-    public final lm h = new lm(0, 350, t43.h);
-    public final w41 i = new w41((View) null);
-    public final hf0 j = pqb.Y(553648127, 0, 0);
-    public final Paint t = new Paint(1);
-    public final Paint u = new Paint(1);
-    private final Path v = new Path();
-    public final RectF w = new RectF();
+import org.telegram.tgnet.tl.TL_stories;
+public final class q9b implements Runnable {
+    public final byte a;
+    public final s9b b;
+    public final uh7 c;
 
-    public static CharSequence d() {
-        CharSequence[] charSequenceArr = y;
-        if (charSequenceArr == null) {
-            charSequenceArr = new CharSequence[2];
-            y = charSequenceArr;
-        }
-        if (charSequenceArr[0] == null) {
-            charSequenceArr[0] = new SpannableStringBuilder("u");
-            fn2 fn2Var = new fn2(2131231194, 0);
-            fn2Var.c(gl.M(16.0f));
-            fn2Var.H = 1.0f;
-            fn2Var.r = -gl.M(1.0f);
-            fn2Var.s = gl.M(1.0f);
-            ((SpannableStringBuilder) y[0]).setSpan(fn2Var, 0, 1, 33);
-        }
-        return y[0];
+    public q9b(s9b s9bVar, uh7 uh7Var, byte b) {
+        this.a = b;
+        this.b = s9bVar;
+        this.c = uh7Var;
     }
 
-    public final void a(Canvas canvas, float f) {
-        Typeface o;
-        float f2;
-        String str = "";
-        if (this.n == null) {
-            SpannableStringBuilder spannableStringBuilder = this.k;
-            if (spannableStringBuilder == null) {
-                spannableStringBuilder = "";
-            }
-            if (this.g != null) {
-                o = null;
-                f2 = 12.0f;
-            } else {
-                o = gl.o();
-                f2 = 14.0f;
-            }
-            this.n = new enb(spannableStringBuilder, f2, o);
-        }
-        if (this.o == null || this.m) {
-            String str2 = this.l;
-            if (str2 != null) {
-                str = str2;
-            }
-            this.o = new enb(str, 14.0f, null);
-        }
-        float d = this.h.d(this.f);
-        Paint paint = this.t;
-        paint.setColor(1073741824);
-        int min = (int) Math.min(f, Math.max(this.n.c, this.o.c) + gl.V1(d, gl.M(20.0f), gl.M(18.0f)));
-        this.x = min;
-        int V1 = gl.V1(d, gl.M(42.0f), gl.M(22.0f));
-        float f3 = min;
-        RectF rectF = this.w;
-        rectF.set(0.0f, 0.0f, f3, V1);
-        canvas.save();
-        float a = this.i.a(0.02f);
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        float V12 = gl.V1(d, gl.M(5.0f), gl.M(11.0f));
-        canvas.drawRoundRect(rectF, V12, V12, paint);
-        canvas.save();
-        this.v.rewind();
-        this.v.addRoundRect(rectF, V12, V12, Path.Direction.CW);
-        canvas.clipPath(this.v);
-        hf0 hf0Var = this.j;
-        hf0Var.setBounds(0, 0, min, V1);
-        hf0Var.draw(canvas);
-        canvas.restore();
-        canvas.save();
-        canvas.clipRect(0, 0, gl.M(3.0f), gl.M(42.0f));
-        RectF rectF2 = gl.P;
-        rectF2.set(0.0f, 0.0f, gl.M(10.0f), gl.M(42.0f));
-        Paint paint2 = this.u;
-        paint2.setColor(-1);
-        float f4 = 1.0f - d;
-        paint2.setAlpha((int) (255.0f * f4));
-        canvas.drawRoundRect(rectF2, gl.M(5.0f), gl.M(5.0f), paint2);
-        canvas.restore();
-        int M = min - gl.M(20.0f);
-        if (f3 < f) {
-            M = (int) Math.min(gl.M(12.0f) + M, f - gl.M(20.0f));
-        }
-        enb enbVar = this.n;
-        float f5 = M;
-        enbVar.p = f5;
-        enbVar.c(gl.V1(d, gl.M(10.0f), gl.M(7.0f)), gl.V1(d, gl.M(12.0f), gl.M(11.0f)), 1.0f, -1, canvas);
-        enb enbVar2 = this.o;
-        enbVar2.p = f5;
-        enbVar2.c(gl.M(10.0f), gl.M(30.0f), f4, -1, canvas);
-        canvas.restore();
-    }
-
-    public final int b() {
-        float f;
-        if (this.f) {
-            f = 22.0f;
-        } else {
-            f = 42.0f;
-        }
-        return gl.M(f);
-    }
-
-    public final void c() {
-        if (!this.p && !this.q && this.b != null && this.c != null && this.r != null) {
-            this.q = true;
-            ce7.s1(this.a).O1().f0(this.c.intValue(), this.b.longValue(), new ak9(this, (byte) 14));
-        }
-    }
-
-    public final void e(float f, float f2, boolean z) {
-        this.i.c(z);
-        int[] iArr = z ? new int[]{16842919, 16842910} : new int[0];
-        hf0 hf0Var = this.j;
-        hf0Var.setState(iArr);
-        if (z) {
-            hf0Var.setHotspot(f, f2);
+    @Override
+    public final void run() {
+        s9b s9bVar;
+        long j;
+        long j2;
+        TLRPC.Peer peer;
+        byte b = this.a;
+        boolean z = true;
+        uh7 uh7Var = this.c;
+        switch (b) {
+            case 0:
+                s9b s9bVar2 = this.b;
+                long j3 = s9bVar2.d;
+                ArrayList arrayList = new ArrayList();
+                HashSet hashSet = new HashSet();
+                HashSet hashSet2 = new HashSet();
+                HashSet hashSet3 = new HashSet();
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                ArrayList arrayList4 = new ArrayList();
+                SQLiteCursor sQLiteCursor = null;
+                try {
+                    sQLiteCursor = uh7Var.y(s9bVar2.f, s9bVar2.e, j3);
+                    while (sQLiteCursor.next()) {
+                        NativeByteBuffer byteBufferValue = sQLiteCursor.byteBufferValue(0);
+                        if (byteBufferValue != null) {
+                            TL_stories.StoryItem TLdeserialize = TL_stories.StoryItem.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(z), z);
+                            TLdeserialize.dialogId = j3;
+                            TLdeserialize.messageId = TLdeserialize.id;
+                            a77 a77Var = new a77(s9bVar2.c, TLdeserialize);
+                            ArrayList<TLRPC.PrivacyRule> arrayList5 = TLdeserialize.privacy;
+                            s9bVar = s9bVar2;
+                            try {
+                                int size = arrayList5.size();
+                                j = j3;
+                                int i = 0;
+                                while (i < size) {
+                                    TLRPC.PrivacyRule privacyRule = arrayList5.get(i);
+                                    i++;
+                                    TLRPC.PrivacyRule privacyRule2 = privacyRule;
+                                    int i2 = size;
+                                    if (privacyRule2 instanceof TLRPC.TL_privacyValueDisallowUsers) {
+                                        hashSet2.addAll(((TLRPC.TL_privacyValueDisallowUsers) privacyRule2).users);
+                                    } else if (privacyRule2 instanceof TLRPC.TL_privacyValueAllowUsers) {
+                                        hashSet2.addAll(((TLRPC.TL_privacyValueAllowUsers) privacyRule2).users);
+                                    }
+                                    size = i2;
+                                }
+                                TL_stories.StoryFwdHeader storyFwdHeader = TLdeserialize.fwd_from;
+                                if (storyFwdHeader != null && (peer = storyFwdHeader.from) != null) {
+                                    j2 = 0;
+                                    long n = ig3.n(peer);
+                                    if (n >= 0) {
+                                        hashSet2.add(Long.valueOf(n));
+                                    } else {
+                                        hashSet3.add(Long.valueOf(-n));
+                                    }
+                                } else {
+                                    j2 = 0;
+                                }
+                                for (int i3 = 0; i3 < TLdeserialize.media_areas.size(); i3++) {
+                                    if (TLdeserialize.media_areas.get(i3) instanceof TL_stories.TL_mediaAreaChannelPost) {
+                                        hashSet3.add(Long.valueOf(((TL_stories.TL_mediaAreaChannelPost) TLdeserialize.media_areas.get(i3)).channel_id));
+                                    }
+                                }
+                                TLRPC.Peer peer2 = TLdeserialize.from_id;
+                                if (peer2 != null) {
+                                    long n2 = ig3.n(peer2);
+                                    if (n2 >= j2) {
+                                        hashSet2.add(Long.valueOf(n2));
+                                    } else {
+                                        hashSet3.add(Long.valueOf(-n2));
+                                    }
+                                }
+                                a77Var.r0(false);
+                                arrayList2.add(a77Var);
+                                byteBufferValue.reuse();
+                                if (sQLiteCursor.intValue(1) == 1) {
+                                    hashSet.add(Integer.valueOf(TLdeserialize.id));
+                                }
+                                int intValue = sQLiteCursor.intValue(2);
+                                if (intValue > 0) {
+                                    arrayList.add(Utilities.j(intValue, arrayList.size() - 1, 0), Integer.valueOf(TLdeserialize.id));
+                                }
+                            } catch (Throwable th) {
+                                th = th;
+                                try {
+                                    uh7Var.p(th, true);
+                                    break;
+                                } finally {
+                                    if (sQLiteCursor != null) {
+                                        sQLiteCursor.dispose();
+                                    }
+                                }
+                            }
+                        } else {
+                            s9bVar = s9bVar2;
+                            j = j3;
+                        }
+                        s9bVar2 = s9bVar;
+                        j3 = j;
+                        z = true;
+                    }
+                    s9bVar = s9bVar2;
+                    sQLiteCursor.dispose();
+                    if (!hashSet2.isEmpty()) {
+                        uh7Var.n0(arrayList3, hashSet2);
+                    }
+                    if (!hashSet3.isEmpty()) {
+                        uh7Var.R(TextUtils.join(",", hashSet3), arrayList4);
+                    }
+                } catch (Throwable th2) {
+                    th = th2;
+                    s9bVar = s9bVar2;
+                }
+                hl.d3(new k5a(s9bVar, arrayList2, arrayList, arrayList3, arrayList4, hashSet, (byte) 12));
+                return;
+            default:
+                s9b s9bVar3 = this.b;
+                try {
+                    SQLiteDatabase sQLiteDatabase = uh7Var.b;
+                    Locale locale = Locale.US;
+                    long j4 = s9bVar3.d;
+                    byte b2 = s9bVar3.e;
+                    sQLiteDatabase.executeFast("DELETE FROM profile_stories WHERE dialog_id = " + j4 + " AND type = " + ((int) b2)).stepThis().dispose();
+                } catch (Throwable th3) {
+                    uh7Var.p(th3, true);
+                }
+                hl.d3(new p9b(s9bVar3, (byte) 2));
+                return;
         }
     }
 }

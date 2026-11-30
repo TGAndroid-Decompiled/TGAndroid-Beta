@@ -1,38 +1,16 @@
 package defpackage;
+public final class tya {
+    public final float a;
+    public final mob b;
+    public final mob c;
 
-import org.telegram.tgnet.TLRPC;
-public final class tya implements Runnable {
-    public final byte a;
-    public final wza b;
-    public final TLRPC.TL_payments_paymentResult c;
-
-    public tya(wza wzaVar, TLRPC.TL_payments_paymentResult tL_payments_paymentResult, byte b) {
-        this.a = b;
-        this.b = wzaVar;
-        this.c = tL_payments_paymentResult;
+    public tya(float f, String str, CharSequence charSequence) {
+        this.b = new mob(str, 12.0f, null);
+        this.c = new mob(charSequence, 12.0f, hl.o());
+        this.a = (a() / 2.0f) + f;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_payments_paymentResult tL_payments_paymentResult = this.c;
-        wza wzaVar = this.b;
-        switch (b) {
-            case 0:
-                ce7.s1(wzaVar.a).Y3(tL_payments_paymentResult.updates, false);
-                return;
-            case 1:
-                ce7.s1(wzaVar.a).Y3(tL_payments_paymentResult.updates, false);
-                return;
-            case 2:
-                ce7.s1(wzaVar.a).Y3(tL_payments_paymentResult.updates, false);
-                return;
-            case 3:
-                ce7.s1(wzaVar.a).Y3(tL_payments_paymentResult.updates, false);
-                return;
-            default:
-                ce7.s1(wzaVar.a).Y3(tL_payments_paymentResult.updates, false);
-                return;
-        }
+    public final float a() {
+        return Math.max(this.b.h(), this.c.h());
     }
 }

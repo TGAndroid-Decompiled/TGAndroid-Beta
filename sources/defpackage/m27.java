@@ -1,26 +1,24 @@
 package defpackage;
 
-import android.location.Location;
-import org.telegram.tgnet.TLRPC;
-public final class m27 implements aaa {
-    public final v27 a;
+import java.util.ArrayList;
+public final class m27 implements f27 {
+    public final un6 a;
+    public int d;
+    public boolean e;
+    public final ArrayList c = new ArrayList();
+    public final Object b = new Object();
 
-    public m27(v27 v27Var) {
-        this.a = v27Var;
+    public m27(rg0 rg0Var, boolean z) {
+        this.a = new un6(rg0Var, z);
     }
 
     @Override
-    public final void O() {
-        this.a.Q();
+    public final Object a() {
+        return this.b;
     }
 
     @Override
-    public final void T(Location location) {
-        v27 v27Var = this.a;
-        TLRPC.User user = v27Var.x0;
-        if (user != null && user.bot_inline_geo) {
-            v27Var.A0 = location;
-            v27Var.T(true, user, v27Var.s0, "");
-        }
+    public final xvb b() {
+        return this.a.o;
     }
 }

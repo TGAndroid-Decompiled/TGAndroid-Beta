@@ -1,45 +1,64 @@
 package defpackage;
 
+import android.os.Build;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class wra implements Runnable {
-    public final byte a;
-    public final yra b;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.view.inputmethod.InputMethodManager;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class wra extends du8 {
+    public View c;
 
-    public wra(yra yraVar, byte b) {
-        this.a = b;
-        this.b = yraVar;
+    @Override
+    public final void k() {
+        WindowInsetsController windowInsetsController;
+        View view = this.c;
+        if (view != null) {
+            windowInsetsController = view.getWindowInsetsController();
+        } else {
+            windowInsetsController = null;
+        }
+        if (windowInsetsController != null) {
+            final AtomicBoolean atomicBoolean = new AtomicBoolean(false);
+            WindowInsetsController.OnControllableInsetsChangedListener onControllableInsetsChangedListener = new WindowInsetsController.OnControllableInsetsChangedListener() {
+                @Override
+                public final void onControllableInsetsChanged(WindowInsetsController windowInsetsController2, int i) {
+                    boolean z;
+                    AtomicBoolean atomicBoolean2 = atomicBoolean;
+                    if ((i & 8) != 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    atomicBoolean2.set(z);
+                }
+            };
+            windowInsetsController.addOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
+            if (!atomicBoolean.get() && view != null) {
+                ((InputMethodManager) view.getContext().getSystemService("input_method")).hideSoftInputFromWindow(view.getWindowToken(), 0);
+            }
+            windowInsetsController.removeOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
+            windowInsetsController.hide(WindowInsets.Type.ime());
+            return;
+        }
+        super.k();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        yra yraVar = this.b;
-        switch (b) {
-            case 0:
-                if (yraVar.j.isEmpty()) {
-                    yraVar.i = true;
-                    yra.n = null;
-                    xra xraVar = yraVar.f;
-                    if (xraVar != null) {
-                        xraVar.a = false;
-                        yraVar.f = null;
-                    }
-                    yraVar.d.removeView(yraVar.e);
-                    if (yraVar.d.getParent() instanceof ViewGroup) {
-                        ((ViewGroup) yraVar.d.getParent()).removeView(yraVar.d);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                ArrayList arrayList = yraVar.j;
-                for (int i = 0; i < arrayList.size(); i++) {
-                    ((View) arrayList.get(i)).invalidate();
-                }
-                return;
+    public final void p() {
+        WindowInsetsController windowInsetsController;
+        View view = this.c;
+        if (view != null && Build.VERSION.SDK_INT < 33) {
+            ((InputMethodManager) view.getContext().getSystemService("input_method")).isActive();
         }
+        if (view != null) {
+            windowInsetsController = view.getWindowInsetsController();
+        } else {
+            windowInsetsController = null;
+        }
+        if (windowInsetsController != null) {
+            windowInsetsController.show(WindowInsets.Type.ime());
+        }
+        super.p();
     }
 }

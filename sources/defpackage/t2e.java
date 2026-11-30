@@ -1,63 +1,51 @@
 package defpackage;
 
-import java.util.Arrays;
-public abstract class t2e {
-    public static final Class a;
-    public static final w5e b;
-    public static final w5e c;
-    public static final w5e d;
+import android.content.ComponentName;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class t2e implements ServiceConnection {
+    public final int a;
+    public final hg0 b;
 
-    static {
-        Class<?> cls;
-        try {
-            cls = Class.forName("com.google.protobuf.GeneratedMessage");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        a = cls;
-        b = b(false);
-        c = b(true);
-        d = new Object();
+    public t2e(hg0 hg0Var, int i) {
+        this.b = hg0Var;
+        this.a = i;
     }
 
-    public static void a(w5e w5eVar, jqd jqdVar, jqd jqdVar2) {
-        w5eVar.getClass();
-        q5e q5eVar = jqdVar.zzjp;
-        q5e q5eVar2 = jqdVar2.zzjp;
-        if (!q5eVar2.equals(q5e.e)) {
-            int i = q5eVar.a + q5eVar2.a;
-            int[] copyOf = Arrays.copyOf(q5eVar.b, i);
-            System.arraycopy(q5eVar2.b, 0, copyOf, q5eVar.a, q5eVar2.a);
-            Object[] copyOf2 = Arrays.copyOf(q5eVar.c, i);
-            System.arraycopy(q5eVar2.c, 0, copyOf2, q5eVar.a, q5eVar2.a);
-            q5eVar = new q5e(i, copyOf, copyOf2, true);
+    @Override
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        ned nedVar;
+        hg0 hg0Var = this.b;
+        if (iBinder == null) {
+            hg0Var.z();
+            return;
         }
-        jqdVar.zzjp = q5eVar;
-    }
-
-    public static w5e b(boolean z) {
-        Class<?> cls;
-        try {
-            cls = Class.forName("com.google.protobuf.UnknownFieldSetSchema");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        if (cls != null) {
-            try {
-                return (w5e) cls.getConstructor(Boolean.TYPE).newInstance(Boolean.valueOf(z));
-            } catch (Throwable unused2) {
+        synchronized (hg0Var.m) {
+            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IGmsServiceBroker");
+            if (queryLocalInterface != null && (queryLocalInterface instanceof ned)) {
+                nedVar = (ned) queryLocalInterface;
+            } else {
+                nedVar = new ned(iBinder);
             }
+            hg0Var.n = nedVar;
         }
-        return null;
+        hg0 hg0Var2 = this.b;
+        int i = this.a;
+        lfe lfeVar = new lfe(hg0Var2, 0, null);
+        xkd xkdVar = hg0Var2.k;
+        xkdVar.sendMessage(xkdVar.obtainMessage(7, i, -1, lfeVar));
     }
 
-    public static boolean c(Object obj, Object obj2) {
-        if (obj != obj2) {
-            if (obj == null || !obj.equals(obj2)) {
-                return false;
-            }
-            return true;
+    @Override
+    public final void onServiceDisconnected(ComponentName componentName) {
+        hg0 hg0Var = this.b;
+        synchronized (hg0Var.m) {
+            hg0Var.n = null;
         }
-        return true;
+        hg0 hg0Var2 = this.b;
+        int i = this.a;
+        xkd xkdVar = hg0Var2.k;
+        xkdVar.sendMessage(xkdVar.obtainMessage(6, i, 1));
     }
 }

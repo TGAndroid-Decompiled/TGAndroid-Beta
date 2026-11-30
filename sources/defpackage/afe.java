@@ -1,17 +1,8 @@
 package defpackage;
-public final class afe implements us7 {
-    public static final afe a = new Object();
+public abstract class afe {
+    public static final int a = 0;
 
     static {
-        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        pje pjeVar = pje.c;
     }
 }

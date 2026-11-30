@@ -1,15 +1,45 @@
 package defpackage;
-public final class kd3 implements rl8 {
-    public final ud3 a;
-    public final pd3 b;
 
-    public kd3(ud3 ud3Var, pd3 pd3Var) {
-        this.a = ud3Var;
-        this.b = pd3Var;
+import android.content.Context;
+import android.content.Intent;
+import android.view.View;
+public final class kd3 implements View.OnClickListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+
+    public kd3(h1c h1cVar) {
+        this.a = (byte) 2;
+        this.c = h1cVar;
+        Context context = h1cVar.a.getContext();
+        CharSequence charSequence = h1cVar.h;
+        ?? obj = new Object();
+        obj.e = 4096;
+        obj.g = 4096;
+        obj.l = null;
+        obj.m = null;
+        obj.n = false;
+        obj.o = false;
+        obj.p = 16;
+        obj.i = context;
+        obj.a = charSequence;
+        this.b = obj;
     }
 
     @Override
-    public final boolean apply(java.lang.Object r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kd3.apply(java.lang.Object):boolean");
+    public final void onClick(android.view.View r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kd3.onClick(android.view.View):void");
+    }
+
+    public kd3(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
+    }
+
+    public kd3(Context context, Intent intent) {
+        this.a = (byte) 3;
+        this.b = context;
+        this.c = intent;
     }
 }

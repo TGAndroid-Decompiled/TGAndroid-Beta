@@ -11,7 +11,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
-public final class ao0 extends oy0 implements ap7 {
+public final class ao0 extends oy0 implements hq7 {
     public final ArrayList S1;
     public final List T1;
     public final List U1;
@@ -32,7 +32,7 @@ public final class ao0 extends oy0 implements ap7 {
     public int j2;
     public long k2;
     public final n8 l2;
-    public uy6 m2;
+    public vz6 m2;
     public int n2;
     public zm0 o2;
     public final TL_stories.PrepaidGiveaway p2;
@@ -66,7 +66,7 @@ public final class ao0 extends oy0 implements ap7 {
         int i = pn0.w;
         this.c2 = 2;
         this.d2 = 0;
-        int i2 = h08.w;
+        int i2 = o18.w;
         this.e2 = 0;
         this.g2 = 12;
         Calendar calendar = Calendar.getInstance();
@@ -97,28 +97,28 @@ public final class ao0 extends oy0 implements ap7 {
             int i4 = pn0.w;
             this.c2 = 3;
         }
-        ic3 ic3Var = new ic3();
-        ic3Var.n(350L);
-        ic3Var.o(t43.h);
-        ic3Var.C = false;
-        ic3Var.m = false;
-        this.n1.setItemAnimator(ic3Var);
-        l99 l99Var = this.n1;
+        lc3 lc3Var = new lc3();
+        lc3Var.n(350L);
+        lc3Var.o(v43.h);
+        lc3Var.C = false;
+        lc3Var.m = false;
+        this.n1.setItemAnimator(lc3Var);
+        ra9 ra9Var = this.n1;
         int i5 = this.u0;
-        l99Var.setPadding(i5, 0, i5, gl.M(68.0f));
+        ra9Var.setPadding(i5, 0, i5, hl.M(68.0f));
         this.n1.setOnScrollListener(new Object());
         this.n1.setOnItemClickListener(new l0(this, eVar, (byte) 1));
-        TLRPC.Chat M0 = ce7.s1(this.a).M0(Long.valueOf(-j));
+        TLRPC.Chat M0 = ef7.s1(this.a).M0(Long.valueOf(-j));
         this.W1 = M0;
         km0 km0Var = this.b2;
         ArrayList arrayList = this.S1;
-        l99 l99Var2 = this.n1;
+        ra9 ra9Var2 = this.n1;
         sn0 sn0Var = new sn0(this);
         sn0 sn0Var2 = new sn0(this);
         sn0 sn0Var3 = new sn0(this);
         km0Var.e = arrayList;
         km0Var.w = M0;
-        km0Var.f = l99Var2;
+        km0Var.f = ra9Var2;
         km0Var.h = sn0Var;
         km0Var.n = sn0Var2;
         km0Var.s = sn0Var3;
@@ -127,13 +127,13 @@ public final class ao0 extends oy0 implements ap7 {
         this.l2 = n8Var;
         n8Var.setOnClickListener(new yn0(this, prepaidGiveaway, j, eVar));
         f1(false);
-        this.b.addView(n8Var, que.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        this.b.addView(n8Var, rwe.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
         on0.l(this.a, M0, new tn0(this, (byte) 5));
-        ep7.f(this.a).b(this, ep7.z3);
+        lq7.f(this.a).b(this, lq7.y3);
     }
 
     @Override
-    public final k99 H0(l99 l99Var) {
+    public final qa9 H0(ra9 ra9Var) {
         km0 km0Var = new km0(this.J0);
         this.b2 = km0Var;
         return km0Var;
@@ -144,9 +144,9 @@ public final class ao0 extends oy0 implements ap7 {
         int i = this.d2;
         int i2 = pn0.w;
         if (i == 1) {
-            return sc6.M0(2131749461, null);
+            return xd6.M0(2131749461, null);
         }
-        return sc6.a0("BoostingStartGiveaway", null, 2131753178, new Object[0]);
+        return xd6.a0("BoostingStartGiveaway", null, 2131753178, new Object[0]);
     }
 
     @Override
@@ -207,7 +207,7 @@ public final class ao0 extends oy0 implements ap7 {
     }
 
     public final TL_stars.TL_starsGiveawayOption c1(long j) {
-        ArrayList s = wza.v(this.a, false).s();
+        ArrayList s = e1b.v(this.a, false).s();
         if (s != null) {
             for (int i = 0; i < s.size(); i++) {
                 TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption = (TL_stars.TL_starsGiveawayOption) s.get(i);
@@ -241,8 +241,8 @@ public final class ao0 extends oy0 implements ap7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        l99 l99Var;
-        if (i == ep7.z3 && (l99Var = this.n1) != null && l99Var.H) {
+        ra9 ra9Var;
+        if (i == lq7.y3 && (ra9Var = this.n1) != null && ra9Var.H) {
             g1(true, true);
         }
     }
@@ -253,7 +253,7 @@ public final class ao0 extends oy0 implements ap7 {
         if (zm0Var != null) {
             zm0Var.run();
         }
-        ep7.f(this.a).n(this, ep7.z3);
+        lq7.f(this.a).n(this, lq7.y3);
     }
 
     public final boolean e1() {
@@ -295,8 +295,8 @@ public final class ao0 extends oy0 implements ap7 {
         d51Var.setShowZero(true);
         d51Var.setEnabled(z2);
         d51Var.c(h, z);
-        d51Var.i(sc6.M0(2131749461, null), z, true);
-        nrb.h(pqb.h5, n8Var.c, n8Var.b);
+        d51Var.i(xd6.M0(2131749461, null), z, true);
+        vsb.h(xrb.h5, n8Var.c, n8Var.b);
     }
 
     public final void g1(boolean r28, boolean r29) {

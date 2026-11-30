@@ -1,11 +1,17 @@
 package defpackage;
+public final class pye implements cu7 {
+    public static final pye a = new Object();
 
-import android.os.Build;
-public abstract class pye {
-    public static boolean a() {
-        if (Build.VERSION.SDK_INT >= 26) {
-            return true;
+    static {
+        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

@@ -1,20 +1,38 @@
 package defpackage;
-public final class dqc {
-    public String a;
-    public boolean b;
-    public boolean c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public float l;
-    public boolean m;
-    public float n;
-    public float o;
-    public int p;
-    public boolean q;
+
+import org.telegram.messenger.voip.VoIPService;
+public final class dqc implements Runnable {
+    public final byte a;
+    public final VoIPService b;
+
+    public dqc(VoIPService voIPService, byte b) {
+        this.a = b;
+        this.b = voIPService;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.destroyConverting();
+                return;
+            case 1:
+                voIPService.lambda$updateConnectionState$79();
+                return;
+            case 2:
+                voIPService.lambda$updateConnectionState$80();
+                return;
+            case 3:
+                voIPService.lambda$playConnectedSound$85();
+                return;
+            case 4:
+                voIPService.lambda$onConnectionStateChanged$114();
+                return;
+            default:
+                voIPService.lambda$onConnectionStateChanged$115();
+                return;
+        }
+    }
 }

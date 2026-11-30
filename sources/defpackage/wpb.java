@@ -1,45 +1,28 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
-import android.view.View;
-import java.util.ArrayList;
-public final class wpb {
-    public final View a;
-    public final ArrayList b;
-    public final Runnable c;
-    public Runnable d;
-    public final Bitmap e;
-    public final Matrix f;
-    public float g;
+import android.view.Menu;
+public final class wpb implements j16, i16 {
+    public final iu3 a;
+    public final Menu b;
 
-    public wpb(View view, Runnable runnable) {
-        this.g = 1.0f;
-        this.a = view;
-        this.b = null;
-        this.c = null;
-        this.d = runnable;
-        this.e = null;
-        this.f = null;
+    public wpb(iu3 iu3Var, Menu menu) {
+        this.a = iu3Var;
+        this.b = menu;
     }
 
-    public wpb(ArrayList arrayList, qn1 qn1Var) {
-        this.g = 1.0f;
-        this.a = null;
-        this.b = arrayList;
-        this.c = null;
-        this.d = qn1Var;
-        this.e = null;
-        this.f = null;
+    @Override
+    public final void a(String str) {
+        iu3 iu3Var = this.a;
+        iu3Var.b = str;
+        iu3Var.b(this.b);
     }
 
-    public wpb(Matrix matrix, Bitmap bitmap, Runnable runnable, Runnable runnable2) {
-        this.g = 1.0f;
-        this.a = null;
-        this.b = null;
-        this.c = runnable;
-        this.d = runnable2;
-        this.f = matrix;
-        this.e = bitmap;
+    @Override
+    public final void n(Exception exc) {
+        ed4.d("mlkit: failed to detect language in selection");
+        ed4.g(exc, true);
+        iu3 iu3Var = this.a;
+        iu3Var.b = null;
+        iu3Var.b(this.b);
     }
 }

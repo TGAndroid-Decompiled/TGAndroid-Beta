@@ -1,32 +1,32 @@
 package defpackage;
 public final class cx0 implements Runnable {
     public final byte a;
-    public final foa b;
+    public final mpa b;
 
-    public cx0(foa foaVar, byte b) {
+    public cx0(mpa mpaVar, byte b) {
         this.a = b;
-        this.b = foaVar;
+        this.b = mpaVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        foa foaVar = this.b;
+        mpa mpaVar = this.b;
         switch (b) {
             case 0:
-                foaVar.a(true);
+                mpaVar.a(true);
                 return;
             case 1:
-                foaVar.a(true);
+                mpaVar.a(true);
                 return;
             case 2:
-                if (!foaVar.I && foaVar.U) {
-                    foaVar.c();
+                if (!mpaVar.I && mpaVar.U) {
+                    mpaVar.c();
                     return;
                 }
                 return;
             default:
-                foaVar.a(true);
+                mpaVar.a(true);
                 return;
         }
     }

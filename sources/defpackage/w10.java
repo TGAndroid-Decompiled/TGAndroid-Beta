@@ -51,17 +51,17 @@ public final class w10 extends FrameLayout {
                 x10Var.setVisibility(8);
             }
         } else if (p10Var.getVisibility() == 0) {
-            int M = gl.M(13.0f);
+            int M = hl.M(13.0f);
             int translationY = (int) (p10Var.getTranslationY() + ((i20Var.t2 - i20Var.t0) - M));
             if (z) {
-                translationY = (translationY - a.getCurrentActionBarHeight()) + gl.M(10.0f);
+                translationY = (translationY - a.getCurrentActionBarHeight()) + hl.M(10.0f);
             }
-            int M2 = gl.M(20.0f) + translationY;
-            int M3 = gl.M(15.0f) + getMeasuredHeight();
+            int M2 = hl.M(20.0f) + translationY;
+            int M3 = hl.M(15.0f) + getMeasuredHeight();
             int i = i20Var.t0;
             int i2 = M3 + i;
             if (!z && i + translationY < a.getCurrentActionBarHeight()) {
-                float M4 = gl.M(4.0f) + M;
+                float M4 = hl.M(4.0f) + M;
                 f = Math.min(1.0f, ((a.getCurrentActionBarHeight() - translationY) - i20Var.t0) / M4);
                 int currentActionBarHeight = (int) ((a.getCurrentActionBarHeight() - M4) * f);
                 translationY -= currentActionBarHeight;
@@ -72,7 +72,7 @@ public final class w10 extends FrameLayout {
                 f = 0.0f;
                 f2 = 1.0f;
             }
-            int i3 = (int) ((1.0f - f) * gl.m);
+            int i3 = (int) ((1.0f - f) * hl.m);
             int i4 = translationY + i3;
             int i5 = M2 + i3;
             i20Var.s0.setBounds(0, i4, getMeasuredWidth(), i2);
@@ -80,27 +80,27 @@ public final class w10 extends FrameLayout {
             RectF rectF = this.a;
             if (!z && f2 != 1.0f) {
                 f3 = 20.0f;
-                pqb.s0.setColor(pqb.v0(pqb.h5, i20Var.J0));
+                xrb.s0.setColor(xrb.v0(xrb.h5, i20Var.J0));
                 f4 = 4.0f;
-                rectF.set(i20Var.u0, i20Var.t0 + i4, getMeasuredWidth() - i20Var.u0, gl.M(24.0f) + i20Var.t0 + i4);
-                canvas.drawRoundRect(rectF, gl.M(12.0f) * f2, gl.M(12.0f) * f2, pqb.s0);
+                rectF.set(i20Var.u0, i20Var.t0 + i4, getMeasuredWidth() - i20Var.u0, hl.M(24.0f) + i20Var.t0 + i4);
+                canvas.drawRoundRect(rectF, hl.M(12.0f) * f2, hl.M(12.0f) * f2, xrb.s0);
             } else {
                 f3 = 20.0f;
                 f4 = 4.0f;
             }
             if (!z && f2 != 0.0f) {
-                int M5 = gl.M(36.0f);
-                rectF.set((getMeasuredWidth() - M5) / 2, i5, (getMeasuredWidth() + M5) / 2, gl.M(f4) + i5);
-                int v0 = pqb.v0(pqb.zj, i20Var.J0);
+                int M5 = hl.M(36.0f);
+                rectF.set((getMeasuredWidth() - M5) / 2, i5, (getMeasuredWidth() + M5) / 2, hl.M(f4) + i5);
+                int v0 = xrb.v0(xrb.zj, i20Var.J0);
                 int alpha = Color.alpha(v0);
-                pqb.s0.setColor(v0);
-                pqb.s0.setAlpha((int) (alpha * 1.0f * f2));
-                canvas.drawRoundRect(rectF, gl.M(2.0f), gl.M(2.0f), pqb.s0);
+                xrb.s0.setColor(v0);
+                xrb.s0.setAlpha((int) (alpha * 1.0f * f2));
+                canvas.drawRoundRect(rectF, hl.M(2.0f), hl.M(2.0f), xrb.s0);
             }
             if (z) {
                 x10Var.setVisibility(0);
-                int i6 = (i4 - gl.m) - i20Var.t0;
-                float max = Math.max(0.0f, me4.A(1.0f, i20Var.K2, gl.M(6.0f), gl.M(f3) + i6) - x10Var.getTop());
+                int i6 = (i4 - hl.m) - i20Var.t0;
+                float max = Math.max(0.0f, se4.A(1.0f, i20Var.K2, hl.M(6.0f), hl.M(f3) + i6) - x10Var.getTop());
                 x10Var.setTranslationY(max);
                 i20Var.n1.setTranslationY(max);
             }
@@ -149,8 +149,8 @@ public final class w10 extends FrameLayout {
         k10Var.setVisibility(i3);
         i20Var.o1.setVisibility(k10Var.getVisibility());
         int paddingTop = size - getPaddingTop();
-        ((FrameLayout.LayoutParams) p10Var.getLayoutParams()).topMargin = a.getCurrentActionBarHeight() + gl.m;
-        ((FrameLayout.LayoutParams) i20Var.n1.getLayoutParams()).topMargin = a.getCurrentActionBarHeight() + gl.m;
+        ((FrameLayout.LayoutParams) p10Var.getLayoutParams()).topMargin = a.getCurrentActionBarHeight() + hl.m;
+        ((FrameLayout.LayoutParams) i20Var.n1.getLayoutParams()).topMargin = a.getCurrentActionBarHeight() + hl.m;
         ((FrameLayout.LayoutParams) k10Var2.getLayoutParams()).topMargin = -getPaddingTop();
         int i6 = 52;
         if (!i20Var.J0() && !i20Var.s2) {
@@ -158,31 +158,31 @@ public final class w10 extends FrameLayout {
         } else {
             i4 = 0;
         }
-        int M2 = gl.M(179 + i4);
+        int M2 = hl.M(179 + i4);
         if (i20Var.q2.size() > 1) {
-            M2 += (gl.M(56.0f) * i20Var.q2.size()) + i20Var.t0;
+            M2 += (hl.M(56.0f) * i20Var.q2.size()) + i20Var.t0;
         }
         if (!i20Var.q1 && !i20Var.d) {
             if (M2 >= paddingTop) {
                 M2 = (int) ((paddingTop / 5) * 3.5f);
             }
-            M = gl.M(8.0f) + (paddingTop - M2);
+            M = hl.M(8.0f) + (paddingTop - M2);
             if (!i20Var.J0() && !i20Var.s2) {
                 i5 = 52;
             } else {
                 i5 = 0;
             }
-            if (M > paddingTop - gl.M(i5 + 329)) {
+            if (M > paddingTop - hl.M(i5 + 329)) {
                 if (i20Var.J0() || i20Var.s2) {
                     i6 = 0;
                 }
-                M = paddingTop - gl.M(i6 + 329);
+                M = paddingTop - hl.M(i6 + 329);
             }
             if (M < 0) {
                 M = 0;
             }
         } else {
-            M = gl.M(8.0f);
+            M = hl.M(8.0f);
         }
         if (i20Var.o2) {
             M = 0;

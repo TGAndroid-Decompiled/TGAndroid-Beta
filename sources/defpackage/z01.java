@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-public final class z01 implements hrc {
+public final class z01 implements rsc {
     public Object a = c11.p;
     public xa1 b;
     public final a11 c;
@@ -11,14 +11,14 @@ public final class z01 implements hrc {
     }
 
     @Override
-    public final void a(s1a s1aVar, int i) {
+    public final void a(z2a z2aVar, int i) {
         xa1 xa1Var = this.b;
         if (xa1Var != null) {
-            xa1Var.a(s1aVar, i);
+            xa1Var.a(z2aVar, i);
         }
     }
 
-    public final Object b(ln4 ln4Var) {
+    public final Object b(qn4 qn4Var) {
         sj1 sj1Var;
         sj1 sj1Var2;
         Object obj = this.a;
@@ -34,7 +34,7 @@ public final class z01 implements hrc {
                     if (k == null) {
                         z = false;
                     } else {
-                        int i = xsa.a;
+                        int i = fua.a;
                         throw k;
                     }
                 } else {
@@ -53,23 +53,23 @@ public final class z01 implements hrc {
                         sj1Var = sj1Var3;
                     }
                     Object C = a11Var.C(sj1Var, i2, andIncrement, null);
-                    px5 px5Var = c11.m;
-                    if (C != px5Var) {
-                        px5 px5Var2 = c11.o;
-                        if (C == px5Var2) {
+                    sy5 sy5Var = c11.m;
+                    if (C != sy5Var) {
+                        sy5 sy5Var2 = c11.o;
+                        if (C == sy5Var2) {
                             if (andIncrement < a11Var.o()) {
                                 sj1Var.b();
                             }
                             sj1Var3 = sj1Var;
                         } else if (C == c11.n) {
-                            xa1 a = vxd.a(use.a(ln4Var));
+                            xa1 a = szd.a(pue.a(qn4Var));
                             try {
                                 this.b = a;
                                 Object C2 = a11Var.C(sj1Var, i2, andIncrement, this);
-                                if (C2 == px5Var) {
+                                if (C2 == sy5Var) {
                                     a(sj1Var, i2);
                                 } else {
-                                    if (C2 == px5Var2) {
+                                    if (C2 == sy5Var2) {
                                         if (andIncrement < a11Var.o()) {
                                             sj1Var.b();
                                         }
@@ -84,7 +84,7 @@ public final class z01 implements hrc {
                                                 if (k2 == null) {
                                                     xa1Var.resumeWith(Boolean.FALSE);
                                                 } else {
-                                                    xa1Var.resumeWith(new qg9(k2));
+                                                    xa1Var.resumeWith(new xh9(k2));
                                                 }
                                             } else {
                                                 long andIncrement2 = a11.c.getAndIncrement(a11Var);
@@ -102,17 +102,17 @@ public final class z01 implements hrc {
                                                     sj1Var2 = sj1Var4;
                                                 }
                                                 C2 = a11Var.C(sj1Var2, i3, andIncrement2, this);
-                                                s1a s1aVar = sj1Var2;
+                                                z2a z2aVar = sj1Var2;
                                                 if (C2 == c11.m) {
-                                                    a(s1aVar, i3);
+                                                    a(z2aVar, i3);
                                                     break;
                                                 } else if (C2 == c11.o) {
                                                     if (andIncrement2 < a11Var.o()) {
-                                                        s1aVar.b();
+                                                        z2aVar.b();
                                                     }
-                                                    sj1Var4 = s1aVar;
+                                                    sj1Var4 = z2aVar;
                                                 } else if (C2 != c11.n) {
-                                                    s1aVar.b();
+                                                    z2aVar.b();
                                                 } else {
                                                     throw new IllegalStateException("unexpected");
                                                 }
@@ -135,7 +135,7 @@ public final class z01 implements hrc {
                             this.a = C;
                         }
                     } else {
-                        wtb.i("unreachable");
+                        llb.g("unreachable");
                         return null;
                     }
                 }

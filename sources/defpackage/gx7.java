@@ -1,14 +1,10 @@
 package defpackage;
-public final class gx7 {
-    public final byte a;
-    public final byte b;
-    public final byte c;
-    public final byte d;
+public final class gx7 extends i96 {
+    public int g;
+    public char h;
 
-    public gx7(int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+    @Override
+    public final void a(yud yudVar) {
+        yudVar.m(this);
     }
 }

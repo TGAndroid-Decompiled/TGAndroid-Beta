@@ -1,11 +1,16 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public interface no5 {
-    void r(ImageReceiver imageReceiver);
+import java.util.concurrent.Executor;
+public final class no5 extends zi7 implements mo5 {
+    public final l94 f;
 
-    void v(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3);
+    public no5(zk6 zk6Var, Executor executor, l94 l94Var) {
+        super(zk6Var, executor);
+        this.f = l94Var;
+    }
 
-    void z(int i, Drawable drawable);
+    @Override
+    public final l94[] a() {
+        return new l94[]{this.f};
+    }
 }

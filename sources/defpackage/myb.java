@@ -1,28 +1,16 @@
 package defpackage;
-public enum myb extends izb {
+public enum myb extends p0c {
     public myb() {
-        super("Doctype", 50);
+        super("ScriptDataEscapeStartDash", 20);
     }
 
     @Override
-    public final void c(swb swbVar, kk1 kk1Var) {
-        char d = kk1Var.d();
-        nyb nybVar = izb.p0;
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '>') {
-                if (d != 65535) {
-                    swbVar.m(this);
-                    swbVar.c = nybVar;
-                    return;
-                }
-                swbVar.l(this);
-            }
-            swbVar.m(this);
-            swbVar.m.s();
-            swbVar.j();
-            swbVar.c = izb.a;
+    public final void c(zxb zxbVar, kk1 kk1Var) {
+        if (kk1Var.m('-')) {
+            zxbVar.f('-');
+            zxbVar.a(p0c.N);
             return;
         }
-        swbVar.c = nybVar;
+        zxbVar.c = p0c.f;
     }
 }

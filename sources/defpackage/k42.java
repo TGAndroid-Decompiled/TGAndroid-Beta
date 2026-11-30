@@ -9,22 +9,22 @@ import java.nio.charset.StandardCharsets;
 import org.telegram.ui.Components.EditTextBoldCursor;
 public final class k42 extends EditTextBoldCursor {
     public final byte N1 = 2;
-    public final kl O1;
+    public final ll O1;
     public int P1;
-    public final gn Q1;
+    public final hn Q1;
     public final Object R1;
 
-    public k42(zwc zwcVar, Activity activity) {
+    public k42(kyc kycVar, Activity activity) {
         super(activity);
-        this.R1 = zwcVar;
+        this.R1 = kycVar;
         this.P1 = 960;
-        this.O1 = new kl(this);
-        gn gnVar = new gn(false, true, true);
-        this.Q1 = gnVar;
-        gnVar.n(0.2f, 160L, t43.h);
-        gnVar.w(gl.M(15.33f));
-        gnVar.b = 5;
-        gnVar.setCallback(this);
+        this.O1 = new ll(this);
+        hn hnVar = new hn(false, true, true);
+        this.Q1 = hnVar;
+        hnVar.n(0.2f, 160L, v43.h);
+        hnVar.w(hl.M(15.33f));
+        hnVar.b = 5;
+        hnVar.setCallback(this);
     }
 
     @Override
@@ -35,56 +35,56 @@ public final class k42 extends EditTextBoldCursor {
         int i4;
         byte b = this.N1;
         Object obj = this.R1;
-        kl klVar = this.O1;
-        gn gnVar = this.Q1;
+        ll llVar = this.O1;
+        hn hnVar = this.Q1;
         switch (b) {
             case 0:
                 super.dispatchDraw(canvas);
                 if (this.P1 <= 0) {
-                    i = pqb.p7;
+                    i = xrb.p7;
                 } else {
-                    i = pqb.P5;
+                    i = xrb.P5;
                 }
-                gnVar.u(klVar.a(pqb.v0(i, ((m42) obj).a), false));
-                int M = gl.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
+                hnVar.u(llVar.a(xrb.v0(i, ((m42) obj).a), false));
+                int M = hl.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
                 int height = getHeight() + getScrollY();
-                gnVar.setBounds(M - gl.M(48.0f), height - Math.min(gl.M(44.0f), getHeight()), M, height);
-                gnVar.draw(canvas);
+                hnVar.setBounds(M - hl.M(48.0f), height - Math.min(hl.M(44.0f), getHeight()), M, height);
+                hnVar.draw(canvas);
                 return;
             case 1:
                 super.dispatchDraw(canvas);
                 if (this.P1 < 0) {
-                    i2 = pqb.p7;
+                    i2 = xrb.p7;
                 } else {
-                    i2 = pqb.P5;
+                    i2 = xrb.P5;
                 }
-                gnVar.u(klVar.a(pqb.v0(i2, ((xd6) obj).getResourceProvider()), false));
-                gnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-                gnVar.draw(canvas);
+                hnVar.u(llVar.a(xrb.v0(i2, ((cf6) obj).getResourceProvider()), false));
+                hnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+                hnVar.draw(canvas);
                 return;
             case 2:
                 super.dispatchDraw(canvas);
                 if (this.P1 < 0) {
-                    i3 = pqb.p7;
+                    i3 = xrb.p7;
                 } else {
-                    i3 = pqb.P5;
+                    i3 = xrb.P5;
                 }
-                gnVar.u(klVar.a(pqb.v0(i3, (kqb) obj), false));
-                gnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-                gnVar.draw(canvas);
+                hnVar.u(llVar.a(xrb.v0(i3, (trb) obj), false));
+                hnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+                hnVar.draw(canvas);
                 return;
             default:
                 super.dispatchDraw(canvas);
                 if (this.P1 <= 0) {
-                    i4 = pqb.p7;
+                    i4 = xrb.p7;
                 } else {
-                    i4 = pqb.P5;
+                    i4 = xrb.P5;
                 }
-                gnVar.u(klVar.a(pqb.v0(i4, ((zwc) obj).getResourceProvider()), false));
-                int M2 = gl.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
+                hnVar.u(llVar.a(xrb.v0(i4, ((kyc) obj).getResourceProvider()), false));
+                int M2 = hl.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
                 int height2 = getHeight() + getScrollY();
-                gnVar.setBounds(M2 - gl.M(48.0f), height2 - Math.min(gl.M(44.0f), getHeight()), M2, height2);
-                gnVar.draw(canvas);
+                hnVar.setBounds(M2 - hl.M(48.0f), height2 - Math.min(hl.M(44.0f), getHeight()), M2, height2);
+                hnVar.draw(canvas);
                 return;
         }
     }
@@ -93,7 +93,7 @@ public final class k42 extends EditTextBoldCursor {
     public final void onMeasure(int i, int i2) {
         switch (this.N1) {
             case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(36.0f), 1073741824));
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.M(36.0f), 1073741824));
                 return;
             default:
                 super.onMeasure(i, i2);
@@ -105,56 +105,56 @@ public final class k42 extends EditTextBoldCursor {
     public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         byte b = this.N1;
         String str = "";
-        gn gnVar = this.Q1;
+        hn hnVar = this.Q1;
         switch (b) {
             case 0:
                 super.onTextChanged(charSequence, i, i2, i3);
-                if (gnVar != null) {
+                if (hnVar != null) {
                     this.P1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
-                    gnVar.a();
+                    hnVar.a();
                     int i4 = this.P1;
                     if (i4 <= 100) {
                         str = Integer.toString(i4);
                     }
-                    gnVar.t(str, isAttachedToWindow(), true);
+                    hnVar.t(str, isAttachedToWindow(), true);
                     invalidate();
                     return;
                 }
                 return;
             case 1:
                 super.onTextChanged(charSequence, i, i2, i3);
-                if (gnVar != null) {
+                if (hnVar != null) {
                     this.P1 = 96 - charSequence.length();
-                    gnVar.a();
+                    hnVar.a();
                     if (this.P1 <= 12) {
                         str = String.valueOf(this.P1);
                     }
-                    gnVar.t(str, true, true);
+                    hnVar.t(str, true, true);
                     return;
                 }
                 return;
             case 2:
                 super.onTextChanged(charSequence, i, i2, i3);
-                if (gnVar != null) {
+                if (hnVar != null) {
                     this.P1 = 32 - charSequence.length();
-                    gnVar.a();
+                    hnVar.a();
                     if (this.P1 <= 4) {
                         str = String.valueOf(this.P1);
                     }
-                    gnVar.t(str, true, true);
+                    hnVar.t(str, true, true);
                     return;
                 }
                 return;
             default:
                 super.onTextChanged(charSequence, i, i2, i3);
-                if (gnVar != null) {
+                if (hnVar != null) {
                     this.P1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
-                    gnVar.a();
+                    hnVar.a();
                     int i5 = this.P1;
                     if (i5 <= 100) {
                         str = Integer.toString(i5);
                     }
-                    gnVar.t(str, isAttachedToWindow(), true);
+                    hnVar.t(str, isAttachedToWindow(), true);
                     invalidate();
                     return;
                 }
@@ -188,40 +188,40 @@ public final class k42 extends EditTextBoldCursor {
         }
     }
 
-    public k42(Activity activity, kqb kqbVar) {
+    public k42(Activity activity, trb trbVar) {
         super(activity);
-        this.R1 = kqbVar;
-        this.O1 = new kl(this);
-        gn gnVar = new gn(false, true, true);
-        this.Q1 = gnVar;
-        gnVar.n(0.2f, 160L, t43.h);
-        gnVar.w(gl.M(15.33f));
-        gnVar.setCallback(this);
-        gnVar.b = 5;
+        this.R1 = trbVar;
+        this.O1 = new ll(this);
+        hn hnVar = new hn(false, true, true);
+        this.Q1 = hnVar;
+        hnVar.n(0.2f, 160L, v43.h);
+        hnVar.w(hl.M(15.33f));
+        hnVar.setCallback(this);
+        hnVar.b = 5;
     }
 
     public k42(m42 m42Var, Context context) {
         super(context);
         this.R1 = m42Var;
         this.P1 = 960;
-        this.O1 = new kl(this);
-        gn gnVar = new gn(false, true, true);
-        this.Q1 = gnVar;
-        gnVar.n(0.2f, 160L, t43.h);
-        gnVar.w(gl.M(15.33f));
-        gnVar.b = 5;
-        gnVar.setCallback(this);
+        this.O1 = new ll(this);
+        hn hnVar = new hn(false, true, true);
+        this.Q1 = hnVar;
+        hnVar.n(0.2f, 160L, v43.h);
+        hnVar.w(hl.M(15.33f));
+        hnVar.b = 5;
+        hnVar.setCallback(this);
     }
 
-    public k42(xd6 xd6Var, Activity activity) {
+    public k42(cf6 cf6Var, Activity activity) {
         super(activity);
-        this.R1 = xd6Var;
-        this.O1 = new kl(this);
-        gn gnVar = new gn(false, true, true);
-        this.Q1 = gnVar;
-        gnVar.n(0.2f, 160L, t43.h);
-        gnVar.w(gl.M(15.33f));
-        gnVar.setCallback(this);
-        gnVar.b = 5;
+        this.R1 = cf6Var;
+        this.O1 = new ll(this);
+        hn hnVar = new hn(false, true, true);
+        this.Q1 = hnVar;
+        hnVar.n(0.2f, 160L, v43.h);
+        hnVar.w(hl.M(15.33f));
+        hnVar.setCallback(this);
+        hnVar.b = 5;
     }
 }

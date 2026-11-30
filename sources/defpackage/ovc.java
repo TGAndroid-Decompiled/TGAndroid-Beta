@@ -1,13 +1,13 @@
 package defpackage;
-public final class ovc implements Runnable {
-    public final tvc a;
-
-    public ovc(tvc tvcVar) {
-        this.a = tvcVar;
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ovc.run():void");
-    }
+public final class ovc {
+    public boolean a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public long h;
+    public long i;
+    public long j;
 }

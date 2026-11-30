@@ -1,74 +1,42 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.app.Activity;
+import android.animation.ValueAnimator;
 import android.graphics.RectF;
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
 import org.telegram.ui.ProfileActivity;
-public final class dt8 extends AnimatorListenerAdapter {
+public final class dt8 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final boolean b;
-    public final ProfileActivity c;
+    public final ProfileActivity b;
 
-    public dt8(ProfileActivity profileActivity, boolean z, byte b) {
+    public dt8(ProfileActivity profileActivity, byte b) {
         this.a = b;
-        this.c = profileActivity;
-        this.b = z;
+        this.b = profileActivity;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 1:
-                this.c.g0 = null;
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        tc5 tc5Var;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        boolean z = this.b;
-        ProfileActivity profileActivity = this.c;
+        ProfileActivity profileActivity = this.b;
         switch (b) {
             case 0:
                 RectF rectF = ProfileActivity.Z6;
-                profileActivity.f4(z);
-                profileActivity.Y.setClickable(true);
-                if (z) {
-                    doa doaVar = profileActivity.U0;
-                    if (doaVar.G.getWidth() != 0 && !doaVar.e.isFocused()) {
-                        doaVar.e.requestFocus();
-                        gl.F3(doaVar.e);
-                    }
+                View view = profileActivity.fragmentView;
+                if (view != null) {
+                    view.invalidate();
                 }
-                profileActivity.N2(true);
-                profileActivity.W1 = null;
-                profileActivity.fragmentView.invalidate();
-                if (z) {
-                    profileActivity.Y4 = true;
-                    profileActivity.i3();
-                    Activity parentActivity = profileActivity.getParentActivity();
-                    i = ((e) profileActivity).classGuid;
-                    gl.W2(parentActivity, i);
-                    profileActivity.P.setPreventMoving(false);
-                    return;
-                }
+                profileActivity.h4(true);
+                return;
+            case 1:
+                RectF rectF2 = ProfileActivity.Z6;
+                profileActivity.h4(true);
+                return;
+            case 2:
+                RectF rectF3 = ProfileActivity.Z6;
+                profileActivity.y0.setAlpha((int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f));
                 return;
             default:
-                if (profileActivity.g0 != null && (tc5Var = profileActivity.h0) != null) {
-                    if (!z) {
-                        tc5Var.setVisibility(4);
-                    }
-                    profileActivity.g0 = null;
-                    return;
-                }
+                RectF rectF4 = ProfileActivity.Z6;
+                profileActivity.n3(valueAnimator.getAnimatedFraction());
                 return;
         }
     }

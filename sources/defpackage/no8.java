@@ -1,177 +1,212 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.animation.LinearInterpolator;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-public final class no8 extends FrameLayout {
-    public View a;
-    public ArrayList b;
-    public mo8 c;
-    public String d;
+import android.content.Context;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.widget.ImageView;
+import org.telegram.messenger.ImageReceiver;
+public class no8 extends ImageView {
+    public static final int M = 0;
+    public Paint E;
+    public ImageReceiver F;
+    public wl G;
+    public float H;
+    public boolean I;
+    public boolean J;
+    public he1 K;
+    public Integer L;
+    public final byte a;
+    public final float[] b;
+    public final yya c;
+    public final trb d;
     public boolean e;
-    public gfc f;
+    public final float f;
     public boolean h;
-    public float n;
-    public boolean r;
-    public ValueAnimator s;
+    public int n;
+    public int r;
+    public int s;
+    public LinearGradient w;
+    Path x;
+    public Paint y;
 
-    public final void a(int i, int i2, String str) {
-        lo8 lo8Var = new lo8(this, getContext(), i, i2);
-        lo8Var.setContentDescription(str);
-        this.b.add(lo8Var);
-        addView(lo8Var);
-    }
-
-    public final void b(boolean z, boolean z2) {
-        if (this.r == z) {
-            return;
-        }
-        ValueAnimator valueAnimator = this.s;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        this.r = z;
-        float f = 0.0f;
-        if (z2) {
-            float f2 = this.n;
-            if (z) {
-                f = 1.0f;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-            this.s = ofFloat;
-            ofFloat.addUpdateListener(new i08(this, (byte) 12));
-            boolean z3 = this.r;
-            ValueAnimator valueAnimator2 = this.s;
-            if (z3) {
-                valueAnimator2.setDuration(450L);
-                this.s.setInterpolator(new LinearInterpolator());
-            } else {
-                valueAnimator2.setDuration(350L);
-                this.s.setInterpolator(t43.h);
-            }
-            this.s.start();
-            return;
-        }
-        if (z) {
-            f = 1.0f;
-        }
-        this.n = f;
-        e();
-    }
-
-    public final boolean c() {
-        ArrayList arrayList = this.b;
-        int i = 0;
-        while (true) {
-            if (i >= arrayList.size()) {
-                break;
-            }
-            lo8 lo8Var = (lo8) arrayList.get(i);
-            if (lo8Var.a == 4) {
-                if (lo8Var.getVisibility() == 0) {
-                    return true;
-                }
-            } else {
-                i++;
-            }
-        }
-        return false;
-    }
-
-    public final void d(int i, boolean z) {
+    public no8(int i, trb trbVar, Context context) {
+        super(context);
         int i2;
-        ArrayList arrayList = this.b;
-        for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            lo8 lo8Var = (lo8) arrayList.get(i3);
-            if (lo8Var.a == i) {
-                if (z) {
-                    i2 = 0;
-                } else {
-                    i2 = 8;
+        this.b = new float[3];
+        this.f = 1.0f;
+        this.h = false;
+        this.n = -1;
+        this.w = null;
+        this.x = new Path();
+        this.y = new Paint(1);
+        this.H = 1.0f;
+        this.a = i;
+        this.d = trbVar;
+        if (i == 0) {
+            i2 = 2131232316;
+        } else {
+            i2 = 2131232253;
+        }
+        setImageResource(i2);
+        if (i == 0) {
+            yya yyaVar = new yya(5);
+            this.c = yyaVar;
+            yyaVar.g();
+            yyaVar.L = false;
+            yyaVar.s = (byte) 4;
+            yyaVar.t = (byte) 4;
+            yyaVar.r = (byte) 2;
+            yyaVar.o = 0.1f;
+            yyaVar.c();
+        } else if (i == 2) {
+            this.f = 0.8f;
+            this.y.setColor(xrb.w0(null, xrb.a7, false));
+        } else if (i == 3) {
+            setScaleType(ImageView.ScaleType.CENTER);
+            setImageResource(2131232061);
+        } else if (i == 4) {
+            setScaleType(ImageView.ScaleType.CENTER);
+            setImageResource(2131232209);
+        }
+    }
+
+    public final void a() {
+        if (this.e && getMeasuredHeight() != 0 && getMeasuredWidth() != 0) {
+            int i = this.n;
+            float[] fArr = this.b;
+            Color.colorToHSV(i, fArr);
+            fArr[1] = fArr[1] * 1.0f;
+            if (fArr[2] > 0.7f) {
+                fArr[2] = 0.7f;
+            }
+            int HSVToColor = Color.HSVToColor(fArr);
+            int i2 = xrb.d6;
+            trb trbVar = this.d;
+            int f = fn2.f(0.5f, HSVToColor, xrb.v0(i2, trbVar));
+            int f2 = fn2.f(0.4f, HSVToColor, xrb.v0(i2, trbVar));
+            if (this.w == null || this.r != f2 || this.s != f) {
+                if (this.J) {
+                    Paint paint = this.y;
+                    this.E = paint;
+                    paint.setAlpha(255);
+                    this.H = 0.0f;
                 }
-                lo8Var.setVisibility(i2);
+                this.y = new Paint(1);
+                this.r = f2;
+                this.s = f;
+                LinearGradient linearGradient = new LinearGradient(0.0f, getMeasuredHeight(), 0.0f, 0.0f, new int[]{f2, f}, (float[]) null, Shader.TileMode.CLAMP);
+                this.w = linearGradient;
+                this.y.setShader(linearGradient);
+                invalidate();
             }
         }
     }
 
-    public final void e() {
-        View view = this.a;
-        view.setAlpha(this.n);
-        view.setTranslationY((1.0f - this.n) * gl.M(16.0f));
-        for (int i = 1; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
-            float f = this.n;
-            if (this.r) {
-                f = t43.h.getInterpolation(gl.s(f, i - 1, getChildCount() - 1, 3.0f));
-            }
-            childAt.setAlpha(f);
-            childAt.setTranslationY((1.0f - f) * gl.M(24.0f));
+    public ImageReceiver getImageReceiver() {
+        return this.F;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e = true;
+        if (this.a != 0) {
+            a();
         }
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int M;
-        float f;
-        int i5;
-        ArrayList arrayList = this.b;
-        int i6 = i3 - i;
-        int i7 = i4 - i2;
-        this.a.layout(0, 0, i6, i7);
-        mo8 mo8Var = this.c;
-        mo8Var.layout(i6 - mo8Var.getMeasuredWidth(), (i7 - this.c.getMeasuredHeight()) / 2, i6, (this.c.getMeasuredHeight() + i7) / 2);
-        int M2 = (i6 - gl.M(32.33f)) - this.c.getMeasuredWidth();
-        int i8 = 0;
-        for (int i9 = 0; i9 < arrayList.size(); i9++) {
-            if (((lo8) arrayList.get(i9)).getVisibility() == 0) {
-                i8++;
-            }
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.e = false;
+        Paint paint = this.y;
+        if (paint != null && this.a != 2) {
+            paint.setShader(null);
+            this.y = null;
         }
-        if (i8 < 2) {
-            M = 0;
-        } else {
-            M = (M2 - (gl.M(40.0f) * i8)) / (i8 - 1);
-        }
-        if (c()) {
-            f = 20.0f;
-        } else {
-            f = 30.0f;
-        }
-        int min = Math.min(gl.M(f), M);
-        int D = km8.D(40.0f, i7, 2);
-        int M3 = (gl.M(40.0f) + i7) / 2;
-        int M4 = gl.M(12.33f);
-        if (!c()) {
-            i5 = ((M2 - (gl.M(40.0f) * i8)) - ((i8 - 1) * min)) / 2;
-        } else {
-            i5 = 0;
-        }
-        int i10 = M4 + i5;
-        for (int i11 = 0; i11 < arrayList.size(); i11++) {
-            if (((lo8) arrayList.get(i11)).getVisibility() == 0) {
-                ((lo8) arrayList.get(i11)).layout(i10, D, gl.M(40.0f) + i10, M3);
-                i10 = ck9.w(40.0f, min, i10);
-            }
-        }
+        this.w = null;
+        this.J = false;
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.no8.onDraw(android.graphics.Canvas):void");
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(52.0f), 1073741824));
+        super.onMeasure(i, i2);
+        if (this.a == 0) {
+            this.x.rewind();
+            RectF rectF = hl.P;
+            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            Path.Direction direction = Path.Direction.CW;
+            this.x.addCircle(rectF.width() / 2.0f, rectF.centerY(), rectF.width() / 2.0f, direction);
+            rectF.set((getMeasuredWidth() / 2.0f) + hl.M(2.5f), hl.O(5.7f) + (getMeasuredHeight() / 2.0f), getMeasuredWidth() - hl.O(0.2f), getMeasuredHeight());
+            this.x.addRoundRect(rectF, hl.M(2.0f), hl.M(2.0f), direction);
+            this.x.close();
+            yya yyaVar = this.c;
+            yyaVar.a.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            yyaVar.a.inset(hl.M(6.0f), hl.M(6.0f));
+            return;
+        }
+        a();
     }
 
-    public void setOnClickListener(gfc gfcVar) {
-        this.f = gfcVar;
+    public void setAnimatedEmojiDrawable(wl wlVar) {
+        this.G = wlVar;
+        if (wlVar != null) {
+            this.I = true;
+            invalidate();
+        }
     }
 
-    public void setShareEnabled(boolean z) {
-        if (this.h != z) {
-            this.h = z;
-            mo8 mo8Var = this.c;
-            mo8Var.s = z;
-            mo8Var.invalidate();
+    public void setBlendWithColor(Integer num) {
+        this.L = num;
+    }
+
+    public void setColor(int i) {
+        this.h = true;
+        Integer num = this.L;
+        if (num != null) {
+            i = xrb.v(i, num.intValue());
+        }
+        if (this.n != i) {
+            this.n = i;
+            byte b = this.a;
+            if (b != 0 && b != 2) {
+                a();
+            } else {
+                Paint paint = this.y;
+                if (paint != null) {
+                    paint.setColor(i);
+                }
+            }
+            invalidate();
+        }
+    }
+
+    public void setImageReceiver(ImageReceiver imageReceiver) {
+        this.F = imageReceiver;
+        if (imageReceiver != null) {
+            this.I = true;
+            invalidate();
+        }
+    }
+
+    public void setLocked(boolean z) {
+        int i;
+        if (this.a != 0) {
+            if (z) {
+                i = 2131232253;
+            } else {
+                i = 2131232257;
+            }
+            setImageResource(i);
         }
     }
 }

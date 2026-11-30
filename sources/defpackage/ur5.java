@@ -1,88 +1,51 @@
 package defpackage;
+public final class ur5 extends ai2 {
+    public final p31 s;
+    public uh2 w;
+    public long x;
+    public volatile boolean y;
 
-import android.content.Context;
-import android.graphics.Matrix;
-import android.os.SystemClock;
-import android.view.TextureView;
-import android.view.View;
-import org.telegram.ui.Components.r;
-public final class ur5 extends TextureView {
-    public final byte a;
-    public final Object b;
-
-    public ur5(byte b, Context context, Object obj) {
-        super(context);
-        this.a = b;
-        this.b = obj;
+    public ur5(t73 t73Var, z73 z73Var, np4 np4Var, int i, Object obj, p31 p31Var) {
+        super(t73Var, z73Var, 2, np4Var, i, obj, -9223372036854775807L, -9223372036854775807L, null);
+        this.s = p31Var;
     }
 
     @Override
-    public final void invalidate() {
-        sr9 sr9Var;
-        switch (this.a) {
-            case 0:
-                r rVar = (r) this.b;
-                if (!rVar.K0 && (sr9Var = rVar.S) != null && sr9Var.a == 3) {
-                    rVar.K0 = true;
-                    try {
-                        rVar.I0 = SystemClock.elapsedRealtimeNanos();
-                        rVar.B();
-                    } finally {
-                        rVar.K0 = false;
-                    }
+    public final void a() {
+        boolean z;
+        if (this.x == 0) {
+            this.s.b(this.w, -9223372036854775807L, -9223372036854775807L);
+        }
+        try {
+            z73 b = this.b.b(this.x);
+            v5b v5bVar = this.r;
+            ob3 ob3Var = new ob3(v5bVar, b.e, v5bVar.open(b));
+            while (!this.y) {
+                int b2 = this.s.a.b(ob3Var, p31.s);
+                boolean z2 = false;
+                if (b2 != 1) {
+                    z = true;
+                } else {
+                    z = false;
                 }
-                super.invalidate();
-                return;
-            default:
-                super.invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                View.MeasureSpec.getSize(i);
-                super.onMeasure(i, i2);
-                return;
-            case 2:
-                yra yraVar = (yra) this.b;
-                setMeasuredDimension(yraVar.g, yraVar.h);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final void setTransform(Matrix matrix) {
-        switch (this.a) {
-            case 1:
-                super.setTransform(matrix);
-                og4 og4Var = ((ab8) this.b).m0;
-                if (og4Var != null) {
-                    int width = getWidth();
-                    int height = getHeight();
-                    yl0 yl0Var = og4Var.J;
-                    if (yl0Var != null) {
-                        Matrix matrix2 = yl0Var.v;
-                        matrix.invert(matrix2);
-                        float f = width;
-                        float f2 = height;
-                        matrix2.preScale(f, f2);
-                        matrix2.postScale(1.0f / f, 1.0f / f2);
-                        yl0Var.c(matrix2);
-                        og4Var.b(false, false, false);
-                        return;
-                    }
-                    return;
+                u0f.p(z);
+                if (b2 == 0) {
+                    z2 = true;
+                    continue;
                 }
-                return;
-            default:
-                super.setTransform(matrix);
-                return;
+                if (!z2) {
+                    break;
+                }
+            }
+            this.x = ob3Var.d - this.b.e;
+            this.s.a();
+        } finally {
+            tle.a(this.r);
         }
+    }
+
+    @Override
+    public final void c() {
+        this.y = true;
     }
 }

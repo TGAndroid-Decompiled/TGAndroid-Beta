@@ -1,29 +1,17 @@
 package defpackage;
+public final class ox6 {
+    public final Object a;
+    public final byte b;
 
-import android.media.MediaRoute2Info;
-import java.util.Set;
-public abstract class ox6 {
-    public static void a(MediaRoute2Info.Builder builder, iw6 iw6Var) {
-        if (iw6Var.a.getBoolean("isVisibilityPublic", true)) {
-            builder.setVisibilityPublic();
+    public ox6(Object obj) {
+        this.a = obj;
+        if (obj instanceof String) {
+            this.b = (byte) 1;
+        } else if (obj instanceof oy6) {
+            this.b = (byte) 2;
         } else {
-            builder.setVisibilityRestricted(iw6Var.a());
+            vd8.d();
+            throw null;
         }
-    }
-
-    public static Set<String> b(MediaRoute2Info mediaRoute2Info) {
-        return mediaRoute2Info.getDeduplicationIds();
-    }
-
-    public static int c(MediaRoute2Info mediaRoute2Info) {
-        return mediaRoute2Info.getType();
-    }
-
-    public static void d(MediaRoute2Info.Builder builder, Set<String> set) {
-        builder.setDeduplicationIds(set);
-    }
-
-    public static void e(MediaRoute2Info.Builder builder, int i) {
-        builder.setType(i);
     }
 }

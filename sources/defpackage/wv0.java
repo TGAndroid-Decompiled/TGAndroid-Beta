@@ -26,25 +26,25 @@ public final class wv0 implements Runnable {
             case 1:
                 if (!xw0Var.e0 && xw0Var.L != 0) {
                     TLRPC.TL_messages_prolongWebView tL_messages_prolongWebView = new TLRPC.TL_messages_prolongWebView();
-                    tL_messages_prolongWebView.bot = ce7.s1(xw0Var.I).o1(xw0Var.J);
-                    tL_messages_prolongWebView.peer = ce7.s1(xw0Var.I).j1(xw0Var.K);
+                    tL_messages_prolongWebView.bot = ef7.s1(xw0Var.I).o1(xw0Var.J);
+                    tL_messages_prolongWebView.peer = ef7.s1(xw0Var.I).j1(xw0Var.K);
                     tL_messages_prolongWebView.query_id = xw0Var.L;
                     tL_messages_prolongWebView.silent = false;
                     if (xw0Var.M != 0) {
-                        eaa.B(xw0Var.I);
+                        kba.B(xw0Var.I);
                         int i2 = xw0Var.M;
                         TLRPC.TL_inputReplyToMessage tL_inputReplyToMessage = new TLRPC.TL_inputReplyToMessage();
                         tL_inputReplyToMessage.reply_to_msg_id = i2;
                         tL_messages_prolongWebView.reply_to = tL_inputReplyToMessage;
                         if (xw0Var.N != 0) {
-                            tL_inputReplyToMessage.monoforum_peer_id = ce7.s1(xw0Var.I).j1(xw0Var.N);
+                            tL_inputReplyToMessage.monoforum_peer_id = ef7.s1(xw0Var.I).j1(xw0Var.N);
                             tL_messages_prolongWebView.reply_to.flags |= 32;
                         }
                         tL_messages_prolongWebView.flags |= 1;
                     } else if (xw0Var.N != 0) {
                         TLRPC.TL_inputReplyToMonoForum tL_inputReplyToMonoForum = new TLRPC.TL_inputReplyToMonoForum();
                         tL_messages_prolongWebView.reply_to = tL_inputReplyToMonoForum;
-                        tL_inputReplyToMonoForum.monoforum_peer_id = ce7.s1(xw0Var.I).j1(xw0Var.N);
+                        tL_inputReplyToMonoForum.monoforum_peer_id = ef7.s1(xw0Var.I).j1(xw0Var.N);
                         tL_messages_prolongWebView.flags |= 1;
                     }
                     ConnectionsManager.getInstance(xw0Var.I).sendRequest(tL_messages_prolongWebView, new tv0(xw0Var, (byte) 1));
@@ -75,7 +75,7 @@ public final class wv0 implements Runnable {
                 int i3 = (ow0Var.getSwipeOffsetY() > 0.0f ? 1 : (ow0Var.getSwipeOffsetY() == 0.0f ? 0 : -1));
                 Paint paint = xw0Var.Q;
                 if (i3 > 0) {
-                    paint.setAlpha((int) ((1.0f - bwe.a(ow0Var.getSwipeOffsetY() / ow0Var.getHeight(), 0.0f, 1.0f)) * 64.0f));
+                    paint.setAlpha((int) ((1.0f - xxe.a(ow0Var.getSwipeOffsetY() / ow0Var.getHeight(), 0.0f, 1.0f)) * 64.0f));
                 } else {
                     paint.setAlpha(64);
                 }
@@ -86,11 +86,11 @@ public final class wv0 implements Runnable {
                         i = 1;
                     }
                     float f = i * 100.0f;
-                    hsa hsaVar = xw0Var.d;
-                    isa isaVar = hsaVar.m;
-                    if (((float) isaVar.i) != f) {
-                        isaVar.i = f;
-                        hsaVar.h();
+                    pta ptaVar = xw0Var.d;
+                    qta qtaVar = ptaVar.m;
+                    if (((float) qtaVar.i) != f) {
+                        qtaVar.i = f;
+                        ptaVar.h();
                     }
                 }
                 if (xw0Var.f0) {
@@ -106,7 +106,7 @@ public final class wv0 implements Runnable {
             case 9:
                 Activity activity = xw0Var.m0;
                 if (activity instanceof LaunchActivity) {
-                    ((LaunchActivity) activity).t0(cv1.ga(xw0Var.J));
+                    ((LaunchActivity) activity).t0(cv1.fa(xw0Var.J));
                 }
                 xw0Var.m(true);
                 return;
@@ -117,13 +117,13 @@ public final class wv0 implements Runnable {
                 pw0Var.v("settings_button_pressed", null);
                 return;
             case 11:
-                ot6.d0(xw0Var.I).z0(xw0Var.J, ot6.f2 ? 1 : 0, null);
+                qu6.d0(xw0Var.I).z0(xw0Var.J, qu6.f2 ? 1 : 0, null);
                 return;
             case 12:
-                n01.u(xw0Var.getContext(), sc6.M0(2131752866, null));
+                n01.u(xw0Var.getContext(), xd6.M0(2131752866, null));
                 return;
             case 13:
-                xd9.F0(xw0Var.I, xw0Var.getContext(), new e31(p11.a(xw0Var.getContext()), xw0Var.G), xw0Var.J);
+                ef9.F0(xw0Var.I, xw0Var.getContext(), new e31(p11.a(xw0Var.getContext()), xw0Var.G), xw0Var.J);
                 return;
             case 14:
                 xw0.l(xw0Var.I, xw0Var.J, new wv0(xw0Var, (byte) 15));

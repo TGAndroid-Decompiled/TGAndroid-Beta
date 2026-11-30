@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import android.view.MotionEvent;
-public final class ws0 extends hw7 {
+public final class ws0 extends nx7 {
     public final byte M;
     public final Object N;
 
@@ -33,15 +33,15 @@ public final class ws0 extends hw7 {
                 return super.dispatchTouchEvent(motionEvent);
             default:
                 kj1 kj1Var = (kj1) obj;
-                hcc hccVar = kj1Var.X0;
+                odc odcVar = kj1Var.X0;
                 xs0 xs0Var2 = kj1Var.O0;
                 if (xs0Var2 != null && !xs0Var2.isFocusable()) {
                     xs0Var2.setFocusable(true);
                     xs0Var2.setFocusableInTouchMode(true);
-                    int D12 = hccVar.D1(3);
-                    if (D12 >= 0 && D12 < hccVar.g3.E.size()) {
-                        hccVar.F0();
-                        hccVar.B0(D12);
+                    int D12 = odcVar.D1(3);
+                    if (D12 >= 0 && D12 < odcVar.g3.E.size()) {
+                        odcVar.F0();
+                        odcVar.B0(D12);
                     }
                     xs0Var2.requestFocus();
                 }

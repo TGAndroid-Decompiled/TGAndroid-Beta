@@ -1,65 +1,57 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.TwoStepVerificationActivity;
-import org.telegram.ui.p;
-public final class a48 implements Runnable {
-    public final byte a;
-    public final p b;
-    public final TLRPC.TL_error c;
-    public final TLObject d;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class a48 implements TextWatcher {
+    public final int a;
+    public final c48 b;
 
-    public a48(p pVar, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = pVar;
-        this.c = tL_error;
-        this.d = tLObject;
+    public a48(c48 c48Var, int i) {
+        this.b = c48Var;
+        this.a = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLObject tLObject = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        p pVar = this.b;
-        switch (b) {
-            case 0:
-                pVar.f0 = false;
-                if (tL_error == null) {
-                    TL_account.Password password = (TL_account.Password) tLObject;
-                    pVar.b0 = password;
-                    if (!TwoStepVerificationActivity.Z(password, false)) {
-                        ij.u0(pVar.getParentActivity(), sc6.M0(2131743467, null), true);
-                        return;
+    public final void afterTextChanged(Editable editable) {
+        int length;
+        String code;
+        c48 c48Var = this.b;
+        if (!c48Var.I && (length = editable.length()) >= 1) {
+            int i = this.a;
+            if (length > 1) {
+                String obj = editable.toString();
+                c48Var.I = true;
+                for (int i2 = 0; i2 < Math.min(c48Var.P - i, length); i2++) {
+                    if (i2 == 0) {
+                        editable.replace(0, length, obj.substring(i2, i2 + 1));
+                    } else {
+                        c48Var.d[i + i2].setText(obj.substring(i2, i2 + 1));
                     }
-                    TLRPC.PaymentForm paymentForm = pVar.D0;
-                    if (paymentForm != null && pVar.b0.has_password) {
-                        paymentForm.password_missing = false;
-                        paymentForm.can_save_credentials = true;
-                        pVar.P0();
-                    }
-                    TwoStepVerificationActivity.d0(pVar.b0);
-                    p pVar2 = pVar.g0;
-                    if (pVar2 != null) {
-                        pVar2.H0(pVar.b0);
-                    }
-                    if (!pVar.b0.has_password && pVar.e0 == null) {
-                        v38 v38Var = new v38(pVar, (byte) 1);
-                        pVar.e0 = v38Var;
-                        gl.e3(v38Var, 5000L);
-                        return;
-                    }
-                    return;
                 }
-                return;
-            case 1:
-                pVar.u0(tLObject, tL_error);
-                return;
-            default:
-                pVar.y0(tLObject, tL_error);
-                return;
+                c48Var.I = false;
+            }
+            if (i != c48Var.P - 1) {
+                int i3 = i + 1;
+                EditTextBoldCursor editTextBoldCursor = c48Var.d[i3];
+                editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                c48Var.d[i3].requestFocus();
+            }
+            int i4 = c48Var.P;
+            if (i == i4 - 1 || (i == i4 - 2 && length >= 2)) {
+                code = c48Var.getCode();
+                if (code.length() == c48Var.P) {
+                    c48Var.h(null);
+                }
+            }
         }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

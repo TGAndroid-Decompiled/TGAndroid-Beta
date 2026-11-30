@@ -1,44 +1,162 @@
 package defpackage;
-public final class khe extends imf {
-    private static final khe zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-    private int zzi;
-    private int zzj;
-    private int zzk;
-    private int zzl;
-    private int zzm;
-    private int zzn;
-    private int zzo;
-    private boolean zzp;
-
-    static {
-        ?? imfVar = new imf();
-        zzb = imfVar;
-        imf.e(khe.class, imfVar);
-    }
+public final class khe implements cu7 {
+    public static final khe a = new Object();
+    public static final ub4 b = new ub4("systemInfo", b00.n(irb.r(qtd.class, new isd(1))));
+    public static final ub4 c = new ub4("eventName", b00.n(irb.r(qtd.class, new isd(2))));
+    public static final ub4 d = new ub4("isThickClient", b00.n(irb.r(qtd.class, new isd(37))));
+    public static final ub4 e = new ub4("clientType", b00.n(irb.r(qtd.class, new isd(61))));
+    public static final ub4 f = new ub4("modelDownloadLogEvent", b00.n(irb.r(qtd.class, new isd(3))));
+    public static final ub4 g = new ub4("customModelLoadLogEvent", b00.n(irb.r(qtd.class, new isd(20))));
+    public static final ub4 h = new ub4("customModelInferenceLogEvent", b00.n(irb.r(qtd.class, new isd(4))));
+    public static final ub4 i = new ub4("customModelCreateLogEvent", b00.n(irb.r(qtd.class, new isd(29))));
+    public static final ub4 j = new ub4("onDeviceFaceDetectionLogEvent", b00.n(irb.r(qtd.class, new isd(5))));
+    public static final ub4 k = new ub4("onDeviceFaceLoadLogEvent", b00.n(irb.r(qtd.class, new isd(59))));
+    public static final ub4 l = new ub4("onDeviceTextDetectionLogEvent", b00.n(irb.r(qtd.class, new isd(6))));
+    public static final ub4 m = new ub4("onDeviceTextDetectionLoadLogEvent", b00.n(irb.r(qtd.class, new isd(79))));
+    public static final ub4 n = new ub4("onDeviceBarcodeDetectionLogEvent", b00.n(irb.r(qtd.class, new isd(7))));
+    public static final ub4 o = new ub4("onDeviceBarcodeLoadLogEvent", b00.n(irb.r(qtd.class, new isd(58))));
+    public static final ub4 p = new ub4("onDeviceImageLabelCreateLogEvent", b00.n(irb.r(qtd.class, new isd(48))));
+    public static final ub4 q = new ub4("onDeviceImageLabelLoadLogEvent", b00.n(irb.r(qtd.class, new isd(49))));
+    public static final ub4 r = new ub4("onDeviceImageLabelDetectionLogEvent", b00.n(irb.r(qtd.class, new isd(18))));
+    public static final ub4 s = new ub4("onDeviceObjectCreateLogEvent", b00.n(irb.r(qtd.class, new isd(26))));
+    public static final ub4 t = new ub4("onDeviceObjectLoadLogEvent", b00.n(irb.r(qtd.class, new isd(27))));
+    public static final ub4 u = new ub4("onDeviceObjectInferenceLogEvent", b00.n(irb.r(qtd.class, new isd(28))));
+    public static final ub4 v = new ub4("onDevicePoseDetectionLogEvent", b00.n(irb.r(qtd.class, new isd(44))));
+    public static final ub4 w = new ub4("onDeviceSegmentationLogEvent", b00.n(irb.r(qtd.class, new isd(45))));
+    public static final ub4 x = new ub4("onDeviceSmartReplyLogEvent", b00.n(irb.r(qtd.class, new isd(19))));
+    public static final ub4 y = new ub4("onDeviceLanguageIdentificationLogEvent", b00.n(irb.r(qtd.class, new isd(21))));
+    public static final ub4 z = new ub4("onDeviceTranslationLogEvent", b00.n(irb.r(qtd.class, new isd(22))));
+    public static final ub4 A = new ub4("cloudFaceDetectionLogEvent", b00.n(irb.r(qtd.class, new isd(8))));
+    public static final ub4 B = new ub4("cloudCropHintDetectionLogEvent", b00.n(irb.r(qtd.class, new isd(9))));
+    public static final ub4 C = new ub4("cloudDocumentTextDetectionLogEvent", b00.n(irb.r(qtd.class, new isd(10))));
+    public static final ub4 D = new ub4("cloudImagePropertiesDetectionLogEvent", b00.n(irb.r(qtd.class, new isd(11))));
+    public static final ub4 E = new ub4("cloudImageLabelDetectionLogEvent", b00.n(irb.r(qtd.class, new isd(12))));
+    public static final ub4 F = new ub4("cloudLandmarkDetectionLogEvent", b00.n(irb.r(qtd.class, new isd(13))));
+    public static final ub4 G = new ub4("cloudLogoDetectionLogEvent", b00.n(irb.r(qtd.class, new isd(14))));
+    public static final ub4 H = new ub4("cloudSafeSearchDetectionLogEvent", b00.n(irb.r(qtd.class, new isd(15))));
+    public static final ub4 I = new ub4("cloudTextDetectionLogEvent", b00.n(irb.r(qtd.class, new isd(16))));
+    public static final ub4 J = new ub4("cloudWebSearchDetectionLogEvent", b00.n(irb.r(qtd.class, new isd(17))));
+    public static final ub4 K = new ub4("automlImageLabelingCreateLogEvent", b00.n(irb.r(qtd.class, new isd(23))));
+    public static final ub4 L = new ub4("automlImageLabelingLoadLogEvent", b00.n(irb.r(qtd.class, new isd(24))));
+    public static final ub4 M = new ub4("automlImageLabelingInferenceLogEvent", b00.n(irb.r(qtd.class, new isd(25))));
+    public static final ub4 N = new ub4("isModelDownloadedLogEvent", b00.n(irb.r(qtd.class, new isd(39))));
+    public static final ub4 O = new ub4("deleteModelLogEvent", b00.n(irb.r(qtd.class, new isd(40))));
+    public static final ub4 P = new ub4("aggregatedAutomlImageLabelingInferenceLogEvent", b00.n(irb.r(qtd.class, new isd(30))));
+    public static final ub4 Q = new ub4("aggregatedCustomModelInferenceLogEvent", b00.n(irb.r(qtd.class, new isd(31))));
+    public static final ub4 R = new ub4("aggregatedOnDeviceFaceDetectionLogEvent", b00.n(irb.r(qtd.class, new isd(32))));
+    public static final ub4 S = new ub4("aggregatedOnDeviceBarcodeDetectionLogEvent", b00.n(irb.r(qtd.class, new isd(33))));
+    public static final ub4 T = new ub4("aggregatedOnDeviceImageLabelDetectionLogEvent", b00.n(irb.r(qtd.class, new isd(34))));
+    public static final ub4 U = new ub4("aggregatedOnDeviceObjectInferenceLogEvent", b00.n(irb.r(qtd.class, new isd(35))));
+    public static final ub4 V = new ub4("aggregatedOnDeviceTextDetectionLogEvent", b00.n(irb.r(qtd.class, new isd(36))));
+    public static final ub4 W = new ub4("aggregatedOnDevicePoseDetectionLogEvent", b00.n(irb.r(qtd.class, new isd(46))));
+    public static final ub4 X = new ub4("aggregatedOnDeviceSegmentationLogEvent", b00.n(irb.r(qtd.class, new isd(47))));
+    public static final ub4 Y = new ub4("pipelineAccelerationInferenceEvents", b00.n(irb.r(qtd.class, new isd(69))));
+    public static final ub4 Z = new ub4("remoteConfigLogEvent", b00.n(irb.r(qtd.class, new isd(42))));
+    public static final ub4 a0 = new ub4("inputImageConstructionLogEvent", b00.n(irb.r(qtd.class, new isd(50))));
+    public static final ub4 b0 = new ub4("leakedHandleEvent", b00.n(irb.r(qtd.class, new isd(51))));
+    public static final ub4 c0 = new ub4("cameraSourceLogEvent", b00.n(irb.r(qtd.class, new isd(52))));
+    public static final ub4 d0 = new ub4("imageLabelOptionalModuleLogEvent", b00.n(irb.r(qtd.class, new isd(53))));
+    public static final ub4 e0 = new ub4("languageIdentificationOptionalModuleLogEvent", b00.n(irb.r(qtd.class, new isd(54))));
+    public static final ub4 f0 = new ub4("faceDetectionOptionalModuleLogEvent", b00.n(irb.r(qtd.class, new isd(60))));
+    public static final ub4 g0 = new ub4("nlClassifierOptionalModuleLogEvent", b00.n(irb.r(qtd.class, new isd(55))));
+    public static final ub4 h0 = new ub4("nlClassifierClientLibraryLogEvent", b00.n(irb.r(qtd.class, new isd(56))));
+    public static final ub4 i0 = new ub4("accelerationAllowlistLogEvent", b00.n(irb.r(qtd.class, new isd(57))));
+    public static final ub4 j0 = new ub4("toxicityDetectionCreateEvent", b00.n(irb.r(qtd.class, new isd(62))));
+    public static final ub4 k0 = new ub4("toxicityDetectionLoadEvent", b00.n(irb.r(qtd.class, new isd(63))));
+    public static final ub4 l0 = new ub4("toxicityDetectionInferenceEvent", b00.n(irb.r(qtd.class, new isd(64))));
+    public static final ub4 m0 = new ub4("barcodeDetectionOptionalModuleLogEvent", b00.n(irb.r(qtd.class, new isd(65))));
+    public static final ub4 n0 = new ub4("customImageLabelOptionalModuleLogEvent", b00.n(irb.r(qtd.class, new isd(66))));
+    public static final ub4 o0 = new ub4("codeScannerScanApiEvent", b00.n(irb.r(qtd.class, new isd(67))));
+    public static final ub4 p0 = new ub4("codeScannerOptionalModuleEvent", b00.n(irb.r(qtd.class, new isd(68))));
+    public static final ub4 q0 = new ub4("onDeviceExplicitContentCreateLogEvent", b00.n(irb.r(qtd.class, new isd(70))));
+    public static final ub4 r0 = new ub4("onDeviceExplicitContentLoadLogEvent", b00.n(irb.r(qtd.class, new isd(71))));
+    public static final ub4 s0 = new ub4("onDeviceExplicitContentInferenceLogEvent", b00.n(irb.r(qtd.class, new isd(72))));
+    public static final ub4 t0 = new ub4("aggregatedOnDeviceExplicitContentLogEvent", b00.n(irb.r(qtd.class, new isd(73))));
+    public static final ub4 u0 = new ub4("onDeviceSelfieFaceCreateLogEvent", b00.n(irb.r(qtd.class, new isd(74))));
+    public static final ub4 v0 = new ub4("onDeviceSelfieFaceLoadLogEvent", b00.n(irb.r(qtd.class, new isd(75))));
+    public static final ub4 w0 = new ub4("onDeviceSelfieFaceLogEvent", b00.n(irb.r(qtd.class, new isd(76))));
+    public static final ub4 x0 = new ub4("aggregatedOnDeviceSelfieFaceLogEvent", b00.n(irb.r(qtd.class, new isd(77))));
+    public static final ub4 y0 = new ub4("smartReplyOptionalModuleLogEvent", b00.n(irb.r(qtd.class, new isd(78))));
 
     @Override
-    public final Object h(int i, imf imfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new hmf(zzb);
-                }
-                return new imf();
-            }
-            return new fof(zzb, "\u0001\f\u0000\u0001\u0001\f\f\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007᠌\u0006\b᠌\u0007\tင\b\nင\t\u000bင\n\fဇ\u000b", new Object[]{"zzd", "zze", "zzf", "zzg", w9f.h, "zzh", cdf.h, "zzi", pde.e, "zzj", rlf.f, "zzk", pmf.n, "zzl", zh7.f, "zzm", "zzn", "zzo", "zzp"});
-        }
-        return (byte) 1;
+    public final void a(Object obj, Object obj2) {
+        w2f w2fVar = (w2f) obj;
+        du7 du7Var = (du7) obj2;
+        du7Var.a(b, w2fVar.a);
+        du7Var.a(c, w2fVar.b);
+        du7Var.a(d, null);
+        du7Var.a(e, w2fVar.c);
+        du7Var.a(f, null);
+        du7Var.a(g, null);
+        du7Var.a(h, null);
+        du7Var.a(i, null);
+        du7Var.a(j, null);
+        du7Var.a(k, null);
+        du7Var.a(l, null);
+        du7Var.a(m, null);
+        du7Var.a(n, null);
+        du7Var.a(o, null);
+        du7Var.a(p, null);
+        du7Var.a(q, w2fVar.d);
+        du7Var.a(r, w2fVar.e);
+        du7Var.a(s, null);
+        du7Var.a(t, null);
+        du7Var.a(u, null);
+        du7Var.a(v, null);
+        du7Var.a(w, null);
+        du7Var.a(x, null);
+        du7Var.a(y, null);
+        du7Var.a(z, null);
+        du7Var.a(A, null);
+        du7Var.a(B, null);
+        du7Var.a(C, null);
+        du7Var.a(D, null);
+        du7Var.a(E, null);
+        du7Var.a(F, null);
+        du7Var.a(G, null);
+        du7Var.a(H, null);
+        du7Var.a(I, null);
+        du7Var.a(J, null);
+        du7Var.a(K, null);
+        du7Var.a(L, null);
+        du7Var.a(M, null);
+        du7Var.a(N, null);
+        du7Var.a(O, null);
+        du7Var.a(P, null);
+        du7Var.a(Q, null);
+        du7Var.a(R, null);
+        du7Var.a(S, null);
+        du7Var.a(T, w2fVar.f);
+        du7Var.a(U, null);
+        du7Var.a(V, null);
+        du7Var.a(W, null);
+        du7Var.a(X, null);
+        du7Var.a(Y, null);
+        du7Var.a(Z, null);
+        du7Var.a(a0, null);
+        du7Var.a(b0, null);
+        du7Var.a(c0, null);
+        du7Var.a(d0, null);
+        du7Var.a(e0, null);
+        du7Var.a(f0, null);
+        du7Var.a(g0, null);
+        du7Var.a(h0, null);
+        du7Var.a(i0, null);
+        du7Var.a(j0, null);
+        du7Var.a(k0, null);
+        du7Var.a(l0, null);
+        du7Var.a(m0, null);
+        du7Var.a(n0, null);
+        du7Var.a(o0, null);
+        du7Var.a(p0, null);
+        du7Var.a(q0, null);
+        du7Var.a(r0, null);
+        du7Var.a(s0, null);
+        du7Var.a(t0, null);
+        du7Var.a(u0, null);
+        du7Var.a(v0, null);
+        du7Var.a(w0, null);
+        du7Var.a(x0, null);
+        du7Var.a(y0, null);
     }
 }

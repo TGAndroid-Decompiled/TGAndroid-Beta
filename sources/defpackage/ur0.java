@@ -44,7 +44,7 @@ public final class ur0 implements SensorEventListener {
         wr0 wr0Var = this.d;
         oz ozVar = wr0Var.q;
         if (ozVar != null) {
-            gl.r(ozVar);
+            hl.r(ozVar);
             wr0Var.q = null;
         }
         if (!wr0Var.l && wr0Var.k != null) {
@@ -59,7 +59,7 @@ public final class ur0 implements SensorEventListener {
             if (currentTimeMillis < j) {
                 oz ozVar2 = new oz(this, (byte) 27);
                 wr0Var.q = ozVar2;
-                gl.e3(ozVar2, j - currentTimeMillis);
+                hl.e3(ozVar2, j - currentTimeMillis);
                 return;
             }
             a();

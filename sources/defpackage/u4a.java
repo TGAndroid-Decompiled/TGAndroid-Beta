@@ -1,23 +1,24 @@
 package defpackage;
+public final class u4a implements Runnable {
+    public final byte a;
+    public final v4a b;
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-public final class u4a extends i21 {
-    public int c;
+    public u4a(v4a v4aVar, byte b) {
+        this.a = b;
+        this.b = v4aVar;
+    }
 
     @Override
-    public final void updateColors() {
-        super.updateColors();
-        try {
-            int themedColor = getThemedColor(pqb.yj);
-            de0 de0Var = this.a;
-            if (de0Var != null && themedColor != this.c) {
-                this.c = themedColor;
-                de0Var.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.SRC_IN));
-            }
-            invalidate();
-        } catch (Exception e) {
-            yc4.g(e, true);
+    public final void run() {
+        byte b = this.a;
+        v4a v4aVar = this.b;
+        switch (b) {
+            case 0:
+                v4aVar.dismiss();
+                return;
+            default:
+                v4aVar.b();
+                return;
         }
     }
 }

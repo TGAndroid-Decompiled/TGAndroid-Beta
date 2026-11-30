@@ -3,13 +3,13 @@ package defpackage;
 import android.content.Context;
 import android.view.ViewPropertyAnimator;
 import android.widget.TextView;
-public final class m32 extends o5b {
+public final class m32 extends u6b {
     public final byte L = 1;
     public final Object M;
 
-    public m32(k2c k2cVar, Context context, pl4 pl4Var) {
-        super(context, pl4Var, 0, null);
-        this.M = k2cVar;
+    public m32(r3c r3cVar, Context context, ul4 ul4Var) {
+        super(context, ul4Var, 0, null);
+        this.M = r3cVar;
     }
 
     @Override
@@ -17,19 +17,19 @@ public final class m32 extends o5b {
         switch (this.L) {
             case 2:
                 super.e(z, z2);
-                k2c k2cVar = (k2c) this.M;
-                l0c l0cVar = k2cVar.n;
+                r3c r3cVar = (r3c) this.M;
+                s1c s1cVar = r3cVar.n;
                 float f = 1.0f;
                 if (z2) {
-                    ViewPropertyAnimator animate = ((TextView) l0cVar.d).animate();
+                    ViewPropertyAnimator animate = ((TextView) s1cVar.d).animate();
                     if (z) {
                         f = 0.0f;
                     }
                     animate.alpha(f).start();
                     return;
                 }
-                ((TextView) l0cVar.d).animate().cancel();
-                TextView textView = (TextView) k2cVar.n.d;
+                ((TextView) s1cVar.d).animate().cancel();
+                TextView textView = (TextView) r3cVar.n.d;
                 if (z) {
                     f = 0.0f;
                 }
@@ -55,8 +55,8 @@ public final class m32 extends o5b {
     public final void onMeasure(int i, int i2) {
         switch (this.L) {
             case 1:
-                k6a k6aVar = ((g6a) this.M).d;
-                super.onMeasure(i, km8.f(k6aVar.e, k6aVar.n - k6aVar.r.getPaddingTop(), 1073741824));
+                r7a r7aVar = ((n7a) this.M).d;
+                super.onMeasure(i, tn8.f(r7aVar.e, r7aVar.n - r7aVar.r.getPaddingTop(), 1073741824));
                 return;
             default:
                 super.onMeasure(i, i2);
@@ -76,13 +76,13 @@ public final class m32 extends o5b {
         }
     }
 
-    public m32(int i, g63 g63Var, g6a g6aVar, Context context) {
-        super(context, null, i, g63Var);
-        this.M = g6aVar;
+    public m32(int i, j63 j63Var, n7a n7aVar, Context context) {
+        super(context, null, i, j63Var);
+        this.M = n7aVar;
     }
 
-    public m32(z32 z32Var, Context context, pl4 pl4Var, kqb kqbVar) {
-        super(context, pl4Var, 1, kqbVar);
+    public m32(z32 z32Var, Context context, ul4 ul4Var, trb trbVar) {
+        super(context, ul4Var, 1, trbVar);
         this.M = z32Var;
     }
 }

@@ -1,81 +1,60 @@
 package defpackage;
 
-import android.os.Parcelable;
-public final class jcd implements Parcelable.Creator {
-    public final byte a;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class jcd implements Handler.Callback {
+    public final du8 a;
+    public final qc9 n;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public volatile boolean e = false;
+    public final AtomicInteger f = new AtomicInteger(0);
+    public boolean h = false;
+    public final Object r = new Object();
 
-    public jcd(byte b) {
-        this.a = b;
+    public jcd(Looper looper, du8 du8Var) {
+        this.a = du8Var;
+        this.n = new qc9(looper, this);
     }
 
-    @Override
-    public final java.lang.Object createFromParcel(android.os.Parcel r48) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jcd.createFromParcel(android.os.Parcel):java.lang.Object");
-    }
-
-    @Override
-    public final Object[] newArray(int i) {
-        switch (this.a) {
-            case 0:
-                return new ne0[i];
-            case 1:
-                return new ek2[i];
-            case 2:
-                return new ft2[i];
-            case 3:
-                return new te6[i];
-            case 4:
-                return new s38[i];
-            case 5:
-                return new kq7[i];
-            case 6:
-                return new opf[i];
-            case 7:
-                return new jpf[i];
-            case 8:
-                return new ue6[i];
-            case 9:
-                return new t38[i];
-            case 10:
-                return new cdd[i];
-            case 11:
-                return new ddd[i];
-            case 12:
-                return new ldd[i];
-            case 13:
-                return new a58[i];
-            case 14:
-                return new pdd[i];
-            case 15:
-                return new b58[i];
-            case 16:
-                return new e25[i];
-            case 17:
-                return new lp9[i];
-            case 18:
-                return new ied[i];
-            case 19:
-                return new ted[i];
-            case 20:
-                return new bfd[i];
-            case 21:
-                return new mfd[i];
-            case 22:
-                return new qma[i];
-            case 23:
-                return new c09[i];
-            case 24:
-                return new a09[i];
-            case 25:
-                return new d5c[i];
-            case 26:
-                return new fgd[i];
-            case 27:
-                return new d09[i];
-            case 28:
-                return new e09[i];
-            default:
-                return new f09[i];
+    public final void a(c25 c25Var) {
+        r0f.h(c25Var);
+        synchronized (this.r) {
+            ArrayList arrayList = this.d;
+            if (arrayList.contains(c25Var)) {
+                String valueOf = String.valueOf(c25Var);
+                StringBuilder sb = new StringBuilder(valueOf.length() + 67);
+                sb.append("registerConnectionFailedListener(): listener ");
+                sb.append(valueOf);
+                sb.append(" is already registered");
+                Log.w("GmsClientEvents", sb.toString());
+            } else {
+                arrayList.add(c25Var);
+            }
         }
+    }
+
+    @Override
+    public final boolean handleMessage(Message message) {
+        int i = message.what;
+        if (i == 1) {
+            b25 b25Var = (b25) message.obj;
+            synchronized (this.r) {
+                if (this.e && this.a.l() && this.b.contains(b25Var)) {
+                    b25Var.onConnected(null);
+                }
+            }
+            return true;
+        }
+        StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 34);
+        sb.append("Don't know how to handle message: ");
+        sb.append(i);
+        Log.wtf("GmsClientEvents", sb.toString(), new Exception());
+        return false;
     }
 }

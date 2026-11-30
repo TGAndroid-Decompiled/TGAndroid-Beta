@@ -14,8 +14,8 @@ public final class pz1 extends jc0 {
     public final void invalidate() {
         switch (this.e) {
             case 1:
-                if (rj5.c) {
-                    rj5.b.add(this);
+                if (vk5.c) {
+                    vk5.b.add(this);
                     return;
                 } else {
                     super.invalidate();
@@ -38,7 +38,7 @@ public final class pz1 extends jc0 {
                 } else {
                     h = dp1.h(i3, 1, 20, 24);
                 }
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(gl.M(h), 1073741824), i2);
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(hl.M(h), 1073741824), i2);
                 return;
             default:
                 super.onMeasure(i, i2);
@@ -50,8 +50,8 @@ public final class pz1 extends jc0 {
     public final void invalidate(int i, int i2, int i3, int i4) {
         switch (this.e) {
             case 1:
-                if (rj5.c) {
-                    rj5.b.add(this);
+                if (vk5.c) {
+                    vk5.b.add(this);
                     return;
                 } else {
                     super.invalidate(i, i2, i3, i4);

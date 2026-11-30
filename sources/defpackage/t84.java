@@ -1,102 +1,15 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Color;
-import android.util.Log;
-import android.util.SparseArray;
-import java.nio.ByteBuffer;
-import java.util.HashSet;
-public final class t84 extends n23 {
-    public final th2 b;
-    public final zid c;
-    public final Object d;
-    public boolean e;
+import java.util.Arrays;
+import java.util.List;
+public final class t84 {
+    public final int a;
+    public final List b;
+    public final List c;
 
-    public t84(zid zidVar) {
-        super((byte) 2);
-        this.b = new th2((byte) 3);
-        this.d = new Object();
-        this.e = true;
-        this.c = zidVar;
-    }
-
-    @Override
-    public final void d() {
-        super.d();
-        synchronized (this.d) {
-            if (!this.e) {
-                return;
-            }
-            this.c.l();
-            this.e = false;
-        }
-    }
-
-    public final void finalize() {
-        try {
-            synchronized (this.d) {
-                if (this.e) {
-                    Log.w("FaceDetector", "FaceDetector was not released with FaceDetector.release()");
-                    d();
-                }
-            }
-        } finally {
-            super.finalize();
-        }
-    }
-
-    public final SparseArray h(zm3 zm3Var) {
-        ByteBuffer v;
-        r84[] n;
-        Bitmap bitmap = (Bitmap) zm3Var.d;
-        if (bitmap != null) {
-            int width = bitmap.getWidth();
-            int height = bitmap.getHeight();
-            int i = width * height;
-            v = ByteBuffer.allocateDirect(((((height + 1) / 2) * ((width + 1) / 2)) << 1) + i);
-            int i2 = i;
-            for (int i3 = 0; i3 < i; i3++) {
-                int i4 = i3 % width;
-                int i5 = i3 / width;
-                int pixel = bitmap.getPixel(i4, i5);
-                float red = Color.red(pixel);
-                float green = Color.green(pixel);
-                float blue = Color.blue(pixel);
-                v.put(i3, (byte) ((0.114f * blue) + (0.587f * green) + (0.299f * red)));
-                if (i5 % 2 == 0 && i4 % 2 == 0) {
-                    float i6 = ks2.i(blue, 0.5f, ((-0.331f) * green) + ((-0.169f) * red), 128.0f);
-                    float i7 = ks2.i(blue, -0.081f, (green * (-0.419f)) + (red * 0.5f), 128.0f);
-                    int i8 = i2 + 1;
-                    v.put(i2, (byte) i6);
-                    i2 += 2;
-                    v.put(i8, (byte) i7);
-                }
-            }
-        } else {
-            v = zm3Var.v();
-        }
-        synchronized (this.d) {
-            if (this.e) {
-                zid zidVar = this.c;
-                vye.h(v);
-                n = zidVar.n(v, ikf.b(zm3Var));
-            } else {
-                throw new IllegalStateException("Cannot use detector after release()");
-            }
-        }
-        HashSet hashSet = new HashSet();
-        SparseArray sparseArray = new SparseArray(n.length);
-        int i9 = 0;
-        for (r84 r84Var : n) {
-            int i10 = r84Var.a;
-            i9 = Math.max(i9, i10);
-            if (hashSet.contains(Integer.valueOf(i10))) {
-                i10 = i9 + 1;
-                i9 = i10;
-            }
-            hashSet.add(Integer.valueOf(i10));
-            sparseArray.append(this.b.Y(i10), r84Var);
-        }
-        return sparseArray;
+    public t84(int i, g16[] g16VarArr, jnf[] jnfVarArr) {
+        this.a = i;
+        this.b = Arrays.asList(g16VarArr);
+        this.c = Arrays.asList(jnfVarArr);
     }
 }

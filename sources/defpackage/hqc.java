@@ -1,104 +1,137 @@
 package defpackage;
 
-import org.telegram.ui.Dictation.DictationAsr;
-public final class hqc implements gfc {
-    public final byte a;
-    public final mqc b;
-    public final String[] c;
+import android.animation.ValueAnimator;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class hqc extends FrameLayout {
+    public TextView[] a;
+    public TextView b;
+    public FrameLayout c;
+    public lqc d;
+    public CharSequence e;
+    public boolean f;
+    public ValueAnimator h;
+    public boolean n;
 
-    public hqc(mqc mqcVar, String[] strArr, byte b) {
-        this.a = b;
-        this.b = mqcVar;
-        this.c = strArr;
+    public final void a(View view, View view2, Runnable runnable) {
+        view.setVisibility(0);
+        view2.setVisibility(0);
+        view2.setTranslationY(hl.M(15.0f));
+        view2.setAlpha(0.0f);
+        this.f = true;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.h = ofFloat;
+        ofFloat.addUpdateListener(new fqc(view2, view, (byte) 0));
+        this.h.addListener(new eb2((Object) this, (Object) view, (Object) view2, (Object) runnable, (byte) 5));
+        this.h.setDuration(250L).setInterpolator(v43.f);
+        this.h.start();
     }
 
-    @Override
-    public final void a(Object obj) {
-        mo3 mo3Var;
-        boolean z;
-        mo3 mo3Var2;
-        pqc pqcVar;
-        byte b = this.a;
-        boolean z2 = true;
-        String[] strArr = this.c;
-        mqc mqcVar = this.b;
-        Integer num = (Integer) obj;
-        switch (b) {
-            case 0:
-                if (num.intValue() == 0) {
-                    DictationAsr.c0(true);
-                    return;
-                }
-                String str = strArr[num.intValue() - 1];
-                xm3 N = DictationAsr.N(str);
-                if (N == null || DictationAsr.z(N)) {
-                    z2 = false;
-                }
-                DictationAsr.b0(str);
-                DictationAsr.t(N);
-                if (z2 && mqcVar.c == 2 && mqcVar.Y == null && mqcVar.g0 == null) {
-                    mqcVar.N.clear();
-                    mqcVar.q();
-                }
-                String L = ln3.L(str);
-                mqcVar.n0 = L;
-                eqc eqcVar = mqcVar.L;
-                if (eqcVar != null) {
-                    eqcVar.setLanguage(L);
-                }
-                if (mqcVar.c == 2 && (mo3Var = mqcVar.f) != null) {
-                    mo3Var.j(str);
-                }
-                mqcVar.v();
-                return;
-            default:
-                mqcVar.getClass();
-                if (num.intValue() == 0) {
-                    DictationAsr.c0(true);
-                    return;
-                }
-                String str2 = strArr[num.intValue() - 1];
-                xm3 N2 = DictationAsr.N(str2);
-                if (N2 != null && !DictationAsr.z(N2)) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                DictationAsr.b0(str2);
-                DictationAsr.t(N2);
-                if (z && mqcVar.c == 2 && (pqcVar = mqcVar.h) != null) {
-                    mqcVar.n = "";
-                    if (pqcVar.Q1) {
-                        pqcVar.y1 = null;
-                    }
-                    pqcVar.l0 = "";
-                    pqcVar.z1 = -1;
-                    pqcVar.m0 = null;
-                    pqcVar.p0.clear();
-                    pqcVar.V0 = true;
-                    pqcVar.E0 = 0.0f;
-                    pqcVar.D0 = 0.0f;
-                    pqcVar.F0 = 0.0f;
-                    pqcVar.G0 = 0.0f;
-                    pqcVar.I0 = -1.0f;
-                    pqcVar.H0 = -1.0f;
-                    pqcVar.K0 = -1.0f;
-                    pqcVar.M0 = false;
-                    pqcVar.T0 = 0L;
-                    pqcVar.U0 = 0.0f;
-                    pqcVar.B0 = true;
-                    pqcVar.a1 = true;
-                    pqcVar.invalidate();
-                }
-                pqc pqcVar2 = mqcVar.h;
-                if (pqcVar2 != null) {
-                    pqcVar2.setLanguage(ln3.L(str2));
-                }
-                if (mqcVar.c == 2 && (mo3Var2 = mqcVar.f) != null) {
-                    mo3Var2.j(str2);
-                }
-                mqcVar.v();
-                return;
+    public final void b(String str, boolean z, boolean z2) {
+        View view = this.d;
+        View[] viewArr = this.a;
+        if (z) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
+            SpannableString spannableString = new SpannableString(".");
+            spannableString.setSpan(new snc(viewArr), 0, 1, 33);
+            spannableStringBuilder.append((CharSequence) spannableString);
+            str = spannableStringBuilder;
         }
+        if (TextUtils.isEmpty(viewArr[0].getText())) {
+            z2 = false;
+        }
+        if (!z2) {
+            ValueAnimator valueAnimator = this.h;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            this.f = false;
+            viewArr[0].setText(str);
+            viewArr[0].setVisibility(0);
+            viewArr[1].setVisibility(8);
+            view.setVisibility(8);
+        } else if (this.f) {
+            this.e = str;
+        } else if (this.n) {
+            viewArr[0].setText(str);
+            a(view, viewArr[0], null);
+        } else if (!viewArr[0].getText().equals(str)) {
+            viewArr[1].setText(str);
+            a(viewArr[0], viewArr[1], new zoc(this, (byte) 5));
+        }
+    }
+
+    public final void c(boolean z) {
+        FrameLayout frameLayout = this.c;
+        if (z) {
+            if (frameLayout.getVisibility() != 0) {
+                frameLayout.setVisibility(0);
+                frameLayout.setAlpha(0.0f);
+                frameLayout.setScaleY(0.6f);
+                frameLayout.setScaleX(0.6f);
+                frameLayout.animate().setListener(null).cancel();
+                tn8.t(frameLayout.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f), v43.k, 300L);
+            }
+        } else if (frameLayout.getVisibility() == 8) {
+        } else {
+            frameLayout.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setInterpolator(v43.f).setListener(new gqc(this, (byte) 1)).setDuration(300L).start();
+        }
+    }
+
+    public final void d(boolean z, boolean z2) {
+        TextView textView = this.b;
+        int i = 0;
+        if (!z2) {
+            textView.animate().setListener(null).cancel();
+            if (!z) {
+                i = 8;
+            }
+            textView.setVisibility(i);
+        } else if (z) {
+            if (textView.getVisibility() != 0) {
+                textView.setVisibility(0);
+                textView.setAlpha(0.0f);
+            }
+            textView.animate().setListener(null).cancel();
+            textView.animate().alpha(1.0f).setDuration(150L).start();
+        } else {
+            textView.animate().alpha(0.0f).setListener(new gqc(this, (byte) 0)).setDuration(150L).start();
+        }
+    }
+
+    public final void e(boolean z) {
+        lqc lqcVar = this.d;
+        View[] viewArr = this.a;
+        if (TextUtils.isEmpty(viewArr[0].getText())) {
+            z = false;
+        }
+        if (this.n) {
+            return;
+        }
+        lqcVar.a();
+        if (!z) {
+            ValueAnimator valueAnimator = this.h;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            this.n = true;
+            this.f = false;
+            viewArr[0].setVisibility(8);
+            viewArr[1].setVisibility(8);
+            lqcVar.setVisibility(0);
+        } else if (this.f) {
+            this.e = "timer";
+        } else {
+            this.n = true;
+            a(viewArr[0], lqcVar, null);
+        }
+    }
+
+    public void setSignalBarCount(int i) {
+        this.d.setSignalBarCount(i);
     }
 }

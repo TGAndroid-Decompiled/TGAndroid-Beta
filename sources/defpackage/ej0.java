@@ -8,7 +8,7 @@ import android.os.Bundle;
 import android.util.Log;
 import java.util.ArrayList;
 import java.util.List;
-public final class ej0 implements f7d {
+public final class ej0 {
     public final Context a;
 
     public ej0(Context context, byte b) {
@@ -17,23 +17,20 @@ public final class ej0 implements f7d {
                 context.getClass();
                 this.a = context;
                 return;
-            case 2:
-                this.a = context;
-                return;
             default:
                 this.a = context.getApplicationContext();
                 return;
         }
     }
 
-    public static t23 b(ej0 ej0Var, Object obj) {
+    public static v23 a(ej0 ej0Var, Object obj) {
         if (obj.equals("androidx.credentials.TYPE_CLEAR_RESTORE_CREDENTIAL")) {
-            return ej0Var.c();
+            return ej0Var.b();
         }
-        if (obj instanceof xv4) {
-            for (s23 s23Var : ((xv4) obj).a) {
-                if (s23Var instanceof zv4) {
-                    return ej0Var.c();
+        if (obj instanceof sw4) {
+            for (u23 u23Var : ((sw4) obj).a) {
+                if (u23Var instanceof uw4) {
+                    return ej0Var.b();
                 }
             }
         }
@@ -41,31 +38,26 @@ public final class ej0 implements f7d {
         context.getClass();
         if (!context.getPackageManager().hasSystemFeature("android.software.leanback") && !context.getPackageManager().hasSystemFeature("android.hardware.type.automotive")) {
             int i = Build.VERSION.SDK_INT;
-            h33 h33Var = null;
+            j33 j33Var = null;
             if (i >= 34) {
-                h33 h33Var2 = new h33(context);
-                if (h33Var2.isAvailableOnDevice()) {
-                    h33Var = h33Var2;
+                j33 j33Var2 = new j33(context);
+                if (j33Var2.isAvailableOnDevice()) {
+                    j33Var = j33Var2;
                 }
-                if (h33Var == null) {
-                    return ej0Var.c();
+                if (j33Var == null) {
+                    return ej0Var.b();
                 }
-                return h33Var;
+                return j33Var;
             } else if (i > 33) {
                 return null;
             } else {
-                return ej0Var.c();
+                return ej0Var.b();
             }
         }
-        return ej0Var.c();
+        return ej0Var.b();
     }
 
-    @Override
-    public final Object a() {
-        return this.a;
-    }
-
-    public final t23 c() {
+    public final v23 b() {
         String string;
         Context context = this.a;
         PackageInfo packageInfo = context.getPackageManager().getPackageInfo(context.getPackageName(), 132);
@@ -79,27 +71,27 @@ public final class ej0 implements f7d {
                 }
             }
         }
-        List<String> k = bm2.k(arrayList);
+        List<String> k = cm2.k(arrayList);
         if (k.isEmpty()) {
             return null;
         }
-        t23 t23Var = null;
+        v23 v23Var = null;
         for (String str : k) {
             try {
                 Object newInstance = Class.forName(str).getConstructor(Context.class).newInstance(context);
                 newInstance.getClass();
-                t23 t23Var2 = (t23) newInstance;
-                if (!t23Var2.isAvailableOnDevice()) {
+                v23 v23Var2 = (v23) newInstance;
+                if (!v23Var2.isAvailableOnDevice()) {
                     continue;
-                } else if (t23Var != null) {
+                } else if (v23Var != null) {
                     Log.i("CredProviderFactory", "Only one active OEM CredentialProvider allowed");
                     return null;
                 } else {
-                    t23Var = t23Var2;
+                    v23Var = v23Var2;
                 }
             } catch (Throwable unused) {
             }
         }
-        return t23Var;
+        return v23Var;
     }
 }

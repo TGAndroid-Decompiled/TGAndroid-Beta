@@ -1,19 +1,17 @@
 package defpackage;
-public final class hgf extends imf {
+public final class hgf extends aof {
     private static final hgf zzb;
     private int zzd;
     private int zze;
-    private int zzf;
-    private int zzg;
 
     static {
-        ?? imfVar = new imf();
-        zzb = imfVar;
-        imf.e(hgf.class, imfVar);
+        ?? aofVar = new aof();
+        zzb = aofVar;
+        aof.e(hgf.class, aofVar);
     }
 
     @Override
-    public final Object h(int i, imf imfVar) {
+    public final Object h(int i, aof aofVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -24,11 +22,11 @@ public final class hgf extends imf {
                         }
                         return zzb;
                     }
-                    return new hmf(zzb);
+                    return new znf(zzb);
                 }
-                return new imf();
+                return new aof();
             }
-            return new fof(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002", new Object[]{"zzd", "zze", "zzf", "zzg"});
+            return new xpf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", obf.s});
         }
         return (byte) 1;
     }

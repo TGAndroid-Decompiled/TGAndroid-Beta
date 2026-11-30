@@ -1,50 +1,27 @@
 package defpackage;
-
-import java.nio.ByteBuffer;
-public final class tvb extends ef0 {
-    public final byte i;
-
-    public tvb(byte b) {
-        this.i = b;
-    }
-
-    public static void m(int i, ByteBuffer byteBuffer) {
-        int floatToIntBits;
-        float f = (float) (i * 4.656612875245797E-10d);
-        if (Float.isNaN(f)) {
-            floatToIntBits = 0;
-        } else {
-            floatToIntBits = Float.floatToIntBits(f);
-        }
-        byteBuffer.putInt(floatToIntBits);
+public final class tvb extends xvb {
+    @Override
+    public final int b(Object obj) {
+        return -1;
     }
 
     @Override
-    public final void d(java.nio.ByteBuffer r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tvb.d(java.nio.ByteBuffer):void");
+    public final uvb f(int i, uvb uvbVar, boolean z) {
+        throw new IndexOutOfBoundsException();
     }
 
     @Override
-    public final l20 h(l20 l20Var) {
-        switch (this.i) {
-            case 0:
-                int i = l20Var.c;
-                if (xec.N(i)) {
-                    if (i != 4) {
-                        return new l20(l20Var.a, l20Var.b, 4);
-                    }
-                    return l20.e;
-                }
-                throw new o20(l20Var);
-            default:
-                int i2 = l20Var.c;
-                if (xec.N(i2)) {
-                    if (i2 != 2) {
-                        return new l20(l20Var.a, l20Var.b, 2);
-                    }
-                    return l20.e;
-                }
-                throw new o20(l20Var);
-        }
+    public final int h() {
+        return 0;
+    }
+
+    @Override
+    public final Object l(int i) {
+        throw new IndexOutOfBoundsException();
+    }
+
+    @Override
+    public final int o() {
+        return 0;
     }
 }

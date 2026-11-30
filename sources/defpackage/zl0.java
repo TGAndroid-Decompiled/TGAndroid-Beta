@@ -1,62 +1,62 @@
 package defpackage;
 
 import java.util.List;
-public final class zl0 implements n84 {
+public final class zl0 implements p84 {
     public final byte a;
-    public final xoa b;
+    public final eqa b;
 
     public zl0(byte b) {
         this.a = b;
         switch (b) {
             case 1:
-                this.b = new xoa(35152, 2, "image/png");
+                this.b = new eqa(35152, 2, "image/png");
                 return;
             default:
-                this.b = new xoa(16973, 2, "image/bmp");
+                this.b = new eqa(16973, 2, "image/bmp");
                 return;
         }
     }
 
     @Override
-    public final n84 a() {
+    public final p84 a() {
         byte b = this.a;
         return this;
     }
 
     @Override
-    public final int b(o84 o84Var, w11 w11Var) {
+    public final int b(q84 q84Var, w11 w11Var) {
         byte b = this.a;
-        xoa xoaVar = this.b;
+        eqa eqaVar = this.b;
         switch (b) {
             case 0:
-                return xoaVar.b(o84Var, w11Var);
+                return eqaVar.b(q84Var, w11Var);
             default:
-                return xoaVar.b(o84Var, w11Var);
+                return eqaVar.b(q84Var, w11Var);
         }
     }
 
     @Override
-    public final boolean c(o84 o84Var) {
+    public final boolean c(q84 q84Var) {
         byte b = this.a;
-        xoa xoaVar = this.b;
+        eqa eqaVar = this.b;
         switch (b) {
             case 0:
-                return xoaVar.c(o84Var);
+                return eqaVar.c(q84Var);
             default:
-                return xoaVar.c(o84Var);
+                return eqaVar.c(q84Var);
         }
     }
 
     @Override
     public final void d(long j, long j2) {
         byte b = this.a;
-        xoa xoaVar = this.b;
+        eqa eqaVar = this.b;
         switch (b) {
             case 0:
-                xoaVar.d(j, j2);
+                eqaVar.d(j, j2);
                 return;
             default:
-                xoaVar.d(j, j2);
+                eqaVar.d(j, j2);
                 return;
         }
     }
@@ -64,20 +64,20 @@ public final class zl0 implements n84 {
     @Override
     public final List e() {
         byte b = this.a;
-        mp5 mp5Var = op5.b;
-        return rb9.e;
+        qq5 qq5Var = sq5.b;
+        return yc9.e;
     }
 
     @Override
-    public final void f(p84 p84Var) {
+    public final void f(r84 r84Var) {
         byte b = this.a;
-        xoa xoaVar = this.b;
+        eqa eqaVar = this.b;
         switch (b) {
             case 0:
-                xoaVar.f(p84Var);
+                eqaVar.f(r84Var);
                 return;
             default:
-                xoaVar.f(p84Var);
+                eqaVar.f(r84Var);
                 return;
         }
     }

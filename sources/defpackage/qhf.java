@@ -1,26 +1,22 @@
 package defpackage;
-public final class qhf extends imf {
+public final class qhf extends aof {
     private static final qhf zzb;
     private int zzd;
-    private String zze = "";
-    private qmf zzf;
-    private qmf zzg;
+    private int zze;
+    private int zzf;
+    private boolean zzg;
     private boolean zzh;
+    private int zzi;
+    private int zzj;
 
     static {
-        qhf qhfVar = new qhf();
-        zzb = qhfVar;
-        imf.e(qhf.class, qhfVar);
-    }
-
-    public qhf() {
-        eof eofVar = eof.d;
-        this.zzf = eofVar;
-        this.zzg = eofVar;
+        ?? aofVar = new aof();
+        zzb = aofVar;
+        aof.e(qhf.class, aofVar);
     }
 
     @Override
-    public final Object h(int i, imf imfVar) {
+    public final Object h(int i, aof aofVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -31,11 +27,11 @@ public final class qhf extends imf {
                         }
                         return zzb;
                     }
-                    return new hmf(zzb);
+                    return new znf(zzb);
                 }
-                return new qhf();
+                return new aof();
             }
-            return new fof(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001ဈ\u0000\u0002\u001b\u0003\u001b\u0004ဇ\u0001", new Object[]{"zzd", "zze", "zzf", sef.class, "zzg", vdf.class, "zzh"});
+            return new xpf(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003ဇ\u0002\u0004ဇ\u0003\u0005᠌\u0004\u0006ဆ\u0005", new Object[]{"zzd", "zze", "zzf", jfe.r, "zzg", "zzh", "zzi", uef.r, "zzj"});
         }
         return (byte) 1;
     }

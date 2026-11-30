@@ -1,83 +1,207 @@
 package defpackage;
 
-import java.util.Map;
-import java.util.function.ToIntFunction;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
-public final class mm implements ToIntFunction {
-    public final byte a;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.animation.Interpolator;
+public final class mm {
+    public View a;
+    public final Runnable b;
+    public float c;
+    public float d;
+    public boolean e;
+    public short f;
+    public long g;
+    public Interpolator h;
+    public boolean i;
+    public long j;
+    public float k;
 
-    public mm(byte b) {
-        this.a = b;
+    public mm(float f, View view, long j, long j2, Interpolator interpolator) {
+        this.f = (short) 0;
+        this.g = 200L;
+        v43 v43Var = v43.f;
+        this.a = view;
+        this.d = f;
+        this.c = f;
+        this.f = (int) j;
+        this.g = j2;
+        this.h = interpolator;
+        this.e = false;
     }
 
-    @Override
-    public final int applyAsInt(Object obj) {
-        switch (this.a) {
-            case 0:
-                return ((nm) obj).d;
-            case 1:
-                return ((nm) obj).e;
-            case 2:
-                return ((dk0) obj).a;
-            case 3:
-                return ((y57) obj).e1();
-            case 4:
-                return -((TLRPC.TL_forumTopic) obj).top_message;
-            case 5:
-                return ((hw4) obj).e.bid_date;
-            case 6:
-                return ((String) ((Map.Entry) obj).getKey()).hashCode();
-            case 7:
-                ij5 ij5Var = (ij5) obj;
-                return ij5Var.d - ij5Var.b;
-            case 8:
-                return Integer.parseInt((String) obj);
-            case 9:
-                return ((TLRPC.Message) obj).id;
-            case 10:
-                return ((TLRPC.Message) obj).id;
-            case 11:
-                TLRPC.MessagePeerReaction messagePeerReaction = (TLRPC.MessagePeerReaction) obj;
-                int i = messagePeerReaction.date;
-                if (i <= 0 || messagePeerReaction.reaction != null) {
-                    return Integer.MIN_VALUE;
-                }
-                return -i;
-            case 12:
-                TLRPC.MessagePeerReaction messagePeerReaction2 = (TLRPC.MessagePeerReaction) obj;
-                int i2 = messagePeerReaction2.date;
-                if (i2 <= 0 || messagePeerReaction2.reaction != null) {
-                    return Integer.MIN_VALUE;
-                }
-                return -i2;
-            case 13:
-                return -((TL_stories.StoryView) obj).date;
-            case 14:
-                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
-            case 15:
-                if (!((TL_stars.StarGift) obj).birthday) {
-                    return 0;
-                }
-                return -1;
-            case 16:
-                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
-            case 17:
-                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
-            case 18:
-                if (!((TL_stars.StarGift) obj).birthday) {
-                    return 0;
-                }
-                return -1;
-            case 19:
-                return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
-            case 20:
-                return ((TL_stories.StoryItem) obj).date;
-            case 21:
-                return -((TL_stories.StoryItem) b00.g(1, ((TL_stories.PeerStories) obj).stories)).date;
-            default:
-                return ((Integer) ((Object[]) obj)[1]).intValue();
+    public final void a(boolean z) {
+        float f;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
         }
+        e(true, f);
+    }
+
+    public final float b() {
+        if (!this.i) {
+            return 0.0f;
+        }
+        return xxe.a(((float) ((SystemClock.elapsedRealtime() - this.j) - this.f)) / ((float) this.g), 0.0f, 1.0f);
+    }
+
+    public final float c() {
+        if (this.i) {
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            float a = xxe.a(((float) ((elapsedRealtime - this.j) - this.f)) / ((float) this.g), 0.0f, 1.0f);
+            if (elapsedRealtime - this.j >= this.f) {
+                Interpolator interpolator = this.h;
+                float f = this.k;
+                float f2 = this.d;
+                if (interpolator == null) {
+                    this.c = hl.S1(f, f2, a);
+                } else {
+                    this.c = hl.S1(f, f2, interpolator.getInterpolation(a));
+                }
+            }
+            if (a >= 1.0f) {
+                this.i = false;
+            } else {
+                View view = this.a;
+                if (view != null) {
+                    view.invalidate();
+                }
+                Runnable runnable = this.b;
+                if (runnable != null) {
+                    runnable.run();
+                }
+            }
+        }
+        return this.c;
+    }
+
+    public final float d(boolean z) {
+        float f;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        return e(false, f);
+    }
+
+    public final float e(boolean z, float f) {
+        if (!z && this.g > 0 && !this.e) {
+            if (Math.abs(this.d - f) > 1.0E-4f) {
+                this.i = true;
+                this.d = f;
+                this.k = this.c;
+                this.j = SystemClock.elapsedRealtime();
+            }
+        } else {
+            this.d = f;
+            this.c = f;
+            this.i = false;
+            this.e = false;
+        }
+        return c();
+    }
+
+    public final float f(boolean z, boolean z2) {
+        float f;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        return e(z2, f);
+    }
+
+    public mm(long j, long j2, v43 v43Var) {
+        this.f = (short) 0;
+        this.g = 200L;
+        v43 v43Var2 = v43.f;
+        this.a = null;
+        this.f = (int) j;
+        this.g = j2;
+        this.h = v43Var;
+        this.e = true;
+    }
+
+    public mm(View view) {
+        this.f = (short) 0;
+        this.g = 200L;
+        this.h = v43.f;
+        this.a = view;
+        this.e = true;
+    }
+
+    public mm(long j, View view, Interpolator interpolator) {
+        this.f = (short) 0;
+        this.g = 200L;
+        v43 v43Var = v43.f;
+        this.a = view;
+        this.g = j;
+        this.h = interpolator;
+        this.e = true;
+    }
+
+    public mm(View view, long j, long j2, Interpolator interpolator) {
+        this.f = (short) 0;
+        this.g = 200L;
+        v43 v43Var = v43.f;
+        this.a = view;
+        this.f = (int) j;
+        this.g = j2;
+        this.h = interpolator;
+        this.e = true;
+    }
+
+    public mm(Runnable runnable) {
+        this.f = (short) 0;
+        this.g = 200L;
+        this.h = v43.f;
+        this.b = runnable;
+        this.e = true;
+    }
+
+    public mm(Runnable runnable, long j, v43 v43Var) {
+        this.f = (short) 0;
+        this.g = 200L;
+        v43 v43Var2 = v43.f;
+        this.b = runnable;
+        this.g = j;
+        this.h = v43Var;
+        this.e = true;
+    }
+
+    public mm(Runnable runnable, long j, v43 v43Var, int i) {
+        this.f = (short) 0;
+        this.g = 200L;
+        v43 v43Var2 = v43.f;
+        this.b = runnable;
+        this.f = (short) 0;
+        this.g = j;
+        this.h = v43Var;
+        this.e = true;
+    }
+
+    public mm(long j, Interpolator interpolator) {
+        this.f = (short) 0;
+        this.g = 200L;
+        v43 v43Var = v43.f;
+        this.a = null;
+        this.g = j;
+        this.h = interpolator;
+        this.e = true;
+    }
+
+    public mm(float f, Runnable runnable, long j, long j2, v43 v43Var) {
+        this.f = (short) 0;
+        this.g = 200L;
+        v43 v43Var2 = v43.f;
+        this.b = runnable;
+        this.d = f;
+        this.c = f;
+        this.f = (int) j;
+        this.g = j2;
+        this.h = v43Var;
+        this.e = false;
     }
 }

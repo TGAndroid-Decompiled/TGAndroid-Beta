@@ -1,53 +1,30 @@
 package defpackage;
-public final class bya implements zec {
-    public final byte a = 0;
-    public final boolean[] b;
-    public final zec c;
-    public final gfc d;
 
-    public bya(gfc gfcVar, boolean[] zArr, zec zecVar) {
-        this.d = gfcVar;
-        this.b = zArr;
-        this.c = zecVar;
-    }
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.Shader;
+import org.telegram.tgnet.tl.TL_stars;
+public final class bya extends zxa {
+    public final Paint c;
+    public final Matrix d;
+    public final RadialGradient e;
+    public final int f;
+    public final int g;
+    public final int h;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        String str = "failed";
-        gfc gfcVar = this.d;
-        zec zecVar = this.c;
-        boolean[] zArr = this.b;
-        Long l = (Long) obj;
-        Boolean bool = (Boolean) obj2;
-        switch (b) {
-            case 0:
-                if (gfcVar != null) {
-                    gfcVar.a(Boolean.TRUE);
-                }
-                zArr[0] = true;
-                if (bool.booleanValue()) {
-                    str = "paid";
-                }
-                zecVar.a(str, l);
-                return;
-            default:
-                zArr[0] = true;
-                if (bool.booleanValue()) {
-                    str = "paid";
-                }
-                zecVar.a(str, l);
-                if (gfcVar != null) {
-                    gfcVar.a(Boolean.TRUE);
-                    return;
-                }
-                return;
-        }
-    }
-
-    public bya(boolean[] zArr, zec zecVar, gfc gfcVar) {
-        this.b = zArr;
-        this.c = zecVar;
-        this.d = gfcVar;
+    public bya(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop) {
+        this.a = stargiftattributebackdrop.name;
+        this.b = stargiftattributebackdrop.getRarityPermille();
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new Matrix();
+        RadialGradient radialGradient = new RadialGradient(0.0f, 0.0f, hl.M(200.0f), new int[]{stargiftattributebackdrop.center_color | (-16777216), stargiftattributebackdrop.edge_color | (-16777216)}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        this.e = radialGradient;
+        paint.setShader(radialGradient);
+        this.g = stargiftattributebackdrop.text_color | (-16777216);
+        int i = stargiftattributebackdrop.pattern_color;
+        this.h = i | (-16777216);
+        this.f = fn2.f(0.25f, stargiftattributebackdrop.edge_color | (-16777216), i | (-16777216));
     }
 }

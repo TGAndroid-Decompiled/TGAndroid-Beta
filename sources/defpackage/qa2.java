@@ -1,45 +1,24 @@
 package defpackage;
+public final class qa2 implements Runnable {
+    public final byte a;
+    public final ra2 b;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-public final class qa2 extends ox5 {
-    public final TLRPC.Chat x;
-    public final ra2 y;
-
-    public qa2(ra2 ra2Var, Context context, TLRPC.Chat chat, TLRPC.Chat chat2) {
-        super(context, chat);
-        this.y = ra2Var;
-        this.x = chat2;
+    public qa2(ra2 ra2Var, byte b) {
+        this.a = b;
+        this.b = ra2Var;
     }
 
     @Override
-    public final boolean a(boolean z, mx5 mx5Var) {
-        ua2 ua2Var = this.y.d;
-        if (ua2Var.Q) {
-            return false;
-        }
-        ua2Var.Q = true;
-        e(new la2(this, mx5Var, (byte) 3), new kg(this, this.x, z, (Runnable) mx5Var, (byte) 11));
-        return true;
-    }
-
-    @Override
-    public final boolean b(boolean z, nx5 nx5Var) {
-        ua2 ua2Var = this.y.d;
-        if (ua2Var.P) {
-            return false;
-        }
-        ua2Var.P = true;
-        e(new la2(this, nx5Var, (byte) 3), new kg(this, this.x, z, (Runnable) nx5Var, (byte) 10));
-        return true;
-    }
-
-    public final void e(la2 la2Var, Runnable runnable) {
-        ua2 ua2Var = this.y.d;
-        if (!fd2.T(ua2Var.f)) {
-            ua2Var.getMessagesController().R(ua2Var.getParentActivity(), this.x.id, ua2Var, new w72(this, runnable, (byte) 4), la2Var);
-        } else {
-            runnable.run();
+    public final void run() {
+        byte b = this.a;
+        ra2 ra2Var = this.b;
+        switch (b) {
+            case 0:
+                ra2Var.y.d.Q = false;
+                return;
+            default:
+                ra2Var.y.d.Q = false;
+                return;
         }
     }
 }

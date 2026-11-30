@@ -1,81 +1,104 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.AccelerateInterpolator;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.PathInterpolator;
-import java.util.Iterator;
-import java.util.List;
-public final class p4d extends s4d {
-    public static final PathInterpolator e = new PathInterpolator(0.0f, 1.1f, 0.0f, 1.0f);
-    public static final g94 f = new g94(g94.c);
-    public static final DecelerateInterpolator g = new DecelerateInterpolator(1.5f);
-    public static final AccelerateInterpolator h = new AccelerateInterpolator(1.5f);
-
-    public static void e(View view) {
-        g4d i = i(view);
-        if (i != null) {
-            i.b();
-        } else if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                e(viewGroup.getChildAt(i2));
-            }
-        }
+import android.util.Log;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import com.google.android.recaptcha.internal.zzdm;
+import com.google.android.recaptcha.internal.zzsw;
+import com.google.android.recaptcha.internal.zzsx;
+import java.io.IOException;
+public final class p4d implements Continuation {
+    public static void b() {
+        throw new UnsupportedOperationException();
     }
 
-    public static void f(View view, i5d i5dVar, boolean z) {
-        g4d i = i(view);
-        if (i != null) {
-            i.a = i5dVar;
-            if (!z) {
-                z = true;
-            }
-        }
-        if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                f(viewGroup.getChildAt(i2), i5dVar, z);
-            }
-        }
+    public static void c(int i, int i2) {
+        throw new IllegalArgumentException("Length too large: " + i + i2);
     }
 
-    public static void g(View view, i5d i5dVar, List list) {
-        g4d i = i(view);
-        if (i != null) {
-            i.c(i5dVar, list);
-        } else if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                g(viewGroup.getChildAt(i2), i5dVar, list);
-            }
-        }
+    public static void d(int i, int i2, Object obj) {
+        StringBuilder sb = new StringBuilder(i);
+        sb.append(obj);
+        sb.append(i2);
+        throw new IllegalArgumentException(sb.toString());
     }
 
-    public static void h(View view, z9b z9bVar) {
-        g4d i = i(view);
-        if (i != null) {
-            if (i.c == 0) {
-                Iterator it = i.d.iterator();
-                while (it.hasNext()) {
-                    ((f4d) it.next()).w();
-                }
-            }
-            i.c++;
-        } else if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                h(viewGroup.getChildAt(i2), z9bVar);
-            }
-        }
+    public static void e(int i, int i2, Throwable th) {
+        throw new zzdm(i, i2, th);
     }
 
-    public static g4d i(View view) {
-        Object tag = view.getTag(2131296700);
-        if (tag instanceof o4d) {
-            return ((o4d) tag).a;
+    public static void f(int i, Object obj) {
+        String obj2 = obj.toString();
+        throw new IllegalStateException("Source subfield " + i + ((Object) " is present but null: ") + ((Object) obj2));
+    }
+
+    public static void g(int i, String str) {
+        throw new IllegalStateException(str + i);
+    }
+
+    public static void h(int i, StringBuilder sb) {
+        sb.append(i);
+        throw new IllegalArgumentException(sb.toString());
+    }
+
+    public static void i(long j) {
+        throw new IllegalArgumentException("UTF-8 length does not fit in int: " + j);
+    }
+
+    public static void j(String str) {
+        throw new NullPointerException(str);
+    }
+
+    public static void k(Throwable th) {
+        throw new RuntimeException(th);
+    }
+
+    public static void l() {
+        throw new zzsw("Protocol message tag had invalid wire type.");
+    }
+
+    public static void m(int i, int i2) {
+        throw new ArrayIndexOutOfBoundsException("Failed writing " + ((char) i) + ((Object) " at index ") + i2);
+    }
+
+    public static void n(String str) {
+        throw new IOException(str);
+    }
+
+    public static void o(String str) {
+        throw new zzsx(str);
+    }
+
+    @Override
+    public final Object then(Task task) {
+        int i;
+        Task forException;
+        String message;
+        task.getClass();
+        be4 be4Var = be4.e;
+        boolean isSuccessful = task.isSuccessful();
+        mh0 mh0Var = n9d.b;
+        if (isSuccessful) {
+            mh0Var.a("Successfully completed the operation", new Object[0]);
+            Task forResult = Tasks.forResult(be4Var.invoke(task.getResult()));
+            forResult.getClass();
+            return forResult;
         }
-        return null;
+        Log.e(mh0Var.b, mh0Var.b("Failed to fetch the Verification Support Info: " + task.getException(), new Object[0]));
+        Exception exception = task.getException();
+        if (exception != null && (message = exception.getMessage()) != null && bhb.f(0, 2, message, "test_number_token is invalid") >= 0) {
+            mh0Var.a("Backend rejected the test number token.", new Object[0]);
+            forException = Tasks.forException(new ij4(55507, "Invalid test number ID(s) - might be empty, expired or duplicated."));
+        } else {
+            if (exception instanceof ao) {
+                i = ((ao) exception).getStatus().a;
+            } else {
+                i = 55501;
+            }
+            forException = Tasks.forException(new ij4(i, "Failed to fetch the Verification Support Info"));
+        }
+        forException.getClass();
+        return forException;
     }
 }

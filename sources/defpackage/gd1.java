@@ -1,12 +1,12 @@
 package defpackage;
 public final class gd1 {
-    public final b47 a;
-    public final j37 b;
+    public final d57 a;
+    public final l47 b;
     public final int c;
 
-    public gd1(b47 b47Var, j37 j37Var, int i) {
-        this.a = b47Var;
-        this.b = j37Var;
+    public gd1(d57 d57Var, l47 l47Var, int i) {
+        this.a = d57Var;
+        this.b = l47Var;
         this.c = i;
     }
 }

@@ -1,15 +1,17 @@
 package defpackage;
-public abstract class i0e {
-    public static final b0e a;
-    public static final b0e b;
+public final class i0e implements cu7 {
+    public static final i0e a = new Object();
 
     static {
-        b0e b0eVar = null;
-        try {
-            b0eVar = (b0e) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
-        a = b0eVar;
-        b = new Object();
+        throw new ClassCastException();
     }
 }

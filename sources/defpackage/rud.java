@@ -1,20 +1,17 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class rud {
-    public static final int a = 0;
+public final class rud implements cu7 {
+    public static final rud a = new Object();
 
     static {
-        rud.class.getClassLoader();
+        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)), 4)));
     }
 
-    public static void a(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-            return;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
-        parcel.writeInt(1);
-        parcelable.writeToParcel(parcel, 0);
+        throw new ClassCastException();
     }
 }

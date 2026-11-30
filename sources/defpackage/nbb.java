@@ -1,56 +1,168 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-public final class nbb extends LinearLayout {
-    public final RectF a;
-    public final RectF b;
-    public final RectF c;
-    public final Paint d;
-    public final obb e;
+import j$.util.DesugarCollections;
+import java.io.Closeable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+import java.util.TreeMap;
+import org.telegram.ui.Dictation.DictationAsr;
+public final class nbb {
+    public static cn3 A;
+    public static final long[] y = {30000, 90000};
+    public static String z;
+    public final String b;
+    public final lbb c;
+    public final Runnable e;
+    public cn3 f;
+    public int g;
+    public boolean h;
+    public long l;
+    public long m;
+    public jbb n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public boolean r;
+    public ibb t;
+    public gc1 u;
+    public float v;
+    public qm1 w;
+    public lwa x;
+    public final Set a = DesugarCollections.synchronizedSet(new HashSet());
+    public int d = -1;
+    public final TreeMap i = new TreeMap();
+    public final HashMap j = new HashMap();
+    public long k = Long.MAX_VALUE;
+    public final ArrayList s = new ArrayList();
 
-    public nbb(obb obbVar, Activity activity) {
-        super(activity);
-        this.e = obbVar;
-        this.a = new RectF();
-        this.b = new RectF();
-        this.c = new RectF();
-        this.d = new Paint(1);
-    }
-
-    public final void a(RectF rectF, int i) {
-        FrameLayout frameLayout;
-        obb obbVar = this.e;
-        if (i <= -1) {
-            frameLayout = obbVar.b;
-        } else if (i >= 1) {
-            frameLayout = obbVar.f;
+    public nbb(lbb lbbVar, long j, long j2, Runnable runnable) {
+        this.c = lbbVar;
+        this.e = runnable;
+        this.l = j;
+        this.m = j2;
+        String str = lbbVar.g() + "|" + j;
+        this.b = str;
+        if (str.equals(z)) {
+            this.f = A;
         } else {
-            frameLayout = obbVar.d;
+            new Thread(new n30(this, j, j2, lbbVar, (byte) 16), "StoryCaptions").start();
         }
-        rectF.set(frameLayout.getLeft(), frameLayout.getBottom() - gl.M(30.0f), frameLayout.getRight(), frameLayout.getBottom());
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        obb obbVar = this.e;
-        RectF rectF = this.a;
-        a(rectF, (int) Math.floor(obbVar.r));
-        int ceil = (int) Math.ceil(obbVar.r);
-        RectF rectF2 = this.b;
-        a(rectF2, ceil);
-        float f = obbVar.r;
-        float floor = f - ((float) Math.floor(f));
-        RectF rectF3 = this.c;
-        gl.W1(floor, rectF, rectF2, rectF3);
-        int p1 = pqb.p1(0.15f, en2.f(obbVar.n, -1, -16777216));
-        Paint paint = this.d;
-        paint.setColor(p1);
-        canvas.drawRoundRect(rectF3, rectF3.height() / 2.0f, rectF3.height() / 2.0f, paint);
-        super.dispatchDraw(canvas);
+    public static int a(long j) {
+        return (int) (Math.max(0L, j) / 30000);
+    }
+
+    public static float[] b(defpackage.lbb r39, long r40, long r42, long[] r44, defpackage.nbb r45) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nbb.b(lbb, long, long, long[], nbb):float[]");
+    }
+
+    public static long d(int[] iArr, int i) {
+        return iArr[((i + 1) << 2) + 2] - iArr[(i << 2) + 3];
+    }
+
+    public static int g(int i, int i2, float[] fArr) {
+        int max = Math.max(0, i);
+        int min = Math.min(fArr.length, i2);
+        int max2 = Math.max(0, Math.min(fArr.length, (max + min) / 2));
+        double d = Double.MAX_VALUE;
+        while (true) {
+            int i3 = max + 1600;
+            if (i3 <= min) {
+                double d2 = 0.0d;
+                for (int i4 = max; i4 < i3; i4++) {
+                    float f = fArr[i4];
+                    d2 += f * f;
+                }
+                if (d2 < d) {
+                    max2 = max + 800;
+                    d = d2;
+                }
+                max += 800;
+            } else {
+                return max2;
+            }
+        }
+    }
+
+    public static float k(float[] fArr, float[] fArr2, int i, int i2) {
+        return (fArr[i2 + 1] - fArr[i]) - fArr2[i];
+    }
+
+    public final void c() {
+        int i;
+        Closeable[] closeableArr;
+        this.h = true;
+        i();
+        synchronized (this.a) {
+            closeableArr = (Closeable[]) this.a.toArray(new Closeable[0]);
+        }
+        for (Closeable closeable : closeableArr) {
+            try {
+                closeable.close();
+            } catch (Throwable unused) {
+            }
+        }
+    }
+
+    public final boolean e(int i) {
+        hbb hbbVar = (hbb) this.i.get(Integer.valueOf(i));
+        if ((hbbVar != null && hbbVar.c) || i * 30000 >= this.k) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void f() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nbb.f():void");
+    }
+
+    public final void h(long j, long j2, ibb ibbVar) {
+        this.t = ibbVar;
+        if (this.f != null) {
+            this.l = j;
+            this.m = j2;
+            this.o = true;
+            this.r = false;
+            ArrayList arrayList = this.s;
+            if (!arrayList.isEmpty()) {
+                ibbVar.d(arrayList);
+            }
+            f();
+        }
+    }
+
+    public final void i() {
+        this.g++;
+        qm1 qm1Var = this.w;
+        if (qm1Var != null) {
+            qm1Var.run();
+            this.w = null;
+        }
+        Iterator it = this.i.values().iterator();
+        while (it.hasNext()) {
+            if (!((hbb) it.next()).c) {
+                it.remove();
+            }
+        }
+        this.p = false;
+        this.o = false;
+        j();
+        this.t = null;
+    }
+
+    public final void j() {
+        lwa lwaVar = this.x;
+        if (lwaVar != null) {
+            DictationAsr.W(lwaVar);
+            this.x = null;
+            ibb ibbVar = this.t;
+            if (ibbVar != null) {
+                ibbVar.e(0L, 0L, false);
+            }
+        }
     }
 }

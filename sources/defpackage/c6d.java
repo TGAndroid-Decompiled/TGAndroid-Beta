@@ -1,71 +1,48 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-import java.util.concurrent.atomic.AtomicReferenceArray;
-import sun.misc.Unsafe;
-public final class c6d {
-    public static final AtomicIntegerFieldUpdater b;
-    public static final AtomicIntegerFieldUpdater c;
-    public static final long d;
-    public static final long e;
-    public static final long f;
-    public static final long g;
-    public final AtomicReferenceArray a = new AtomicReferenceArray(128);
-    private volatile int blockingTasksInBuffer$volatile;
-    private volatile int consumerIndex$volatile;
-    private volatile Object lastScheduledTask$volatile;
-    private volatile int producerIndex$volatile;
+import android.view.View;
+import androidx.appcompat.widget.ActionBarOverlayLayout;
+import java.util.WeakHashMap;
+public final class c6d extends cnc {
+    public final byte a;
+    public final e6d b;
 
-    static {
-        Unsafe unsafe = ex.a;
-        f = unsafe.objectFieldOffset(c6d.class.getDeclaredField("lastScheduledTask$volatile"));
-        b = AtomicIntegerFieldUpdater.newUpdater(c6d.class, "producerIndex$volatile");
-        g = unsafe.objectFieldOffset(c6d.class.getDeclaredField("producerIndex$volatile"));
-        e = unsafe.objectFieldOffset(c6d.class.getDeclaredField("consumerIndex$volatile"));
-        c = AtomicIntegerFieldUpdater.newUpdater(c6d.class, "blockingTasksInBuffer$volatile");
-        d = unsafe.objectFieldOffset(c6d.class.getDeclaredField("blockingTasksInBuffer$volatile"));
+    public c6d(e6d e6dVar, byte b) {
+        this.a = b;
+        this.b = e6dVar;
     }
 
-    public final int a() {
-        return ex.a.getIntVolatile(this, g) - ex.a.getIntVolatile(this, e);
-    }
-
-    public final kmb b() {
-        kmb kmbVar;
-        while (true) {
-            Unsafe unsafe = ex.a;
-            long j = e;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile - unsafe.getIntVolatile(this, g) == 0) {
-                return null;
-            }
-            int i = intVolatile & 127;
-            c6d c6dVar = this;
-            if (unsafe.compareAndSwapInt(c6dVar, j, intVolatile, intVolatile + 1) && (kmbVar = (kmb) c6dVar.a.getAndSet(i, null)) != null) {
-                if (kmbVar.b) {
-                    c.decrementAndGet(c6dVar);
+    @Override
+    public final void c() {
+        View view;
+        byte b = this.a;
+        e6d e6dVar = this.b;
+        switch (b) {
+            case 0:
+                if (e6dVar.o && (view = e6dVar.g) != null) {
+                    view.setTranslationY(0.0f);
+                    e6dVar.d.setTranslationY(0.0f);
                 }
-                return kmbVar;
-            }
-            this = c6dVar;
+                e6dVar.d.setVisibility(8);
+                e6dVar.d.setTransitioning(false);
+                e6dVar.s = null;
+                uh2 uh2Var = e6dVar.k;
+                if (uh2Var != null) {
+                    uh2Var.M(e6dVar.j);
+                    e6dVar.j = null;
+                    e6dVar.k = null;
+                }
+                ActionBarOverlayLayout actionBarOverlayLayout = e6dVar.c;
+                if (actionBarOverlayLayout != null) {
+                    WeakHashMap weakHashMap = hlc.a;
+                    xkc.c(actionBarOverlayLayout);
+                    return;
+                }
+                return;
+            default:
+                e6dVar.s = null;
+                e6dVar.d.requestLayout();
+                return;
         }
-    }
-
-    public final kmb c(int i, boolean z) {
-        int i2 = i & 127;
-        AtomicReferenceArray atomicReferenceArray = this.a;
-        kmb kmbVar = (kmb) atomicReferenceArray.get(i2);
-        if (kmbVar == null || kmbVar.b != z) {
-            return null;
-        }
-        while (!atomicReferenceArray.compareAndSet(i2, kmbVar, null)) {
-            if (atomicReferenceArray.get(i2) != kmbVar) {
-                return null;
-            }
-        }
-        if (z) {
-            c.decrementAndGet(this);
-        }
-        return kmbVar;
     }
 }

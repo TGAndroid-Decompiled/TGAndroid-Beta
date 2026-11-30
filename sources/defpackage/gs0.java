@@ -1,5 +1,5 @@
 package defpackage;
-public final class gs0 extends ec2 {
+public final class gs0 extends fc2 {
     @Override
     public final boolean A2() {
         return false;

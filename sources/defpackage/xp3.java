@@ -1,26 +1,42 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-public final class xp3 extends ReplacementSpan {
-    public int b;
-    public final Paint a = new Paint(1);
-    public float c = 3.0f;
-    public float d = 3.0f;
+import org.telegram.tgnet.TLRPC;
+public final class xp3 extends TLRPC.TL_document {
+    public final TLRPC.ThemeSettings a;
+    public final TLRPC.Document b;
+    public final wrb c;
+    public final vrb d;
 
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int color = paint.getColor();
-        Paint paint2 = this.a;
-        if (color != 0) {
-            paint2.setColor(paint.getColor());
+    public xp3(TLRPC.ThemeSettings themeSettings) {
+        this.a = themeSettings;
+        wrb O0 = xrb.O0(xrb.q0(themeSettings));
+        this.c = O0;
+        O0.getClass();
+        vrb vrbVar = new vrb();
+        wrb.g(vrbVar, themeSettings);
+        vrbVar.b = O0;
+        this.d = vrbVar;
+        TLRPC.WallPaper wallPaper = themeSettings.wallpaper;
+        if (wallPaper instanceof TLRPC.TL_wallPaper) {
+            TLRPC.Document document = ((TLRPC.TL_wallPaper) wallPaper).document;
+            this.b = document;
+            this.id = document.id;
+            this.access_hash = document.access_hash;
+            this.file_reference = document.file_reference;
+            this.user_id = document.user_id;
+            this.date = document.date;
+            this.file_name = document.file_name;
+            this.mime_type = document.mime_type;
+            this.size = document.size;
+            this.thumbs = document.thumbs;
+            this.version = document.version;
+            this.dc_id = document.dc_id;
+            this.key = document.key;
+            this.iv = document.iv;
+            this.attributes = document.attributes;
+            return;
         }
-        canvas.drawCircle(f + (gl.O(this.c) / 2.0f), ((i5 - i3) / 2) + this.b, gl.O(this.d) / 2.0f, paint2);
-    }
-
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return gl.M(this.c);
+        this.id = -2147483648L;
+        this.dc_id = Integer.MIN_VALUE;
     }
 }

@@ -1,146 +1,87 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
-public final class aa2 extends l99 {
-    public final z92 f3;
-    public boolean g3;
-    public final Paint h3;
-    public final ba2 i3;
+public final class aa2 extends qa9 {
+    public final ba2 c;
 
-    public aa2(ba2 ba2Var, Context context) {
-        super(context, null);
-        this.i3 = ba2Var;
-        this.g3 = false;
-        this.h3 = new Paint(1);
-        z92 z92Var = new z92(this);
-        this.f3 = z92Var;
-        setAdapter(z92Var);
-        setLayoutManager(new a66());
-        setOnItemClickListener(new y92(this));
-        new mv5(new r10(this, (byte) 4)).h(this);
+    public aa2(ba2 ba2Var) {
+        this.c = ba2Var;
     }
 
-    public final void C1(TLRPC.TL_username tL_username, boolean z, boolean z2) {
-        TLRPC.TL_username tL_username2;
-        int min;
-        ba2 ba2Var = this.i3;
-        ArrayList arrayList = ba2Var.O;
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            if (arrayList.get(i2) == tL_username) {
-                int i3 = i2 + 1;
-                if (i2 >= 0 && i2 < arrayList.size() && (tL_username2 = (TLRPC.TL_username) arrayList.get(i2)) != null) {
-                    int i4 = -1;
-                    if (tL_username2.active != z) {
-                        tL_username2.active = z;
-                        if (z) {
-                            int i5 = 0;
-                            while (true) {
-                                if (i5 < arrayList.size()) {
-                                    if (!((TLRPC.TL_username) arrayList.get(i5)).active) {
-                                        break;
-                                    }
-                                    i5++;
-                                } else {
-                                    i5 = -1;
-                                    break;
-                                }
-                            }
-                            if (i5 >= 0) {
-                                min = Math.max(0, i5 - 1);
-                                i4 = min + 1;
-                            }
-                        } else {
-                            int i6 = -1;
-                            for (int i7 = 0; i7 < arrayList.size(); i7++) {
-                                if (((TLRPC.TL_username) arrayList.get(i7)).active) {
-                                    i6 = i7;
-                                }
-                            }
-                            if (i6 >= 0) {
-                                min = Math.min(arrayList.size() - 1, i6 + 1);
-                                i4 = min + 1;
-                            }
-                        }
-                    }
-                    int i8 = 0;
-                    while (true) {
-                        if (i8 >= getChildCount()) {
-                            break;
-                        }
-                        View childAt = getChildAt(i8);
-                        if (RecyclerView.S(childAt) == i3) {
-                            if (z2) {
-                                gl.A3(childAt);
-                            }
-                            if (childAt instanceof te1) {
-                                te1 te1Var = (te1) childAt;
-                                te1Var.setLoading(ba2Var.Q.contains(tL_username2.username));
-                                TLRPC.TL_username tL_username3 = te1Var.w;
-                                if (tL_username3 != null) {
-                                    te1Var.a(tL_username3, te1Var.x, true, te1Var.y);
-                                }
-                            }
-                        } else {
-                            i8++;
-                        }
-                    }
-                    if (i4 >= 0 && i3 != i4) {
-                        int i9 = i4 - 1;
-                        z92 z92Var = this.f3;
-                        ArrayList arrayList2 = z92Var.c.i3.O;
-                        if (i2 < arrayList2.size() && i9 < arrayList2.size()) {
-                            arrayList2.add(i9, (TLRPC.TL_username) arrayList2.remove(i2));
-                            z92Var.j(i3, i4);
-                            while (i < arrayList2.size()) {
-                                i++;
-                                z92Var.g(i);
-                            }
-                            return;
-                        }
-                        return;
-                    }
+    @Override
+    public final boolean D(ub9 ub9Var) {
+        if (ub9Var.f == 1) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int b() {
+        return this.c.i3.O.size() + 2;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        if (i <= this.c.i3.O.size()) {
+            return 1;
+        }
+        return 2;
+    }
+
+    @Override
+    public final void t(ub9 ub9Var, int i) {
+        ba2 ba2Var = this.c;
+        ca2 ca2Var = ba2Var.i3;
+        int i2 = ub9Var.f;
+        View view = ub9Var.a;
+        if (i2 != 0) {
+            boolean z = true;
+            if (i2 != 1) {
+                if (i2 == 2) {
+                    ((fpb) view).setText(xd6.M0(2131743290, null));
                     return;
                 }
                 return;
             }
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        int S;
-        int size = this.i3.O.size();
-        int i = Integer.MAX_VALUE;
-        int i2 = Integer.MIN_VALUE;
-        for (int i3 = 0; i3 < getChildCount(); i3++) {
-            View childAt = getChildAt(i3);
-            if (childAt != null && (S = RecyclerView.S(childAt)) >= 1 && S <= size) {
-                i = Math.min(childAt.getTop(), i);
-                i2 = Math.max(childAt.getBottom(), i2);
+            TLRPC.TL_username tL_username = (TLRPC.TL_username) ca2Var.O.get(i - 1);
+            te1 te1Var = (te1) view;
+            if (te1Var.I) {
+                ca2Var.P = null;
             }
+            if (i >= ca2Var.O.size()) {
+                z = false;
+            }
+            te1Var.a(tL_username, z, false, 0L);
+            if (tL_username != null && tL_username.editable) {
+                ca2Var.P = te1Var;
+                return;
+            }
+            return;
         }
-        if (i < i2) {
-            int v0 = pqb.v0(pqb.d6, this.o2);
-            Paint paint = this.h3;
-            paint.setColor(v0);
-            canvas2 = canvas;
-            canvas2.drawRect(0.0f, i, getWidth(), i2, paint);
-        } else {
-            canvas2 = canvas;
-        }
-        super.dispatchDraw(canvas2);
+        oh5 oh5Var = (oh5) view;
+        vsb.h(xrb.d6, ba2Var.o2, oh5Var);
+        oh5Var.setText(xd6.M0(2131743291, null));
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, -2137483649);
+    public final ub9 x(ViewGroup viewGroup, int i) {
+        ba2 ba2Var = this.c;
+        trb trbVar = ba2Var.o2;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    return null;
+                }
+                return new ub9(new fpb(12, trbVar, ba2Var.getContext()));
+            }
+            return new ub9(new pe1(this, ba2Var.getContext(), trbVar));
+        }
+        return new ub9(new oh5(ba2Var.getContext(), trbVar));
     }
 }

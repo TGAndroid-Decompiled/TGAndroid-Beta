@@ -1,14 +1,14 @@
 package defpackage;
-public final class k50 implements us7 {
+public final class k50 implements cu7 {
     public static final k50 a = new Object();
-    public static final ob4 b = ob4.c("clearBlob");
-    public static final ob4 c = ob4.c("encryptedBlob");
+    public static final ub4 b = ub4.c("clearBlob");
+    public static final ub4 c = ub4.c("encryptedBlob");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        o74 o74Var = (o74) obj;
-        vs7 vs7Var = (vs7) obj2;
-        vs7Var.a(b, ((t90) o74Var).a);
-        vs7Var.a(c, ((t90) o74Var).b);
+        q74 q74Var = (q74) obj;
+        du7 du7Var = (du7) obj2;
+        du7Var.a(b, ((t90) q74Var).a);
+        du7Var.a(c, ((t90) q74Var).b);
     }
 }

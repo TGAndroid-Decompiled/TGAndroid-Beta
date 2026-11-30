@@ -14,10 +14,10 @@ public abstract class yo {
     }
 
     public final void c() {
-        zj zjVar = (zj) this.a;
-        if (zjVar != null) {
+        ak akVar = (ak) this.a;
+        if (akVar != null) {
             try {
-                ((bp) this.b).e.unregisterReceiver(zjVar);
+                ((bp) this.b).e.unregisterReceiver(akVar);
             } catch (IllegalArgumentException unused) {
             }
             this.a = null;
@@ -29,18 +29,18 @@ public abstract class yo {
     public abstract int e();
 
     public final MenuItem f(MenuItem menuItem) {
-        if (menuItem instanceof kib) {
-            kib kibVar = (kib) menuItem;
-            goa goaVar = (goa) this.b;
-            if (goaVar == null) {
-                goaVar = new goa(0);
-                this.b = goaVar;
+        if (menuItem instanceof rjb) {
+            rjb rjbVar = (rjb) menuItem;
+            npa npaVar = (npa) this.b;
+            if (npaVar == null) {
+                npaVar = new npa(0);
+                this.b = npaVar;
             }
-            MenuItem menuItem2 = (MenuItem) goaVar.get(kibVar);
+            MenuItem menuItem2 = (MenuItem) npaVar.get(rjbVar);
             if (menuItem2 == null) {
-                r37 r37Var = new r37((Context) this.a, kibVar);
-                ((goa) this.b).put(kibVar, r37Var);
-                return r37Var;
+                t47 t47Var = new t47((Context) this.a, rjbVar);
+                ((npa) this.b).put(rjbVar, t47Var);
+                return t47Var;
             }
             return menuItem2;
         }
@@ -102,12 +102,12 @@ public abstract class yo {
         if (d.countActions() == 0) {
             return;
         }
-        zj zjVar = (zj) this.a;
-        if (zjVar == null) {
-            zjVar = new zj(this, (byte) 1);
-            this.a = zjVar;
+        ak akVar = (ak) this.a;
+        if (akVar == null) {
+            akVar = new ak(this, (byte) 1);
+            this.a = akVar;
         }
-        ((bp) this.b).e.registerReceiver(zjVar, d);
+        ((bp) this.b).e.registerReceiver(akVar, d);
     }
 
     public yo(Context context) {

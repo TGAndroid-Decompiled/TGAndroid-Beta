@@ -1,18 +1,19 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-public interface p69 {
-    void a(View view, e79 e79Var, boolean z, boolean z2);
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class p69 {
+    public final TLObject a;
+    public final long b;
+    public int c;
 
-    boolean b();
-
-    boolean c();
-
-    void j(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z);
-
-    void k();
-
-    boolean n();
+    public p69(int i, TLObject tLObject) {
+        this.a = tLObject;
+        this.c = i;
+        if (tLObject instanceof TLRPC.User) {
+            this.b = ((TLRPC.User) tLObject).id;
+        } else if (tLObject instanceof TLRPC.Chat) {
+            this.b = -((TLRPC.Chat) tLObject).id;
+        }
+    }
 }

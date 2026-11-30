@@ -1,46 +1,29 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class aga extends da9 {
+import org.telegram.tgnet.TLRPC;
+public final class aga implements ngc {
     public final byte a;
-    public final xga b;
+    public final yt0 b;
+    public final TLRPC.Document c;
 
-    public aga(xga xgaVar, byte b) {
+    public aga(yt0 yt0Var, TLRPC.Document document, byte b) {
         this.a = b;
-        this.b = xgaVar;
+        this.b = yt0Var;
+        this.c = document;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        a21 a21Var;
+    public final void a(Object obj) {
         byte b = this.a;
-        xga xgaVar = this.b;
+        TLRPC.Document document = this.c;
+        yt0 yt0Var = this.b;
+        String str = (String) obj;
         switch (b) {
             case 0:
-                if (i2 != 0) {
-                    xgaVar.V0();
-                    xgaVar.l2 = xgaVar.k2;
-                }
-                w21 w21Var = w21.x;
-                if (w21Var != null && (a21Var = w21Var.e) != null && (a21Var.getParent() instanceof View) && ((View) w21.x.e.getParent()).getParent() == xgaVar.w1) {
-                    w21.e();
-                    return;
-                }
-                return;
-            case 1:
-                if (i2 != 0) {
-                    xgaVar.V0();
-                    xgaVar.l2 = xgaVar.k2;
-                    return;
-                }
+                yt0Var.a(str, document);
                 return;
             default:
-                if (i2 != 0) {
-                    xgaVar.V0();
-                    xgaVar.l2 = xgaVar.k2;
-                    return;
-                }
+                yt0Var.a(str, document);
                 return;
         }
     }

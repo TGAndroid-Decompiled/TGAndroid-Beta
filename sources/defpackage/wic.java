@@ -1,53 +1,53 @@
 package defpackage;
 
-import android.view.Surface;
-import java.util.List;
-public interface wic {
-    boolean a();
+import android.view.Choreographer;
+import android.view.Display;
+public final class wic extends vic implements Choreographer.FrameCallback {
+    @Override
+    public final void a() {
+        long j;
+        this.b.registerDisplayListener(this, egc.q(null));
+        this.a.removeFrameCallback(this);
+        this.a.postFrameCallback(this);
+        Display display = this.b.getDisplay(0);
+        if (display != null) {
+            j = (long) (1.0E9d / display.getRefreshRate());
+        } else {
+            xjd.f("VideoFrameReleaseHelper", "Unable to query display refresh rate");
+            j = -9223372036854775807L;
+        }
+        this.d = j;
+    }
 
-    Surface b();
+    @Override
+    public final void b() {
+        this.b.unregisterDisplayListener(this);
+        this.a.removeFrameCallback(this);
+        this.c = -9223372036854775807L;
+        this.d = -9223372036854775807L;
+    }
 
-    void c(Surface surface, dpa dpaVar);
+    @Override
+    public final void doFrame(long j) {
+        this.c = j;
+        this.a.removeFrameCallback(this);
+        this.a.postFrameCallbackDelayed(this, 500L);
+    }
 
-    void d(float f);
-
-    void e();
-
-    void f();
-
-    void g(ip4 ip4Var, long j, int i, List list);
-
-    void h(long j);
-
-    void i(e44 e44Var);
-
-    void j();
-
-    void k(int i);
-
-    void l();
-
-    boolean m(long j, do6 do6Var);
-
-    boolean n(ip4 ip4Var);
-
-    void o(boolean z);
-
-    void p(List list);
-
-    void q(long j, long j2);
-
-    void r(boolean z);
-
-    void release();
-
-    boolean s(boolean z);
-
-    void t(jhc jhcVar);
-
-    void u();
-
-    boolean v();
-
-    void w();
+    @Override
+    public final void onDisplayChanged(int i) {
+        long j;
+        if (i == 0) {
+            this.a.removeFrameCallback(this);
+            this.a.postFrameCallback(this);
+            Display display = this.b.getDisplay(0);
+            if (display != null) {
+                j = (long) (1.0E9d / display.getRefreshRate());
+            } else {
+                xjd.f("VideoFrameReleaseHelper", "Unable to query display refresh rate");
+                j = -9223372036854775807L;
+            }
+            this.d = j;
+        }
+    }
 }

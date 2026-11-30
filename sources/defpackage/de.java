@@ -1,28 +1,100 @@
 package defpackage;
-public final class de implements ed {
-    public final byte a;
-    public final gfc b;
-    public final boolean[] c;
 
-    public de(byte b, gfc gfcVar, boolean[] zArr) {
+import android.view.View;
+public final class de implements View.OnClickListener {
+    public final byte a;
+    public final boolean[] b;
+
+    public de(boolean[] zArr, byte b) {
         this.a = b;
-        this.b = gfcVar;
-        this.c = zArr;
+        this.b = zArr;
     }
 
     @Override
-    public final void w(hd hdVar, int i) {
+    public final void onClick(View view) {
         byte b = this.a;
-        boolean[] zArr = this.c;
-        gfc gfcVar = this.b;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                gfcVar.a(Boolean.valueOf(zArr[0]));
+                boolean z = !zArr[0];
+                zArr[0] = z;
+                ((ch2) view).c(z, true);
+                return;
+            case 1:
+                boolean z2 = !zArr[0];
+                zArr[0] = z2;
+                ((ch2) view).c(z2, true);
+                return;
+            case 2:
+                boolean z3 = !zArr[0];
+                zArr[0] = z3;
+                ((ch2) view).c(z3, true);
+                return;
+            case 3:
+                boolean z4 = !zArr[0];
+                zArr[0] = z4;
+                ((ch2) view).c(z4, true);
+                return;
+            case 4:
+                boolean z5 = !zArr[0];
+                zArr[0] = z5;
+                ((ch2) view).c(z5, true);
+                return;
+            case 5:
+                boolean z6 = !zArr[0];
+                zArr[0] = z6;
+                ((ch2) view).c(z6, true);
+                return;
+            case 6:
+                boolean z7 = !zArr[0];
+                zArr[0] = z7;
+                ((ch2) view).c(z7, true);
+                return;
+            case 7:
+                boolean z8 = !zArr[1];
+                zArr[1] = z8;
+                ((ch2) view).c(z8, true);
+                return;
+            case 8:
+                boolean z9 = !zArr[0];
+                zArr[0] = z9;
+                ((ch2) view).c(z9, true);
+                return;
+            case 9:
+                boolean z10 = !zArr[0];
+                zArr[0] = z10;
+                ((ch2) view).c(z10, true);
+                return;
+            case 10:
+                boolean z11 = !zArr[0];
+                zArr[0] = z11;
+                ((ch2) view).c(z11, true);
+                return;
+            case 11:
+                if (view.isEnabled()) {
+                    boolean z12 = !zArr[0];
+                    zArr[0] = z12;
+                    ((ch2) view).c(z12, true);
+                    return;
+                }
+                return;
+            case 12:
+                boolean z13 = !zArr[0];
+                zArr[0] = z13;
+                ((ch2) view).c(z13, true);
+                return;
+            case 13:
+                if (view.isEnabled()) {
+                    boolean z14 = !zArr[0];
+                    zArr[0] = z14;
+                    ((ch2) view).c(z14, true);
+                    return;
+                }
                 return;
             default:
-                gfcVar.a(Boolean.TRUE);
-                zArr[0] = true;
-                hdVar.dismiss();
+                boolean z15 = !zArr[0];
+                zArr[0] = z15;
+                ((ch2) view).c(z15, true);
                 return;
         }
     }

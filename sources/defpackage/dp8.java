@@ -1,36 +1,50 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class dp8 extends vm5 {
-    public final String b;
-    public final byte[] c;
+import android.content.Context;
+import android.view.ViewGroup;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class dp8 extends qa9 {
+    public final Context c;
+    public final ep8 d;
 
-    public dp8(String str, byte[] bArr) {
-        super("PRIV");
-        this.b = str;
-        this.c = bArr;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && dp8.class == obj.getClass()) {
-                dp8 dp8Var = (dp8) obj;
-                if (this.b.equals(dp8Var.b) && Arrays.equals(this.c, dp8Var.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.c) + ks2.j(527, 31, this.b);
+    public dp8(ep8 ep8Var, Context context) {
+        this.d = ep8Var;
+        this.c = context;
     }
 
     @Override
-    public final String toString() {
-        return this.a + ": owner=" + this.b;
+    public final boolean D(ub9 ub9Var) {
+        return !((gp8) this.d.n.d.get(ub9Var.b())).a.current;
+    }
+
+    @Override
+    public final int b() {
+        return this.d.n.d.size();
+    }
+
+    @Override
+    public final void t(ub9 ub9Var, int i) {
+        boolean z;
+        rp8 rp8Var = (rp8) ub9Var.a;
+        PremiumPreviewFragment premiumPreviewFragment = this.d.n;
+        gp8 gp8Var = (gp8) premiumPreviewFragment.d.get(i);
+        boolean z2 = true;
+        if (i != b() - 1) {
+            z = true;
+        } else {
+            z = false;
+        }
+        rp8Var.a(gp8Var, z);
+        if (premiumPreviewFragment.e != i) {
+            z2 = false;
+        }
+        rp8Var.c(z2, false);
+    }
+
+    @Override
+    public final ub9 x(ViewGroup viewGroup, int i) {
+        cp8 cp8Var = new cp8(this, this.c);
+        cp8Var.setCirclePaintProvider(new rb8(this, cp8Var, (byte) 8));
+        return new ub9(cp8Var);
     }
 }

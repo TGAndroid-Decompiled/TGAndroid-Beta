@@ -1,8 +1,11 @@
 package defpackage;
-public final class iw5 extends rt4 implements rs4 {
-    @Override
-    public final Object invoke(Object obj) {
-        ((jw5) this.receiver).l((Throwable) obj);
-        return xbc.a;
-    }
+
+import android.graphics.Canvas;
+import android.graphics.RectF;
+public interface iw5 {
+    void e(RectF rectF);
+
+    void f(Canvas canvas, float f);
+
+    void setScrimHidden(boolean z);
 }

@@ -1,67 +1,53 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.os.AsyncTask;
-public final class ejc extends AsyncTask {
-    public int a = 0;
-    public final hjc b;
+import android.content.Context;
+import java.nio.ByteBuffer;
+public final class ejc extends ad3 {
+    public final jjc d;
 
-    public ejc(hjc hjcVar) {
-        this.b = hjcVar;
+    public ejc(jjc jjcVar, Context context) {
+        super(context);
+        this.d = jjcVar;
     }
 
     @Override
-    public final Object doInBackground(Object[] objArr) {
-        Bitmap frameAtTime;
-        hjc hjcVar = this.b;
-        this.a = ((Integer[]) objArr)[0].intValue();
-        Bitmap bitmap = null;
-        if (!isCancelled()) {
-            try {
-                frameAtTime = hjcVar.r.getFrameAtTime(hjcVar.y * this.a * 1000, 2);
-            } catch (Exception e) {
-                e = e;
+    public final va3 b(Context context) {
+        c30 c30Var = new c30(context, (byte) 2);
+        ?? obj = new Object();
+        obj.f = this.d;
+        ?? obj2 = new Object();
+        obj2.e = new float[0];
+        obj2.b = (byte) 3;
+        obj2.d = new float[513];
+        obj2.a = new float[1024];
+        obj2.c = new float[1024];
+        int[] iArr = new int[1024];
+        obj2.h = iArr;
+        iArr[0] = 0;
+        int i = 512;
+        int i2 = 1;
+        while (i2 < 1024) {
+            for (int i3 = 0; i3 < i2; i3++) {
+                int[] iArr2 = (int[]) obj2.h;
+                iArr2[i3 + i2] = iArr2[i3] + i;
             }
-            try {
-                if (!isCancelled()) {
-                    if (frameAtTime != null) {
-                        Bitmap createBitmap = Bitmap.createBitmap(hjcVar.E, hjcVar.F, frameAtTime.getConfig());
-                        Canvas canvas = new Canvas(createBitmap);
-                        float max = Math.max(hjcVar.E / frameAtTime.getWidth(), hjcVar.F / frameAtTime.getHeight());
-                        int width = (int) (frameAtTime.getWidth() * max);
-                        int height = (int) (frameAtTime.getHeight() * max);
-                        canvas.drawBitmap(frameAtTime, new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight()), new Rect((hjcVar.E - width) / 2, (hjcVar.F - height) / 2, width, height), (Paint) null);
-                        frameAtTime.recycle();
-                        return createBitmap;
-                    }
-                    return frameAtTime;
-                }
-            } catch (Exception e2) {
-                e = e2;
-                bitmap = frameAtTime;
-                yc4.g(e, true);
-                return bitmap;
-            }
+            i2 <<= 1;
+            i >>= 1;
         }
-        return null;
-    }
-
-    @Override
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        if (!isCancelled()) {
-            hjc hjcVar = this.b;
-            hjcVar.w.add(bitmap);
-            hjcVar.invalidate();
-            int i = this.a;
-            if (i < hjcVar.G) {
-                hjcVar.b(i + 1);
-            } else {
-                hjcVar.P = true;
-            }
+        obj2.f = new float[1024];
+        obj2.g = new float[1024];
+        for (int i4 = 0; i4 < 1024; i4++) {
+            double d = (-3.1415927f) / i4;
+            ((float[]) obj2.f)[i4] = (float) Math.sin(d);
+            ((float[]) obj2.g)[i4] = (float) Math.cos(d);
         }
+        obj.c = obj2;
+        obj.d = new float[1024];
+        obj.a = 0;
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(8192);
+        obj.e = allocateDirect;
+        allocateDirect.position(0);
+        c30Var.d = new wz6(new p20[]{new xnb(obj)});
+        return c30Var.b();
     }
 }

@@ -1,132 +1,87 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
 import android.view.ActionMode;
 import android.view.Menu;
-import android.view.MotionEvent;
-public final class mu3 extends hu3 {
-    public Drawable f2;
-    public final int g2;
-    public final su3 h2;
+public final class mu3 extends lu3 {
+    public final int f2;
+    public final trb g2;
+    public final boolean h2;
+    public final nu3 i2;
 
-    public mu3(su3 su3Var, Context context, kqb kqbVar, int i) {
-        super(context, kqbVar);
-        this.h2 = su3Var;
-        this.g2 = i;
-        this.f2 = null;
+    public mu3(nu3 nu3Var, Context context, trb trbVar, int i, trb trbVar2, boolean z) {
+        super(context, trbVar);
+        this.i2 = nu3Var;
+        this.f2 = i;
+        this.g2 = trbVar2;
+        this.h2 = z;
     }
 
     @Override
-    public final void G(int i, int i2) {
-        this.h2.q(i, i2);
-    }
-
-    @Override
-    public final int e() {
-        return this.h2.h();
-    }
-
-    @Override
-    public final int getActionModeStyle() {
-        int i = this.g2;
-        if (i == 2 || i == 3) {
-            return 2;
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        super.dispatchDraw(canvas);
+        nu3 nu3Var = this.i2;
+        hn hnVar = nu3Var.y;
+        ll llVar = nu3Var.w;
+        if (nu3Var.x <= 0) {
+            i = xrb.p7;
+        } else {
+            i = xrb.P5;
         }
-        return super.getActionModeStyle();
+        hnVar.u(llVar.a(xrb.v0(i, this.g2), false));
+        int min = Math.min(hl.M(52.0f), getHeight());
+        hnVar.setBounds(getScrollX(), getHeight() - min, hl.M(42.0f) + ((getWidth() + getScrollX()) - getPaddingRight()), getHeight());
+        hnVar.draw(canvas);
     }
 
     @Override
     public final void o(ActionMode actionMode, Menu menu) {
-        boolean z;
-        su3 su3Var = this.h2;
-        if (su3Var.a()) {
-            if (su3Var.M == 3) {
-                z = true;
-            } else {
-                z = false;
-            }
-            cv1.D6(menu, null, z, true, true, true);
+        if (!this.h2 || menu.findItem(2131296493) != null) {
             return;
         }
-        su3Var.i(actionMode, menu);
+        menu.removeItem(16908341);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(xd6.M0(2131753656, null));
+        spannableStringBuilder.setSpan(new xbc(hl.o()), 0, spannableStringBuilder.length(), 33);
+        menu.add(2131296498, 2131296493, 6, spannableStringBuilder);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(xd6.M0(2131748833, null));
+        spannableStringBuilder2.setSpan(new xbc(hl.o1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
+        menu.add(2131296498, 2131296499, 7, spannableStringBuilder2);
+        SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(xd6.M0(2131744082, null));
+        ?? obj = new Object();
+        obj.a |= 8;
+        spannableStringBuilder3.setSpan(new qqb(obj, 0), 0, spannableStringBuilder3.length(), 33);
+        menu.add(2131296498, 2131296511, 8, spannableStringBuilder3);
+        menu.add(2131296498, 2131296505, 9, xd6.M0(2131746056, null));
     }
 
     @Override
-    public final void onSelectionChanged(int i, int i2) {
-        boolean z;
-        super.onSelectionChanged(i, i2);
-        su3 su3Var = this.h2;
-        gd9 gd9Var = su3Var.c;
-        if (gd9Var != null) {
-            boolean z2 = false;
-            if (i2 != i) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (su3Var.a() && z) {
-                e6f.b();
-                z2 = true;
-            }
-            if (su3Var.n != z2) {
-                su3Var.n = z2;
-                if (z2) {
-                    this.f2 = gd9Var.d;
-                    gd9Var.a(2131232124, true);
-                    return;
-                }
-                gd9Var.b(this.f2, true);
-                this.f2 = null;
-            }
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(getPaddingLeft() + getScrollX(), getScrollY(), (getWidth() + getScrollX()) - getPaddingRight(), getHeight() + getScrollY());
+        super.onDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        nu3 nu3Var = this.i2;
+        hn hnVar = nu3Var.y;
+        if (hnVar != null && this.f2 > 0) {
+            hnVar.a();
+            nu3Var.c();
         }
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int i;
-        nu3 nu3Var;
-        su3 su3Var = this.h2;
-        if (su3Var.e && motionEvent.getAction() == 0) {
-            su3Var.u();
-            if (su3Var.y && (nu3Var = su3Var.d) != null) {
-                nu3Var.r(false);
-                su3Var.y = false;
-                su3Var.k(true);
-                gl.F3(this);
-            } else {
-                if (gl.D) {
-                    i = 0;
-                } else {
-                    i = 2;
-                }
-                su3Var.x(i);
-            }
-            su3Var.v();
-        }
-        if (motionEvent.getAction() == 0) {
-            boolean isFocused = isFocused();
-            requestFocus();
-            if (!gl.F3(this)) {
-                clearFocus();
-                requestFocus();
-            }
-            if (!isFocused) {
-                setSelection(getText().length());
-            }
-        }
-        try {
-            return super.onTouchEvent(motionEvent);
-        } catch (Exception e) {
-            yc4.g(e, true);
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.i2.y && !super.verifyDrawable(drawable)) {
             return false;
         }
-    }
-
-    @Override
-    public final void scrollTo(int i, int i2) {
-        if (this.h2.t(i2)) {
-            super.scrollTo(i, i2);
-        }
+        return true;
     }
 }

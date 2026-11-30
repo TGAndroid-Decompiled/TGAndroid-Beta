@@ -1,24 +1,29 @@
 package defpackage;
-public enum bre implements med {
-    UNKNOWN_FORMAT(0),
-    NV16(1),
-    NV21(2),
-    YV12(3),
-    YUV_420_888(7),
-    JPEG(8),
-    BITMAP(4),
-    CM_SAMPLE_BUFFER_REF(5),
-    UI_IMAGE(6),
-    CV_PIXEL_BUFFER_REF(9);
-    
-    public final byte a;
 
-    bre(int i) {
-        this.a = i;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class bre extends c4 {
+    public static final Parcelable.Creator<bre> CREATOR = new xqe((byte) 13);
+    public final String a;
+    public final String b;
+    public final String c;
+
+    public bre(String str, String str2, String str3) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+    }
+
+    public final String toString() {
+        return b00.k(irb.m("DocumentId[packageName=", this.a, ", corpusName=", this.b, ", uri="), this.c, "]");
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.l(parcel, 1, this.a);
+        u2f.l(parcel, 2, this.b);
+        u2f.l(parcel, 3, this.c);
+        u2f.s(parcel, r);
     }
 }

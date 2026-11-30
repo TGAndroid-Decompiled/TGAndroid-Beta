@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.ui.ActionBar.e;
-public final class hn1 implements gfc {
+public final class hn1 implements ngc {
     public final byte a;
     public final long b;
     public final long c;
@@ -23,13 +23,13 @@ public final class hn1 implements gfc {
         Object obj2 = this.e;
         switch (b) {
             case 0:
-                ((cv1) obj2).S9(this.b, this.c, this.d, (Boolean) obj);
+                ((cv1) obj2).R9(this.b, this.c, this.d, (Boolean) obj);
                 return;
             default:
                 Boolean bool = (Boolean) obj;
                 i = ((e) ((qq1) obj2).b).currentAccount;
                 boolean z = false;
-                wza v = wza.v(i, false);
+                e1b v = e1b.v(i, false);
                 if (this.d.longValue() > 0 && bool.booleanValue()) {
                     z = true;
                 }

@@ -1,72 +1,49 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
+import android.graphics.Paint;
 import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.view.TextureView;
 import android.view.View;
 import android.widget.FrameLayout;
-public final class ft5 extends FrameLayout {
-    public final jl0 a;
-    private final Path b;
-    public final RectF c;
-    public float d;
-    public final ht5 e;
+public abstract class ft5 extends FrameLayout {
+    public static final int e = 0;
+    public at5 a;
+    public et5 b;
+    public dt5 c;
+    public boolean d;
 
-    public ft5(ht5 ht5Var, Context context) {
-        super(context);
-        this.e = ht5Var;
-        this.b = new Path();
-        this.c = new RectF();
-        this.d = -1.0f;
-        jl0 c = ht5Var.getBaseSimpleGlass().c.c(this, null, false);
-        c.q(awd.l(ht5Var.getResourceProvider()));
-        c.r(gl.M(6.0f));
-        this.a = c;
-        setWillNotDraw(false);
-        addView(ht5Var.e, que.c(-1.0f, -1));
+    public abstract View getButtonsLayout();
+
+    public abstract ct5 getCameraContainer();
+
+    public abstract RectF getCameraRect();
+
+    public abstract View getMuteImageView();
+
+    public abstract Paint getPaint();
+
+    public abstract TextureView getTextureView();
+
+    public final void setAnimationCallback(at5 at5Var) {
+        this.a = at5Var;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f = this.e.a.f;
-        if (f < 1.0f) {
-            return;
+    public abstract void setInternalPadding(int i);
+
+    public abstract void setIsMessageTransition(boolean z);
+
+    public final void setRecordingUiFrameCallback(dt5 dt5Var) {
+        this.c = dt5Var;
+        if (dt5Var != null) {
+            boolean z = this.d;
+            pr1 pr1Var = ((cv1) ((al6) dt5Var).b).a0;
+            if (pr1Var != null) {
+                pr1Var.setRoundVideoUiFrameClockActive(z);
+            }
         }
-        float min = Math.min(1.0f, f / gl.M(44.0f));
-        float M = (1.0f - min) * gl.M(24.0f);
-        RectF rectF = this.c;
-        rectF.set(M, 0.0f, getWidth() - M, f);
-        float min2 = Math.min(f / 2.0f, gl.M(22.0f));
-        int i = (Math.abs(min2 - this.d) > 0.5f ? 1 : (Math.abs(min2 - this.d) == 0.5f ? 0 : -1));
-        jl0 jl0Var = this.a;
-        if (i > 0) {
-            this.d = min2;
-            jl0Var.s(min2);
-        }
-        int M2 = gl.M(6.0f);
-        jl0Var.setBounds(((int) rectF.left) - M2, ((int) rectF.top) - M2, ((int) rectF.right) + M2, ((int) rectF.bottom) + M2);
-        jl0Var.setAlpha((int) (min * 255.0f));
-        jl0Var.draw(canvas);
-        canvas.save();
-        this.b.rewind();
-        this.b.addRoundRect(rectF, min2, min2, Path.Direction.CW);
-        canvas.clipPath(this.b);
-        super.dispatchDraw(canvas);
-        canvas.restore();
     }
 
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() > this.e.a.f) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.e.x, 1073741824));
+    public final void setTrimCallback(et5 et5Var) {
+        this.b = et5Var;
     }
 }

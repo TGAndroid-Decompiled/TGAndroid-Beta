@@ -1,41 +1,47 @@
 package defpackage;
+public final class lec implements vx2 {
+    public final lec a;
+    public final a93 b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public enum lec implements Parcelable {
-    USER_VERIFICATION_REQUIRED("required"),
-    USER_VERIFICATION_PREFERRED("preferred"),
-    USER_VERIFICATION_DISCOURAGED("discouraged");
-    
-    public static final Parcelable.Creator<lec> CREATOR = new zgd((byte) 21);
-    public final String a;
-
-    lec(String str) {
-        this.a = str;
+    public lec(lec lecVar, a93 a93Var) {
+        this.a = lecVar;
+        this.b = a93Var;
     }
 
-    public static lec a(String str) {
-        lec[] values;
-        for (lec lecVar : values()) {
-            if (str.equals(lecVar.a)) {
-                return lecVar;
+    public final void a(a93 a93Var) {
+        if (this.b != a93Var) {
+            lec lecVar = this.a;
+            if (lecVar != null) {
+                lecVar.a(a93Var);
+                return;
             }
+            return;
         }
-        throw new Exception(me4.y("User verification requirement ", str, " not supported"));
+        llb.g("Calling updateData inside updateData on the same DataStore instance is not supported\nsince updates made in the parent updateData call will not be visible to the nested\nupdateData call. See https://issuetracker.google.com/issues/241760537 for details.");
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
+    public final Object fold(Object obj, kt4 kt4Var) {
+        return kt4Var.invoke(obj, this);
     }
 
     @Override
-    public final String toString() {
-        return this.a;
+    public final vx2 get(wx2 wx2Var) {
+        return cie.a(this, wx2Var);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
+    public final wx2 getKey() {
+        return cj7.d;
+    }
+
+    @Override
+    public final xx2 minusKey(wx2 wx2Var) {
+        return cie.b(this, wx2Var);
+    }
+
+    @Override
+    public final xx2 plus(xx2 xx2Var) {
+        return cie.c(this, xx2Var);
     }
 }

@@ -1,32 +1,17 @@
 package defpackage;
 
-import android.view.ViewTreeObserver;
-public final class f95 implements ViewTreeObserver.OnPreDrawListener {
-    public final byte a;
-    public final ha5 b;
+import androidx.recyclerview.widget.RecyclerView;
+public final class f95 extends kb9 {
+    public final lb5 a;
 
-    public f95(ha5 ha5Var, byte b) {
-        this.a = b;
-        this.b = ha5Var;
+    public f95(lb5 lb5Var) {
+        this.a = lb5Var;
     }
 
     @Override
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        ha5 ha5Var = this.b;
-        switch (b) {
-            case 0:
-                ha5Var.J1.getViewTreeObserver().removeOnPreDrawListener(this);
-                ha5Var.T3.h(null);
-                gl.W3(ha5Var.e4);
-                ha5Var.b.requestLayout();
-                return false;
-            default:
-                ha5Var.J1.getViewTreeObserver().removeOnPreDrawListener(this);
-                ha5Var.T3.h(null);
-                gl.W3(ha5Var.e4);
-                ha5Var.b.requestLayout();
-                return false;
-        }
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        lb5 lb5Var = this.a;
+        lb5Var.b.invalidate();
+        lb5Var.T3.invalidate();
     }
 }

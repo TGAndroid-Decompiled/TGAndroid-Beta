@@ -1,56 +1,42 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
-public final class vg6 implements Runnable {
-    public final byte a;
-    public final xg6 b;
+import android.os.Bundle;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.play.core.integrity.IntegrityTokenResponse;
+import org.telegram.tgnet.TLRPC;
+public final class vg6 implements OnSuccessListener {
+    public final byte a = 0;
+    public final ak6 b;
+    public final String c;
+    public final TLRPC.auth_SentCode d;
+    public final Bundle e;
+    public final boolean f;
 
-    public vg6(xg6 xg6Var, byte b) {
-        this.a = b;
-        this.b = xg6Var;
+    public vg6(ak6 ak6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z) {
+        this.b = ak6Var;
+        this.e = bundle;
+        this.d = auth_sentcode;
+        this.c = str;
+        this.f = z;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = 1;
-        xg6 xg6Var = this.b;
-        switch (b) {
+    public final void onSuccess(Object obj) {
+        switch (this.a) {
             case 0:
-                l7 l7Var = xg6Var.c;
-                l7Var.requestFocus();
-                String str = xg6Var.L;
-                if (str != null && str.length() > 1) {
-                    String obj = l7Var.getText().toString();
-                    int length = obj.length();
-                    int i2 = 0;
-                    while (i2 < length && obj.charAt(i2) <= ' ') {
-                        i2++;
-                    }
-                    int length2 = xg6Var.L.length() + i2;
-                    if (length2 < 0 || length2 >= obj.length() || obj.charAt(length2) != ' ') {
-                        i = 0;
-                    }
-                    l7Var.setSelection(Utilities.j(length2 + i, obj.length(), 0), l7Var.getText().length());
-                    return;
-                }
-                l7Var.setSelection(0, l7Var.getText().length());
-                return;
-            case 1:
-                xg6Var.p(true);
-                return;
-            case 2:
-                xg6Var.n(false);
+                this.b.s1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
                 return;
             default:
-                l7 l7Var2 = xg6Var.c;
-                if (l7Var2 != null) {
-                    l7Var2.requestFocus();
-                    l7Var2.setSelection(l7Var2.length());
-                    gl.F3(l7Var2);
-                    return;
-                }
+                this.b.t1(this.c, this.d, this.e, this.f, (kw9) obj);
                 return;
         }
+    }
+
+    public vg6(ak6 ak6Var, String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
+        this.b = ak6Var;
+        this.c = str;
+        this.d = auth_sentcode;
+        this.e = bundle;
+        this.f = z;
     }
 }

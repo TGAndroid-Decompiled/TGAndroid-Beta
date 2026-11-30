@@ -12,15 +12,15 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.HashSet;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
-public final class hw extends l99 {
+public final class hw extends ra9 {
     public final byte f3 = 1;
     public final Object g3;
     public final KeyEvent.Callback h3;
 
-    public hw(nl2 nl2Var, Activity activity) {
+    public hw(ol2 ol2Var, Activity activity) {
         super(activity, null);
-        this.h3 = nl2Var;
-        this.g3 = new zm3((byte) 7);
+        this.h3 = ol2Var;
+        this.g3 = new cn3((byte) 8);
     }
 
     public final void C1(boolean z, int i, int i2, int i3, int i4) {
@@ -48,44 +48,44 @@ public final class hw extends l99 {
                 super.dispatchDraw(canvas);
                 return;
             case 1:
-                nl2 nl2Var = (nl2) callback;
-                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (nl2Var.d * 255.0f), 31);
+                ol2 ol2Var = (ol2) callback;
+                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (ol2Var.d * 255.0f), 31);
                 canvas.save();
                 float paddingLeft = getPaddingLeft();
                 float width = getWidth() - getPaddingRight();
                 canvas.clipRect(paddingLeft, 0.0f, width, getHeight());
-                canvas.translate((1.0f - nl2Var.d) * width, 0.0f);
+                canvas.translate((1.0f - ol2Var.d) * width, 0.0f);
                 super.dispatchDraw(canvas);
                 canvas.restore();
                 canvas.save();
-                RectF rectF = gl.P;
-                rectF.set(paddingLeft, 0.0f, gl.M(12.0f) + paddingLeft, getHeight());
-                zm3 zm3Var = (zm3) obj;
-                zm3Var.r(canvas, rectF, 0, nl2Var.d);
-                rectF.set(width - gl.M(12.0f), 0.0f, width, getHeight());
-                zm3Var.r(canvas, rectF, 2, nl2Var.d);
+                RectF rectF = hl.P;
+                rectF.set(paddingLeft, 0.0f, hl.M(12.0f) + paddingLeft, getHeight());
+                cn3 cn3Var = (cn3) obj;
+                cn3Var.r(canvas, rectF, 0, ol2Var.d);
+                rectF.set(width - hl.M(12.0f), 0.0f, width, getHeight());
+                cn3Var.r(canvas, rectF, 2, ol2Var.d);
                 canvas.restore();
                 canvas.restore();
                 return;
             default:
                 Paint paint = (Paint) obj;
-                uy3 uy3Var = (uy3) callback;
-                lm lmVar = uy3Var.G1;
-                if (lmVar != null && uy3Var.E1 >= 0 && uy3Var.F1 >= 0 && uy3Var.r1 != null && this.H) {
-                    float e = lmVar.e(false, 0.0f);
+                xy3 xy3Var = (xy3) callback;
+                mm mmVar = xy3Var.G1;
+                if (mmVar != null && xy3Var.E1 >= 0 && xy3Var.F1 >= 0 && xy3Var.r1 != null && this.H) {
+                    float e = mmVar.e(false, 0.0f);
                     if (e > 0.0f) {
                         int i = Integer.MAX_VALUE;
                         int i2 = Integer.MIN_VALUE;
                         for (int i3 = 0; i3 < getChildCount(); i3++) {
                             View childAt = getChildAt(i3);
                             int S = RecyclerView.S(childAt);
-                            if (S != -1 && S >= uy3Var.E1 && S <= uy3Var.F1) {
+                            if (S != -1 && S >= xy3Var.E1 && S <= xy3Var.F1) {
                                 i = Math.min(i, childAt.getTop() + ((int) childAt.getTranslationY()));
                                 i2 = Math.max(i2, childAt.getBottom() + ((int) childAt.getTranslationY()));
                             }
                         }
                         if (i < i2) {
-                            paint.setColor(pqb.p1(e, pqb.v0(pqb.Ce, this.o2)));
+                            paint.setColor(xrb.p1(e, xrb.v0(xrb.Ce, this.o2)));
                             canvas.drawRect(0.0f, i, getMeasuredWidth(), i2, paint);
                         }
                         invalidate();
@@ -134,9 +134,9 @@ public final class hw extends l99 {
             default:
                 return;
             case 2:
-                uy3 uy3Var = (uy3) this.h3;
-                uy3Var.p1.a();
-                uy3Var.b.invalidate();
+                xy3 xy3Var = (xy3) this.h3;
+                xy3Var.p1.a();
+                xy3Var.b.invalidate();
                 return;
         }
     }
@@ -146,8 +146,8 @@ public final class hw extends l99 {
         switch (this.f3) {
             case 2:
                 super.onDetachedFromWindow();
-                uy3 uy3Var = (uy3) this.h3;
-                gm.release(uy3Var.b, uy3Var.l1);
+                xy3 xy3Var = (xy3) this.h3;
+                hm.release(xy3Var.b, xy3Var.l1);
                 return;
             default:
                 super.onDetachedFromWindow();
@@ -180,9 +180,9 @@ public final class hw extends l99 {
                 getParent().requestDisallowInterceptTouchEvent(true);
                 return super.onInterceptTouchEvent(motionEvent);
             default:
-                ax2 e = ax2.e();
-                uy3 uy3Var = (uy3) this.h3;
-                boolean h = e.h(motionEvent, uy3Var.q1, uy3Var.H1, this.o2);
+                cx2 e = cx2.e();
+                xy3 xy3Var = (xy3) this.h3;
+                boolean h = e.h(motionEvent, xy3Var.q1, xy3Var.H1, this.o2);
                 if (!super.onInterceptTouchEvent(motionEvent) && !h) {
                     return false;
                 }
@@ -205,7 +205,7 @@ public final class hw extends l99 {
                 return;
             case 2:
                 super.onLayout(z, i, i2, i3, i4);
-                ((uy3) callback).p1.a();
+                ((xy3) callback).p1.a();
                 return;
         }
     }
@@ -215,7 +215,7 @@ public final class hw extends l99 {
         switch (this.f3) {
             case 2:
                 View.MeasureSpec.getSize(i);
-                ((uy3) this.h3).x1.x1(40);
+                ((xy3) this.h3).x1.x1(40);
                 super.onMeasure(i, i2);
                 return;
             default:
@@ -241,9 +241,9 @@ public final class hw extends l99 {
         }
     }
 
-    public hw(uy3 uy3Var, Context context, kqb kqbVar) {
-        super(context, kqbVar);
-        this.h3 = uy3Var;
+    public hw(xy3 xy3Var, Context context, trb trbVar) {
+        super(context, trbVar);
+        this.h3 = xy3Var;
         this.g3 = new Paint(1);
     }
 

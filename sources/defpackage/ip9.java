@@ -1,46 +1,62 @@
 package defpackage;
 
-import java.io.File;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class ip9 implements ap7 {
-    public final int a;
-    public final String b;
-    public boolean c;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
+public final class ip9 implements iqb {
+    public final Layout a;
+    public final int b;
+    public final int c;
+    public final np9 d;
 
-    public ip9(String str, int i) {
-        this.a = i;
-        this.b = str;
-        ep7.f(i).a(this, ep7.U1);
-        ep7.f(i).a(this, ep7.V1);
-        tc4.H(i).i0(false, 50331648, str, true);
-    }
-
-    public final void a() {
-        int i = this.a;
-        ep7.f(i).n(this, ep7.U1);
-        ep7.f(i).n(this, ep7.V1);
+    public ip9(np9 np9Var, Layout layout, int i, int i2) {
+        this.d = np9Var;
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ep7.U1) {
-            String str = (String) objArr[0];
-            if (!this.c && str.equals(this.b)) {
-                TLRPC.InputFile inputFile = (TLRPC.InputFile) objArr[1];
-                TL_account.uploadRingtone uploadringtone = new TL_account.uploadRingtone();
-                uploadringtone.file = inputFile;
-                uploadringtone.file_name = inputFile.name;
-                String E = tc4.E(new File(inputFile.name));
-                uploadringtone.mime_type = E;
-                if ("ogg".equals(E)) {
-                    uploadringtone.mime_type = "audio/ogg";
-                } else {
-                    uploadringtone.mime_type = "audio/mpeg";
-                }
-                ConnectionsManager.getInstance(this.a).sendRequest(uploadringtone, new t25(this, (byte) 29));
+    public final Layout a() {
+        return this.a;
+    }
+
+    @Override
+    public final Rect c() {
+        return null;
+    }
+
+    @Override
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override
+    public final int getRow() {
+        return 0;
+    }
+
+    @Override
+    public final CharSequence getText() {
+        TL_iv.RichText richText;
+        mk0 mk0Var = this.d.a;
+        if (mk0Var != null) {
+            TL_iv.PageBlock pageBlock = mk0Var.b;
+            if ((pageBlock instanceof TL_iv.pageBlockTable) && (richText = ((TL_iv.pageBlockTable) pageBlock).title) != null) {
+                return cq9.r(richText, null, true);
             }
+            return "";
         }
+        return "";
+    }
+
+    @Override
+    public final int getX() {
+        return this.b;
+    }
+
+    @Override
+    public final int getY() {
+        return this.c;
     }
 }

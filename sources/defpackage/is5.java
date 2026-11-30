@@ -1,61 +1,100 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class is5 implements Iterable {
-    public static final is5 d = new is5(1, 0, 1);
-    public final int a;
-    public final int b;
-    public final int c;
+import android.content.ClipDescription;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.ResultReceiver;
+import android.text.TextUtils;
+import android.view.inputmethod.InputConnection;
+import android.view.inputmethod.InputConnectionWrapper;
+public final class is5 extends InputConnectionWrapper {
+    public final js5 a;
 
-    public is5(int i, int i2, int i3) {
-        if (i3 != 0) {
-            if (i3 != Integer.MIN_VALUE) {
-                this.a = i;
-                this.b = gze.a(i, i2, i3);
-                this.c = i3;
-                return;
-            }
-            kr5.i("Step must be greater than Int.MIN_VALUE to avoid overflow on negation.");
-            throw null;
-        }
-        kr5.i("Step must be non-zero.");
-        throw null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof is5) {
-            if (!isEmpty() || !((is5) obj).isEmpty()) {
-                is5 is5Var = (is5) obj;
-                if (this.a == is5Var.a && this.b == is5Var.b) {
-                    return true;
-                }
-                return false;
-            }
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        if (isEmpty()) {
-            return -1;
-        }
-        return (this.a * 31) + this.b;
-    }
-
-    public final boolean isEmpty() {
-        if (this.a > this.b) {
-            return true;
-        }
-        return false;
+    public is5(InputConnection inputConnection, js5 js5Var) {
+        super(inputConnection, false);
+        this.a = js5Var;
     }
 
     @Override
-    public final Iterator iterator() {
-        return new hs5(this.a, this.b, this.c);
-    }
-
-    public final String toString() {
-        return this.a + ".." + this.b;
+    public final boolean performPrivateCommand(String str, Bundle bundle) {
+        Object[] objArr;
+        String str2;
+        ResultReceiver resultReceiver;
+        String str3;
+        String str4;
+        String str5;
+        String str6;
+        String str7;
+        js5 js5Var = this.a;
+        boolean z = false;
+        z = false;
+        z = false;
+        z = false;
+        if (bundle != null) {
+            if (TextUtils.equals("androidx.core.view.inputmethod.InputConnectionCompat.COMMIT_CONTENT", str)) {
+                objArr = null;
+            } else if (TextUtils.equals("android.support.v13.view.inputmethod.InputConnectionCompat.COMMIT_CONTENT", str)) {
+                objArr = 1;
+            }
+            if (objArr != null) {
+                str2 = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_RESULT_RECEIVER";
+            } else {
+                str2 = "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_RESULT_RECEIVER";
+            }
+            try {
+                resultReceiver = (ResultReceiver) bundle.getParcelable(str2);
+                if (objArr != null) {
+                    str3 = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_URI";
+                } else {
+                    str3 = "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_URI";
+                }
+                try {
+                    Uri uri = (Uri) bundle.getParcelable(str3);
+                    if (objArr != null) {
+                        str4 = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_DESCRIPTION";
+                    } else {
+                        str4 = "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_DESCRIPTION";
+                    }
+                    ClipDescription clipDescription = (ClipDescription) bundle.getParcelable(str4);
+                    if (objArr != null) {
+                        str5 = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_LINK_URI";
+                    } else {
+                        str5 = "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_LINK_URI";
+                    }
+                    Uri uri2 = (Uri) bundle.getParcelable(str5);
+                    if (objArr != null) {
+                        str6 = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_FLAGS";
+                    } else {
+                        str6 = "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_FLAGS";
+                    }
+                    int i = bundle.getInt(str6);
+                    if (objArr != null) {
+                        str7 = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_OPTS";
+                    } else {
+                        str7 = "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_OPTS";
+                    }
+                    Bundle bundle2 = (Bundle) bundle.getParcelable(str7);
+                    if (uri != null && clipDescription != null) {
+                        z = js5Var.e(new bj4(uri, clipDescription, uri2), i, bundle2);
+                    }
+                    if (resultReceiver != null) {
+                        resultReceiver.send(z ? 1 : 0, null);
+                    }
+                } catch (Throwable th) {
+                    th = th;
+                    if (resultReceiver != null) {
+                        resultReceiver.send(0, null);
+                    }
+                    throw th;
+                }
+            } catch (Throwable th2) {
+                th = th2;
+                resultReceiver = null;
+            }
+        }
+        if (z) {
+            return true;
+        }
+        return super.performPrivateCommand(str, bundle);
     }
 }

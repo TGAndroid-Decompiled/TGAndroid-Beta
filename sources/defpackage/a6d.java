@@ -1,12 +1,11 @@
 package defpackage;
 
-import android.content.Intent;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class a6d {
-    public final Intent a;
-    public final TaskCompletionSource b = new TaskCompletionSource();
-
-    public a6d(Intent intent) {
-        this.a = intent;
+import android.view.KeyboardShortcutGroup;
+import android.view.Menu;
+import android.view.Window;
+import java.util.List;
+public abstract class a6d {
+    public static void a(Window.Callback callback, List<KeyboardShortcutGroup> list, Menu menu, int i) {
+        callback.onProvideKeyboardShortcuts(list, menu, i);
     }
 }

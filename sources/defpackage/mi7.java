@@ -1,35 +1,50 @@
 package defpackage;
-public final class mi7 {
-    public final float[] a;
-    public final float[] b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final boolean f;
-    public final float[] g;
-    public final float[] h;
-    public final float[] i;
-    public final float[] j = new float[3];
 
-    public mi7(float[] fArr, float[] fArr2, float f, float f2, float f3) {
-        boolean z;
-        this.a = fArr;
-        this.b = fArr2;
-        this.c = f;
-        this.d = f2;
-        this.e = f3;
-        if (f2 > f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.f = z;
-        this.g = new float[fArr.length];
-        this.h = new float[fArr.length];
-        this.i = new float[fArr.length];
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class mi7 extends c4 {
+    public static final Parcelable.Creator<mi7> CREATOR = new had((byte) 13);
+    public final int a;
+    public final int b;
+    public final int c;
+    public final long d;
+    public final long e;
+    public final String f;
+    public final String h;
+    public final int n;
+    public final int r;
+
+    public mi7(int i, int i2, int i3, long j, long j2, String str, String str2, int i4, int i5) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = j;
+        this.e = j2;
+        this.f = str;
+        this.h = str2;
+        this.n = i4;
+        this.r = i5;
     }
 
-    public final void a(int[] r43, int[] r44, float r45, defpackage.ni7 r46, boolean r47) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mi7.a(int[], int[], float, ni7, boolean):void");
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        u2f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        u2f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        u2f.q(parcel, 4, 8);
+        parcel.writeLong(this.d);
+        u2f.q(parcel, 5, 8);
+        parcel.writeLong(this.e);
+        u2f.l(parcel, 6, this.f);
+        u2f.l(parcel, 7, this.h);
+        u2f.q(parcel, 8, 4);
+        parcel.writeInt(this.n);
+        u2f.q(parcel, 9, 4);
+        parcel.writeInt(this.r);
+        u2f.s(parcel, r);
     }
 }

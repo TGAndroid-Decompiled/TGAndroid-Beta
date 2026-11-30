@@ -1,17 +1,10 @@
 package defpackage;
-public final class q3e implements us7 {
-    public static final q3e a = new Object();
-
-    static {
-        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
+public abstract class q3e {
+    public static final ti2 a(hca hcaVar) {
+        hcaVar.getClass();
+        if (hcaVar instanceof ica) {
+            return a(((ica) hcaVar).a);
         }
-        throw new ClassCastException();
+        return null;
     }
 }

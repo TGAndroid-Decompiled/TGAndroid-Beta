@@ -1,52 +1,56 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import java.util.HashMap;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 public abstract class jed {
-    public static final mf6 a = new mf6("CastDynamiteModule", null);
+    public static final rg6 a = new rg6("MetadataUtils", null);
+    public static final String[] b;
+    public static final String c;
 
-    public static cfd a(Context context, nd1 nd1Var, ekd ekdVar, HashMap hashMap) {
-        cfd s6dVar;
-        efd b = b(context);
-        ws7 ws7Var = new ws7(context.getApplicationContext());
-        Parcel R = b.R();
-        xnd.d(R, ws7Var);
-        xnd.c(R, nd1Var);
-        xnd.d(R, ekdVar);
-        R.writeMap(hashMap);
-        Parcel T = b.T(R, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        int i = yed.b;
-        if (readStrongBinder == null) {
-            s6dVar = 0;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ICastContext");
-            if (queryLocalInterface instanceof cfd) {
-                s6dVar = (cfd) queryLocalInterface;
-            } else {
-                s6dVar = new s6d(readStrongBinder, "com.google.android.gms.cast.framework.ICastContext", (byte) 3);
-            }
-        }
-        T.recycle();
-        return s6dVar;
+    static {
+        String[] strArr = {"Z", "+hh", "+hhmm", "+hh:mm"};
+        b = strArr;
+        c = "yyyyMMdd'T'HHmmss".concat(String.valueOf(strArr[0]));
     }
 
-    public static efd b(Context context) {
+    public static java.util.Calendar a(java.lang.String r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jed.a(java.lang.String):java.util.Calendar");
+    }
+
+    public static JSONArray b(ArrayList arrayList) {
+        arrayList.getClass();
+        JSONArray jSONArray = new JSONArray();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            z1d z1dVar = (z1d) obj;
+            z1dVar.getClass();
+            JSONObject jSONObject = new JSONObject();
+            try {
+                jSONObject.put("url", z1dVar.b.toString());
+                jSONObject.put("width", z1dVar.c);
+                jSONObject.put("height", z1dVar.d);
+            } catch (JSONException unused) {
+            }
+            jSONArray.put(jSONObject);
+        }
+        return jSONArray;
+    }
+
+    public static void c(ArrayList arrayList, JSONArray jSONArray) {
         try {
-            IBinder b = ft3.c(context, ft3.b, "com.google.android.gms.cast.framework.dynamite").b("com.google.android.gms.cast.framework.internal.CastDynamiteModuleImpl");
-            if (b == null) {
-                return null;
+            arrayList.clear();
+            for (int i = 0; i < jSONArray.length(); i++) {
+                try {
+                    arrayList.add(new z1d(jSONArray.getJSONObject(i)));
+                } catch (IllegalArgumentException unused) {
+                }
             }
-            IInterface queryLocalInterface = b.queryLocalInterface("com.google.android.gms.cast.framework.internal.ICastDynamiteModule");
-            if (queryLocalInterface instanceof efd) {
-                return (efd) queryLocalInterface;
-            }
-            return new s6d(b, "com.google.android.gms.cast.framework.internal.ICastDynamiteModule", (byte) 3);
-        } catch (ct3 e) {
-            throw new Exception(e);
+        } catch (JSONException unused2) {
         }
     }
 }

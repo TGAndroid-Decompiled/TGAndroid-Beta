@@ -1,41 +1,32 @@
 package defpackage;
 
-import java.util.Set;
-public abstract class hfd extends y6d implements Set, j$.util.Set {
-    public transient hed n;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class hfd extends c4 {
+    public static final Parcelable.Creator<hfd> CREATOR = new bed((byte) 14);
+    public final boolean a;
 
-    @Override
+    public hfd(boolean z) {
+        this.a = z;
+    }
+
     public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
+        if (!(obj instanceof hfd) || this.a != ((hfd) obj).a) {
+            return false;
         }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    if (containsAll(set)) {
-                        return true;
-                    }
-                    return false;
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
     }
 
     @Override
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        for (Object obj : this) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
-        }
-        return i2;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        u2f.s(parcel, r);
     }
 }

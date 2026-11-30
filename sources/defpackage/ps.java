@@ -8,7 +8,7 @@ import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Function;
-public final class ps extends goa implements Map, j$.util.Map {
+public final class ps extends npa implements Map, j$.util.Map {
     public ls d;
     public ns e;
     public js f;
@@ -95,7 +95,7 @@ public final class ps extends goa implements Map, j$.util.Map {
             }
             return;
         }
-        ag.b();
+        bg.b();
     }
 
     @Override

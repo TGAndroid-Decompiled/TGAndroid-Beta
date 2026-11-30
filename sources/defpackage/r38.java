@@ -1,16 +1,17 @@
 package defpackage;
+public final class r38 extends d6 {
+    public final g48 a;
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class r38 extends c4 {
-    public static final Parcelable.Creator<r38> CREATOR = new knf((byte) 16);
-    public PendingIntent a;
+    public r38(g48 g48Var) {
+        this.a = g48Var;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.k(parcel, 1, this.a, i);
-        a1f.s(parcel, r);
+    public final void b(int r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r38.b(int):void");
+    }
+
+    public final boolean c(defpackage.qg7 r34, defpackage.wn4 r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r38.c(qg7, wn4):boolean");
     }
 }

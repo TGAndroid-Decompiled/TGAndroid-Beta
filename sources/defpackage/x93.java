@@ -1,85 +1,113 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
+import java.lang.reflect.Array;
 import java.util.Arrays;
-import java.util.logging.Logger;
-public final class x93 extends tf0 {
-    public static final Logger m = Logger.getLogger(x93.class.getName());
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public long h;
-    public long i;
-    public y30 j;
-    public ArrayList k;
-    public byte[] l;
+import java.util.Collection;
+import java.util.Iterator;
+public abstract class x93 {
+    public static final Object[] a = new Object[0];
 
-    @Override
-    public final void b(ByteBuffer byteBuffer) {
-        tf0 a;
-        this.d = wse.a(byteBuffer.get());
-        int a2 = wse.a(byteBuffer.get());
-        this.e = a2 >>> 2;
-        this.f = (a2 >> 1) & 1;
-        this.g = wse.a(byteBuffer.get()) + (wse.f(byteBuffer) << 8);
-        this.h = wse.g(byteBuffer);
-        this.i = wse.g(byteBuffer);
-        int remaining = byteBuffer.remaining();
-        Logger logger = m;
-        if (remaining > 2) {
-            int position = byteBuffer.position();
-            tf0 a3 = ts7.a(this.d, byteBuffer);
-            int position2 = byteBuffer.position() - position;
-            logger.finer(a3 + " - DecoderConfigDescr1 read: " + position2 + ", size: " + Integer.valueOf(a3.a()));
-            int a4 = a3.a();
-            if (position2 < a4) {
-                byte[] bArr = new byte[a4 - position2];
-                this.l = bArr;
-                byteBuffer.get(bArr);
-            }
-            if (a3 instanceof y30) {
-                this.j = (y30) a3;
-            }
-        }
-        while (byteBuffer.remaining() > 2) {
-            long position3 = byteBuffer.position();
-            logger.finer(ts7.a(this.d, byteBuffer) + " - DecoderConfigDescr2 read: " + (byteBuffer.position() - position3) + ", size: " + Integer.valueOf(a.a()));
-        }
+    public static final String a(Object obj) {
+        return Integer.toHexString(System.identityHashCode(obj));
     }
 
-    public final String toString() {
-        String obj;
-        StringBuilder sb = new StringBuilder("DecoderConfigDescriptor{objectTypeIndication=");
-        sb.append(this.d);
-        sb.append(", streamType=");
-        sb.append(this.e);
-        sb.append(", upStream=");
-        sb.append(this.f);
-        sb.append(", bufferSizeDB=");
-        sb.append(this.g);
-        sb.append(", maxBitRate=");
-        sb.append(this.h);
-        sb.append(", avgBitRate=");
-        sb.append(this.i);
-        sb.append(", decoderSpecificInfo=null, audioSpecificInfo=");
-        sb.append(this.j);
-        sb.append(", configDescriptorDeadBytes=");
-        byte[] bArr = this.l;
-        if (bArr == null) {
-            bArr = new byte[0];
+    public static final Object[] b(Collection collection) {
+        int size = collection.size();
+        if (size != 0) {
+            Iterator it = collection.iterator();
+            if (it.hasNext()) {
+                Object[] objArr = new Object[size];
+                int i = 0;
+                while (true) {
+                    int i2 = i + 1;
+                    objArr[i] = it.next();
+                    if (i2 >= objArr.length) {
+                        if (!it.hasNext()) {
+                            return objArr;
+                        }
+                        int i3 = ((i2 * 3) + 1) >>> 1;
+                        if (i3 <= i2) {
+                            i3 = 2147483645;
+                            if (i2 >= 2147483645) {
+                                throw new OutOfMemoryError();
+                            }
+                        }
+                        objArr = Arrays.copyOf(objArr, i3);
+                    } else if (!it.hasNext()) {
+                        return Arrays.copyOf(objArr, i2);
+                    }
+                    i = i2;
+                }
+            }
         }
-        sb.append(uhd.a(0, bArr));
-        sb.append(", profileLevelIndicationDescriptors=");
-        ArrayList arrayList = this.k;
-        if (arrayList == null) {
-            obj = "null";
+        return a;
+    }
+
+    public static final Object[] c(Collection collection, Object[] objArr) {
+        Object[] objArr2;
+        int size = collection.size();
+        int i = 0;
+        if (size == 0) {
+            if (objArr.length > 0) {
+                objArr[0] = null;
+                return objArr;
+            }
         } else {
-            obj = Arrays.asList(arrayList).toString();
+            Iterator it = collection.iterator();
+            if (!it.hasNext()) {
+                if (objArr.length > 0) {
+                    objArr[0] = null;
+                }
+            } else {
+                if (size <= objArr.length) {
+                    objArr2 = objArr;
+                } else {
+                    Object newInstance = Array.newInstance(objArr.getClass().getComponentType(), size);
+                    newInstance.getClass();
+                    objArr2 = (Object[]) newInstance;
+                }
+                while (true) {
+                    int i2 = i + 1;
+                    objArr2[i] = it.next();
+                    if (i2 >= objArr2.length) {
+                        if (!it.hasNext()) {
+                            return objArr2;
+                        }
+                        int i3 = ((i2 * 3) + 1) >>> 1;
+                        if (i3 <= i2) {
+                            i3 = 2147483645;
+                            if (i2 >= 2147483645) {
+                                throw new OutOfMemoryError();
+                            }
+                        }
+                        objArr2 = Arrays.copyOf(objArr2, i3);
+                    } else if (!it.hasNext()) {
+                        if (objArr2 == objArr) {
+                            objArr[i2] = null;
+                            return objArr;
+                        }
+                        return Arrays.copyOf(objArr2, i2);
+                    }
+                    i = i2;
+                }
+            }
         }
-        sb.append(obj);
-        sb.append('}');
-        return sb.toString();
+        return objArr;
+    }
+
+    public static final String d(kx2 kx2Var) {
+        Object xh9Var;
+        if (kx2Var instanceof lp3) {
+            return ((lp3) kx2Var).toString();
+        }
+        try {
+            xh9Var = kx2Var + '@' + a(kx2Var);
+        } catch (Throwable th) {
+            xh9Var = new xh9(th);
+        }
+        if (yh9.a(xh9Var) != null) {
+            xh9Var = kx2Var.getClass().getName() + '@' + a(kx2Var);
+        }
+        return (String) xh9Var;
     }
 }

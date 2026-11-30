@@ -1,38 +1,21 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class b3b extends bi2 {
-    public static final ui4 h;
-    public static final ui4 n;
-    public long[] f;
+import android.content.Context;
+import android.view.View;
+public final class b3b extends zbc {
+    public static final int b = 0;
 
     static {
-        d94 d94Var = new d94(b3b.class, "StaticChunkOffsetBox.java");
-        h = d94Var.e(d94Var.d("getChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "", "", "[J"));
-        n = d94Var.e(d94Var.d("setChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "[J", "chunkOffsets", "void"));
+        zbc.h(new zbc());
     }
 
     @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = zxd.a(wse.g(byteBuffer));
-        this.f = new long[a];
-        for (int i = 0; i < a; i++) {
-            this.f[i] = wse.g(byteBuffer);
-        }
+    public final void b(android.view.View r32, defpackage.acc r33, boolean r34, defpackage.jdc r35, defpackage.odc r36) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b3b.b(android.view.View, acc, boolean, jdc, odc):void");
     }
 
     @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.f.length);
-        for (long j : this.f) {
-            byteBuffer.putInt((int) j);
-        }
-    }
-
-    @Override
-    public final long getContentSize() {
-        return (this.f.length << 2) + 8;
+    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
+        return new c3b(i, trbVar, context);
     }
 }

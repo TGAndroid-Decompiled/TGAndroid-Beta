@@ -1,36 +1,26 @@
 package defpackage;
+public final class zfe extends bde {
+    public final transient Object[] r;
+    public final transient boolean s;
+    public final transient int w;
 
-import java.util.Comparator;
-public final class zfe implements Comparator {
-    public static final zfe a;
-    public static final zfe[] b;
-
-    static {
-        ?? r0 = new Enum("INSTANCE", 0);
-        a = r0;
-        b = new zfe[]{r0};
-    }
-
-    public static zfe[] values() {
-        return (zfe[]) b.clone();
+    public zfe(int i, int i2, Object[] objArr) {
+        super((byte) 5);
+        this.r = objArr;
+        this.s = i;
+        this.w = i2;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        byte[] bArr = (byte[]) obj;
-        byte[] bArr2 = (byte[]) obj2;
-        int min = Math.min(bArr.length, bArr2.length);
-        for (int i = 0; i < min; i++) {
-            int i2 = (bArr[i] & 255) - (bArr2[i] & 255);
-            if (i2 != 0) {
-                return i2;
-            }
-        }
-        return bArr.length - bArr2.length;
+    public final Object get(int i) {
+        yaf.a(i, this.w);
+        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
+        obj.getClass();
+        return obj;
     }
 
     @Override
-    public final String toString() {
-        return "UnsignedBytes.lexicographicalComparator() (pure Java version)";
+    public final int size() {
+        return this.w;
     }
 }

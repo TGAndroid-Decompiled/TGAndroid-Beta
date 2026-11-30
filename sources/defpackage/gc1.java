@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.text.TextPaint;
-public final class gc1 implements ztc {
+public final class gc1 implements kvc {
     public final byte a;
     public final TextPaint b;
 

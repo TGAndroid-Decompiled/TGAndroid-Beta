@@ -1,79 +1,85 @@
 package defpackage;
 
-import android.webkit.JavascriptInterface;
-public final class pf8 {
-    public final ne8 a;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.widget.FrameLayout;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.ui.PhotoViewer;
+public final class pf8 extends b16 {
+    public boolean i2;
+    public final PhotoViewer j2;
 
-    public pf8(ne8 ne8Var) {
-        this.a = ne8Var;
+    public pf8(PhotoViewer photoViewer, Context context, Activity activity, int i, Bitmap bitmap, Bitmap bitmap2, int i2, ArrayList arrayList, mq6 mq6Var, fd8 fd8Var, trb trbVar) {
+        super(context, activity, i, bitmap, bitmap2, i2, arrayList, mq6Var, fd8Var, trbVar);
+        this.j2 = photoViewer;
     }
 
-    @JavascriptInterface
-    public void onPlayerError(String str) {
-        gl.d3(new vf7(this, Integer.parseInt(str), (byte) 8));
+    @Override
+    public final FrameLayout getCaptionsBulletinContainer() {
+        return this.j2.f0;
     }
 
-    @JavascriptInterface
-    public void onPlayerLoaded() {
-        gl.d3(new nf8(this, (byte) 0));
-    }
-
-    @JavascriptInterface
-    public void onPlayerNotifyBufferedPosition(float f) {
-        this.a.K = f;
-    }
-
-    @JavascriptInterface
-    public void onPlayerNotifyCurrentPosition(int i) {
-        this.a.J = i * 1000;
-    }
-
-    @JavascriptInterface
-    public void onPlayerNotifyDuration(int i) {
-        ne8 ne8Var = this.a;
-        ne8Var.I = i * 1000;
-        String str = ne8Var.s;
-        if (str != null) {
-            ne8Var.g(str);
-            ne8Var.s = null;
+    @Override
+    public final long getCaptionsTrimEnd() {
+        PhotoViewer photoViewer = this.j2;
+        te8 te8Var = photoViewer.Y7;
+        if (te8Var == null) {
+            return 0L;
         }
+        return te8Var.getRightProgress() * ((float) photoViewer.z0());
     }
 
-    @JavascriptInterface
-    public void onPlayerStateChange(String str) {
-        boolean z;
+    @Override
+    public final long getCaptionsTrimStart() {
+        PhotoViewer photoViewer = this.j2;
+        te8 te8Var = photoViewer.Y7;
+        if (te8Var == null) {
+            return 0L;
+        }
+        return te8Var.getLeftProgress() * ((float) photoViewer.z0());
+    }
+
+    @Override
+    public final File getCaptionsVideoFile() {
         int i;
-        int parseInt = Integer.parseInt(str);
-        ne8 ne8Var = this.a;
-        boolean z2 = ne8Var.H;
-        boolean z3 = false;
-        if (parseInt != 1 && parseInt != 3) {
-            z = false;
-        } else {
-            z = true;
+        PhotoViewer photoViewer = this.j2;
+        if (photoViewer.s1 && photoViewer.d5 != null && (i = photoViewer.d2) != 1 && i != 11) {
+            return new File(photoViewer.d5);
         }
-        ne8Var.H = z;
-        ne8Var.a(z2);
-        if (parseInt != 0) {
-            if (parseInt != 1) {
-                i = 2;
-                if (parseInt != 2) {
-                    if (parseInt != 3) {
-                        i = 1;
-                    }
-                } else {
-                    i = 3;
-                }
-            } else {
-                i = 3;
+        return null;
+    }
+
+    @Override
+    public final long getCaptionsVideoPosition() {
+        jjc jjcVar = this.j2.G2;
+        if (jjcVar != null) {
+            return jjcVar.S();
+        }
+        return 0L;
+    }
+
+    @Override
+    public final int getPKeyboardHeight() {
+        vz5 vz5Var = this.j2.L1;
+        if (vz5Var != null) {
+            return vz5Var.l;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void q0(boolean z) {
+        PhotoViewer photoViewer = this.j2;
+        if (photoViewer.G2 != null) {
+            photoViewer.H2 = false;
+            photoViewer.m();
+            if (z) {
+                photoViewer.G2.f0();
+            } else if (!photoViewer.T0()) {
+                photoViewer.G2.g0();
             }
-            z3 = true;
-        } else {
-            i = 4;
         }
-        if (i == 3 && ne8Var.h.getVisibility() != 4) {
-            gl.e3(new nf8(this, (byte) 1), 300L);
-        }
-        gl.d3(new at6(this, z3, i, (byte) 1));
     }
 }

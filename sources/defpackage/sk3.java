@@ -1,58 +1,81 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class sk3 implements RequestDelegate {
+public final class sk3 implements Runnable {
     public final byte a;
     public final int b;
     public final Object c;
     public final boolean d;
     public final Object e;
+    public final Object f;
 
-    public sk3(int i, String str, VoIPService voIPService, boolean z) {
-        this.a = (byte) 3;
-        this.e = voIPService;
+    public sk3(int i, String str, boolean z, TLRPC.WallPaper wallPaper, t62 t62Var) {
+        this.a = (byte) 7;
         this.b = i;
+        this.f = str;
         this.d = z;
-        this.c = str;
+        this.c = wallPaper;
+        this.e = t62Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.e;
-        switch (b) {
-            case 0:
-                gl.d3(new qk3((wk3) obj2, this.b, (TLRPC.TL_messages_searchGlobal) obj, this.d, tLObject, (byte) 0));
-                return;
-            case 1:
-                gl.d3(new qk3((yk3) obj2, this.b, (TLRPC.TL_messages_searchGlobal) obj, this.d, tLObject, (byte) 1));
-                return;
-            case 2:
-                gl.d3(new qk3((eaa) obj2, tLObject, (p9a) obj, this.d, this.b));
-                return;
-            default:
-                ((VoIPService) obj2).lambda$startConferenceGroupCall$57(this.b, this.d, (String) obj, tLObject, tL_error);
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sk3.run():void");
     }
 
-    public sk3(eaa eaaVar, p9a p9aVar, boolean z, int i) {
+    public sk3(v07 v07Var, w07 w07Var, int i, u07 u07Var, boolean z) {
         this.a = (byte) 2;
-        this.e = eaaVar;
-        this.c = p9aVar;
+        this.f = v07Var;
+        this.c = w07Var;
+        this.b = i;
+        this.e = u07Var;
+        this.d = z;
+    }
+
+    public sk3(ef7 ef7Var, TLRPC.Chat chat, boolean z, int i, vm1 vm1Var) {
+        this.a = (byte) 3;
+        this.f = ef7Var;
+        this.c = chat;
+        this.d = z;
+        this.b = i;
+        this.e = vm1Var;
+    }
+
+    public sk3(r08 r08Var, o48 o48Var, int i, boolean z, bs5 bs5Var) {
+        this.a = (byte) 4;
+        this.f = r08Var;
+        this.c = o48Var;
+        this.b = i;
+        this.d = z;
+        this.e = bs5Var;
+    }
+
+    public sk3(kba kbaVar, TLObject tLObject, vaa vaaVar, boolean z, int i) {
+        this.a = (byte) 5;
+        this.f = kbaVar;
+        this.e = tLObject;
+        this.c = vaaVar;
         this.d = z;
         this.b = i;
     }
 
-    public sk3(ccc cccVar, int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, byte b) {
+    public sk3(jdc jdcVar, int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject, byte b) {
         this.a = b;
-        this.e = cccVar;
+        this.f = jdcVar;
         this.b = i;
         this.c = tL_messages_searchGlobal;
         this.d = z;
+        this.e = tLObject;
+    }
+
+    public sk3(boolean z, int i, String str, ImageReceiver imageReceiver, boolean[] zArr) {
+        this.a = (byte) 6;
+        this.d = z;
+        this.b = i;
+        this.f = str;
+        this.c = imageReceiver;
+        this.e = zArr;
     }
 }

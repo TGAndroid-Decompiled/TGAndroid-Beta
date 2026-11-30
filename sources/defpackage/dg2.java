@@ -1,13 +1,17 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public interface dg2 {
-    void a(TLRPC.User user);
+import android.app.Activity;
+public final class dg2 extends tz4 {
+    public final lg2 m1;
 
-    void b(long j);
+    public dg2(lg2 lg2Var, Activity activity, lg2 lg2Var2) {
+        super(activity, lg2Var2);
+        this.m1 = lg2Var;
+    }
 
-    void c(long j, TLObject tLObject);
-
-    void d(long j);
+    @Override
+    public final void F0() {
+        lg2 lg2Var = this.m1;
+        lg2Var.getMessagesController().Q(lg2Var.getParentActivity(), lg2Var.n, lg2Var, new ce1(this, (byte) 26));
+    }
 }

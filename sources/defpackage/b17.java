@@ -1,31 +1,45 @@
 package defpackage;
-public final class b17 implements xt2 {
-    public final byte a;
-    public final kp b;
-    public final nb6 c;
-    public final nu6 d;
 
-    public b17(kp kpVar, nb6 nb6Var, nu6 nu6Var, byte b) {
-        this.a = b;
-        this.b = kpVar;
-        this.c = nb6Var;
-        this.d = nu6Var;
+import android.text.TextUtils;
+import j$.util.Objects;
+public class b17 {
+    public final String a;
+    public final int b;
+    public final int c;
+
+    public b17(String str, int i, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override
-    public final void accept(Object obj) {
-        byte b = this.a;
-        nu6 nu6Var = this.d;
-        nb6 nb6Var = this.c;
-        kp kpVar = this.b;
-        d17 d17Var = (d17) obj;
-        switch (b) {
-            case 0:
-                d17Var.u(kpVar.b, (z07) kpVar.c, nb6Var, nu6Var);
-                return;
-            default:
-                d17Var.s(kpVar.b, (z07) kpVar.c, nb6Var, nu6Var);
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof b17)) {
+            return false;
+        }
+        b17 b17Var = (b17) obj;
+        int i = b17Var.c;
+        String str = b17Var.a;
+        int i2 = b17Var.b;
+        int i3 = this.c;
+        String str2 = this.a;
+        int i4 = this.b;
+        if (i4 >= 0 && i2 >= 0) {
+            if (TextUtils.equals(str2, str) && i4 == i2 && i3 == i) {
+                return true;
+            }
+            return false;
+        } else if (TextUtils.equals(str2, str) && i3 == i) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.c));
     }
 }

@@ -1,85 +1,60 @@
 package defpackage;
 
-import android.view.View;
-import java.util.HashMap;
-public abstract class es2 {
-    public int a = 1;
-    public Object b;
-    public Object c;
+import android.content.SharedPreferences;
+import org.telegram.tgnet.TLRPC;
+public final class es2 extends is2 {
+    public final boolean d;
+    public final int e;
+    public volatile boolean f;
 
-    public abstract int a(View view);
-
-    public abstract int b(View view);
-
-    public abstract int c(View view);
-
-    public abstract int d(View view);
-
-    public abstract int e();
-
-    public abstract int f();
-
-    public abstract int g();
-
-    public abstract int h();
-
-    public abstract int i();
-
-    public abstract int j();
-
-    public abstract int k();
-
-    public abstract int l(View view);
-
-    public abstract int m(View view);
-
-    public final void n() {
-        this.a = 2;
+    public es2(int i, String str, boolean z) {
+        super(str);
+        this.d = z;
+        this.e = i;
+        this.f = z;
     }
 
-    public final void o(String str) {
-        this.b = str;
-    }
-
-    public abstract void p(int i);
-
-    public final void q(ss2 ss2Var, hs2 hs2Var) {
-        String str = (String) this.c;
-        if (str != null && !str.isEmpty()) {
-            hs2Var.b = (String) this.c;
+    @Override
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        boolean z;
+        if (!(jSONValue instanceof TLRPC.TL_jsonBool) || (z = ((TLRPC.TL_jsonBool) jSONValue).value) == this.f) {
+            return false;
         }
-        HashMap hashMap = ss2Var.a;
-        String str2 = hs2Var.a;
-        if (!hashMap.containsKey(str2)) {
-            if (ss2Var.b.add(hs2Var.e())) {
-                hashMap.put(str2, hs2Var);
-                return;
-            } else {
-                kr5.o(hs2Var.e(), "Config storage key used twice: ");
-                return;
+        this.f = z;
+        editor.putBoolean(e(), z);
+        return true;
+    }
+
+    @Override
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.e == 2) {
+            boolean z = this.f;
+            boolean z2 = this.d;
+            if (z != z2) {
+                this.f = z2;
+                editor.remove(e());
+                return true;
             }
+            return false;
         }
-        wtb.i(b00.i("Config key registered twice: ", str2));
+        return false;
     }
 
-    public final void r(boolean z, Number number) {
-        if (z) {
-            return;
+    @Override
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            this.f = sharedPreferences.getBoolean(e(), this.d);
+        } catch (ClassCastException e) {
+            ed4.g(e, true);
+            this.f = this.d;
         }
-        String s = s();
-        throw new IllegalStateException("Config key " + s + ": default " + number + " is outside its range");
     }
 
-    public final String s() {
-        String str = (String) this.b;
-        if (str != null && !str.isEmpty()) {
-            return (String) this.b;
-        }
-        wtb.i("Config key without a name");
-        return null;
+    public final boolean f() {
+        return this.f;
     }
 
-    public final void t(String str) {
-        this.c = str;
+    public final String toString() {
+        return this.a + "=" + this.f;
     }
 }

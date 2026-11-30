@@ -1,100 +1,33 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class tj3 extends Drawable {
-    public final byte a;
-    public Paint b;
-    public RectF c;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class tj3 extends ih4 {
+    public final gk3 I0;
 
-    public tj3(byte b) {
-        this.a = b;
-        switch (b) {
-            case 2:
-                this.c = new RectF();
-                this.b = new Paint(1);
-                return;
-            default:
-                return;
+    public tj3(gk3 gk3Var, Context context, trb trbVar) {
+        super(context, trbVar);
+        this.I0 = gk3Var;
+    }
+
+    @Override
+    public final void g() {
+        gk3 gk3Var = this.I0;
+        if (!gk3Var.getMessagesController().M3()) {
+            try {
+                performHapticFeedback(3, 1);
+            } catch (Exception unused) {
+            }
+            w21 J = e31.b0(gk3Var).J(2131624018, hl.T2(xd6.a0(null, null, 2131748690, xd6.M0(2131750764, null))), xd6.M0(2131746754, null), 5000, false, new lh3(this, (byte) 7));
+            J.k(true);
+            gk3Var.q3 = J;
         }
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                RectF rectF = this.c;
-                rectF.set(getBounds());
-                rectF.inset(0.0f, (rectF.height() - gl.M(28.0f)) / 2.0f);
-                canvas.drawRoundRect(rectF, gl.M(14.0f), gl.M(14.0f), this.b);
-                return;
-            case 1:
-                RectF rectF2 = this.c;
-                rectF2.set(0.0f, 0.0f, gl.M(30.0f), gl.M(30.0f));
-                canvas.drawRoundRect(rectF2, gl.O(8.0f), gl.O(8.0f), this.b);
-                return;
-            default:
-                RectF rectF3 = this.c;
-                rectF3.set(getBounds());
-                float height = rectF3.height() * 0.2f;
-                canvas.drawRoundRect(rectF3, height, height, this.b);
-                return;
-        }
-    }
-
-    @Override
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-                return -2;
-            case 1:
-            default:
-                return -3;
-        }
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                this.b.setAlpha(i);
-                return;
-            case 1:
-                this.b.setAlpha(i);
-                return;
-            default:
-                this.b.setAlpha(i);
-                return;
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-            case 1:
-                return;
-            default:
-                this.b.setColorFilter(colorFilter);
-                return;
-        }
-    }
-
-    private final void a(ColorFilter colorFilter) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    public tj3(int i) {
-        this.a = (byte) 1;
-        Paint paint = new Paint();
-        this.b = paint;
-        this.c = new RectF();
-        paint.setAlpha(45);
-        paint.setColor(i);
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        getParent().requestDisallowInterceptTouchEvent(true);
+        this.I0.p3 = false;
+        return super.onInterceptTouchEvent(motionEvent);
     }
 }

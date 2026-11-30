@@ -4,7 +4,7 @@ import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import java.io.File;
 import org.telegram.ui.Components.ThemeEditorView;
-public final class t implements lyc {
+public final class t implements d0d {
     public final ThemeEditorView a;
 
     public t(ThemeEditorView themeEditorView) {
@@ -17,9 +17,9 @@ public final class t implements lyc {
         while (true) {
             ThemeEditorView themeEditorView = this.a;
             if (i < themeEditorView.e.size()) {
-                prb prbVar = (prb) themeEditorView.e.get(i);
-                int w0 = pqb.w0(prbVar.i, prbVar.e, false);
-                prbVar.h = w0;
+                xsb xsbVar = (xsb) themeEditorView.e.get(i);
+                int w0 = xrb.w0(xsbVar.i, xsbVar.e, false);
+                xsbVar.h = w0;
                 if (i == 0) {
                     themeEditorView.n.l1.c(w0);
                 }
@@ -35,32 +35,32 @@ public final class t implements lyc {
 
     @Override
     public final void b(File file, Bitmap bitmap, boolean z) {
-        oqb oqbVar = this.a.o;
-        pqb.lm.delete(pqb.Ee);
-        pqb.lm.delete(pqb.Fe);
-        pqb.lm.delete(pqb.Ge);
-        pqb.lm.delete(pqb.He);
-        pqb.lm.delete(pqb.Ie);
-        pqb.g0 = null;
-        oqbVar.v(null);
+        wrb wrbVar = this.a.o;
+        xrb.lm.delete(xrb.Ee);
+        xrb.lm.delete(xrb.Fe);
+        xrb.lm.delete(xrb.Ge);
+        xrb.lm.delete(xrb.He);
+        xrb.lm.delete(xrb.Ie);
+        xrb.g0 = null;
+        wrbVar.v(null);
         if (bitmap != null) {
-            pqb.e0 = new BitmapDrawable(bitmap);
-            pqb.v1(oqbVar, false, false, false);
-            int[] q = gl.q(pqb.e0);
+            xrb.e0 = new BitmapDrawable(bitmap);
+            xrb.v1(wrbVar, false, false, false);
+            int[] q = hl.q(xrb.e0);
             int i = q[0];
-            pqb.b0 = i;
-            pqb.W = i;
+            xrb.b0 = i;
+            xrb.W = i;
             int i2 = q[1];
-            pqb.c0 = i2;
-            pqb.a0 = i2;
-            pqb.h();
-            pqb.g(pqb.d0);
-            ep7.e().k(ep7.C4, new Object[0]);
+            xrb.c0 = i2;
+            xrb.a0 = i2;
+            xrb.h();
+            xrb.g(xrb.d0);
+            lq7.e().k(lq7.C4, new Object[0]);
             return;
         }
-        pqb.e0 = null;
-        pqb.d0 = null;
-        pqb.v1(oqbVar, false, false, false);
-        pqb.s1(true);
+        xrb.e0 = null;
+        xrb.d0 = null;
+        xrb.v1(wrbVar, false, false, false);
+        xrb.s1(true);
     }
 }

@@ -2,11 +2,11 @@ package defpackage;
 
 import android.app.Activity;
 import org.telegram.tgnet.TLRPC;
-public final class wp1 extends fa2 {
+public final class wp1 extends ga2 {
     public final cv1 N;
 
-    public wp1(cv1 cv1Var, Activity activity, int i, TLRPC.Document document, kqb kqbVar) {
-        super(activity, i, document, kqbVar);
+    public wp1(cv1 cv1Var, Activity activity, int i, TLRPC.Document document, trb trbVar) {
+        super(activity, i, document, trbVar);
         this.N = cv1Var;
     }
 

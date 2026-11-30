@@ -1,26 +1,30 @@
 package defpackage;
 
-import android.hardware.biometrics.BiometricPrompt;
-import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
-public final class k45 extends BiometricPrompt$AuthenticationCallback {
-    public final m45 a;
+import org.telegram.ui.Wallet.c;
+public final class k45 implements Runnable {
+    public volatile boolean a;
+    public Runnable b;
+    public final String c;
+    public final long d;
+    public final String e;
+    public final byte[] f;
+    public final ggc h;
+    public final c n;
 
-    public k45(m45 m45Var) {
-        this.a = m45Var;
+    public k45(c cVar, String str, long j, String str2, byte[] bArr, ggc ggcVar) {
+        this.n = cVar;
+        this.c = str;
+        this.d = j;
+        this.e = str2;
+        this.f = bArr;
+        this.h = ggcVar;
     }
 
-    public final void onAuthenticationError(int i, CharSequence charSequence) {
-        m45 m45Var = this.a;
-        if (m45Var.f() && !m45Var.f) {
-            if (i != 10 && i != 5) {
-                m45Var.a();
-            } else {
-                m45Var.c("AUTH_CANCELED");
-            }
+    @Override
+    public final synchronized void run() {
+        if (this.a) {
+            return;
         }
-    }
-
-    public final void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult authenticationResult) {
-        this.a.c(null);
+        this.b = this.n.b.emulateSend(this.c, this.d, this.e, this.f, new af2(this, this.h, (byte) 20));
     }
 }

@@ -1,3 +1,6 @@
 package defpackage;
-public final class ead extends s6d {
+
+import android.os.IBinder;
+public interface ead {
+    Object a(IBinder iBinder);
 }

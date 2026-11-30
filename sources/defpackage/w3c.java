@@ -1,60 +1,30 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class w3c extends sac {
-    public static final int b = 0;
+public final class w3c extends ka {
+    public final TLRPC.TL_forumTopic c;
 
-    static {
-        sac.h(new sac());
+    public w3c(int i, TLRPC.TL_forumTopic tL_forumTopic) {
+        super(i, false);
+        this.c = tL_forumTopic;
     }
 
-    @Override
-    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
-        boolean z2;
-        int i;
-        x3c x3cVar = (x3c) view;
-        boolean z3 = false;
-        if (tacVar.s) {
-            x3cVar.f();
-        } else {
-            Object obj = tacVar.H;
-            if (obj == null) {
-                if (tacVar.d == -2) {
-                    x3cVar.c();
-                } else {
-                    if ((tacVar.z & 1) != 0) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    x3cVar.d(z2, tacVar.r, tacVar.e);
-                }
-            } else if (obj instanceof TLRPC.TL_forumTopic) {
-                boolean z4 = tacVar.J;
-                long j = tacVar.y;
-                if (!z4) {
-                    x3cVar.g(j, (TLRPC.TL_forumTopic) obj, tacVar.e);
-                } else {
-                    x3cVar.b(j, (TLRPC.TL_forumTopic) obj, tacVar.e);
-                }
-            }
+    public final boolean equals(Object obj) {
+        TLRPC.TL_forumTopic tL_forumTopic;
+        if (this == obj) {
+            return true;
         }
-        if (svd.a(tacVar.z, 8)) {
-            i = gl.M(10.0f);
-        } else {
-            i = 0;
+        if (obj == null || w3c.class != obj.getClass()) {
+            return false;
         }
-        x3cVar.M = i;
-        if (hccVar != null && hccVar.k3 && x3cVar.s) {
-            z3 = true;
+        w3c w3cVar = (w3c) obj;
+        if (this.a != w3cVar.a) {
+            return false;
         }
-        x3cVar.setReorder(z3);
-    }
-
-    @Override
-    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
-        return new x3c(i, kqbVar, context);
+        TLRPC.TL_forumTopic tL_forumTopic2 = this.c;
+        if (tL_forumTopic2 == null || (tL_forumTopic = w3cVar.c) == null || tL_forumTopic2.id == tL_forumTopic.id) {
+            return true;
+        }
+        return false;
     }
 }

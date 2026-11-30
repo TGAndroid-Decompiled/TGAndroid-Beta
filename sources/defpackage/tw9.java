@@ -1,25 +1,37 @@
 package defpackage;
+public final class tw9 {
+    public final long a;
+    public final long b;
+    public final long c;
 
-import android.view.View;
-public final class tw9 implements gfc {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-
-    public tw9(v0a v0aVar, View view) {
-        this.a = (byte) 1;
-        this.c = v0aVar;
-        this.b = view;
+    public tw9(long j, long j2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
     }
 
-    @Override
-    public final void a(java.lang.Object r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tw9.a(java.lang.Object):void");
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || tw9.class != obj.getClass()) {
+            return false;
+        }
+        tw9 tw9Var = (tw9) obj;
+        if (this.a == tw9Var.a && this.c == tw9Var.c && this.b == tw9Var.b) {
+            return true;
+        }
+        return false;
     }
 
-    public tw9(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public final int hashCode() {
+        long j = this.a;
+        long j2 = this.b;
+        long j3 = this.c;
+        return (((((int) (j ^ (j >>> 32))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31) + ((int) (j3 ^ (j3 >>> 32)));
+    }
+
+    public final String toString() {
+        return "Entry{firstChunk=" + this.a + ", samplesPerChunk=" + this.b + ", sampleDescriptionIndex=" + this.c + '}';
     }
 }

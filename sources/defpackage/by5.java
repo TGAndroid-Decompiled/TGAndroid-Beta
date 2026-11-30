@@ -1,13 +1,19 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-public abstract class by5 {
-    static {
-        Pattern.compile("\\\\.");
-        Pattern.compile("[\\\\\"/\b\f\n\r\t]");
+import android.content.Context;
+public final class by5 extends ra9 {
+    public final fy5 f3;
+
+    public by5(fy5 fy5Var, Context context) {
+        super(context, null);
+        this.f3 = fy5Var;
     }
 
-    public static boolean a(java.lang.Object r4, java.lang.Object r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.by5.a(java.lang.Object, java.lang.Object):boolean");
+    @Override
+    public final void requestLayout() {
+        if (this.f3.t1) {
+            return;
+        }
+        super.requestLayout();
     }
 }

@@ -7,11 +7,11 @@ public abstract class f9 {
     public boolean a;
     public Object b;
 
-    public f9(Context context, g63 g63Var, boolean z) {
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(2131232584, z ? 1 : 0, g63Var, context);
+    public f9(Context context, j63 j63Var, boolean z) {
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(2131232584, z ? 1 : 0, j63Var, context);
         actionBarPopupWindow$ActionBarPopupWindowLayout.setAnimationEnabled(false);
         actionBarPopupWindow$ActionBarPopupWindowLayout.setOnTouchListener(new a7(this, (byte) 4));
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setDispatchKeyEventListener(new qt2(this, (byte) 12));
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setDispatchKeyEventListener(new hu2(this, (byte) 11));
         actionBarPopupWindow$ActionBarPopupWindowLayout.setShownFromBottom(false);
         j(actionBarPopupWindow$ActionBarPopupWindowLayout);
         m8 m8Var = new m8(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
@@ -23,7 +23,7 @@ public abstract class f9 {
         m8Var.setInputMethodMode(2);
         m8Var.setSoftInputMode(0);
         m8Var.getContentView().setFocusableInTouchMode(true);
-        if (gl.B1()) {
+        if (hl.B1()) {
             m8Var.setFocusable(true);
         }
         m8Var.setOnDismissListener(new x6(this, (byte) 4));
@@ -32,7 +32,7 @@ public abstract class f9 {
     public final void a() {
         m8 m8Var = (m8) this.b;
         if (m8Var != null) {
-            m8Var.dismiss();
+            m8Var.d(true);
         }
     }
 
@@ -40,9 +40,9 @@ public abstract class f9 {
 
     public abstract View c();
 
-    public abstract j37 d();
+    public abstract l47 d();
 
-    public abstract jib e();
+    public abstract qjb e();
 
     public abstract CharSequence f();
 

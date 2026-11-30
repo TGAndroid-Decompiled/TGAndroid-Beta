@@ -1,34 +1,19 @@
 package defpackage;
-public final class jve extends p9e {
-    private static final jve zzb;
-    private int zzd;
-    private int zze;
-    private String zzf = "";
-
-    static {
-        jve jveVar = new jve();
-        zzb = jveVar;
-        p9e.k(jve.class, jveVar);
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new r7e(zzb);
-                }
-                return new jve();
-            }
-            return new iie(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", lyd.h, "zzf"});
+public abstract class jve {
+    public static mlc a(Class cls) {
+        try {
+            Object newInstance = cls.getDeclaredConstructor(null).newInstance(null);
+            newInstance.getClass();
+            return (mlc) newInstance;
+        } catch (IllegalAccessException e) {
+            bv9.g("Cannot create an instance of ", cls, e);
+            return null;
+        } catch (InstantiationException e2) {
+            bv9.g("Cannot create an instance of ", cls, e2);
+            return null;
+        } catch (NoSuchMethodException e3) {
+            bv9.g("Cannot create an instance of ", cls, e3);
+            return null;
         }
-        return (byte) 1;
     }
 }

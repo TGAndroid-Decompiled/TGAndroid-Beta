@@ -1,21 +1,26 @@
 package defpackage;
-
-import android.content.Context;
-import java.util.concurrent.atomic.AtomicLong;
 public final class n5f {
-    public final mb4 a;
-    public final AtomicLong b;
+    public final String a;
 
-    public n5f(Context context, byte b) {
-        switch (b) {
-            case 1:
-                this.b = new AtomicLong(-1L);
-                this.a = new e15(context, mb4.o, new ymb("mlkit:vision"), d15.c);
-                return;
-            default:
-                this.b = new AtomicLong(-1L);
-                this.a = new e15(context, mb4.o, new ymb("mlkit:natural_language"), d15.c);
-                return;
+    public n5f(String str) {
+        this.a = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if ((obj instanceof n5f) && this.a.equals(((n5f) obj).a)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ 1231) * 1000003) ^ 1;
+    }
+
+    public final String toString() {
+        return uv6.o("MLKitLoggingOptions{libraryName=", this.a, ", enableFirelog=true, firelogEventType=1}");
     }
 }

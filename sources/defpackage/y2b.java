@@ -1,121 +1,90 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReference;
-import sun.misc.Unsafe;
-public final class y2b implements jn4, st4, kn4 {
-    public static final long e = ex.a.objectFieldOffset(y2b.class.getDeclaredField("_state$volatile"));
-    private volatile Object _state$volatile;
-    public z2b[] a;
-    public int b;
-    public int c;
-    public int d;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class y2b extends oy0 implements hq7 {
+    public final FrameLayout S1;
+    public jdc T1;
+    public boolean U1;
 
-    public y2b(Object obj) {
-        this._state$volatile = obj;
-    }
-
-    @Override
-    public final jn4 D(int i, y01 y01Var) {
-        if ((((i >= 0 && i < 2) || i == -2) && y01Var == y01.b) || ((i == 0 || i == -3) && y01Var == y01.a)) {
-            return this;
-        }
-        return new li1(this, d34.a, i, y01Var, (byte) 1);
-    }
-
-    public final void a(z2b z2bVar) {
-        synchronized (this) {
-            int i = this.b - 1;
-            this.b = i;
-            if (i == 0) {
-                this.c = 0;
-            }
-            z2bVar.getClass();
-            z2bVar.a.set(null);
-        }
-    }
-
-    public final void b(Object obj) {
-        if (obj == null) {
-            obj = pid.a;
-        }
-        d(null, obj);
-    }
-
-    @Override
-    public final Object c(Object obj, ix2 ix2Var) {
-        b(obj);
-        return xbc.a;
-    }
-
-    public final boolean d(Object obj, Object obj2) {
-        int i;
-        z2b[] z2bVarArr;
-        px5 px5Var;
-        synchronized (this) {
-            Unsafe unsafe = ex.a;
-            long j = e;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (obj != null && !us5.a(objectVolatile, obj)) {
-                return false;
-            }
-            if (us5.a(objectVolatile, obj2)) {
-                return true;
-            }
-            unsafe.putObjectVolatile(this, j, obj2);
-            int i2 = this.d;
-            if ((i2 & 1) == 0) {
-                int i3 = i2 + 1;
-                this.d = i3;
-                z2b[] z2bVarArr2 = this.a;
-                while (true) {
-                    if (z2bVarArr2 != null) {
-                        for (z2b z2bVar : z2bVarArr2) {
-                            if (z2bVar != null) {
-                                AtomicReference atomicReference = z2bVar.a;
-                                while (true) {
-                                    Object obj3 = atomicReference.get();
-                                    if (obj3 != null && obj3 != (px5Var = tkd.b)) {
-                                        px5 px5Var2 = tkd.a;
-                                        if (obj3 == px5Var2) {
-                                            while (!atomicReference.compareAndSet(obj3, px5Var)) {
-                                                if (atomicReference.get() != obj3) {
-                                                    break;
-                                                }
-                                            }
-                                        } else {
-                                            while (!atomicReference.compareAndSet(obj3, px5Var2)) {
-                                                if (atomicReference.get() != obj3) {
-                                                    break;
-                                                }
-                                            }
-                                            ((xa1) obj3).resumeWith(xbc.a);
-                                            break;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    synchronized (this) {
-                        i = this.d;
-                        if (i == i3) {
-                            this.d = i3 + 1;
-                            return true;
-                        }
-                        z2bVarArr = this.a;
-                    }
-                    z2bVarArr2 = z2bVarArr;
-                    i3 = i;
-                }
-            } else {
-                this.d = i2 + 2;
-                return true;
-            }
+    public y2b(Context context, trb trbVar) {
+        super(context, null, false, false, trbVar);
+        ra9 ra9Var = this.n1;
+        int i = this.u0;
+        ra9Var.setPadding(i, 0, i, 0);
+        this.n1.setOnItemClickListener(new h79(this, (byte) 14));
+        lc3 lc3Var = new lc3();
+        lc3Var.m = false;
+        lc3Var.C = false;
+        lc3Var.o(v43.h);
+        lc3Var.n(350L);
+        this.n1.setItemAnimator(lc3Var);
+        int i2 = xrb.d6;
+        u0(i2);
+        L(i2);
+        this.o1.setTitle(xd6.M0(2131744800, null));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.S1 = frameLayout;
+        v86 v86Var = new v86(context, trbVar);
+        frameLayout.setPadding(0, hl.M(11.0f), 0, hl.M(11.0f));
+        v86Var.setTextSize(1, 12.0f);
+        vsb.X(v86Var, xrb.B6, trbVar);
+        vsb.G(v86Var, xrb.Xc, trbVar);
+        v86Var.setText(hl.O2(xd6.M0(2131744616, null), -1, 0, new lqa(this, (byte) 16), null));
+        v86Var.setGravity(17);
+        v86Var.setMaxWidth(ni5.a(v86Var.getText(), v86Var.getPaint()));
+        frameLayout.addView(v86Var, rwe.e(-2, -1, 17));
+        vsb.h(xrb.h5, trbVar, frameLayout);
+        this.b.addView(new uk4(getContext()), rwe.c(-1.0f, -1));
+        jdc jdcVar = this.T1;
+        if (jdcVar != null) {
+            jdcVar.O(false);
         }
     }
 
     @Override
-    public final java.lang.Object k(defpackage.kn4 r14, defpackage.ix2 r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y2b.k(kn4, ix2):java.lang.Object");
+    public final void H() {
+        super.H();
+        lq7.f(this.a).n(this, lq7.w3);
+        lq7.f(this.a).n(this, lq7.z3);
+    }
+
+    @Override
+    public final qa9 H0(ra9 ra9Var) {
+        jdc jdcVar = new jdc(this.n1, getContext(), this.a, 0, true, new wl8(this, (byte) 28), this.J0);
+        this.T1 = jdcVar;
+        jdcVar.r = false;
+        return jdcVar;
+    }
+
+    @Override
+    public final CharSequence K0() {
+        return xd6.M0(2131744800, null);
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        jdc jdcVar;
+        if ((i == lq7.w3 || i == lq7.z3) && (jdcVar = this.T1) != null) {
+            jdcVar.O(true);
+        }
+    }
+
+    @Override
+    public final void show() {
+        pr1 pr1Var;
+        long j = e1b.v(this.a, false).m().amount;
+        e Q = LaunchActivity.Q();
+        if (Q instanceof cv1) {
+            cv1 cv1Var = (cv1) Q;
+            if (cv1Var.W7() && (pr1Var = cv1Var.a0) != null) {
+                pr1Var.U();
+            }
+        }
+        super.show();
+        lq7.f(this.a).b(this, lq7.w3);
+        lq7.f(this.a).b(this, lq7.z3);
     }
 }

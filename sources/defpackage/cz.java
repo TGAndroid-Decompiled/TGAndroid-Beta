@@ -4,13 +4,13 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Path;
 import android.widget.TextView;
-public final class cz extends gxa {
+public final class cz extends oya {
     Path H0;
     public final float[] I0;
     public final ez J0;
 
-    public cz(ez ezVar, Context context, kqb kqbVar, uy uyVar, x00 x00Var, x00 x00Var2, x00 x00Var3, x00 x00Var4, x00 x00Var5, x00 x00Var6) {
-        super(context, kqbVar, uyVar, x00Var, null, x00Var2, x00Var3, x00Var4, x00Var5, x00Var6);
+    public cz(ez ezVar, Context context, trb trbVar, uy uyVar, x00 x00Var, x00 x00Var2, x00 x00Var3, x00 x00Var4, x00 x00Var5, x00 x00Var6) {
+        super(context, trbVar, uyVar, x00Var, null, x00Var2, x00Var3, x00Var4, x00Var5, x00Var6);
         this.J0 = ezVar;
         this.H0 = new Path();
         this.I0 = new float[8];
@@ -26,18 +26,18 @@ public final class cz extends gxa {
 
     @Override
     public final int getFinalHeight() {
-        return gl.M(288.0f);
+        return hl.M(288.0f);
     }
 
     @Override
     public final float getRealHeight() {
-        return gl.M(288.0f);
+        return hl.M(288.0f);
     }
 
     @Override
     public final void k(int i) {
         TextView textView = this.J0.W1;
-        if (textView != null && pqb.F1(textView.getBackground(), i, false)) {
+        if (textView != null && xrb.F1(textView.getBackground(), i, false)) {
             textView.invalidate();
         }
     }
@@ -45,7 +45,7 @@ public final class cz extends gxa {
     @Override
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
-        float M = gl.M(12.0f);
+        float M = hl.M(12.0f);
         float[] fArr = this.I0;
         fArr[3] = M;
         fArr[2] = M;

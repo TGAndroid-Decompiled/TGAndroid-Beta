@@ -6,7 +6,7 @@ public final class ny0 {
     public boolean d;
     public boolean e;
     public int f;
-    public kqb g;
+    public trb g;
 
     public ny0(ny0 ny0Var) {
         this.a = ny0Var.a;

@@ -1,22 +1,24 @@
 package defpackage;
+public final class u28 implements kx2 {
+    public final rn1 a;
 
-import java.util.TimerTask;
-public final class u28 extends TimerTask {
-    public final v28 a;
-
-    public u28(v28 v28Var) {
-        this.a = v28Var;
+    public u28(rn1 rn1Var) {
+        this.a = rn1Var;
     }
 
     @Override
-    public final void run() {
-        v28 v28Var = this.a;
-        if (v28Var.w == null) {
-            return;
+    public final xx2 getContext() {
+        return g34.a;
+    }
+
+    @Override
+    public final void resumeWith(Object obj) {
+        boolean z = obj instanceof xh9;
+        rn1 rn1Var = this.a;
+        if (z) {
+            rn1Var.a(null, ((xh9) obj).a);
+        } else {
+            rn1Var.a(obj, null);
         }
-        double currentTimeMillis = System.currentTimeMillis();
-        v28Var.E = (int) (v28Var.E - (currentTimeMillis - v28Var.G));
-        v28Var.G = currentTimeMillis;
-        gl.d3(new vi7(this, (byte) 26));
     }
 }

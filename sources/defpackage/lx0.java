@@ -16,7 +16,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import java.util.HashSet;
 import org.telegram.messenger.camera.CameraView;
-public abstract class lx0 extends FrameLayout implements hqb {
+public abstract class lx0 extends FrameLayout implements qrb {
     public float E;
     public boolean F;
     public final Paint G;
@@ -28,7 +28,7 @@ public abstract class lx0 extends FrameLayout implements hqb {
     public boolean e;
     public boolean f;
     public AnimatorSet h;
-    public final u29 n;
+    public final a49 n;
     public final Rect r;
     public final Paint s;
     public boolean w;
@@ -48,7 +48,7 @@ public abstract class lx0 extends FrameLayout implements hqb {
         this.y = 0.0f;
         this.E = 0.0f;
         this.G = new Paint(1);
-        this.n = new u29((byte) 3);
+        this.n = new a49((byte) 3);
         setWillNotDraw(false);
     }
 
@@ -58,27 +58,27 @@ public abstract class lx0 extends FrameLayout implements hqb {
             animatorSet.cancel();
             this.h = null;
         }
-        this.H.o0();
+        this.H.p0();
     }
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        this.H.A(hashSet);
+        this.H.z(hashSet);
     }
 
     public final void b(float f, float f2) {
         nx0 nx0Var = this.H;
         float translationY = nx0Var.b.getTranslationY();
-        if ((translationY < gl.a1(false, 0.8f) && (f2 < 3500.0f || Math.abs(f2) < Math.abs(f))) || (f2 < 0.0f && Math.abs(f2) >= 3500.0f)) {
+        if ((translationY < hl.a1(false, 0.8f) && (f2 < 3500.0f || Math.abs(f2) < Math.abs(f))) || (f2 < 0.0f && Math.abs(f2) >= 3500.0f)) {
             this.e = false;
             this.h = new AnimatorSet();
             ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
             ofFloat.addUpdateListener(new jx0(this, (byte) 4));
             this.h.playTogether(ObjectAnimator.ofFloat(nx0Var.b, "translationY", 0.0f), ofFloat);
-            this.h.setDuration((int) ((Math.max(0.0f, translationY) / gl.a1(false, 0.8f)) * 250.0f));
-            this.h.setInterpolator(t43.f);
+            this.h.setDuration((int) ((Math.max(0.0f, translationY) / hl.a1(false, 0.8f)) * 250.0f));
+            this.h.setInterpolator(v43.f);
             this.h.addListener(new kx0(this, (byte) 0));
-            ep7.e().k(ep7.j1, 512);
+            lq7.e().k(lq7.j1, 512);
             this.h.start();
             return;
         }
@@ -98,7 +98,7 @@ public abstract class lx0 extends FrameLayout implements hqb {
         if (i2 >= 26) {
             int i3 = nx0Var.G0;
             if (i3 >= 0) {
-                paint.setColor(pqb.v0(i3, nx0Var.J0));
+                paint.setColor(xrb.v0(i3, nx0Var.J0));
             } else {
                 paint.setColor(nx0Var.H0);
             }
@@ -143,7 +143,7 @@ public abstract class lx0 extends FrameLayout implements hqb {
                 if (i6 != 0) {
                     paint.setColor(i6);
                     int alpha2 = paint.getAlpha();
-                    float R0 = gl.R0(i);
+                    float R0 = hl.R0(i);
                     if (i5 < 0) {
                         paint.setAlpha((int) (alpha2 * f * R0));
                     } else {
@@ -163,14 +163,14 @@ public abstract class lx0 extends FrameLayout implements hqb {
         ex0 ex0Var = nx0Var.c;
         int i = nx0Var.j0;
         if (!nx0Var.J) {
-            if (!nx0Var.c0(motionEvent)) {
+            if (!nx0Var.d0(motionEvent)) {
                 if (!nx0Var.F(motionEvent) && !this.F) {
                     if (nx0Var.E() && motionEvent != null && ((motionEvent.getAction() == 0 || motionEvent.getAction() == 2) && !this.f && !this.e && motionEvent.getPointerCount() == 1)) {
                         this.b = (int) motionEvent.getX();
                         int y = (int) motionEvent.getY();
                         this.c = y;
                         if (nx0Var.U(this.b, y)) {
-                            nx0Var.l0();
+                            nx0Var.m0();
                             return true;
                         }
                         this.d = motionEvent.getPointerId(0);
@@ -198,7 +198,7 @@ public abstract class lx0 extends FrameLayout implements hqb {
                             float max = Math.max(f, 0.0f);
                             this.y = max;
                             nx0Var.b.setTranslationY(Math.max(max, 0.0f));
-                            nx0Var.e0();
+                            nx0Var.f0();
                             this.c = (int) motionEvent.getY();
                             ex0Var.invalidate();
                         }
@@ -263,20 +263,20 @@ public abstract class lx0 extends FrameLayout implements hqb {
                         ValueAnimator ofFloat = ValueAnimator.ofFloat(max2, 0.0f);
                         ofFloat.addUpdateListener(new jx0(this, (byte) 1));
                         ofFloat.addListener(new kx0(this, (byte) 1));
-                        ofFloat.setInterpolator(t43.f);
+                        ofFloat.setInterpolator(v43.f);
                         ofFloat.setDuration(220L);
                         ofFloat.start();
                     } else {
                         ValueAnimator ofFloat2 = ValueAnimator.ofFloat(this.E, getMeasuredWidth());
                         ofFloat2.addUpdateListener(new jx0(this, (byte) 2));
                         ofFloat2.addListener(new kx0(this, (byte) 2));
-                        t43 t43Var = t43.h;
-                        ofFloat2.setInterpolator(t43Var);
+                        v43 v43Var = v43.h;
+                        ofFloat2.setInterpolator(v43Var);
                         ofFloat2.setDuration(320L);
                         ofFloat2.start();
                         ValueAnimator ofFloat3 = ValueAnimator.ofFloat(1.0f, 0.0f);
                         ofFloat3.addUpdateListener(new jx0(this, (byte) 3));
-                        ofFloat3.setInterpolator(t43Var);
+                        ofFloat3.setInterpolator(v43Var);
                         ofFloat3.setDuration(320L);
                         ofFloat3.start();
                     }
@@ -352,7 +352,7 @@ public abstract class lx0 extends FrameLayout implements hqb {
         if (nx0Var.n && nx0Var.h != null && nx0Var.f != 0) {
             int i5 = nx0Var.b0;
             if (i5 >= 0) {
-                i = pqb.v0(i5, nx0Var.J0);
+                i = xrb.v0(i5, nx0Var.J0);
             } else {
                 i = 0;
             }
@@ -372,7 +372,7 @@ public abstract class lx0 extends FrameLayout implements hqb {
             }
             canvas2.drawRect(left, f2, right, measuredHeight2 - i4, paint);
         }
-        nx0Var.a0();
+        nx0Var.b0();
         if (z) {
             canvas2.restore();
         }
@@ -421,7 +421,7 @@ public abstract class lx0 extends FrameLayout implements hqb {
                     f = f2;
                 }
                 nx0Var.b.setTranslationY(f);
-                nx0Var.e0();
+                nx0Var.f0();
                 nx0Var.c.invalidate();
             }
         }
@@ -438,7 +438,7 @@ public abstract class lx0 extends FrameLayout implements hqb {
                     translationY = 0.0f;
                 }
                 nx0Var.b.setTranslationY(translationY);
-                nx0Var.e0();
+                nx0Var.f0();
                 nx0Var.c.invalidate();
             }
         }
@@ -491,8 +491,8 @@ public abstract class lx0 extends FrameLayout implements hqb {
             int i = nx0.k1;
             nx0Var.D0();
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
-        nx0Var.p0();
+        nx0Var.q0();
     }
 }

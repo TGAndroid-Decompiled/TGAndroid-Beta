@@ -58,7 +58,7 @@ public final class j0 extends ReplacementSpan {
         paint2.setColor(color);
         canvas.save();
         float f2 = (this.f / 2.0f) + f;
-        ck9.n(this.n, 2.0f, i4, f2, canvas);
+        jl9.m(this.n, 2.0f, i4, f2, canvas);
         canvas.drawPath(this.b, paint2);
         canvas.restore();
     }

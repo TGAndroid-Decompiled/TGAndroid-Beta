@@ -1,5 +1,6 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface lk5 extends IInterface {
+public final class lk5 extends mk5 {
+    public final String toString() {
+        return "InlineImpl{name='" + this.a + "', start=" + this.b + ", end=" + this.d + ", attributes=" + this.c + '}';
+    }
 }

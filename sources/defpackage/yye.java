@@ -1,135 +1,91 @@
 package defpackage;
 public abstract class yye {
-    public static String a(int i, int i2, String str) {
-        if (i < 0) {
-            return d2f.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return d2f.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        kr5.i(ck9.k(i2, "negative size: "));
-        return null;
-    }
-
-    public static void b(int i, int i2, String str, boolean z) {
-        if (z) {
-            return;
-        }
-        kr5.i(d2f.a(str, Integer.valueOf(i), Integer.valueOf(i2)));
-    }
-
-    public static void c(int i, String str, boolean z) {
-        if (z) {
-            return;
-        }
-        kr5.i(d2f.a(str, Integer.valueOf(i)));
-    }
-
-    public static void d(long j, String str, boolean z) {
-        if (z) {
-            return;
-        }
-        kr5.i(d2f.a(str, Long.valueOf(j)));
-    }
-
-    public static void e(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        kr5.i(str);
-    }
-
-    public static void f(boolean z) {
-        if (z) {
-            return;
-        }
-        q09.c();
-    }
-
-    public static void g(boolean z, String str, long j, long j2) {
-        if (z) {
-            return;
-        }
-        kr5.i(d2f.a(str, Long.valueOf(j), Long.valueOf(j2)));
-    }
-
-    public static void h(boolean z, String str, Comparable comparable) {
-        if (z) {
-            return;
-        }
-        kr5.i(d2f.a(str, comparable));
-    }
-
-    public static void i(boolean z, String str, Object obj, Comparable comparable) {
-        if (z) {
-            return;
-        }
-        kr5.i(d2f.a(str, obj, comparable));
-    }
-
-    public static void j(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
-        }
-        if (i >= 0) {
-            if (i2 < 0) {
-                kr5.i(ck9.k(i2, "negative size: "));
-                return;
-            }
-            a = d2f.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+    public static int a(ae1 ae1Var, int i, int i2, int i3) {
+        boolean z;
+        if (Math.max(Math.max(i, i2), i3) <= 31) {
+            z = true;
         } else {
-            a = d2f.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            z = false;
         }
-        throw new IndexOutOfBoundsException(a);
+        u0f.f(z);
+        int i4 = (1 << i) - 1;
+        int i5 = (1 << i2) - 1;
+        oue.a(oue.a(i4, i5), 1 << i3);
+        if (ae1Var.b() >= i) {
+            int f = ae1Var.f(i);
+            if (f == i4) {
+                if (ae1Var.b() >= i2) {
+                    int f2 = ae1Var.f(i2);
+                    f += f2;
+                    if (f2 == i5) {
+                        if (ae1Var.b() < i3) {
+                            return -1;
+                        }
+                        return ae1Var.f(i3) + f;
+                    }
+                } else {
+                    return -1;
+                }
+            }
+            return f;
+        }
+        return -1;
     }
 
-    public static void k(Object obj) {
-        obj.getClass();
+    public static void b(ae1 ae1Var) {
+        ae1Var.n(3);
+        ae1Var.n(8);
+        boolean e = ae1Var.e();
+        boolean e2 = ae1Var.e();
+        if (e) {
+            ae1Var.n(5);
+        }
+        if (e2) {
+            ae1Var.n(6);
+        }
     }
 
-    public static void l(Object obj, String str) {
-        if (obj != null) {
+    public static void c(ae1 ae1Var) {
+        int i;
+        int f;
+        int f2 = ae1Var.f(2);
+        int i2 = 6;
+        if (f2 == 0) {
+            ae1Var.n(6);
             return;
         }
-        m6d.h(str);
-    }
-
-    public static void m(int i, int i2) {
-        if (i >= 0 && i <= i2) {
-            return;
-        }
-        bv3.g(a(i, i2, "index"));
-    }
-
-    public static void n(int i, int i2, int i3) {
-        String a;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                a = d2f.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+        int i3 = 5;
+        int a = a(ae1Var, 5, 8, 16) + 1;
+        if (f2 == 1) {
+            ae1Var.n(a * 7);
+        } else if (f2 == 2) {
+            if (ae1Var.e()) {
+                i2 = 8;
+                i = 1;
+                i3 = 7;
             } else {
-                a = a(i2, i3, "end index");
+                i = 5;
             }
-        } else {
-            a = a(i, i3, "start index");
+            int i4 = 0;
+            while (i4 < a) {
+                if (ae1Var.e()) {
+                    ae1Var.n(7);
+                    f = 0;
+                } else {
+                    if (ae1Var.f(2) == 3 && ae1Var.f(i3) * i != 0) {
+                        ae1Var.m();
+                    }
+                    f = ae1Var.f(i2) * i;
+                    if (f != 0 && f != 180) {
+                        ae1Var.m();
+                    }
+                    ae1Var.m();
+                }
+                if (f != 0 && f != 180 && ae1Var.e()) {
+                    i4++;
+                }
+                i4++;
+            }
         }
-        throw new IndexOutOfBoundsException(a);
-    }
-
-    public static void o(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        wtb.i(str);
-    }
-
-    public static void p(boolean z) {
-        if (z) {
-            return;
-        }
-        wtb.g();
     }
 }

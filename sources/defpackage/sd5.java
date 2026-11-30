@@ -1,9 +1,4 @@
 package defpackage;
-public final class sd5 extends ja {
-    public final String c;
-
-    public sd5(String str) {
-        super(5, true);
-        this.c = str;
-    }
+public interface sd5 {
+    void a();
 }

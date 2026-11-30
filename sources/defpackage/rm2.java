@@ -1,12 +1,10 @@
 package defpackage;
+public interface rm2 {
+    void a(boolean z);
 
-import android.content.Context;
-import android.graphics.Bitmap;
-public final class rm2 extends qg8 {
-    public final bn2 E;
+    void b();
 
-    public rm2(bn2 bn2Var, Context context, Bitmap bitmap) {
-        super(context, bitmap);
-        this.E = bn2Var;
-    }
+    void c(int i, int i2, boolean z);
+
+    int d(int i);
 }

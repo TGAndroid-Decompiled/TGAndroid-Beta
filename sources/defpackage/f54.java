@@ -1,26 +1,48 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayDeque;
-import java.util.HashMap;
-import java.util.concurrent.Executor;
-public final class f54 implements wgb, j09 {
-    public final HashMap a = new HashMap();
-    public ArrayDeque b = new ArrayDeque();
-    public final Executor c;
+import java.util.UUID;
+public final class f54 implements wr3 {
+    public final vr3 a;
 
-    public f54(Executor executor) {
-        this.c = executor;
+    public f54(vr3 vr3Var) {
+        this.a = vr3Var;
     }
 
-    public final void a(uj4 uj4Var) {
-        Executor executor = this.c;
-        synchronized (this) {
-            executor.getClass();
-            if (!this.a.containsKey(a73.class)) {
-                this.a.put(a73.class, new ConcurrentHashMap());
-            }
-            ((ConcurrentHashMap) this.a.get(a73.class)).put(uj4Var, executor);
-        }
+    @Override
+    public final UUID a() {
+        return p51.b;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final int e() {
+        return 1;
+    }
+
+    @Override
+    public final boolean f(String str) {
+        return false;
+    }
+
+    @Override
+    public final vr3 g() {
+        return this.a;
+    }
+
+    @Override
+    public final qs4 h() {
+        return null;
+    }
+
+    @Override
+    public final void c(zr3 zr3Var) {
+    }
+
+    @Override
+    public final void d(zr3 zr3Var) {
     }
 }

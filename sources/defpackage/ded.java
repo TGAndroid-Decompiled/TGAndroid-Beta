@@ -1,46 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-public final class ded extends a15 {
-    public final Context F;
-
-    public ded(h15 h15Var, i15 i15Var, f0c f0cVar, Context context, Looper looper) {
-        super(45, h15Var, i15Var, f0cVar, context, looper);
-        this.F = context;
-    }
-
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.safetynet.internal.ISafetyNetService");
-        if (queryLocalInterface instanceof uje) {
-            return (uje) queryLocalInterface;
-        }
-        return new uje(iBinder);
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ded extends c4 {
+    public static final Parcelable.Creator<ded> CREATOR = new rid((byte) 15);
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public String h;
+    public String n;
+    public String r;
+    public boolean s;
+    public String w;
 
     @Override
-    public final int i() {
-        return 12200000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.safetynet.internal.ISafetyNetService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.safetynet.service.START";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.l(parcel, 2, this.a);
+        u2f.l(parcel, 3, this.b);
+        u2f.l(parcel, 4, this.c);
+        u2f.l(parcel, 5, this.d);
+        u2f.l(parcel, 6, this.e);
+        u2f.l(parcel, 7, this.f);
+        u2f.l(parcel, 8, this.h);
+        u2f.l(parcel, 9, this.n);
+        u2f.l(parcel, 10, this.r);
+        boolean z = this.s;
+        u2f.q(parcel, 11, 4);
+        parcel.writeInt(z ? 1 : 0);
+        u2f.l(parcel, 12, this.w);
+        u2f.s(parcel, r);
     }
 }

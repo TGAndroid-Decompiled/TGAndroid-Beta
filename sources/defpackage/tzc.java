@@ -1,118 +1,113 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.ViewGroup;
-public final class tzc extends q44 {
-    public final pe6 s0;
-    public boolean t0;
-    public int u0;
-    public int v0;
-    public final qzc w0;
+import android.graphics.Bitmap;
+import android.text.TextUtils;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.util.regex.Pattern;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+public abstract class tzc {
+    public static final Pattern a = Pattern.compile("^(.+_\\d+_.+_v\\d+(_debug)?\\.jpg|-?\\d+_-?\\d+\\.jpg|wallpaper_thumb_-?\\d+\\.png)$");
+    public static final Object b = new Object();
+    public static volatile File c;
 
-    public tzc(Context context, PointF pointF, int i, qzc qzcVar, float f, int i2) {
-        super(context, pointF);
-        pe6 pe6Var = new pe6(context, f);
-        this.s0 = pe6Var;
-        pe6Var.setMaxWidth(i2);
-        pe6Var.e(0, this.u0);
-        this.w0 = qzcVar;
-        String str = qzcVar.c;
-        String a = qzcVar.a();
-        pe6Var.d(i, str);
-        pe6Var.setText(a);
-        m();
-        addView(pe6Var, que.e(-2, -2, 51));
-        setClipChildren(false);
-        setClipToPadding(false);
-        k();
-    }
-
-    @Override
-    public final p44 a() {
-        return new szc(this, getContext());
-    }
-
-    public int getColor() {
-        return this.u0;
-    }
-
-    @Override
-    public float getMaxScale() {
-        return 1.5f;
-    }
-
-    @Override
-    public i89 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new Object();
+    public static boolean a(File file, File file2) {
+        boolean renameTo;
+        if (file == null) {
+            return false;
         }
-        float scaleX = viewGroup.getScaleX();
-        float scale = getScale();
-        float M = (gl.M(64.0f) / scaleX) + (scale * getMeasuredWidth());
-        float scale2 = getScale();
-        float M2 = (gl.M(64.0f) / scaleX) + (scale2 * getMeasuredHeight());
-        float e = ck9.e(M, 2.0f, getPositionX(), scaleX);
-        return new i89(e, ck9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
+        if (file.equals(file2)) {
+            return true;
+        }
+        synchronized (b) {
+            File parentFile = file2.getParentFile();
+            File file3 = new File(parentFile, file2.getName() + ".tmp");
+            FileInputStream fileInputStream = new FileInputStream(file);
+            FileOutputStream fileOutputStream = new FileOutputStream(file3);
+            try {
+                fileOutputStream.getChannel().transferFrom(fileInputStream.getChannel(), 0L, fileInputStream.getChannel().size());
+                fileOutputStream.getFD().sync();
+                fileOutputStream.close();
+                fileInputStream.close();
+                renameTo = file3.renameTo(file2);
+                if (!renameTo) {
+                    file3.delete();
+                }
+            } catch (Throwable th) {
+                try {
+                    fileOutputStream.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+                throw th;
+            }
+        }
+        return renameTo;
     }
 
-    @Override
-    public float getStickyPaddingBottom() {
-        return this.s0.K;
+    public static File b(String str) {
+        File file = c;
+        if (file == null) {
+            file = new File(a.h(), "wallpaper");
+            file.mkdirs();
+            c = file;
+        }
+        if (str == null) {
+            return new File(file, ".none");
+        }
+        File file2 = new File(file, str);
+        if (!file2.exists()) {
+            synchronized (b) {
+                File file3 = new File(a.h(), str);
+                if (file3.isFile() && !file2.exists() && !file3.renameTo(file2)) {
+                    return file3;
+                }
+                return file2;
+            }
+        }
+        return file2;
     }
 
-    @Override
-    public float getStickyPaddingLeft() {
-        return this.s0.J;
+    public static boolean c(Bitmap bitmap, Bitmap.CompressFormat compressFormat, File file) {
+        if (bitmap == null) {
+            return false;
+        }
+        synchronized (b) {
+            File parentFile = file.getParentFile();
+            File file2 = new File(parentFile, file.getName() + ".tmp");
+            FileOutputStream fileOutputStream = new FileOutputStream(file2);
+            if (!bitmap.compress(compressFormat, 87, fileOutputStream)) {
+                fileOutputStream.close();
+                file2.delete();
+                return false;
+            }
+            fileOutputStream.flush();
+            fileOutputStream.getFD().sync();
+            fileOutputStream.close();
+            boolean renameTo = file2.renameTo(file);
+            if (!renameTo) {
+                file2.delete();
+            }
+            return renameTo;
+        }
     }
 
-    @Override
-    public float getStickyPaddingRight() {
-        return this.s0.J;
+    public static File d(String str) {
+        String str2;
+        if (TextUtils.isEmpty(str)) {
+            str2 = null;
+        } else {
+            str2 = Utilities.a(str) + ".wp";
+        }
+        return b(str2);
     }
 
-    @Override
-    public float getStickyPaddingTop() {
-        return this.s0.K;
-    }
-
-    public int getType() {
-        return this.v0;
-    }
-
-    public int getTypesCount() {
-        return this.s0.getTypesCount() - (!this.t0 ? 1 : 0);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        k();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        k();
-    }
-
-    public void setColor(int i) {
-        this.t0 = true;
-        this.u0 = i;
-    }
-
-    @Override
-    public void setIsVideo(boolean z) {
-        this.s0.setIsVideo(true);
-    }
-
-    public void setMaxWidth(int i) {
-        this.s0.setMaxWidth(i);
-    }
-
-    public void setType(int i) {
-        this.v0 = i;
-        this.s0.e(i, this.u0);
+    public static File e(String str) {
+        if (TextUtils.isEmpty(str)) {
+            str = null;
+        }
+        return b(str);
     }
 }

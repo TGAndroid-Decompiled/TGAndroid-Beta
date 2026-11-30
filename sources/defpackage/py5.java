@@ -1,117 +1,27 @@
 package defpackage;
+public final class py5 implements Runnable {
+    public final byte a;
+    public final ry5 b;
+    public final boolean c;
 
-import android.content.Context;
-import android.text.method.LinkMovementMethod;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
-public final class py5 extends ActionBarPopupWindow$ActionBarPopupWindowLayout implements hqb {
-    public final s76 U;
-    public final a8 V;
-    public final a8 W;
-    public final a8 a0;
-    public final ArrayList b0;
-    public final oy5 c0;
-    public int d0;
-    public final x51 e0;
-    public my5 f0;
-    public ArrayList g0;
-    public final e h0;
-    public final FrameLayout i0;
-
-    public py5(e eVar, Context context) {
-        super(context, null);
-        ArrayList arrayList = new ArrayList();
-        this.b0 = arrayList;
-        this.h0 = eVar;
-        this.e0 = eVar.getMessagesController().i4;
-        setFitItems(true);
-        a8 c = r7.c(false, false, this, 2131232069, sc6.G(1, "Days", new Object[0]), false, null);
-        a8 c2 = r7.c(false, false, this, 2131232072, sc6.G(2, "Days", new Object[0]), false, null);
-        this.a0 = c2;
-        a8 c3 = r7.c(false, false, this, 2131232071, sc6.G(1, "Weeks", new Object[0]), false, null);
-        a8 c4 = r7.c(false, false, this, 2131232070, sc6.G(1, "Months", new Object[0]), false, null);
-        this.W = c4;
-        a8 c5 = r7.c(false, false, this, 2131232095, sc6.M0(2131753836, null), false, null);
-        a8 c6 = r7.c(false, false, this, 2131232116, sc6.M0(2131751499, null), false, null);
-        this.V = c6;
-        int i = pqb.p7;
-        c6.d(pqb.w0(null, i, false), pqb.w0(null, i, false));
-        arrayList.add(new ny5(c, 3));
-        arrayList.add(new ny5(c2, 6));
-        arrayList.add(new ny5(c3, 0));
-        arrayList.add(new ny5(c4, 1));
-        arrayList.add(new ny5(c5, 2));
-        arrayList.add(new ny5(c6, 4));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.i0 = frameLayout;
-        nrb.h(pqb.H8, null, frameLayout);
-        View view = new View(context);
-        nrb.Z(view, context, 2131231235, pqb.b7);
-        frameLayout.addView(view, que.c(-1.0f, -1));
-        frameLayout.setTag(2131296439, 1);
-        a(frameLayout, que.o(-1, 8));
-        oy5 oy5Var = new oy5(this, context);
-        this.c0 = oy5Var;
-        a(oy5Var, que.o(-1, 48));
-        oy5Var.setOnClickListener(new vw5(this, eVar, (byte) 1));
-        for (int i2 = 0; i2 < this.b0.size(); i2++) {
-            ((ny5) this.b0.get(i2)).a.setOnClickListener(new hb(this, ((ny5) this.b0.get(i2)).b, (byte) 3));
-        }
-        s76 s76Var = new s76(context, null);
-        this.U = s76Var;
-        s76Var.setTag(2131296439, 1);
-        s76Var.setPadding(gl.M(13.0f), 0, gl.M(13.0f), gl.M(8.0f));
-        s76Var.setTextSize(1, 13.0f);
-        nrb.X(s76Var, pqb.E8, null);
-        s76Var.setMovementMethod(LinkMovementMethod.getInstance());
-        nrb.G(s76Var, pqb.J6, null);
-        s76Var.setText(sc6.M0(2131748803, null));
-        a(s76Var, que.q(-1, -2, 0.0f, 0, 0, 8, 0, 0));
-    }
-
-    public final void g() {
-        if (this.g0 != null) {
-            this.c0.b.setTranslationX((3 - Math.min(3, this.g0.size())) * gl.M(12.0f));
-        }
-    }
-
-    public final void h(boolean z) {
-        int i;
-        this.d0 = -1;
-        this.i0.setVisibility(0);
-        if (z) {
-            i = 8;
-        } else {
-            i = 0;
-        }
-        this.V.setVisibility(i);
-        this.U.setVisibility(0);
-        this.c0.setVisibility(8);
-    }
-
-    public void setCallback(my5 my5Var) {
-        this.f0 = my5Var;
+    public py5(ry5 ry5Var, boolean z, byte b) {
+        this.a = b;
+        this.b = ry5Var;
+        this.c = z;
     }
 
     @Override
-    public final void updateColors() {
-        try {
-            a8 a8Var = this.V;
-            if (a8Var != null) {
-                int i = pqb.p7;
-                a8Var.d(pqb.w0(null, i, false), pqb.w0(null, i, false));
-            }
-            invalidate();
-        } catch (Exception e) {
-            yc4.g(e, true);
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        ry5 ry5Var = this.b;
+        switch (b) {
+            case 0:
+                hl.d3(new py5(ry5Var, z, (byte) 1));
+                return;
+            default:
+                ry5Var.setJoinRequest(z);
+                return;
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

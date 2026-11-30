@@ -1,27 +1,57 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class pea extends sac {
-    public static final int b = 0;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.SessionsActivity;
+public final class pea implements ma1 {
+    public TLObject a = null;
+    public TLRPC.TL_error b = null;
+    public final SessionsActivity c;
 
-    static {
-        sac.h(new sac());
+    public pea(SessionsActivity sessionsActivity) {
+        this.c = sessionsActivity;
     }
 
     @Override
-    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
-        Object obj = tacVar.H;
-        if (obj instanceof ku8) {
-            ku8 ku8Var = (ku8) obj;
-            ((rea) view).b(tacVar.m, ku8Var.d, ku8Var.e, z);
-        } else if (obj instanceof pd7) {
-            ((rea) view).a(tacVar.m, ((pd7) obj).b, true, z);
+    public final boolean C(String str, fa1 fa1Var) {
+        this.a = null;
+        this.b = null;
+        hl.e3(new oq9(this, str, fa1Var, (byte) 18), 750L);
+        return true;
+    }
+
+    @Override
+    public final String e0() {
+        return null;
+    }
+
+    @Override
+    public final void s(String str) {
+        TLObject tLObject = this.a;
+        if (tLObject instanceof TLRPC.TL_authorization) {
+            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) tLObject;
+            boolean z = tL_authorization.password_pending;
+            SessionsActivity sessionsActivity = this.c;
+            if (z) {
+                sessionsActivity.e.add(0, tL_authorization);
+                sessionsActivity.V = 4;
+                sessionsActivity.o0(false);
+            } else {
+                sessionsActivity.d.add(0, tL_authorization);
+            }
+            sessionsActivity.q0();
+            sessionsActivity.a.f();
+            sessionsActivity.r.m(0L, this.a, 11);
+        } else if (this.b != null) {
+            hl.d3(new oea(this, (byte) 0));
         }
     }
 
     @Override
-    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
-        return new rea(context);
+    public final void L0(qk7 qk7Var) {
+    }
+
+    @Override
+    public final void onDismiss() {
     }
 }

@@ -1,43 +1,46 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import java.util.HashSet;
-public final class ci9 extends View implements hqb {
-    public final kqb a;
-    public final Paint b;
-    public mk0 c;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ci9 extends Binder implements fn5 {
+    public static final int b = 0;
+    public final di9 a;
 
-    public ci9(Context context, kqb kqbVar) {
-        super(context);
-        this.b = new Paint();
-        this.a = kqbVar;
-        updateColors();
+    public ci9(di9 di9Var) {
+        this.a = di9Var;
+        attachInterface(this, fn5.h);
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(pqb.wl));
-    }
-
-    public mk0 getRow() {
-        return this.c;
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        Object obj;
+        String str = fn5.h;
+        if (i >= 1 && i <= 16777215) {
+            parcel.enforceInterface(str);
+        }
+        if (i == 1598968902) {
+            parcel2.writeString(str);
+            return true;
+        } else if (i != 1) {
+            return super.onTransact(i, parcel, parcel2, i2);
+        } else {
+            int readInt = parcel.readInt();
+            Parcelable.Creator creator = Bundle.CREATOR;
+            if (parcel.readInt() != 0) {
+                obj = creator.createFromParcel(parcel);
+            } else {
+                obj = null;
+            }
+            this.a.a(readInt, (Bundle) obj);
+            return true;
+        }
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, gl.M(6.0f), getMeasuredWidth(), gl.M(6.0f) + 1, this.b);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(6.0f) + 1);
-    }
-
-    @Override
-    public final void updateColors() {
-        this.b.setColor(pqb.v0(pqb.wl, this.a));
+    public final IBinder asBinder() {
+        return this;
     }
 }

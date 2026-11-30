@@ -40,9 +40,9 @@ public final class jb1 implements Runnable {
                         valueAnimator.cancel();
                         sb1Var.q0 = null;
                     }
-                    gfc gfcVar = sb1Var.k0;
-                    if (gfcVar != null) {
-                        gfcVar.a(Boolean.valueOf(z));
+                    ngc ngcVar = sb1Var.k0;
+                    if (ngcVar != null) {
+                        ngcVar.a(Boolean.valueOf(z));
                     }
                     sb1Var.d(z);
                     if (z) {
@@ -69,14 +69,14 @@ public final class jb1 implements Runnable {
                     sb1Var.q0.addListener(new y7((byte) 11, sb1Var, z));
                     ValueAnimator valueAnimator2 = sb1Var.q0;
                     if (z) {
-                        valueAnimator2.setInterpolator(gb.w);
+                        valueAnimator2.setInterpolator(hb.w);
                         sb1Var.q0.setDuration(250L);
                     } else {
-                        valueAnimator2.setInterpolator(new g94());
+                        valueAnimator2.setInterpolator(new i94());
                         sb1Var.q0.setDuration(420L);
                     }
                     sb1Var.q0.start();
-                    hu3 editText = mb1Var.getEditText();
+                    lu3 editText = mb1Var.getEditText();
                     if (editText != null && editText.getLayout() != null) {
                         ObjectAnimator objectAnimator = sb1Var.g0;
                         if (objectAnimator != null) {
@@ -100,14 +100,14 @@ public final class jb1 implements Runnable {
                         ObjectAnimator ofInt = ObjectAnimator.ofInt(editText, "scrollY", scrollY, i2);
                         sb1Var.g0 = ofInt;
                         ofInt.setDuration(360L);
-                        sb1Var.g0.setInterpolator(t43.h);
+                        sb1Var.g0.setInterpolator(v43.h);
                         sb1Var.g0.start();
                     }
                     mb1Var.setSuggestionsEnabled(z);
                     if (!z) {
                         mb1Var.getEditText().j(false, true);
                         return;
-                    } else if (kha.o() >= 1 && !l96.f()) {
+                    } else if (qia.o() >= 1 && !oa6.f()) {
                         Bitmap bitmap = sb1Var.r0;
                         if (bitmap == null) {
                             bitmap = Bitmap.createBitmap((int) (frameLayout.getWidth() / 12.0f), (int) (frameLayout.getHeight() / 12.0f), Bitmap.Config.ARGB_8888);

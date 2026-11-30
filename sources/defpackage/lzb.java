@@ -1,27 +1,22 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class lzb extends AnimatorListenerAdapter {
-    public final byte a;
-    public final mzb b;
-
-    public lzb(mzb mzbVar, byte b) {
-        this.a = b;
-        this.b = mzbVar;
+public enum lzb extends p0c {
+    public lzb() {
+        super("MarkupDeclarationOpen", 43);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        mzb mzbVar = this.b;
-        switch (b) {
-            case 0:
-                mzbVar.b.s.setVisibility(8);
-                return;
-            default:
-                mzbVar.b.a.setVisibility(8);
-                return;
+    public final void c(zxb zxbVar, kk1 kk1Var) {
+        if (kk1Var.k("--")) {
+            zxbVar.n.s();
+            zxbVar.c = p0c.i0;
+        } else if (kk1Var.l("DOCTYPE")) {
+            zxbVar.c = p0c.o0;
+        } else if (kk1Var.k("[CDATA[")) {
+            zxbVar.e();
+            zxbVar.c = p0c.E0;
+        } else {
+            zxbVar.m(this);
+            zxbVar.a(p0c.g0);
         }
     }
 }

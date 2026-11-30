@@ -1,27 +1,34 @@
 package defpackage;
-public final class zo8 {
-    public final String a;
-    public final String b;
-    public final int c;
 
-    public zo8(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = str2.hashCode() + (str.hashCode() * 31);
+import android.app.Activity;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class zo8 extends f5a {
+    public final sc7 f2;
+    public final v4a[] g2;
+    public final PremiumPreviewFragment h2;
+
+    public zo8(PremiumPreviewFragment premiumPreviewFragment, PremiumPreviewFragment premiumPreviewFragment2, Activity activity, Integer num, int i, trb trbVar, int i2, sc7 sc7Var, v4a[] v4aVarArr) {
+        super(premiumPreviewFragment2, activity, true, num, i, true, trbVar, i2);
+        this.h2 = premiumPreviewFragment;
+        this.f2 = sc7Var;
+        this.g2 = v4aVarArr;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof zo8) {
-            zo8 zo8Var = (zo8) obj;
-            if (this.a.equals(zo8Var.a) && this.b.equals(zo8Var.b)) {
-                return true;
-            }
-            return false;
+    @Override
+    public final float getScrimDrawableTranslationY() {
+        return 0.0f;
+    }
+
+    @Override
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        this.f2.a(l, num);
+        v4a v4aVar = this.g2[0];
+        if (v4aVar != null) {
+            this.h2.v0 = null;
+            v4aVar.dismiss();
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.c;
     }
 }

@@ -1,15 +1,17 @@
 package defpackage;
-public abstract class rue {
-    public static j36 a(ps4 ps4Var) {
-        og5 og5Var = og5.d;
-        ?? obj = new Object();
-        obj.a = ps4Var;
-        obj.b = og5Var;
-        return obj;
+public final class rue implements cu7 {
+    public static final rue a = new Object();
+
+    static {
+        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)));
     }
 
-    public static jjb b(ps4 ps4Var) {
-        ps4Var.getClass();
-        return new jjb(ps4Var);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

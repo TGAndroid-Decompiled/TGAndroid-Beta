@@ -11,9 +11,9 @@ public final class uv1 implements ValueAnimator.AnimatorUpdateListener {
     public final Object d;
     public final Object e;
 
-    public uv1(ar5 ar5Var, xi8 xi8Var, w01 w01Var, float f) {
-        this.c = ar5Var;
-        this.d = xi8Var;
+    public uv1(es5 es5Var, fk8 fk8Var, w01 w01Var, float f) {
+        this.c = es5Var;
+        this.d = fk8Var;
         this.e = w01Var;
         this.b = f;
     }
@@ -44,7 +44,7 @@ public final class uv1 implements ValueAnimator.AnimatorUpdateListener {
                     floatValue = Math.max(floatValue, (f / 1000.0f) * 1000.0f);
                 }
                 chatActivityEnterView.T5 = floatValue;
-                float interpolation = t43.g.getInterpolation(Utilities.i((floatValue - 60.0f) / 170.0f, 1.0f, 0.0f));
+                float interpolation = v43.g.getInterpolation(Utilities.i((floatValue - 60.0f) / 170.0f, 1.0f, 0.0f));
                 float f3 = chatActivityEnterView.U5;
                 float i3 = Utilities.i((floatValue - f3) / Math.max(60.0f, chatActivityEnterView.V5 - f3), 1.0f, 0.0f);
                 cz1Var.w = interpolation;
@@ -64,21 +64,21 @@ public final class uv1 implements ValueAnimator.AnimatorUpdateListener {
                 return;
             default:
                 w01 w01Var = (w01) obj;
-                xc9 xc9Var = ((ar5) obj3).a;
+                ee9 ee9Var = ((es5) obj3).a;
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h38 h38Var = new h38(new xi8[]{(xi8) obj2});
+                o48 o48Var = new o48(new fk8[]{(fk8) obj2});
                 w01Var.getClass();
                 if (w01Var instanceof s01) {
                     currentColor = -1;
                 } else {
-                    currentColor = xc9Var.getCurrentColor();
+                    currentColor = ee9Var.getCurrentColor();
                 }
-                h38Var.c = currentColor;
-                h38Var.d = floatValue2 * f2;
-                h38Var.e = w01Var;
-                kz7 painting = xc9Var.getPainting();
+                o48Var.c = currentColor;
+                o48Var.d = floatValue2 * f2;
+                o48Var.e = w01Var;
+                r08 painting = ee9Var.getPainting();
                 if (painting.L == null) {
-                    painting.f.f(new qz6(painting, h38Var, true, true, null, (byte) 1));
+                    painting.f.f(new r07(painting, o48Var, true, true, null, (byte) 1));
                     return;
                 }
                 return;

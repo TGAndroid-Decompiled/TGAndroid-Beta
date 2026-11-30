@@ -1,13 +1,28 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
 public abstract class daf {
-    public static boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, mcf mcfVar, Object obj, Object obj2) {
-        while (!atomicReferenceFieldUpdater.compareAndSet(mcfVar, obj, obj2)) {
-            if (atomicReferenceFieldUpdater.get(mcfVar) != obj && atomicReferenceFieldUpdater.get(mcfVar) != obj) {
-                return false;
-            }
+    public static boolean a(yea yeaVar, Collection collection) {
+        collection.getClass();
+        if (collection instanceof eod) {
+            collection = ((eod) collection).zza();
         }
-        return true;
+        boolean z = false;
+        if ((collection instanceof Set) && collection.size() > yeaVar.size()) {
+            Iterator<E> it = yeaVar.iterator();
+            while (it.hasNext()) {
+                if (collection.contains(it.next())) {
+                    it.remove();
+                    z = true;
+                }
+            }
+            return z;
+        }
+        for (Object obj : collection) {
+            z |= yeaVar.remove(obj);
+        }
+        return z;
     }
 }

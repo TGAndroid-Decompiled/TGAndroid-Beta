@@ -5,97 +5,70 @@ import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
 import android.graphics.RectF;
-import android.os.SystemClock;
 import android.text.style.ReplacementSpan;
-import android.view.View;
 import org.telegram.messenger.Utilities;
 public final class t0 extends ReplacementSpan {
     public static final int d = 0;
-    public final byte a;
-    public final Object b;
-    public final Object c;
+    public final byte a = 0;
+    public final Paint b = new Paint(1);
+    public final mob c;
 
     public t0() {
-        this.a = (byte) 0;
-        this.b = new Paint(1);
-        enb enbVar = new enb("x50", 13.0f, gl.o1("fonts/num.otf"));
-        this.c = enbVar;
-        enbVar.a.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        mob mobVar = new mob("x50", 13.0f, hl.o1("fonts/num.otf"));
+        this.c = mobVar;
+        mobVar.a.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
     @Override
     public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float interpolation;
         byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
+        Paint paint2 = this.b;
+        mob mobVar = this.c;
         switch (b) {
             case 0:
                 float f2 = (i3 + i5) / 2.0f;
-                RectF rectF = gl.P;
-                rectF.set(f, f2 - gl.M(7.66f), ((enb) obj2).c + f + gl.M(6.66f), gl.M(7.66f) + f2);
+                RectF rectF = hl.P;
+                rectF.set(f, f2 - hl.M(7.66f), mobVar.c + f + hl.M(6.66f), hl.M(7.66f) + f2);
                 canvas.saveLayerAlpha(rectF, 255, 31);
-                Paint paint2 = (Paint) obj;
                 paint2.setColor(paint.getColor());
-                canvas.drawRoundRect(rectF, gl.M(5.0f), gl.M(5.0f), paint2);
-                ((enb) obj2).c(f + gl.M(3.33f), f2, 1.0f, -1, canvas);
+                canvas.drawRoundRect(rectF, hl.M(5.0f), hl.M(5.0f), paint2);
+                this.c.c(f + hl.M(3.33f), f2, 1.0f, -1, canvas);
                 canvas.restore();
-                return;
-            case 1:
-                float O = gl.O(14.66f);
-                float f3 = (i3 + i5) / 2.0f;
-                RectF rectF2 = gl.P;
-                float f4 = O / 2.0f;
-                rectF2.set(f, f3 - f4, ((int) (((enb) obj2).c + gl.M(10.0f))) + f, f4 + f3);
-                Paint paint3 = (Paint) obj;
-                int i6 = pqb.z6;
-                paint3.setColor(pqb.p1(0.15f, pqb.w0(null, i6, false)));
-                canvas.drawRoundRect(rectF2, gl.M(4.0f), gl.M(4.0f), paint3);
-                ((enb) obj2).c(f + gl.M(5.0f), f3, Utilities.i((paint.getAlpha() << 1) / 255.0f, 1.0f, 0.0f), pqb.w0(null, i6, false), canvas);
                 return;
             default:
-                t43 t43Var = (t43) obj;
-                canvas.save();
-                canvas.translate(f + gl.M(4.0f), i4 / 2.0f);
-                long uptimeMillis = (SystemClock.uptimeMillis() % 250) + 500;
-                for (int i7 = 0; i7 < 3; i7++) {
-                    float min = Math.min(1.0f, ((float) (((i7 * 250) + uptimeMillis) % 750)) / 667.0f);
-                    if (min <= 0.425f) {
-                        interpolation = t43Var.getInterpolation(min / 0.425f);
-                    } else {
-                        interpolation = 1.0f - t43Var.getInterpolation((min - 0.425f) / 0.575f);
-                    }
-                    canvas.drawCircle(gl.O((t43Var.getInterpolation(min) * 16.0f) + 1.667f), gl.M(3.0f), gl.O(interpolation * 2.0f), paint);
-                }
-                canvas.restore();
-                for (View view : (View[]) obj2) {
-                    view.invalidate();
-                }
+                float O = hl.O(14.66f);
+                float f3 = (i3 + i5) / 2.0f;
+                RectF rectF2 = hl.P;
+                float f4 = O / 2.0f;
+                rectF2.set(f, f3 - f4, ((int) (mobVar.c + hl.M(10.0f))) + f, f4 + f3);
+                int i6 = xrb.z6;
+                paint2.setColor(xrb.p1(0.15f, xrb.w0(null, i6, false)));
+                canvas.drawRoundRect(rectF2, hl.M(4.0f), hl.M(4.0f), paint2);
+                int w0 = xrb.w0(null, i6, false);
+                float i7 = Utilities.i((paint.getAlpha() << 1) / 255.0f, 1.0f, 0.0f);
+                this.c.c(f + hl.M(5.0f), f3, i7, w0, canvas);
                 return;
         }
     }
 
     @Override
     public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        float f;
+        int M;
         switch (this.a) {
             case 0:
-                return (int) (((enb) this.c).c + gl.M(6.66f));
-            case 1:
-                return (int) (((enb) this.c).c + gl.M(10.0f));
+                f = this.c.c;
+                M = hl.M(6.66f);
+                break;
             default:
-                return gl.M(20.0f);
+                f = this.c.c;
+                M = hl.M(10.0f);
+                break;
         }
+        return (int) (f + M);
     }
 
     public t0(int i) {
-        this.a = (byte) 1;
-        this.b = new Paint(1);
-        this.c = new enb(sc6.G(i, "BusinessRepliesMore", new Object[0]), 9.33f, gl.o());
-    }
-
-    public t0(View[] viewArr) {
-        this.a = (byte) 2;
-        this.b = new t43(0.33d, 0.0d, 0.67d, 1.0d);
-        this.c = viewArr;
+        this.c = new mob(xd6.G(i, "BusinessRepliesMore", new Object[0]), 9.33f, hl.o());
     }
 }

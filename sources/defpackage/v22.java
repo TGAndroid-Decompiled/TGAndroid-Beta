@@ -3,7 +3,7 @@ package defpackage;
 import android.graphics.Rect;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-public final class v22 extends pe4 {
+public final class v22 extends ve4 {
     public final byte U;
     public final k12 V;
 
@@ -31,7 +31,7 @@ public final class v22 extends pe4 {
     }
 
     @Override
-    public final void u0(RecyclerView recyclerView, ka9 ka9Var, int i) {
+    public final void u0(RecyclerView recyclerView, rb9 rb9Var, int i) {
         switch (this.U) {
             case 0:
                 u22 u22Var = new u22(this, recyclerView.getContext());
@@ -49,33 +49,33 @@ public final class v22 extends pe4 {
                 v0(t42Var);
                 return;
             case 3:
-                x62 x62Var = new x62(this, recyclerView.getContext());
-                x62Var.a = i;
-                v0(x62Var);
+                y62 y62Var = new y62(this, recyclerView.getContext());
+                y62Var.a = i;
+                v0(y62Var);
                 return;
             default:
-                h72 h72Var = new h72(this, recyclerView.getContext());
-                h72Var.a = i;
-                v0(h72Var);
+                i72 i72Var = new i72(this, recyclerView.getContext());
+                i72Var.a = i;
+                v0(i72Var);
                 return;
         }
     }
 
     @Override
-    public final void y0(ka9 ka9Var, int[] iArr) {
+    public final void y0(rb9 rb9Var, int[] iArr) {
         switch (this.U) {
             case 2:
-                super.y0(ka9Var, iArr);
+                super.y0(rb9Var, iArr);
                 iArr[1] = Math.max(iArr[1], ((x42) this.V).M.getHeight());
                 return;
             default:
-                super.y0(ka9Var, iArr);
+                super.y0(rb9Var, iArr);
                 return;
         }
     }
 
-    public v22(k12 k12Var, int i, l99 l99Var, byte b) {
-        super(i, 0, l99Var);
+    public v22(k12 k12Var, int i, ra9 ra9Var, byte b) {
+        super(i, 0, ra9Var);
         this.U = b;
         this.V = k12Var;
     }

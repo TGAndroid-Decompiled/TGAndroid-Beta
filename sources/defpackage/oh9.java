@@ -1,33 +1,30 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class oh9 extends sac {
-    public static final int b = 0;
+import android.content.res.Resources;
+import j$.util.Objects;
+public final class oh9 {
+    public final Resources a;
+    public final Resources.Theme b;
 
-    static {
-        sac.h(new sac());
+    public oh9(Resources resources, Resources.Theme theme) {
+        this.a = resources;
+        this.b = theme;
     }
 
-    @Override
-    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
-        ph9 ph9Var = (ph9) view;
-        mk0 mk0Var = (mk0) tacVar.H;
-        ph9Var.a = mk0Var;
-        ph9Var.F = (nh9) tacVar.I;
-        ph9Var.c(mk0Var);
-        ph9Var.h();
-    }
-
-    @Override
-    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
-        ph9 ph9Var = new ph9(i, kqbVar, context);
-        ph9Var.setBackground(new dj9(pqb.v0(pqb.d6, kqbVar)));
-        return ph9Var;
-    }
-
-    @Override
-    public final boolean f() {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && oh9.class == obj.getClass()) {
+            oh9 oh9Var = (oh9) obj;
+            if (this.a.equals(oh9Var.a) && Objects.equals(this.b, oh9Var.b)) {
+                return true;
+            }
+        }
         return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b);
     }
 }

@@ -1,66 +1,42 @@
 package defpackage;
 
-import java.io.InputStream;
-import java.io.RandomAccessFile;
-public final class v29 extends InputStream {
-    public int a;
-    public int b;
-    public final x29 c;
+import org.telegram.ui.ActionBar.e;
+public final class v29 implements Runnable {
+    public final byte a = 1;
+    public final String b;
+    public final ngc c;
+    public final e d;
 
-    public v29(x29 x29Var, u29 u29Var) {
-        this.c = x29Var;
-        this.a = x29Var.d(u29Var.b + 4);
-        this.b = u29Var.c;
+    public v29(String str, ngc ngcVar, e eVar) {
+        this.b = str;
+        this.c = ngcVar;
+        this.d = eVar;
     }
 
     @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        if (bArr != null) {
-            if ((i | i2) >= 0 && i2 <= bArr.length - i) {
-                int i3 = this.b;
-                if (i3 > 0) {
-                    if (i2 > i3) {
-                        i2 = i3;
-                    }
-                    int i4 = this.a;
-                    x29 x29Var = this.c;
-                    int d = x29Var.d(i4);
-                    int i5 = d + i2;
-                    int i6 = x29Var.b;
-                    RandomAccessFile randomAccessFile = x29Var.a;
-                    if (i5 <= i6) {
-                        randomAccessFile.seek(d);
-                        randomAccessFile.readFully(bArr, i, i2);
-                    } else {
-                        int i7 = i6 - d;
-                        randomAccessFile.seek(d);
-                        randomAccessFile.readFully(bArr, i, i7);
-                        randomAccessFile.seek(16L);
-                        randomAccessFile.readFully(bArr, i + i7, i2 - i7);
-                    }
-                    this.a = x29Var.d(this.a + i2);
-                    this.b -= i2;
-                    return i2;
+    public final void run() {
+        byte b = this.a;
+        e eVar = this.d;
+        ngc ngcVar = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                x29.p(eVar, 0, new v29(str, ngcVar, eVar));
+                return;
+            default:
+                if (str != null) {
+                    ngcVar.a(str);
+                    return;
+                } else {
+                    e31.b0(eVar).N(xd6.M0(2131745581, null), xd6.M0(2131751062, null)).j();
+                    return;
                 }
-                return -1;
-            }
-            throw new ArrayIndexOutOfBoundsException();
         }
-        m6d.h("buffer");
-        return 0;
     }
 
-    @Override
-    public final int read() {
-        x29 x29Var = this.c;
-        RandomAccessFile randomAccessFile = x29Var.a;
-        if (this.b == 0) {
-            return -1;
-        }
-        randomAccessFile.seek(this.a);
-        int read = randomAccessFile.read();
-        this.a = x29Var.d(this.a + 1);
-        this.b--;
-        return read;
+    public v29(e eVar, String str, ngc ngcVar) {
+        this.d = eVar;
+        this.b = str;
+        this.c = ngcVar;
     }
 }

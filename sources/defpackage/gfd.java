@@ -1,50 +1,23 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class gfd extends qed {
-    public static final gfd w = new gfd(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
+import android.content.Intent;
+import android.os.Bundle;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+public final class gfd implements Continuation, w6c, eof {
+    public static final gfd a = new Object();
 
-    public gfd(int i, Object[] objArr) {
-        super((byte) 3);
-        this.r = objArr;
-        this.s = i;
+    @Override
+    public final Object apply(Object obj) {
+        return ((aye) obj).a();
     }
 
     @Override
-    public final Object get(int i) {
-        sbf.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final Object[] r() {
-        return this.r;
-    }
-
-    @Override
-    public final int s() {
-        return 0;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final int t() {
-        return this.s;
-    }
-
-    @Override
-    public final int w(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public final Object then(Task task) {
+        Intent intent = (Intent) ((Bundle) task.getResult()).getParcelable("notification_data");
+        if (intent != null) {
+            return new fk2(intent);
+        }
+        return null;
     }
 }

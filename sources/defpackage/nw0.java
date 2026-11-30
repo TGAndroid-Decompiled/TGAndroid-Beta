@@ -17,17 +17,17 @@ public final class nw0 extends AnimatorListenerAdapter {
 
     @Override
     public final void onAnimationEnd(Animator animator) {
-        int f = en2.f(1.0f, this.a, this.b);
+        int f = fn2.f(1.0f, this.a, this.b);
         xw0 xw0Var = this.d;
         xw0Var.S = f;
-        xw0Var.h();
+        xw0Var.i();
         ww0 ww0Var = xw0Var.f;
         ww0Var.invalidate();
         uw0 uw0Var = xw0Var.Y;
         uw0Var.setBackgroundColor(xw0Var.S);
         sv0 sv0Var = this.c;
         sv0Var.b(uw0Var, 1.0f);
-        xw0Var.a = sv0Var.a(pqb.zj);
+        xw0Var.a = sv0Var.a(xrb.zj);
         ww0Var.invalidate();
     }
 }

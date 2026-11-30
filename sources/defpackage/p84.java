@@ -1,10 +1,18 @@
 package defpackage;
+
+import java.util.List;
 public interface p84 {
-    public static final w9f v = new w9f((byte) 19);
+    p84 a();
 
-    void D();
+    int b(q84 q84Var, w11 w11Var);
 
-    o4c e0(int i, int i2);
+    boolean c(q84 q84Var);
 
-    void m0(k1a k1aVar);
+    void d(long j, long j2);
+
+    List e();
+
+    void f(r84 r84Var);
+
+    void release();
 }

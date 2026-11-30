@@ -9,8 +9,8 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.concurrent.ExecutorService;
 public abstract class uv6 {
-    public static int A(int i, int i2, int i3, int i4) {
-        return Math.max(i4, Math.min(Math.max(i, i2), i3));
+    public static float A(float f, float f2, float f3, float f4) {
+        return Math.min(f4, (f / f2) + f3);
     }
 
     public static float B(float f, float f2, float f3, float f4) {
@@ -83,10 +83,10 @@ public abstract class uv6 {
             if (str.equals("UNLOCK")) {
                 return 16;
             }
-            kr5.i("No enum constant fi.iki.elonen.NanoHTTPD.Method.".concat(str));
+            wd6.i("No enum constant fi.iki.elonen.NanoHTTPD.Method.".concat(str));
             return 0;
         }
-        m6d.h("Name is null");
+        p4d.j("Name is null");
         return 0;
     }
 
@@ -181,20 +181,20 @@ public abstract class uv6 {
     }
 
     public static int e(float f, int i, int i2) {
-        return Math.max(i2, gl.M(f) + i);
+        return Math.max(i2, hl.M(f) + i);
     }
 
     public static int f(int i, int i2, int i3, int i4) {
-        return gl2.h(i) + i2 + i3 + i4;
+        return hl2.h(i) + i2 + i3 + i4;
     }
 
     public static int g(String str, String str2, SharedPreferences sharedPreferences, int i) {
         return sharedPreferences.getInt(str + str2, i);
     }
 
-    public static v89 h(View view, View view2, int i, int i2) {
-        view.setLayoutParams(new z99(i, i2));
-        return new na9(view2);
+    public static ba9 h(View view, View view2, int i, int i2) {
+        view.setLayoutParams(new gb9(i, i2));
+        return new ub9(view2);
     }
 
     public static SharedPreferences.Editor i(SharedPreferences.Editor editor, String str, String str2, String str3, String str4) {
@@ -219,7 +219,7 @@ public abstract class uv6 {
     }
 
     public static String m(long j, char c, StringBuilder sb) {
-        sb.append(sc6.E(j, c));
+        sb.append(xd6.E(j, c));
         return sb.toString();
     }
 
@@ -227,71 +227,71 @@ public abstract class uv6 {
         return str + j;
     }
 
-    public static String o(String str, String str2, String str3, StringBuilder sb) {
+    public static String o(String str, String str2, String str3) {
+        return str + str2 + str3;
+    }
+
+    public static String p(String str, String str2, String str3, StringBuilder sb) {
         sb.append(str);
         sb.append(str2);
         sb.append(str3);
         return sb.toString();
     }
 
-    public static String p(StringBuilder sb, long j, String str) {
+    public static String q(StringBuilder sb, long j, String str) {
         sb.append(j);
         sb.append(str);
         return sb.toString();
     }
 
-    public static void q(int i, String str, ArrayList arrayList) {
-        arrayList.add(new ie9(i, str));
+    public static void r(int i, String str, ArrayList arrayList) {
+        arrayList.add(new pf9(i, str));
     }
 
-    public static void r(MediaMetadataRetriever mediaMetadataRetriever) {
+    public static void s(MediaMetadataRetriever mediaMetadataRetriever) {
         if (mediaMetadataRetriever instanceof AutoCloseable) {
             mediaMetadataRetriever.close();
         } else if (!(mediaMetadataRetriever instanceof ExecutorService)) {
-            if (km8.A(mediaMetadataRetriever)) {
+            if (tn8.A(mediaMetadataRetriever)) {
                 mediaMetadataRetriever.release();
             } else {
-                q09.c();
+                vd8.d();
             }
         } else {
             throw null;
         }
     }
 
-    public static void s(String str, String str2, int i, Object[] objArr, SpannableStringBuilder spannableStringBuilder) {
-        spannableStringBuilder.append((CharSequence) gl.T2(sc6.a0(str, str2, i, objArr)));
+    public static void t(String str, String str2, int i, Object[] objArr, SpannableStringBuilder spannableStringBuilder) {
+        spannableStringBuilder.append((CharSequence) hl.T2(xd6.a0(str, str2, i, objArr)));
     }
 
-    public static void t(StringBuilder sb, char c, char c2, int i) {
+    public static void u(StringBuilder sb, char c, char c2, int i) {
         sb.append(c);
         sb.append(c2);
-        sb.append(sc6.M0(i, null));
+        sb.append(xd6.M0(i, null));
     }
 
-    public static void u(StringBuilder sb, String str, String str2, String str3, String str4) {
+    public static void v(StringBuilder sb, String str, String str2, String str3, String str4) {
         sb.append(str);
         sb.append(str2);
         sb.append(str3);
         sb.append(str4);
     }
 
-    public static boolean v(String str, long j, SharedPreferences sharedPreferences, boolean z) {
+    public static boolean w(String str, long j, SharedPreferences sharedPreferences, boolean z) {
         return sharedPreferences.getBoolean(str + j, z);
     }
 
-    public static float w(float f, float f2, float f3, float f4) {
+    public static float x(float f, float f2, float f3, float f4) {
         return Math.max(f4, Math.min(f3, f / f2));
     }
 
-    public static int x(float f, int i, int i2) {
-        return (i - gl.M(f)) - i2;
+    public static int y(float f, int i, int i2) {
+        return (i - hl.M(f)) - i2;
     }
 
-    public static int y(int i, int i2, int i3, int i4) {
+    public static int z(int i, int i2, int i3, int i4) {
         return ((i * i2) / i3) + i4;
-    }
-
-    public static float z(float f, float f2, float f3, float f4) {
-        return Math.min(f4, (f / f2) + f3);
     }
 }

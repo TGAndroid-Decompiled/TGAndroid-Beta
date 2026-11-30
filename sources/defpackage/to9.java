@@ -1,11 +1,159 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class to9 {
-    public int a;
-    public long b;
-    public Object c;
-    public Serializable d;
-    public Object e;
-    public Object f;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+import org.telegram.tgnet.TLObject;
+public final class to9 extends MetricAffectingSpan {
+    public final wo9 a;
+    public final int b;
+    public final boolean c;
+    public boolean d;
+    public int e;
+
+    public to9(wo9 wo9Var, int i, boolean z) {
+        this.a = wo9Var;
+        this.b = i;
+        this.c = z;
+    }
+
+    public final void a(TextPaint textPaint) {
+        boolean z;
+        Typeface typeface;
+        int M;
+        int i;
+        int v0;
+        int i2;
+        int i3;
+        int i4 = this.b;
+        int i5 = i4 & 15;
+        if (i5 == 8) {
+            typeface = Typeface.MONOSPACE;
+        } else if (i5 == 11) {
+            typeface = hl.o();
+        } else if (i5 >= 1 && i5 <= 6) {
+            if (TLObject.hasFlag(i4, 32)) {
+                typeface = hl.o1("fonts/rmediumitalic.ttf");
+            } else {
+                typeface = hl.o();
+            }
+        } else if (TLObject.hasFlag(i4, 256)) {
+            typeface = Typeface.MONOSPACE;
+        } else {
+            boolean hasFlag = TLObject.hasFlag(i4, 16);
+            if (!TLObject.hasFlag(i4, 32) && i5 != 12) {
+                z = false;
+            } else {
+                z = true;
+            }
+            if (hasFlag) {
+                if (z) {
+                    typeface = hl.o1("fonts/rmediumitalic.ttf");
+                } else {
+                    typeface = hl.o();
+                }
+            } else if (z) {
+                typeface = hl.o1("fonts/ritalic.ttf");
+            } else {
+                typeface = null;
+            }
+        }
+        if (typeface != null) {
+            textPaint.setTypeface(typeface);
+        }
+        int i6 = qia.S0;
+        if (i5 == 14 && this.d) {
+            M = hl.M(i6);
+        } else {
+            switch (i5) {
+                case 1:
+                    M = hl.M(i6 + 4);
+                    break;
+                case 2:
+                    M = hl.M(i6 + 2);
+                    break;
+                case 3:
+                    M = hl.M(i6 + 1);
+                    break;
+                case 4:
+                case 5:
+                case 6:
+                    M = hl.M(i6);
+                    break;
+                case 7:
+                case 13:
+                    M = hl.M(i6 - 2);
+                    break;
+                case 8:
+                    int i7 = i6 - 2;
+                    M = hl.M(Math.max(Math.min(10, i7), i7 - this.e));
+                    break;
+                case 9:
+                case 11:
+                case 12:
+                    M = hl.M(i6 - 2);
+                    break;
+                case 10:
+                    M = hl.M(i6 - 2);
+                    break;
+                case 14:
+                    M = hl.M(Math.max(8, i6 - 2));
+                    break;
+                case 15:
+                    M = hl.M(i6 - 2);
+                    break;
+                default:
+                    M = hl.M(i6);
+                    break;
+            }
+        }
+        if (TLObject.hasFlag(i4, 6144)) {
+            M -= hl.M(4.0f);
+        }
+        textPaint.setTextSize(M);
+        if (!this.c) {
+            textPaint.setFlags(TLObject.setFlag(TLObject.setFlag(textPaint.getFlags(), 8, TLObject.hasFlag(i4, 64)), 16, TLObject.hasFlag(i4, 128)));
+            if (i5 != 8) {
+                wo9 wo9Var = this.a;
+                if (i5 == 11) {
+                    if (wo9Var.D()) {
+                        i3 = xrb.Tb;
+                    } else {
+                        i3 = xrb.Nd;
+                    }
+                    v0 = xrb.v0(i3, wo9Var.D);
+                } else if (i5 == 10) {
+                    if (wo9Var.D()) {
+                        i2 = xrb.Wc;
+                    } else {
+                        i2 = xrb.Vc;
+                    }
+                    v0 = xrb.p1(0.5f, xrb.v0(i2, wo9Var.D));
+                } else {
+                    if (wo9Var.D()) {
+                        i = xrb.Wc;
+                    } else {
+                        i = xrb.Vc;
+                    }
+                    v0 = xrb.v0(i, wo9Var.D);
+                }
+                textPaint.setColor(v0);
+            }
+        }
+        if (TLObject.hasFlag(i4, 4096)) {
+            textPaint.baselineShift -= hl.M(6.0f);
+        } else if (TLObject.hasFlag(i4, 2048)) {
+            textPaint.baselineShift = hl.M(2.0f) + textPaint.baselineShift;
+        }
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        a(textPaint);
+    }
+
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
+        a(textPaint);
+    }
 }

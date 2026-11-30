@@ -1,13 +1,17 @@
 package defpackage;
-public abstract class nsd {
-    public static void a(int i, int i2, int i3) {
-        if (i >= 0 && i2 <= i3) {
-            if (i <= i2) {
-                return;
-            }
-            kr5.i(b00.h(i, i2, "fromIndex: ", " > toIndex: "));
-            return;
+public final class nsd implements cu7 {
+    public static final nsd a = new Object();
+
+    static {
+        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
-        kr5.g(i3, ks2.p("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
+        throw new ClassCastException();
     }
 }

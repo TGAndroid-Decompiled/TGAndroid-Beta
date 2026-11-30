@@ -1,22 +1,24 @@
 package defpackage;
-public final class vca {
-    public static final vca a;
-    public static final vca b;
-    public static final vca[] c;
 
-    static {
-        ?? r0 = new Enum("CRASHLYTICS", 0);
-        a = r0;
-        ?? r1 = new Enum("PERFORMANCE", 1);
-        b = r1;
-        c = new vca[]{r0, r1, new Enum("MATT_SAYS_HI", 2)};
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.Switch;
+public final class vca implements View.OnClickListener {
+    public final fz1 a;
+    public final TLRPC.TL_authorization b;
+    public final yca c;
+
+    public vca(yca ycaVar, fz1 fz1Var, TLRPC.TL_authorization tL_authorization) {
+        this.c = ycaVar;
+        this.a = fz1Var;
+        this.b = tL_authorization;
     }
 
-    public static vca valueOf(String str) {
-        return (vca) Enum.valueOf(vca.class, str);
-    }
-
-    public static vca[] values() {
-        return (vca[]) c.clone();
+    @Override
+    public final void onClick(View view) {
+        Switch r3 = (Switch) this.a.f;
+        r3.c(!r3.h, true);
+        this.b.encrypted_requests_disabled = !r3.h;
+        this.c.F0();
     }
 }

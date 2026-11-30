@@ -14,7 +14,7 @@ public final class dl1 {
     public TextPaint e;
     public final ArrayList f = new ArrayList();
     public final AtomicReference g = new AtomicReference();
-    public cm h;
+    public dm h;
     public final fl1 i;
 
     public dl1(fl1 fl1Var) {
@@ -27,13 +27,13 @@ public final class dl1 {
         StaticLayout staticLayout = new StaticLayout(charSequence, textPaint, i, Layout.Alignment.ALIGN_CENTER, 1.1f, 0.0f, false);
         this.d = staticLayout;
         fl1 fl1Var = this.i;
-        y57 y57Var = fl1Var.Q0;
+        a77 a77Var = fl1Var.Q0;
         ArrayList arrayList = this.f;
-        if (y57Var != null && y57Var.N0) {
+        if (a77Var != null && a77Var.N0) {
             arrayList.clear();
         } else {
-            zra.b(fl1Var, staticLayout, -1, i, null, arrayList);
+            hta.b(fl1Var, staticLayout, -1, i, null, arrayList);
         }
-        this.h = gm.update(0, (View) fl1Var, false, this.h, this.d);
+        this.h = hm.update(0, (View) fl1Var, false, this.h, this.d);
     }
 }

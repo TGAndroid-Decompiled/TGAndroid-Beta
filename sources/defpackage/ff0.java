@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class ff0 extends qoa {
+public final class ff0 extends xpa {
     public final byte N0;
 
     public ff0(Context context, byte b) {
@@ -13,11 +13,11 @@ public final class ff0 extends qoa {
     public final boolean k(CharSequence charSequence) {
         switch (this.N0) {
             case 0:
-                return l(yv3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+                return l(bw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
             case 4:
-                return l(yv3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+                return l(bw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
             case 5:
-                return l(yv3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+                return l(bw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
             default:
                 return super.k(charSequence);
         }
@@ -27,9 +27,9 @@ public final class ff0 extends qoa {
     public final boolean l(CharSequence charSequence, boolean z) {
         switch (this.N0) {
             case 1:
-                return super.l(yv3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+                return super.l(bw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
             case 2:
-                return super.l(yv3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
+                return super.l(bw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
             default:
                 return super.l(charSequence, z);
         }

@@ -1,33 +1,27 @@
 package defpackage;
-public final class ny4 implements Runnable {
-    public final byte a;
-    public final py4 b;
-    public final boolean c;
 
-    public ny4(py4 py4Var, boolean z, byte b) {
-        this.a = b;
-        this.b = py4Var;
-        this.c = z;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class ny4 extends zbc {
+    public static final int b = 0;
+
+    static {
+        zbc.h(new zbc());
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        py4 py4Var = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    py4Var.H.setVisibility(8);
-                    return;
-                }
-                return;
-            default:
-                if (!z) {
-                    py4Var.w.setVisibility(8);
-                    return;
-                }
-                return;
-        }
+    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
+        w6a w6aVar = (w6a) view;
+        TLRPC.Chat chat = (TLRPC.Chat) accVar.H;
+        w6aVar.h(chat.participants_count, chat);
+        w6aVar.setDivider(z);
+    }
+
+    @Override
+    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
+        w6a w6aVar = new w6a(context, false, false, trbVar, false);
+        w6aVar.setCellBackgroundVisible(false);
+        return w6aVar;
     }
 }

@@ -1,96 +1,53 @@
 package defpackage;
 
+import android.text.SpannableString;
 import android.text.TextUtils;
 import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
-public final class uk9 {
-    public final mk0 a;
-    public final int b;
-    public final xk9 c;
+public final class uk9 implements Runnable {
+    public final byte a;
+    public final aq9 b;
 
-    public uk9(xk9 xk9Var, mk0 mk0Var, int i) {
-        this.c = xk9Var;
-        this.a = mk0Var;
-        this.b = i;
+    public uk9(aq9 aq9Var, byte b) {
+        this.a = b;
+        this.b = aq9Var;
     }
 
-    public final void a(String str, TL_keyboard.InlineButtonType inlineButtonType) {
-        TL_iv.pageBlockButtonRow d;
-        boolean z;
-        TL_keyboard.PageButton pageButton;
-        if (!TextUtils.isEmpty(str) && ll9.c(inlineButtonType) && (d = d()) != null) {
-            int i = this.b;
-            if (i >= 0 && i < d.buttons.size()) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (z || d.buttons.size() < 8) {
-                xk9 xk9Var = this.c;
-                kj9 kj9Var = xk9Var.R3;
-                if (kj9Var != null) {
-                    kj9Var.d();
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                this.b.w();
+                return;
+            default:
+                aq9 aq9Var = this.b;
+                aq9Var.H = null;
+                mk0 mk0Var = aq9Var.y;
+                if (mk0Var != null) {
+                    TL_iv.PageBlock pageBlock = mk0Var.b;
+                    if ((pageBlock instanceof TL_iv.pageBlockPreformatted) && !TextUtils.isEmpty(((TL_iv.pageBlockPreformatted) pageBlock).language)) {
+                        String obj = aq9Var.f.getText().toString();
+                        if (!obj.equals(aq9Var.I)) {
+                            mk0 mk0Var2 = aq9Var.y;
+                            String str = ((TL_iv.pageBlockPreformatted) mk0Var2.b).language;
+                            int i = aq9Var.J + 1;
+                            aq9Var.J = i;
+                            jp2 jp2Var = new jp2(aq9Var, i, mk0Var2, obj, (byte) 6);
+                            jq8 jq8Var = wk2.a;
+                            SpannableString spannableString = new SpannableString(obj);
+                            String b = jq8.b(str);
+                            if (!b.isEmpty() && spannableString.length() != 0) {
+                                wk2.a.d(spannableString.toString(), b, new x72(spannableString, jp2Var, (byte) 8));
+                                return;
+                            } else {
+                                hl.d3(new ma2(jp2Var, spannableString, (byte) 20));
+                                return;
+                            }
+                        }
+                        return;
+                    }
+                    return;
                 }
-                if (z) {
-                    pageButton = d.buttons.get(i);
-                } else {
-                    pageButton = new TL_keyboard.PageButton();
-                }
-                pageButton.text = uo9.f(str);
-                pageButton.type = inlineButtonType;
-                if (pageButton.style == null) {
-                    pageButton.style = new TL_keyboard.RichButtonStyle();
-                }
-                if (!z) {
-                    d.buttons.add(pageButton);
-                }
-                xk9Var.g3.O(false);
-                kj9 kj9Var2 = xk9Var.R3;
-                if (kj9Var2 != null) {
-                    kj9Var2.h();
-                }
-                xk9Var.p3.onContentChanged();
-            }
+                return;
         }
-    }
-
-    public final void b() {
-        int i;
-        TL_iv.pageBlockButtonRow d = d();
-        if (d != null && (i = this.b) >= 0 && i < d.buttons.size()) {
-            xk9 xk9Var = this.c;
-            kj9 kj9Var = xk9Var.R3;
-            if (kj9Var != null) {
-                kj9Var.d();
-            }
-            d.buttons.remove(i);
-            xk9Var.g3.O(false);
-            kj9 kj9Var2 = xk9Var.R3;
-            if (kj9Var2 != null) {
-                kj9Var2.h();
-            }
-            xk9Var.p3.onContentChanged();
-        }
-    }
-
-    public final boolean c() {
-        int i;
-        TL_iv.pageBlockButtonRow d = d();
-        if (d != null && (i = this.b) >= 0 && i < d.buttons.size()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final TL_iv.pageBlockButtonRow d() {
-        mk0 mk0Var = this.a;
-        if (mk0Var != null) {
-            TL_iv.PageBlock pageBlock = mk0Var.b;
-            if (pageBlock instanceof TL_iv.pageBlockButtonRow) {
-                return (TL_iv.pageBlockButtonRow) pageBlock;
-            }
-            return null;
-        }
-        return null;
     }
 }

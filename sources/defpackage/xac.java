@@ -1,56 +1,17 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-public class xac extends URLSpan {
-    public final boolean a;
-    public final hpb b;
-    public TLObject c;
-    public String d;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class xac extends nbc {
+    public final TwoStepVerificationActivity l0;
 
-    public xac(String str, hpb hpbVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = false;
-        this.b = hpbVar;
+    public xac(TwoStepVerificationActivity twoStepVerificationActivity, int i, TL_account.Password password) {
+        super(i, 4, password);
+        this.l0 = twoStepVerificationActivity;
     }
 
     @Override
-    public void onClick(View view) {
-        String url = getURL();
-        if (url.startsWith("@")) {
-            n01.r(view.getContext(), Uri.parse("https://t.me/".concat(url.substring(1))), true, true);
-            return;
-        }
-        n01.u(view.getContext(), url);
-    }
-
-    @Override
-    public void updateDrawState(TextPaint textPaint) {
-        boolean z;
-        int i = textPaint.linkColor;
-        int color = textPaint.getColor();
-        super.updateDrawState(textPaint);
-        hpb hpbVar = this.b;
-        if (hpbVar != null) {
-            hpbVar.a(textPaint);
-        }
-        if (i == color && !this.a) {
-            z = true;
-        } else {
-            z = false;
-        }
-        textPaint.setUnderlineText(z);
-    }
-
-    public xac(String str, int i) {
-        this(str, (hpb) null);
-        this.a = true;
-    }
-
-    public xac(String str) {
-        this(str, (hpb) null);
+    public final void F0() {
+        this.l0.O = true;
     }
 }

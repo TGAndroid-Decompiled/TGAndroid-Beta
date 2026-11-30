@@ -1,28 +1,83 @@
 package defpackage;
 
-import android.app.Activity;
 import java.util.ArrayList;
-public final class nz9 extends wk3 {
-    public final kj3 l0;
+public final class nz9 extends lne {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final ArrayList f;
+    public final int g;
+    public final int h;
+    public final ArrayList i;
+    public final rz9 j;
 
-    public nz9(kj3 kj3Var, l99 l99Var, Activity activity, int i, int i2) {
-        super(l99Var, activity, i, i2, false, null);
-        this.l0 = kj3Var;
+    public nz9(rz9 rz9Var, int i, int i2, int i3, int i4, int i5, ArrayList arrayList, int i6, int i7, ArrayList arrayList2) {
+        this.j = rz9Var;
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = arrayList;
+        this.g = i6;
+        this.h = i7;
+        this.i = arrayList2;
     }
 
     @Override
-    public final void O(boolean z) {
-        boolean z2;
-        ArrayList arrayList;
-        super.O(z);
-        mz9 mz9Var = this.l0.o0;
-        if (!this.c0 && !this.d0 && (arrayList = this.W) != null && arrayList.isEmpty()) {
-            z2 = false;
-        } else {
-            z2 = true;
+    public final boolean a(int i, int i2) {
+        return b(i, i2);
+    }
+
+    @Override
+    public final boolean b(int i, int i2) {
+        a77 a77Var;
+        rz9 rz9Var = this.j;
+        if (i >= 0 && i2 >= 0) {
+            if (i != this.b || i2 != rz9Var.s) {
+                if (i == this.c && i2 == rz9Var.y) {
+                    return true;
+                }
+            } else {
+                return true;
+            }
         }
-        mz9Var.e(z2, z);
-        mz9Var.d.setText(sc6.M0(2131747890, null));
-        mz9Var.e.setVisibility(8);
+        a77 a77Var2 = null;
+        int i3 = this.d;
+        if (i >= i3 && i < this.e) {
+            a77Var = (a77) this.f.get(i - i3);
+        } else {
+            int i4 = this.g;
+            if (i >= i4 && i < this.h) {
+                a77Var = (a77) this.i.get(i - i4);
+            } else {
+                a77Var = null;
+            }
+        }
+        int i5 = rz9Var.w;
+        if (i2 >= i5 && i2 < rz9Var.x) {
+            a77Var2 = (a77) rz9Var.e.get(i2 - i5);
+        } else {
+            int i6 = rz9Var.E;
+            if (i2 >= i6 && i2 < rz9Var.F) {
+                a77Var2 = (a77) rz9Var.f.get(i2 - i6);
+            }
+        }
+        if (a77Var2 != null && a77Var != null && a77Var2.F0() != null && a77Var.F0() != null && a77Var2.F0().id == a77Var.F0().id) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int c() {
+        return this.j.r;
+    }
+
+    @Override
+    public final int d() {
+        return this.a;
     }
 }

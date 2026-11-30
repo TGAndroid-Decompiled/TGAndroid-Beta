@@ -1,37 +1,33 @@
 package defpackage;
+public final class hh8 implements Runnable {
+    public final byte a;
+    public final jh8 b;
 
-import java.lang.reflect.Method;
-public abstract class hh8 {
-    public static final Method a;
+    public hh8(jh8 jh8Var, byte b) {
+        this.a = b;
+        this.b = jh8Var;
+    }
 
-    static {
-        Method method;
-        Method[] methods = Throwable.class.getMethods();
-        methods.getClass();
-        int length = methods.length;
-        int i = 0;
-        while (true) {
-            method = null;
-            if (i >= length) {
-                break;
-            }
-            Method method2 = methods[i];
-            if (us5.a(method2.getName(), "addSuppressed")) {
-                Class<?>[] parameterTypes = method2.getParameterTypes();
-                parameterTypes.getClass();
-                if (parameterTypes.length == 1) {
-                    method = parameterTypes[0];
+    @Override
+    public final void run() {
+        byte b = this.a;
+        jh8 jh8Var = this.b;
+        switch (b) {
+            case 0:
+                jh8Var.d.a(false);
+                return;
+            default:
+                Runnable runnable = jh8Var.I;
+                jh8Var.I = null;
+                if (runnable != null) {
+                    runnable.run();
                 }
-                if (us5.a(method, Throwable.class)) {
-                    method = method2;
-                    break;
+                Runnable runnable2 = jh8Var.J;
+                if (runnable2 != null) {
+                    runnable2.run();
+                    return;
                 }
-            }
-            i++;
-        }
-        a = method;
-        int length2 = methods.length;
-        for (int i2 = 0; i2 < length2 && !us5.a(methods[i2].getName(), "getSuppressed"); i2++) {
+                return;
         }
     }
 }

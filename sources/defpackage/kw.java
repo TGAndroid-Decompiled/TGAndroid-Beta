@@ -23,13 +23,13 @@ public final class kw extends URLSpan {
             case 0:
                 o oVar = lwVar.c;
                 String url = getURL();
-                t76 t76Var = oVar.b;
+                w86 w86Var = oVar.b;
                 bw bwVar = oVar.d;
                 HashSet hashSet = o.d1;
-                if (t76Var == null) {
+                if (w86Var == null) {
                     vtVar = null;
                 } else {
-                    vtVar = new vt(oVar, bwVar, t76Var);
+                    vtVar = new vt(oVar, bwVar, w86Var);
                 }
                 oVar.O(url, null, vtVar);
                 return;

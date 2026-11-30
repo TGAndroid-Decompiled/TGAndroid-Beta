@@ -1,16 +1,10 @@
 package defpackage;
+public interface l2a {
+    CharSequence getContentDescription();
 
-import android.content.Context;
-public final class l2a extends a3a {
-    public final y3a n3;
+    int i0();
 
-    public l2a(y3a y3aVar, Context context) {
-        super(y3aVar, context);
-        this.n3 = y3aVar;
-    }
+    void o(boolean z, float f);
 
-    @Override
-    public final void o0(int i) {
-        this.n3.f();
-    }
+    void x();
 }

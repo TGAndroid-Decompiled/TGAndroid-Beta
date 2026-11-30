@@ -4,18 +4,18 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.PhotoViewer;
-public final class ry1 implements ef8 {
+public final class ry1 implements mg8 {
     public boolean a;
     public final Object b;
     public final Object c;
-    public final rp6 d;
+    public final uq6 d;
     public final ty1 e;
 
-    public ry1(ty1 ty1Var, Object obj, Object obj2, rp6 rp6Var) {
+    public ry1(ty1 ty1Var, Object obj, Object obj2, uq6 uq6Var) {
         this.e = ty1Var;
         this.b = obj;
         this.c = obj2;
-        this.d = rp6Var;
+        this.d = uq6Var;
     }
 
     @Override
@@ -24,7 +24,7 @@ public final class ry1 implements ef8 {
     }
 
     @Override
-    public final int D(int i, fhc fhcVar) {
+    public final int D(int i, nic nicVar) {
         return 0;
     }
 
@@ -54,12 +54,12 @@ public final class ry1 implements ef8 {
     }
 
     @Override
-    public final void L(int i, fhc fhcVar, boolean z, int i2, int i3, boolean z2) {
+    public final void L(int i, nic nicVar, boolean z, int i2, int i3, boolean z2) {
         this.e.B(null, this.b, null, this.c, z, i2, i3, this.d, this.a);
     }
 
     @Override
-    public final ff8 M(y57 y57Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+    public final ng8 M(a77 a77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
         return null;
     }
 
@@ -104,7 +104,7 @@ public final class ry1 implements ef8 {
     }
 
     @Override
-    public final y57 V() {
+    public final a77 V() {
         return null;
     }
 
@@ -141,11 +141,11 @@ public final class ry1 implements ef8 {
     @Override
     public final void e() {
         mb1 mb1Var;
-        wb1 c0 = PhotoViewer.q0().c0();
-        if (c0 != null && (mb1Var = c0.f) != null) {
-            mu3 mu3Var = mb1Var.a;
-            mu3Var.requestFocus();
-            gl.F3(mu3Var);
+        wb1 d0 = PhotoViewer.r0().d0();
+        if (d0 != null && (mb1Var = d0.f) != null) {
+            qu3 qu3Var = mb1Var.a;
+            qu3Var.requestFocus();
+            hl.F3(qu3Var);
         }
     }
 
@@ -160,7 +160,7 @@ public final class ry1 implements ef8 {
     }
 
     @Override
-    public final lo5 k(int i) {
+    public final pp5 k(int i) {
         return null;
     }
 
@@ -225,6 +225,10 @@ public final class ry1 implements ef8 {
     }
 
     @Override
+    public final void A(int i) {
+    }
+
+    @Override
     public final void C() {
     }
 
@@ -238,26 +242,6 @@ public final class ry1 implements ef8 {
 
     @Override
     public final void W() {
-    }
-
-    @Override
-    public final void j() {
-    }
-
-    @Override
-    public final void m() {
-    }
-
-    @Override
-    public final void n() {
-    }
-
-    @Override
-    public final void r() {
-    }
-
-    @Override
-    public final void A(int i) {
     }
 
     @Override
@@ -277,11 +261,27 @@ public final class ry1 implements ef8 {
     }
 
     @Override
-    public final void c(fhc fhcVar) {
+    public final void c(nic nicVar) {
     }
 
     @Override
     public final void f(CharSequence charSequence) {
+    }
+
+    @Override
+    public final void j() {
+    }
+
+    @Override
+    public final void m() {
+    }
+
+    @Override
+    public final void n() {
+    }
+
+    @Override
+    public final void r() {
     }
 
     @Override

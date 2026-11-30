@@ -14,7 +14,7 @@ public final class xp0 extends Drawable {
     public final Paint c;
     private final Path d;
     public boolean e;
-    public final lm f;
+    public final mm f;
 
     public xp0(Context context) {
         Paint paint = new Paint(1);
@@ -22,18 +22,18 @@ public final class xp0 extends Drawable {
         Path path = new Path();
         this.d = path;
         this.e = false;
-        this.f = new lm(new oz(this, (byte) 22), 420L, t43.h, 0);
+        this.f = new mm(new oz(this, (byte) 22), 420L, v43.h, 0);
         this.a = System.currentTimeMillis();
         this.b = b00.e(context, 2131231250);
-        paint.setPathEffect(new CornerPathEffect(gl.M(1.0f)));
+        paint.setPathEffect(new CornerPathEffect(hl.M(1.0f)));
         path.rewind();
-        path.moveTo(-gl.O(1.33f), gl.O(0.16f));
-        path.lineTo(-gl.O(1.33f), -gl.O(3.5f));
-        path.lineTo(gl.O(1.33f), -gl.O(3.5f));
-        path.lineTo(gl.O(1.33f), gl.O(0.16f));
-        path.lineTo(gl.O(3.5f), gl.O(0.16f));
-        path.lineTo(0.0f, gl.O(3.5f));
-        path.lineTo(-gl.O(3.5f), gl.O(0.16f));
+        path.moveTo(-hl.O(1.33f), hl.O(0.16f));
+        path.lineTo(-hl.O(1.33f), -hl.O(3.5f));
+        path.lineTo(hl.O(1.33f), -hl.O(3.5f));
+        path.lineTo(hl.O(1.33f), hl.O(0.16f));
+        path.lineTo(hl.O(3.5f), hl.O(0.16f));
+        path.lineTo(0.0f, hl.O(3.5f));
+        path.lineTo(-hl.O(3.5f), hl.O(0.16f));
         path.close();
     }
 
@@ -47,24 +47,24 @@ public final class xp0 extends Drawable {
         if (d > 0.0f) {
             canvas.save();
             canvas.translate(getBounds().centerX(), getBounds().centerY());
-            canvas.translate(-gl.O(8.166f), gl.O(5.0f));
+            canvas.translate(-hl.O(8.166f), hl.O(5.0f));
             float f = (d * 0.5f) + 0.5f;
             canvas.scale(f, f);
-            int p1 = pqb.p1(0.4f, -1);
+            int p1 = xrb.p1(0.4f, -1);
             Paint paint = this.c;
             paint.setColor(p1);
             canvas.drawPath(this.d, paint);
             float currentTimeMillis = ((float) ((System.currentTimeMillis() - this.a) % 450)) / 450.0f;
             float f2 = 0.5f + currentTimeMillis;
             canvas.save();
-            canvas.clipRect(-gl.M(5.0f), gl.S1(-gl.O(3.5f), gl.O(3.5f), currentTimeMillis), gl.M(5.0f), gl.S1(-gl.O(3.5f), gl.O(3.5f), f2));
-            paint.setColor(pqb.p1(1.0f, -1));
+            canvas.clipRect(-hl.M(5.0f), hl.S1(-hl.O(3.5f), hl.O(3.5f), currentTimeMillis), hl.M(5.0f), hl.S1(-hl.O(3.5f), hl.O(3.5f), f2));
+            paint.setColor(xrb.p1(1.0f, -1));
             canvas.drawPath(this.d, paint);
             canvas.restore();
             if (f2 > 1.0f) {
                 canvas.save();
-                canvas.clipRect(-gl.M(5.0f), gl.S1(-gl.O(3.5f), gl.O(3.5f), 0.0f), gl.M(5.0f), gl.S1(-gl.O(3.5f), gl.O(3.5f), f2 - 1.0f));
-                paint.setColor(pqb.p1(1.0f, -1));
+                canvas.clipRect(-hl.M(5.0f), hl.S1(-hl.O(3.5f), hl.O(3.5f), 0.0f), hl.M(5.0f), hl.S1(-hl.O(3.5f), hl.O(3.5f), f2 - 1.0f));
+                paint.setColor(xrb.p1(1.0f, -1));
                 canvas.drawPath(this.d, paint);
                 canvas.restore();
             }

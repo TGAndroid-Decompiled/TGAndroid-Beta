@@ -1,30 +1,41 @@
 package defpackage;
+
+import android.os.Handler;
+import j$.util.Objects;
 public final class wq9 implements Runnable {
     public final byte a;
-    public final ar9 b;
+    public final gr9 b;
+    public final ts9 c;
+    public final long d;
 
-    public wq9(ar9 ar9Var, byte b) {
+    public wq9(gr9 gr9Var, ts9 ts9Var, long j, byte b) {
         this.a = b;
-        this.b = ar9Var;
+        this.b = gr9Var;
+        this.c = ts9Var;
+        this.d = j;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        ar9 ar9Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                ar9Var.c();
+                gr9 gr9Var = this.b;
+                gr9Var.c.post(new wq9(gr9Var, this.c, this.d, (byte) 1));
                 return;
             default:
-                ar9Var.a.animate().scaleX(1.0f).scaleY(1.0f).setInterpolator(t43.h).setDuration(280L).start();
-                ar9Var.c = System.currentTimeMillis();
-                ar9Var.invalidate();
-                try {
-                    ar9Var.performHapticFeedback(3);
-                } catch (Exception unused) {
+                gr9 gr9Var2 = this.b;
+                ts9 ts9Var = this.c;
+                long j = this.d;
+                if (gr9Var2.U && gr9Var2.F == ts9Var) {
+                    kr9 kr9Var = gr9Var2.j;
+                    kr9Var.b("camera switch first preview frame: path=DUAL_ACTIVE, totalElapsedMs=" + gr9.x(j));
+                    at9 at9Var = (at9) gr9Var2.k.b;
+                    Handler handler = at9Var.i;
+                    bj4 bj4Var = at9Var.d;
+                    Objects.requireNonNull(bj4Var);
+                    handler.post(new j99(bj4Var, (byte) 18));
+                    return;
                 }
-                gl.e3(ar9Var.h, 59500L);
                 return;
         }
     }

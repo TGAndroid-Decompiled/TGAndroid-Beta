@@ -1,65 +1,110 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-public final class o78 implements yr5 {
-    public final m88 a;
+import java.util.List;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.RtcCertificatePem;
+import org.webrtc.SessionDescription;
+public final class o78 implements NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativePointerRunnable {
+    public final byte a;
+    public final PeerConnection b;
 
-    public o78(m88 m88Var) {
-        this.a = m88Var;
+    public o78(PeerConnection peerConnection, byte b) {
+        this.a = b;
+        this.b = peerConnection;
     }
 
     @Override
-    public final void F(rp6 rp6Var, fhc fhcVar, boolean z, int i, boolean z2, long j) {
-        k5 accountInstance;
-        k5 accountInstance2;
-        boolean z3;
-        k5 accountInstance3;
-        m88 m88Var = this.a;
-        TL_stories.StoryItem storyItem = m88Var.y1.a;
-        if (storyItem != null && !(storyItem instanceof TL_stories.TL_storyItemSkipped)) {
-            storyItem.dialogId = m88Var.l1;
-            if (rp6Var.b) {
-                accountInstance3 = m88Var.getAccountInstance();
-                String str = rp6Var.I;
-                long j2 = m88Var.l1;
-                ArrayList arrayList = rp6Var.n;
-                eaa.a0(rp6Var.x, i, j2, 0L, j, 0L, accountInstance3, null, null, null, null, null, null, fhcVar, rp6Var.a, str, null, arrayList, null, storyItem, z, false, rp6Var.M);
-            } else if (rp6Var.h != null) {
-                accountInstance2 = m88Var.getAccountInstance();
-                eaa.Y(accountInstance2, rp6Var.h, rp6Var.c, null, m88Var.l1, null, null, null, rp6Var.n, rp6Var.r, null, rp6Var.x, null, fhcVar, z, i, false, rp6Var.a, null, 0L, j, 0L, null);
-            } else if (rp6Var.I != null) {
-                accountInstance = m88Var.getAccountInstance();
-                eaa.Y(accountInstance, rp6Var.I, rp6Var.c, null, m88Var.l1, null, null, null, rp6Var.n, rp6Var.r, null, rp6Var.x, null, fhcVar, z, i, false, rp6Var.a, null, 0L, j, 0L, null);
-            }
-            if (j <= 0) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            m88Var.a0(z3);
+    public final Object call() {
+        PeerConnection.PeerConnectionState lambda$connectionState$43;
+        PeerConnection.IceConnectionState lambda$iceConnectionState$42;
+        SessionDescription lambda$getRemoteDescription$1;
+        Long lambda$getNativePeerConnection$49;
+        List lambda$getSenders$21;
+        PeerConnection.SignalingState lambda$signalingState$41;
+        List lambda$getTransceivers$23;
+        PeerConnection.IceGatheringState lambda$iceGatheringState$44;
+        List lambda$getReceivers$22;
+        SessionDescription lambda$getLocalDescription$0;
+        RtcCertificatePem lambda$getCertificate$2;
+        byte b = this.a;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                lambda$connectionState$43 = peerConnection.lambda$connectionState$43();
+                return lambda$connectionState$43;
+            case 1:
+            case 2:
+            case 6:
+            case 7:
+            default:
+                lambda$getCertificate$2 = peerConnection.lambda$getCertificate$2();
+                return lambda$getCertificate$2;
+            case 3:
+                lambda$iceConnectionState$42 = peerConnection.lambda$iceConnectionState$42();
+                return lambda$iceConnectionState$42;
+            case 4:
+                lambda$getRemoteDescription$1 = peerConnection.lambda$getRemoteDescription$1();
+                return lambda$getRemoteDescription$1;
+            case 5:
+                lambda$getNativePeerConnection$49 = peerConnection.lambda$getNativePeerConnection$49();
+                return lambda$getNativePeerConnection$49;
+            case 8:
+                lambda$getSenders$21 = peerConnection.lambda$getSenders$21();
+                return lambda$getSenders$21;
+            case 9:
+                lambda$signalingState$41 = peerConnection.lambda$signalingState$41();
+                return lambda$signalingState$41;
+            case 10:
+                lambda$getTransceivers$23 = peerConnection.lambda$getTransceivers$23();
+                return lambda$getTransceivers$23;
+            case 11:
+                lambda$iceGatheringState$44 = peerConnection.lambda$iceGatheringState$44();
+                return lambda$iceGatheringState$44;
+            case 12:
+                lambda$getReceivers$22 = peerConnection.lambda$getReceivers$22();
+                return lambda$getReceivers$22;
+            case 13:
+                lambda$getLocalDescription$0 = peerConnection.lambda$getLocalDescription$0();
+                return lambda$getLocalDescription$0;
         }
     }
 
     @Override
-    public final int getClassGuid() {
-        return this.a.j2;
+    public final void run() {
+        byte b = this.a;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 1:
+                peerConnection.lambda$stopRtcEventLog$40();
+                return;
+            case 6:
+                peerConnection.lambda$close$45();
+                return;
+            default:
+                peerConnection.lambda$restartIce$9();
+                return;
+        }
     }
 
     @Override
-    public final View getFragmentView() {
-        return this.a;
+    public final void run(long j) {
+        byte b = this.a;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 14:
+                peerConnection.lambda$dispose$46(j);
+                return;
+            default:
+                peerConnection.lambda$removeStream$18(j);
+                return;
+        }
     }
 
     @Override
-    public final Activity getParentActivity() {
-        return gl.X(this.a.getContext());
-    }
-
-    @Override
-    public final boolean y() {
-        return false;
+    public final Object call(long j) {
+        Boolean lambda$removeTrack$26;
+        lambda$removeTrack$26 = this.b.lambda$removeTrack$26(j);
+        return lambda$removeTrack$26;
     }
 }

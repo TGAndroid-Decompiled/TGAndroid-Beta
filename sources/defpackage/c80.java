@@ -1,5 +1,5 @@
 package defpackage;
-public final class c80 extends l03 {
+public final class c80 extends m03 {
     public final String b;
     public final String c;
     public final int d;
@@ -48,8 +48,8 @@ public final class c80 extends l03 {
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof l03) {
-                c80 c80Var = (c80) ((l03) obj);
+            if (obj instanceof m03) {
+                c80 c80Var = (c80) ((m03) obj);
                 if (this.b.equals(c80Var.b) && this.c.equals(c80Var.c) && this.d == c80Var.d && this.e.equals(c80Var.e)) {
                     String str = c80Var.f;
                     String str2 = this.f;

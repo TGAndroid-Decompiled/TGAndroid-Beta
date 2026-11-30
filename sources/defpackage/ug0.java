@@ -3,7 +3,7 @@ package defpackage;
 import android.text.SpannableStringBuilder;
 import org.telegram.messenger.camera.CameraController;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public abstract class ug0 extends hq4 {
+public abstract class ug0 extends mq4 {
     public int P = -1;
 
     public final boolean w(int i, String[] strArr, int[] iArr) {
@@ -22,36 +22,36 @@ public abstract class ug0 extends hq4 {
         }
         if (i == 104) {
             if (z) {
-                ha5 ha5Var = ha5.s5;
-                if (ha5Var != null) {
-                    ha5Var.r1.callOnClick();
+                lb5 lb5Var = lb5.s5;
+                if (lb5Var != null) {
+                    lb5Var.r1.callOnClick();
                     return true;
                 }
             } else {
-                y(2131624119, sc6.M0(2131742929, null));
+                y(2131624119, xd6.M0(2131742929, null));
                 return true;
             }
         } else if (i != 4 && i != 151) {
             if (i == 5) {
                 if (!z) {
-                    y(2131624120, sc6.M0(2131747025, null));
+                    y(2131624120, xd6.M0(2131747025, null));
                     return false;
                 }
-                uv2.r(this.P).l();
+                wv2.r(this.P).l();
                 return true;
             } else if (i != 3 && i != 150) {
                 if (i != 18 && i != 19 && i != 20 && i != 22) {
-                    int i2 = ep7.z4;
-                    int i3 = ep7.y4;
+                    int i2 = lq7.z4;
+                    int i3 = lq7.y4;
                     if (i == 2) {
-                        ep7 e = ep7.e();
+                        lq7 e = lq7.e();
                         if (z) {
                             i2 = i3;
                         }
                         e.k(i2, new Object[0]);
                         return true;
                     } else if (i == 211) {
-                        ep7 e2 = ep7.e();
+                        lq7 e2 = lq7.e();
                         if (z) {
                             i2 = i3;
                         }
@@ -59,7 +59,7 @@ public abstract class ug0 extends hq4 {
                         return true;
                     }
                 } else if (!z) {
-                    y(2131624119, sc6.M0(2131747027, null));
+                    y(2131624119, xd6.M0(2131747027, null));
                 }
             } else {
                 int min = Math.min(strArr.length, iArr.length);
@@ -81,16 +81,16 @@ public abstract class ug0 extends hq4 {
                     }
                 }
                 if (i == 150 && (!z2 || !z3)) {
-                    y(2131624119, sc6.M0(2131747028, null));
+                    y(2131624119, xd6.M0(2131747028, null));
                     return true;
                 } else if (!z2) {
-                    y(2131624123, sc6.M0(2131747030, null));
+                    y(2131624123, xd6.M0(2131747030, null));
                     return true;
                 } else if (!z3) {
-                    y(2131624119, sc6.M0(2131747027, null));
+                    y(2131624119, xd6.M0(2131747027, null));
                     return true;
                 } else {
-                    if (kha.v0) {
+                    if (qia.v0) {
                         CameraController.getInstance().initCamera(null);
                     }
                     return false;
@@ -98,30 +98,30 @@ public abstract class ug0 extends hq4 {
             }
         } else if (!z) {
             if (i == 151) {
-                M0 = sc6.M0(2131747020, null);
+                M0 = xd6.M0(2131747020, null);
             } else {
-                M0 = sc6.M0(2131747018, null);
+                M0 = xd6.M0(2131747018, null);
             }
             y(2131624121, M0);
             return true;
         } else {
-            ho5.z().e(null);
+            lp5.z().e(null);
             return true;
         }
         return true;
     }
 
-    public final hd x(int i, String str) {
+    public final id x(int i, String str) {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this);
-        int i2 = pqb.L5;
-        alertDialog$Builder.l(i, 72, pqb.w0(null, i2, false), null);
+        int i2 = xrb.L5;
+        alertDialog$Builder.l(i, 72, xrb.w0(null, i2, false), null);
         alertDialog$Builder.m(i2, null);
-        SpannableStringBuilder T2 = gl.T2(str);
-        hd hdVar = alertDialog$Builder.a;
-        hdVar.U = T2;
-        alertDialog$Builder.j(sc6.M0(2131747019, null), new tg0(this, (byte) 0));
-        alertDialog$Builder.g(sc6.M0(2131751729, null), null);
-        return hdVar;
+        SpannableStringBuilder T2 = hl.T2(str);
+        id idVar = alertDialog$Builder.a;
+        idVar.U = T2;
+        alertDialog$Builder.j(xd6.M0(2131747019, null), new tg0(this, (byte) 0));
+        alertDialog$Builder.g(xd6.M0(2131751729, null), null);
+        return idVar;
     }
 
     public final void y(int i, String str) {

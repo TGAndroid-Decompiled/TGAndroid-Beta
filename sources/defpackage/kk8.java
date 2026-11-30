@@ -1,55 +1,24 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-public final class kk8 extends ec2 {
-    public final byte Md;
-    public final int Nd;
-    public final int Od;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+public abstract class kk8 {
+    public final ImageReceiver a = new ImageReceiver(null);
 
-    public kk8(Context context, int i, kqb kqbVar, int i2, int i3, byte b) {
-        super(context, i, false, null, kqbVar);
-        this.Md = b;
-        this.Nd = i2;
-        this.Od = i3;
+    public void a(View view) {
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.p0(view);
+        imageReceiver.I();
     }
 
-    @Override
-    public final void j1(Canvas canvas) {
-        switch (this.Md) {
-            case 0:
-                this.S4 = 0;
-                this.T4 = this.Q4.size() - 1;
-                super.j1(canvas);
-                return;
-            default:
-                this.S4 = 0;
-                this.T4 = this.Q4.size() - 1;
-                super.j1(canvas);
-                return;
-        }
+    public void b() {
+        this.a.K();
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.Md) {
-            case 0:
-                setMeasuredDimension(this.Nd, this.Od);
-                return;
-            default:
-                setMeasuredDimension(this.Nd, this.Od);
-                return;
-        }
-    }
-
-    @Override
-    public final void setPressed(boolean z) {
-        byte b = this.Md;
-    }
-
-    private final void h4(boolean z) {
-    }
-
-    private final void i4(boolean z) {
+    public void c(Canvas canvas, int i, int i2) {
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(0.0f, 0.0f, i, i2);
+        imageReceiver.h(canvas, null);
     }
 }

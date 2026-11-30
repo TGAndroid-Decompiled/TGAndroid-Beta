@@ -1,84 +1,50 @@
 package defpackage;
-public final class v49 {
-    public final long a;
-    public final long b;
-    public final String c;
-    public int d;
 
-    public v49(long j, long j2, String str) {
-        this.c = str == null ? "" : str;
-        this.a = j;
-        this.b = j2;
-    }
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
+public abstract class v49 {
+    public static final DecelerateInterpolator a = new DecelerateInterpolator();
+    public static final LinearInterpolator b;
+    public static final u49 c;
+    public static final u49 d;
+    public static final u49 e;
+    public static final u49 f;
+    public static final u49 g;
+    public static final u49 h;
+    public static final u49 i;
+    public static final u49 j;
+    public static final u49 k;
+    public static final u49 l;
+    public static final u49 m;
+    public static final u49 n;
+    public static final u49 o;
+    public static final u49 p;
+    public static final u49 q;
+    public static final u49 r;
+    public static final u49 s;
+    public static final u49 t;
 
-    public final v49 a(v49 v49Var, String str) {
-        v49 v49Var2;
-        long j;
-        String c = b5f.c(str, this.c);
-        if (v49Var != null) {
-            long j2 = v49Var.b;
-            if (c.equals(b5f.c(str, v49Var.c))) {
-                long j3 = this.b;
-                long j4 = -1;
-                if (j3 != -1) {
-                    j = j2;
-                    long j5 = this.a;
-                    v49Var2 = null;
-                    if (j5 + j3 == v49Var.a) {
-                        if (j != -1) {
-                            j4 = j3 + j;
-                        }
-                        return new v49(j5, j4, c);
-                    }
-                } else {
-                    v49Var2 = null;
-                    j = j2;
-                }
-                if (j != -1) {
-                    long j6 = v49Var.a;
-                    if (j6 + j == this.a) {
-                        if (j3 != -1) {
-                            j4 = j + j3;
-                        }
-                        return new v49(j6, j4, c);
-                    }
-                }
-                return v49Var2;
-            }
-            return null;
-        }
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && v49.class == obj.getClass()) {
-            v49 v49Var = (v49) obj;
-            if (this.a == v49Var.a && this.b == v49Var.b && this.c.equals(v49Var.c)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = this.d;
-        if (i == 0) {
-            int hashCode = this.c.hashCode() + ((((527 + ((int) this.a)) * 31) + ((int) this.b)) * 31);
-            this.d = hashCode;
-            return hashCode;
-        }
-        return i;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("RangedUri(referenceUri=");
-        sb.append(this.c);
-        sb.append(", start=");
-        sb.append(this.a);
-        sb.append(", length=");
-        return uv6.p(sb, this.b, ")");
+    static {
+        LinearInterpolator linearInterpolator = new LinearInterpolator();
+        b = linearInterpolator;
+        c = w49.j(new DecelerateInterpolator(), 0, 240, 240, false);
+        d = w49.j(linearInterpolator, 0, 240, 240, false);
+        e = w49.j(new DecelerateInterpolator(), 220, 240, 240, false);
+        f = w49.j(new v43(0.7f, -0.6f, 0.4f, 1.0f), 0, 200, 560, false);
+        g = w49.j(new v43(0.7f, -0.6f, 0.4f, 1.0f), 200, 400, 560, true);
+        h = w49.j(new DecelerateInterpolator(), 0, 150, 560, false);
+        i = w49.j(new DecelerateInterpolator(), 210, 425, 560, false);
+        v43 v43Var = v43.h;
+        j = w49.j(v43Var, 0, 320, 560, false);
+        k = w49.j(v43Var, 40, 320, 560, false);
+        l = w49.j(new DecelerateInterpolator(), 0, 250, 560, false);
+        m = w49.j(v43Var, 0, 460, 560, false);
+        n = w49.j(v43Var, 0, 325, 560, false);
+        o = w49.j(new DecelerateInterpolator(), 150, 250, 560, false);
+        p = w49.j(new DecelerateInterpolator(), 200, 480, 560, false);
+        q = w49.j(v43Var, 60, 320, 560, false);
+        r = w49.j(v43Var, 90, 380, 560, false);
+        s = w49.j(v43Var, 110, 440, 560, false);
+        t = w49.j(new DecelerateInterpolator(), 200, 460, 560, false);
     }
 }

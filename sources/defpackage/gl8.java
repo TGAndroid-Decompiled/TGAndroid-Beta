@@ -1,4 +1,6 @@
 package defpackage;
+
+import org.telegram.tgnet.TLRPC;
 public interface gl8 {
-    void a(float f, float f2);
+    void a(TLRPC.MessageMedia messageMedia);
 }

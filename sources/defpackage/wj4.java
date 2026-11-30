@@ -1,3 +1,3 @@
 package defpackage;
-public interface wj4 {
+public final class wj4 extends v30 {
 }

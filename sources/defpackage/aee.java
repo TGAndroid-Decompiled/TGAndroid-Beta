@@ -1,5 +1,17 @@
 package defpackage;
+public final class aee implements cu7 {
+    public static final aee a = new Object();
 
-import java.util.RandomAccess;
-public abstract class aee extends ozd implements RandomAccess {
+    static {
+        irb.z(irb.r(qtd.class, irb.v(irb.r(qtd.class, irb.v(irb.r(qtd.class, new isd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

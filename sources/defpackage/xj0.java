@@ -1,6 +1,6 @@
 package defpackage;
 public interface xj0 {
-    a96 X(ru6 ru6Var);
+    da6 I(tv6 tv6Var);
 
-    a96 b0(byte[] bArr);
+    da6 R(byte[] bArr);
 }

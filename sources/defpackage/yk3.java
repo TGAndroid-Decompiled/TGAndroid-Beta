@@ -1,64 +1,84 @@
 package defpackage;
 
-import android.app.Activity;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public abstract class yk3 extends ccc {
+public class yk3 extends jdc {
     public final int Q;
     public final int R;
-    public final ArrayList S;
-    public final ArrayList T;
+    public final boolean S;
+    public final xk3 T;
     public final ArrayList U;
     public final ArrayList V;
-    public boolean W;
+    public final ArrayList W;
     public boolean X;
-    public final ArrayList Y;
-    public boolean Z;
-    public boolean a0;
-    public boolean b0;
-    public int c0;
-    public int d0;
-    public String e0;
-    public final ih3 f0;
+    public boolean Y;
+    public final SpannableStringBuilder Z;
+    public int a0;
+    public int b0;
+    public boolean c0;
+    public boolean d0;
+    public boolean e0;
+    public int f0;
+    public int g0;
+    public String h0;
+    public final tk3 i0;
+    public boolean j0;
+    public final lk3 k0;
 
-    public yk3(l99 l99Var, Activity activity, int i, int i2) {
-        super(l99Var, activity, i, 0, false, null, null);
-        this.S = new ArrayList();
-        this.T = new ArrayList();
+    public yk3(ra9 ra9Var, Context context, int i, int i2, boolean z, trb trbVar) {
+        super(ra9Var, context, i, 0, true, null, trbVar);
         this.U = new ArrayList();
         this.V = new ArrayList();
-        this.Y = new ArrayList();
-        uz9 uz9Var = (uz9) this;
-        this.f0 = new ih3(uz9Var, (byte) 10);
-        this.w = new t82(uz9Var, (byte) 20);
+        this.W = new ArrayList();
+        this.i0 = new tk3(this, (byte) 0);
+        this.j0 = true;
+        this.k0 = new lk3(this, (byte) 1);
+        this.w = new u82(this, (byte) 19);
         this.Q = i;
         this.R = i2;
+        this.S = z;
+        this.T = new xk3(i, new tk3(this, (byte) 1));
+        this.Z = hl.E2(hl.O2(xd6.M0(2131754162, null), -1, 0, new he0(this, trbVar, context), null), true);
         O(false);
+        qu6.d0(i).P0(true);
     }
 
-    public final void W(boolean r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yk3.W(boolean):void");
-    }
-
-    public final void X() {
-        ArrayList arrayList = new ArrayList();
-        int i = this.Q;
-        ArrayList arrayList2 = ce7.s1(i).y;
-        int size = arrayList2.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            TLRPC.Chat M0 = ce7.s1(i).M0(Long.valueOf(-((TLRPC.Dialog) obj).id));
-            if (M0 != null && fd2.V(M0) && fd2.t0(M0) && !fd2.r0(M0)) {
-                arrayList.add(M0);
-                if (arrayList.size() >= 100) {
-                    break;
+    public final void W() {
+        boolean isEmpty = TextUtils.isEmpty(this.h0);
+        ra9 ra9Var = this.d;
+        if (!isEmpty) {
+            if (this.e0 && !this.c0 && ra9Var != null) {
+                int i = 0;
+                while (true) {
+                    if (i >= ra9Var.getChildCount()) {
+                        break;
+                    } else if (ra9Var.getChildAt(i) instanceof ul4) {
+                        if (this.e0 && !this.c0 && !TextUtils.isEmpty(this.h0)) {
+                            X(true);
+                        }
+                    } else {
+                        i++;
+                    }
                 }
             }
+        } else {
+            if (!this.j0) {
+                if (ra9Var != null) {
+                    for (int i2 = 0; i2 < ra9Var.getChildCount(); i2++) {
+                        if (!(ra9Var.getChildAt(i2) instanceof ul4)) {
+                        }
+                    }
+                }
+            }
+            this.T.a();
+            break;
         }
-        ArrayList arrayList3 = this.Y;
-        arrayList3.clear();
-        arrayList3.addAll(arrayList);
+        this.j0 = false;
+    }
+
+    public final void X(boolean r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yk3.X(boolean):void");
     }
 }

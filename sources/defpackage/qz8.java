@@ -1,27 +1,28 @@
 package defpackage;
+public final class qz8 {
+    public final int a;
+    public final boolean b;
 
-import android.content.ClipboardManager;
-import org.telegram.ui.ActionBar.e;
-public final class qz8 implements ClipboardManager.OnPrimaryClipChangedListener {
-    public final byte a;
-    public final e b;
-
-    public qz8(e eVar, byte b) {
-        this.a = b;
-        this.b = eVar;
+    public qz8(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
-    @Override
-    public final void onPrimaryClipChanged() {
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                ((vz8) eVar).a0();
-                return;
-            default:
-                ((hxc) eVar).i0(true);
-                return;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && qz8.class == obj.getClass()) {
+                qz8 qz8Var = (qz8) obj;
+                if (this.a == qz8Var.a && this.b == qz8Var.b) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return (this.a * 31) + (this.b ? 1 : 0);
     }
 }

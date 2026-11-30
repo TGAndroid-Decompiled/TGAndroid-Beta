@@ -1,15 +1,18 @@
 package defpackage;
+public final class xtb extends nub {
+    public final cv1 m2;
+    public final boolean n2;
 
-import android.os.Handler;
-import android.os.Looper;
-public abstract class xtb {
-    public static final Handler a = new Handler(Looper.getMainLooper());
+    public xtb(Object obj, cv1 cv1Var, boolean z) {
+        super(obj, null, true);
+        this.m2 = cv1Var;
+        this.n2 = z;
+    }
 
-    public static void a(Runnable runnable) {
-        if (Looper.getMainLooper() == Looper.myLooper()) {
-            runnable.run();
-        } else {
-            a.post(runnable);
-        }
+    @Override
+    public final void onFragmentClosed() {
+        super.onFragmentClosed();
+        av1 av1Var = this.m2.Da;
+        av1Var.q(av1Var.f, av1Var.g, false, Boolean.valueOf(this.n2), false);
     }
 }

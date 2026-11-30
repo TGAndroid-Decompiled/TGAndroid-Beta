@@ -1,48 +1,22 @@
 package defpackage;
 public final class dpa {
-    public static final dpa c = new dpa(-1, -1);
-    public final int a;
-    public final int b;
+    public static final dpa a;
+    public static final dpa b;
+    public static final dpa[] c;
 
     static {
-        new dpa(0, 0);
-        String str = xec.a;
+        ?? r0 = new Enum("ICON", 0);
+        a = r0;
+        ?? r1 = new Enum("TEXT", 1);
+        b = r1;
+        c = new dpa[]{r0, r1};
     }
 
-    public dpa(int i, int i2) {
-        boolean z;
-        if ((i != -1 && i < 0) || (i2 != -1 && i2 < 0)) {
-            z = false;
-        } else {
-            z = true;
-        }
-        yye.f(z);
-        this.a = i;
-        this.b = i2;
+    public static dpa valueOf(String str) {
+        return (dpa) Enum.valueOf(dpa.class, str);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof dpa) {
-            dpa dpaVar = (dpa) obj;
-            if (this.a == dpaVar.a && this.b == dpaVar.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        return this.b ^ ((i << 16) | (i >>> 16));
-    }
-
-    public final String toString() {
-        return this.a + "x" + this.b;
+    public static dpa[] values() {
+        return (dpa[]) c.clone();
     }
 }

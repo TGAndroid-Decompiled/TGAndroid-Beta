@@ -1,8 +1,6 @@
 package defpackage;
-public abstract class rhe {
-    public static final int a = 0;
+public interface rhe {
+    bke zzb(Class cls);
 
-    static {
-        whe wheVar = whe.c;
-    }
+    boolean zzc(Class cls);
 }

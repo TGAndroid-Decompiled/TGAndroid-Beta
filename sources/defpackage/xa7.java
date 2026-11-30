@@ -1,28 +1,38 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class xa7 implements DialogInterface.OnCancelListener {
+import org.telegram.tgnet.tl.TL_account;
+public final class xa7 implements Runnable {
     public final byte a;
-    public final ce7 b;
-    public final int c;
+    public final ef7 b;
+    public final TL_account.TL_webBrowserSettings c;
 
-    public xa7(ce7 ce7Var, int i, byte b) {
+    public xa7(ef7 ef7Var, TL_account.TL_webBrowserSettings tL_webBrowserSettings, byte b) {
         this.a = b;
-        this.b = ce7Var;
-        this.c = i;
+        this.b = ef7Var;
+        this.c = tL_webBrowserSettings;
     }
 
     @Override
-    public final void onCancel(DialogInterface dialogInterface) {
+    public final void run() {
         byte b = this.a;
-        int i = this.c;
-        ce7 ce7Var = this.b;
+        TL_account.TL_webBrowserSettings tL_webBrowserSettings = this.c;
+        ef7 ef7Var = this.b;
         switch (b) {
             case 0:
-                ce7Var.getConnectionsManager().cancelRequest(i, true);
+                ua7 ua7Var = ef7Var.n5;
+                if (tL_webBrowserSettings != null) {
+                    ef7Var.o5 = tL_webBrowserSettings;
+                    ef7Var.getNotificationCenter().k(350, new Object[0]);
+                }
+                hl.r(ua7Var);
+                hl.e3(ua7Var, 3600010L);
                 return;
             default:
-                ce7Var.getConnectionsManager().cancelRequest(i, true);
+                if (tL_webBrowserSettings != null) {
+                    ef7Var.o5 = tL_webBrowserSettings;
+                    ef7Var.getNotificationCenter().k(350, new Object[0]);
+                    return;
+                }
                 return;
         }
     }

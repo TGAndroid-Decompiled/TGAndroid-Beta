@@ -1,113 +1,87 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class yhc {
-    public final boolean a;
-    public final int b;
-    public final int c;
-    public final ArrayList d;
+import android.os.Parcel;
+import android.util.SparseIntArray;
+public final class yhc extends xhc {
+    public final SparseIntArray d;
+    public final Parcel e;
+    public final int f;
+    public final int g;
+    public final String h;
+    public int i;
+    public int j;
+    public int k;
 
-    public yhc(aic aicVar) {
-        ArrayList arrayList = new ArrayList();
-        this.d = arrayList;
-        this.a = aicVar.b;
-        this.b = aicVar.i;
-        this.c = aicVar.j;
-        arrayList.add(aicVar);
+    public yhc(Parcel parcel) {
+        this(parcel, parcel.dataPosition(), parcel.dataSize(), "", new npa(0), new npa(0), new npa(0));
     }
 
-    public final aic a() {
-        ArrayList arrayList = this.d;
-        aic aicVar = null;
-        if (arrayList.isEmpty()) {
-            return null;
+    @Override
+    public final yhc a() {
+        Parcel parcel = this.e;
+        int dataPosition = parcel.dataPosition();
+        int i = this.j;
+        if (i == this.f) {
+            i = this.g;
         }
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            aic aicVar2 = (aic) obj;
-            if (aicVar2.b()) {
-                return aicVar2;
-            }
-        }
-        long j = Long.MAX_VALUE;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            aic aicVar3 = (aic) arrayList.get(i2);
-            if (aicVar3.k < j && bic.C0(aicVar3.m)) {
-                j = aicVar3.k;
-                aicVar = aicVar3;
-            }
-        }
-        if (aicVar != null) {
-            return aicVar;
-        }
-        return (aic) arrayList.get(0);
+        return new yhc(parcel, dataPosition, i, b00.k(new StringBuilder(), this.h, "  "), this.a, this.b, this.c);
     }
 
-    public final int b() {
-        int min = Math.min(this.b, this.c);
-        if (Math.abs(min - 2160) < 55) {
-            return 2160;
-        }
-        if (Math.abs(min - 1440) < 55) {
-            return 1440;
-        }
-        if (Math.abs(min - 1080) < 55) {
-            return 1080;
-        }
-        if (Math.abs(min - 720) < 55) {
-            return 720;
-        }
-        if (Math.abs(min - 480) < 55) {
-            return 480;
-        }
-        if (Math.abs(min - 360) < 55) {
-            return 360;
-        }
-        if (Math.abs(min - 240) < 55) {
-            return 240;
-        }
-        if (Math.abs(min - 144) < 55) {
-            return 144;
-        }
-        return min;
-    }
-
-    public final String toString() {
-        String str;
-        boolean z = kha.N0;
-        boolean z2 = this.a;
-        String str2 = "";
-        if (z) {
-            StringBuilder sb = new StringBuilder();
-            sb.append(this.b);
-            sb.append("x");
-            sb.append(this.c);
-            if (!z2) {
-                str = "";
+    @Override
+    public final boolean e(int i) {
+        while (true) {
+            int i2 = this.j;
+            int i3 = this.k;
+            if (i2 < this.g) {
+                if (i3 != i) {
+                    if (String.valueOf(i3).compareTo(String.valueOf(i)) <= 0) {
+                        int i4 = this.j;
+                        Parcel parcel = this.e;
+                        parcel.setDataPosition(i4);
+                        int readInt = parcel.readInt();
+                        this.k = parcel.readInt();
+                        this.j += readInt;
+                    } else {
+                        return false;
+                    }
+                } else {
+                    return true;
+                }
+            } else if (i3 == i) {
+                return true;
             } else {
-                str = " (" + sc6.M0(2131746169, null) + ")";
+                return false;
             }
-            sb.append(str);
-            sb.append("\n");
-            ArrayList arrayList = this.d;
-            sb.append(gl.j0((long) ((aic) arrayList.get(0)).l, false, false).replace(" ", ""));
-            sb.append("/s");
-            if (((aic) arrayList.get(0)).m != null) {
-                str2 = ", " + ((aic) arrayList.get(0)).m;
-            }
-            sb.append(str2);
-            return sb.toString();
         }
-        StringBuilder sb2 = new StringBuilder();
-        sb2.append(b());
-        sb2.append("p");
-        if (z2) {
-            str2 = " (" + sc6.M0(2131746169, null) + ")";
+    }
+
+    @Override
+    public final void i(int i) {
+        int i2 = this.i;
+        SparseIntArray sparseIntArray = this.d;
+        Parcel parcel = this.e;
+        if (i2 >= 0) {
+            int i3 = sparseIntArray.get(i2);
+            int dataPosition = parcel.dataPosition();
+            parcel.setDataPosition(i3);
+            parcel.writeInt(dataPosition - i3);
+            parcel.setDataPosition(dataPosition);
         }
-        sb2.append(str2);
-        return sb2.toString();
+        this.i = i;
+        sparseIntArray.put(i, parcel.dataPosition());
+        parcel.writeInt(0);
+        parcel.writeInt(i);
+    }
+
+    public yhc(Parcel parcel, int i, int i2, String str, ps psVar, ps psVar2, ps psVar3) {
+        super(psVar, psVar2, psVar3);
+        this.d = new SparseIntArray();
+        this.i = -1;
+        this.k = -1;
+        this.e = parcel;
+        this.f = i;
+        this.g = i2;
+        this.j = i;
+        this.h = str;
     }
 }

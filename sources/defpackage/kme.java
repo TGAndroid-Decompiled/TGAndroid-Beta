@@ -1,20 +1,24 @@
 package defpackage;
 
-import android.os.Build;
-import android.widget.EdgeEffect;
-public abstract class kme {
-    public static float a(EdgeEffect edgeEffect) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return pt3.b(edgeEffect);
-        }
-        return 0.0f;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class kme extends c4 {
+    public static final Parcelable.Creator<kme> CREATOR = new w7e((byte) 27);
+    public final int a;
+    public final int b;
+
+    public kme(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    public static float b(EdgeEffect edgeEffect, float f, float f2) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return pt3.c(edgeEffect, f, f2);
-        }
-        ot3.a(edgeEffect, f, f2);
-        return f;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        u2f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        u2f.s(parcel, r);
     }
 }

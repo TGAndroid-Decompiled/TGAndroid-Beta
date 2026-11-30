@@ -1,31 +1,62 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class y98 extends FrameLayout {
-    public final byte a;
-    public RectF b;
+import java.io.ByteArrayOutputStream;
+import java.nio.ByteBuffer;
+import java.util.zip.Deflater;
+import java.util.zip.DeflaterOutputStream;
+public final class y98 extends h3d {
+    public static final byte[] e = {0, 0, -1, -1};
+    public int c;
+    public ed d;
 
-    public y98(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public static byte[] a(byte[] r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y98.a(byte[]):byte[]");
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                RectF rectF = this.b;
-                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawRoundRect(rectF, gl.M(4.0f), gl.M(4.0f), pqb.i2);
-                return;
-            default:
-                RectF rectF2 = this.b;
-                rectF2.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawRoundRect(rectF2, gl.M(4.0f), gl.M(4.0f), pqb.i2);
-                return;
+    public final byte[] b(byte[] bArr) {
+        int i = this.c;
+        if (i == 32768 || bArr.length < i) {
+            try {
+                ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+                Deflater deflater = new Deflater(-1, true);
+                DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
+                deflaterOutputStream.write(bArr, 0, bArr.length);
+                deflaterOutputStream.close();
+                deflater.end();
+                return a(byteArrayOutputStream.toByteArray());
+            } catch (Exception e2) {
+                throw new g3d(42, b00.i("Failed to compress the message: ", e2.getMessage()), e2);
+            }
+        }
+        return bArr;
+    }
+
+    public final byte[] c(byte[] bArr) {
+        ed edVar = new ed(bArr.length + 4, (byte) 3);
+        edVar.n0(bArr);
+        edVar.n0(e);
+        ed edVar2 = this.d;
+        if (edVar2 == null) {
+            edVar2 = new ed(0, (byte) 3);
+            this.d = edVar2;
+        }
+        int i = edVar2.b;
+        try {
+            fe3.a(edVar, edVar2);
+            ed edVar3 = this.d;
+            byte[] s0 = edVar3.s0(i, edVar3.b);
+            ed edVar4 = this.d;
+            if (((ByteBuffer) edVar4.c).capacity() > 0) {
+                int i2 = edVar4.b;
+                byte[] s02 = edVar4.s0(i2, i2);
+                ByteBuffer wrap = ByteBuffer.wrap(s02);
+                edVar4.c = wrap;
+                wrap.position(s02.length);
+                edVar4.b = s02.length;
+            }
+            return s0;
+        } catch (Exception e2) {
+            throw new g3d(43, b00.i("Failed to decompress the message: ", e2.getMessage()), e2);
         }
     }
 }

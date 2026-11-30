@@ -9,17 +9,17 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class wu extends View implements pob, dw {
-    public final wj5 a;
+public final class wu extends View implements xpb, dw {
+    public final al5 a;
     public final dx b;
     public bw c;
     public TL_iv.pageBlockKicker d;
     public int e;
     public int f;
 
-    public wu(Activity activity, wj5 wj5Var, dx dxVar) {
+    public wu(Activity activity, al5 al5Var, dx dxVar) {
         super(activity);
-        this.a = wj5Var;
+        this.a = al5Var;
         this.b = dxVar;
     }
 
@@ -30,7 +30,7 @@ public final class wu extends View implements pob, dw {
             return -1;
         }
         int i = bwVar.s;
-        return km8.h(this.a, 18.0f, bwVar.k() + i);
+        return tn8.h(this.a, 18.0f, bwVar.m() + i);
     }
 
     @Override
@@ -40,7 +40,7 @@ public final class wu extends View implements pob, dw {
             return -1;
         }
         int i = bwVar.s;
-        return km8.C(this.a, 18.0f, bwVar.l() + i);
+        return tn8.C(this.a, 18.0f, bwVar.n() + i);
     }
 
     @Override
@@ -50,11 +50,11 @@ public final class wu extends View implements pob, dw {
             return -1;
         }
         int i = bwVar.s;
-        return km8.C(this.a, 18.0f, bwVar.m() + i);
+        return tn8.C(this.a, 18.0f, bwVar.o() + i);
     }
 
     public int getMinWidth() {
-        return km8.a(this);
+        return tn8.a(this);
     }
 
     @Override
@@ -70,7 +70,7 @@ public final class wu extends View implements pob, dw {
         super.onAttachedToWindow();
         bw bwVar = this.c;
         if (bwVar != null) {
-            bwVar.i(this);
+            bwVar.k(this);
         }
     }
 
@@ -79,7 +79,7 @@ public final class wu extends View implements pob, dw {
         super.onDetachedFromWindow();
         bw bwVar = this.c;
         if (bwVar != null) {
-            bwVar.f(this);
+            bwVar.h(this);
         }
     }
 
@@ -114,35 +114,35 @@ public final class wu extends View implements pob, dw {
         int i3;
         Layout.Alignment alignment;
         int size = View.MeasureSpec.getSize(i);
-        wj5 wj5Var = this.a;
-        wj5Var.getClass();
-        this.e = gl.M(18.0f);
+        al5 al5Var = this.a;
+        al5Var.getClass();
+        this.e = hl.M(18.0f);
         TL_iv.pageBlockKicker pageblockkicker = this.d;
         if (pageblockkicker != null) {
             if (pageblockkicker.first) {
-                this.f = gl.M(16.0f);
-                i3 = gl.M(8.0f);
+                this.f = hl.M(16.0f);
+                i3 = hl.M(8.0f);
             } else {
-                this.f = gl.M(8.0f);
+                this.f = hl.M(8.0f);
                 i3 = 0;
             }
             TL_iv.RichText richText = this.d.text;
-            wj5 wj5Var2 = this.a;
-            int h = km8.h(wj5Var2, 36.0f, size);
+            al5 al5Var2 = this.a;
+            int h = tn8.h(al5Var2, 36.0f, size);
             int i4 = this.f;
             TL_iv.pageBlockKicker pageblockkicker2 = this.d;
             dx dxVar = this.b;
             if (dxVar != null && dxVar.H) {
-                alignment = c3b.a();
+                alignment = i4b.a();
             } else {
                 alignment = Layout.Alignment.ALIGN_NORMAL;
             }
             wuVar = this;
-            bw n = o.n(wj5Var2, wuVar, null, richText, h, i4, pageblockkicker2, alignment, 0, this.b);
+            bw n = o.n(al5Var2, wuVar, null, richText, h, i4, pageblockkicker2, alignment, 0, this.b);
             wuVar.c = n;
             if (n != null) {
-                wj5Var.getClass();
-                i3 += wuVar.c.d.getHeight() + gl.M(16.0f);
+                al5Var.getClass();
+                i3 += wuVar.c.d.getHeight() + hl.M(16.0f);
                 bw bwVar = wuVar.c;
                 bwVar.s = wuVar.e;
                 bwVar.w = wuVar.f;

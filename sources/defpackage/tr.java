@@ -24,33 +24,33 @@ public final class tr extends BroadcastReceiver {
                 boolean p = a.p();
                 for (int i = 0; i < 4; i++) {
                     ConnectionsManager.getInstance(i).checkConnection();
-                    tc4.K.c(new odc((byte) 17, tc4.H(i), p));
+                    zc4.K.c(new vec((byte) 17, zc4.H(i), p));
                 }
                 return;
             case 1:
-                l96.h(intent);
+                oa6.h(intent);
                 return;
             case 2:
                 if ("android.media.AUDIO_BECOMING_NOISY".equals(intent.getAction())) {
-                    MediaController.z().V(MediaController.z().v0, true);
+                    MediaController.z().U(MediaController.z().v0, true);
                     return;
                 }
                 return;
             default:
                 if (intent.getAction().equals("android.intent.action.SCREEN_OFF")) {
                     if (g11.a) {
-                        yc4.b("screen off");
+                        ed4.b("screen off");
                     }
-                    ConnectionsManager.getInstance(pdc.t0).setAppPaused(true, true);
+                    ConnectionsManager.getInstance(wec.t0).setAppPaused(true, true);
                     a.w = false;
                 } else if (intent.getAction().equals("android.intent.action.SCREEN_ON")) {
                     if (g11.a) {
-                        yc4.b("screen on");
+                        ed4.b("screen on");
                     }
-                    ConnectionsManager.getInstance(pdc.t0).setAppPaused(false, true);
+                    ConnectionsManager.getInstance(wec.t0).setAppPaused(false, true);
                     a.w = true;
                 }
-                ep7.e().k(291, new Object[0]);
+                lq7.e().k(291, new Object[0]);
                 return;
         }
     }

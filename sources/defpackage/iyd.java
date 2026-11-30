@@ -1,17 +1,32 @@
 package defpackage;
-public final class iyd implements us7 {
-    public static final iyd a = new Object();
 
-    static {
-        mqb.y(mqb.n(wed.class, mqb.r(mqb.n(wed.class, new tdd(1)), 2)));
+import java.util.Arrays;
+public final class iyd {
+    public final f2f a;
+    public final Boolean b;
+    public final q6f c;
+
+    public iyd(jwd jwdVar) {
+        this.a = (f2f) jwdVar.b;
+        this.b = (Boolean) jwdVar.c;
+        this.c = (q6f) jwdVar.d;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw new ClassCastException();
+        if (!(obj instanceof iyd)) {
+            return false;
+        }
+        iyd iydVar = (iyd) obj;
+        if (nze.a(this.a, iydVar.a) && nze.a(this.b, iydVar.b) && nze.a(null, null) && nze.a(this.c, iydVar.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
     }
 }

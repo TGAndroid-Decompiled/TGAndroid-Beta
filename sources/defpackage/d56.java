@@ -1,59 +1,56 @@
 package defpackage;
+public final class d56 {
+    private static final d56[] $VALUES;
+    public static final b56 Companion;
+    public static final d56 ON_ANY;
+    public static final d56 ON_CREATE;
+    public static final d56 ON_DESTROY;
+    public static final d56 ON_PAUSE;
+    public static final d56 ON_RESUME;
+    public static final d56 ON_START;
+    public static final d56 ON_STOP;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class d56 extends View {
-    public final byte a = 1;
-    public final Paint b;
-    public final Drawable c;
-
-    public d56(Context context, Context context2) {
-        super(context);
-        this.b = new Paint(1);
-        this.c = context2.getDrawable(2131231607).mutate();
+    static {
+        ?? r0 = new Enum("ON_CREATE", 0);
+        ON_CREATE = r0;
+        ?? r1 = new Enum("ON_START", 1);
+        ON_START = r1;
+        ?? r3 = new Enum("ON_RESUME", 2);
+        ON_RESUME = r3;
+        ?? r5 = new Enum("ON_PAUSE", 3);
+        ON_PAUSE = r5;
+        ?? r7 = new Enum("ON_STOP", 4);
+        ON_STOP = r7;
+        ?? r9 = new Enum("ON_DESTROY", 5);
+        ON_DESTROY = r9;
+        ?? r11 = new Enum("ON_ANY", 6);
+        ON_ANY = r11;
+        $VALUES = new d56[]{r0, r1, r3, r5, r7, r9, r11};
+        Companion = new Object();
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        Paint paint = this.b;
-        Drawable drawable = this.c;
-        switch (b) {
-            case 0:
-                float measuredWidth = getMeasuredWidth() / 2.0f;
-                float measuredHeight = getMeasuredHeight() / 2.0f;
-                canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, paint);
-                en8.d().f(-gl.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - gl.M(2.0f), en8.d().e());
-                float M = gl.M(18.0f) / 2.0f;
-                drawable.setBounds((int) (measuredWidth - M), (int) (measuredHeight - M), (int) (measuredWidth + M), (int) (measuredHeight + M));
-                drawable.draw(canvas);
-                return;
+    public static d56 valueOf(String str) {
+        return (d56) Enum.valueOf(d56.class, str);
+    }
+
+    public static d56[] values() {
+        return (d56[]) $VALUES.clone();
+    }
+
+    public final e56 a() {
+        switch (c56.a[ordinal()]) {
+            case 1:
+            case 2:
+                return e56.c;
+            case 3:
+            case 4:
+                return e56.d;
+            case 5:
+                return e56.e;
+            case 6:
+                return e56.a;
             default:
-                float width = getWidth();
-                float height = getHeight();
-                if (paint.getShader() == null) {
-                    paint.setShader(new LinearGradient(width, 0.0f, 0.0f, height, -4690704, -9794305, Shader.TileMode.CLAMP));
-                }
-                canvas.drawCircle(width / 2.0f, height / 2.0f, Math.min(width, height) / 2.0f, paint);
-                drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-                float min = (int) (Math.min(width, height) * 0.68f);
-                drawable.setBounds(((int) (width - min)) / 2, ((int) (height - min)) / 2, ((int) (width + min)) / 2, ((int) (height + min)) / 2);
-                drawable.draw(canvas);
-                return;
+                throw new IllegalArgumentException(this + " has no target state");
         }
-    }
-
-    public d56(Context context, Paint paint, Drawable drawable) {
-        super(context);
-        this.b = paint;
-        this.c = drawable;
     }
 }

@@ -1,378 +1,265 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.res.TypedArray;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.os.Handler;
-import android.util.AttributeSet;
-import android.util.Log;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.style.CharacterStyle;
+import android.text.style.ClickableSpan;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.AdapterView;
-import android.widget.ListAdapter;
-import android.widget.PopupWindow;
+import android.view.ViewConfiguration;
+import android.widget.TextView;
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
-import java.util.WeakHashMap;
-public abstract class v86 implements ana {
-    public static final Method Q;
-    public static final Method R;
-    public static final Method S;
-    public d53 E;
-    public View F;
-    public AdapterView.OnItemClickListener G;
-    public final Handler L;
-    public Rect N;
-    public boolean O;
-    public final np P;
-    public final Context a;
-    public ListAdapter b;
-    public fs3 c;
-    public int f;
-    public int h;
+public class v86 extends TextView {
+    public static Field J;
+    public static Class K;
+    public static Method L;
+    public Object E;
+    public boolean F;
+    public boolean G;
+    public PorterDuffColorFilter H;
+    public int I;
+    public final boolean a;
+    public final s86 b;
+    public final trb c;
+    public dm d;
+    public w86 e;
+    public u86 f;
+    public u86 h;
+    public boolean n;
     public boolean r;
     public boolean s;
-    public boolean w;
-    public final int d = -2;
-    public int e = -2;
-    public final short n = 1002;
-    public int x = 0;
-    public final int y = Integer.MAX_VALUE;
-    public final t86 H = new t86(this, (byte) 1);
-    public final t14 I = new t14(this, (byte) 3);
-    public final u86 J = new u86(this);
-    public final t86 K = new t86(this, (byte) 0);
-    public final Rect M = new Rect();
+    public CharacterStyle w;
+    public int x;
+    public boolean y;
 
-    static {
-        int i = Build.VERSION.SDK_INT;
-        Class cls = Boolean.TYPE;
-        if (i <= 28) {
+    public v86(Context context, trb trbVar) {
+        super(context);
+        this.F = false;
+        this.G = true;
+        this.a = false;
+        this.b = new s86(this);
+        this.c = trbVar;
+    }
+
+    public int a() {
+        return 0;
+    }
+
+    public final ClickableSpan b(int i, int i2) {
+        Layout layout = getLayout();
+        if (layout == null) {
+            return null;
+        }
+        int textPaddingTop = i2 - getTextPaddingTop();
+        int lineForVertical = layout.getLineForVertical(textPaddingTop);
+        float paddingLeft = i - getPaddingLeft();
+        int offsetForHorizontal = layout.getOffsetForHorizontal(lineForVertical, paddingLeft);
+        float lineLeft = layout.getLineLeft(lineForVertical);
+        if (lineLeft <= paddingLeft && layout.getLineWidth(lineForVertical) + lineLeft >= paddingLeft && textPaddingTop >= 0 && textPaddingTop <= layout.getHeight()) {
+            ClickableSpan[] clickableSpanArr = (ClickableSpan[]) new SpannableString(layout.getText()).getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
+            if (clickableSpanArr.length != 0 && !hl.B1()) {
+                return clickableSpanArr[0];
+            }
+        }
+        return null;
+    }
+
+    public int c() {
+        return xrb.v0(xrb.Ce, this.c);
+    }
+
+    public int getTextPaddingTop() {
+        int paddingTop = getPaddingTop();
+        if (getGravity() == 17 && getLayout() != null) {
+            return Math.max(0, (((getHeight() - getPaddingTop()) - getPaddingBottom()) - getLayout().getHeight()) / 2) + paddingTop;
+        }
+        return paddingTop;
+    }
+
+    @Override
+    public final void invalidate() {
+        if (!this.y) {
+            this.y = true;
             try {
-                Q = PopupWindow.class.getDeclaredMethod("setClipToScreenEnabled", cls);
-            } catch (NoSuchMethodException unused) {
-                Log.i("ListPopupWindow", "Could not find method setClipToScreenEnabled() on PopupWindow. Oh well.");
-            }
-            try {
-                S = PopupWindow.class.getDeclaredMethod("setEpicenterBounds", Rect.class);
-            } catch (NoSuchMethodException unused2) {
-                Log.i("ListPopupWindow", "Could not find method setEpicenterBounds(Rect) on PopupWindow. Oh well.");
-            }
-        }
-        if (Build.VERSION.SDK_INT <= 23) {
-            try {
-                R = PopupWindow.class.getDeclaredMethod("getMaxAvailableHeight", View.class, Integer.TYPE, cls);
-            } catch (NoSuchMethodException unused3) {
-                Log.i("ListPopupWindow", "Could not find method getMaxAvailableHeight(View, int, boolean) on PopupWindow. Oh well.");
-            }
-        }
-    }
-
-    public v86(Context context, AttributeSet attributeSet, int i) {
-        Drawable drawable;
-        int resourceId;
-        this.a = context;
-        this.L = new Handler(context.getMainLooper());
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, e49.o, i, 0);
-        this.f = obtainStyledAttributes.getDimensionPixelOffset(0, 0);
-        int dimensionPixelOffset = obtainStyledAttributes.getDimensionPixelOffset(1, 0);
-        this.h = dimensionPixelOffset;
-        if (dimensionPixelOffset != 0) {
-            this.r = true;
-        }
-        obtainStyledAttributes.recycle();
-        ?? popupWindow = new PopupWindow(context, attributeSet, i, 0);
-        TypedArray obtainStyledAttributes2 = context.obtainStyledAttributes(attributeSet, e49.s, i, 0);
-        if (obtainStyledAttributes2.hasValue(2)) {
-            popupWindow.setOverlapAnchor(obtainStyledAttributes2.getBoolean(2, false));
-        }
-        if (obtainStyledAttributes2.hasValue(0) && (resourceId = obtainStyledAttributes2.getResourceId(0, 0)) != 0) {
-            drawable = vtd.a(context, resourceId);
-        } else {
-            drawable = obtainStyledAttributes2.getDrawable(0);
-        }
-        popupWindow.setBackgroundDrawable(drawable);
-        obtainStyledAttributes2.recycle();
-        this.P = popupWindow;
-        popupWindow.setInputMethodMode(1);
-    }
-
-    @Override
-    public final boolean a() {
-        return this.P.isShowing();
-    }
-
-    public final int b() {
-        return this.f;
-    }
-
-    public final void c(int i) {
-        this.f = i;
-    }
-
-    @Override
-    public final fs3 d() {
-        return this.c;
-    }
-
-    @Override
-    public final void dismiss() {
-        np npVar = this.P;
-        npVar.dismiss();
-        npVar.setContentView(null);
-        this.c = null;
-        this.L.removeCallbacks(this.H);
-    }
-
-    public final Drawable f() {
-        return this.P.getBackground();
-    }
-
-    @Override
-    public final void g() {
-        int i;
-        boolean z;
-        int a;
-        int makeMeasureSpec;
-        int i2;
-        int i3;
-        boolean z2;
-        fs3 fs3Var;
-        int i4;
-        int i5;
-        fs3 fs3Var2 = this.c;
-        Context context = this.a;
-        np npVar = this.P;
-        int i6 = 0;
-        if (fs3Var2 == null) {
-            fs3 o = o(context, !this.O);
-            this.c = o;
-            o.setAdapter(this.b);
-            this.c.setOnItemClickListener(this.G);
-            this.c.setFocusable(true);
-            this.c.setFocusableInTouchMode(true);
-            this.c.setOnItemSelectedListener(new q86(this, (byte) 0));
-            this.c.setOnScrollListener(this.J);
-            npVar.setContentView(this.c);
-        } else {
-            ViewGroup viewGroup = (ViewGroup) npVar.getContentView();
-        }
-        Drawable background = npVar.getBackground();
-        Rect rect = this.M;
-        if (background != null) {
-            background.getPadding(rect);
-            int i7 = rect.top;
-            i = rect.bottom + i7;
-            if (!this.r) {
-                this.h = -i7;
-            }
-        } else {
-            rect.setEmpty();
-            i = 0;
-        }
-        if (npVar.getInputMethodMode() == 2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        View view = this.F;
-        int i8 = this.h;
-        if (Build.VERSION.SDK_INT <= 23) {
-            Method method = R;
-            if (method != null) {
-                try {
-                    a = ((Integer) method.invoke(npVar, view, Integer.valueOf(i8), Boolean.valueOf(z))).intValue();
-                } catch (Exception unused) {
-                    Log.i("ListPopupWindow", "Could not call getMaxAvailableHeightMethod(View, int, boolean) on PopupWindow. Using the public version.");
-                }
-            }
-            a = npVar.getMaxAvailableHeight(view, i8);
-        } else {
-            a = r86.a(npVar, view, i8, z);
-        }
-        int i9 = this.d;
-        if (i9 == -1) {
-            i3 = a + i;
-        } else {
-            int i10 = this.e;
-            if (i10 != -2) {
-                if (i10 != -1) {
-                    makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(i10, 1073741824);
-                } else {
-                    makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(context.getResources().getDisplayMetrics().widthPixels - (rect.left + rect.right), 1073741824);
-                }
-            } else {
-                makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(context.getResources().getDisplayMetrics().widthPixels - (rect.left + rect.right), Integer.MIN_VALUE);
-            }
-            int a2 = this.c.a(makeMeasureSpec, a);
-            if (a2 > 0) {
-                i2 = this.c.getPaddingBottom() + this.c.getPaddingTop() + i;
-            } else {
-                i2 = 0;
-            }
-            i3 = a2 + i2;
-        }
-        if (npVar.getInputMethodMode() == 2) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        npVar.setWindowLayoutType(this.n);
-        if (npVar.isShowing()) {
-            View view2 = this.F;
-            WeakHashMap weakHashMap = zjc.a;
-            if (view2.isAttachedToWindow()) {
-                int i11 = this.e;
-                if (i11 == -1) {
-                    i11 = -1;
-                } else if (i11 == -2) {
-                    i11 = this.F.getWidth();
-                }
-                if (i9 == -1) {
-                    if (z2) {
-                        i9 = i3;
-                    } else {
-                        i9 = -1;
+                if (K == null) {
+                    Field declaredField = TextView.class.getDeclaredField("mEditor");
+                    J = declaredField;
+                    declaredField.setAccessible(true);
+                    Class<?> cls = Class.forName("android.widget.Editor");
+                    K = cls;
+                    try {
+                        Method declaredMethod = cls.getDeclaredMethod("invalidateTextDisplayList", null);
+                        L = declaredMethod;
+                        declaredMethod.setAccessible(true);
+                    } catch (Exception unused) {
                     }
-                    int i12 = this.e;
-                    if (z2) {
-                        if (i12 == -1) {
-                            i5 = -1;
-                        } else {
-                            i5 = 0;
-                        }
-                        npVar.setWidth(i5);
-                        npVar.setHeight(0);
-                    } else {
-                        if (i12 == -1) {
-                            i6 = -1;
-                        }
-                        npVar.setWidth(i6);
-                        npVar.setHeight(-1);
+                }
+            } catch (Throwable th) {
+                ed4.g(th, true);
+            }
+        }
+        super.invalidate();
+        if (isHardwareAccelerated()) {
+            try {
+                if (L != null) {
+                    Object obj = this.E;
+                    if (obj == null) {
+                        obj = J.get(this);
+                        this.E = obj;
                     }
-                } else if (i9 == -2) {
-                    i9 = i3;
+                    if (obj != null) {
+                        L.invoke(obj, null);
+                    }
                 }
-                npVar.setOutsideTouchable(true);
-                View view3 = this.F;
-                int i13 = i11;
-                int i14 = this.f;
-                int i15 = this.h;
-                if (i13 < 0) {
-                    i4 = -1;
-                } else {
-                    i4 = i13;
-                }
-                if (i9 < 0) {
-                    i9 = -1;
-                }
-                npVar.update(view3, i14, i15, i4, i9);
-                return;
-            }
-            return;
-        }
-        int i16 = this.e;
-        if (i16 == -1) {
-            i16 = -1;
-        } else if (i16 == -2) {
-            i16 = this.F.getWidth();
-        }
-        if (i9 == -1) {
-            i9 = -1;
-        } else if (i9 == -2) {
-            i9 = i3;
-        }
-        npVar.setWidth(i16);
-        npVar.setHeight(i9);
-        if (Build.VERSION.SDK_INT <= 28) {
-            Method method2 = Q;
-            if (method2 != null) {
-                try {
-                    method2.invoke(npVar, Boolean.TRUE);
-                } catch (Exception unused2) {
-                    Log.i("ListPopupWindow", "Could not call setClipToScreenEnabled() on PopupWindow. Oh well.");
-                }
-            }
-        } else {
-            s86.b(npVar, true);
-        }
-        npVar.setOutsideTouchable(true);
-        npVar.setTouchInterceptor(this.I);
-        if (this.w) {
-            npVar.setOverlapAnchor(this.s);
-        }
-        if (Build.VERSION.SDK_INT <= 28) {
-            Method method3 = S;
-            if (method3 != null) {
-                try {
-                    method3.invoke(npVar, this.N);
-                } catch (Exception e) {
-                    Log.e("ListPopupWindow", "Could not invoke setEpicenterBounds on PopupWindow", e);
-                }
-            }
-        } else {
-            s86.a(npVar, this.N);
-        }
-        npVar.showAsDropDown(this.F, this.f, this.h, this.x);
-        this.c.setSelection(-1);
-        if ((!this.O || this.c.isInTouchMode()) && (fs3Var = this.c) != null) {
-            fs3Var.setListSelectionHidden(true);
-            fs3Var.requestLayout();
-        }
-        if (!this.O) {
-            this.L.post(this.K);
-        }
-    }
-
-    public final void i(Drawable drawable) {
-        this.P.setBackgroundDrawable(drawable);
-    }
-
-    public final void j(int i) {
-        this.h = i;
-        this.r = true;
-    }
-
-    public final int m() {
-        if (!this.r) {
-            return 0;
-        }
-        return this.h;
-    }
-
-    public void n(ListAdapter listAdapter) {
-        d53 d53Var = this.E;
-        if (d53Var == null) {
-            this.E = new d53(this, (byte) 1);
-        } else {
-            ListAdapter listAdapter2 = this.b;
-            if (listAdapter2 != null) {
-                listAdapter2.unregisterDataSetObserver(d53Var);
+            } catch (Exception unused2) {
             }
         }
-        this.b = listAdapter;
-        if (listAdapter != null) {
-            listAdapter.registerDataSetObserver(this.E);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.d = hm.update(a(), this, this.d, getLayout());
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        hm.release(this, this.d);
+    }
+
+    @Override
+    public void onDraw(android.graphics.Canvas r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v86.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public void onMeasure(int i, int i2) {
+        int i3 = this.x;
+        if (i3 > 0) {
+            i = View.MeasureSpec.makeMeasureSpec(Math.min(i3, View.MeasureSpec.getSize(i)), View.MeasureSpec.getMode(i));
         }
-        fs3 fs3Var = this.c;
-        if (fs3Var != null) {
-            fs3Var.setAdapter(this.b);
+        super.onMeasure(i, i2);
+        this.d = hm.update(a(), this, this.d, getLayout());
+    }
+
+    @Override
+    public boolean onTouchEvent(MotionEvent motionEvent) {
+        CharacterStyle characterStyle;
+        s86 s86Var = this.b;
+        if (s86Var != null) {
+            Layout layout = getLayout();
+            ClickableSpan b = b((int) motionEvent.getX(), (int) motionEvent.getY());
+            if (b != null && motionEvent.getAction() == 0) {
+                w86 w86Var = new w86(b, this.c, motionEvent.getX(), motionEvent.getY(), 0);
+                w86Var.d(c());
+                this.e = w86Var;
+                s86Var.a(w86Var, null);
+                SpannableString spannableString = new SpannableString(layout.getText());
+                int spanStart = spannableString.getSpanStart(this.e.i);
+                int spanEnd = spannableString.getSpanEnd(this.e.i);
+                l86 b2 = this.e.b();
+                b2.d(layout, spanStart, getPaddingTop());
+                layout.getSelectionPath(spanStart, spanEnd, b2);
+                hl.e3(new ou5(this, w86Var, b, (byte) 14), ViewConfiguration.getLongPressTimeout());
+                return true;
+            }
+            if (motionEvent.getAction() == 1) {
+                s86Var.e(true);
+                w86 w86Var2 = this.e;
+                if (w86Var2 != null && (characterStyle = w86Var2.i) == b) {
+                    u86 u86Var = this.f;
+                    if (u86Var != null) {
+                        u86Var.a((ClickableSpan) characterStyle);
+                    } else if (characterStyle != null) {
+                        ((ClickableSpan) characterStyle).onClick(this);
+                    }
+                    this.e = null;
+                    return true;
+                }
+                this.e = null;
+            }
+            if (motionEvent.getAction() == 3) {
+                s86Var.e(true);
+                this.e = null;
+            }
+        }
+        if (this.e != null || super.onTouchEvent(motionEvent)) {
+            return true;
+        }
+        return false;
+    }
+
+    public void setDisablePaddingsOffset(boolean z) {
+        this.n = z;
+    }
+
+    public void setDisablePaddingsOffsetX(boolean z) {
+        this.r = z;
+    }
+
+    public void setDisablePaddingsOffsetY(boolean z) {
+        this.s = z;
+    }
+
+    public void setEmojiColor(int i) {
+        this.G = false;
+        this.H = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
+        invalidate();
+    }
+
+    public void setLoading(CharacterStyle characterStyle) {
+        if (this.w != characterStyle) {
+            s86 s86Var = this.b;
+            s86Var.f();
+            this.w = characterStyle;
+            dd6 j = s86.j(getLayout(), characterStyle, getPaddingTop());
+            if (j != null) {
+                int d = d(xrb.v0(xrb.Ce, this.c));
+                j.g(xrb.p1(0.8f, d), xrb.p1(1.3f, d), xrb.p1(1.0f, d), xrb.p1(4.0f, d));
+                j.x.setStrokeWidth(hl.O(1.25f));
+                s86Var.b(j, null);
+            }
         }
     }
 
-    public fs3 o(Context context, boolean z) {
-        return new fs3(context, z);
+    @Override
+    public void setMaxWidth(int i) {
+        this.x = i;
     }
 
-    public final void p(int i) {
-        Drawable background = this.P.getBackground();
-        if (background != null) {
-            Rect rect = this.M;
-            background.getPadding(rect);
-            this.e = rect.left + rect.right + i;
-            return;
-        }
-        this.e = i;
+    public void setOnLinkLongPressListener(u86 u86Var) {
+        this.h = u86Var;
+    }
+
+    public void setOnLinkPressListener(u86 u86Var) {
+        this.f = u86Var;
+    }
+
+    @Override
+    public void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(charSequence, bufferType);
+        this.d = hm.update(a(), this, this.d, getLayout());
+    }
+
+    public v86(Context context) {
+        this(context, null);
+    }
+
+    public v86(Context context, s86 s86Var, trb trbVar) {
+        super(context);
+        this.F = false;
+        this.G = true;
+        this.a = true;
+        this.b = s86Var;
+        this.c = trbVar;
+    }
+
+    public int d(int i) {
+        return i;
     }
 }

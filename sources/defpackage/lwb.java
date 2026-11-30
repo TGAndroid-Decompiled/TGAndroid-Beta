@@ -1,7 +1,7 @@
 package defpackage;
-public final class lwb extends nwb {
+public final class lwb extends mwb {
     @Override
     public final String toString() {
-        return "</" + z() + ">";
+        return this.c;
     }
 }

@@ -1,63 +1,67 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.CheckBox;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.RelativeLayout;
-import android.widget.TextView;
-public final class xw6 extends sw6 {
-    public final ImageView A;
-    public final ProgressBar B;
-    public final TextView C;
-    public final RelativeLayout D;
-    public final CheckBox E;
-    public final float F;
-    public final int G;
-    public final g6 H;
-    public final yw6 I;
-    public final View z;
+import android.view.animation.Animation;
+import androidx.mediarouter.app.OverlayListView;
+import java.util.ArrayList;
+public final class xw6 implements Animation.AnimationListener {
+    public final byte a;
+    public final hx6 b;
 
-    public xw6(defpackage.yw6 r4, android.view.View r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xw6.<init>(yw6, android.view.View):void");
+    public xw6(hx6 hx6Var, byte b) {
+        this.a = b;
+        this.b = hx6Var;
     }
 
-    public final boolean v(nx6 nx6Var) {
-        int i;
-        if (!nx6Var.g()) {
-            e44 b = this.I.x.r.b(nx6Var);
-            if (b != null) {
-                cx6 cx6Var = (cx6) b.b;
-                if (cx6Var != null) {
-                    i = cx6Var.b;
-                } else {
-                    i = 1;
-                }
-                if (i != 3) {
-                    return false;
-                }
-            } else {
-                return false;
-            }
+    @Override
+    public final void onAnimationEnd(Animation animation) {
+        switch (this.a) {
+            case 0:
+                this.b.j(true);
+                return;
+            default:
+                return;
         }
-        return true;
     }
 
-    public final void w(boolean z, boolean z2) {
-        CheckBox checkBox = this.E;
-        int i = 0;
-        checkBox.setEnabled(false);
-        this.z.setEnabled(false);
-        checkBox.setChecked(z);
-        if (z) {
-            this.A.setVisibility(4);
-            this.B.setVisibility(0);
+    @Override
+    public final void onAnimationRepeat(Animation animation) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onAnimationStart(Animation animation) {
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                hx6 hx6Var = this.b;
+                OverlayListView overlayListView = hx6Var.V;
+                ArrayList arrayList = overlayListView.a;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    px7 px7Var = (px7) obj;
+                    if (!px7Var.j) {
+                        px7Var.i = overlayListView.getDrawingTime();
+                        px7Var.j = true;
+                    }
+                }
+                hx6Var.V.postDelayed(hx6Var.F0, hx6Var.y0);
+                return;
         }
-        if (z2) {
-            if (z) {
-                i = this.G;
-            }
-            this.I.D(i, this.D);
-        }
+    }
+
+    private final void a(Animation animation) {
+    }
+
+    private final void b(Animation animation) {
+    }
+
+    private final void c(Animation animation) {
+    }
+
+    private final void d(Animation animation) {
     }
 }

@@ -1,237 +1,183 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.location.Location;
-import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.Iterator;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.SecretMediaViewer;
-import org.telegram.ui.SessionsActivity;
-public final class jz9 implements Runnable {
-    public final byte a;
-    public final Object b;
+import java.util.HashMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public class jz9 {
+    public iz9 a;
+    public ArrayList k;
+    public ArrayList l;
+    public String n;
+    public final boolean o;
+    public ArrayList q;
+    public HashMap r;
+    public final ArrayList b = new ArrayList();
+    public String c = null;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public final ik6 f = new ik6();
+    public final ArrayList g = new ArrayList();
+    public final ik6 h = new ik6();
+    public final ik6 i = new ik6();
+    public final ArrayList j = new ArrayList();
+    public final int m = wec.t0;
+    public boolean p = true;
+    public boolean s = false;
 
-    public jz9(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public jz9(boolean z) {
+        this.o = z;
     }
 
-    @Override
-    public final void run() {
-        int f;
-        byte b = this.a;
-        int i = 0;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((kj3) obj).q();
-                return;
-            case 1:
-                h0a h0aVar = (h0a) obj;
-                ArrayList arrayList = h0aVar.f;
-                if (!arrayList.isEmpty()) {
-                    h0aVar.getMessagesController().X3(arrayList, null, null, false, 0);
-                    arrayList.clear();
-                    return;
+    public final void a(CharSequence charSequence) {
+        if (charSequence != null) {
+            Matcher matcher = Pattern.compile("(^|\\s)#[^0-9][\\w@.]+").matcher(charSequence);
+            boolean z = false;
+            while (matcher.find()) {
+                int start = matcher.start();
+                int end = matcher.end();
+                if (charSequence.charAt(start) != '@' && charSequence.charAt(start) != '#') {
+                    start++;
                 }
-                return;
-            case 2:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) ((xf8) obj).c;
-                Runnable runnable = secretMediaViewer.n0;
-                if (runnable != null) {
-                    runnable.run();
-                    secretMediaViewer.n0 = null;
-                    return;
+                String charSequence2 = charSequence.subSequence(start, end).toString();
+                if (this.r == null) {
+                    this.r = new HashMap();
+                    this.q = new ArrayList();
                 }
-                return;
-            case 3:
-                v0a v0aVar = (v0a) ((gh9) obj).b;
-                v0aVar.R = true;
-                v0aVar.O.invalidate();
-                return;
-            case 4:
-                ((y0a) obj).k();
-                return;
-            case 5:
-                ec2 ec2Var = ((i1a) obj).n;
-                if (ec2Var != null) {
-                    ec2Var.invalidate();
-                    return;
-                }
-                return;
-            case 6:
-                n1a n1aVar = (n1a) obj;
-                n1aVar.q = false;
-                n1aVar.b.run();
-                return;
-            case 7:
-                gl.Q3(((p2a) obj).c, true, true);
-                return;
-            case 8:
-                ccc cccVar = ((m4a) obj).d2;
-                if (cccVar != null) {
-                    cccVar.O(true);
-                    return;
-                }
-                return;
-            case 9:
-                ((f4a) obj).a();
-                return;
-            case 10:
-                ((g5a) obj).f();
-                return;
-            case 11:
-                new an8(((g6a) obj).d.L.f, 14, false).show();
-                return;
-            case 12:
-                int i2 = k6a.c0;
-                new an8(((k6a) obj).L.f, 14, false).show();
-                return;
-            case 13:
-                gl.F3(((s6a) obj).m1);
-                return;
-            case 14:
-                gl.d3((b8a) obj);
-                return;
-            case 15:
-                ((t6b) obj).a(null);
-                return;
-            case 16:
-                eaa eaaVar = (eaa) obj;
-                eaaVar.getNotificationCenter().a(eaaVar, 139);
-                eaaVar.getNotificationCenter().a(eaaVar, 141);
-                eaaVar.getNotificationCenter().a(eaaVar, 140);
-                eaaVar.getNotificationCenter().a(eaaVar, 145);
-                eaaVar.getNotificationCenter().a(eaaVar, 146);
-                eaaVar.getNotificationCenter().a(eaaVar, 147);
-                eaaVar.getNotificationCenter().a(eaaVar, 137);
-                eaaVar.getNotificationCenter().a(eaaVar, 136);
-                eaaVar.getNotificationCenter().a(eaaVar, 143);
-                eaaVar.getNotificationCenter().a(eaaVar, 144);
-                return;
-            case 17:
-                ep epVar = (ep) obj;
-                aaa aaaVar = (aaa) epVar.a;
-                Location location = (Location) epVar.f;
-                if (location != null) {
-                    aaaVar.T(location);
+                hz9 hz9Var = (hz9) this.r.get(charSequence2);
+                if (hz9Var == 0) {
+                    hz9Var = new Object();
+                    hz9Var.a = charSequence2;
+                    this.r.put(charSequence2, hz9Var);
                 } else {
-                    aaaVar.O();
+                    this.q.remove((Object) hz9Var);
                 }
-                epVar.c();
-                return;
-            case 18:
-                ((SessionsActivity) obj).k0();
-                return;
-            case 19:
-                ((dga) obj).b.X0(1);
-                return;
-            case 20:
-                ((hw3) obj).setVisibility(8);
-                return;
-            case 21:
-                fha fhaVar = (fha) obj;
-                hw3[] hw3VarArr = fhaVar.a;
-                if (fhaVar.b != 1) {
-                    for (hw3 hw3Var : hw3VarArr) {
-                        qoa qoaVar = (qoa) hw3Var.e;
-                        qoaVar.setAlpha(1.0f);
-                        qoaVar.setScaleX(1.0f);
-                        qoaVar.setScaleY(1.0f);
-                        ((qoa) hw3Var.f).setAlpha(0.0f);
-                    }
-                    fhaVar.F = false;
-                    gl.e3(fhaVar.H, 4000L);
+                hz9Var.b = (int) (System.currentTimeMillis() / 1000);
+                this.q.add(0, hz9Var);
+                z = true;
+            }
+            if (z) {
+                uh7.a0(this.m).a.c(new fp9(this, this.q, (byte) 17));
+            }
+        }
+    }
+
+    public final void b() {
+        this.e.clear();
+        this.f.b();
+        this.d.clear();
+    }
+
+    public final void c() {
+        this.q = new ArrayList();
+        this.r = new HashMap();
+        uh7.a0(this.m).a.c(new gz9(this, (byte) 1));
+    }
+
+    public boolean d(TLObject tLObject) {
+        return true;
+    }
+
+    public final boolean e() {
+        if (this.b.size() > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void f(ArrayList arrayList, ArrayList arrayList2) {
+        int size;
+        int size2;
+        Object obj;
+        TLRPC.Chat chat;
+        this.k = arrayList;
+        this.l = arrayList2;
+        ik6 ik6Var = this.f;
+        if (ik6Var.m() != 0) {
+            if (arrayList == null) {
+                if (arrayList2 != null) {
+                    size = 0;
+                } else {
                     return;
                 }
-                fhaVar.F = !fhaVar.F;
-                int length = hw3VarArr.length;
-                while (i < length) {
-                    hw3 hw3Var2 = hw3VarArr[i];
-                    qoa qoaVar2 = (qoa) hw3Var2.f;
-                    ((qoa) hw3Var2.e).setPivotX(0.0f);
-                    qoaVar2.setPivotX(0.0f);
-                    boolean z = fhaVar.F;
-                    qoa qoaVar3 = (qoa) hw3Var2.e;
-                    if (z) {
-                        qoaVar3.animate().alpha(0.0f).scaleX(0.98f).scaleY(0.98f).setDuration(150L).start();
-                        qoaVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
-                    } else {
-                        qoaVar3.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
-                        qoaVar2.animate().alpha(0.0f).scaleX(0.98f).scaleY(0.98f).setDuration(150L).start();
-                    }
-                    i++;
+            } else {
+                size = arrayList.size();
+            }
+            if (arrayList2 == null) {
+                size2 = 0;
+            } else {
+                size2 = arrayList2.size();
+            }
+            int i = size2 + size;
+            for (int i2 = 0; i2 < i; i2++) {
+                if (i2 < size) {
+                    obj = arrayList.get(i2);
+                } else {
+                    obj = arrayList2.get(i2 - size);
                 }
-                gl.e3(fhaVar.H, 4000L);
-                return;
-            case 22:
-                sla slaVar = ((oia) obj).H;
-                if (slaVar.F1) {
-                    slaVar.l1(false);
-                    return;
+                if (obj instanceof em3) {
+                    obj = ((em3) obj).a;
                 }
-                return;
-            case 23:
-                ((xja) obj).a.z1(false);
-                return;
-            case 24:
-                e eVar = ((eka) obj).f.y1;
-                if (eVar != null) {
-                    eVar.presentFragment(new PremiumPreviewFragment(0, "similar_channels"));
-                    return;
+                if (obj instanceof sha) {
+                    obj = ((sha) obj).b;
                 }
-                return;
-            case 25:
-                ((jz9) obj).run();
-                return;
-            case 26:
-                dla dlaVar = (dla) obj;
-                ArrayList arrayList2 = dlaVar.f;
-                if (dlaVar.h) {
-                    dlaVar.h = false;
-                    ArrayList arrayList3 = new ArrayList();
-                    while (i < arrayList2.size()) {
-                        if (((vv9) arrayList2.get(i)).b) {
-                            arrayList3.add(Long.valueOf(((vv9) arrayList2.get(i)).a));
-                        }
-                        i++;
+                boolean z = obj instanceof TLRPC.User;
+                ArrayList arrayList3 = this.d;
+                ArrayList arrayList4 = this.e;
+                if (z) {
+                    TLRPC.User user = (TLRPC.User) obj;
+                    TLRPC.User user2 = (TLRPC.User) ik6Var.f(user.id);
+                    if (user2 != null) {
+                        arrayList4.remove(user2);
+                        arrayList3.remove(user2);
+                        ik6Var.l(user2.id);
                     }
-                    wv9 F1 = dlaVar.y.y1.getMessagesController().F1();
-                    ArrayList d = wv9.d(F1.j);
-                    int i3 = F1.a;
-                    if (pdc.h(i3).p()) {
-                        f = ce7.s1(i3).l4.q2.f();
-                    } else {
-                        f = ce7.s1(i3).l4.p2.f();
+                    long j = user.id;
+                    ik6 ik6Var2 = this.h;
+                    TLObject tLObject = (TLObject) ik6Var2.f(j);
+                    if (tLObject != null) {
+                        this.g.remove(tLObject);
+                        ik6Var2.l(user.id);
                     }
-                    if (arrayList3.size() <= f && !wv9.j(d, arrayList3)) {
-                        F1.o(arrayList3);
-                        return;
+                    long j2 = user.id;
+                    ik6 ik6Var3 = this.i;
+                    Object f = ik6Var3.f(j2);
+                    if (f != null) {
+                        this.j.remove(f);
+                        ik6Var3.l(user.id);
                     }
-                    return;
+                } else if ((obj instanceof TLRPC.Chat) && (chat = (TLRPC.Chat) ik6Var.f(-((TLRPC.Chat) obj).id)) != null) {
+                    arrayList4.remove(chat);
+                    arrayList3.remove(chat);
+                    ik6Var.l(-chat.id);
                 }
-                return;
-            case 27:
-                ((ela) obj).F();
-                return;
-            case 28:
-                ((vla) obj).h();
-                return;
-            default:
-                uq9 uq9Var = (uq9) obj;
-                synchronized (((ArrayDeque) uq9Var.c)) {
-                    SharedPreferences.Editor edit = ((SharedPreferences) uq9Var.b).edit();
-                    StringBuilder sb = new StringBuilder();
-                    Iterator it = ((ArrayDeque) uq9Var.c).iterator();
-                    while (it.hasNext()) {
-                        sb.append((String) it.next());
-                        sb.append(",");
-                    }
-                    edit.putString("topic_operation_queue", sb.toString()).apply();
+            }
+        }
+    }
+
+    public final void g(String str, boolean z, boolean z2, boolean z3, boolean z4, long j, boolean z5, int i, int i2) {
+        h(str, z, z2, z3, z4, false, j, z5, i, i2, 0L, null);
+    }
+
+    public final void h(final java.lang.String r22, boolean r23, final boolean r24, final boolean r25, boolean r26, final boolean r27, long r28, boolean r30, int r31, final int r32, final long r33, final java.lang.Runnable r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jz9.h(java.lang.String, boolean, boolean, boolean, boolean, boolean, long, boolean, int, int, long, java.lang.Runnable):void");
+    }
+
+    public final void i() {
+        ik6 ik6Var = this.f;
+        if (ik6Var.m() != 0) {
+            ik6 ik6Var2 = this.h;
+            int m = ik6Var2.m();
+            for (int i = 0; i < m; i++) {
+                TLRPC.User user = (TLRPC.User) ik6Var.f(ik6Var2.j(i));
+                if (user != null) {
+                    this.e.remove(user);
+                    this.d.remove(user);
+                    ik6Var.l(user.id);
                 }
-                return;
+            }
         }
     }
 }

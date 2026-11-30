@@ -61,7 +61,7 @@ public final class y90 {
                         return true;
                     }
                     return false;
-                } else if (km8.c(i2, i)) {
+                } else if (tn8.c(i2, i)) {
                     return true;
                 } else {
                     return false;
@@ -108,7 +108,7 @@ public final class y90 {
         int i5 = (i4 ^ hashCode4) * 1000003;
         int i6 = this.e;
         if (i6 != 0) {
-            i = km8.F(i6);
+            i = tn8.F(i6);
         }
         return i5 ^ i;
     }

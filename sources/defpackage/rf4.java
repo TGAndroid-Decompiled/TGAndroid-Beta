@@ -1,28 +1,24 @@
 package defpackage;
+public final class rf4 implements Runnable {
+    public final byte a;
+    public final qg4 b;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class rf4 extends FrameLayout {
-    public ImageView a;
-    public TextView b;
-    public int c;
-    public boolean d;
-    public Boolean e;
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        TextView textView = this.b;
-        super.onDraw(canvas);
-        if (this.d) {
-            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), pqb.j0);
-        }
+    public rf4(qg4 qg4Var, byte b) {
+        this.a = b;
+        this.b = qg4Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), 1073741824));
+    public final void run() {
+        byte b = this.a;
+        qg4 qg4Var = this.b;
+        switch (b) {
+            case 0:
+                qg4Var.o0();
+                return;
+            default:
+                qg4Var.n0();
+                return;
+        }
     }
 }

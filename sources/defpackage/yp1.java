@@ -4,8 +4,8 @@ import android.app.Activity;
 public final class yp1 extends fl1 {
     public final cv1 z2;
 
-    public yp1(cv1 cv1Var, kqb kqbVar, Activity activity) {
-        super(kqbVar, activity, false);
+    public yp1(cv1 cv1Var, trb trbVar, Activity activity) {
+        super(trbVar, activity, false);
         this.z2 = cv1Var;
     }
 
@@ -14,6 +14,6 @@ public final class yp1 extends fl1 {
         super.onLayout(z, i, i2, i3, i4);
         float y = getY();
         cv1 cv1Var = this.z2;
-        j0(cv1Var.g1.getY() + y, cv1Var.m1.getBackgroundSizeY());
+        k0(cv1Var.g1.getY() + y, cv1Var.m1.getBackgroundSizeY());
     }
 }

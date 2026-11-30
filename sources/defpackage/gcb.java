@@ -1,27 +1,17 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class gcb implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final hcb b;
+import android.content.Context;
+public final class gcb extends n86 {
+    public final icb u0;
 
-    public gcb(hcb hcbVar, byte b) {
-        this.a = b;
-        this.b = hcbVar;
+    public gcb(icb icbVar, Context context, float f) {
+        super(context, f);
+        this.u0 = icbVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        hcb hcbVar = this.b;
-        switch (b) {
-            case 0:
-                hcbVar.b(valueAnimator);
-                return;
-            default:
-                hcbVar.getClass();
-                hcbVar.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-        }
+    public final void invalidate() {
+        this.u0.d.invalidate();
+        super.invalidate();
     }
 }

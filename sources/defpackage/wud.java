@@ -1,15 +1,17 @@
 package defpackage;
+public final class wud implements cu7 {
+    public static final wud a = new Object();
 
-import java.lang.ref.PhantomReference;
-import java.lang.ref.ReferenceQueue;
-import java.util.Set;
-public final class wud extends PhantomReference {
-    public final Set a;
-    public final sv b;
+    static {
+        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)), 4)));
+    }
 
-    public wud(xi2 xi2Var, ReferenceQueue referenceQueue, Set set, sv svVar) {
-        super(xi2Var, referenceQueue);
-        this.a = set;
-        this.b = svVar;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,24 +1,24 @@
 package defpackage;
-public final class y2e implements us7 {
-    public static final y2e a = new Object();
-    public static final ob4 b = new ob4("durationMs", b00.n(mqb.n(wed.class, new tdd(1))));
-    public static final ob4 c = new ob4("imageSource", b00.n(mqb.n(wed.class, new tdd(2))));
-    public static final ob4 d = new ob4("imageFormat", b00.n(mqb.n(wed.class, new tdd(3))));
-    public static final ob4 e = new ob4("imageByteSize", b00.n(mqb.n(wed.class, new tdd(4))));
-    public static final ob4 f = new ob4("imageWidth", b00.n(mqb.n(wed.class, new tdd(5))));
-    public static final ob4 g = new ob4("imageHeight", b00.n(mqb.n(wed.class, new tdd(6))));
-    public static final ob4 h = new ob4("rotationDegrees", b00.n(mqb.n(wed.class, new tdd(7))));
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class y2e extends c4 {
+    public static final Parcelable.Creator<y2e> CREATOR = new xyd((byte) 12);
+    public final int a;
+    public final boolean b;
+
+    public y2e(int i, boolean z) {
+        this.a = i;
+        this.b = z;
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        lse lseVar = (lse) obj;
-        vs7 vs7Var = (vs7) obj2;
-        vs7Var.a(b, lseVar.a);
-        vs7Var.a(c, lseVar.b);
-        vs7Var.a(d, lseVar.c);
-        vs7Var.a(e, lseVar.d);
-        vs7Var.a(f, lseVar.e);
-        vs7Var.a(g, lseVar.f);
-        vs7Var.a(h, lseVar.g);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u2f.r(parcel, 20293);
+        u2f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        u2f.q(parcel, 3, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        u2f.s(parcel, r);
     }
 }

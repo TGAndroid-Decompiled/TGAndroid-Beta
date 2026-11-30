@@ -1,28 +1,30 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.ShapeDrawable;
-public final class zsc extends gk3 {
-    public final ShapeDrawable H;
-    public final otc I;
+import android.view.View;
+public final class zsc implements Runnable {
+    public final byte a;
+    public final dtc b;
 
-    public zsc(otc otcVar, Context context) {
-        super(context);
-        this.I = otcVar;
-        this.H = pqb.b0(gl.M(22.0f), otcVar.getThemedColor(pqb.d6));
+    public zsc(dtc dtcVar, byte b) {
+        this.a = b;
+        this.b = dtcVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int ceil = (int) Math.ceil(getMetadata().g.a);
-        if (ceil > 0) {
-            ShapeDrawable shapeDrawable = this.H;
-            shapeDrawable.getPaint().setColor(this.I.getThemedColor(pqb.d6));
-            shapeDrawable.setBounds(0, 0, getWidth(), ceil);
-            shapeDrawable.setAlpha((int) (getMetadata().c.a * 255.0f));
-            shapeDrawable.draw(canvas);
+    public final void run() {
+        byte b = this.a;
+        dtc dtcVar = this.b;
+        switch (b) {
+            case 0:
+                fl1 fl1Var = dtcVar.a;
+                if (fl1Var.getParent() instanceof View) {
+                    ((View) fl1Var.getParent()).invalidate();
+                    return;
+                }
+                return;
+            default:
+                dtcVar.p();
+                return;
         }
-        super.dispatchDraw(canvas);
     }
 }

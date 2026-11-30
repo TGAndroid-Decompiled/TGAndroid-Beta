@@ -1,72 +1,76 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class d09 extends c4 {
-    public static final Parcelable.Creator<d09> CREATOR;
-    public final h09 a;
-    public final die b;
-    public final ArrayList c;
+import j$.util.concurrent.ConcurrentHashMap;
+public final class d09 {
+    public static final d09 c = new d09();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final pdd a = new pdd((byte) 1);
 
-    static {
-        aqd.y(2, lmd.a, lmd.b);
-        CREATOR = new jcd((byte) 27);
-    }
-
-    public d09(String str, byte[] bArr, ArrayList arrayList) {
-        die dieVar = die.c;
-        die o = die.o(bArr.length, bArr);
-        vye.h(str);
-        try {
-            this.a = h09.a(str);
-            this.b = o;
-            this.c = arrayList;
-        } catch (g09 e) {
-            throw new IllegalArgumentException(e);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof d09) {
-            d09 d09Var = (d09) obj;
-            ArrayList arrayList = d09Var.c;
-            if (this.a.equals(d09Var.a) && txe.a(this.b, d09Var.b)) {
-                ArrayList arrayList2 = this.c;
-                if (arrayList2 == null) {
-                    if (arrayList == null) {
-                        return true;
-                    }
-                    return false;
-                } else if (arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2)) {
-                    return true;
-                } else {
-                    return false;
-                }
+    public final wx9 a(Class cls) {
+        boolean z;
+        h84 h84Var;
+        wx9 w;
+        Class cls2;
+        st5.a(cls, "messageType");
+        ConcurrentHashMap concurrentHashMap = this.b;
+        wx9 wx9Var = (wx9) concurrentHashMap.get(cls);
+        if (wx9Var == null) {
+            Class cls3 = zx9.a;
+            h84 h84Var2 = null;
+            if (!bw4.class.isAssignableFrom(cls) && (cls2 = zx9.a) != null && !cls2.isAssignableFrom(cls)) {
+                wd6.i("Message classes must extend GeneratedMessage or GeneratedMessageLite");
+                return null;
             }
-            return false;
+            j69 a = ((mm6) this.a.b).a(cls);
+            if ((a.d & 2) == 2) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (z) {
+                if (bw4.class.isAssignableFrom(cls)) {
+                    w = new a97(zx9.c, i84.a, a.a);
+                } else {
+                    rdc rdcVar = zx9.b;
+                    h84 h84Var3 = i84.b;
+                    if (h84Var3 != null) {
+                        w = new a97(rdcVar, h84Var3, a.a);
+                    } else {
+                        llb.g("Protobuf runtime is not correctly loaded.");
+                        return null;
+                    }
+                }
+            } else if (bw4.class.isAssignableFrom(cls)) {
+                fo7 fo7Var = go7.b;
+                n96 n96Var = o96.b;
+                rdc rdcVar2 = zx9.c;
+                if (tn8.F(a.a()) != 1) {
+                    h84Var2 = i84.a;
+                }
+                w = e87.w(a, fo7Var, n96Var, rdcVar2, h84Var2, rm6.b);
+            } else {
+                fo7 fo7Var2 = go7.a;
+                n96 n96Var2 = o96.a;
+                rdc rdcVar3 = zx9.b;
+                if (tn8.F(a.a()) != 1) {
+                    h84 h84Var4 = i84.b;
+                    if (h84Var4 != null) {
+                        h84Var = h84Var4;
+                    } else {
+                        llb.g("Protobuf runtime is not correctly loaded.");
+                        return null;
+                    }
+                } else {
+                    h84Var = null;
+                }
+                w = e87.w(a, fo7Var2, n96Var2, rdcVar3, h84Var, rm6.a);
+            }
+            wx9 wx9Var2 = (wx9) concurrentHashMap.putIfAbsent(cls, w);
+            if (wx9Var2 != null) {
+                return wx9Var2;
+            }
+            return w;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
-    }
-
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        String b = ivd.b(this.b.p());
-        return b00.k(mqb.l("PublicKeyCredentialDescriptor{\n type=", valueOf, ", \n id=", b, ", \n transports="), String.valueOf(this.c), "}");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        this.a.getClass();
-        a1f.l(parcel, 2, "public-key");
-        a1f.c(parcel, 3, this.b.p());
-        a1f.p(parcel, 4, this.c);
-        a1f.s(parcel, r);
+        return wx9Var;
     }
 }

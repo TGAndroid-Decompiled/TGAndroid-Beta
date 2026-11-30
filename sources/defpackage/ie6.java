@@ -1,40 +1,85 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class ie6 implements Runnable {
+import android.text.TextUtils;
+import android.view.View;
+import java.io.Serializable;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class ie6 implements lgc, fd {
     public final byte a;
-    public final me6 b;
-    public final ArrayList c;
+    public final cf6 b;
 
-    public ie6(me6 me6Var, ArrayList arrayList, byte b) {
+    public ie6(cf6 cf6Var, byte b) {
         this.a = b;
-        this.b = me6Var;
-        this.c = arrayList;
+        this.b = cf6Var;
     }
 
     @Override
-    public final void run() {
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        cf6 cf6Var = this.b;
+        acc accVar = (acc) obj;
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        int i = accVar.d;
+        if (i != 1 && accVar.c != cf6Var.f) {
+            if (i == 2) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(cf6Var.getParentActivity());
+                alertDialog$Builder.a.S = xd6.M0(2131752667, null);
+                alertDialog$Builder.a.U = xd6.M0(2131752668, null);
+                alertDialog$Builder.j(xd6.M0(2131746040, null), new ie6(cf6Var, (byte) 3));
+                alertDialog$Builder.g(xd6.M0(2131752562, null), null);
+                cf6Var.showDialog(alertDialog$Builder.a);
+            }
+        } else if (cf6Var.x != null && accVar.c != cf6Var.f) {
+            cf6Var.x = null;
+            cf6Var.a.g3.O(true);
+        } else {
+            df6 df6Var = new df6(8);
+            TLRPC.GeoPoint geoPoint = cf6Var.x;
+            if (geoPoint != null) {
+                TLRPC.TL_channelLocation tL_channelLocation = new TLRPC.TL_channelLocation();
+                tL_channelLocation.address = cf6Var.y;
+                TLRPC.GeoPoint geoPoint2 = cf6Var.x;
+                tL_channelLocation.geo_point = geoPoint2;
+                df6Var.I0 = tL_channelLocation;
+                geoPoint = geoPoint2;
+            }
+            df6Var.M0 = new g44(cf6Var, df6Var, (byte) 21);
+            if (geoPoint == null && !TextUtils.isEmpty(cf6Var.y)) {
+                id idVar = new id(3, null, cf6Var.getParentActivity());
+                idVar.j0 = false;
+                idVar.q(200L);
+                Utilities.g.c(new ge6(cf6Var, df6Var, idVar));
+                return;
+            }
+            cf6Var.presentFragment(df6Var);
+        }
+    }
+
+    @Override
+    public final void u(id idVar, int i) {
         byte b = this.a;
-        ArrayList arrayList = this.c;
-        me6 me6Var = this.b;
+        cf6 cf6Var = this.b;
         switch (b) {
-            case 0:
-                ArrayList arrayList2 = me6Var.b;
-                arrayList2.addAll(arrayList);
-                for (int i = 0; i < arrayList2.size(); i++) {
-                    le6 le6Var = (le6) arrayList2.get(i);
-                    me6Var.a.k(le6Var.a, le6Var);
-                }
-                gl.d3(new ie6(me6Var, arrayList, (byte) 1));
+            case 1:
+                cf6Var.a0();
+                return;
+            case 2:
+                cf6Var.finishFragment();
                 return;
             default:
-                me6Var.J.addAll(arrayList);
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    le6 le6Var2 = (le6) arrayList.get(i2);
-                    me6Var.K.k(le6Var2.a, le6Var2);
+                cf6Var.b.b(true);
+                TLRPC.UserFull Y1 = cf6Var.getMessagesController().Y1(cf6Var.getUserConfig().e());
+                TL_account.updateBusinessLocation updatebusinesslocation = new TL_account.updateBusinessLocation();
+                if (Y1 != null) {
+                    Y1.business_location = null;
+                    Y1.flags2 &= -3;
                 }
-                me6.q();
-                ep7.e().k(284, new Object[0]);
+                cf6Var.getConnectionsManager().sendRequest(updatebusinesslocation, new pe6(cf6Var, (byte) 1));
                 return;
         }
     }

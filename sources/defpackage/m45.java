@@ -1,145 +1,44 @@
 package defpackage;
 
-import android.app.AlertDialog;
-import android.app.KeyguardManager;
-import android.content.DialogInterface;
-import android.content.Intent;
-import android.hardware.biometrics.BiometricPrompt;
-import android.hardware.fingerprint.FingerprintManager;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.ui.LaunchActivity;
-public final class m45 {
-    public final CountDownLatch a = new CountDownLatch(1);
-    public volatile boolean b;
-    public String c;
-    public String d;
-    public LaunchActivity e;
-    public boolean f;
-    public int g;
-    public CancellationSignal h;
-    public AlertDialog i;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.ui.Wallet.c;
+public final class m45 implements Runnable {
+    public volatile boolean a;
+    public Runnable b;
+    public final String c;
+    public final TL_wallet.nftItem d;
+    public final String e;
+    public final ggc f;
+    public final c h;
 
-    public final void a() {
-        if (!this.f && f()) {
-            this.f = true;
-            e();
+    public m45(c cVar, String str, TL_wallet.nftItem nftitem, String str2, ggc ggcVar) {
+        this.h = cVar;
+        this.c = str;
+        this.d = nftitem;
+        this.e = str2;
+        this.f = ggcVar;
+    }
+
+    @Override
+    public final synchronized void run() {
+        try {
             try {
-                KeyguardManager keyguardManager = (KeyguardManager) this.e.getSystemService("keyguard");
-                Intent intent = null;
-                if (keyguardManager != null) {
-                    intent = keyguardManager.createConfirmDeviceCredentialIntent(sc6.M0(2131742593, null), null);
-                }
-                if (intent == null) {
-                    c("AUTH_UNAVAILABLE");
+                if (this.a) {
                     return;
                 }
-                int i = qqe.a;
-                int i2 = i + 1;
-                qqe.a = i2;
-                this.g = i;
-                if (i2 > 22399) {
-                    qqe.a = 22336;
-                }
-                this.e.startActivityForResult(intent, i);
-            } catch (Exception e) {
-                yc4.g(e, true);
-                c("AUTH_UNAVAILABLE");
+                WalletEngine2 walletEngine2 = this.h.b;
+                String str = this.c;
+                TL_wallet.nftItem nftitem = this.d;
+                String str2 = nftitem.address;
+                String str3 = this.e;
+                this.b = walletEngine2.emulateSendNFT(str, str2, str3, new nu0(this, nftitem, str3, this.f, (byte) 6));
+            } catch (Throwable th) {
+                th = th;
+                throw th;
             }
+        } catch (Throwable th2) {
+            th = th2;
         }
-    }
-
-    public final void b() {
-        FingerprintManager fingerprintManager = (FingerprintManager) this.e.getSystemService("fingerprint");
-        if (fingerprintManager != null && fingerprintManager.isHardwareDetected() && fingerprintManager.hasEnrolledFingerprints()) {
-            this.h = new CancellationSignal();
-            this.i = new AlertDialog.Builder(this.e).setTitle(sc6.M0(2131742593, null)).setMessage(sc6.M0(2131742612, null)).setNegativeButton(sc6.M0(2131752562, null), new DialogInterface.OnClickListener(this) {
-                public final m45 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onClick(DialogInterface dialogInterface, int i) {
-                    byte b = r2;
-                    m45 m45Var = this.b;
-                    switch (b) {
-                        case 0:
-                            m45Var.c("AUTH_CANCELED");
-                            return;
-                        default:
-                            m45Var.a();
-                            return;
-                    }
-                }
-            }).setPositiveButton(sc6.M0(2131742588, null), new DialogInterface.OnClickListener(this) {
-                public final m45 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onClick(DialogInterface dialogInterface, int i) {
-                    byte b = r2;
-                    m45 m45Var = this.b;
-                    switch (b) {
-                        case 0:
-                            m45Var.c("AUTH_CANCELED");
-                            return;
-                        default:
-                            m45Var.a();
-                            return;
-                    }
-                }
-            }).setOnCancelListener(new cs0(this, (byte) 9)).show();
-            fingerprintManager.authenticate(null, this.h, 0, new l45(this), new Handler(Looper.getMainLooper()));
-            return;
-        }
-        a();
-    }
-
-    public final void c(String str) {
-        CountDownLatch countDownLatch = this.a;
-        if (countDownLatch.getCount() == 0) {
-            return;
-        }
-        this.c = str;
-        countDownLatch.countDown();
-    }
-
-    public final void d() {
-        this.h = new CancellationSignal();
-        new BiometricPrompt.Builder(this.e).setTitle(sc6.M0(2131742593, null)).setAllowedAuthenticators(32783).build().authenticate(this.h, this.e.getMainExecutor(), new k45(this));
-    }
-
-    public final void e() {
-        try {
-            CancellationSignal cancellationSignal = this.h;
-            if (cancellationSignal != null) {
-                cancellationSignal.cancel();
-            }
-        } catch (Exception e) {
-            yc4.g(e, true);
-        }
-        try {
-            AlertDialog alertDialog = this.i;
-            if (alertDialog != null) {
-                alertDialog.dismiss();
-            }
-        } catch (Exception e2) {
-            yc4.g(e2, true);
-        }
-        this.i = null;
-    }
-
-    public final boolean f() {
-        if (!this.b && this.a.getCount() != 0) {
-            return true;
-        }
-        return false;
     }
 }

@@ -1,101 +1,89 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class gtd extends aqd {
-    public static final Object[] F;
-    public static final gtd G;
-    public final transient int E;
-    public final transient Object[] s;
-    public final transient int w;
-    public final transient Object[] x;
-    public final transient int y;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public abstract class gtd implements ewd {
+    public static final Object d = new Object();
+    public static final o46 e = new o46(zxd.class, (byte) 3);
+    public static final boolean f;
+    public static final gaf h;
+    public volatile Object a;
+    public volatile ssd b;
+    public volatile atd c;
 
     static {
-        Object[] objArr = new Object[0];
-        F = objArr;
-        G = new gtd(0, 0, 0, objArr, objArr);
-    }
-
-    public gtd(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
-        super((byte) 4);
-        this.s = objArr;
-        this.w = i;
-        this.x = objArr2;
-        this.y = i2;
-        this.E = i3;
-    }
-
-    @Override
-    public final lpd B() {
-        return lpd.A(this.E, this.s);
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj != null) {
-            Object[] objArr = this.x;
-            if (objArr.length != 0) {
-                int rotateLeft = (int) (Integer.rotateLeft((int) (obj.hashCode() * (-862048943)), 15) * 461845907);
-                while (true) {
-                    int i = rotateLeft & this.y;
-                    Object obj2 = objArr[i];
-                    if (obj2 != null) {
-                        if (obj2.equals(obj)) {
-                            return true;
-                        }
-                        rotateLeft = i + 1;
-                    } else {
-                        return false;
-                    }
-                }
-            } else {
-                return false;
+        boolean z;
+        Object obj;
+        Throwable th;
+        Throwable th2;
+        ?? r0;
+        Object obj2;
+        try {
+            z = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
+        } catch (SecurityException unused) {
+            z = false;
+        }
+        f = z;
+        String property = System.getProperty("java.runtime.name", "");
+        Throwable th3 = null;
+        if (property != null && !property.contains("Android")) {
+            try {
+                obj2 = new Object();
+            } catch (NoClassDefFoundError unused2) {
+                obj2 = new Object();
             }
         } else {
-            return false;
+            try {
+                obj2 = new Object();
+            } catch (Error | Exception e2) {
+                try {
+                    obj = new Object();
+                } catch (Error | Exception e3) {
+                    th3 = e3;
+                    obj = new Object();
+                }
+                th = th3;
+                th2 = e2;
+                r0 = obj;
+            }
+        }
+        th = null;
+        th2 = null;
+        r0 = obj2;
+        h = r0;
+        if (th != null) {
+            o46 o46Var = e;
+            Logger c = o46Var.c();
+            Level level = Level.SEVERE;
+            c.logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "UnsafeAtomicHelper is broken!", th2);
+            o46Var.c().logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "AtomicReferenceFieldUpdaterAtomicHelper is broken!", th);
         }
     }
 
-    @Override
-    public final int hashCode() {
-        return this.w;
+    public final void a(atd atdVar) {
+        atdVar.a = null;
+        while (true) {
+            atd atdVar2 = this.c;
+            if (atdVar2 != atd.c) {
+                atd atdVar3 = null;
+                while (atdVar2 != null) {
+                    atd atdVar4 = atdVar2.b;
+                    if (atdVar2.a != null) {
+                        atdVar3 = atdVar2;
+                    } else if (atdVar3 != null) {
+                        atdVar3.b = atdVar4;
+                        if (atdVar3.a == null) {
+                            break;
+                        }
+                    } else if (h.g(this, atdVar2, atdVar4)) {
+                    }
+                    atdVar2 = atdVar4;
+                }
+                return;
+            }
+            return;
+        }
     }
 
-    @Override
-    public final Iterator iterator() {
-        return A().listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.s;
-        int i = this.E;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int q() {
-        return this.E;
-    }
-
-    @Override
-    public final int s() {
-        return 0;
-    }
-
-    @Override
-    public final int size() {
-        return this.E;
-    }
-
-    @Override
-    public final mcc u() {
-        return A().listIterator(0);
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.s;
-    }
+    public abstract Throwable d();
 }

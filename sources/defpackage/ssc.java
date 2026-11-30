@@ -1,9 +1,12 @@
 package defpackage;
+public final class ssc {
+    public final rsc a;
 
-import android.widget.TextView;
-public final class ssc extends TextView {
-    @Override
-    public final boolean canScrollHorizontally(int i) {
-        return false;
+    public ssc(rsc rscVar) {
+        this.a = rscVar;
+    }
+
+    public final String toString() {
+        return "WaiterEB(" + this.a + ')';
     }
 }

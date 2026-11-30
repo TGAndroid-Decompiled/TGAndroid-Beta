@@ -1,34 +1,43 @@
 package defpackage;
+public final class f18 extends y1 {
+    public final e18 a = new hl6();
+    public final p86 b = new p86();
 
-import org.telegram.ui.LaunchActivity;
-public final class f18 extends e18 {
-    public final g18 k0;
-
-    public f18(g18 g18Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.k0 = g18Var;
+    @Override
+    public final void a(java.lang.CharSequence r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f18.a(java.lang.CharSequence):void");
     }
 
     @Override
-    public final void h(float f) {
-        LaunchActivity launchActivity = LaunchActivity.H1;
-        if (launchActivity == null) {
-            return;
-        }
-        nr3 nr3Var = launchActivity.y0;
-        nr3Var.setScaleX(gl.S1(1.0f, 1.25f, f));
-        nr3Var.setScaleY(gl.S1(1.0f, 1.25f, f));
+    public final boolean c() {
+        return true;
     }
 
     @Override
-    public final void j() {
-        g18.a(this.k0);
-        LaunchActivity launchActivity = LaunchActivity.H1;
-        if (launchActivity == null) {
-            return;
+    public final void d() {
+        if (this.b.b.length() == 0) {
+            this.a.g();
         }
-        nr3 nr3Var = launchActivity.y0;
-        nr3Var.setScaleX(1.0f);
-        nr3Var.setScaleY(1.0f);
+    }
+
+    @Override
+    public final hk0 e() {
+        return this.a;
+    }
+
+    @Override
+    public final void g(wr5 wr5Var) {
+        StringBuilder sb = this.b.b;
+        if (sb.length() > 0) {
+            wr5Var.a(sb.toString(), this.a);
+        }
+    }
+
+    @Override
+    public final al2 h(zp3 zp3Var) {
+        if (!zp3Var.h) {
+            return al2.a(zp3Var.b);
+        }
+        return null;
     }
 }

@@ -1,75 +1,62 @@
 package defpackage;
+public final class jfb extends lfb {
+    public final byte g;
+    public final Object h;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class jfb implements Comparable, Parcelable {
-    public static final Parcelable.Creator<jfb> CREATOR = new qy6((byte) 20);
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final int b;
-    public final int c;
-
-    static {
-        String str = xec.a;
-        d = "0";
-        e = "1";
-        f = "2";
-    }
-
-    public jfb(Parcel parcel) {
-        this.a = parcel.readInt();
-        this.b = parcel.readInt();
-        this.c = parcel.readInt();
+    public jfb(Object obj, byte b) {
+        this.g = b;
+        this.h = obj;
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        jfb jfbVar = (jfb) obj;
-        int i = this.a - jfbVar.a;
-        if (i == 0 && (i = this.b - jfbVar.b) == 0) {
-            return this.c - jfbVar.c;
+    public final void e() {
+        byte b = this.g;
+        Object obj = this.h;
+        switch (b) {
+            case 0:
+                wt8 wt8Var = (wt8) obj;
+                wt8Var.R = false;
+                wt8Var.invalidate();
+                return;
+            case 1:
+                t98 w = ((jgb) obj).w();
+                if (w != null) {
+                    w.c0(true);
+                    return;
+                }
+                return;
+            default:
+                de0 de0Var = (de0) obj;
+                de0Var.post(new qbb(de0Var, (byte) 8));
+                return;
         }
-        return i;
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void f(boolean z) {
+        byte b = this.g;
+        Object obj = this.h;
+        switch (b) {
+            case 0:
+                wt8 wt8Var = (wt8) obj;
+                wt8Var.R = true;
+                wt8Var.invalidate();
+                return;
+            case 1:
+                t98 w = ((jgb) obj).w();
+                if (w != null) {
+                    w.c0(false);
+                }
+                z88 z88Var = this.f;
+                if (z88Var != null) {
+                    z88Var.setTranslationX(0.0f);
+                    this.f.setTranslationY(0.0f);
+                    return;
+                }
+                return;
+            default:
+                ((de0) obj).setVisibility(0);
+                return;
         }
-        if (obj != null && jfb.class == obj.getClass()) {
-            jfb jfbVar = (jfb) obj;
-            if (this.a == jfbVar.a && this.b == jfbVar.b && this.c == jfbVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (((this.a * 31) + this.b) * 31) + this.c;
-    }
-
-    public final String toString() {
-        return this.a + "." + this.b + "." + this.c;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
-        parcel.writeInt(this.b);
-        parcel.writeInt(this.c);
-    }
-
-    public jfb(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
     }
 }

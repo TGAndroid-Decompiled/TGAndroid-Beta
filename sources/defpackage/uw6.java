@@ -1,12 +1,21 @@
 package defpackage;
 
-import android.widget.TextView;
-public final class uw6 extends sw6 {
-    public final int A;
-    public final yw6 B;
-    public final TextView z;
+import java.util.Comparator;
+public final class uw6 implements Comparator {
+    public static final uw6 b = new uw6((byte) 0);
+    public static final uw6 c = new uw6((byte) 1);
+    public static final uw6 d = new uw6((byte) 2);
+    public static final uw6 e = new uw6((byte) 3);
+    public static final uw6 f = new uw6((byte) 12);
+    public static final uw6 h = new uw6((byte) 13);
+    public final byte a;
 
-    public uw6(defpackage.yw6 r4, android.view.View r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uw6.<init>(yw6, android.view.View):void");
+    public uw6(byte b2) {
+        this.a = b2;
+    }
+
+    @Override
+    public final int compare(java.lang.Object r6, java.lang.Object r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uw6.compare(java.lang.Object, java.lang.Object):int");
     }
 }

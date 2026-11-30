@@ -17,14 +17,14 @@ public final class wq0 implements View.OnClickListener {
         gr0 gr0Var = this.b;
         switch (b) {
             case 0:
-                oia oiaVar = gr0Var.a0;
-                f8b f8bVar = gr0Var.a;
-                if (f8bVar == null) {
+                vja vjaVar = gr0Var.a0;
+                m9b m9bVar = gr0Var.a;
+                if (m9bVar == null) {
                     str = "";
                 } else {
-                    str = f8bVar.E;
+                    str = m9bVar.E;
                 }
-                oiaVar.a(str);
+                vjaVar.a(str);
                 return;
             default:
                 gr0Var.a0.b(gr0Var.a.E);

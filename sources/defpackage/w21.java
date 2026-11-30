@@ -11,7 +11,7 @@ public class w21 {
     public int a;
     public int b;
     public j11 c;
-    public hsa d;
+    public pta d;
     public final a21 e;
     public final m11 f;
     public final e g;
@@ -68,7 +68,7 @@ public class w21 {
             }
         }
         if (w21Var != null) {
-            w21Var.c(0L, ce7.e1().getBoolean("view_animations", true));
+            w21Var.c(0L, ef7.e1().getBoolean("view_animations", true));
         }
     }
 
@@ -91,10 +91,10 @@ public class w21 {
             return new w21();
         }
         if (eVar instanceof cv1) {
-            rl4 rl4Var = a21.IN_OUT_OFFSET_Y;
+            wl4 wl4Var = a21.IN_OUT_OFFSET_Y;
             a21Var.e(-2, 1);
-        } else if (eVar instanceof dk3) {
-            rl4 rl4Var2 = a21.IN_OUT_OFFSET_Y;
+        } else if (eVar instanceof gk3) {
+            wl4 wl4Var2 = a21.IN_OUT_OFFSET_Y;
             a21Var.e(-1, 0);
         }
         return new w21(eVar, eVar.getBulletinLayoutContainer(), a21Var, i);
@@ -107,7 +107,7 @@ public class w21 {
     }
 
     public final void b() {
-        c(0L, ce7.e1().getBoolean("view_animations", true));
+        c(0L, ef7.e1().getBoolean("view_animations", true));
     }
 
     public final void c(long j, boolean z) {
@@ -117,7 +117,7 @@ public class w21 {
             if (x == this) {
                 x = null;
             }
-            WeakHashMap weakHashMap = zjc.a;
+            WeakHashMap weakHashMap = hlc.a;
             if (a21Var.isLaidOut() || this.u) {
                 a21Var.removeCallbacks(this.i);
                 if (z) {
@@ -133,7 +133,7 @@ public class w21 {
                     }
                     z11 z11Var = this.r;
                     Objects.requireNonNull(a21Var);
-                    z11Var.q(a21Var, new k11(a21Var, (byte) 0), new l11(this, (byte) 0), new gw(this, (byte) 2));
+                    z11Var.p(a21Var, new k11(a21Var, (byte) 0), new l11(this, (byte) 0), new gw(this, (byte) 2));
                     return;
                 }
             }
@@ -146,7 +146,7 @@ public class w21 {
             a21Var.onExitTransitionEnd();
             a21Var.onHide();
             if (this.h != null) {
-                gl.d3(new l11(this, (byte) 1));
+                hl.d3(new l11(this, (byte) 1));
             }
             a21Var.onDetach();
             Runnable runnable = this.w;
@@ -192,7 +192,7 @@ public class w21 {
             a21Var.setTop(z);
             CharSequence accessibilityText = a21Var.getAccessibilityText();
             if (accessibilityText != null) {
-                gl.h2(accessibilityText);
+                hl.h2(accessibilityText);
             }
             ViewParent parent = a21Var.getParent();
             m11 m11Var = this.f;
@@ -218,18 +218,18 @@ public class w21 {
                             }
                             int i10 = w21Var2.p;
                             if (i10 != i9) {
-                                hsa hsaVar = w21Var2.d;
-                                if (hsaVar != null && hsaVar.f) {
-                                    hsaVar.m.i = i9;
+                                pta ptaVar = w21Var2.d;
+                                if (ptaVar != null && ptaVar.f) {
+                                    ptaVar.m.i = i9;
                                 } else {
-                                    hsa hsaVar2 = new hsa(new tl4(i10));
-                                    isa isaVar = new isa();
-                                    isaVar.i = i9;
-                                    isaVar.b(900.0f);
-                                    isaVar.a(1.0f);
-                                    hsaVar2.m = isaVar;
-                                    w21Var2.d = hsaVar2;
-                                    hsaVar2.b(new h10(w21Var2, (byte) 1));
+                                    pta ptaVar2 = new pta(new yl4(i10));
+                                    qta qtaVar = new qta();
+                                    qtaVar.i = i9;
+                                    qtaVar.b(900.0f);
+                                    qtaVar.a(1.0f);
+                                    ptaVar2.m = qtaVar;
+                                    w21Var2.d = ptaVar2;
+                                    ptaVar2.b(new h10(w21Var2, (byte) 1));
                                     w21Var2.d.a(new iw0(w21Var2, (byte) 1));
                                 }
                                 w21Var2.d.h();
@@ -241,12 +241,12 @@ public class w21 {
                 frameLayout.addOnLayoutChangeListener(r2);
                 a21Var.addOnLayoutChangeListener(new n11(this, z));
                 if (!this.u) {
-                    a21Var.addOnAttachStateChangeListener(new wc(this, (byte) 4));
+                    a21Var.addOnAttachStateChangeListener(new xc(this, (byte) 4));
                 }
                 frameLayout.addView(m11Var);
                 return;
             }
-            wtb.i("Layout has incorrect parent");
+            llb.g("Layout has incorrect parent");
         }
     }
 

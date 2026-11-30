@@ -1,17 +1,30 @@
 package defpackage;
-public final class oo7 extends j79 {
-    public static final oo7 c;
 
-    static {
-        ?? exc = new Exception();
-        c = exc;
-        exc.setStackTrace(j79.b);
+import java.util.ArrayList;
+public final class oo7 implements Runnable {
+    public final byte a;
+    public final ep7 b;
+    public final int c;
+    public final a77 d;
+    public final ArrayList e;
+
+    public oo7(ep7 ep7Var, int i, a77 a77Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = ep7Var;
+        this.c = i;
+        this.d = a77Var;
+        this.e = arrayList;
     }
 
-    public static oo7 a() {
-        if (j79.a) {
-            return new Exception();
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                this.b.r0(this.c, this.d, this.e);
+                return;
+            default:
+                this.b.r0(this.c, this.d, this.e);
+                return;
         }
-        return c;
     }
 }

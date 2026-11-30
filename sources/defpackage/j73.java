@@ -1,97 +1,115 @@
 package defpackage;
 
-import android.net.Uri;
-import android.util.Base64;
-import java.net.URLDecoder;
-import java.nio.charset.StandardCharsets;
-public final class j73 extends sf0 {
-    public w73 a;
-    public byte[] b;
-    public int c;
-    public int d;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.os.Build;
+import java.io.File;
+import java.util.LinkedHashSet;
+public final class j73 extends vjb implements ws4 {
+    public final byte a;
+    public boolean b;
+    public final Object c;
 
-    @Override
-    public final void close() {
-        if (this.b != null) {
-            this.b = null;
-            transferEnded();
-        }
-        this.a = null;
+    public j73(Object obj, kx2 kx2Var, byte b) {
+        super(1, kx2Var);
+        this.a = b;
+        this.c = obj;
     }
 
     @Override
-    public final Uri getUri() {
-        w73 w73Var = this.a;
-        if (w73Var != null) {
-            return w73Var.a;
+    public final kx2 create(kx2 kx2Var) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                return new j73((hna) obj, kx2Var, (byte) 0);
+            default:
+                return new j73((w83) obj, kx2Var, (byte) 1);
         }
-        return null;
     }
 
     @Override
-    public final long open(w73 w73Var) {
-        byte[] decode;
-        transferInitializing(w73Var);
-        this.a = w73Var;
-        Uri uri = w73Var.a;
-        long j = w73Var.f;
-        Uri normalizeScheme = uri.normalizeScheme();
-        String scheme = normalizeScheme.getScheme();
-        yye.h("data".equals(scheme), "Unsupported scheme: %s", scheme);
-        String schemeSpecificPart = normalizeScheme.getSchemeSpecificPart();
-        String str = xec.a;
-        String[] split = schemeSpecificPart.split(",", -1);
-        if (split.length == 2) {
-            String str2 = split[1];
-            if (split[0].contains(";base64")) {
-                try {
-                    decode = Base64.decode(str2, 0);
-                    this.b = decode;
-                } catch (IllegalArgumentException e) {
-                    throw new e08(b00.i("Error while parsing Base64 encoded string: ", str2), e, true, 0);
-                }
-            } else {
-                decode = URLDecoder.decode(str2, StandardCharsets.US_ASCII.name()).getBytes(StandardCharsets.UTF_8);
-                this.b = decode;
-            }
-            long j2 = w73Var.e;
-            if (j2 <= decode.length) {
-                int i = (int) j2;
-                this.c = i;
-                int length = decode.length - i;
-                this.d = length;
-                int i2 = (j > (-1L) ? 1 : (j == (-1L) ? 0 : -1));
-                if (i2 != 0) {
-                    this.d = (int) Math.min(length, j);
-                }
-                transferStarted(w73Var);
-                if (i2 != 0) {
-                    return j;
-                }
-                return this.d;
-            }
-            this.b = null;
-            throw new t73(2008);
+    public final Object invoke(Object obj) {
+        byte b = this.a;
+        edc edcVar = edc.a;
+        kx2 kx2Var = (kx2) obj;
+        switch (b) {
+            case 0:
+                return ((j73) create(kx2Var)).invokeSuspend(edcVar);
+            default:
+                return ((j73) create(kx2Var)).invokeSuspend(edcVar);
         }
-        throw new e08("Unexpected URI format: " + normalizeScheme, null, true, 0);
     }
 
     @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.c;
+        gy2 gy2Var = gy2.a;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                edc edcVar = edc.a;
+                if (z) {
+                    if (z) {
+                        e2f.b(obj);
+                        return edcVar;
+                    }
+                    llb.g("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                e2f.b(obj);
+                hna hnaVar = (hna) obj2;
+                this.b = true;
+                SharedPreferences.Editor edit = ((SharedPreferences) hnaVar.e.getValue()).edit();
+                LinkedHashSet<String> linkedHashSet = hnaVar.f;
+                if (linkedHashSet == null) {
+                    edit.clear();
+                } else {
+                    for (String str : linkedHashSet) {
+                        edit.remove(str);
+                    }
+                }
+                if (edit.commit()) {
+                    if (((SharedPreferences) hnaVar.e.getValue()).getAll().isEmpty()) {
+                        Context context = hnaVar.c;
+                        String str2 = hnaVar.d;
+                        if (Build.VERSION.SDK_INT >= 24) {
+                            fna.a(context, str2);
+                        } else {
+                            File file = new File(new File(context.getApplicationInfo().dataDir, "shared_prefs"), str2.concat(".xml"));
+                            File file2 = new File(file.getPath() + ".bak");
+                            file.delete();
+                            file2.delete();
+                        }
+                    }
+                    if (linkedHashSet != null) {
+                        linkedHashSet.clear();
+                    }
+                    if (edcVar == gy2Var) {
+                        return gy2Var;
+                    }
+                    return edcVar;
+                }
+                js3.e("Unable to delete migrated keys from SharedPreferences.");
+                return null;
+            default:
+                boolean z2 = this.b;
+                if (z2) {
+                    if (z2) {
+                        e2f.b(obj);
+                        return obj;
+                    }
+                    llb.g("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                e2f.b(obj);
+                this.b = true;
+                Object invoke = ((w83) obj2).invoke(this);
+                if (invoke == gy2Var) {
+                    return gy2Var;
+                }
+                return invoke;
         }
-        int i3 = this.d;
-        if (i3 == 0) {
-            return -1;
-        }
-        int min = Math.min(i2, i3);
-        byte[] bArr2 = this.b;
-        String str = xec.a;
-        System.arraycopy(bArr2, this.c, bArr, i, min);
-        this.c += min;
-        this.d -= min;
-        bytesTransferred(min);
-        return min;
     }
 }

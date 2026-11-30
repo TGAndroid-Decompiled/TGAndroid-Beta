@@ -1,3 +1,3 @@
 package defpackage;
-public class w40 extends hgb {
+public class w40 extends ohb {
 }

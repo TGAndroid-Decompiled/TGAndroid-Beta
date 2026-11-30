@@ -1,44 +1,32 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import java.util.ArrayList;
 import org.telegram.ui.ContactsActivity;
-public final class su2 extends da9 {
-    public boolean a;
-    public boolean b;
-    public final ContactsActivity c;
+public final class su2 extends cz9 {
+    public final ContactsActivity L;
 
-    public su2(ContactsActivity contactsActivity) {
-        this.c = contactsActivity;
+    public su2(ContactsActivity contactsActivity, Context context, ik6 ik6Var, boolean z, boolean z2, boolean z3) {
+        this.L = contactsActivity;
+        this.d = new ArrayList();
+        this.e = new ArrayList();
+        this.I = new ArrayList();
+        this.c = context;
+        this.h = ik6Var;
+        this.r = z;
+        this.s = z2;
+        this.y = 0L;
+        this.w = z3;
+        this.x = true;
+        jz9 jz9Var = new jz9(true);
+        this.f = jz9Var;
+        jz9Var.a = new az9(this);
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i == 1) {
-            ContactsActivity contactsActivity = this.c;
-            if (contactsActivity.E && contactsActivity.y) {
-                gl.u1(contactsActivity.getParentActivity().getCurrentFocus());
-            }
-            this.b = true;
-            return;
-        }
-        this.b = false;
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        boolean z;
-        ContactsActivity contactsActivity = this.c;
-        if (contactsActivity.s != null && !contactsActivity.E) {
-            if (i2 > 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (i2 != 0 && this.a && (z || this.b)) {
-                contactsActivity.w = !z;
-                contactsActivity.d0();
-            }
-            this.a = true;
+    public final void F() {
+        if (!this.E && !this.f.e() && b() == 0) {
+            this.L.c.e(false, true);
         }
     }
 }

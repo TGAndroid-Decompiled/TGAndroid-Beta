@@ -1,10 +1,70 @@
 package defpackage;
-public interface mn6 {
-    void c(qh8 qh8Var);
 
-    qh8 f();
+import android.os.IBinder;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.maps.model.LatLng;
+public final class mn6 extends c4 {
+    public static final Parcelable.Creator<mn6> CREATOR = new xqe((byte) 0);
+    public float E;
+    public LatLng a;
+    public String b;
+    public String c;
+    public rq9 d;
+    public float e;
+    public float f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public float s;
+    public float w;
+    public float x;
+    public float y;
 
-    long g();
-
-    boolean h();
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        IBinder asBinder;
+        int r = u2f.r(parcel, 20293);
+        u2f.k(parcel, 2, this.a, i);
+        u2f.l(parcel, 3, this.b);
+        u2f.l(parcel, 4, this.c);
+        rq9 rq9Var = this.d;
+        if (rq9Var == null) {
+            asBinder = null;
+        } else {
+            asBinder = ((dn5) rq9Var.b).asBinder();
+        }
+        u2f.f(parcel, 5, asBinder);
+        float f = this.e;
+        u2f.q(parcel, 6, 4);
+        parcel.writeFloat(f);
+        float f2 = this.f;
+        u2f.q(parcel, 7, 4);
+        parcel.writeFloat(f2);
+        boolean z = this.h;
+        u2f.q(parcel, 8, 4);
+        parcel.writeInt(z ? 1 : 0);
+        boolean z2 = this.n;
+        u2f.q(parcel, 9, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        boolean z3 = this.r;
+        u2f.q(parcel, 10, 4);
+        parcel.writeInt(z3 ? 1 : 0);
+        float f3 = this.s;
+        u2f.q(parcel, 11, 4);
+        parcel.writeFloat(f3);
+        float f4 = this.w;
+        u2f.q(parcel, 12, 4);
+        parcel.writeFloat(f4);
+        float f5 = this.x;
+        u2f.q(parcel, 13, 4);
+        parcel.writeFloat(f5);
+        float f6 = this.y;
+        u2f.q(parcel, 14, 4);
+        parcel.writeFloat(f6);
+        float f7 = this.E;
+        u2f.q(parcel, 15, 4);
+        parcel.writeFloat(f7);
+        u2f.s(parcel, r);
+    }
 }

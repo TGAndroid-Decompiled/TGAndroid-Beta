@@ -1,10 +1,17 @@
 package defpackage;
-public final class k64 {
-    public final byte[] a;
-    public final String b;
 
-    public k64(String str, byte[] bArr) {
-        this.a = bArr;
-        this.b = str;
+import android.system.Os;
+import java.io.FileDescriptor;
+public abstract class k64 {
+    public static void a(FileDescriptor fileDescriptor) {
+        Os.close(fileDescriptor);
+    }
+
+    public static FileDescriptor b(FileDescriptor fileDescriptor) {
+        return Os.dup(fileDescriptor);
+    }
+
+    public static long c(FileDescriptor fileDescriptor, long j, int i) {
+        return Os.lseek(fileDescriptor, j, i);
     }
 }

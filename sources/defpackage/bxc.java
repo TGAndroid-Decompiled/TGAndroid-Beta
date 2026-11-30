@@ -1,134 +1,44 @@
 package defpackage;
-
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.os.SystemClock;
-import java.util.ArrayList;
-import java.util.Random;
 public final class bxc {
-    public static final int[] f = {-16106272, -16754689, -14779393, -13326081, -10235137, -6559233};
-    public final ArrayList a = new ArrayList();
-    public final Random b = new Random();
-    public final Paint c = new Paint(1);
-    private final Path d;
-    public long e;
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
 
-    public bxc() {
-        Path path = new Path();
-        this.d = path;
-        path.moveTo(0.0f, -1.0f);
-        path.quadTo(0.12f, -0.12f, 1.0f, 0.0f);
-        path.quadTo(0.12f, 0.12f, 0.0f, 1.0f);
-        path.quadTo(-0.12f, 0.12f, -1.0f, 0.0f);
-        path.quadTo(-0.12f, -0.12f, 0.0f, -1.0f);
-        path.close();
+    public bxc(float f, float f2, float f3) {
+        this.b = f;
+        this.a = f;
+        this.d = f2;
+        this.e = f3;
     }
 
-    public final axc a(float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
-        ArrayList arrayList = this.a;
-        if (arrayList.isEmpty()) {
-            this.e = SystemClock.uptimeMillis();
+    public final void a(float f) {
+        this.b = f;
+        this.a = f;
+        this.c = 0.0f;
+    }
+
+    public final boolean b(float f) {
+        boolean z;
+        float sqrt = this.e * 2.0f * ((float) Math.sqrt(this.d));
+        while (f > 0.0f) {
+            float min = Math.min(f, 0.0020833334f);
+            float f2 = this.c;
+            float f3 = this.a;
+            float f4 = ((((f3 - this.b) * (-this.d)) - (sqrt * f2)) * min) + f2;
+            this.c = f4;
+            this.a = (f4 * min) + f3;
+            f -= min;
         }
-        ?? obj = new Object();
-        obj.l = 1.0f;
-        obj.a = f2;
-        obj.b = f3;
-        double d = f4;
-        obj.c = ((float) Math.cos(d)) * f5;
-        obj.d = ((float) Math.sin(d)) * f5;
-        obj.e = f6;
-        obj.f = f7;
-        obj.g = f8;
-        obj.k = f[this.b.nextInt(6)];
-        obj.h = e(0.0f, 90.0f);
-        obj.i = e(-180.0f, 180.0f);
-        arrayList.add(obj);
-        return obj;
-    }
-
-    public final void b(float f2, float f3) {
-        float f4 = gl.p;
-        for (int i = 0; i < 28; i++) {
-            a(f2, f3, e(0.0f, 6.2831855f), e(60.0f, 300.0f) * f4, e(2.5f, 6.0f) * f4, e(0.5f, 0.9f), 3.0f);
+        if (Math.abs(this.a - this.b) <= 0.002f && Math.abs(this.c) <= 0.02f) {
+            z = false;
+        } else {
+            z = true;
         }
-    }
-
-    public final void c(Canvas canvas) {
-        long uptimeMillis = SystemClock.uptimeMillis();
-        float min = Math.min(0.033f, ((float) (uptimeMillis - this.e)) / 1000.0f);
-        this.e = uptimeMillis;
-        ArrayList arrayList = this.a;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            axc axcVar = (axc) arrayList.get(size);
-            float f2 = axcVar.j + min;
-            axcVar.j = f2;
-            if (f2 >= 0.0f) {
-                if (f2 >= axcVar.f) {
-                    arrayList.remove(size);
-                } else {
-                    float exp = (float) Math.exp((-axcVar.g) * min);
-                    float f3 = axcVar.c * exp;
-                    axcVar.c = f3;
-                    float f4 = axcVar.d * exp;
-                    axcVar.d = f4;
-                    axcVar.a = (f3 * min) + axcVar.a;
-                    axcVar.b = (f4 * min) + axcVar.b;
-                    axcVar.h = (axcVar.i * min) + axcVar.h;
-                    float f5 = axcVar.j / axcVar.f;
-                    float max = Math.max(0.0f, Math.min(1.0f, (f5 - 0.35f) / 0.65f));
-                    float min2 = (1.0f - ((3.0f - (max * 2.0f)) * (max * max))) * Math.min(1.0f, 8.0f * f5) * axcVar.l;
-                    float B = mqb.B(f5, 0.5f, 1.0f, axcVar.e);
-                    int save = canvas.save();
-                    canvas.translate(axcVar.a, axcVar.b);
-                    canvas.rotate(axcVar.h);
-                    canvas.scale(B, B);
-                    int i = axcVar.k;
-                    Paint paint = this.c;
-                    paint.setColor(i);
-                    paint.setAlpha(Math.round(20.4f * min2));
-                    canvas.drawCircle(0.0f, 0.0f, 1.4f, paint);
-                    paint.setAlpha(Math.round(min2 * 255.0f));
-                    canvas.drawPath(this.d, paint);
-                    canvas.restoreToCount(save);
-                }
-            }
+        if (!z) {
+            a(this.b);
         }
-    }
-
-    public final boolean d() {
-        return !this.a.isEmpty();
-    }
-
-    public final float e(float f2, float f3) {
-        return me4.A(f3, f2, this.b.nextFloat(), f2);
-    }
-
-    public final void f() {
-        float f2;
-        this.a.clear();
-        float f3 = gl.p;
-        for (int i = 0; i < 48; i++) {
-            int i2 = -1;
-            while (i2 <= 1) {
-                if (i2 < 0) {
-                    f2 = 3.1415927f;
-                } else {
-                    f2 = 0.0f;
-                }
-                bxc bxcVar = this;
-                axc a = bxcVar.a(0.0f, (this.e(-3.0f, 3.0f) * f3) + 0.0f, this.e(-0.6f, 0.6f) + f2, this.e(150.0f, 310.0f) * f3, this.e(1.3f, 3.2f) * f3, this.e(0.65f, 1.05f), 1.8f);
-                a.k = -6562049;
-                a.l = bxcVar.e(0.3f, 1.0f);
-                a.j = (-i) * 0.006f;
-                i2 += 2;
-                this = bxcVar;
-            }
-        }
-    }
-
-    public final void g(float f2, float f3) {
-        float f4 = gl.p;
-        a(f2, f3, e(0.0f, 6.2831855f), e(0.0f, 28.0f) * f4, e(1.5f, 3.5f) * f4, e(0.35f, 0.6f), 2.0f);
+        return z;
     }
 }

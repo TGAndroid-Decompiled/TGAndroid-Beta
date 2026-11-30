@@ -2,20 +2,20 @@ package defpackage;
 
 import java.util.Iterator;
 import java.util.concurrent.atomic.AtomicReference;
-public final class ut2 implements saa {
+public final class ut2 implements yba {
     public final AtomicReference a;
 
-    public ut2(yaa yaaVar) {
-        this.a = new AtomicReference(yaaVar);
+    public ut2(eca ecaVar) {
+        this.a = new AtomicReference(ecaVar);
     }
 
     @Override
     public final Iterator iterator() {
-        saa saaVar = (saa) this.a.getAndSet(null);
-        if (saaVar != null) {
-            return saaVar.iterator();
+        yba ybaVar = (yba) this.a.getAndSet(null);
+        if (ybaVar != null) {
+            return ybaVar.iterator();
         }
-        wtb.i("This sequence can be consumed only once.");
+        llb.g("This sequence can be consumed only once.");
         return null;
     }
 }

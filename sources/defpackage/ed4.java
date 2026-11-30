@@ -1,116 +1,224 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
+import android.graphics.Typeface;
+import android.os.Debug;
+import android.util.Log;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
-import org.telegram.SQLite.SQLiteDatabase;
+import java.io.OutputStreamWriter;
+import java.util.ArrayList;
+import java.util.Locale;
 import org.telegram.messenger.a;
+import org.telegram.messenger.time.FastDateFormat;
+import org.telegram.messenger.video.MediaCodecVideoConvertor;
 public final class ed4 {
-    public dp3 a;
-    public final int b;
-    public SQLiteDatabase c;
-    public File d;
+    public static boolean j = false;
+    public static volatile ed4 k;
+    public static long l;
+    public OutputStreamWriter a;
+    public FastDateFormat b;
+    public FastDateFormat c;
+    public gp3 d;
     public File e;
-    public final ConcurrentHashMap f = new ConcurrentHashMap();
-    public final dd4 g = new Object();
-    public boolean h;
+    public File f;
+    public boolean g;
+    public OutputStreamWriter h;
+    public File i;
 
-    public ed4(int i) {
-        this.b = i;
-    }
-
-    public final void a() {
-        File h = a.h();
-        int i = this.b;
-        if (i != 0) {
-            File file = new File(h, me4.n(i, "account", "/"));
-            file.mkdirs();
-            h = file;
-        }
-        File file2 = new File(h, "file_to_path_backup.db");
-        try {
-            gl.E(this.d, file2);
-            yc4.b("file db backup created " + file2.getAbsolutePath());
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    public final void b(int r10, boolean r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ed4.b(int, boolean):void");
-    }
-
-    public final void c() {
-        if (!this.h) {
-            if (!zl7.a) {
-                int i = 0;
-                while (!zl7.a) {
-                    try {
-                        Thread.sleep(1000L);
-                    } catch (InterruptedException e) {
-                        e.printStackTrace();
-                    }
-                    i++;
-                    if (i > 5) {
-                        break;
-                    }
-                }
-            }
-            b(0, false);
-            this.h = true;
-        }
-    }
-
-    public final void d() {
-        if (this.a == null) {
-            synchronized (this) {
-                if (this.a == null) {
-                    dp3 dp3Var = new dp3("files_database_queue_" + this.b);
-                    this.a = dp3Var;
-                    dp3Var.setPriority(10);
+    public static void a() {
+        File[] listFiles;
+        h();
+        File P0 = hl.P0();
+        if (P0 != null && (listFiles = P0.listFiles()) != null) {
+            for (File file : listFiles) {
+                if ((j().e == null || !file.getAbsolutePath().equals(j().e.getAbsolutePath())) && (j().f == null || !file.getAbsolutePath().equals(j().f.getAbsolutePath()))) {
+                    j();
+                    file.delete();
                 }
             }
         }
     }
 
-    public final defpackage.dd4 e(java.io.File r10, defpackage.dd4 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ed4.e(java.io.File, dd4):dd4");
+    public static void b(String str) {
+        if (g11.a) {
+            h();
+            Log.d("tmessages", str);
+            if (j().a != null) {
+                j().d.c(new bv2(str, (byte) 4));
+            }
+        }
     }
 
-    public final java.lang.String f(final int r22, final int r23, final long r24, boolean r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ed4.f(int, int, long, boolean):java.lang.String");
-    }
-
-    public final void g(int i) {
-        if (i == 1) {
-            ks2.y(this.c, "CREATE INDEX IF NOT EXISTS path_in_paths ON paths(path);");
-            ks2.y(this.c, "PRAGMA user_version = 2");
-            i = 2;
-        }
-        if (i == 2) {
-            ks2.y(this.c, "CREATE TABLE paths_by_dialog_id(path TEXT PRIMARY KEY, dialog_id INTEGER);");
-            ks2.y(this.c, "PRAGMA user_version = 3");
-            i = 3;
-        }
-        if (i == 3) {
-            ks2.y(this.c, "ALTER TABLE paths_by_dialog_id ADD COLUMN message_id INTEGER default 0");
-            ks2.y(this.c, "ALTER TABLE paths_by_dialog_id ADD COLUMN message_type INTEGER default 0");
-            ks2.y(this.c, "PRAGMA user_version = 4");
-            i = 4;
-        }
-        if (i != 4 && i != 5 && i != 6) {
+    public static void c(boolean z) {
+        if (!z && System.currentTimeMillis() - l < 30000) {
             return;
         }
+        l = System.currentTimeMillis();
         try {
-            this.c.executeFast("ALTER TABLE paths ADD COLUMN flags INTEGER default 0").stepThis().dispose();
-        } catch (Throwable th) {
-            yc4.g(th, true);
+            File P0 = hl.P0();
+            Debug.dumpHprofData(new File(P0, j().b.format(System.currentTimeMillis()) + "_heap.hprof").getAbsolutePath());
+        } catch (Exception e) {
+            g(e, true);
         }
-        ks2.y(this.c, "PRAGMA user_version = 7");
     }
 
-    public final void h(Runnable runnable) {
-        d();
-        this.a.c(runnable);
+    public static void d(String str) {
+        if (g11.a) {
+            h();
+            Log.e("tmessages", str);
+            if (j().a != null) {
+                j().d.c(new bv2(str, (byte) 3));
+            }
+        }
+    }
+
+    public static void e(String str, Throwable th) {
+        if (g11.a) {
+            h();
+            Log.e("tmessages", str, th);
+            if (j().a != null) {
+                j().d.c(new hy3(str, th, (byte) 21));
+            }
+        }
+    }
+
+    public static void f(Throwable th) {
+        g(th, true);
+    }
+
+    public static void g(Throwable th, boolean z) {
+        if (g11.a) {
+            if (!(th instanceof InterruptedException) && !(th instanceof MediaCodecVideoConvertor.ConversionCanceledException) && !(th instanceof dd4) && z) {
+                Typeface typeface = hl.a;
+                a.a(th);
+            }
+            if (th.getMessage() != null && th.getMessage().contains("disk image is malformed") && !j) {
+                b("copy malformed files");
+                j = true;
+                File file = new File(a.h(), "malformed_database/");
+                file.mkdirs();
+                uh7 a0 = uh7.a0(wec.t0);
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(a0.c);
+                arrayList.add(a0.d);
+                arrayList.add(a0.e);
+                for (int i = 0; i < arrayList.size(); i++) {
+                    try {
+                        hl.E((File) arrayList.get(i), new File(file, ((File) arrayList.get(i)).getName()));
+                    } catch (IOException e) {
+                        g(e, true);
+                    }
+                }
+            }
+            h();
+            th.printStackTrace();
+            if (j().a != null) {
+                j().d.c(new cd4(th, (byte) 0));
+            } else {
+                th.printStackTrace();
+            }
+        }
+    }
+
+    public static void h() {
+        j().k();
+    }
+
+    public static void i(Throwable th, boolean z) {
+        if (!g11.a) {
+            return;
+        }
+        if (th instanceof OutOfMemoryError) {
+            j();
+            c(false);
+        }
+        if (z && !(th instanceof InterruptedException) && !(th instanceof MediaCodecVideoConvertor.ConversionCanceledException) && !(th instanceof dd4)) {
+            Typeface typeface = hl.a;
+            a.a(th);
+        }
+        h();
+        th.printStackTrace();
+        if (j().a != null) {
+            j().d.c(new cd4(th, (byte) 1));
+        } else {
+            th.printStackTrace();
+        }
+    }
+
+    public static ed4 j() {
+        ed4 ed4Var;
+        ed4 ed4Var2 = k;
+        if (ed4Var2 == null) {
+            synchronized (ed4.class) {
+                ed4 ed4Var3 = k;
+                ed4Var = ed4Var3;
+                if (ed4Var3 == null) {
+                    ?? obj = new Object();
+                    obj.a = null;
+                    obj.b = null;
+                    obj.c = null;
+                    obj.d = null;
+                    obj.e = null;
+                    obj.f = null;
+                    obj.h = null;
+                    obj.i = null;
+                    k = obj;
+                    ed4Var = obj;
+                    if (g11.a) {
+                        obj.k();
+                        ed4Var = obj;
+                    }
+                }
+            }
+            return ed4Var;
+        }
+        return ed4Var2;
+    }
+
+    public static void l(String str) {
+        if (g11.a) {
+            h();
+            Log.w("tmessages", str);
+            if (j().a != null) {
+                j().d.c(new bv2(str, (byte) 2));
+            }
+        }
+    }
+
+    public final void k() {
+        File P0;
+        if (!this.g) {
+            Locale locale = Locale.US;
+            this.b = FastDateFormat.getInstance("dd_MM_yyyy_HH_mm_ss.SSS", locale);
+            FastDateFormat fastDateFormat = FastDateFormat.getInstance("dd_MM_yyyy_HH_mm_ss", locale);
+            this.c = fastDateFormat;
+            String format = fastDateFormat.format(System.currentTimeMillis());
+            try {
+                P0 = hl.P0();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+            if (P0 == null) {
+                return;
+            }
+            this.e = new File(P0, format + ".txt");
+            this.i = new File(P0, format + "_mtproto.txt");
+            try {
+                this.d = new gp3("logQueue");
+                this.e.createNewFile();
+                OutputStreamWriter outputStreamWriter = new OutputStreamWriter(new FileOutputStream(this.e));
+                this.a = outputStreamWriter;
+                outputStreamWriter.write("-----start log " + format + "-----\n");
+                this.a.flush();
+                OutputStreamWriter outputStreamWriter2 = new OutputStreamWriter(new FileOutputStream(this.i));
+                this.h = outputStreamWriter2;
+                outputStreamWriter2.write("-----start log " + format + "-----\n");
+                this.h.flush();
+            } catch (Exception e2) {
+                e2.printStackTrace();
+            }
+            this.g = true;
+        }
     }
 }

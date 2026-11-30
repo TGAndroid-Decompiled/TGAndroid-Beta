@@ -27,7 +27,7 @@ public final class o02 extends AnimatorListenerAdapter {
                     M = 0;
                 } else {
                     s12Var.u3.setVisibility(8);
-                    M = gl.M(36.0f);
+                    M = hl.M(36.0f);
                 }
                 for (int i = 0; i < s12Var.u2.size(); i++) {
                     ((o22) s12Var.u2.valueAt(i)).setMeasureOffsetY(M);
@@ -56,7 +56,7 @@ public final class o02 extends AnimatorListenerAdapter {
                 if (this.b) {
                     s12Var.B3.setAlpha(0.0f);
                     s12Var.B3.setVisibility(0);
-                    int M = gl.M(36.0f);
+                    int M = hl.M(36.0f);
                     for (int i = 0; i < s12Var.u2.size(); i++) {
                         ((o22) s12Var.u2.valueAt(i)).setMeasureOffsetY(M);
                     }

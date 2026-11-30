@@ -1,12 +1,11 @@
 package defpackage;
+public final class tre {
+    public static final s9 a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class tre {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
-        }
-        return null;
+    static {
+        int i = srd.r;
+        Object[] objArr = bvd.F;
+        new fwd("FIDO");
+        a = new s9(Boolean.FALSE);
     }
 }

@@ -8,7 +8,7 @@ public final class pj1 extends qj1 {
 
     public final boolean equals(Object obj) {
         if (obj instanceof pj1) {
-            if (us5.a(this.a, ((pj1) obj).a)) {
+            if (xt5.a(this.a, ((pj1) obj).a)) {
                 return true;
             }
             return false;

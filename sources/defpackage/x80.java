@@ -1,5 +1,5 @@
 package defpackage;
-public final class x80 extends uz2 {
+public final class x80 extends vz2 {
     public final long a;
     public final long b;
     public final String c;
@@ -16,8 +16,8 @@ public final class x80 extends uz2 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof uz2) {
-            x80 x80Var = (x80) ((uz2) obj);
+        if (obj instanceof vz2) {
+            x80 x80Var = (x80) ((vz2) obj);
             if (this.a == x80Var.a && this.b == x80Var.b && this.c.equals(x80Var.c)) {
                 String str = x80Var.d;
                 String str2 = this.d;

@@ -41,15 +41,15 @@ public final class go1 implements View.OnClickListener {
         Serializable serializable = this.h;
         switch (b) {
             case 0:
-                this.b.u8(this.c, this.d, this.e, this.f, (String) serializable, this.n, this.r, (TL_iv.RichMessage) obj, this.s, this.w);
+                this.b.t8(this.c, this.d, this.e, this.f, (String) serializable, this.n, this.r, (TL_iv.RichMessage) obj, this.s, this.w);
                 return;
             case 1:
-                this.b.v8(this.c, this.d, this.e, this.f, (String) serializable, this.n, this.r, (CharSequence) obj, this.s, this.w);
+                this.b.u8(this.c, this.d, this.e, this.f, (String) serializable, this.n, this.r, (CharSequence) obj, this.s, this.w);
                 return;
             default:
                 boolean z = this.s;
                 fo1 fo1Var = this.w;
-                this.b.w8(this.c, this.d, (String[]) serializable, this.e, this.f, this.n, this.r, (CharSequence) obj, z, fo1Var);
+                this.b.v8(this.c, this.d, (String[]) serializable, this.e, this.f, this.n, this.r, (CharSequence) obj, z, fo1Var);
                 return;
         }
     }

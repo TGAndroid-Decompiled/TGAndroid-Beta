@@ -1,4 +1,3 @@
 package defpackage;
-public interface jy2 {
-    void l(long j);
+public final class jy2 extends Error {
 }

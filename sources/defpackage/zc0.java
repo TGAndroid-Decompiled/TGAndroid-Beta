@@ -1,5 +1,5 @@
 package defpackage;
-public final class zc0 extends jx2 {
+public final class zc0 extends lx2 {
     public Object[] a;
     public int b;
     public int c;
@@ -10,6 +10,6 @@ public final class zc0 extends jx2 {
     public final Object invokeSuspend(Object obj) {
         this.d = obj;
         this.e |= Integer.MIN_VALUE;
-        return lud.c(null, this);
+        return bxd.c(null, this);
     }
 }

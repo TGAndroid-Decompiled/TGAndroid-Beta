@@ -39,7 +39,7 @@ public final class rt2 implements Runnable {
                 return;
             default:
                 Bitmap[] bitmapArr = (Bitmap[]) serializable;
-                gfc gfcVar = (gfc) obj;
+                ngc ngcVar = (ngc) obj;
                 Bitmap createBitmap = Bitmap.createBitmap(i3, i2, Bitmap.Config.ARGB_8888);
                 Canvas canvas = new Canvas(createBitmap);
                 Path path = new Path();
@@ -57,11 +57,11 @@ public final class rt2 implements Runnable {
                         canvas.translate((-bitmapArr[i4].getWidth()) / 2.0f, (-bitmapArr[i4].getHeight()) / 2.0f);
                         canvas.drawBitmap(bitmapArr[i4], 0.0f, 0.0f, (Paint) null);
                         canvas.restore();
-                        gl.x2(bitmapArr[i4]);
+                        hl.x2(bitmapArr[i4]);
                     }
                 }
                 Utilities.stackBlurBitmap(createBitmap, 1);
-                gl.d3(new b48(gfcVar, createBitmap, (byte) 23));
+                hl.d3(new i58(ngcVar, createBitmap, (byte) 24));
                 return;
         }
     }

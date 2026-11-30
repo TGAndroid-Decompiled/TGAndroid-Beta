@@ -1,54 +1,78 @@
 package defpackage;
 
-import android.graphics.Path;
-import android.graphics.RectF;
-import java.util.ArrayList;
-public class wob extends Path {
-    public static ArrayList d;
-    public float a;
-    public final ArrayList b;
-    public int c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class wob extends FrameLayout {
+    public static Paint d;
+    public final TextView a;
+    public int b;
+    public float c;
 
-    private wob() {
-        this.a = 0.0f;
-        this.b = new ArrayList(1);
-        this.c = 0;
-    }
-
-    @Override
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        RectF rectF;
-        ArrayList arrayList = d;
-        if (arrayList != null && arrayList.size() > 0) {
-            rectF = (RectF) d.remove(0);
+    public wob(Context context) {
+        super(context);
+        int i;
+        int i2;
+        this.c = 1.0f;
+        if (d == null) {
+            d = new Paint(1);
+        }
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextColor(-14606047);
+        textView.setTextSize(1, 16.0f);
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        if (xd6.a0) {
+            i = 5;
         } else {
-            rectF = new RectF();
+            i = 3;
         }
-        rectF.set(f, f2, f3, f4);
-        this.b.add(rectF);
-        this.c++;
-        super.addRect(f, f2, f3, f4, direction);
-        if (f4 > this.a) {
-            this.a = f4;
+        textView.setGravity(i | 16);
+        textView.setPadding(0, 0, 0, hl.M(3.0f));
+        boolean z = xd6.a0;
+        int i3 = (z ? 5 : 3) | 48;
+        if (z) {
+            i2 = 21;
+        } else {
+            i2 = 57;
+        }
+        addView(textView, rwe.d(-1, -1.0f, i3, i2, 0.0f, z ? 57 : 21, 0.0f));
+    }
+
+    @Override
+    public float getAlpha() {
+        return this.c;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int measuredWidth;
+        int i = this.b;
+        if (i != 0) {
+            d.setColor(i);
+            d.setAlpha((int) (this.c * 255.0f));
+            if (!xd6.a0) {
+                measuredWidth = hl.M(28.0f);
+            } else {
+                measuredWidth = getMeasuredWidth() - hl.M(28.0f);
+            }
+            canvas.drawCircle(measuredWidth, getMeasuredHeight() / 2, hl.M(10.0f), d);
         }
     }
 
     @Override
-    public final void reset() {
-        super.reset();
-        ArrayList arrayList = d;
-        ArrayList arrayList2 = this.b;
-        if (arrayList == null) {
-            arrayList = new ArrayList(arrayList2.size());
-            d = arrayList;
-        }
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        this.c = 0;
-        this.a = 0.0f;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(50.0f), 1073741824));
     }
 
-    public wob(int i) {
-        this();
+    @Override
+    public void setAlpha(float f) {
+        this.c = f;
+        invalidate();
     }
 }

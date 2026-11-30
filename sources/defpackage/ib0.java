@@ -23,11 +23,11 @@ public final class ib0 implements ValueAnimator.AnimatorUpdateListener {
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         ob0 ob0Var = this.d;
         ob0Var.O = floatValue;
-        float S1 = gl.S1(this.a, this.b, floatValue);
+        float S1 = hl.S1(this.a, this.b, floatValue);
         aVar = ((e) ob0Var).actionBar;
         aVar.getTitleTextView().setAlpha(ob0Var.O);
         if (ob0Var.G && !this.c) {
-            ob0Var.l0(false, 1.0f - ob0Var.O);
+            ob0Var.m0(false, 1.0f - ob0Var.O);
         }
         ob0Var.r.setTranslationY(S1);
         ob0Var.y.setTranslationY(S1);

@@ -1,40 +1,60 @@
 package defpackage;
-public final class r4c {
-    public static final r4c d = new r4c(new xz1());
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final boolean b;
-    public final boolean c;
 
-    static {
-        String str = xec.a;
-        e = "1";
-        f = "2";
-        g = "3";
+import android.view.View;
+import java.io.Serializable;
+import org.telegram.tgnet.TLRPC;
+public final class r4c implements d94, lgc, mgc {
+    public final j5c a;
+
+    public r4c(j5c j5cVar) {
+        this.a = j5cVar;
     }
 
-    public r4c(xz1 xz1Var) {
-        this.a = xz1Var.a;
-        this.b = xz1Var.b;
-        this.c = xz1Var.c;
+    @Override
+    public final void B(int i, float f, float f2, e94 e94Var) {
+        this.a.e();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && r4c.class == obj.getClass()) {
-            r4c r4cVar = (r4c) obj;
-            if (this.a == r4cVar.a && this.b == r4cVar.b && this.c == r4cVar.c) {
-                return true;
+    @Override
+    public final Boolean e(acc accVar, View view, Integer num, Float f, Float f2) {
+        j5c j5cVar = this.a;
+        boolean z = false;
+        if (!j5cVar.K.k3 && !j5cVar.y.k3) {
+            Object obj = accVar.H;
+            if (obj instanceof TLRPC.TL_forumTopic) {
+                z = j5cVar.l((TLRPC.TL_forumTopic) obj, view, false);
             }
         }
-        return false;
+        return Boolean.valueOf(z);
     }
 
-    public final int hashCode() {
-        return ((((this.a + 31) * 31) + (this.b ? 1 : 0)) * 31) + (this.c ? 1 : 0);
+    @Override
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        acc accVar = (acc) obj;
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        j5c j5cVar = this.a;
+        if (j5cVar.n) {
+            ggc ggcVar = j5cVar.j0;
+            if (ggcVar != null) {
+                ggcVar.a(Long.valueOf(accVar.C), Boolean.FALSE);
+            }
+        } else if (accVar.C == -2) {
+            Runnable runnable = j5cVar.i0;
+            if (runnable != null) {
+                runnable.run();
+            }
+        } else {
+            ggc ggcVar2 = j5cVar.h0;
+            if (ggcVar2 != null) {
+                ggcVar2.a(Integer.valueOf(accVar.d), Boolean.FALSE);
+            }
+        }
+    }
+
+    @Override
+    public final void X(float f, int i) {
     }
 }

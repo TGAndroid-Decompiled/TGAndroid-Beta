@@ -1,3 +1,4 @@
 package defpackage;
-public final class pkb extends f86 {
+public interface pkb {
+    Object n();
 }

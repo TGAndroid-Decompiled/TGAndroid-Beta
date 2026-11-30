@@ -1,203 +1,32 @@
 package defpackage;
 
-import android.app.Activity;
-import android.text.SpannableString;
-import android.view.KeyEvent;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class sj8 implements y14 {
-    public final yj8 a;
+import android.media.metrics.LogSessionId;
+import android.os.Build;
+public final class sj8 {
+    public static final sj8 c;
+    public final String a;
+    public final rj8 b;
 
-    public sj8(yj8 yj8Var) {
-        this.a = yj8Var;
+    static {
+        new sj8("");
+        c = new sj8("preload");
     }
 
-    @Override
-    public final boolean A() {
-        return false;
-    }
-
-    @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final boolean c() {
-        return false;
-    }
-
-    @Override
-    public final int f() {
-        return 0;
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
-    }
-
-    @Override
-    public final void j(int i) {
-        boolean z;
-        if (i != 0) {
-            z = true;
+    public sj8(String str) {
+        rj8 rj8Var;
+        this.a = str;
+        if (Build.VERSION.SDK_INT >= 31) {
+            rj8Var = new rj8();
         } else {
-            z = false;
+            rj8Var = null;
         }
-        yj8 yj8Var = this.a;
-        yj8Var.C0 = z;
-        yj8Var.e.requestLayout();
+        this.b = rj8Var;
     }
 
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final boolean l() {
-        EditTextBoldCursor editField = this.a.c0.getEditField();
-        if (editField == null) {
-            return false;
-        }
-        editField.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override
-    public final void m(String str) {
-        EditTextBoldCursor editField = this.a.c0.getEditField();
-        if (editField == null) {
-            return;
-        }
-        int selectionEnd = editField.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            CharSequence m = yv3.m(str, editField.getPaint().getFontMetricsInt(), false, null, 0);
-            editField.setText(editField.getText().insert(selectionEnd, m));
-            int length = selectionEnd + m.length();
-            editField.setSelection(length, length);
-        } catch (Exception e) {
-            yc4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void n() {
-        kqb kqbVar;
-        yj8 yj8Var = this.a;
-        Activity parentActivity = yj8Var.getParentActivity();
-        kqbVar = ((e) yj8Var).resourceProvider;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, kqbVar, parentActivity);
-        String M0 = sc6.M0(2131752025, null);
-        hd hdVar = alertDialog$Builder.a;
-        hdVar.S = M0;
-        hdVar.U = sc6.M0(2131752026, null);
-        alertDialog$Builder.j(sc6.M0(2131752056, null), new t08(this, (byte) 11));
-        alertDialog$Builder.g(sc6.M0(2131752562, null), null);
-        alertDialog$Builder.o();
-    }
-
-    @Override
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        gm gmVar;
-        yj8 yj8Var = this.a;
-        EditTextBoldCursor editField = yj8Var.c0.getEditField();
-        if (editField == null) {
-            return;
-        }
-        int selectionEnd = editField.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            SpannableString spannableString = new SpannableString(str);
-            if (document != null) {
-                gmVar = new gm(document, editField.getPaint().getFontMetricsInt());
-            } else {
-                gmVar = new gm(j, editField.getPaint().getFontMetricsInt());
-            }
-            gmVar.cacheType = yj8Var.S.c;
-            spannableString.setSpan(gmVar, 0, spannableString.length(), 33);
-            editField.setText(editField.getText().insert(selectionEnd, spannableString));
-            int length = selectionEnd + spannableString.length();
-            editField.setSelection(length, length);
-        } catch (Exception e) {
-            yc4.g(e, true);
-        }
-    }
-
-    @Override
-    public final boolean z() {
-        return this.a.C0;
-    }
-
-    @Override
-    public final void p() {
-    }
-
-    @Override
-    public final void t() {
-    }
-
-    @Override
-    public final void v() {
-    }
-
-    @Override
-    public final void g(t8c t8cVar) {
-    }
-
-    @Override
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void r(int i) {
-    }
-
-    @Override
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override
-    public final void y(long j) {
-    }
-
-    @Override
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override
-    public final void x(View view, TLRPC.Document document, String str, Object obj, u57 u57Var, boolean z, int i) {
+    public final synchronized LogSessionId a() {
+        rj8 rj8Var;
+        rj8Var = this.b;
+        rj8Var.getClass();
+        return rj8Var.a;
     }
 }

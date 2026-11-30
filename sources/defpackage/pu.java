@@ -18,12 +18,12 @@ public final class pu extends View {
     public final void onDraw(Canvas canvas) {
         int measuredWidth = getMeasuredWidth() / 3;
         RectF rectF = this.a;
-        rectF.set(measuredWidth, gl.M(8.0f), measuredWidth << 1, gl.M(10.0f));
-        canvas.drawRoundRect(rectF, gl.M(1.0f), gl.M(1.0f), o.t1);
+        rectF.set(measuredWidth, hl.M(8.0f), measuredWidth << 1, hl.M(10.0f));
+        canvas.drawRoundRect(rectF, hl.M(1.0f), hl.M(1.0f), o.t1);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(18.0f));
+        setMeasuredDimension(View.MeasureSpec.getSize(i), hl.M(18.0f));
     }
 }

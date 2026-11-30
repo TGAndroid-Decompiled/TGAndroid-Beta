@@ -17,20 +17,20 @@ public final class u20 {
     public final HashSet e = new HashSet();
     public int f = 1;
 
-    public u20(Context context, File file, xo6 xo6Var) {
+    public u20(Context context, File file, aq6 aq6Var) {
         c30 c30Var = new c30(context, (byte) 0);
         c30Var.c = file;
-        e30 e30Var = (e30) mkd.c.a();
+        e30 e30Var = (e30) gmd.c.a();
         if (e30Var != null) {
             c30Var.d = e30Var;
             c30Var.a = false;
-            c30Var.e = new uy6(this, xo6Var, (byte) 5);
-            c30Var.f = new th2(this, xo6Var, false, (byte) 6);
-            c30Var.g = new pmf((byte) 13);
+            c30Var.e = new vz6(this, aq6Var, (byte) 5);
+            c30Var.f = new uh2(this, aq6Var, false, (byte) 6);
+            c30Var.g = new hof((byte) 13);
             this.b = new h30(c30Var);
             return;
         }
-        kr5.i("Noise suppression mode is required");
+        wd6.i("Noise suppression mode is required");
         throw null;
     }
 

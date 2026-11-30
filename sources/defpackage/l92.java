@@ -1,40 +1,55 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class l92 extends ClickableSpan {
-    public final byte a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+public final class l92 extends pob {
+    public final byte a0 = 0;
 
-    public l92(byte b) {
-        this.a = b;
+    public l92(lv8 lv8Var, Context context, trb trbVar) {
+        super(18, trbVar, context, false, false);
     }
 
     @Override
-    public final void onClick(View view) {
-        switch (this.a) {
-            case 0:
-                n01.u(view.getContext(), "https://t.me/BotFather");
-                return;
+    public final int e(int i) {
+        switch (this.a0) {
+            case 1:
+                RectF rectF = ProfileActivity.Z6;
+                return i;
             default:
-                return;
+                return i;
         }
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        switch (this.a0) {
             case 0:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
+                if (xd6.a0) {
+                    M = 0.0f;
+                } else {
+                    M = hl.M(20.0f);
+                }
+                float f = M;
+                float measuredHeight = getMeasuredHeight() - 1;
+                int measuredWidth = getMeasuredWidth();
+                if (xd6.a0) {
+                    i = hl.M(20.0f);
+                } else {
+                    i = 0;
+                }
+                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, xrb.j0);
                 return;
             default:
-                textPaint.setUnderlineText(false);
-                textPaint.setColor(-1);
+                super.onDraw(canvas);
                 return;
         }
     }
 
-    private final void a(View view) {
+    public l92(Context context) {
+        super(context);
     }
 }

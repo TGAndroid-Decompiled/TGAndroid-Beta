@@ -1,110 +1,66 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-public final class uy4 extends Drawable {
-    public final int a;
-    public final RectF b;
-    public final Path c;
-    public final Paint d;
-    public final m2b e;
-    public boolean f;
-    public lm4 g;
-    public ik3 h;
-    public boolean i;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+public final class uy4 implements d94, k05, ci0 {
+    public final qz4 a;
 
-    public uy4(int i, int i2) {
-        this.b = new RectF();
-        this.c = new Path();
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.a = i;
-        paint.setColor(i2);
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.e = new m2b(1, 25);
-        } else {
-            this.e = null;
-        }
-    }
-
-    public final void a() {
-        boolean z;
-        if (this.e != null && this.i && l96.e(131072)) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (this.f == z) {
-            return;
-        }
-        this.f = z;
-        if (z) {
-            rh2 d = rh2.d();
-            lm4 lm4Var = new lm4(this, (byte) 17);
-            this.g = lm4Var;
-            d.a(15, lm4Var);
-        } else {
-            rh2.d().g(this.g);
-        }
-        invalidateSelf();
+    public uy4(qz4 qz4Var) {
+        this.a = qz4Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        canvas.drawPath(this.c, this.d);
-        m2b m2bVar = this.e;
-        if (m2bVar != null) {
-            if (this.f || !this.i) {
-                canvas.save();
-                canvas.clipPath(this.c);
-                if (this.g == null) {
-                    m2bVar.d();
-                }
-                m2bVar.a(canvas, this.a);
-                canvas.restore();
-                if (this.g == null) {
-                    invalidateSelf();
+    public final void B(int i, float f, float f2, e94 e94Var) {
+        cpa cpaVar = this.a.u2;
+        if (cpaVar != null) {
+            cpaVar.setTitlesAlpha(f);
+        }
+    }
+
+    @Override
+    public final void c(gi0 gi0Var, List list) {
+        int i;
+        qz4 qz4Var = this.a;
+        ArrayList arrayList = qz4Var.g2;
+        Iterator it = list.iterator();
+        long j = 0;
+        while (true) {
+            i = 0;
+            if (!it.hasNext()) {
+                break;
+            }
+            ls8 ls8Var = (ls8) it.next();
+            int size = arrayList.size();
+            while (true) {
+                if (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    hy4 hy4Var = (hy4) obj;
+                    if (hy4Var.h() != null && hy4Var.h().equals(ls8Var.c)) {
+                        hy4Var.h = ls8Var;
+                        if (hy4Var.f() > j) {
+                            j = hy4Var.f();
+                        }
+                    }
                 }
             }
         }
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        float min = Math.min(rect.width(), rect.height()) / 2.0f;
-        RectF rectF = this.b;
-        rectF.set(rect);
-        this.c.rewind();
-        this.c.addRoundRect(rectF, min, min, Path.Direction.CW);
-        m2b m2bVar = this.e;
-        if (m2bVar != null) {
-            m2bVar.g(rectF);
+        int size2 = arrayList.size();
+        while (i < size2) {
+            Object obj2 = arrayList.get(i);
+            i++;
+            ((hy4) obj2).g = j;
         }
+        hl.d3(new qm4(qz4Var, (byte) 16));
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.d.setAlpha(i);
+    public final int g() {
+        return xrb.v0(xrb.b6, this.a.J0);
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.d.setColorFilter(colorFilter);
-    }
-
-    public uy4(int i) {
-        this(en2.o(i, 128), i);
+    public final void X(float f, int i) {
     }
 }

@@ -1,39 +1,60 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class g04 extends r65 {
-    public final x24 Q;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class g04 extends FrameLayout {
+    public final boolean a;
+    public final a34 b;
 
-    public g04(x24 x24Var) {
-        super(5);
-        this.Q = x24Var;
+    public g04(a34 a34Var, Context context, boolean z) {
+        super(context);
+        this.b = a34Var;
+        this.a = z;
     }
 
     @Override
-    public final int n0(int i, wh2 wh2Var, ka9 ka9Var) {
-        int n0 = super.n0(i, wh2Var, ka9Var);
-        x24 x24Var = this.Q;
-        if (n0 != 0 && x24Var.E0.getScrollState() == 1) {
-            x24Var.Y1 = false;
-            x24Var.Y();
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        a34 a34Var = this.b;
+        n04 n04Var = a34Var.C0;
+        i04 i04Var = a34Var.E0;
+        m04 m04Var = a34Var.H0;
+        if (!this.a && (view == i04Var || view == m04Var)) {
+            canvas.save();
+            float y = n04Var.getY() + n04Var.getMeasuredHeight() + 1.0f;
+            if (view == i04Var) {
+                y = Math.max(y, m04Var.getY() + m04Var.getMeasuredHeight() + 1.0f);
+            }
+            canvas.clipRect(0.0f, y - (hl.M(16.0f) * a34Var.a.e), getMeasuredWidth(), getMeasuredHeight());
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
         }
-        if (x24Var.U0 == null) {
-            q04 q04Var = new q04(x24Var, x24Var.d1, x24Var.u1.a(), x24Var.u1.f(), (byte) 0);
-            x24Var.U0 = q04Var;
-            q04Var.a();
-        }
-        x24Var.U0.b();
-        return n0;
+        return super.drawChild(canvas, view, j);
     }
 
     @Override
-    public final void u0(RecyclerView recyclerView, ka9 ka9Var, int i) {
-        try {
-            c66 c66Var = new c66(recyclerView.getContext(), 2);
-            c66Var.a = i;
-            v0(c66Var);
-        } catch (Exception e) {
-            yc4.g(e, true);
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a34 a34Var = this.b;
+        a34Var.L0 = true;
+        a34Var.Z();
+        t04 t04Var = a34Var.U0;
+        if (t04Var != null) {
+            t04Var.a();
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        a34 a34Var = this.b;
+        a34Var.L0 = false;
+        a34Var.Z();
+        t04 t04Var = a34Var.U0;
+        if (t04Var != null) {
+            t04Var.a();
         }
     }
 }

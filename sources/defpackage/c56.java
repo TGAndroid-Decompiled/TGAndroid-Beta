@@ -1,19 +1,37 @@
 package defpackage;
+public abstract class c56 {
+    public static final int[] a;
 
-import android.content.Context;
-public final class c56 extends rm8 {
-    public final o56 S;
-
-    public c56(o56 o56Var, Context context, kqb kqbVar) {
-        super(kqbVar, context, true);
-        this.S = o56Var;
-    }
-
-    @Override
-    public final void invalidate() {
-        if (this.S.a2) {
-            return;
+    static {
+        int[] iArr = new int[d56.values().length];
+        try {
+            iArr[d56.ON_CREATE.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        super.invalidate();
+        try {
+            iArr[d56.ON_STOP.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[d56.ON_START.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[d56.ON_PAUSE.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[d56.ON_RESUME.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[d56.ON_DESTROY.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            iArr[d56.ON_ANY.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        a = iArr;
     }
 }

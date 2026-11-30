@@ -1,12 +1,54 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class ad9 implements Comparable {
-    public long b = -9223372036854775807L;
-    public final ArrayList a = new ArrayList();
+import java.util.Map;
+public final class ad9 extends er5 {
+    public final transient wq5 d;
+    public final transient Object[] e;
+    public final transient boolean f;
+    public final transient int h;
+
+    public ad9(wq5 wq5Var, Object[] objArr, int i, int i2) {
+        this.d = wq5Var;
+        this.e = objArr;
+        this.f = i;
+        this.h = i2;
+    }
 
     @Override
-    public final int compareTo(Object obj) {
-        return Long.compare(this.b, ((ad9) obj).b);
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.d.get(key))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final int i(int i, Object[] objArr) {
+        return h().i(i, objArr);
+    }
+
+    @Override
+    public final boolean m() {
+        return true;
+    }
+
+    @Override
+    public final tdc iterator() {
+        return h().listIterator(0);
+    }
+
+    @Override
+    public final sq5 r() {
+        return new zc9(this);
+    }
+
+    @Override
+    public final int size() {
+        return this.h;
     }
 }

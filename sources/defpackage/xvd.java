@@ -1,17 +1,12 @@
 package defpackage;
-public final class xvd implements us7 {
-    public static final xvd a = new Object();
 
-    static {
-        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
+import java.io.IOException;
+public abstract class xvd {
+    public static void a(Appendable appendable, char c) {
+        try {
+            appendable.append(c);
+        } catch (IOException e) {
+            llb.h(e);
         }
-        throw new ClassCastException();
     }
 }

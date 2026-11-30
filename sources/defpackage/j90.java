@@ -1,5 +1,5 @@
 package defpackage;
-public final class j90 extends e03 {
+public final class j90 extends f03 {
     public final String a;
     public final String b;
 
@@ -12,8 +12,8 @@ public final class j90 extends e03 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof e03) {
-            j90 j90Var = (j90) ((e03) obj);
+        if (obj instanceof f03) {
+            j90 j90Var = (j90) ((f03) obj);
             if (this.a.equals(j90Var.a) && this.b.equals(j90Var.b)) {
                 return true;
             }

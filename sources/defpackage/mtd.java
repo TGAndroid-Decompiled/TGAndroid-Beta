@@ -1,250 +1,30 @@
 package defpackage;
+public final class mtd extends tdc {
+    public static final Object c = new Object();
+    public Object b;
 
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.NoSuchElementException;
-import java.util.Set;
-public final class mtd extends jrd {
-    public static final mtd y;
-    public final transient lpd x;
-
-    static {
-        rnd rndVar = lpd.n;
-        y = new mtd(ctd.w, qsd.b);
-    }
-
-    public mtd(lpd lpdVar, Comparator comparator) {
-        super(comparator);
-        this.x = lpdVar;
+    public mtd(Object obj) {
+        super((byte) 10);
+        this.b = obj;
     }
 
     @Override
-    public final lpd A() {
-        return this.x;
-    }
-
-    public final int F(Object obj, boolean z) {
-        obj.getClass();
-        int binarySearch = Collections.binarySearch(this.x, obj, this.s);
-        if (binarySearch >= 0) {
-            if (z) {
-                return binarySearch + 1;
-            }
-            return binarySearch;
-        }
-        return ~binarySearch;
-    }
-
-    public final int G(Object obj, boolean z) {
-        obj.getClass();
-        int binarySearch = Collections.binarySearch(this.x, obj, this.s);
-        if (binarySearch >= 0) {
-            if (z) {
-                return binarySearch;
-            }
-            return binarySearch + 1;
-        }
-        return ~binarySearch;
-    }
-
-    public final mtd H(int i, int i2) {
-        lpd lpdVar = this.x;
-        if (i == 0) {
-            if (i2 != lpdVar.size()) {
-                i = 0;
-            } else {
-                return this;
-            }
-        }
-        Comparator comparator = this.s;
-        if (i < i2) {
-            return new mtd(lpdVar.subList(i, i2), comparator);
-        }
-        return jrd.E(comparator);
-    }
-
-    @Override
-    public final Object ceiling(Object obj) {
-        int G = G(obj, true);
-        lpd lpdVar = this.x;
-        if (G == lpdVar.size()) {
-            return null;
-        }
-        return lpdVar.get(G);
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj != null) {
-            try {
-                if (Collections.binarySearch(this.x, obj, this.s) >= 0) {
-                    return true;
-                }
-            } catch (ClassCastException unused) {
-            }
+    public final boolean hasNext() {
+        if (this.b != c) {
+            return true;
         }
         return false;
     }
 
     @Override
-    public final boolean containsAll(Collection collection) {
-        if (collection instanceof psd) {
-            collection = ((psd) collection).zza();
+    public final Object next() {
+        Object obj = this.b;
+        Object obj2 = c;
+        if (obj != obj2) {
+            this.b = obj2;
+            return obj;
         }
-        Comparator comparator = this.s;
-        if (w8f.a(comparator, collection) && collection.size() > 1) {
-            rnd listIterator = this.x.listIterator(0);
-            Iterator it = collection.iterator();
-            if (listIterator.hasNext()) {
-                Object next = it.next();
-                Object next2 = listIterator.next();
-                while (true) {
-                    try {
-                        int compare = comparator.compare(next2, next);
-                        if (compare < 0) {
-                            if (!listIterator.hasNext()) {
-                                break;
-                            }
-                            next2 = listIterator.next();
-                        } else if (compare != 0) {
-                            break;
-                        } else if (!it.hasNext()) {
-                            return true;
-                        } else {
-                            next = it.next();
-                        }
-                    } catch (ClassCastException | NullPointerException unused) {
-                    }
-                }
-            }
-            return false;
-        }
-        return super.containsAll(collection);
-    }
-
-    @Override
-    public final Iterator descendingIterator() {
-        return this.x.y().listIterator(0);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof Set) {
-                Set set = (Set) obj;
-                lpd lpdVar = this.x;
-                if (lpdVar.size() == set.size()) {
-                    if (!isEmpty()) {
-                        Comparator comparator = this.s;
-                        if (w8f.a(comparator, set)) {
-                            Iterator it = set.iterator();
-                            try {
-                                rnd listIterator = lpdVar.listIterator(0);
-                                while (listIterator.hasNext()) {
-                                    Object next = listIterator.next();
-                                    Object next2 = it.next();
-                                    if (next2 != null) {
-                                        if (comparator.compare(next, next2) != 0) {
-                                        }
-                                    }
-                                }
-                                return true;
-                            } catch (ClassCastException | NoSuchElementException unused) {
-                            }
-                        } else {
-                            return containsAll(set);
-                        }
-                    } else {
-                        return true;
-                    }
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final Object first() {
-        if (!isEmpty()) {
-            return this.x.get(0);
-        }
-        kr5.n();
+        d85.m();
         return null;
-    }
-
-    @Override
-    public final Object floor(Object obj) {
-        int F = F(obj, true) - 1;
-        if (F == -1) {
-            return null;
-        }
-        return this.x.get(F);
-    }
-
-    @Override
-    public final Object higher(Object obj) {
-        int G = G(obj, false);
-        lpd lpdVar = this.x;
-        if (G == lpdVar.size()) {
-            return null;
-        }
-        return lpdVar.get(G);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.x.listIterator(0);
-    }
-
-    @Override
-    public final Object last() {
-        if (!isEmpty()) {
-            lpd lpdVar = this.x;
-            return lpdVar.get(lpdVar.size() - 1);
-        }
-        kr5.n();
-        return null;
-    }
-
-    @Override
-    public final Object lower(Object obj) {
-        int F = F(obj, false) - 1;
-        if (F == -1) {
-            return null;
-        }
-        return this.x.get(F);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        return this.x.p(objArr);
-    }
-
-    @Override
-    public final int q() {
-        return this.x.q();
-    }
-
-    @Override
-    public final int s() {
-        return this.x.s();
-    }
-
-    @Override
-    public final int size() {
-        return this.x.size();
-    }
-
-    @Override
-    public final mcc u() {
-        return this.x.listIterator(0);
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.x.v();
     }
 }

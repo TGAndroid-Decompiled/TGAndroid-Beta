@@ -1,24 +1,27 @@
 package defpackage;
+public final class sva implements fd {
+    public final byte a;
+    public final sya b;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class sva extends ClickableSpan {
-    public final long a;
-    public final kxa b;
-
-    public sva(kxa kxaVar, long j) {
-        this.b = kxaVar;
-        this.a = j;
+    public sva(sya syaVar, byte b) {
+        this.a = b;
+        this.b = syaVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        this.b.Z1(this.a);
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(textPaint.linkColor);
+    public final void u(id idVar, int i) {
+        byte b = this.a;
+        sya syaVar = this.b;
+        switch (b) {
+            case 0:
+                syaVar.Y1();
+                return;
+            case 1:
+                zuc.N0(syaVar.a, syaVar.J0, syaVar.getContext());
+                return;
+            default:
+                syaVar.Y1();
+                return;
+        }
     }
 }

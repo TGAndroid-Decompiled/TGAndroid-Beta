@@ -1,47 +1,50 @@
 package defpackage;
-public final class noe extends gqe {
-    public final int e;
-    public final int f;
 
-    public noe(byte[] bArr, int i, int i2) {
-        super(bArr);
-        gqe.l(i, i + i2, bArr.length);
-        this.e = i;
-        this.f = i2;
+import java.util.Arrays;
+public final class noe extends yoe {
+    public final String a;
+
+    public noe(String str) {
+        this.a = str;
     }
 
     @Override
-    public final byte h(int i) {
-        int i2 = this.f;
-        if (((i2 - (i + 1)) | i) < 0) {
-            if (i < 0) {
-                StringBuilder sb = new StringBuilder(22);
-                sb.append("Index < 0: ");
-                sb.append(i);
-                throw new ArrayIndexOutOfBoundsException(sb.toString());
-            }
-            StringBuilder sb2 = new StringBuilder(40);
-            sb2.append("Index > length: ");
-            sb2.append(i);
-            sb2.append(", ");
-            sb2.append(i2);
-            throw new ArrayIndexOutOfBoundsException(sb2.toString());
+    public final int compareTo(Object obj) {
+        yoe yoeVar = (yoe) obj;
+        int zza = yoeVar.zza();
+        int c = yoe.c((byte) 96);
+        if (c != zza) {
+            return c - yoeVar.zza();
         }
-        return this.b[this.e + i];
+        String str = ((noe) yoeVar).a;
+        int length = str.length();
+        String str2 = this.a;
+        if (str2.length() != length) {
+            return str2.length() - str.length();
+        }
+        return str2.compareTo(str);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || noe.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((noe) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(yoe.c((byte) 96)), this.a});
+    }
+
+    public final String toString() {
+        return b00.k(new StringBuilder("\""), this.a, "\"");
     }
 
     @Override
-    public final int i() {
-        return this.f;
-    }
-
-    @Override
-    public final byte k(int i) {
-        return this.b[this.e + i];
-    }
-
-    @Override
-    public final int m() {
-        return this.e;
+    public final int zza() {
+        return yoe.c((byte) 96);
     }
 }

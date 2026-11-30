@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.tl.TL_stories;
-public final class co0 implements gfc {
+public final class co0 implements ngc {
     public final byte a;
     public final lo0 b;
 
@@ -19,7 +19,7 @@ public final class co0 implements gfc {
                 lo0Var.V = (yg1) obj;
                 return;
             default:
-                gl.d3(new z20(lo0Var, (TL_stories.TL_premium_boostsStatus) obj, (byte) 14));
+                hl.d3(new z20(lo0Var, (TL_stories.TL_premium_boostsStatus) obj, (byte) 14));
                 return;
         }
     }

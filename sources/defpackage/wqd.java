@@ -1,22 +1,46 @@
 package defpackage;
-public final class wqd {
-    public static final wqd c;
-    public static final wqd d;
-    public final boolean a;
-    public final RuntimeException b;
+public final class wqd extends drd {
+    public final transient int r;
+    public final transient int s;
+    public final drd w;
 
-    static {
-        if (ord.f) {
-            d = null;
-            c = null;
-            return;
-        }
-        d = new wqd(false, null);
-        c = new wqd(true, null);
+    public wqd(drd drdVar, int i, int i2) {
+        super((byte) 4);
+        this.w = drdVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    public wqd(boolean z, RuntimeException runtimeException) {
-        this.a = z;
-        this.b = runtimeException;
+    @Override
+    public final Object get(int i) {
+        t9f.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override
+    public final int q() {
+        return this.w.s() + this.r + this.s;
+    }
+
+    @Override
+    public final int s() {
+        return this.w.s() + this.r;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final Object[] v() {
+        return this.w.v();
+    }
+
+    @Override
+    public final drd subList(int i, int i2) {
+        t9f.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

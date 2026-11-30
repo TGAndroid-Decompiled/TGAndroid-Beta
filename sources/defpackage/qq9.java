@@ -1,29 +1,27 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class qq9 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final Object f;
+import org.json.JSONObject;
+public abstract class qq9 {
+    public static final bj4 a;
 
-    public qq9(int i, int i2, int i3, int i4, int i5, int i6, byte[] bArr) {
-        this.a = i2;
-        this.b = i3;
-        this.c = i4;
-        this.d = i5;
-        this.f = bArr;
-        this.e = i6;
+    static {
+        zy5 zy5Var = new zy5();
+        o70 o70Var = o70.a;
+        zy5Var.a(qq9.class, o70Var);
+        zy5Var.a(ka0.class, o70Var);
+        a = new bj4(zy5Var, (byte) 10);
     }
 
-    public qq9(int i, int i2, int i3, int i4, int i5, ByteBuffer byteBuffer) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = byteBuffer;
+    public static ka0 a(String str) {
+        JSONObject jSONObject = new JSONObject(str);
+        String string = jSONObject.getString("rolloutId");
+        String string2 = jSONObject.getString("parameterKey");
+        String string3 = jSONObject.getString("parameterValue");
+        String string4 = jSONObject.getString("variantId");
+        long j = jSONObject.getLong("templateVersion");
+        if (string3.length() > 256) {
+            string3 = string3.substring(0, 256);
+        }
+        return new ka0(string, string2, string3, string4, j);
     }
 }

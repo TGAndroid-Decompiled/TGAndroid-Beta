@@ -2,25 +2,25 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class ng1 extends sac {
+public final class ng1 extends zbc {
     public static final int b = 0;
 
     static {
-        sac.h(new sac());
+        zbc.h(new zbc());
     }
 
     @Override
-    public final void b(View view, tac tacVar, boolean z, ccc cccVar, hcc hccVar) {
+    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
         og1 og1Var = (og1) view;
-        CharSequence charSequence = tacVar.m;
-        CharSequence charSequence2 = tacVar.n;
+        CharSequence charSequence = accVar.m;
+        CharSequence charSequence2 = accVar.n;
         og1Var.setText(charSequence);
         og1Var.r.setText(charSequence2);
     }
 
     @Override
-    public final View d(Context context, l99 l99Var, int i, kqb kqbVar) {
-        return new og1(context, kqbVar);
+    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
+        return new og1(context, trbVar);
     }
 
     @Override

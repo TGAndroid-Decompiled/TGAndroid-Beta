@@ -1,50 +1,39 @@
 package defpackage;
-
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class r89 extends Drawable {
-    public final Paint a = new Paint(1);
-    public final View b;
-    final Path c;
-    public final RectF d;
-    public final l99 e;
-
-    public r89(l99 l99Var, View view, Path path, RectF rectF) {
-        this.e = l99Var;
-        this.b = view;
-        this.c = path;
-        this.d = rectF;
+public final class r89 implements s11 {
+    @Override
+    public final boolean a() {
+        return true;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        View view = this.b;
-        canvas.translate(-view.getX(), -view.getY());
-        canvas.clipPath(this.c);
-        int v0 = pqb.v0(pqb.d6, this.e.o2);
-        Paint paint = this.a;
-        paint.setColor(en2.o(v0, paint.getAlpha()));
-        canvas.drawRect(this.d, paint);
-        canvas.restore();
+    public final boolean d() {
+        return true;
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final int e(int i) {
+        return 0;
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
+    public final boolean f(int i) {
+        return false;
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final int h(int i) {
+        return hl.m;
+    }
+
+    @Override
+    public final void b(float f) {
+    }
+
+    @Override
+    public final void c(w21 w21Var) {
+    }
+
+    @Override
+    public final void g(w21 w21Var) {
     }
 }

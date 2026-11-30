@@ -1,97 +1,66 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class r9c extends k99 {
-    public final Context c;
-    public final TwoStepVerificationActivity d;
+import androidx.recyclerview.widget.RecyclerView;
+public final class r9c extends ue4 {
+    public final aac Y;
 
-    public r9c(TwoStepVerificationActivity twoStepVerificationActivity, Context context) {
-        this.d = twoStepVerificationActivity;
-        this.c = context;
+    public r9c(aac aacVar, int i, q9c q9cVar) {
+        super(5, i, q9cVar);
+        this.Y = aacVar;
     }
 
     @Override
-    public final boolean D(na9 na9Var) {
-        if (na9Var.f == 0) {
+    public final boolean A1() {
+        aac aacVar = this.Y;
+        if (aacVar.n.getAdapter() == aacVar.w) {
             return true;
         }
         return false;
     }
 
     @Override
-    public final int b() {
-        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
-        if (!twoStepVerificationActivity.H && twoStepVerificationActivity.J != null) {
-            return twoStepVerificationActivity.U;
-        }
-        return 0;
+    public final boolean X0() {
+        return xd6.a0;
     }
 
     @Override
-    public final int d(int i) {
-        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
-        if (i != twoStepVerificationActivity.Q && i != twoStepVerificationActivity.T) {
+    public final int n0(int i, xh2 xh2Var, rb9 rb9Var) {
+        int i2;
+        View m;
+        aac aacVar = this.Y;
+        if (aacVar.O) {
+            return super.n0(i, xh2Var, rb9Var);
+        }
+        int i3 = 0;
+        if (aacVar.M != null) {
             return 0;
         }
-        return 1;
-    }
-
-    @Override
-    public final void t(na9 na9Var, int i) {
-        int i2;
-        int i3;
-        int i4 = na9Var.f;
-        View view = na9Var.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
-        if (i4 != 0) {
-            if (i4 == 1) {
-                xnb xnbVar = (xnb) view;
-                if (i == twoStepVerificationActivity.Q) {
-                    xnbVar.setText(sc6.M0(2131745268, null));
-                    return;
-                } else if (i == twoStepVerificationActivity.T) {
-                    xnbVar.setText(sc6.M0(2131751099, null));
-                    return;
-                } else {
-                    return;
+        if (aacVar.N) {
+            while (true) {
+                i2 = 1;
+                if (i3 >= r()) {
+                    break;
                 }
+                q9c q9cVar = aacVar.n;
+                View q = q(i3);
+                q9cVar.getClass();
+                int S = RecyclerView.S(q);
+                if (S < 1) {
+                    i2 = S;
+                    break;
+                }
+                i3++;
             }
-            return;
-        }
-        gpb gpbVar = (gpb) view;
-        int i5 = pqb.G6;
-        gpbVar.setTag(Integer.valueOf(i5));
-        nrb.X(gpbVar.getTextView(), i5, null);
-        i2 = twoStepVerificationActivity.changePasswordRow;
-        if (i == i2) {
-            gpbVar.b(sc6.M0(2131752514, null), true);
-        } else if (i != twoStepVerificationActivity.P) {
-            i3 = twoStepVerificationActivity.turnPasswordOffRow;
-            if (i == i3) {
-                gpbVar.b(sc6.M0(2131743589, null), true);
-            } else if (i == twoStepVerificationActivity.S) {
-                gpbVar.b(sc6.M0(2131752504, null), false);
-            } else if (i == twoStepVerificationActivity.R) {
-                gpbVar.b(sc6.M0(2131745235, null), false);
+            if (i2 == 0 && (m = aacVar.r.m(i2)) != null && m.getTop() - i > hl.M(58.0f)) {
+                i = m.getTop() - hl.M(58.0f);
             }
-        } else {
-            gpbVar.b(sc6.M0(2131745269, null), true);
         }
+        return super.n0(i, xh2Var, rb9Var);
     }
 
     @Override
-    public final na9 x(ViewGroup viewGroup, int i) {
-        View gpbVar;
-        Context context = this.c;
-        if (i != 0) {
-            gpbVar = new xnb(context);
-        } else {
-            gpbVar = new gpb(context);
-            nrb.h(pqb.d6, null, gpbVar);
-        }
-        return new na9(gpbVar);
+    public final boolean x0() {
+        return false;
     }
 }

@@ -1,291 +1,367 @@
 package defpackage;
 
-import android.net.TrafficStats;
 import android.net.Uri;
+import android.os.Handler;
+import android.os.SystemClock;
+import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.InterruptedIOException;
-import java.io.OutputStream;
-import java.net.HttpURLConnection;
-import java.net.MalformedURLException;
-import java.net.NoRouteToHostException;
-import java.net.URL;
+import java.util.Collections;
 import java.util.HashMap;
-import java.util.Map;
-import java.util.regex.Pattern;
-public final class yb3 extends sf0 {
-    public final boolean a;
-    public final int b;
-    public final int c;
-    public final String d;
-    public final rn4 e;
-    public final rn4 f;
-    public w73 h;
-    public HttpURLConnection n;
-    public InputStream r;
-    public boolean s;
-    public int w;
-    public long x;
-    public long y;
+import java.util.Iterator;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+public final class yb3 implements tc6 {
+    public static final pa3 N = new pa3((byte) 14);
+    public sq5 E;
+    public sq5 F;
+    public sq5 G;
+    public sq5 H;
+    public Uri I;
+    public ij5 J;
+    public Uri K;
+    public boolean L;
+    public final pdd a;
+    public final qj5 b;
+    public final obf c;
+    public kp f;
+    public wz6 h;
+    public Handler n;
+    public jj5 r;
+    public xa3 s;
+    public mj5 w;
+    public l18 x;
+    public xi5 y;
+    public final CopyOnWriteArrayList e = new CopyOnWriteArrayList();
+    public final HashMap d = new HashMap();
+    public long M = -9223372036854775807L;
 
-    public yb3(String str, int i, int i2, boolean z, rn4 rn4Var) {
-        super(true);
-        this.d = str;
-        this.b = i;
-        this.c = i2;
-        this.a = z;
-        this.e = rn4Var;
-        this.f = new rn4();
-    }
-
-    public final void a() {
-        HttpURLConnection httpURLConnection = this.n;
-        if (httpURLConnection != null) {
-            try {
-                httpURLConnection.disconnect();
-            } catch (Exception e) {
-                bid.d("DefaultHttpDataSource", "Unexpected error while disconnecting", e);
-            }
-        }
+    public yb3(pdd pddVar, obf obfVar, qj5 qj5Var) {
+        this.a = pddVar;
+        this.b = qj5Var;
+        this.c = obfVar;
     }
 
     @Override
-    public final void close() {
-        try {
-            InputStream inputStream = this.r;
-            if (inputStream != null) {
-                try {
-                    inputStream.close();
-                } catch (IOException e) {
-                    String str = xec.a;
-                    throw new kj5(e, 2000, 3);
-                }
+    public final void R0(wc6 wc6Var, long j, long j2, int i) {
+        n18 n18Var = (n18) wc6Var;
+        qc6 qc6Var = new qc6(n18Var.a, n18Var.b, j);
+        if (i != 0) {
+            v5b v5bVar = n18Var.d;
+            qc6Var.d = v5bVar.c;
+            qc6Var.e = v5bVar.d;
+            qc6Var.f = j2;
+            qc6Var.g = v5bVar.b;
+        }
+        this.f.v(new rc6(qc6Var), n18Var.c, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L, i);
+    }
+
+    public final void a(List list, boolean z) {
+        for (int i = 0; i < list.size(); i++) {
+            tj5 tj5Var = (tj5) list.get(i);
+            xb3 xb3Var = new xb3(this, tj5Var, z);
+            tdc n = er5.q(tj5Var.b.values()).n();
+            while (n.hasNext()) {
+                this.d.put((Uri) n.next(), xb3Var);
             }
-        } finally {
-            this.r = null;
-            a();
-            if (this.s) {
-                this.s = false;
-                transferEnded();
-            }
-            this.n = null;
-            this.h = null;
-            TrafficStats.clearThreadStatsTag();
         }
     }
 
-    public final URL f(URL url, String str) {
-        if (str != null) {
-            try {
-                URL url2 = new URL(url, str);
-                String protocol = url2.getProtocol();
-                if (!"https".equals(protocol) && !"http".equals(protocol)) {
-                    throw new kj5(b00.i("Unsupported protocol redirect: ", protocol), 2001);
+    public final ij5 b(Uri uri, boolean z) {
+        HashMap hashMap = this.d;
+        xb3 xb3Var = (xb3) hashMap.get(uri);
+        if (xb3Var == null) {
+            return null;
+        }
+        ij5 b = xb3Var.b(uri);
+        if (b != null && z) {
+            h(uri, false);
+            xb3 xb3Var2 = (xb3) hashMap.get(uri);
+            xb3Var2.getClass();
+            HashMap hashMap2 = xb3Var2.b;
+            u0f.p(hashMap2.containsKey(uri));
+            wb3 wb3Var = (wb3) hashMap2.get(uri);
+            wb3Var.getClass();
+            if (!wb3Var.x) {
+                u0f.p(hashMap2.containsKey(uri));
+                wb3 wb3Var2 = (wb3) hashMap2.get(uri);
+                wb3Var2.getClass();
+                wb3Var2.x = true;
+                ij5 b2 = xb3Var2.b(uri);
+                if (b2 != null && !b2.o) {
+                    xb3Var2.e(uri, true);
                 }
-                if (!this.a && !protocol.equals(url.getProtocol())) {
-                    String protocol2 = url.getProtocol();
-                    throw new kj5("Disallowed cross-protocol redirect (" + protocol2 + " to " + protocol + ")", 2001);
-                }
-                return url2;
-            } catch (MalformedURLException e) {
-                throw new kj5(e, 2001, 1);
             }
         }
-        throw new kj5("Null location redirect", 2001);
+        return b;
+    }
+
+    public final sq5 c(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        return null;
+                    }
+                    return this.H;
+                }
+                return this.G;
+            }
+            return this.F;
+        }
+        return this.E;
     }
 
     @Override
-    public final Map getResponseHeaders() {
-        HttpURLConnection httpURLConnection = this.n;
-        if (httpURLConnection == null) {
-            return wb9.h;
-        }
-        return new xb3(httpURLConnection.getHeaderFields());
-    }
-
-    @Override
-    public final Uri getUri() {
-        HttpURLConnection httpURLConnection = this.n;
-        if (httpURLConnection != null) {
-            return Uri.parse(httpURLConnection.getURL().toString());
-        }
-        w73 w73Var = this.h;
-        if (w73Var != null) {
-            return w73Var.a;
-        }
-        return null;
-    }
-
-    public final HttpURLConnection i(w73 w73Var) {
+    public final uc6 c2(wc6 wc6Var, long j, long j2, IOException iOException, int i) {
         boolean z;
-        HttpURLConnection j;
-        URL url = new URL(w73Var.a.toString());
-        byte b = w73Var.b;
-        byte[] bArr = w73Var.c;
-        long j2 = w73Var.e;
-        long j3 = w73Var.f;
-        byte b2 = 1;
-        int i = 0;
-        if ((w73Var.h & 1) == 1) {
+        long min;
+        n18 n18Var = (n18) wc6Var;
+        qc6 qc6Var = new qc6(n18Var.a, n18Var.b, j);
+        v5b v5bVar = n18Var.d;
+        qc6Var.d = v5bVar.c;
+        qc6Var.e = v5bVar.d;
+        qc6Var.f = j2;
+        qc6Var.g = v5bVar.b;
+        rc6 rc6Var = new rc6(qc6Var);
+        byte b = n18Var.c;
+        this.c.getClass();
+        Throwable th = iOException;
+        while (true) {
             z = true;
-        } else {
+            if (th != null) {
+                if ((th instanceof l18) || (th instanceof FileNotFoundException) || (th instanceof nk5) || (th instanceof yc6) || ((th instanceof w73) && ((w73) th).a == 2008)) {
+                    break;
+                }
+                th = th.getCause();
+            } else {
+                min = Math.min((i - 1) * 1000, 5000);
+                break;
+            }
+        }
+        min = -9223372036854775807L;
+        if (min != -9223372036854775807L) {
             z = false;
         }
-        if (!this.a) {
-            return j(url, b, bArr, j2, j3, z, true, w73Var.d);
-        }
-        while (true) {
-            int i2 = i + 1;
-            if (i <= 20) {
-                j = j(url, b, bArr, j2, j3, z, false, w73Var.d);
-                int responseCode = j.getResponseCode();
-                String headerField = j.getHeaderField("Location");
-                if ((b != b2 && b != 3) || (responseCode != 300 && responseCode != 301 && responseCode != 302 && responseCode != 303 && responseCode != 307 && responseCode != 308)) {
-                    if (b != 2 || (responseCode != 300 && responseCode != 301 && responseCode != 302 && responseCode != 303)) {
-                        break;
-                    }
-                    j.disconnect();
-                    url = f(url, headerField);
-                    bArr = null;
-                    b = 1;
-                } else {
-                    j.disconnect();
-                    url = f(url, headerField);
-                }
-                i = i2;
-                b2 = 1;
-            } else {
-                throw new kj5(new NoRouteToHostException(ck9.k(i2, "Too many redirects: ")), 2001, 1);
-            }
-        }
-        return j;
-    }
-
-    public final HttpURLConnection j(URL url, int i, byte[] bArr, long j, long j2, boolean z, boolean z2, Map map) {
-        String sb;
-        String str;
-        boolean z3;
-        String str2;
-        HttpURLConnection httpURLConnection = (HttpURLConnection) url.openConnection();
-        httpURLConnection.setConnectTimeout(this.b);
-        httpURLConnection.setReadTimeout(this.c);
-        HashMap hashMap = new HashMap();
-        hashMap.putAll(this.e.T());
-        hashMap.putAll(this.f.T());
-        hashMap.putAll(map);
-        for (Map.Entry entry : hashMap.entrySet()) {
-            httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
-        }
-        Pattern pattern = pj5.a;
-        if (j == 0 && j2 == -1) {
-            sb = null;
-        } else {
-            StringBuilder o = km8.o(j, "bytes=", "-");
-            if (j2 != -1) {
-                o.append((j + j2) - 1);
-            }
-            sb = o.toString();
-        }
-        if (sb != null) {
-            httpURLConnection.setRequestProperty("Range", sb);
-        }
-        String str3 = this.d;
-        if (str3 != null) {
-            httpURLConnection.setRequestProperty("User-Agent", str3);
-        }
+        this.f.s(rc6Var, b, iOException, z);
         if (z) {
-            str = "gzip";
-        } else {
-            str = "identity";
+            return wz6.E;
         }
-        httpURLConnection.setRequestProperty("Accept-Encoding", str);
-        httpURLConnection.setInstanceFollowRedirects(z2);
-        if (bArr != null) {
-            z3 = true;
-        } else {
-            z3 = false;
+        return new uc6(0, min);
+    }
+
+    public final Uri d(Uri uri) {
+        ej5 ej5Var;
+        ij5 ij5Var = this.J;
+        if (ij5Var != null && ij5Var.v.e && (ej5Var = (ej5) ij5Var.t.get(uri)) != null) {
+            Uri.Builder buildUpon = uri.buildUpon();
+            buildUpon.appendQueryParameter("_HLS_msn", String.valueOf(ej5Var.b));
+            int i = ej5Var.c;
+            if (i != -1) {
+                buildUpon.appendQueryParameter("_HLS_part", String.valueOf(i));
+            }
+            return buildUpon.build();
         }
-        httpURLConnection.setDoOutput(z3);
-        int i2 = w73.i;
-        if (i != 1) {
-            if (i != 2) {
-                if (i == 3) {
-                    str2 = "HEAD";
-                } else {
-                    wtb.g();
-                    return null;
-                }
+        return uri;
+    }
+
+    public final boolean e(long j, Uri uri) {
+        xb3 xb3Var = (xb3) this.d.get(uri);
+        if (xb3Var != null) {
+            return xb3Var.c(j, uri);
+        }
+        return false;
+    }
+
+    public final boolean f(tj5 tj5Var, long j) {
+        boolean z;
+        xb3 xb3Var = (xb3) this.d.get(tj5Var.b());
+        if (xb3Var == null) {
+            return false;
+        }
+        Iterator it = xb3Var.b.values().iterator();
+        boolean z2 = true;
+        while (it.hasNext()) {
+            if (j <= ((wb3) it.next()).r) {
+                z = true;
             } else {
-                str2 = "POST";
+                z = false;
             }
+            z2 &= z;
+        }
+        return z2;
+    }
+
+    @Override
+    public final void f0(wc6 wc6Var, long j, long j2) {
+        mj5 mj5Var;
+        n18 n18Var = (n18) wc6Var;
+        nj5 nj5Var = (nj5) n18Var.f;
+        boolean z = nj5Var instanceof ij5;
+        if (z) {
+            String str = nj5Var.a;
+            mj5 mj5Var2 = mj5.o;
+            Uri parse = Uri.parse(str);
+            mp4 mp4Var = new mp4();
+            mp4Var.a = "0";
+            mp4Var.r = oi7.n("application/x-mpegURL");
+            List singletonList = Collections.singletonList(new lj5(parse, new np4(mp4Var), null, null, null, null, null, null));
+            List list = Collections.EMPTY_LIST;
+            mj5Var = new mj5("", list, singletonList, list, list, list, list, null, null, false, Collections.EMPTY_MAP, list, null);
         } else {
-            str2 = "GET";
+            mj5Var = (mj5) nj5Var;
         }
-        httpURLConnection.setRequestMethod(str2);
-        if (bArr != null) {
-            httpURLConnection.setFixedLengthStreamingMode(bArr.length);
-            httpURLConnection.connect();
-            OutputStream outputStream = httpURLConnection.getOutputStream();
-            outputStream.write(bArr);
-            outputStream.close();
-            return httpURLConnection;
-        }
-        httpURLConnection.connect();
-        return httpURLConnection;
-    }
-
-    public final void l(long j) {
-        if (j != 0) {
-            byte[] bArr = new byte[4096];
-            while (j > 0) {
-                InputStream inputStream = this.r;
-                String str = xec.a;
-                int read = inputStream.read(bArr, 0, (int) Math.min(j, 4096L));
-                if (!Thread.currentThread().isInterrupted()) {
-                    if (read != -1) {
-                        j -= read;
-                        bytesTransferred(read);
-                    } else {
-                        throw new kj5();
-                    }
-                } else {
-                    throw new kj5(new InterruptedIOException(), 2000, 1);
-                }
-            }
-        }
-    }
-
-    @Override
-    public final long open(defpackage.w73 r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yb3.open(w73):long");
-    }
-
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
-        }
+        this.w = mj5Var;
+        ka8 ka8Var = new ka8(mj5Var);
         try {
-            long j = this.x;
-            if (j != -1) {
-                long j2 = j - this.y;
-                if (j2 != 0) {
-                    i2 = (int) Math.min(i2, j2);
+            ka8Var.d();
+            this.E = (sq5) ka8Var.f;
+            this.F = ka8Var.c(1);
+            this.G = ka8Var.c(2);
+            this.H = ka8Var.c(3);
+            ao4 ao4Var = this.w.n;
+            if (ao4Var != null) {
+                pdd pddVar = this.a;
+                rq9 rq9Var = new rq9(this, (byte) 26);
+                xa3 xa3Var = this.s;
+                xa3Var.getClass();
+                xi5 xi5Var = new xi5(pddVar, this, rq9Var, xa3Var);
+                this.y = xi5Var;
+                Uri uri = (Uri) ao4Var.b;
+                String str2 = (String) ao4Var.c;
+                kp kpVar = this.f;
+                if (str2 != null) {
+                    u0f.p(xi5Var.h.contains(str2));
+                    xi5Var.l = str2;
                 }
-                return -1;
+                xi5Var.k = true;
+                xi5Var.c(-9223372036854775807L);
+                f6b f6bVar = xi5Var.a;
+                zh4 zh4Var = new zh4(xi5Var, (byte) 8);
+                f6bVar.d = uri;
+                f6bVar.e = zh4Var;
+                f6bVar.f = kpVar;
+                f6bVar.h = new ukb(new Handler(egc.z(), null));
+                f6bVar.i = new wz6("SteeringManifestTracker");
+                f6bVar.j = true;
+                f6bVar.b();
             }
-            InputStream inputStream = this.r;
-            String str = xec.a;
-            int read = inputStream.read(bArr, i, i2);
-            if (read != -1) {
-                this.y += read;
-                bytesTransferred(read);
-                return read;
+            this.I = ((tj5) this.E.get(0)).b();
+            this.e.add(new vb3(this));
+            a(this.E, true);
+            a(this.F, false);
+            a(this.G, false);
+            a(this.H, false);
+            qc6 qc6Var = new qc6(n18Var.a, n18Var.b, j);
+            v5b v5bVar = n18Var.d;
+            qc6Var.d = v5bVar.c;
+            qc6Var.e = v5bVar.d;
+            qc6Var.f = j2;
+            qc6Var.g = v5bVar.b;
+            rc6 rc6Var = new rc6(qc6Var);
+            xb3 xb3Var = (xb3) this.d.get(this.I);
+            xb3Var.getClass();
+            if (z) {
+                Uri uri2 = n18Var.d.c;
+                HashMap hashMap = xb3Var.b;
+                u0f.p(hashMap.containsKey(uri2));
+                wb3 wb3Var = (wb3) hashMap.get(uri2);
+                wb3Var.getClass();
+                wb3Var.d((ij5) nj5Var, rc6Var);
+            } else {
+                xb3Var.e(this.I, false);
             }
-            return -1;
-        } catch (IOException e) {
-            String str2 = xec.a;
-            throw kj5.a(e, 2);
+            this.c.getClass();
+            this.f.p(rc6Var, 4);
+        } catch (l18 e) {
+            this.x = e;
         }
+    }
+
+    public final boolean g(Uri uri) {
+        byte b;
+        xb3 xb3Var = (xb3) this.d.get(uri);
+        if (xb3Var != null) {
+            HashMap hashMap = xb3Var.b;
+            u0f.p(hashMap.containsKey(uri));
+            wb3 wb3Var = (wb3) hashMap.get(uri);
+            wb3Var.getClass();
+            if (wb3Var.e != null) {
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                long max = Math.max(30000L, egc.i0(wb3Var.e.u));
+                ij5 ij5Var = wb3Var.e;
+                if (ij5Var.o || (b = ij5Var.d) == 2 || b == 1 || wb3Var.f + max > elapsedRealtime) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final void h(Uri uri, boolean z) {
+        boolean z2;
+        if (!uri.equals(this.I)) {
+            HashMap hashMap = this.d;
+            xb3 xb3Var = (xb3) hashMap.get(uri);
+            boolean z3 = false;
+            if (xb3Var != null) {
+                z2 = xb3Var.c;
+            } else {
+                z2 = false;
+            }
+            if (z2) {
+                ij5 ij5Var = this.J;
+                if (ij5Var == null || !ij5Var.o) {
+                    xb3 xb3Var2 = (xb3) hashMap.get(uri);
+                    xb3Var2.getClass();
+                    ij5 b = xb3Var2.b(uri);
+                    if (b != null && b.o) {
+                        z3 = true;
+                    }
+                    if (!z3 && z) {
+                        xb3Var2.d(uri, d(uri));
+                        this.K = uri;
+                        return;
+                    }
+                    this.I = uri;
+                    if (z3) {
+                        this.J = b;
+                        this.r.v(b);
+                        return;
+                    }
+                    xb3Var2.d(uri, d(uri));
+                }
+            }
+        }
+    }
+
+    public final void i(Uri uri) {
+        xb3 xb3Var = (xb3) this.d.get(uri);
+        if (xb3Var != null) {
+            HashMap hashMap = xb3Var.b;
+            u0f.p(hashMap.containsKey(uri));
+            wb3 wb3Var = (wb3) hashMap.get(uri);
+            wb3Var.getClass();
+            wb3Var.c.g();
+            IOException iOException = wb3Var.w;
+            if (iOException != null) {
+                throw iOException;
+            }
+        }
+    }
+
+    @Override
+    public final void w(wc6 wc6Var, long j, long j2, boolean z) {
+        n18 n18Var = (n18) wc6Var;
+        qc6 qc6Var = new qc6(n18Var.a, n18Var.b, j);
+        v5b v5bVar = n18Var.d;
+        qc6Var.d = v5bVar.c;
+        qc6Var.e = v5bVar.d;
+        qc6Var.f = j2;
+        qc6Var.g = v5bVar.b;
+        rc6 rc6Var = new rc6(qc6Var);
+        this.c.getClass();
+        this.f.o(rc6Var, 4, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L);
     }
 }

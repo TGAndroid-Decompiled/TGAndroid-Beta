@@ -16,7 +16,7 @@ public final class rj0 implements Cloneable {
             this.d = new int[i3 * i2];
             return;
         }
-        kr5.i("Both dimensions must be greater than 0");
+        wd6.i("Both dimensions must be greater than 0");
         throw null;
     }
 
@@ -69,13 +69,13 @@ public final class rj0 implements Cloneable {
                     }
                     return;
                 }
-                kr5.i("The region must fit inside the matrix");
+                wd6.i("The region must fit inside the matrix");
                 return;
             }
-            kr5.i("Height and width must be at least 1");
+            wd6.i("Height and width must be at least 1");
             return;
         }
-        kr5.i("Left and top must be nonnegative");
+        wd6.i("Left and top must be nonnegative");
     }
 
     public final boolean equals(Object obj) {

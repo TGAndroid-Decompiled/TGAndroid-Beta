@@ -1,113 +1,98 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
+import j$.util.DesugarCollections;
 import java.util.Arrays;
-import java.util.List;
-public final class dm7 extends nx0 {
-    public final kr1 l1;
-    public final ArrayList m1;
-    public boolean n1;
-    public FrameLayout o1;
-    public Integer p1;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class dm7 {
+    public final LinkedHashMap a;
+    public final al6 b;
 
-    public dm7(Context context, kqb kqbVar, View... viewArr) {
-        super(1, kqbVar, context, true);
-        List asList = Arrays.asList(viewArr);
-        ArrayList arrayList = new ArrayList();
-        this.m1 = arrayList;
-        if (asList != null) {
-            arrayList.addAll(asList);
+    public dm7(LinkedHashMap linkedHashMap, boolean z) {
+        this.a = linkedHashMap;
+        this.b = new al6(z);
+    }
+
+    public final Map a() {
+        v08 v08Var;
+        Set<Map.Entry> entrySet = this.a.entrySet();
+        int b = dn6.b(em2.c(entrySet, 10));
+        if (b < 16) {
+            b = 16;
         }
-        bm7 bm7Var = new bm7(this, context);
-        this.b = bm7Var;
-        kr1 kr1Var = new kr1((byte) 3, context, this);
-        this.l1 = kr1Var;
-        int i = this.u0;
-        kr1Var.setPadding(i, 0, i, gl.n);
-        bm7Var.addView(kr1Var, que.e(-1, -1, 119));
-    }
-
-    @Override
-    public final boolean D() {
-        if (this.l1.getCurrentPosition() == 0) {
-            return true;
+        LinkedHashMap linkedHashMap = new LinkedHashMap(b);
+        for (Map.Entry entry : entrySet) {
+            Object value = entry.getValue();
+            if (value instanceof byte[]) {
+                byte[] bArr = (byte[]) value;
+                v08Var = new v08(entry.getKey(), Arrays.copyOf(bArr, bArr.length));
+            } else {
+                v08Var = new v08(entry.getKey(), entry.getValue());
+            }
+            linkedHashMap.put(v08Var.a, v08Var.b);
         }
-        return false;
+        Map unmodifiableMap = DesugarCollections.unmodifiableMap(linkedHashMap);
+        unmodifiableMap.getClass();
+        return unmodifiableMap;
     }
 
-    public final void E0(cm7 cm7Var) {
-        this.m1.add(cm7Var);
-        if (this.n1) {
-            kr1 kr1Var = this.l1;
-            kr1Var.E(false);
-            kr1Var.m(false);
-        }
-    }
-
-    @Override
-    public final boolean F(MotionEvent motionEvent) {
-        if (this.l1.getCurrentPosition() == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void F0(int i) {
-        this.p1 = Integer.valueOf(i);
-        s0(i);
-        K(i);
-        ((bm7) this.b).invalidate();
-    }
-
-    public final void G0(LinearLayout linearLayout) {
-        FrameLayout frameLayout = this.o1;
-        if (frameLayout == null) {
-            FrameLayout frameLayout2 = new FrameLayout(getContext());
-            this.o1 = frameLayout2;
-            frameLayout2.setClipChildren(false);
-            this.o1.setClipToPadding(false);
-            this.b.addView(this.o1, que.e(-1, -2, 80));
-        } else {
-            frameLayout.removeAllViews();
-        }
-        this.o1.addView(linearLayout, que.e(-1, -2, 80));
-        kr1 kr1Var = this.l1;
-        int i = this.u0;
-        kr1Var.setPadding(i, 0, i, 0);
-        ((bm7) this.b).requestLayout();
-    }
-
-    @Override
-    public final void onBackPressed() {
-        View[] viewPages;
-        kr1 kr1Var = this.l1;
-        if (kr1Var.getCurrentPosition() <= 0) {
-            super.onBackPressed();
+    public final void b() {
+        if (!((AtomicBoolean) this.b.b).get()) {
             return;
         }
-        for (View view : kr1Var.getViewPages()) {
-            if (view != null) {
-                gl.u1(view);
-            }
-        }
-        kr1Var.F(kr1Var.getCurrentPosition() - 1);
+        llb.g("Do mutate preferences once returned to DataStore.");
     }
 
-    @Override
-    public final void show() {
-        if (!this.n1) {
-            this.n1 = true;
-            this.l1.setAdapter(new vm2(this, (byte) 3));
+    public final void c(kn8 kn8Var, Object obj) {
+        kn8Var.getClass();
+        d(kn8Var, obj);
+    }
+
+    public final void d(kn8 kn8Var, Object obj) {
+        kn8Var.getClass();
+        b();
+        LinkedHashMap linkedHashMap = this.a;
+        if (obj == null) {
+            b();
+            linkedHashMap.remove(kn8Var);
+        } else if (obj instanceof Set) {
+            Set unmodifiableSet = DesugarCollections.unmodifiableSet(cm2.m((Set) obj));
+            unmodifiableSet.getClass();
+            linkedHashMap.put(kn8Var, unmodifiableSet);
+        } else if (obj instanceof byte[]) {
+            byte[] bArr = (byte[]) obj;
+            linkedHashMap.put(kn8Var, Arrays.copyOf(bArr, bArr.length));
+        } else {
+            linkedHashMap.put(kn8Var, obj);
         }
-        super.show();
-        Integer num = this.p1;
-        if (num != null) {
-            y0(num.intValue());
+    }
+
+    public final boolean equals(java.lang.Object r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dm7.equals(java.lang.Object):boolean");
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        for (Map.Entry entry : this.a.entrySet()) {
+            Object value = entry.getValue();
+            if (value instanceof byte[]) {
+                hashCode = Arrays.hashCode((byte[]) value);
+            } else {
+                hashCode = value.hashCode();
+            }
+            i += hashCode;
         }
+        return i;
+    }
+
+    public final String toString() {
+        return cm2.f(this.a.entrySet(), ",\n", "{\n", "\n}", be4.d, 24);
+    }
+
+    public dm7(boolean z) {
+        this(new LinkedHashMap(), z);
     }
 }

@@ -1,141 +1,110 @@
 package defpackage;
+public final class qta {
+    public double a;
+    public double b;
+    public boolean c;
+    public double d;
+    public double e;
+    public double f;
+    public double g;
+    public double h;
+    public double i;
+    public final s1 j;
 
-import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class qta extends FrameLayout implements b94, hqb {
-    public final kqb a;
-    public final FrameLayout b;
-    public final my4 c;
-    public final de0 d;
-    public final TextView e;
-    public final TextView f;
-    public Integer h;
-    public TLRPC.Document n;
-    public final fm0 r;
-    public boolean s;
-    public ota w;
-
-    public qta(Context context, kqb kqbVar) {
-        super(context);
-        this.r = new fm0(0, this, t43.h, 320L, false);
-        this.a = kqbVar;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        my4 my4Var = new my4(frameLayout, kqbVar, true);
-        this.c = my4Var;
-        frameLayout.setBackground(my4Var);
-        my4Var.x = true;
-        addView(frameLayout, que.e(-1, -1, 119));
-        de0 de0Var = new de0(context);
-        this.d = de0Var;
-        de0Var.getImageReceiver().M(0);
-        addView(de0Var, que.d(80, 80.0f, 49, 0.0f, 17.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTypeface(gl.o());
-        textView.setTextSize(1, 13.0f);
-        textView.setGravity(17);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setTextColor(-1);
-        addView(textView, que.d(-1, -2.0f, 0, 12.0f, 106.0f, 12.0f, 14.0f));
-        TextView textView2 = new TextView(context);
-        this.f = textView2;
-        textView2.setClickable(false);
-        textView2.setTypeface(gl.o());
-        textView2.setTextSize(1, 11.0f);
-        textView2.setPadding(gl.M(5.0f), gl.M(1.0f), gl.M(5.0f), gl.M(1.0f));
-        textView2.setBackground(pqb.b0(gl.M(10.0f), 285212671));
-        addView(textView2, que.d(-2, -2.0f, 53, 0.0f, 10.0f, 10.0f, 0.0f));
+    public qta() {
+        this.a = 38.72983346207417d;
+        this.b = 0.5d;
+        this.c = false;
+        this.i = Double.MAX_VALUE;
+        this.j = new Object();
     }
 
-    public final void a() {
-        int f;
-        my4 my4Var = this.c;
-        my4Var.A = null;
-        Integer num = this.h;
-        fm0 fm0Var = this.r;
-        TextView textView = this.f;
-        if (num != null) {
-            f = pqb.v(pqb.w0(null, pqb.d6, false), pqb.p1(gl.S1(0.15f, 1.0f, fm0Var.e), this.h.intValue()));
-            my4Var.A = this.h;
-            this.b.invalidate();
-            textView.setTextColor(en2.f(fm0Var.e, this.h.intValue(), -1));
-        } else if (this.s) {
-            int i = pqb.d6;
-            int w0 = pqb.w0(null, i, false);
-            int i2 = pqb.G6;
-            int f2 = en2.f(fm0Var.e, en2.f(0.05f, w0, pqb.w0(null, i2, false)), pqb.w0(null, pqb.Fi, false));
-            textView.setTextColor(en2.f(fm0Var.e, en2.f(0.5f, pqb.w0(null, i, false), pqb.w0(null, i2, false)), -1));
-            f = f2;
-        } else {
-            f = en2.f(0.5f, en2.o(this.w.a.center_color, 255), en2.o(this.w.a.pattern_color, 255));
-            textView.setTextColor(-1);
+    public final void a(float f) {
+        if (f >= 0.0f) {
+            this.b = f;
+            this.c = false;
+            return;
         }
-        if (textView.getBackground() instanceof ShapeDrawable) {
-            ((ShapeDrawable) textView.getBackground()).getPaint().setColor(f);
-            textView.invalidate();
-        } else if (pqb.F1(textView.getBackground(), f, false)) {
-            textView.invalidate();
+        wd6.i("Damping ratio must be non-negative");
+    }
+
+    public final void b(float f) {
+        if (f > 0.0f) {
+            this.a = Math.sqrt(f);
+            this.c = false;
+            return;
         }
+        wd6.i("Spring stiffness constant must be positive.");
     }
 
-    public final void b(int i, Object obj, TLRPC.Document document, boolean z) {
-        String str;
-        de0 de0Var = this.d;
-        if (document == null) {
-            de0Var.b();
-            this.n = null;
-        } else if (this.n == document) {
-        } else {
-            this.n = document;
-            TLRPC.PhotoSize x = tc4.x(document.thumbs, gl.M(100.0f), false, null, false);
-            wib f = vp3.f(document, pqb.a7, 0.3f, null);
-            StringBuilder sb = new StringBuilder();
-            sb.append(i);
-            sb.append("_");
-            sb.append(i);
-            if (z) {
-                str = "_nolimit_pcache";
-            } else {
-                str = "";
-            }
-            sb.append(str);
-            String sb2 = sb.toString();
-            int i2 = (80 - i) / 2;
-            de0Var.setLayoutParams(que.d(i, i, 49, 0.0f, i2 + 17, 0.0f, i2));
-            de0Var.k(io5.b(document), sb2, io5.c(x, document), sb2, f, obj);
-        }
-    }
-
-    @Override
-    public final void t(int i, float f, float f2, c94 c94Var) {
-        a();
-    }
-
-    @Override
-    public final void updateColors() {
-        ota otaVar;
-        try {
-            if (this.f != null && this.b != null && this.c != null) {
-                if (this.h != null || this.s || ((otaVar = this.w) != null && otaVar.a != null)) {
-                    a();
+    public final s1 c(double d, double d2, long j) {
+        double sin;
+        double cos;
+        if (!this.c) {
+            if (this.i != Double.MAX_VALUE) {
+                double d3 = this.b;
+                if (d3 > 1.0d) {
+                    double d4 = this.a;
+                    this.f = (Math.sqrt((d3 * d3) - 1.0d) * d4) + ((-d3) * d4);
+                    double d5 = this.b;
+                    double d6 = this.a;
+                    this.g = ((-d5) * d6) - (Math.sqrt((d5 * d5) - 1.0d) * d6);
+                } else if (d3 >= 0.0d && d3 < 1.0d) {
+                    this.h = Math.sqrt(1.0d - (d3 * d3)) * this.a;
                 }
+                this.c = true;
+            } else {
+                llb.g("Error: Final position of the spring must be set before the animation starts");
+                return null;
             }
-        } catch (Exception e) {
-            yc4.g(e, true);
         }
+        double d7 = j / 1000.0d;
+        double d8 = d - this.i;
+        double d9 = this.b;
+        int i = (d9 > 1.0d ? 1 : (d9 == 1.0d ? 0 : -1));
+        if (i > 0) {
+            double d10 = this.g;
+            double d11 = ((d10 * d8) - d2) / (d10 - this.f);
+            double d12 = d8 - d11;
+            sin = (Math.pow(2.718281828459045d, this.f * d7) * d11) + (Math.pow(2.718281828459045d, d10 * d7) * d12);
+            double d13 = this.g;
+            double pow = Math.pow(2.718281828459045d, d13 * d7) * d12 * d13;
+            double d14 = this.f;
+            cos = (Math.pow(2.718281828459045d, d14 * d7) * d11 * d14) + pow;
+        } else if (i == 0) {
+            double d15 = this.a;
+            double d16 = (d15 * d8) + d2;
+            double d17 = (d16 * d7) + d8;
+            double pow2 = Math.pow(2.718281828459045d, (-d15) * d7) * d17;
+            double pow3 = Math.pow(2.718281828459045d, (-this.a) * d7) * d17;
+            double d18 = -this.a;
+            cos = (Math.pow(2.718281828459045d, d18 * d7) * d16) + (pow3 * d18);
+            sin = pow2;
+        } else {
+            double d19 = 1.0d / this.h;
+            double d20 = this.a;
+            double d21 = ((d9 * d20 * d8) + d2) * d19;
+            sin = ((Math.sin(this.h * d7) * d21) + (Math.cos(this.h * d7) * d8)) * Math.pow(2.718281828459045d, (-d9) * d20 * d7);
+            double d22 = this.a;
+            double d23 = this.b;
+            double d24 = (-d22) * sin * d23;
+            double pow4 = Math.pow(2.718281828459045d, (-d23) * d22 * d7);
+            double d25 = this.h;
+            double sin2 = Math.sin(d25 * d7) * (-d25) * d8;
+            double d26 = this.h;
+            cos = (((Math.cos(d26 * d7) * d21 * d26) + sin2) * pow4) + d24;
+        }
+        s1 s1Var = this.j;
+        s1Var.a = (float) (sin + this.i);
+        s1Var.b = (float) cos;
+        return s1Var;
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    @Override
-    public final void v0(float f, int i) {
+    public qta(float f) {
+        this.a = 38.72983346207417d;
+        this.b = 0.5d;
+        this.c = false;
+        this.j = new Object();
+        this.i = f;
     }
 }

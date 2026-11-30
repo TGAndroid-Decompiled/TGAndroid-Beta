@@ -1,28 +1,69 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-public final class ob5 extends AnimatorListenerAdapter {
-    public final nb5 a;
-    public final yc b;
-    public final WindowManager c;
-    public final FrameLayout d;
-    public final a81 e;
-    public final pb5 f;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class ob5 extends lne {
+    public final ArrayList a;
+    public final ArrayList b;
+    public final rb5 c;
 
-    public ob5(pb5 pb5Var, nb5 nb5Var, yc ycVar, WindowManager windowManager, FrameLayout frameLayout, a81 a81Var) {
-        this.f = pb5Var;
-        this.a = nb5Var;
-        this.b = ycVar;
-        this.c = windowManager;
-        this.d = frameLayout;
-        this.e = a81Var;
+    public ob5(rb5 rb5Var, ArrayList arrayList, ArrayList arrayList2) {
+        this.c = rb5Var;
+        this.a = arrayList;
+        this.b = arrayList2;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        ep7.f(this.f.h).d(new qx4(this.a, this.b, this.c, this.d, this.e, (byte) 7));
+    public final boolean a(int i, int i2) {
+        return true;
+    }
+
+    @Override
+    public final boolean b(int i, int i2) {
+        TLRPC.GroupCallParticipant groupCallParticipant;
+        TLRPC.GroupCallParticipant groupCallParticipant2;
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        rb5 rb5Var = this.c;
+        if (i < size && i2 < rb5Var.e.size()) {
+            return ((fd2) arrayList.get(i)).equals(rb5Var.e.get(i2));
+        }
+        int size2 = i - arrayList.size();
+        ArrayList arrayList2 = rb5Var.e;
+        ArrayList arrayList3 = rb5Var.e;
+        ArrayList arrayList4 = rb5Var.f;
+        int size3 = i2 - arrayList2.size();
+        ArrayList arrayList5 = this.b;
+        if (size3 >= 0 && size3 < arrayList4.size() && size2 >= 0 && size2 < arrayList5.size()) {
+            if (a77.B1(((TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == a77.B1(((TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer)) {
+                return true;
+            }
+            return false;
+        }
+        if (i < arrayList.size()) {
+            groupCallParticipant = ((fd2) arrayList.get(i)).a;
+        } else {
+            groupCallParticipant = (TLRPC.GroupCallParticipant) arrayList5.get(size2);
+        }
+        if (i2 < arrayList3.size()) {
+            groupCallParticipant2 = ((fd2) arrayList3.get(i2)).a;
+        } else {
+            groupCallParticipant2 = (TLRPC.GroupCallParticipant) arrayList4.get(size3);
+        }
+        if (a77.B1(groupCallParticipant.peer) == a77.B1(groupCallParticipant2.peer)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int c() {
+        rb5 rb5Var = this.c;
+        return rb5Var.f.size() + rb5Var.e.size();
+    }
+
+    @Override
+    public final int d() {
+        return this.b.size() + this.a.size();
     }
 }

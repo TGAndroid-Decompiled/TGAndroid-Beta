@@ -3,10 +3,10 @@ package defpackage;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 public final class sm0 implements Runnable {
-    public final byte a = 1;
+    public final byte a = 0;
     public final TLRPC.Chat b;
 
-    public sm0(kxa kxaVar, TLRPC.Chat chat) {
+    public sm0(sya syaVar, TLRPC.Chat chat) {
         this.b = chat;
     }
 
@@ -24,7 +24,7 @@ public final class sm0 implements Runnable {
                 }
                 return;
             default:
-                kxa.h2(k4b.c0(chat, true));
+                sya.h2(q5b.d0(chat, true));
                 return;
         }
     }

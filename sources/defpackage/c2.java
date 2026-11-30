@@ -1,11 +1,11 @@
 package defpackage;
-public abstract class c2 extends tw5 implements ix2, dy2 {
-    public final vx2 d;
+public abstract class c2 extends wx5 implements kx2, fy2 {
+    public final xx2 d;
 
-    public c2(vx2 vx2Var, boolean z) {
+    public c2(xx2 xx2Var, boolean z) {
         super(z);
-        y((fw5) vx2Var.get(og5.c));
-        this.d = vx2Var.plus(this);
+        y((ix5) xx2Var.get(sh5.c));
+        this.d = xx2Var.plus(this);
     }
 
     @Override
@@ -16,10 +16,10 @@ public abstract class c2 extends tw5 implements ix2, dy2 {
     @Override
     public final void G(Object obj) {
         boolean z;
-        if (obj instanceof hq2) {
-            hq2 hq2Var = (hq2) obj;
-            Throwable th = hq2Var.a;
-            if (ex.a.getIntVolatile(hq2Var, hq2.b) != 0) {
+        if (obj instanceof iq2) {
+            iq2 iq2Var = (iq2) obj;
+            Throwable th = iq2Var.a;
+            if (ex.a.getIntVolatile(iq2Var, iq2.b) != 0) {
                 z = true;
             } else {
                 z = false;
@@ -30,20 +30,20 @@ public abstract class c2 extends tw5 implements ix2, dy2 {
         Q(obj);
     }
 
-    public final void R(gy2 gy2Var, c2 c2Var, ft4 ft4Var) {
-        int ordinal = gy2Var.ordinal();
-        xbc xbcVar = xbc.a;
+    public final void R(iy2 iy2Var, c2 c2Var, kt4 kt4Var) {
+        int ordinal = iy2Var.ordinal();
+        edc edcVar = edc.a;
         if (ordinal != 0) {
             if (ordinal != 1) {
                 if (ordinal != 2) {
                     if (ordinal == 3) {
                         try {
-                            vx2 vx2Var = this.d;
-                            Object c = ukd.c(vx2Var, null);
-                            iac.a(2, ft4Var);
-                            Object invoke = ft4Var.invoke(c2Var, this);
-                            ukd.a(vx2Var, c);
-                            if (invoke != ey2.a) {
+                            xx2 xx2Var = this.d;
+                            Object c = smd.c(xx2Var, null);
+                            pbc.a(2, kt4Var);
+                            Object invoke = kt4Var.invoke(c2Var, this);
+                            smd.a(xx2Var, c);
+                            if (invoke != gy2.a) {
                                 resumeWith(invoke);
                                 return;
                             }
@@ -54,25 +54,25 @@ public abstract class c2 extends tw5 implements ix2, dy2 {
                     }
                     throw new RuntimeException();
                 }
-                use.a(((qf0) ft4Var).create(c2Var, this)).resumeWith(xbcVar);
+                pue.a(((qf0) kt4Var).create(c2Var, this)).resumeWith(edcVar);
                 return;
             }
             return;
         }
         try {
-            iac.c(use.a(((qf0) ft4Var).create(c2Var, this)), xbcVar);
+            pbc.c(pue.a(((qf0) kt4Var).create(c2Var, this)), edcVar);
         } finally {
-            resumeWith(new qg9(th));
+            resumeWith(new xh9(th));
         }
     }
 
     @Override
-    public final vx2 c() {
+    public final xx2 c() {
         return this.d;
     }
 
     @Override
-    public final vx2 getContext() {
+    public final xx2 getContext() {
         return this.d;
     }
 
@@ -83,20 +83,20 @@ public abstract class c2 extends tw5 implements ix2, dy2 {
 
     @Override
     public final void resumeWith(Object obj) {
-        Throwable a = rg9.a(obj);
+        Throwable a = yh9.a(obj);
         if (a != null) {
-            obj = new hq2(a, false);
+            obj = new iq2(a, false);
         }
         Object C = C(obj);
-        if (C == vhd.b) {
+        if (C == sjd.b) {
             return;
         }
         g(C);
     }
 
     @Override
-    public final void x(iq2 iq2Var) {
-        pge.a(this.d, iq2Var);
+    public final void x(jq2 jq2Var) {
+        tie.a(this.d, jq2Var);
     }
 
     public void Q(Object obj) {

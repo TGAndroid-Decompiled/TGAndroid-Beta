@@ -1,36 +1,42 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class tpc implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final wpc b;
+import org.telegram.messenger.voip.Instance;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.messenger.voip.VoIPService;
+public final class tpc implements NativeInstance.AudioLevelsCallback, Instance.OnStateUpdatedListener, Instance.OnSignalBarsUpdatedListener, Instance.OnSignalingDataListener, Instance.OnRemoteMediaStateUpdatedListener, NativeInstance.BroadcastStateCallback {
+    public final VoIPService a;
 
-    public tpc(wpc wpcVar, byte b) {
-        this.a = b;
-        this.b = wpcVar;
+    public tpc(VoIPService voIPService) {
+        this.a = voIPService;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        wpc wpcVar = this.b;
-        switch (b) {
-            case 0:
-                wpcVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wpcVar.invalidate();
-                return;
-            case 1:
-                wpcVar.x = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                wpcVar.invalidate();
-                return;
-            case 2:
-                wpcVar.s = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                wpcVar.invalidate();
-                return;
-            default:
-                wpcVar.r = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                wpcVar.invalidate();
-                return;
-        }
+    public final void onBroadcastStateChanged(boolean z, boolean z2) {
+        this.a.lambda$createGroupInstance$77(z, z2);
+    }
+
+    @Override
+    public final void onMediaStateUpdated(int i, int i2) {
+        this.a.lambda$initiateActualEncryptedCall$84(i, i2);
+    }
+
+    @Override
+    public final void onSignalBarsUpdated(int i) {
+        this.a.onSignalBarCountChanged(i);
+    }
+
+    @Override
+    public final void onSignalingData(byte[] bArr) {
+        this.a.onSignalingData(bArr);
+    }
+
+    @Override
+    public final void onStateUpdated(int i, boolean z) {
+        this.a.onConnectionStateChanged(i, z);
+    }
+
+    @Override
+    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
+        this.a.lambda$initiateActualEncryptedCall$82(iArr, fArr, zArr);
     }
 }

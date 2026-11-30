@@ -1,11 +1,14 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public final class tkc extends ViewGroup.LayoutParams {
-    public boolean a;
-    public int b;
-    public float c;
-    public boolean d;
-    public int e;
-    public int f;
+import android.view.View;
+public interface tkc {
+    int A();
+
+    int I();
+
+    View R(int i);
+
+    int U(View view);
+
+    int r(View view);
 }

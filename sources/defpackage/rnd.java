@@ -1,83 +1,24 @@
 package defpackage;
+public abstract class rnd {
+    public static final l94 a;
+    public static final l94 b;
+    public static final l94 c;
+    public static final l94 d;
+    public static final l94[] e;
 
-import java.util.ListIterator;
-public final class rnd extends mcc implements ListIterator {
-    public final int b;
-    public int c;
-    public final lpd d;
-
-    public rnd(lpd lpdVar, int i) {
-        super((byte) 10);
-        int size = lpdVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = lpdVar;
-            return;
-        }
-        bv3.g(a8f.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        kr5.n();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        kr5.n();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    static {
+        l94 l94Var = new l94("client_side_logging", 1L);
+        l94 l94Var2 = new l94("cxless_client_minimal", 1L);
+        a = l94Var2;
+        l94 l94Var3 = new l94("cxless_caf_control", 1L);
+        l94 l94Var4 = new l94("module_flag_control", 1L);
+        b = l94Var4;
+        l94 l94Var5 = new l94("discovery_hint_supply", 1L);
+        l94 l94Var6 = new l94("relay_casting_set_active_account", 1L);
+        l94 l94Var7 = new l94("analytics_proto_enum_translation", 1L);
+        c = l94Var7;
+        l94 l94Var8 = new l94("integer_to_integer_map", 1L);
+        d = l94Var8;
+        e = new l94[]{l94Var, l94Var2, l94Var3, l94Var4, l94Var5, l94Var6, l94Var7, l94Var8, new l94("relay_casting_set_remote_casting_mode", 1L), new l94("get_relay_access_token", 1L), new l94("get_cast_settings", 1L), new l94("set_bundle_setting", 1L), new l94("get_client_updated_info", 1L)};
     }
 }

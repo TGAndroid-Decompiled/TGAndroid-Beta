@@ -1,6 +1,7 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 public interface xbb {
-    void c(mcb mcbVar, boolean z, boolean z2, boolean z3, boolean z4, TLRPC.InputPeer inputPeer, int i, pbb pbbVar, ibb ibbVar);
+    Bitmap h(BitmapFactory.Options options);
 }

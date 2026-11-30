@@ -1,6 +1,6 @@
 package defpackage;
+public interface ipf {
+    xpf zzb(Class cls);
 
-import java.io.Serializable;
-public final class ipf extends bpf implements Serializable, vkd {
-    public transient up2 c;
+    boolean zzc(Class cls);
 }

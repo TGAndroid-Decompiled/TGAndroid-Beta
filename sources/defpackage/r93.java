@@ -1,36 +1,20 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class r93 implements DialogInterface.OnClickListener {
-    public final byte a;
-    public final int b;
-
-    public r93(int i, byte b) {
-        this.a = b;
-        this.b = i;
-    }
-
-    @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        switch (this.a) {
-            case 0:
-                int i2 = 2 - i;
-                if (i2 == this.b) {
-                    kha.v(-1);
-                    return;
-                } else {
-                    kha.v(i2);
-                    return;
-                }
-            default:
-                int i3 = 2 - i;
-                if (i3 == this.b) {
-                    kha.v(-1);
-                    return;
-                } else {
-                    kha.v(i3);
-                    return;
-                }
-        }
+import androidx.car.app.model.DateTimeWithZone;
+import j$.time.LocalDateTime;
+import j$.time.ZoneId;
+import j$.time.ZoneOffset;
+import j$.time.ZonedDateTime;
+import j$.time.format.TextStyle;
+import j$.util.Objects;
+import java.util.Locale;
+import java.util.concurrent.TimeUnit;
+public abstract class r93 {
+    public static DateTimeWithZone a(ZonedDateTime zonedDateTime) {
+        Objects.requireNonNull(zonedDateTime);
+        LocalDateTime p = zonedDateTime.p();
+        ZoneId zone = zonedDateTime.getZone();
+        ZoneOffset offset = zone.getRules().getOffset(p);
+        return DateTimeWithZone.create(TimeUnit.SECONDS.toMillis(p.toEpochSecond(offset)), offset.getTotalSeconds(), zone.getDisplayName(TextStyle.SHORT, Locale.getDefault()));
     }
 }

@@ -1,17 +1,6 @@
 package defpackage;
-public final class ire implements us7 {
-    public static final ire a = new Object();
-
-    static {
-        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class ire {
+    public static final java.io.Serializable a(defpackage.on4 r4, defpackage.pn4 r5, defpackage.kx2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ire.a(on4, pn4, kx2):java.io.Serializable");
     }
 }

@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
-public final class pp0 implements zec {
+public final class pp0 implements ggc {
     public final byte a;
 
     public pp0(byte b) {
@@ -22,16 +22,16 @@ public final class pp0 implements zec {
                 return;
             case 1:
                 ArrayList arrayList = (ArrayList) obj;
-                ccc cccVar = (ccc) obj2;
-                ArrayList m = r7c.m();
+                jdc jdcVar = (jdc) obj2;
+                ArrayList m = y8c.m();
                 int size = m.size();
                 int i = 0;
                 while (i < size) {
                     Object obj3 = m.get(i);
                     i++;
                     int i2 = hr0.b;
-                    tac K = tac.K(hr0.class);
-                    K.H = (k7c) obj3;
+                    acc K = acc.K(hr0.class);
+                    K.H = (r8c) obj3;
                     arrayList.add(K);
                 }
                 return;

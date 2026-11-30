@@ -18,19 +18,19 @@ public final class bi1 implements RequestDelegate {
         ii1 ii1Var = this.b;
         switch (b) {
             case 0:
-                gl.d3(new a31(ii1Var, tLObject, (byte) 26));
+                hl.d3(new a31(ii1Var, tLObject, (byte) 26));
                 return;
             case 1:
-                gl.d3(new a31(ii1Var, tL_error, (byte) 25));
+                hl.d3(new a31(ii1Var, tL_error, (byte) 25));
                 return;
             case 2:
                 if (tLObject instanceof TLRPC.TL_boolTrue) {
-                    gl.d3(new zh1(ii1Var, (byte) 3));
+                    hl.d3(new zh1(ii1Var, (byte) 3));
                     return;
                 }
                 return;
             default:
-                gl.d3(new tu0(ii1Var, tL_error, tLObject, (byte) 20));
+                hl.d3(new tu0(ii1Var, tL_error, tLObject, (byte) 20));
                 return;
         }
     }

@@ -1,87 +1,134 @@
 package defpackage;
-
-import android.os.SystemClock;
-import org.telegram.ui.ActionBar.e;
 public final class jb4 {
-    public final ua4 a;
-    public db4 b;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public e g;
+    public final long a;
+    public final long b;
+    public final long c;
+    public final int d;
+    public final String e;
+    public final hb4 f;
+    public String g;
+    public String h;
+    public Integer i;
+    public final int j;
+    public long k;
+    public int l;
 
-    public jb4(bv3 bv3Var, ua4 ua4Var) {
-        this.a = ua4Var;
+    public jb4(long j, long j2, int i, String str, String str2, String str3, hb4 hb4Var, int i2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.d = i;
+        this.g = str;
+        this.h = str2;
+        this.e = str3;
+        this.f = hb4Var;
+        this.j = i2;
+        this.c = j3;
     }
 
-    public final void a(db4 db4Var, boolean z, boolean z2) {
-        boolean z3;
-        b();
-        this.b = db4Var;
-        this.c = SystemClock.uptimeMillis();
-        this.d = z;
-        if (z && z2) {
-            z3 = true;
+    public static jb4 a(String str) {
+        Long valueOf;
+        String str2;
+        hb4 hb4Var;
+        String[] split = str.split("\t");
+        Integer num = null;
+        if (split[6].equals("null")) {
+            valueOf = null;
         } else {
-            z3 = false;
+            valueOf = Long.valueOf(split[6]);
         }
-        this.e = z3;
-        this.g = null;
-        this.f = true;
-    }
-
-    public final void b() {
-        Integer num;
-        db4 db4Var = this.b;
-        if (db4Var != null) {
-            this.b = null;
-            if (this.e) {
-                num = Integer.valueOf((int) (SystemClock.uptimeMillis() - this.c));
-            } else {
-                num = null;
-            }
-            String str = this.a.b;
-            if (db4Var == ab4.h) {
-                ab4.h = null;
-            }
-            db4Var.i = num;
-            if (str != null) {
-                ab4.e.postRunnable(new ta4(str, db4Var, (byte) 0));
-            }
-        }
-    }
-
-    public final void c(boolean z, boolean z2, boolean z3, e eVar) {
-        boolean z4;
-        boolean z5 = false;
-        if (this.b != null && SystemClock.uptimeMillis() - this.c >= 3600000) {
-            z4 = true;
+        long parseLong = Long.parseLong(split[0]);
+        long parseLong2 = Long.parseLong(split[1]);
+        int parseInt = Integer.parseInt(split[2]);
+        String str3 = split[3];
+        String str4 = split[4];
+        if (str4.equals("null")) {
+            str2 = null;
         } else {
-            z4 = false;
+            str2 = str4;
         }
-        db4 db4Var = this.b;
-        if (db4Var != null && (!z || z4)) {
-            this.e = true;
+        String str5 = split[5];
+        if (valueOf == null && split[8].equals("null")) {
+            hb4Var = null;
+        } else {
+            int parseInt2 = Integer.parseInt(split[7]);
+            String str6 = split[8];
+            if (str6.equals("null")) {
+                str6 = null;
+            }
+            hb4Var = new hb4(valueOf, parseInt2, str6);
         }
-        if (db4Var != null && !z && this.g == null) {
-            this.g = eVar;
+        jb4 jb4Var = new jb4(parseLong, parseLong2, parseInt, str3, str2, str5, hb4Var, Integer.parseInt(split[10]), Long.parseLong(split[11]));
+        if (!split[9].equals("null")) {
+            num = Integer.valueOf(split[9]);
         }
-        e eVar2 = this.g;
-        if (eVar2 != null && eVar != eVar2) {
-            z5 = true;
-        }
-        if (db4Var != null && this.e && (z4 || (!this.d ? !((!z2 || this.f) && !z5) : !z3))) {
-            b();
-        }
-        this.f = z2;
+        jb4Var.i = num;
+        jb4Var.k = Long.parseLong(split[12]);
+        jb4Var.l = Integer.parseInt(split[13]);
+        return jb4Var;
     }
 
-    public final void d(long j) {
-        if (this.b != null) {
-            if ((!this.d || !this.e) && j >= this.c + 1000) {
-                b();
-            }
+    public final String b() {
+        hb4 hb4Var;
+        String str;
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.a);
+        sb.append("\t");
+        sb.append(this.b);
+        sb.append("\t");
+        sb.append(this.d);
+        sb.append("\t");
+        sb.append(this.g);
+        sb.append("\t");
+        sb.append(this.h);
+        sb.append("\t");
+        sb.append(this.e);
+        sb.append("\t");
+        if (this.f == null) {
+            str = "null\t0\tnull";
+        } else {
+            str = hb4Var.a + "\t" + hb4Var.b + "\t" + hb4Var.c;
         }
+        sb.append(str);
+        sb.append("\t");
+        sb.append(this.i);
+        sb.append("\t");
+        sb.append(this.j);
+        sb.append("\t");
+        sb.append(this.c);
+        sb.append("\t");
+        sb.append(this.k);
+        sb.append("\t");
+        sb.append(this.l);
+        return sb.toString();
+    }
+
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.g);
+        String str2 = "";
+        if (this.h == null) {
+            str = "";
+        } else {
+            str = b00.k(new StringBuilder("("), this.h, ")");
+        }
+        sb.append(str);
+        sb.append(" ");
+        sb.append(-this.a);
+        sb.append(":");
+        sb.append(this.d);
+        sb.append(" ");
+        sb.append(this.e);
+        sb.append(" ");
+        Object obj = this.f;
+        if (obj == null) {
+            obj = "-#0 -";
+        }
+        sb.append(obj);
+        if (this.i != null) {
+            str2 = " " + this.i + "ms";
+        }
+        sb.append(str2);
+        return sb.toString();
     }
 }

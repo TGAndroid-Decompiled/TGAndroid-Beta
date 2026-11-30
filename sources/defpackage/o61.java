@@ -10,18 +10,18 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 import java.util.HashSet;
-public final class o61 extends FrameLayout implements hqb {
+public final class o61 extends FrameLayout implements qrb {
     public float[] E;
     public final a71 F;
-    public final hn a;
+    public final in a;
     public final TextView[] b;
     public final RectF c;
-    public final zb6 d;
+    public final dd6 d;
     public Float e;
     public Float f;
-    public final lm h;
-    public final lm n;
-    public final lm r;
+    public final mm h;
+    public final mm n;
+    public final mm r;
     public final Paint s;
     public final Paint w;
     public final Paint x;
@@ -33,49 +33,49 @@ public final class o61 extends FrameLayout implements hqb {
         this.F = a71Var;
         this.b = new TextView[3];
         this.c = new RectF();
-        this.d = new zb6();
-        t43 t43Var = t43.h;
-        this.h = new lm(450L, this, t43Var);
-        this.n = new lm(450L, this, t43Var);
-        this.r = new lm(450L, this, t43Var);
+        this.d = new dd6();
+        v43 v43Var = v43.h;
+        this.h = new mm(450L, this, v43Var);
+        this.n = new mm(450L, this, v43Var);
+        this.r = new mm(450L, this, v43Var);
         this.s = new Paint(1);
         this.w = new Paint(1);
         this.x = new Paint(1);
-        hn hnVar = new hn(context, false, false, false);
-        this.a = hnVar;
-        hnVar.b(0.35f, 350L, t43Var);
-        hnVar.setTypeface(gl.o());
-        hnVar.setTextSize(gl.M(20.0f));
-        hnVar.setText(sc6.M0(2131744465, null));
-        hnVar.setGravity(17);
-        nrb.U(hnVar, pqb.G6, null);
-        addView(hnVar, que.e(-2, 26, 49));
+        in inVar = new in(context, false, false, false);
+        this.a = inVar;
+        inVar.b(0.35f, 350L, v43Var);
+        inVar.setTypeface(hl.o());
+        inVar.setTextSize(hl.M(20.0f));
+        inVar.setText(xd6.M0(2131744465, null));
+        inVar.setGravity(17);
+        vsb.U(inVar, xrb.G6, null);
+        addView(inVar, rwe.e(-2, 26, 49));
         for (int i = 0; i < 3; i++) {
             this.b[i] = new TextView(context);
             this.b[i].setTextSize(1, 13.0f);
             this.b[i].setGravity(17);
-            this.b[i].setPadding(gl.M(24.0f), 0, gl.M(24.0f), 0);
+            this.b[i].setPadding(hl.M(24.0f), 0, hl.M(24.0f), 0);
             if (i == 0) {
-                this.b[i].setText(sc6.M0(2131744464, null));
+                this.b[i].setText(xd6.M0(2131744464, null));
             } else if (i == 1) {
                 this.b[i].setAlpha(0.0f);
-                this.b[i].setText(sc6.M0(2131744462, null));
+                this.b[i].setText(xd6.M0(2131744462, null));
                 this.b[i].setVisibility(4);
             } else if (i == 2) {
-                this.b[i].setText(sc6.M0(2131744470, null));
+                this.b[i].setText(xd6.M0(2131744470, null));
                 this.b[i].setAlpha(0.0f);
                 this.b[i].setVisibility(4);
             }
-            nrb.X(this.b[i], pqb.B6, null);
+            vsb.X(this.b[i], xrb.B6, null);
             View view = this.b[i];
             if (i == 2) {
                 f = 12.0f;
             } else {
                 f = -6.0f;
             }
-            addView(view, que.d(-2, -2.0f, 17, 0.0f, f, 0.0f, 0.0f));
+            addView(view, rwe.d(-2, -2.0f, 17, 0.0f, f, 0.0f, 0.0f));
         }
-        this.d.f(pqb.w0(null, pqb.z8, false), pqb.p1(0.2f, pqb.w0(null, pqb.B6, false)));
+        this.d.f(xrb.w0(null, xrb.z8, false), xrb.p1(0.2f, xrb.w0(null, xrb.B6, false)));
         this.d.j(4.0f);
         this.d.setCallback(this);
     }
@@ -106,24 +106,24 @@ public final class o61 extends FrameLayout implements hqb {
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(pqb.z8));
+        hashSet.add(Integer.valueOf(xrb.z8));
     }
 
     public final void b(float f, float f2, boolean z) {
         String M0;
         if (z) {
-            M0 = sc6.M0(2131744465, null);
+            M0 = xd6.M0(2131744465, null);
         } else {
-            M0 = sc6.M0(2131744471, null);
+            M0 = xd6.M0(2131744471, null);
         }
         this.a.setText(M0);
         if (z) {
             int i = (f > 0.01f ? 1 : (f == 0.01f ? 0 : -1));
             TextView[] textViewArr = this.b;
             if (i < 0) {
-                textViewArr[1].setText(sc6.a0(null, null, 2131744461, a71.j0(f)));
+                textViewArr[1].setText(xd6.a0(null, null, 2131744461, a71.k0(f)));
             } else {
-                textViewArr[1].setText(sc6.a0(null, null, 2131744462, a71.j0(f)));
+                textViewArr[1].setText(xd6.a0(null, null, 2131744462, a71.k0(f)));
             }
             c(1);
         } else {
@@ -192,7 +192,7 @@ public final class o61 extends FrameLayout implements hqb {
             }
             textView.setAlpha(f);
             if (!z) {
-                f2 = gl.M(8.0f);
+                f2 = hl.M(8.0f);
             }
             textView.setTranslationY(f2);
             invalidate();
@@ -200,9 +200,9 @@ public final class o61 extends FrameLayout implements hqb {
             if (textView.getVisibility() != 0) {
                 textView.setVisibility(0);
                 textView.setAlpha(0.0f);
-                textView.setTranslationY(gl.M(8.0f));
+                textView.setTranslationY(hl.M(8.0f));
             }
-            textView.animate().alpha(1.0f).translationY(0.0f).setInterpolator(t43.h).setDuration(340L).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+            textView.animate().alpha(1.0f).translationY(0.0f).setInterpolator(v43.h).setDuration(340L).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
                 public final o61 b;
 
                 {
@@ -224,7 +224,7 @@ public final class o61 extends FrameLayout implements hqb {
                 }
             }).start();
         } else {
-            textView.animate().alpha(0.0f).translationY(gl.M(8.0f)).setListener(new dg4(textView)).setInterpolator(t43.h).setDuration(340L).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+            textView.animate().alpha(0.0f).translationY(hl.M(8.0f)).setListener(new jg4(textView)).setInterpolator(v43.h).setDuration(340L).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
                 public final o61 b;
 
                 {
@@ -270,8 +270,8 @@ public final class o61 extends FrameLayout implements hqb {
         } else {
             floatValue = f4.floatValue();
         }
-        lm lmVar = this.h;
-        float e2 = lmVar.e(false, floatValue);
+        mm mmVar = this.h;
+        float e2 = mmVar.e(false, floatValue);
         Float f5 = this.f;
         if (f5 == null) {
             floatValue2 = 0.0f;
@@ -279,58 +279,58 @@ public final class o61 extends FrameLayout implements hqb {
             floatValue2 = f5.floatValue();
         }
         float e3 = this.n.e(false, floatValue2);
-        int i2 = pqb.z8;
-        int w0 = pqb.w0(null, i2, false);
+        int i2 = xrb.z8;
+        int w0 = xrb.w0(null, i2, false);
         Paint paint = this.s;
         paint.setColor(w0);
         paint.setAlpha((int) (paint.getAlpha() * alpha));
-        RectF rectF2 = gl.P;
+        RectF rectF2 = hl.P;
         RectF rectF3 = this.c;
         float f6 = 1.0f - e;
-        rectF2.set(Math.max((Math.max(gl.M(4.0f), rectF3.width() * e3) * f6) + rectF3.left, (Math.max(gl.M(4.0f), rectF3.width() * e2) * f6) + rectF3.left) + gl.M(1.0f), rectF3.top, rectF3.right, rectF3.bottom);
-        if (rectF2.left < rectF2.right && rectF2.width() > gl.M(3.0f)) {
+        rectF2.set(Math.max((Math.max(hl.M(4.0f), rectF3.width() * e3) * f6) + rectF3.left, (Math.max(hl.M(4.0f), rectF3.width() * e2) * f6) + rectF3.left) + hl.M(1.0f), rectF3.top, rectF3.right, rectF3.bottom);
+        if (rectF2.left < rectF2.right && rectF2.width() > hl.M(3.0f)) {
             rectF = rectF3;
-            a(gl.M(gl.V1(e, 1, 2)), gl.M(2.0f), canvas, paint, rectF2);
+            a(hl.M(hl.V1(e, 1, 2)), hl.M(2.0f), canvas, paint, rectF2);
         } else {
             rectF = rectF3;
         }
-        zb6 zb6Var = this.d;
-        zb6Var.e(rectF);
-        zb6Var.setAlpha((int) (255.0f * alpha * e));
-        zb6Var.draw(canvas);
-        int i3 = pqb.h7;
-        int f7 = en2.f(0.75f, pqb.w0(null, i3, false), pqb.w0(null, i2, false));
+        dd6 dd6Var = this.d;
+        dd6Var.e(rectF);
+        dd6Var.setAlpha((int) (255.0f * alpha * e));
+        dd6Var.draw(canvas);
+        int i3 = xrb.h7;
+        int f7 = fn2.f(0.75f, xrb.w0(null, i3, false), xrb.w0(null, i2, false));
         Paint paint2 = this.x;
         paint2.setColor(f7);
         paint2.setAlpha((int) (paint2.getAlpha() * alpha));
-        rectF2.set((Math.max(gl.M(4.0f), rectF.width() * e2) * f6) + rectF.left + gl.M(1.0f), rectF.top, (Math.max(gl.M(4.0f), rectF.width() * e3) * f6) + rectF.left, rectF.bottom);
-        if (rectF2.width() > gl.M(3.0f)) {
-            float M = gl.M(1.0f);
+        rectF2.set((Math.max(hl.M(4.0f), rectF.width() * e2) * f6) + rectF.left + hl.M(1.0f), rectF.top, (Math.max(hl.M(4.0f), rectF.width() * e3) * f6) + rectF.left, rectF.bottom);
+        if (rectF2.width() > hl.M(3.0f)) {
+            float M = hl.M(1.0f);
             if (e3 > 0.97f) {
                 f3 = 2.0f;
             } else {
                 f3 = 1.0f;
             }
-            float M2 = gl.M(f3);
+            float M2 = hl.M(f3);
             i = i3;
             a(M, M2, canvas, paint2, rectF2);
         } else {
             i = i3;
         }
-        int w02 = pqb.w0(null, i, false);
+        int w02 = xrb.w0(null, i, false);
         Paint paint3 = this.w;
         paint3.setColor(w02);
         paint3.setAlpha((int) (paint3.getAlpha() * alpha));
         float f8 = rectF.left;
-        rectF2.set(f8, rectF.top, (Math.max(gl.M(4.0f), rectF.width() * e2) * f6) + f8, rectF.bottom);
-        float M3 = gl.M(2.0f);
+        rectF2.set(f8, rectF.top, (Math.max(hl.M(4.0f), rectF.width() * e2) * f6) + f8, rectF.bottom);
+        float M3 = hl.M(2.0f);
         if (e2 > 0.97f) {
             f2 = 2.0f;
         } else {
             f2 = 1.0f;
         }
-        a(M3, gl.M(f2), canvas, paint3, rectF2);
-        if (e > 0.0f || lmVar.i) {
+        a(M3, hl.M(f2), canvas, paint3, rectF2);
+        if (e > 0.0f || mmVar.i) {
             invalidate();
         }
         super.dispatchDraw(canvas);
@@ -341,9 +341,9 @@ public final class o61 extends FrameLayout implements hqb {
         int i3;
         int i4;
         int size = View.MeasureSpec.getSize(i);
-        int min = (int) Math.min(gl.M(174.0f), size * 0.8d);
+        int min = (int) Math.min(hl.M(174.0f), size * 0.8d);
         measureChildren(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
-        int M = gl.M(72.0f);
+        int M = hl.M(72.0f);
         int i5 = 0;
         int i6 = 0;
         while (true) {
@@ -351,7 +351,7 @@ public final class o61 extends FrameLayout implements hqb {
             if (i5 < textViewArr.length) {
                 int measuredHeight = textViewArr[i5].getMeasuredHeight();
                 if (i5 == 2) {
-                    i4 = gl.M(16.0f);
+                    i4 = hl.M(16.0f);
                 } else {
                     i4 = 0;
                 }
@@ -359,7 +359,7 @@ public final class o61 extends FrameLayout implements hqb {
                 i5++;
             } else {
                 setMeasuredDimension(size, M + i6);
-                this.c.set((size - min) / 2.0f, i3 - gl.M(30.0f), (size + min) / 2.0f, i3 - gl.M(26.0f));
+                this.c.set((size - min) / 2.0f, i3 - hl.M(30.0f), (size + min) / 2.0f, i3 - hl.M(26.0f));
                 return;
             }
         }
@@ -368,13 +368,13 @@ public final class o61 extends FrameLayout implements hqb {
     @Override
     public final void updateColors() {
         try {
-            zb6 zb6Var = this.d;
-            if (zb6Var != null) {
-                zb6Var.f(pqb.w0(null, pqb.z8, false), pqb.p1(0.2f, pqb.w0(null, pqb.B6, false)));
+            dd6 dd6Var = this.d;
+            if (dd6Var != null) {
+                dd6Var.f(xrb.w0(null, xrb.z8, false), xrb.p1(0.2f, xrb.w0(null, xrb.B6, false)));
                 invalidate();
             }
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
     }
 }

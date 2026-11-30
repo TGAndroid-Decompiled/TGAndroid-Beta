@@ -1,65 +1,68 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Arrays;
+import android.net.Uri;
+import j$.util.Objects;
 import java.util.List;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class gv6 extends c4 {
-    public static final Parcelable.Creator<gv6> CREATOR = new wnd((byte) 12);
-    public int a;
-    public String b;
-    public ArrayList c;
-    public ArrayList d;
-    public double e;
+public final class gv6 {
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public final Uri a;
+    public final String b;
+    public final dv6 c;
+    public final xu6 d;
+    public final List e;
+    public final String f;
+    public final sq5 g;
+    public final long h;
 
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            int i = this.a;
-            if (i != 0) {
-                if (i == 1) {
-                    jSONObject.put("containerType", "AUDIOBOOK_CONTAINER");
-                }
-            } else {
-                jSONObject.put("containerType", "GENERIC_CONTAINER");
-            }
-            if (!TextUtils.isEmpty(this.b)) {
-                jSONObject.put("title", this.b);
-            }
-            ArrayList arrayList = this.c;
-            if (arrayList != null && !arrayList.isEmpty()) {
-                JSONArray jSONArray = new JSONArray();
-                ArrayList arrayList2 = this.c;
-                int size = arrayList2.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList2.get(i2);
-                    i2++;
-                    jSONArray.put(((qu6) obj).d());
-                }
-                jSONObject.put("sections", jSONArray);
-            }
-            ArrayList arrayList3 = this.d;
-            if (arrayList3 != null && !arrayList3.isEmpty()) {
-                jSONObject.put("containerImages", rcd.b(this.d));
-            }
-            jSONObject.put("containerDuration", this.e);
-        } catch (JSONException unused) {
+    static {
+        String str = egc.a;
+        i = "0";
+        j = "1";
+        k = "2";
+        l = "3";
+        m = "4";
+        n = "5";
+        o = "6";
+        p = "7";
+    }
+
+    public gv6(Uri uri, String str, dv6 dv6Var, xu6 xu6Var, List list, String str2, sq5 sq5Var, long j2) {
+        this.a = uri;
+        this.b = oi7.n(str);
+        this.c = dv6Var;
+        this.d = xu6Var;
+        this.e = list;
+        this.f = str2;
+        this.g = sq5Var;
+        pq5 p2 = sq5.p();
+        for (int i2 = 0; i2 < sq5Var.size(); i2++) {
+            kv6 kv6Var = (kv6) sq5Var.get(i2);
+            ?? obj = new Object();
+            obj.a = kv6Var.a;
+            obj.b = kv6Var.b;
+            obj.c = kv6Var.c;
+            obj.d = kv6Var.d;
+            obj.e = kv6Var.e;
+            obj.f = kv6Var.f;
+            obj.g = kv6Var.g;
+            p2.c(new kv6(obj));
         }
-        return jSONObject;
+        p2.f();
+        this.h = j2;
     }
 
     public final boolean equals(Object obj) {
         if (this != obj) {
             if (obj instanceof gv6) {
                 gv6 gv6Var = (gv6) obj;
-                if (this.a == gv6Var.a && TextUtils.equals(this.b, gv6Var.b) && txe.a(this.c, gv6Var.c) && txe.a(this.d, gv6Var.d) && this.e == gv6Var.e) {
+                if (this.a.equals(gv6Var.a) && Objects.equals(this.b, gv6Var.b) && Objects.equals(this.c, gv6Var.c) && Objects.equals(this.d, gv6Var.d) && this.e.equals(gv6Var.e) && Objects.equals(this.f, gv6Var.f) && this.g.equals(gv6Var.g) && this.h == gv6Var.h) {
                     return true;
                 }
                 return false;
@@ -70,33 +73,36 @@ public final class gv6 extends c4 {
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.b, this.c, this.d, Double.valueOf(this.e)});
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        List unmodifiableList;
-        int r = a1f.r(parcel, 20293);
-        int i2 = this.a;
-        a1f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        a1f.l(parcel, 3, this.b);
-        ArrayList arrayList = this.c;
-        List list = null;
-        if (arrayList == null) {
-            unmodifiableList = null;
+        int hashCode;
+        int hashCode2;
+        int hashCode3;
+        int hashCode4 = this.a.hashCode() * 31;
+        int i2 = 0;
+        String str = this.b;
+        if (str == null) {
+            hashCode = 0;
         } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(arrayList);
+            hashCode = str.hashCode();
         }
-        a1f.p(parcel, 4, unmodifiableList);
-        ArrayList arrayList2 = this.d;
-        if (arrayList2 != null) {
-            list = DesugarCollections.unmodifiableList(arrayList2);
+        int i3 = (hashCode4 + hashCode) * 31;
+        dv6 dv6Var = this.c;
+        if (dv6Var == null) {
+            hashCode2 = 0;
+        } else {
+            hashCode2 = dv6Var.hashCode();
         }
-        a1f.p(parcel, 5, list);
-        double d = this.e;
-        a1f.q(parcel, 6, 8);
-        parcel.writeDouble(d);
-        a1f.s(parcel, r);
+        int i4 = (i3 + hashCode2) * 31;
+        xu6 xu6Var = this.d;
+        if (xu6Var == null) {
+            hashCode3 = 0;
+        } else {
+            hashCode3 = xu6Var.hashCode();
+        }
+        int hashCode5 = (this.e.hashCode() + ((i4 + hashCode3) * 31)) * 31;
+        String str2 = this.f;
+        if (str2 != null) {
+            i2 = str2.hashCode();
+        }
+        return (int) (((this.g.hashCode() + ((hashCode5 + i2) * 31)) * 31 * 31) + this.h);
     }
 }

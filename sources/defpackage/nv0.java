@@ -29,7 +29,7 @@ public final class nv0 extends WebView {
     public final HashMap Q;
     public rv0 R;
     public boolean S;
-    public r29 T;
+    public eb9 T;
     public qv0 U;
     public Runnable V;
     public final int a;
@@ -64,40 +64,40 @@ public final class nv0 extends WebView {
         }
     }
 
-    public final void a(t0d t0dVar) {
+    public final void a(l2d l2dVar) {
         uu0 uu0Var;
-        if (t0dVar != null) {
+        if (l2dVar != null) {
             rv0 rv0Var = this.R;
             boolean z = false;
             if (rv0Var != null && (uu0Var = rv0Var.c) != null) {
-                int i = t0dVar.e;
+                int i = l2dVar.e;
                 if (i != 0) {
                     uu0Var.o(i, true);
                     this.s = true;
                 }
-                int i2 = t0dVar.f;
+                int i2 = l2dVar.f;
                 if (i2 != 0) {
                     this.R.c.o(i2, false);
                     this.w = true;
                 } else {
                     i2 = -1;
                 }
-                Bitmap bitmap = t0dVar.i;
+                Bitmap bitmap = l2dVar.i;
                 if (bitmap != null) {
                     rv0 rv0Var2 = this.R;
                     this.P = bitmap;
                     rv0Var2.getClass();
                     this.N = true;
                 }
-                if (!TextUtils.isEmpty(t0dVar.d)) {
-                    String str = t0dVar.d;
+                if (!TextUtils.isEmpty(l2dVar.d)) {
+                    String str = l2dVar.d;
                     this.r = str;
                     rv0 rv0Var3 = this.R;
                     this.L = str;
                     rv0Var3.F();
                     z = true;
                 }
-                if (kha.s0) {
+                if (qia.s0) {
                     setBackgroundColor(i2);
                 }
             }
@@ -112,7 +112,7 @@ public final class nv0 extends WebView {
     }
 
     public final void b(String str) {
-        yc4.b("[webview] #" + this.a + " " + str);
+        ed4.b("[webview] #" + this.a + " " + str);
     }
 
     public final void c(String str) {
@@ -125,13 +125,13 @@ public final class nv0 extends WebView {
         super.clearHistory();
     }
 
-    public final void d(String str, t0d t0dVar) {
+    public final void d(String str, l2d l2dVar) {
         nx0 nx0Var = this.G;
         if (nx0Var != null) {
             nx0Var.dismiss();
             this.G = null;
         }
-        a(t0dVar);
+        a(l2dVar);
         this.d = str;
         String X = rv0.X(str);
         b("loadUrl " + X + " with cached meta");
@@ -160,8 +160,8 @@ public final class nv0 extends WebView {
 
     public final void e() {
         if (!this.c) {
-            t0d a = t0d.a(this);
-            s84 c = s84.c();
+            l2d a = l2d.a(this);
+            u84 c = u84.c();
             if (a == null) {
                 c.getClass();
             } else {
@@ -177,7 +177,7 @@ public final class nv0 extends WebView {
             o01 o01Var = this.e;
             if (o01Var != null && a != null) {
                 o01Var.d = a;
-                mwd.c(o01Var);
+                oyd.c(o01Var);
             }
         }
     }
@@ -253,19 +253,19 @@ public final class nv0 extends WebView {
     @Override
     public final void loadData(String str, String str2, String str3) {
         this.d = null;
-        StringBuilder l = mqb.l("loadData ", str, " ", str2, " ");
-        l.append(str3);
-        b(l.toString());
+        StringBuilder m = irb.m("loadData ", str, " ", str2, " ");
+        m.append(str3);
+        b(m.toString());
         super.loadData(str, str2, str3);
     }
 
     @Override
     public final void loadDataWithBaseURL(String str, String str2, String str3, String str4, String str5) {
         this.d = null;
-        StringBuilder l = mqb.l("loadDataWithBaseURL ", str, " ", str2, " ");
-        uv6.u(l, str3, " ", str4, " ");
-        l.append(str5);
-        b(l.toString());
+        StringBuilder m = irb.m("loadDataWithBaseURL ", str, " ", str2, " ");
+        uv6.v(m, str3, " ", str4, " ");
+        m.append(str5);
+        b(m.toString());
         super.loadDataWithBaseURL(str, str2, str3, str4, str5);
     }
 
@@ -277,7 +277,7 @@ public final class nv0 extends WebView {
             this.G = null;
         }
         if (!this.c) {
-            a(s84.c().b(gl.K0(str, true)));
+            a(u84.c().b(hl.K0(str, true)));
         }
         this.d = str;
         String X = rv0.X(str);
@@ -292,7 +292,7 @@ public final class nv0 extends WebView {
     @Override
     public final void onAttachedToWindow() {
         b("attached");
-        gl.u(getContext(), true);
+        hl.u(getContext(), true);
         super.onAttachedToWindow();
     }
 
@@ -311,7 +311,7 @@ public final class nv0 extends WebView {
     @Override
     public final void onDetachedFromWindow() {
         b("detached");
-        gl.u(getContext(), false);
+        hl.u(getContext(), false);
         super.onDetachedFromWindow();
     }
 
@@ -344,7 +344,7 @@ public final class nv0 extends WebView {
         if (qv0Var != null) {
             getScrollX();
             getScrollY();
-            ((m) ((kp9) qv0Var).b).M.d0();
+            ((m) ((rq9) qv0Var).b).M.d0();
         }
         getScrollX();
         getScrollY();
@@ -452,7 +452,7 @@ public final class nv0 extends WebView {
             this.G = null;
         }
         if (!this.c) {
-            a(s84.c().b(gl.K0(str, true)));
+            a(u84.c().b(hl.K0(str, true)));
         }
         this.d = str;
         String X = rv0.X(str);

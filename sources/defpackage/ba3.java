@@ -1,88 +1,44 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public class ba3 extends x01 {
-    public ip4 a;
-    public final p43 b = new p43();
-    public ByteBuffer c;
-    public boolean d;
-    public long e;
-    public ByteBuffer f;
-    public final byte h;
-    public final int n;
+import java.util.Locale;
+public final class ba3 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public long k;
+    public int l;
 
-    static {
-        ku6.a("media3.decoder");
-    }
-
-    public ba3(int i, int i2) {
-        this.h = i;
-        this.n = i2;
-    }
-
-    public final ByteBuffer a(int i) {
-        int capacity;
-        byte b = this.h;
-        if (b == 1) {
-            return ByteBuffer.allocate(i);
-        }
-        if (b == 2) {
-            return ByteBuffer.allocateDirect(i);
-        }
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer == null) {
-            capacity = 0;
-        } else {
-            capacity = byteBuffer.capacity();
-        }
-        throw new IllegalStateException("Buffer too small (" + capacity + " < " + i + ")");
-    }
-
-    public final void c(int i) {
-        int i2 = i + this.n;
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer == null) {
-            this.c = a(i2);
-            return;
-        }
-        int capacity = byteBuffer.capacity();
-        int position = byteBuffer.position();
-        int i3 = i2 + position;
-        if (capacity >= i3) {
-            this.c = byteBuffer;
-            return;
-        }
-        ByteBuffer a = a(i3);
-        a.order(byteBuffer.order());
-        if (position > 0) {
-            byteBuffer.flip();
-            a.put(byteBuffer);
-        }
-        this.c = a;
-    }
-
-    @Override
-    public void clear() {
-        super.clear();
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer != null) {
-            byteBuffer.clear();
-        }
-        ByteBuffer byteBuffer2 = this.f;
-        if (byteBuffer2 != null) {
-            byteBuffer2.clear();
-        }
-        this.d = false;
-    }
-
-    public final void d() {
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer != null) {
-            byteBuffer.flip();
-        }
-        ByteBuffer byteBuffer2 = this.f;
-        if (byteBuffer2 != null) {
-            byteBuffer2.flip();
-        }
+    public final String toString() {
+        int i = this.a;
+        int i2 = this.b;
+        int i3 = this.c;
+        int i4 = this.d;
+        int i5 = this.e;
+        int i6 = this.f;
+        int i7 = this.g;
+        int i8 = this.h;
+        int i9 = this.i;
+        int i10 = this.j;
+        long j = this.k;
+        int i11 = this.l;
+        String str = egc.a;
+        Locale locale = Locale.US;
+        StringBuilder o = ls2.o("DecoderCounters {\n decoderInits=", i, ",\n decoderReleases=", i2, "\n queuedInputBuffers=");
+        ls2.v(o, i3, "\n skippedInputBuffers=", i4, "\n renderedOutputBuffers=");
+        ls2.v(o, i5, "\n skippedOutputBuffers=", i6, "\n droppedBuffers=");
+        ls2.v(o, i7, "\n droppedInputBuffers=", i8, "\n maxConsecutiveDroppedBuffers=");
+        ls2.v(o, i9, "\n droppedToKeyframeEvents=", i10, "\n totalVideoFrameProcessingOffsetUs=");
+        o.append(j);
+        o.append("\n videoFrameProcessingOffsetCount=");
+        o.append(i11);
+        o.append("\n}");
+        return o.toString();
     }
 }

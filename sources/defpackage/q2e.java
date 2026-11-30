@@ -1,17 +1,25 @@
 package defpackage;
-public final class q2e implements us7 {
-    public static final q2e a = new Object();
 
-    static {
-        mqb.y(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, mqb.u(mqb.q(yrd.class, new qqd(1)), 2)), 3)), 4)), 5)), 6)));
+import android.content.Context;
+public final class q2e extends o23 {
+    public final ui7 b;
+
+    public q2e(ui7 ui7Var) {
+        super((byte) 4);
+        this.b = ui7Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
+    public final Object a(Object obj) {
+        vkd r31Var;
+        oo5 oo5Var = (oo5) obj;
+        Context b = this.b.b();
+        a25.b.getClass();
+        if (u25.a(b) >= 204700000) {
+            r31Var = new usc(b, oo5Var);
+        } else {
+            r31Var = new r31(b, oo5Var);
         }
-        throw new ClassCastException();
+        return new qle(oo5Var, r31Var, ref.c());
     }
 }

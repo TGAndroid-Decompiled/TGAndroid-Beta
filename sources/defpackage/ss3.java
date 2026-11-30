@@ -1,14 +1,11 @@
 package defpackage;
-public final class ss3 {
-    public final int a;
-    public final boolean b;
-    public final byte[] c;
-    public final byte[] d;
 
-    public ss3(int i, boolean z, byte[] bArr, byte[] bArr2) {
-        this.a = i;
-        this.b = z;
-        this.c = bArr;
-        this.d = bArr2;
+import androidx.car.app.model.DurationSpan;
+import j$.time.Duration;
+import j$.util.Objects;
+public abstract class ss3 {
+    public static DurationSpan a(Duration duration) {
+        Objects.requireNonNull(duration);
+        return new DurationSpan(duration.getSeconds());
     }
 }

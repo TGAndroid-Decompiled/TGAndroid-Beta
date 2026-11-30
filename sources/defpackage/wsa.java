@@ -1,12 +1,20 @@
 package defpackage;
+public abstract class wsa implements di7 {
+    @Override
+    public final np4 a() {
+        return null;
+    }
 
-import android.graphics.Paint;
-public class wsa extends r56 {
-    public wsa(pk1 pk1Var) {
-        super(pk1Var, false, null);
-        this.c.setStyle(Paint.Style.FILL);
-        if (pf0.B1) {
-            this.c.setAntiAlias(false);
-        }
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public String toString() {
+        return "SCTE-35 splice command: type=".concat(getClass().getSimpleName());
+    }
+
+    @Override
+    public final void b(rv6 rv6Var) {
     }
 }

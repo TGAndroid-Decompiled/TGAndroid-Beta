@@ -6,10 +6,10 @@ public final class g22 implements RequestDelegate {
     public final int b;
     public final Object c;
 
-    public g22(int i, ip2 ip2Var) {
+    public g22(int i, jp2 jp2Var) {
         this.a = (byte) 7;
         this.b = i;
-        this.c = ip2Var;
+        this.c = jp2Var;
     }
 
     @Override

@@ -1,86 +1,216 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class dd6 implements efc, ed {
-    public final byte a;
-    public final xd6 b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.CornerPathEffect;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+public class dd6 extends Drawable {
+    public Rect A;
+    public final float[] B;
+    public final RectF C;
+    public boolean D;
+    public int E;
+    public Paint F;
+    public LinearGradient G;
+    public Matrix H;
+    public int I;
+    public Paint J;
+    public LinearGradient K;
+    public Matrix L;
+    public final trb a;
+    public long b;
+    public long c;
+    public LinearGradient d;
+    public LinearGradient e;
+    public final Matrix f;
+    public final Matrix g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public int l;
+    public int m;
+    public boolean n;
+    public Integer o;
+    public Integer p;
+    public Integer q;
+    public Integer r;
+    public int s;
+    public float t;
+    public float u;
+    public long v;
+    public final Paint w;
+    public final Paint x;
+    private Path y;
+    private Path z;
 
-    public dd6(xd6 xd6Var, byte b) {
-        this.a = b;
-        this.b = xd6Var;
+    public dd6() {
+        this.b = -1L;
+        this.c = -1L;
+        this.f = new Matrix();
+        this.g = new Matrix();
+        this.l = xrb.h5;
+        this.m = xrb.i5;
+        this.t = 1.0f;
+        this.u = 1.0f;
+        this.w = new Paint(1);
+        Paint paint = new Paint(1);
+        this.x = paint;
+        this.z = new Path();
+        this.B = new float[8];
+        this.C = new RectF();
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(hl.p > 2.0f ? 2.0f : 1.0f);
+    }
+
+    public final void a() {
+        if (!c() && !d()) {
+            this.c = SystemClock.elapsedRealtime();
+        }
+    }
+
+    public void b(Canvas canvas, Path path) {
+        canvas.drawPath(path, this.w);
+        if (this.n) {
+            canvas.drawPath(path, this.x);
+        }
+    }
+
+    public final boolean c() {
+        if (this.c > 0 && ((float) (SystemClock.elapsedRealtime() - this.c)) >= 320.0f) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean d() {
+        if (this.c > 0 && ((float) (SystemClock.elapsedRealtime() - this.c)) < 320.0f) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        xd6 xd6Var = this.b;
-        tac tacVar = (tac) obj;
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        int i = tacVar.d;
-        if (i != 1 && tacVar.c != xd6Var.f) {
-            if (i == 2) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(xd6Var.getParentActivity());
-                alertDialog$Builder.a.S = sc6.M0(2131752667, null);
-                alertDialog$Builder.a.U = sc6.M0(2131752668, null);
-                alertDialog$Builder.j(sc6.M0(2131746040, null), new dd6(xd6Var, (byte) 3));
-                alertDialog$Builder.g(sc6.M0(2131752562, null), null);
-                xd6Var.showDialog(alertDialog$Builder.a);
-            }
-        } else if (xd6Var.x != null && tacVar.c != xd6Var.f) {
-            xd6Var.x = null;
-            xd6Var.a.g3.O(true);
+    public final void draw(android.graphics.Canvas r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dd6.draw(android.graphics.Canvas):void");
+    }
+
+    public final void e(RectF rectF) {
+        super.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+        this.A = null;
+    }
+
+    public final void f(int i, int i2) {
+        this.o = Integer.valueOf(i);
+        this.p = Integer.valueOf(i2);
+        this.n = false;
+    }
+
+    public final void g(int i, int i2, int i3, int i4) {
+        this.o = Integer.valueOf(i);
+        this.p = Integer.valueOf(i2);
+        this.n = true;
+        this.q = Integer.valueOf(i3);
+        this.r = Integer.valueOf(i4);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    public final void h(float f) {
+        boolean z;
+        if (this.y != null) {
+            this.w.setPathEffect(new CornerPathEffect(f));
+            this.x.setPathEffect(new CornerPathEffect(f));
+            return;
+        }
+        float[] fArr = this.B;
+        if (fArr[0] == f && fArr[2] == f && fArr[4] == f && fArr[6] == f) {
+            z = false;
         } else {
-            yd6 yd6Var = new yd6(8);
-            TLRPC.GeoPoint geoPoint = xd6Var.x;
-            if (geoPoint != null) {
-                TLRPC.TL_channelLocation tL_channelLocation = new TLRPC.TL_channelLocation();
-                tL_channelLocation.address = xd6Var.y;
-                TLRPC.GeoPoint geoPoint2 = xd6Var.x;
-                tL_channelLocation.geo_point = geoPoint2;
-                yd6Var.I0 = tL_channelLocation;
-                geoPoint = geoPoint2;
+            z = true;
+        }
+        fArr[1] = f;
+        fArr[0] = f;
+        fArr[3] = f;
+        fArr[2] = f;
+        fArr[5] = f;
+        fArr[4] = f;
+        fArr[7] = f;
+        fArr[6] = f;
+        if (this.A != null && z) {
+            this.z.rewind();
+            Rect rect = this.A;
+            RectF rectF = this.C;
+            rectF.set(rect);
+            this.z.addRoundRect(rectF, fArr, Path.Direction.CW);
+        }
+    }
+
+    public final void i(float[] fArr) {
+        if (fArr != null && fArr.length == 8) {
+            boolean z = false;
+            for (int i = 0; i < 8; i++) {
+                float[] fArr2 = this.B;
+                float f = fArr2[i];
+                float f2 = fArr[i];
+                if (f != f2) {
+                    fArr2[i] = f2;
+                    z = true;
+                }
             }
-            yd6Var.M0 = new d44(xd6Var, yd6Var, (byte) 21);
-            if (geoPoint == null && !TextUtils.isEmpty(xd6Var.y)) {
-                hd hdVar = new hd(3, null, xd6Var.getParentActivity());
-                hdVar.j0 = false;
-                hdVar.q(200L);
-                Utilities.g.c(new bd6(xd6Var, yd6Var, hdVar));
-                return;
+            if (this.A != null && z) {
+                this.z.rewind();
+                Rect rect = this.A;
+                RectF rectF = this.C;
+                rectF.set(rect);
+                this.z.addRoundRect(rectF, fArr, Path.Direction.CW);
             }
-            xd6Var.presentFragment(yd6Var);
+        }
+    }
+
+    public final void j(float f) {
+        h(hl.M(f));
+    }
+
+    public final void k() {
+        Path path = this.y;
+        if (path != null) {
+            RectF rectF = hl.P;
+            path.computeBounds(rectF, false);
+            e(rectF);
+        }
+    }
+
+    public final void l(Path path) {
+        this.y = path;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.w.setAlpha(i);
+        this.x.setAlpha(i);
+        if (i > 0) {
+            invalidateSelf();
         }
     }
 
     @Override
-    public final void w(hd hdVar, int i) {
-        byte b = this.a;
-        xd6 xd6Var = this.b;
-        switch (b) {
-            case 1:
-                xd6Var.Z();
-                return;
-            case 2:
-                xd6Var.finishFragment();
-                return;
-            default:
-                xd6Var.b.b(true);
-                TLRPC.UserFull Y1 = xd6Var.getMessagesController().Y1(xd6Var.getUserConfig().e());
-                TL_account.updateBusinessLocation updatebusinesslocation = new TL_account.updateBusinessLocation();
-                if (Y1 != null) {
-                    Y1.business_location = null;
-                    Y1.flags2 &= -3;
-                }
-                xd6Var.getConnectionsManager().sendRequest(updatebusinesslocation, new kd6(xd6Var, (byte) 1));
-                return;
-        }
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.w.setColorFilter(colorFilter);
+    }
+
+    public dd6(trb trbVar) {
+        this();
+        this.a = trbVar;
     }
 }

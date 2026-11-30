@@ -1,19 +1,14 @@
 package defpackage;
+public interface mv3 {
+    void b(i18 i18Var);
 
-import android.content.DialogInterface;
-public final class mv3 implements DialogInterface.OnShowListener {
-    public final rv3 a;
+    void d();
 
-    public mv3(rv3 rv3Var) {
-        this.a = rv3Var;
-    }
+    void e();
 
-    @Override
-    public final void onShow(DialogInterface dialogInterface) {
-        rv3 rv3Var = this.a;
-        e1d e1dVar = rv3Var.m1;
-        if (rv3Var.I0() && e1dVar.f()) {
-            e1dVar.getViewTreeObserver().addOnPreDrawListener(new fb(this, (byte) 2));
-        }
-    }
+    void f();
+
+    void g(int i, long j);
+
+    void h(r84 r84Var, iac iacVar);
 }

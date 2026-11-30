@@ -1,16 +1,17 @@
 package defpackage;
+public final class dvd implements cu7 {
+    public static final dvd a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-public abstract class dvd extends tid implements o0e {
-    public static o0e asInterface(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    static {
+        irb.z(irb.o(ogd.class, new lfd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
-        if (queryLocalInterface instanceof o0e) {
-            return (o0e) queryLocalInterface;
-        }
-        return new wod(iBinder);
+        throw new ClassCastException();
     }
 }

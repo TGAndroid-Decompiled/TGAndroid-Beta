@@ -1,3 +1,5 @@
 package defpackage;
-public final class sed extends s6d implements cfd {
+
+import java.util.RandomAccess;
+public final class sed extends m3 implements RandomAccess {
 }

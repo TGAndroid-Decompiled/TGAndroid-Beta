@@ -1,6 +1,6 @@
 package defpackage;
-public abstract class rl4 {
-    public abstract float a(Object obj);
+public interface rl4 {
+    void invalidate();
 
-    public abstract void b(Object obj, float f);
+    void setInvert(float f);
 }

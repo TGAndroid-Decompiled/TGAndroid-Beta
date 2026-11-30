@@ -1,54 +1,33 @@
 package defpackage;
-
-import android.app.Activity;
-import android.view.View;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class nw2 implements View.OnClickListener {
+public final class nw2 implements Runnable {
     public final byte a;
-    public final ax2 b;
+    public final cx2 b;
 
-    public nw2(ax2 ax2Var, byte b) {
+    public nw2(cx2 cx2Var, byte b) {
         this.a = b;
-        this.b = ax2Var;
+        this.b = cx2Var;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        ax2 ax2Var = this.b;
+        cx2 cx2Var = this.b;
         switch (b) {
             case 0:
-                ax2Var.K = false;
-                ax2Var.z.invalidate();
-                ax2Var.b();
+                cx2Var.c0 = null;
                 return;
             case 1:
-                Activity activity = ax2Var.w;
-                if (activity instanceof LaunchActivity) {
-                    LaunchActivity launchActivity = (LaunchActivity) activity;
-                    if (launchActivity.N() != null && launchActivity.N().getLastFragment() != null) {
-                        launchActivity.N().getLastFragment().dismissCurrentDialog();
-                    }
-                    launchActivity.t0(new PremiumPreviewFragment(0, PremiumPreviewFragment.n0(5)));
+                cx2Var.A.g0(null);
+                u08 u08Var = cx2Var.C;
+                if (u08Var != null) {
+                    u08Var.a();
+                    cx2Var.z.removeView(cx2Var.C);
+                    cx2Var.C = null;
+                    return;
                 }
-                ax2Var.K = false;
-                ax2Var.z.invalidate();
-                ax2Var.b();
-                return;
-            case 2:
-                yw2 yw2Var = ax2Var.l;
-                if (yw2Var != null) {
-                    yw2Var.N();
-                }
-                ax2Var.d();
                 return;
             default:
-                yw2 yw2Var2 = ax2Var.l;
-                if (yw2Var2 != null) {
-                    yw2Var2.p();
-                }
-                ax2Var.d();
+                cx2Var.Q.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(420L).setInterpolator(v43.h).start();
                 return;
         }
     }

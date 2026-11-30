@@ -20,12 +20,12 @@ public final class rw0 implements RequestDelegate {
             case 0:
                 xw0 xw0Var = sw0Var.d;
                 if (tLObject instanceof TLRPC.TL_updates) {
-                    ce7.s1(xw0Var.I).Y3((TLRPC.TL_updates) tLObject, false);
+                    ef7.s1(xw0Var.I).Y3((TLRPC.TL_updates) tLObject, false);
                 }
-                gl.d3(new wv0(xw0Var, (byte) 16));
+                hl.d3(new wv0(xw0Var, (byte) 16));
                 return;
             default:
-                gl.d3(new tu0(sw0Var, tLObject, tL_error, (byte) 2));
+                hl.d3(new tu0(sw0Var, tLObject, tL_error, (byte) 2));
                 return;
         }
     }

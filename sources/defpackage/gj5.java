@@ -1,59 +1,42 @@
 package defpackage;
+public abstract class gj5 implements Comparable {
+    public final String a;
+    public final fj5 b;
+    public final long c;
+    public final int d;
+    public final long e;
+    public final ur3 f;
+    public final String h;
+    public final String n;
+    public final long r;
+    public final long s;
+    public final boolean w;
 
-import java.util.ArrayList;
-import java.util.Map;
-public final class gj5 extends ij5 {
-    public final gj5 e;
-    public ArrayList f;
-
-    public gj5(String str, int i, Map map, gj5 gj5Var) {
-        super(i, str, map);
-        this.e = gj5Var;
+    public gj5(String str, fj5 fj5Var, long j, int i, long j2, ur3 ur3Var, String str2, String str3, long j3, long j4, boolean z) {
+        this.a = str;
+        this.b = fj5Var;
+        this.c = j;
+        this.d = i;
+        this.e = j2;
+        this.f = ur3Var;
+        this.h = str2;
+        this.n = str3;
+        this.r = j3;
+        this.s = j4;
+        this.w = z;
     }
 
     @Override
-    public final Map a() {
-        return this.c;
-    }
-
-    public final void b(int i) {
-        if (this.d > -1) {
-            return;
+    public final int compareTo(Object obj) {
+        Long l = (Long) obj;
+        long longValue = l.longValue();
+        long j = this.e;
+        if (j > longValue) {
+            return 1;
         }
-        this.d = i;
-        ArrayList arrayList = this.f;
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                ((gj5) obj).b(i);
-            }
+        if (j < l.longValue()) {
+            return -1;
         }
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("BlockImpl{name='");
-        sb.append(this.a);
-        sb.append("', start=");
-        sb.append(this.b);
-        sb.append(", end=");
-        sb.append(this.d);
-        sb.append(", attributes=");
-        sb.append(this.c);
-        sb.append(", parent=");
-        gj5 gj5Var = this.e;
-        if (gj5Var != null) {
-            str = gj5Var.a;
-        } else {
-            str = null;
-        }
-        sb.append(str);
-        sb.append(", children=");
-        sb.append(this.f);
-        sb.append('}');
-        return sb.toString();
+        return 0;
     }
 }

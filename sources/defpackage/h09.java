@@ -1,43 +1,99 @@
 package defpackage;
+public final class h09 implements xgc {
+    public final byte a;
+    public boolean b = false;
+    public boolean c = false;
+    public ub4 d;
+    public final du7 e;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class h09 implements Parcelable {
-    h09 EF5;
-    public static final h09[] a = {new Enum("PUBLIC_KEY", 0)};
-    public static final Parcelable.Creator<h09> CREATOR = new zgd((byte) 1);
+    public h09(du7 du7Var, byte b) {
+        this.a = b;
+        this.e = du7Var;
+    }
 
-    public static h09 a(String str) {
-        h09[] values;
-        for (h09 h09Var : values()) {
-            h09Var.getClass();
-            if (str.equals("public-key")) {
-                return h09Var;
-            }
+    @Override
+    public final xgc b(String str) {
+        byte b = this.a;
+        du7 du7Var = this.e;
+        switch (b) {
+            case 0:
+                if (!this.b) {
+                    this.b = true;
+                    ((f09) du7Var).i(this.d, str, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 1:
+                if (!this.b) {
+                    this.b = true;
+                    ((ghd) du7Var).c(this.d, str, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 2:
+                if (!this.b) {
+                    this.b = true;
+                    ((whd) du7Var).c(this.d, str, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 3:
+                if (!this.b) {
+                    this.b = true;
+                    ((vrd) du7Var).c(this.d, str, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            default:
+                if (!this.b) {
+                    this.b = true;
+                    ((ztd) du7Var).c(this.d, str, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
         }
-        throw new Exception(me4.y("PublicKeyCredentialType ", str, " not supported"));
-    }
-
-    public static h09 valueOf(String str) {
-        return (h09) Enum.valueOf(h09.class, str);
-    }
-
-    public static h09[] values() {
-        return (h09[]) a.clone();
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override
-    public final String toString() {
-        return "public-key";
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString("public-key");
+    public final xgc c(boolean z) {
+        byte b = this.a;
+        du7 du7Var = this.e;
+        switch (b) {
+            case 0:
+                if (!this.b) {
+                    this.b = true;
+                    ((f09) du7Var).c(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 1:
+                if (!this.b) {
+                    this.b = true;
+                    ((ghd) du7Var).h(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 2:
+                if (!this.b) {
+                    this.b = true;
+                    ((whd) du7Var).h(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 3:
+                if (!this.b) {
+                    this.b = true;
+                    ((vrd) du7Var).h(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            default:
+                if (!this.b) {
+                    this.b = true;
+                    ((ztd) du7Var).h(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+        }
     }
 }

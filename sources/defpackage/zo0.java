@@ -14,48 +14,48 @@ import android.widget.FrameLayout;
 public abstract class zo0 extends FrameLayout {
     public final Paint a;
     public final Paint b;
-    public final lm c;
-    public final kl d;
+    public final mm c;
+    public final ll d;
     public kp e;
     public final xo0[] f;
     public xo0 h;
-    public gfc n;
+    public ngc n;
     public Runnable r;
 
-    public zo0(Context context, kqb kqbVar) {
+    public zo0(Context context, trb trbVar) {
         super(context);
         Paint paint = new Paint(1);
         this.a = paint;
         Paint paint2 = new Paint(1);
         this.b = paint2;
-        t43 t43Var = t43.h;
-        this.c = new lm(this, 0L, 320L, t43Var);
-        this.d = new kl(this, 320L, t43Var, 0);
+        v43 v43Var = v43.h;
+        this.c = new mm(this, 0L, 320L, v43Var);
+        this.d = new ll(this, 320L, v43Var, 0);
         kp kpVar = new kp((byte) 2, false);
         kpVar.c = new Object();
         kpVar.d = new Object();
         this.e = kpVar;
         this.f = r9;
         setWillNotDraw(false);
-        paint2.setColor(pqb.p1(0.1f, -16777216));
+        paint2.setColor(xrb.p1(0.1f, -16777216));
         kp kpVar2 = this.e;
-        int v0 = pqb.v0(pqb.d6, kqbVar);
+        int v0 = xrb.v0(xrb.d6, trbVar);
         kpVar2.b = v0;
         paint.setColor(v0);
         xo0[] xo0VarArr = {new xo0(this), new xo0(this)};
     }
 
-    public static void b(gn gnVar, yo0 yo0Var, boolean z) {
-        gnVar.a();
+    public static void b(hn hnVar, yo0 yo0Var, boolean z) {
+        hnVar.a();
         if (yo0Var.f != 0) {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
             spannableStringBuilder.append((CharSequence) "* ");
             spannableStringBuilder.append((CharSequence) yo0Var.e);
-            spannableStringBuilder.setSpan(new gm(yo0Var.f, 1.4f, gnVar.a.getFontMetricsInt()), 0, 1, 33);
-            gnVar.t(spannableStringBuilder, z, true);
+            spannableStringBuilder.setSpan(new hm(yo0Var.f, 1.4f, hnVar.a.getFontMetricsInt()), 0, 1, 33);
+            hnVar.t(spannableStringBuilder, z, true);
             return;
         }
-        gnVar.t(yo0Var.e, z, true);
+        hnVar.t(yo0Var.e, z, true);
     }
 
     public final xo0 a(float f, float f2) {
@@ -89,7 +89,7 @@ public abstract class zo0 extends FrameLayout {
         float f;
         float e;
         int i2;
-        li2 li2Var;
+        mi2 mi2Var;
         float f2;
         float e2;
         int i3;
@@ -133,23 +133,23 @@ public abstract class zo0 extends FrameLayout {
                 obj = kpVar.d;
             }
             yo0 yo0Var = (yo0) obj;
-            lm lmVar = xo0Var.b;
+            mm mmVar = xo0Var.b;
             he1 he1Var2 = xo0Var.p;
             Paint paint2 = xo0Var.k;
             hf0 hf0Var2 = xo0Var.n;
-            li2 li2Var2 = xo0Var.o;
-            kl klVar = xo0Var.g;
-            gn gnVar = xo0Var.l;
+            mi2 mi2Var2 = xo0Var.o;
+            ll llVar = xo0Var.g;
+            hn hnVar = xo0Var.l;
             xo0[] xo0VarArr2 = xo0VarArr;
             RectF rectF = xo0Var.a;
             float f6 = f5;
-            float d = lmVar.d(yo0Var.a);
+            float d = mmVar.d(yo0Var.a);
             boolean z = yo0Var.a;
             int i8 = i;
-            lm lmVar2 = xo0Var.c;
+            mm mmVar2 = xo0Var.c;
             int i9 = i7;
             if (!z) {
-                e = lmVar2.c;
+                e = mmVar2.c;
                 he1Var = he1Var2;
             } else {
                 kp kpVar2 = zo0Var2.e;
@@ -164,16 +164,16 @@ public abstract class zo0 extends FrameLayout {
                 } else {
                     f = 0.0f;
                 }
-                e = lmVar2.e(false, f);
+                e = mmVar2.e(false, f);
             }
             boolean z2 = yo0Var.a;
-            lm lmVar3 = xo0Var.d;
+            mm mmVar3 = xo0Var.d;
             if (!z2) {
-                e2 = lmVar3.c;
-                li2Var = li2Var2;
+                e2 = mmVar3.c;
+                mi2Var = mi2Var2;
             } else {
                 kp kpVar3 = zo0Var2.e;
-                li2Var = li2Var2;
+                mi2Var = mi2Var2;
                 if (((yo0) kpVar3.d).a && ((yo0) kpVar3.c).a) {
                     if (!"top".equalsIgnoreCase(str) ? !(!"bottom".equalsIgnoreCase(str) || i9 == 0) : i9 == 0) {
                         i3 = 1;
@@ -184,12 +184,12 @@ public abstract class zo0 extends FrameLayout {
                 } else {
                     f2 = 0.0f;
                 }
-                e2 = lmVar3.e(false, f2);
+                e2 = mmVar3.e(false, f2);
             }
             boolean z3 = yo0Var.a;
-            lm lmVar4 = xo0Var.e;
+            mm mmVar4 = xo0Var.e;
             if (!z3) {
-                e3 = lmVar4.c;
+                e3 = mmVar4.c;
             } else {
                 kp kpVar4 = zo0Var2.e;
                 if (((yo0) kpVar4.d).a && ((yo0) kpVar4.c).a && ("left".equalsIgnoreCase(str) || "right".equalsIgnoreCase(str))) {
@@ -197,66 +197,66 @@ public abstract class zo0 extends FrameLayout {
                 } else {
                     f3 = 1.0f;
                 }
-                e3 = lmVar4.e(false, f3);
+                e3 = mmVar4.e(false, f3);
             }
-            float S1 = gl.S1((getWidth() - gl.M(26.0f)) / 2.0f, getWidth() - gl.M(16.0f), e3) / 2.0f;
-            float S12 = gl.S1(gl.M(8.0f), ((getWidth() - gl.M(26.0f)) / 2.0f) + gl.M(18.0f), e) + S1;
-            float M = gl.M(44.0f) / 2.0f;
-            float V1 = f6 + gl.V1(e2, gl.M(7.0f), gl.M(58.0f)) + M;
+            float S1 = hl.S1((getWidth() - hl.M(26.0f)) / 2.0f, getWidth() - hl.M(16.0f), e3) / 2.0f;
+            float S12 = hl.S1(hl.M(8.0f), ((getWidth() - hl.M(26.0f)) / 2.0f) + hl.M(18.0f), e) + S1;
+            float M = hl.M(44.0f) / 2.0f;
+            float V1 = f6 + hl.V1(e2, hl.M(7.0f), hl.M(58.0f)) + M;
             rectF.set(S12 - S1, V1 - M, S1 + S12, M + V1);
             float d2 = xo0Var.h.d(yo0Var.c);
             float d3 = xo0Var.i.d(yo0Var.d);
             canvas.save();
-            float S13 = gl.S1(0.7f, 1.0f, d) * xo0Var.j.a(0.02f);
+            float S13 = hl.S1(0.7f, 1.0f, d) * xo0Var.j.a(0.02f);
             canvas.scale(S13, S13, S12, V1);
-            paint2.setColor(pqb.p1(d, xo0Var.f.a(yo0Var.g, false)));
-            canvas.drawRoundRect(rectF, gl.M(9.0f), gl.M(9.0f), paint2);
+            paint2.setColor(xrb.p1(d, xo0Var.f.a(yo0Var.g, false)));
+            canvas.drawRoundRect(rectF, hl.M(9.0f), hl.M(9.0f), paint2);
             if (d2 < 1.0f) {
                 canvas.save();
                 float f7 = 1.0f - d2;
-                float S14 = gl.S1(0.75f, 1.0f, f7);
+                float S14 = hl.S1(0.75f, 1.0f, f7);
                 canvas.scale(S14, S14, S12, V1);
-                canvas.translate(0.0f, gl.M(-10.0f) * d2);
+                canvas.translate(0.0f, hl.M(-10.0f) * d2);
                 float f8 = f7 * d;
-                int p1 = pqb.p1(f8, klVar.a(yo0Var.h, false));
-                if (gnVar.a0 != p1) {
-                    gnVar.a0 = p1;
-                    gnVar.b0 = new PorterDuffColorFilter(p1, PorterDuff.Mode.SRC_IN);
+                int p1 = xrb.p1(f8, llVar.a(yo0Var.h, false));
+                if (hnVar.a0 != p1) {
+                    hnVar.a0 = p1;
+                    hnVar.b0 = new PorterDuffColorFilter(p1, PorterDuff.Mode.SRC_IN);
                 }
-                gnVar.u(pqb.p1(f8, klVar.a(yo0Var.h, false)));
-                gnVar.p(rectF);
-                gnVar.draw(canvas);
+                hnVar.u(xrb.p1(f8, llVar.a(yo0Var.h, false)));
+                hnVar.p(rectF);
+                hnVar.draw(canvas);
                 canvas.restore();
             }
             if (d2 > 0.0f) {
                 canvas.save();
-                float S15 = gl.S1(0.75f, 1.0f, d2);
+                float S15 = hl.S1(0.75f, 1.0f, d2);
                 canvas.scale(S15, S15, S12, V1);
-                canvas.translate(0.0f, (1.0f - d2) * gl.M(10.0f));
-                li2 li2Var3 = li2Var;
-                li2Var3.b(pqb.p1(d2 * d, klVar.a(yo0Var.h, false)));
-                li2Var3.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-                li2Var3.draw(canvas);
+                canvas.translate(0.0f, (1.0f - d2) * hl.M(10.0f));
+                mi2 mi2Var3 = mi2Var;
+                mi2Var3.b(xrb.p1(d2 * d, llVar.a(yo0Var.h, false)));
+                mi2Var3.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+                mi2Var3.draw(canvas);
                 canvas.restore();
                 f4 = 0.0f;
             } else {
                 f4 = 0.0f;
             }
             if (d3 > f4) {
-                int p12 = pqb.p1(d * d3, klVar.a(yo0Var.h, false));
+                int p12 = xrb.p1(d * d3, llVar.a(yo0Var.h, false));
                 he1 he1Var3 = he1Var;
                 he1Var3.b(p12, 64);
                 zo0Var = this;
-                he1Var3.a(gl.M(8.0f), canvas, rectF, zo0Var);
+                he1Var3.a(hl.M(8.0f), canvas, rectF, zo0Var);
             } else {
                 zo0Var = this;
             }
-            if (xo0Var.m != pqb.p1(0.15f, yo0Var.h)) {
-                int p13 = pqb.p1(0.15f, yo0Var.h);
+            if (xo0Var.m != xrb.p1(0.15f, yo0Var.h)) {
+                int p13 = xrb.p1(0.15f, yo0Var.h);
                 xo0Var.m = p13;
                 hf0Var = hf0Var2;
                 i4 = 1;
-                pqb.F1(hf0Var, p13, true);
+                xrb.F1(hf0Var, p13, true);
             } else {
                 hf0Var = hf0Var2;
                 i4 = 1;
@@ -301,19 +301,19 @@ public abstract class zo0 extends FrameLayout {
             return 0;
         }
         if (i == 1) {
-            return gl.M(58.0f);
+            return hl.M(58.0f);
         }
-        return gl.M(109.0f);
+        return hl.M(109.0f);
     }
 
     @Override
     public void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), km8.E(109.0f, 1, 1073741824));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), tn8.E(109.0f, 1, 1073741824));
     }
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        gfc gfcVar;
+        ngc ngcVar;
         boolean z;
         if (motionEvent.getAction() == 0) {
             xo0 a = a(motionEvent.getX(), motionEvent.getY());
@@ -327,13 +327,13 @@ public abstract class zo0 extends FrameLayout {
             if (motionEvent.getAction() == 1) {
                 xo0 a2 = a(motionEvent.getX(), motionEvent.getY());
                 xo0 xo0Var = this.h;
-                if (a2 == xo0Var && (gfcVar = this.n) != null) {
+                if (a2 == xo0Var && (ngcVar = this.n) != null) {
                     if (xo0Var == this.f[0]) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    gfcVar.a(Boolean.valueOf(z));
+                    ngcVar.a(Boolean.valueOf(z));
                 }
             }
             this.h.j.c(false);
@@ -346,8 +346,8 @@ public abstract class zo0 extends FrameLayout {
         return true;
     }
 
-    public void setOnButtonClickListener(gfc gfcVar) {
-        this.n = gfcVar;
+    public void setOnButtonClickListener(ngc ngcVar) {
+        this.n = ngcVar;
     }
 
     public void setOnResizeListener(Runnable runnable) {

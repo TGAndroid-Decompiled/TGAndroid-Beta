@@ -1,12 +1,9 @@
 package defpackage;
 
-import java.util.List;
+import android.graphics.Canvas;
 public abstract class yxd {
-    public static String a(String str) {
-        if (str != null) {
-            return z9b.u(new z9b(str, (List) null));
-        }
-        kr5.i("applicationId cannot be null");
-        return null;
+    public abstract void b(Canvas canvas, e15 e15Var);
+
+    public void a() {
     }
 }

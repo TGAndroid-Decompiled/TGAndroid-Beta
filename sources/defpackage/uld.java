@@ -1,37 +1,4 @@
 package defpackage;
-
-import java.util.Iterator;
-public final class uld extends lid {
-    public final transient amd h;
-    public final transient xld n;
-
-    public uld(amd amdVar, xld xldVar) {
-        super((byte) 0);
-        this.h = amdVar;
-        this.n = xldVar;
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        this.h.getClass();
-        return 1;
-    }
+public abstract class uld implements y34 {
+    public static final wy5 a = new wy5((byte) 2);
 }

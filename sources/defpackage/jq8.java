@@ -1,126 +1,211 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class jq8 extends TextView {
-    public final byte a = 1;
-    public final Object b;
-    public final Object c;
-    public final FrameLayout d;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+public final class jq8 implements AutoCloseable {
+    public long e;
+    public boolean f;
+    public nk2 h;
+    public Throwable n;
+    public volatile Set r;
+    public final Object a = new Object();
+    public final LinkedHashMap c = new LinkedHashMap(16, 0.75f, true);
+    public final HashMap d = new HashMap();
+    public final ExecutorService b = Executors.newSingleThreadExecutor(new x20((byte) 4));
 
-    public jq8(ymc ymcVar, Context context) {
-        super(context);
-        this.d = ymcVar;
-        Paint paint = new Paint();
-        this.b = paint;
-        this.c = new Paint[ymcVar.e.length];
-        pi7 pi7Var = ymcVar.S;
-        pi7Var.setBounds(0, 0, 80, 80);
-        pi7 pi7Var2 = ymcVar.T;
-        pi7Var2.setBounds(0, 0, 80, 80);
-        ep epVar = ymcVar.Q;
-        epVar.i(0.0f, 0.0f, 80.0f, 80.0f);
-        ep epVar2 = ymcVar.R;
-        epVar2.i(0.0f, 0.0f, 80.0f, 80.0f);
-        pi7Var.setAlpha(255);
-        pi7Var2.setAlpha(255);
-        PorterDuff.Mode mode = PorterDuff.Mode.CLEAR;
-        ((Canvas) epVar.b).drawColor(0, mode);
-        ((Canvas) epVar2.b).drawColor(0, mode);
-        pi7Var.draw((Canvas) epVar.b);
-        pi7Var2.draw((Canvas) epVar2.b);
-        paint.setColor(-1);
+    public jq8(h22 h22Var, h22 h22Var2) {
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        byte b = this.a;
-        Object obj = this.c;
-        FrameLayout frameLayout = this.d;
-        Object obj2 = this.b;
-        switch (b) {
+    public static String b(String str) {
+        if (str == null) {
+            return "";
+        }
+        String lowerCase = str.trim().toLowerCase(Locale.ROOT);
+        lowerCase.getClass();
+        char c = 65535;
+        switch (lowerCase.hashCode()) {
+            case 3104:
+                if (lowerCase.equals("c#")) {
+                    c = 0;
+                    break;
+                }
+                break;
+            case 3261:
+                if (lowerCase.equals("fc")) {
+                    c = 1;
+                    break;
+                }
+                break;
+            case 96515:
+                if (lowerCase.equals("c++")) {
+                    c = 2;
+                    break;
+                }
+                break;
+            case 101379:
+                if (lowerCase.equals("fif")) {
+                    c = 3;
+                    break;
+                }
+                break;
+            case 3561037:
+                if (lowerCase.equals("tl-b")) {
+                    c = 4;
+                    break;
+                }
+                break;
+        }
+        switch (c) {
             case 0:
-                Paint paint = (Paint) obj2;
-                ymc ymcVar = (ymc) frameLayout;
-                jq8 jq8Var = ymcVar.c;
-                ymcVar.Q.i(-getX(), -getY(), ymcVar.getWidth() - getX(), ymcVar.getHeight() - getY());
-                ymcVar.R.i(-getX(), -getY(), ymcVar.getWidth() - getX(), ymcVar.getHeight() - getY());
-                RectF rectF = gl.P;
-                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                Paint[] paintArr = (Paint[]) obj;
-                paintArr[ymcVar.w].setAlpha(255);
-                float M = gl.M(8.0f) + ((int) ((1.0f - ymcVar.E) * (gl.M(26.0f) - gl.M(8.0f))));
-                canvas.drawRoundRect(rectF, M, M, paintArr[ymcVar.w]);
-                float f = ymcVar.s;
-                if (f > 0.0f && (i = ymcVar.w + 1) < paintArr.length) {
-                    paintArr[i].setAlpha((int) (f * 255.0f));
-                    canvas.drawRoundRect(rectF, M, M, paintArr[ymcVar.w + 1]);
+                return "csharp";
+            case 1:
+                return "func";
+            case 2:
+                return "cpp";
+            case 3:
+                return "fift";
+            case 4:
+                return "tlb";
+            default:
+                return lowerCase;
+        }
+    }
+
+    public final boolean a() {
+        synchronized (this.a) {
+            if (this.f) {
+                return false;
+            }
+            if (this.h != null) {
+                return true;
+            }
+            if (this.n == null) {
+                try {
+                    try {
+                        nk2 a = h22.a();
+                        try {
+                            LinkedHashSet linkedHashSet = new LinkedHashSet();
+                            Collections.addAll(linkedHashSet, a.a.a());
+                            if (linkedHashSet.contains("func")) {
+                                linkedHashSet.add("fc");
+                            }
+                            if (linkedHashSet.contains("fift")) {
+                                linkedHashSet.add("fif");
+                            }
+                            if (linkedHashSet.contains("tlb")) {
+                                linkedHashSet.add("tl-b");
+                            }
+                            this.r = DesugarCollections.unmodifiableSet(linkedHashSet);
+                            this.h = a;
+                            return true;
+                        } catch (Error | RuntimeException e) {
+                            a.close();
+                            throw e;
+                        }
+                    } catch (Exception e2) {
+                        e = e2;
+                        this.n = e;
+                        try {
+                            ed4.g(e, true);
+                        } catch (LinkageError | RuntimeException unused) {
+                        }
+                        return false;
+                    }
+                } catch (LinkageError e3) {
+                    e = e3;
+                    this.n = e;
+                    ed4.g(e, true);
+                    return false;
+                } catch (OutOfMemoryError e4) {
+                    e = e4;
+                    this.n = e;
+                    ed4.g(e, true);
+                    return false;
                 }
-                float f2 = ymcVar.E;
-                if (f2 < 1.0f) {
-                    paint.setAlpha((int) ((1.0f - f2) * 255.0f));
-                    canvas.drawRoundRect(rectF, M, M, paint);
-                }
-                super.onDraw(canvas);
-                if (ymcVar.P) {
-                    canvas.drawText(sc6.M0(2131742884, null), getWidth() / 2, (int) ((getHeight() / 2) - ((jq8Var.getPaint().ascent() + jq8Var.getPaint().descent()) / 2.0f)), jq8Var.getPaint());
+            }
+            return false;
+        }
+    }
+
+    public final void c(hq8 hq8Var, wn4 wn4Var) {
+        fq8 fq8Var = new fq8(hq8Var, wn4Var);
+        long j = fq8Var.b;
+        if (j <= 8388608) {
+            LinkedHashMap linkedHashMap = this.c;
+            linkedHashMap.put(hq8Var, fq8Var);
+            this.e += j;
+            while (true) {
+                if (linkedHashMap.size() <= 256 && this.e <= 8388608) {
                     return;
                 }
-                return;
-            default:
-                RectF rectF2 = (RectF) obj2;
-                rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
-                xoc xocVar = (xoc) frameLayout;
-                bmc bmcVar = (bmc) obj;
-                bmcVar.d(((View) xocVar.getParent()).getX() + xocVar.getX() + ((View) getParent()).getX() + getX(), ((View) xocVar.getParent()).getY() + xocVar.getY() + ((View) getParent()).getY() + getY());
-                canvas.drawRoundRect(rectF2, gl.M(16.0f), gl.M(16.0f), bmcVar.b());
-                super.onDraw(canvas);
-                return;
+                Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
+                this.e -= ((fq8) entry.getValue()).b;
+                linkedHashMap.remove(entry.getKey());
+            }
         }
     }
 
     @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                ymc ymcVar = (ymc) this.d;
-                ep epVar = ymcVar.Q;
-                super.onSizeChanged(i, i2, i3, i4);
-                int i5 = 0;
-                while (true) {
-                    Paint[] paintArr = (Paint[]) this.c;
-                    if (i5 < paintArr.length) {
-                        if (i5 == 0) {
-                            paintArr[i5] = (Paint) epVar.a;
-                        } else if (i5 == 1) {
-                            paintArr[i5] = (Paint) ymcVar.R.a;
-                        } else {
-                            paintArr[i5] = (Paint) epVar.a;
-                        }
-                        i5++;
-                    } else {
-                        return;
-                    }
-                }
-            default:
-                super.onSizeChanged(i, i2, i3, i4);
+    public final void close() {
+        synchronized (this.a) {
+            if (this.f) {
                 return;
+            }
+            this.f = true;
+            Iterator it = this.d.values().iterator();
+            while (true) {
+                int i = 0;
+                if (it.hasNext()) {
+                    ArrayList arrayList = (ArrayList) it.next();
+                    int size = arrayList.size();
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        ((iq8) obj).a = null;
+                    }
+                } else {
+                    this.d.clear();
+                    this.c.clear();
+                    this.e = 0L;
+                    this.b.execute(new eq8(this, (byte) 0));
+                    this.b.shutdown();
+                    return;
+                }
+            }
         }
     }
 
-    public jq8(xoc xocVar, Activity activity, bmc bmcVar) {
-        super(activity);
-        this.d = xocVar;
-        this.c = bmcVar;
-        this.b = new RectF();
-        bmcVar.a(this);
+    public final iq8 d(String str, String str2, gq8 gq8Var) {
+        if (str != null) {
+            hq8 hq8Var = new hq8(str, b(str2));
+            ?? obj = new Object();
+            obj.a = gq8Var;
+            synchronized (this.a) {
+                if (!this.f) {
+                    ArrayList arrayList = (ArrayList) this.d.get(hq8Var);
+                    if (arrayList != null) {
+                        arrayList.add(obj);
+                        return obj;
+                    }
+                    ArrayList arrayList2 = new ArrayList();
+                    arrayList2.add(obj);
+                    this.d.put(hq8Var, arrayList2);
+                    this.b.execute(new i58(this, hq8Var, (byte) 27));
+                    return obj;
+                }
+                throw new IllegalStateException("Service is closed");
+            }
+        }
+        throw null;
     }
 }

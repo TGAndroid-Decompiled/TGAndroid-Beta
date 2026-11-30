@@ -13,13 +13,13 @@ public final class p11 extends Dialog {
 
     public p11(Context context, oy oyVar) {
         super(context);
-        gl.T(getWindow());
+        hl.T(getWindow());
         o11 o11Var = new o11(this, context);
         this.a = o11Var;
         setContentView(o11Var, new ViewGroup.LayoutParams(-1, -1));
         tg0 tg0Var = new tg0(this, (byte) 17);
-        WeakHashMap weakHashMap = zjc.a;
-        rjc.i(o11Var, tg0Var);
+        WeakHashMap weakHashMap = hlc.a;
+        zkc.i(o11Var, tg0Var);
         int i = Build.VERSION.SDK_INT;
         if (i >= 30) {
             o11Var.setSystemUiVisibility(1792);
@@ -43,7 +43,7 @@ public final class p11 extends Dialog {
                 attributes.layoutInDisplayCutoutMode = 1;
             }
             window.setAttributes(attributes);
-            gl.j3(this, gl.B(pqb.w0(null, pqb.a7, false)) > 0.721f);
+            hl.j3(this, hl.B(xrb.w0(null, xrb.a7, false)) > 0.721f);
         } catch (Exception unused) {
         }
     }
@@ -54,7 +54,7 @@ public final class p11 extends Dialog {
 
     @Override
     public final void show() {
-        if (!gl.L1(getContext())) {
+        if (!hl.L1(getContext())) {
             return;
         }
         super.show();

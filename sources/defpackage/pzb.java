@@ -1,19 +1,35 @@
 package defpackage;
-public final class pzb implements Runnable {
-    public final byte a;
-    public final qzb b;
-    public final String c;
-    public final int d;
-
-    public pzb(qzb qzbVar, String str, int i, byte b) {
-        this.a = b;
-        this.b = qzbVar;
-        this.c = str;
-        this.d = i;
+public enum pzb extends p0c {
+    public pzb() {
+        super("CommentEndDash", 47);
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pzb.run():void");
+    public final void c(zxb zxbVar, kk1 kk1Var) {
+        pxb pxbVar = zxbVar.n;
+        char d = kk1Var.d();
+        ozb ozbVar = p0c.k0;
+        if (d != 0) {
+            if (d != '-') {
+                if (d != 65535) {
+                    StringBuilder sb = pxbVar.e;
+                    sb.append('-');
+                    sb.append(d);
+                    zxbVar.c = ozbVar;
+                    return;
+                }
+                zxbVar.l(this);
+                zxbVar.i();
+                zxbVar.c = p0c.a;
+                return;
+            }
+            zxbVar.c = p0c.m0;
+            return;
+        }
+        zxbVar.m(this);
+        StringBuilder sb2 = pxbVar.e;
+        sb2.append('-');
+        sb2.append((char) 65533);
+        zxbVar.c = ozbVar;
     }
 }

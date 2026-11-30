@@ -8,11 +8,11 @@ public interface bl0 {
 
     int X();
 
-    int m0();
-
     float m1();
 
-    int o1();
+    int p0();
+
+    int p1();
 
     int x0();
 

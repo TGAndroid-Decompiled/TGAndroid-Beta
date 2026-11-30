@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.app.Activity;
-public final class p10 extends l99 {
+public final class p10 extends ra9 {
     public boolean f3;
     public final i20 g3;
 

@@ -1,92 +1,172 @@
 package defpackage;
-public final class xe5 implements jv3 {
-    public static final double[] r = {23.976023976023978d, 24.0d, 25.0d, 29.97002997002997d, 30.0d, 50.0d, 59.94005994005994d, 60.0d};
-    public String a;
-    public o4c b;
-    public final z1a c;
-    public final String d;
-    public final b08 e;
-    public final il7 f;
-    public final boolean[] g = new boolean[4];
-    public final we5 h;
-    public long i;
-    public boolean j;
-    public boolean k;
-    public long l;
-    public long m;
-    public long n;
-    public long o;
-    public boolean p;
-    public boolean q;
 
-    public xe5(z1a z1aVar, String str) {
-        this.c = z1aVar;
-        this.d = str;
-        ?? obj = new Object();
-        obj.a = new byte[128];
-        this.h = obj;
-        if (z1aVar != null) {
-            this.f = new il7(178);
-            this.e = new b08();
-        } else {
-            this.f = null;
-            this.e = null;
-        }
-        this.m = -9223372036854775807L;
-        this.o = -9223372036854775807L;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class xe5 extends qa9 {
+    public final Context c;
+    public int d;
+    public final ArrayList e = new ArrayList();
+    public final ze5 f;
+
+    public xe5(ze5 ze5Var, Context context) {
+        this.f = ze5Var;
+        this.c = context;
     }
 
     @Override
-    public final void b(defpackage.b08 r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xe5.b(b08):void");
+    public final void A(ub9 ub9Var) {
+        if (ub9Var.f == 2) {
+            ((df5) ub9Var.a).a.getImageReceiver().c();
+        }
     }
 
     @Override
-    public final void d() {
-        oid.a(this.g);
-        we5 we5Var = this.h;
-        we5Var.d = false;
-        we5Var.b = 0;
-        we5Var.c = 0;
-        il7 il7Var = this.f;
-        if (il7Var != null) {
-            il7Var.c();
+    public final boolean D(ub9 ub9Var) {
+        int i = ub9Var.f;
+        if (i != 3 && i != 4) {
+            if (i != 6 || !this.f.R) {
+                return false;
+            }
+            return true;
         }
-        this.i = 0L;
-        this.j = false;
-        this.m = -9223372036854775807L;
-        this.o = -9223372036854775807L;
+        return true;
+    }
+
+    @Override
+    public final int b() {
+        return this.e.size();
+    }
+
+    @Override
+    public final int d(int i) {
+        return ((we5) this.e.get(i)).a;
     }
 
     @Override
     public final void f() {
-        this.b.getClass();
-        long j = this.o;
-        if (j != -9223372036854775807L) {
-            boolean z = this.p;
-            this.b.a(j, z ? 1 : 0, (int) (this.i - this.n), 0, null);
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        arrayList.add(new ka(0, true));
+        ze5 ze5Var = this.f;
+        if (ze5Var.Q == 5) {
+            arrayList.add(new ka(6, true));
+            arrayList.add(new we5(xd6.M0(2131750540, null)));
+        } else {
+            arrayList.add(new ka(4, true));
+            arrayList.add(new we5(xd6.M0(2131749201, null)));
+        }
+        if (ze5Var.U != null) {
+            arrayList.add(new ka(1, true));
+            arrayList.add(new ka(3, true));
+            arrayList.add(new ka(0, true));
+        }
+        if (ze5Var.L.size() > 0) {
+            arrayList.add(new ka(1, true));
+            this.d = arrayList.size();
+            for (int i = 0; i < ze5Var.L.size(); i++) {
+                arrayList.add(new ka(2, true));
+            }
+            arrayList.add(new ka(7, true));
+        }
+        super.f();
+    }
+
+    @Override
+    public final void t(ub9 ub9Var, int i) {
+        String c0;
+        boolean z;
+        int i2 = ub9Var.f;
+        View view = ub9Var.a;
+        ArrayList arrayList = this.e;
+        boolean z2 = false;
+        ze5 ze5Var = this.f;
+        switch (i2) {
+            case 1:
+                oh5 oh5Var = (oh5) view;
+                if (ze5Var.U != null && i == 1) {
+                    oh5Var.setText(xd6.M0(2131753946, null));
+                    return;
+                } else {
+                    oh5Var.setText(xd6.G(ze5Var.L.size(), "Members", new Object[0]));
+                    return;
+                }
+            case 2:
+                df5 df5Var = (df5) view;
+                df5Var.d(ze5Var.getMessagesController().X1((Long) ze5Var.L.get(i - this.d)), null, null);
+                if (i != arrayList.size() - 1) {
+                    z2 = true;
+                }
+                df5Var.setDrawDivider(z2);
+                return;
+            case 3:
+                ((oqb) view).b(ze5Var.U, false);
+                return;
+            case 4:
+                pob pobVar = (pob) view;
+                int i3 = ze5Var.X;
+                if (i3 == 0) {
+                    c0 = xd6.M0(2131747158, null);
+                } else {
+                    c0 = xd6.c0(i3);
+                }
+                String str = c0;
+                String M0 = xd6.M0(2131753835, null);
+                z = ((e) ze5Var).fragmentBeginToShow;
+                pobVar.u(M0, str, z, 2131232068, false);
+                return;
+            case 5:
+                ((fpb) view).setText(((we5) arrayList.get(i)).c);
+                return;
+            case 6:
+                pob pobVar2 = (pob) view;
+                pobVar2.n(2131232415, xd6.M0(2131752239, null), true);
+                pobVar2.getCheckBox().setAlpha(0.75f);
+                return;
+            default:
+                return;
         }
     }
 
     @Override
-    public final void g(int i, long j) {
-        this.m = j;
-    }
-
-    @Override
-    public final void h(p84 p84Var, b9c b9cVar) {
-        b9cVar.a();
-        b9cVar.b();
-        this.a = b9cVar.e;
-        b9cVar.b();
-        this.b = p84Var.e0(b9cVar.d, 2);
-        z1a z1aVar = this.c;
-        if (z1aVar != null) {
-            z1aVar.b(p84Var, b9cVar);
+    public final ub9 x(ViewGroup viewGroup, int i) {
+        oh5 oh5Var;
+        Context context = this.c;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 4) {
+                        if (i != 5) {
+                            if (i != 6) {
+                                if (i != 7) {
+                                    oh5Var = new oqb(context);
+                                } else {
+                                    View view = new View(context);
+                                    view.setTag(-33024);
+                                    oh5Var = view;
+                                }
+                            } else {
+                                oh5Var = new pob(23, this.f.getResourceProvider(), context, false, true);
+                            }
+                        } else {
+                            oh5Var = new fpb(context);
+                        }
+                    } else {
+                        oh5Var = new pob(context);
+                    }
+                } else {
+                    oh5Var = new df5(context, 0, 3, false);
+                }
+            } else {
+                oh5 oh5Var2 = new oh5(context);
+                oh5Var2.setHeight(46);
+                oh5Var = oh5Var2;
+            }
+        } else {
+            oh5Var = new kga(context, (jl9) null);
         }
-    }
-
-    @Override
-    public final void e() {
+        return new ub9(oh5Var);
     }
 }

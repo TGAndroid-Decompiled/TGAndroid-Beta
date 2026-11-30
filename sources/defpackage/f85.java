@@ -1,17 +1,38 @@
 package defpackage;
 
+import android.content.DialogInterface;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class f85 extends kv8 {
-    public final ha5 t1;
+public final class f85 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final lb5 b;
 
-    public f85(ha5 ha5Var, LaunchActivity launchActivity, b95 b95Var, q95 q95Var, e85 e85Var) {
-        super(launchActivity, b95Var, q95Var, e85Var);
-        this.t1 = ha5Var;
+    public f85(lb5 lb5Var, byte b) {
+        this.a = b;
+        this.b = lb5Var;
     }
 
     @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.t1.b.invalidate();
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        lb5 lb5Var = this.b;
+        switch (b) {
+            case 0:
+                e S = LaunchActivity.S();
+                if (lb5Var.r2 && (S instanceof cv1)) {
+                    ((cv1) S).ha(true, true);
+                    return;
+                }
+                return;
+            case 1:
+                lb5Var.dismiss();
+                return;
+            case 2:
+                lb5Var.k2 = null;
+                return;
+            default:
+                lb5Var.y3 = null;
+                return;
+        }
     }
 }

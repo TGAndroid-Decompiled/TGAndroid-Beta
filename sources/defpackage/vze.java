@@ -1,19 +1,37 @@
 package defpackage;
+public final class vze extends jbe {
+    private static final vze zzb;
+    private int zzd;
+    private int zze;
 
-import android.util.Base64;
-import java.util.LinkedHashMap;
-import org.json.JSONException;
-import org.json.JSONObject;
-public abstract class vze {
-    public static byte[] a(JSONObject jSONObject) {
-        LinkedHashMap linkedHashMap = b09.a;
-        String optString = jSONObject.optString("challenge", "");
-        optString.getClass();
-        if (optString.length() != 0) {
-            byte[] decode = Base64.decode(optString, 11);
-            decode.getClass();
-            return decode;
+    static {
+        ?? jbeVar = new jbe();
+        zzb = jbeVar;
+        jbe.k(vze.class, jbeVar);
+    }
+
+    public static vze n() {
+        return zzb;
+    }
+
+    @Override
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new l9e(zzb);
+                }
+                return new jbe();
+            }
+            return new bke(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", e0e.i});
         }
-        throw new JSONException("Challenge not found in request or is unexpectedly empty");
+        return (byte) 1;
     }
 }

@@ -7,16 +7,16 @@ public final class qz {
     public static final qz d;
     public final int a;
     public final int b;
-    public final aq5 c;
+    public final er5 c;
 
     static {
         qz qzVar;
         if (Build.VERSION.SDK_INT >= 33) {
-            ?? gp5Var = new gp5(4);
+            ?? kq5Var = new kq5(4);
             for (int i = 1; i <= 10; i++) {
-                gp5Var.c(Integer.valueOf(xec.t(i)));
+                kq5Var.c(Integer.valueOf(egc.t(i)));
             }
-            qzVar = new qz(2, gp5Var.g());
+            qzVar = new qz(2, kq5Var.g());
         } else {
             qzVar = new qz(2, 10);
         }
@@ -25,9 +25,9 @@ public final class qz {
 
     public qz(int i, Set set) {
         this.a = i;
-        aq5 q = aq5.q(set);
+        er5 q = er5.q(set);
         this.c = q;
-        mcc n = q.n();
+        tdc n = q.n();
         int i2 = 0;
         while (n.hasNext()) {
             i2 = Math.max(i2, Integer.bitCount(((Integer) n.next()).intValue()));
@@ -52,11 +52,11 @@ public final class qz {
     public final int hashCode() {
         int hashCode;
         int i = ((this.a * 31) + this.b) * 31;
-        aq5 aq5Var = this.c;
-        if (aq5Var == null) {
+        er5 er5Var = this.c;
+        if (er5Var == null) {
             hashCode = 0;
         } else {
-            hashCode = aq5Var.hashCode();
+            hashCode = er5Var.hashCode();
         }
         return i + hashCode;
     }

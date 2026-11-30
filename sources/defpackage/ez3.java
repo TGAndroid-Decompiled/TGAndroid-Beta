@@ -1,18 +1,18 @@
 package defpackage;
-
-import android.content.Context;
-import android.view.MotionEvent;
-public final class ez3 extends dz3 {
-    public final fz3 P;
-
-    public ez3(fz3 fz3Var, Context context, int i) {
-        super(fz3Var.s, context, i);
-        this.P = fz3Var;
+public final class ez3 extends no8 {
+    @Override
+    public final void invalidate() {
+        if (uk5.b(this)) {
+            return;
+        }
+        super.invalidate();
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        this.P.d(motionEvent);
-        return super.onTouchEvent(motionEvent);
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (uk5.b(this)) {
+            return;
+        }
+        super.invalidate(i, i2, i3, i4);
     }
 }

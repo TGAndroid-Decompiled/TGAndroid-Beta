@@ -1,27 +1,41 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.messenger.voip.GroupCallMessage;
-public final class tq4 implements ef3 {
-    public final b6 a;
-    public final ta5 b;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
+public final class tq4 implements Runnable {
+    public final FragmentContextView a;
 
-    public tq4(b6 b6Var, GroupCallMessage groupCallMessage) {
-        ta5 ta5Var = new ta5(b6Var.getContext());
-        this.b = ta5Var;
-        ta5Var.setBackgroundColor(en2.o(-16777216, 34));
-        fsa fsaVar = ta5Var.w;
-        fsaVar.setMaxLines(1);
-        fsaVar.setSingleLine(true);
-        fsaVar.setEllipsize(TextUtils.TruncateAt.END);
-        ta5Var.set(groupCallMessage);
-        ta5Var.setAlpha(0.0f);
-        this.a = b6Var;
-        b6Var.addView(ta5Var);
+    public tq4(FragmentContextView fragmentContextView) {
+        this.a = fragmentContextView;
     }
 
     @Override
-    public final void a() {
-        this.a.removeView(this.b);
+    public final void run() {
+        String k0;
+        FragmentContextView fragmentContextView = this.a;
+        e eVar = fragmentContextView.h;
+        if (fragmentContextView.g0 != null && (eVar instanceof cv1)) {
+            ed2 groupCall = fragmentContextView.n.getGroupCall();
+            if (groupCall != null && groupCall.k()) {
+                int currentTime = groupCall.b.schedule_date - eVar.getConnectionsManager().getCurrentTime();
+                if (currentTime >= 86400) {
+                    k0 = xd6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]);
+                } else {
+                    k0 = hl.k0(currentTime);
+                }
+                hn hnVar = fragmentContextView.j0;
+                if (!fragmentContextView.i0) {
+                    k0 = xd6.M0(2131743084, null);
+                }
+                hnVar.t(k0, true, true);
+                hl.e3(fragmentContextView.m0, 1000L);
+                fragmentContextView.r.invalidate();
+                return;
+            }
+            fragmentContextView.h0 = false;
+            fragmentContextView.l0 = false;
+            return;
+        }
+        fragmentContextView.l0 = false;
     }
 }

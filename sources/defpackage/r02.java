@@ -8,7 +8,7 @@ import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
 import android.graphics.Shader;
 import android.view.View;
-public final class r02 extends l99 {
+public final class r02 extends ra9 {
     public final byte f3;
     public final Paint g3;
     public final Paint h3;
@@ -27,19 +27,19 @@ public final class r02 extends l99 {
                 this.g3 = paint;
                 Paint paint2 = new Paint(1);
                 this.h3 = paint2;
-                this.k3 = new lm(this);
-                this.l3 = new lm(this);
+                this.k3 = new mm(this);
+                this.l3 = new mm(this);
                 Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, gl.M(8.0f), new int[]{-16777216, 0}, new float[]{0.0f, 1.0f}, tileMode));
-                paint2.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, gl.M(8.0f), new int[]{0, -16777216}, new float[]{0.0f, 1.0f}, tileMode));
+                paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, hl.M(8.0f), new int[]{-16777216, 0}, new float[]{0.0f, 1.0f}, tileMode));
+                paint2.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, hl.M(8.0f), new int[]{0, -16777216}, new float[]{0.0f, 1.0f}, tileMode));
                 return;
             default:
-                t43 t43Var = t43.h;
-                this.k3 = new fm0(320L, this, t43Var);
-                this.l3 = new fm0(320L, this, t43Var);
+                v43 v43Var = v43.h;
+                this.k3 = new fm0(320L, this, v43Var);
+                this.l3 = new fm0(320L, this, v43Var);
                 Shader.TileMode tileMode2 = Shader.TileMode.CLAMP;
-                LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, gl.M(8.0f), 0.0f, new int[]{0, -16777216}, (float[]) null, tileMode2);
-                LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, gl.M(8.0f), 0.0f, new int[]{-16777216, 0}, (float[]) null, tileMode2);
+                LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, hl.M(8.0f), 0.0f, new int[]{0, -16777216}, (float[]) null, tileMode2);
+                LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, hl.M(8.0f), 0.0f, new int[]{-16777216, 0}, (float[]) null, tileMode2);
                 Paint paint3 = new Paint(1);
                 this.g3 = paint3;
                 Paint paint4 = new Paint(1);
@@ -69,7 +69,7 @@ public final class r02 extends l99 {
                 return;
             default:
                 super.dispatchDraw(canvas);
-                lm lmVar = (lm) obj2;
+                mm mmVar = (mm) obj2;
                 float f2 = 1.0f;
                 if (this.i3) {
                     f = 1.0f;
@@ -77,17 +77,17 @@ public final class r02 extends l99 {
                     f = 0.0f;
                 }
                 Paint paint = this.g3;
-                paint.setAlpha((int) (lmVar.e(false, f) * 255.0f));
-                canvas.drawRect(0.0f, 0.0f, getWidth(), gl.M(8.0f), paint);
-                lm lmVar2 = (lm) obj;
+                paint.setAlpha((int) (mmVar.e(false, f) * 255.0f));
+                canvas.drawRect(0.0f, 0.0f, getWidth(), hl.M(8.0f), paint);
+                mm mmVar2 = (mm) obj;
                 if (!this.j3) {
                     f2 = 0.0f;
                 }
                 Paint paint2 = this.h3;
-                paint2.setAlpha((int) (lmVar2.e(false, f2) * 255.0f));
+                paint2.setAlpha((int) (mmVar2.e(false, f2) * 255.0f));
                 canvas.save();
-                canvas.translate(0.0f, getHeight() - gl.M(8.0f));
-                canvas.drawRect(0.0f, 0.0f, getWidth(), gl.M(8.0f), paint2);
+                canvas.translate(0.0f, getHeight() - hl.M(8.0f));
+                canvas.drawRect(0.0f, 0.0f, getWidth(), hl.M(8.0f), paint2);
                 canvas.restore();
                 return;
         }
@@ -102,12 +102,12 @@ public final class r02 extends l99 {
                 float x = view.getX();
                 float width = view.getWidth() + x;
                 boolean z3 = true;
-                if (x < gl.M(10.0f)) {
+                if (x < hl.M(10.0f)) {
                     z = true;
                 } else {
                     z = false;
                 }
-                if (width > getMeasuredWidth() - gl.M(10.0f)) {
+                if (width > getMeasuredWidth() - hl.M(10.0f)) {
                     z2 = true;
                 } else {
                     z2 = false;
@@ -119,26 +119,26 @@ public final class r02 extends l99 {
                 this.j3 |= z2;
                 canvas.save();
                 if (z3) {
-                    canvas.clipRect(gl.M(19.0f), 0, getMeasuredWidth() - gl.M(19.0f), getMeasuredHeight());
+                    canvas.clipRect(hl.M(19.0f), 0, getMeasuredWidth() - hl.M(19.0f), getMeasuredHeight());
                 }
                 boolean drawChild = super.drawChild(canvas, view, j);
                 canvas.restore();
                 if (z) {
-                    float M = gl.M(11.0f);
-                    canvas.saveLayer(M, getPaddingTop(), gl.M(19.0f), getMeasuredHeight() - getPaddingBottom(), null);
+                    float M = hl.M(11.0f);
+                    canvas.saveLayer(M, getPaddingTop(), hl.M(19.0f), getMeasuredHeight() - getPaddingBottom(), null);
                     super.drawChild(canvas, view, j);
                     canvas.save();
-                    canvas.translate(uv6.B(1.0f, ((fm0) this.k3).e, gl.M(8.0f), M), 0.0f);
+                    canvas.translate(uv6.B(1.0f, ((fm0) this.k3).e, hl.M(8.0f), M), 0.0f);
                     canvas.drawPaint(this.g3);
                     canvas.restore();
                     canvas.restore();
                 }
                 if (z2) {
-                    float measuredWidth = getMeasuredWidth() - gl.M(19.0f);
-                    canvas.saveLayer(measuredWidth, getPaddingTop(), getMeasuredWidth() - gl.M(11.0f), getMeasuredHeight() - getPaddingBottom(), null);
+                    float measuredWidth = getMeasuredWidth() - hl.M(19.0f);
+                    canvas.saveLayer(measuredWidth, getPaddingTop(), getMeasuredWidth() - hl.M(11.0f), getMeasuredHeight() - getPaddingBottom(), null);
                     super.drawChild(canvas, view, j);
                     canvas.save();
-                    canvas.translate(me4.A(1.0f, ((fm0) this.l3).e, gl.M(8.0f), measuredWidth), 0.0f);
+                    canvas.translate(se4.A(1.0f, ((fm0) this.l3).e, hl.M(8.0f), measuredWidth), 0.0f);
                     canvas.drawPaint(this.h3);
                     canvas.restore();
                     canvas.restore();

@@ -1,56 +1,50 @@
 package defpackage;
-public final class peb implements s11 {
-    public final float[] a = new float[2];
+public final class peb implements Runnable {
+    public final byte a = 1;
     public final qeb b;
+    public final Runnable c;
+    public final boolean d;
 
-    public peb(qeb qebVar) {
+    public peb(qeb qebVar, Runnable runnable, boolean z) {
         this.b = qebVar;
+        this.c = runnable;
+        this.d = z;
     }
 
     @Override
-    public final boolean a() {
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
-        return true;
-    }
-
-    @Override
-    public final int e(int i) {
+    public final void run() {
+        int i;
+        byte b = this.a;
+        boolean z = this.d;
+        Runnable runnable = this.c;
         qeb qebVar = this.b;
-        cfb cfbVar = qebVar.s0;
-        m88 w = cfbVar.w();
-        if (w == null) {
-            return 0;
+        switch (b) {
+            case 0:
+                qebVar.g(runnable, z);
+                return;
+            default:
+                runnable.run();
+                qfb qfbVar = qebVar.a;
+                ji5 ji5Var = qfbVar.U0;
+                if (z) {
+                    i = 2131744306;
+                } else {
+                    i = 2131744307;
+                }
+                ji5Var.a.t(xd6.M0(i, null), false, true);
+                ji5Var.invalidate();
+                qfbVar.f(true, true);
+                qfbVar.d0(true);
+                qfbVar.J0.a(false, true);
+                qfbVar.K0.b(true, true);
+                qfbVar.i0(true, true);
+                return;
         }
-        s78 s78Var = w.M0;
-        qeb qebVar2 = cfbVar.s;
-        float[] fArr = this.a;
-        gl.q1(s78Var, qebVar2, fArr);
-        return (int) (qebVar.getMeasuredHeight() - (fArr[1] + s78Var.getMeasuredHeight()));
     }
 
-    @Override
-    public final boolean f(int i) {
-        return false;
-    }
-
-    @Override
-    public final int h(int i) {
-        return 0;
-    }
-
-    @Override
-    public final void b(float f) {
-    }
-
-    @Override
-    public final void c(w21 w21Var) {
-    }
-
-    @Override
-    public final void g(w21 w21Var) {
+    public peb(qeb qebVar, boolean z, Runnable runnable) {
+        this.b = qebVar;
+        this.d = z;
+        this.c = runnable;
     }
 }

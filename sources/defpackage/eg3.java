@@ -1,33 +1,42 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.util.SparseArray;
-public abstract class eg3 {
-    public static final SparseArray a = new SparseArray(6);
+import android.app.Dialog;
+import android.view.View;
+public final class eg3 extends vre {
+    public final byte a = 0;
+    public final jq4 b;
 
-    public static SpannableStringBuilder a(int i, CharSequence charSequence, boolean z) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (charSequence instanceof SpannableStringBuilder) {
-            spannableStringBuilder = (SpannableStringBuilder) charSequence;
-        } else {
-            spannableStringBuilder = new SpannableStringBuilder(charSequence);
+    public eg3(fg3 fg3Var, eg3 eg3Var) {
+        this.b = fg3Var;
+    }
+
+    @Override
+    public final View b(int i) {
+        byte b = this.a;
+        jq4 jq4Var = this.b;
+        switch (b) {
+            case 0:
+                Dialog dialog = ((fg3) jq4Var).w0;
+                if (dialog != null) {
+                    return dialog.findViewById(i);
+                }
+                return null;
+            default:
+                throw new IllegalStateException("Fragment " + jq4Var + " does not have a view");
         }
-        if (z) {
-            spannableStringBuilder.insert(0, (CharSequence) "* \u2068");
-        } else {
-            spannableStringBuilder.insert(0, (CharSequence) "* ");
+    }
+
+    @Override
+    public final boolean c() {
+        switch (this.a) {
+            case 0:
+                return ((fg3) this.b).A0;
+            default:
+                return false;
         }
-        SparseArray sparseArray = a;
-        fn2 fn2Var = (fn2) sparseArray.get(i);
-        if (fn2Var == null) {
-            fn2Var = new fn2(i, 0);
-            fn2Var.a(pqb.Zl);
-            sparseArray.put(i, fn2Var);
-        }
-        spannableStringBuilder.setSpan(fn2Var, 0, 1, 33);
-        if (z) {
-            spannableStringBuilder.append((char) 8297);
-        }
-        return spannableStringBuilder;
+    }
+
+    public eg3(jq4 jq4Var) {
+        this.b = jq4Var;
     }
 }

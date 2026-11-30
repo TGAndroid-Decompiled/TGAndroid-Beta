@@ -29,17 +29,17 @@ public final class p91 implements VideoSink {
                 ((q91) this.b).b.d.onFrame(videoFrame);
                 if (z && !((q91) this.b).x) {
                     ((q91) this.b).x = true;
-                    gl.d3(((q91) this.b).y);
+                    hl.d3(((q91) this.b).y);
                     return;
                 }
                 return;
             default:
-                ((zb5) this.b).s = SystemClock.elapsedRealtime();
-                ((zb5) this.b).w = videoFrame.getRotatedWidth();
-                ((zb5) this.b).x = videoFrame.getRotatedHeight();
-                apc apcVar = ((zb5) this.b).c;
-                if (apcVar != null) {
-                    apcVar.d.onFrame(videoFrame);
+                ((dd5) this.b).s = SystemClock.elapsedRealtime();
+                ((dd5) this.b).w = videoFrame.getRotatedWidth();
+                ((dd5) this.b).x = videoFrame.getRotatedHeight();
+                kqc kqcVar = ((dd5) this.b).c;
+                if (kqcVar != null) {
+                    kqcVar.d.onFrame(videoFrame);
                     return;
                 }
                 return;

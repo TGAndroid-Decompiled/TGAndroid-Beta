@@ -11,28 +11,28 @@ import android.widget.TextView;
 import org.telegram.tgnet.tl.TL_aicompose;
 public final class a1 extends FrameLayout {
     public final int a;
-    public final kqb b;
+    public final trb b;
     public final x0 c;
     public final FrameLayout d;
     public int e;
     public boolean f;
     public int h;
-    public final lm n;
+    public final mm n;
     public int r;
-    public final lm s;
+    public final mm s;
     public r w;
 
-    public a1(Context context, int i, int i2, boolean z, kqb kqbVar) {
+    public a1(Context context, int i, int i2, boolean z, trb trbVar) {
         super(context);
         this.r = -1;
         this.a = i;
-        this.b = kqbVar;
-        x0 x0Var = new x0(this, context, kqbVar);
+        this.b = trbVar;
+        x0 x0Var = new x0(this, context, trbVar);
         this.c = x0Var;
         x0Var.setOrientation(i2);
-        t43 t43Var = t43.h;
-        this.n = new lm(x0Var, 0L, 320L, t43Var);
-        this.s = new lm(x0Var, 0L, 320L, t43Var);
+        v43 v43Var = v43.h;
+        this.n = new mm(x0Var, 0L, 320L, v43Var);
+        this.s = new mm(x0Var, 0L, 320L, v43Var);
         if (z) {
             if (i2 == 0) {
                 HorizontalScrollView horizontalScrollView = new HorizontalScrollView(context);
@@ -44,14 +44,14 @@ public final class a1 extends FrameLayout {
                 scrollView.setFillViewport(true);
             }
             this.d.addView(x0Var);
-            addView(this.d, que.e(-1, -1, 119));
+            addView(this.d, rwe.e(-1, -1, 119));
             return;
         }
         this.d = null;
-        addView(x0Var, que.e(-1, -1, 119));
+        addView(x0Var, rwe.e(-1, -1, 119));
     }
 
-    public final void a(int i, String str, gfc gfcVar) {
+    public final void a(int i, String str, ngc ngcVar) {
         int i2;
         x0 x0Var = this.c;
         int childCount = x0Var.getChildCount();
@@ -62,7 +62,7 @@ public final class a1 extends FrameLayout {
         z0Var.f = false;
         z0Var.h.setImageResource(i);
         z0Var.n.setText(str);
-        z0Var.setOnClickListener(new w0(gfcVar, childCount, (byte) 0));
+        z0Var.setOnClickListener(new w0(ngcVar, childCount, (byte) 0));
         if (x0Var.getOrientation() == 0) {
             i2 = 0;
         } else {
@@ -71,10 +71,10 @@ public final class a1 extends FrameLayout {
         if (x0Var.getOrientation() != 1) {
             i3 = -1;
         }
-        x0Var.addView(z0Var, que.p(i2, i3, 1.0f, 119));
+        x0Var.addView(z0Var, rwe.p(i2, i3, 1.0f, 119));
     }
 
-    public final void b(TL_aicompose.AiComposeTone aiComposeTone, gfc gfcVar) {
+    public final void b(TL_aicompose.AiComposeTone aiComposeTone, ngc ngcVar) {
         int i;
         z0 z0Var = new z0(this.a, this.b, getContext());
         z0Var.e = aiComposeTone;
@@ -86,21 +86,21 @@ public final class a1 extends FrameLayout {
         if (aiComposeTone == null) {
             z0Var.d = false;
             z0Var.updateColors();
-            String M0 = sc6.M0(2131754972, null);
+            String M0 = xd6.M0(2131754972, null);
             z0Var.f = false;
             de0Var.setImageResource(2131232809);
             textView.setText(M0);
         } else if (aiComposeTone instanceof u0) {
             z0Var.d = false;
             z0Var.updateColors();
-            String M02 = sc6.M0(2131754970, null);
+            String M02 = xd6.M0(2131754970, null);
             z0Var.f = false;
             de0Var.setImageResource(2131231585);
             textView.setText(M02);
         } else {
             z0Var.a(null, aiComposeTone.title, Long.valueOf(aiComposeTone.emoji_id));
         }
-        z0Var.setOnClickListener(new t(gfcVar, aiComposeTone, (byte) 2));
+        z0Var.setOnClickListener(new t(ngcVar, aiComposeTone, (byte) 2));
         z0Var.setOnLongClickListener(new v0(this, z0Var, (byte) 0));
         x0 x0Var = this.c;
         if (x0Var.getOrientation() == 0) {
@@ -111,7 +111,7 @@ public final class a1 extends FrameLayout {
         if (x0Var.getOrientation() != 1) {
             i2 = -1;
         }
-        x0Var.addView(z0Var, que.p(i, i2, 1.0f, 119));
+        x0Var.addView(z0Var, rwe.p(i, i2, 1.0f, 119));
     }
 
     public final void c(int i, boolean z) {
@@ -121,11 +121,11 @@ public final class a1 extends FrameLayout {
             return;
         }
         this.h = i;
-        lm lmVar = this.n;
-        lm lmVar2 = this.s;
+        mm mmVar = this.n;
+        mm mmVar2 = this.s;
         if (i >= 0) {
-            if (i2 < 0 && lmVar2.c < 0.01f) {
-                lmVar.e(true, i);
+            if (i2 < 0 && mmVar2.c < 0.01f) {
+                mmVar.e(true, i);
             }
             this.r = i;
         }
@@ -134,13 +134,13 @@ public final class a1 extends FrameLayout {
             if (i3 < 0) {
                 i3 = this.r;
             }
-            lmVar.e(true, i3);
+            mmVar.e(true, i3);
             if (this.h >= 0) {
                 f = 1.0f;
             } else {
                 f = 0.0f;
             }
-            lmVar2.e(true, f);
+            mmVar2.e(true, f);
         }
         x0 x0Var = this.c;
         if (i >= 0 && i < x0Var.getChildCount()) {
@@ -148,9 +148,9 @@ public final class a1 extends FrameLayout {
             if (childAt instanceof z0) {
                 de0 de0Var = ((z0) childAt).h;
                 if (de0Var.getAnimatedEmojiDrawable() != null) {
-                    ml mlVar = de0Var.getAnimatedEmojiDrawable().k;
-                    if (mlVar != null) {
-                        mlVar.w0(false);
+                    nl nlVar = de0Var.getAnimatedEmojiDrawable().k;
+                    if (nlVar != null) {
+                        nlVar.w0(false);
                     }
                 } else {
                     de0Var.getImageReceiver().w0(false);
@@ -182,11 +182,11 @@ public final class a1 extends FrameLayout {
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
         if (this.f) {
-            Paint U0 = pqb.U0("paintDivider", this.b);
+            Paint U0 = xrb.U0("paintDivider", this.b);
             if (U0 == null) {
-                U0 = pqb.j0;
+                U0 = xrb.j0;
             }
-            canvas.drawRect(gl.M(10.0f), getHeight() - 1, getWidth() - gl.M(10.0f), getHeight(), U0);
+            canvas.drawRect(hl.M(10.0f), getHeight() - 1, getWidth() - hl.M(10.0f), getHeight(), U0);
         }
     }
 

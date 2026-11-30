@@ -1,4 +1,12 @@
 package defpackage;
-public abstract class z7d extends h7d implements a8d {
-    public static final int i = 0;
+public final class z7d {
+    public final int a;
+    public final byte[] b;
+    public final boolean c;
+
+    public z7d(int i, boolean z, byte[] bArr) {
+        this.a = i;
+        this.b = bArr;
+        this.c = z;
+    }
 }

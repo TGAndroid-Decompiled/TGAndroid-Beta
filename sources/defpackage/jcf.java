@@ -1,18 +1,18 @@
 package defpackage;
-public enum jcf implements hpd {
-    TYPE_UNKNOWN(0),
-    TYPE_THIN(1),
-    TYPE_THICK(2),
-    TYPE_GMV(3);
-    
-    public final byte a;
+public final class jcf {
+    public final Long a;
+    public final Long b;
+    public final Long c;
+    public final Long d;
+    public final Long e;
+    public final Long f;
 
-    jcf(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
+    public jcf(oye oyeVar) {
+        this.a = oyeVar.a;
+        this.b = oyeVar.b;
+        this.c = oyeVar.c;
+        this.d = oyeVar.d;
+        this.e = oyeVar.e;
+        this.f = oyeVar.f;
     }
 }

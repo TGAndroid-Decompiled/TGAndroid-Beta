@@ -7,9 +7,9 @@ public final class ip1 implements ViewTreeObserver.OnPreDrawListener {
     public final Object c;
     public final Object d;
 
-    public ip1(ha5 ha5Var, ed2 ed2Var, boolean z) {
-        this.d = ha5Var;
-        this.c = ed2Var;
+    public ip1(lb5 lb5Var, fd2 fd2Var, boolean z) {
+        this.d = lb5Var;
+        this.c = fd2Var;
         this.b = z;
     }
 
@@ -35,23 +35,23 @@ public final class ip1 implements ViewTreeObserver.OnPreDrawListener {
                 this.b = true;
                 return cv1Var.N6();
             default:
-                ha5 ha5Var = (ha5) obj2;
-                q95 q95Var = ha5Var.J1;
-                q95Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                ha5Var.i4 = null;
-                ed2 ed2Var = (ed2) obj;
-                ha5Var.T3.h(ed2Var);
-                if (ha5Var.l2) {
-                    ha5Var.l2 = false;
-                    ha5Var.E0(true);
-                    if (this.b && ed2Var != null) {
-                        q95Var.y0(0);
+                lb5 lb5Var = (lb5) obj2;
+                ua5 ua5Var = lb5Var.J1;
+                ua5Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                lb5Var.i4 = null;
+                fd2 fd2Var = (fd2) obj;
+                lb5Var.T3.h(fd2Var);
+                if (lb5Var.l2) {
+                    lb5Var.l2 = false;
+                    lb5Var.E0(true);
+                    if (this.b && fd2Var != null) {
+                        ua5Var.y0(0);
                     }
-                    ha5Var.l2 = true;
+                    lb5Var.l2 = true;
                 } else {
-                    ha5Var.E0(true);
+                    lb5Var.E0(true);
                 }
-                ha5Var.b.requestLayout();
+                lb5Var.b.requestLayout();
                 return false;
         }
     }

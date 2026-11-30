@@ -1,30 +1,19 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PointF;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
-public final class oz5 extends l6b {
-    public final yz5 A0;
+import android.os.Bundle;
+public final class oz5 extends e61 {
+    public final gk3 f;
 
-    public oz5(yz5 yz5Var, Context context, PointF pointF, float f, float f2, cpa cpaVar, TLRPC.Document document, Object obj) {
-        super(context, pointF, f, f2, cpaVar, document, obj);
-        this.A0 = yz5Var;
+    public oz5(Bundle bundle, gk3 gk3Var) {
+        super(bundle);
+        this.f = gk3Var;
     }
 
     @Override
-    public final void q(j49 j49Var) {
-        PhotoViewer photoViewer = ((he8) this.A0).d2;
-        bic bicVar = photoViewer.G2;
-        if (bicVar == null) {
-            return;
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        super.onTransitionAnimationEnd(z, z2);
+        if (z && !z2) {
+            this.f.removeSelfFromStack();
         }
-        long S = bicVar.S();
-        long j = photoViewer.r8;
-        long j2 = 0;
-        if (j > 0) {
-            j2 = j / 1000;
-        }
-        j49Var.P(S - j2);
     }
 }

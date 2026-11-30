@@ -1,98 +1,204 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import android.util.Log;
-import java.io.File;
-import java.lang.reflect.Array;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-public class kac extends o4f {
-    public static Class a = null;
-    public static Constructor b = null;
-    public static Method c = null;
-    public static Method d = null;
-    public static boolean e = false;
+import android.text.SpannableStringBuilder;
+import android.util.Pair;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.TreeSet;
+public final class kac {
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public final long d;
+    public final long e;
+    public final oac f;
+    public final String[] g;
+    public final String h;
+    public final String i;
+    public final kac j;
+    public final HashMap k;
+    public final HashMap l;
+    public ArrayList m;
 
-    public static boolean f(Object obj, String str, int i, boolean z) {
-        g();
-        try {
-            return ((Boolean) c.invoke(obj, str, Integer.valueOf(i), Boolean.valueOf(z))).booleanValue();
-        } catch (IllegalAccessException | InvocationTargetException e2) {
-            wtb.m(e2);
-            return false;
+    public kac(String str, String str2, long j, long j2, oac oacVar, String[] strArr, String str3, String str4, kac kacVar) {
+        boolean z;
+        this.a = str;
+        this.b = str2;
+        this.i = str4;
+        this.f = oacVar;
+        this.g = strArr;
+        if (str2 != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.c = z;
+        this.d = j;
+        this.e = j2;
+        str3.getClass();
+        this.h = str3;
+        this.j = kacVar;
+        this.k = new HashMap();
+        this.l = new HashMap();
+    }
+
+    public static kac a(String str) {
+        return new kac(null, str.replaceAll("\r\n", "\n").replaceAll(" *\n *", "\n").replaceAll("\n", " ").replaceAll("[ \t\\x0B\f\r]+", " "), -9223372036854775807L, -9223372036854775807L, null, null, "", null, null);
+    }
+
+    public static SpannableStringBuilder e(String str, TreeMap treeMap) {
+        if (!treeMap.containsKey(str)) {
+            w43 w43Var = new w43();
+            w43Var.a = new SpannableStringBuilder();
+            w43Var.b = null;
+            treeMap.put(str, w43Var);
+        }
+        CharSequence charSequence = ((w43) treeMap.get(str)).a;
+        charSequence.getClass();
+        return (SpannableStringBuilder) charSequence;
+    }
+
+    public final kac b(int i) {
+        ArrayList arrayList = this.m;
+        if (arrayList != null) {
+            return (kac) arrayList.get(i);
+        }
+        throw new IndexOutOfBoundsException();
+    }
+
+    public final int c() {
+        ArrayList arrayList = this.m;
+        if (arrayList == null) {
+            return 0;
+        }
+        return arrayList.size();
+    }
+
+    public final void d(TreeSet treeSet, boolean z) {
+        boolean z2;
+        String str = this.a;
+        boolean equals = "p".equals(str);
+        boolean equals2 = "div".equals(str);
+        if (z || equals || (equals2 && this.i != null)) {
+            long j = this.d;
+            if (j != -9223372036854775807L) {
+                treeSet.add(Long.valueOf(j));
+            }
+            long j2 = this.e;
+            if (j2 != -9223372036854775807L) {
+                treeSet.add(Long.valueOf(j2));
+            }
+        }
+        if (this.m != null) {
+            for (int i = 0; i < this.m.size(); i++) {
+                kac kacVar = (kac) this.m.get(i);
+                if (!z && !equals) {
+                    z2 = false;
+                } else {
+                    z2 = true;
+                }
+                kacVar.d(treeSet, z2);
+            }
         }
     }
 
-    public static void g() {
-        Method method;
-        Class<?> cls;
-        Method method2;
-        if (e) {
+    public final boolean f(long j) {
+        long j2 = this.d;
+        int i = (j2 > (-9223372036854775807L) ? 1 : (j2 == (-9223372036854775807L) ? 0 : -1));
+        long j3 = this.e;
+        if (i != 0 || j3 != -9223372036854775807L) {
+            if (j2 > j || j3 != -9223372036854775807L) {
+                if (j2 != -9223372036854775807L || j >= j3) {
+                    if (j2 <= j && j < j3) {
+                        return true;
+                    }
+                    return false;
+                }
+                return true;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    public final void g(long j, String str, ArrayList arrayList) {
+        String str2;
+        String str3 = this.h;
+        if (!"".equals(str3)) {
+            str = str3;
+        }
+        if (f(j) && "div".equals(this.a) && (str2 = this.i) != null) {
+            arrayList.add(new Pair(str, str2));
             return;
         }
-        e = true;
-        Constructor<?> constructor = null;
-        try {
-            cls = Class.forName("android.graphics.FontFamily");
-            Constructor<?> constructor2 = cls.getConstructor(null);
-            method2 = cls.getMethod("addFontWeightStyle", String.class, Integer.TYPE, Boolean.TYPE);
-            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
-            constructor = constructor2;
-        } catch (ClassNotFoundException | NoSuchMethodException e2) {
-            Log.e("TypefaceCompatApi21Impl", e2.getClass().getName(), e2);
-            method = null;
-            cls = null;
-            method2 = null;
+        for (int i = 0; i < c(); i++) {
+            b(i).g(j, str, arrayList);
         }
-        b = constructor;
-        a = cls;
-        c = method2;
-        d = method;
     }
 
-    @Override
-    public Typeface a(Context context, ap4 ap4Var, Resources resources, int i) {
-        bp4[] bp4VarArr;
-        g();
-        try {
-            Object newInstance = b.newInstance(null);
-            for (bp4 bp4Var : ap4Var.a) {
-                File c2 = r4f.c(context);
-                if (c2 == null) {
-                    return null;
+    public final void h(long r21, java.util.Map r23, java.util.HashMap r24, java.lang.String r25, java.util.TreeMap r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kac.h(long, java.util.Map, java.util.HashMap, java.lang.String, java.util.TreeMap):void");
+    }
+
+    public final void i(long j, boolean z, String str, TreeMap treeMap) {
+        String str2;
+        boolean z2;
+        HashMap hashMap = this.k;
+        hashMap.clear();
+        HashMap hashMap2 = this.l;
+        hashMap2.clear();
+        String str3 = this.a;
+        if (!"metadata".equals(str3)) {
+            String str4 = this.h;
+            if ("".equals(str4)) {
+                str2 = str;
+            } else {
+                str2 = str4;
+            }
+            if (this.c && z) {
+                SpannableStringBuilder e = e(str2, treeMap);
+                String str5 = this.b;
+                str5.getClass();
+                e.append((CharSequence) str5);
+            } else if ("br".equals(str3) && z) {
+                e(str2, treeMap).append('\n');
+            } else if (f(j)) {
+                for (Map.Entry entry : treeMap.entrySet()) {
+                    CharSequence charSequence = ((w43) entry.getValue()).a;
+                    charSequence.getClass();
+                    hashMap.put((String) entry.getKey(), Integer.valueOf(charSequence.length()));
                 }
-                try {
-                    if (r4f.a(c2, resources, bp4Var.f) && f(newInstance, c2.getPath(), bp4Var.b, bp4Var.c)) {
-                        c2.delete();
+                boolean equals = "p".equals(str3);
+                for (int i = 0; i < c(); i++) {
+                    kac b = b(i);
+                    if (!z && !equals) {
+                        z2 = false;
+                    } else {
+                        z2 = true;
                     }
-                } catch (RuntimeException unused) {
-                } catch (Throwable th) {
-                    c2.delete();
-                    throw th;
+                    b.i(j, z2, str2, treeMap);
                 }
-                c2.delete();
-                return null;
+                if (equals) {
+                    SpannableStringBuilder e2 = e(str2, treeMap);
+                    int length = e2.length() - 1;
+                    while (true) {
+                        if (length < 0) {
+                            break;
+                        } else if (e2.charAt(length) == ' ') {
+                            length--;
+                        } else if (e2.charAt(length) != '\n') {
+                            e2.append('\n');
+                        }
+                    }
+                }
+                for (Map.Entry entry2 : treeMap.entrySet()) {
+                    CharSequence charSequence2 = ((w43) entry2.getValue()).a;
+                    charSequence2.getClass();
+                    hashMap2.put((String) entry2.getKey(), Integer.valueOf(charSequence2.length()));
+                }
             }
-            g();
-            try {
-                Object newInstance2 = Array.newInstance(a, 1);
-                Array.set(newInstance2, 0, newInstance);
-                return (Typeface) d.invoke(null, newInstance2);
-            } catch (IllegalAccessException | InvocationTargetException e2) {
-                wtb.m(e2);
-                return null;
-            }
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException e3) {
-            wtb.m(e3);
-            return null;
         }
-    }
-
-    @Override
-    public android.graphics.Typeface b(android.content.Context r3, defpackage.ep4[] r4, int r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kac.b(android.content.Context, ep4[], int):android.graphics.Typeface");
     }
 }

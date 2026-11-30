@@ -13,7 +13,7 @@ public final class g51 extends sf0 {
         super(false);
         f51 f51Var = new f51(bArr);
         this.a = f51Var;
-        yye.f(bArr.length > 0);
+        u0f.f(bArr.length > 0);
     }
 
     @Override
@@ -32,14 +32,14 @@ public final class g51 extends sf0 {
     }
 
     @Override
-    public final long open(w73 w73Var) {
-        transferInitializing(w73Var);
-        Uri uri = w73Var.a;
-        long j = w73Var.f;
+    public final long open(z73 z73Var) {
+        transferInitializing(z73Var);
+        Uri uri = z73Var.a;
+        long j = z73Var.f;
         this.b = uri;
         byte[] bArr = this.a.a;
         this.c = bArr;
-        long j2 = w73Var.e;
+        long j2 = z73Var.e;
         if (j2 <= bArr.length) {
             int i = (int) j2;
             this.d = i;
@@ -50,13 +50,13 @@ public final class g51 extends sf0 {
                 this.e = (int) Math.min(length, j);
             }
             this.f = true;
-            transferStarted(w73Var);
+            transferStarted(z73Var);
             if (i2 != 0) {
                 return j;
             }
             return this.e;
         }
-        throw new t73(2008);
+        throw new w73(2008);
     }
 
     @Override

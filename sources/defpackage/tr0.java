@@ -78,7 +78,7 @@ public final class tr0 implements SensorEventListener {
             case 0:
                 oz ozVar = wr0Var.m;
                 if (ozVar != null) {
-                    gl.r(ozVar);
+                    hl.r(ozVar);
                     wr0Var.m = null;
                 }
                 if (!wr0Var.l && wr0Var.k != null) {
@@ -88,7 +88,7 @@ public final class tr0 implements SensorEventListener {
                     if (currentTimeMillis < j) {
                         oz ozVar2 = new oz(this, (byte) 25);
                         wr0Var.m = ozVar2;
-                        gl.e3(ozVar2, j - currentTimeMillis);
+                        hl.e3(ozVar2, j - currentTimeMillis);
                         return;
                     }
                     c();
@@ -98,7 +98,7 @@ public final class tr0 implements SensorEventListener {
             default:
                 oz ozVar3 = wr0Var.o;
                 if (ozVar3 != null) {
-                    gl.r(ozVar3);
+                    hl.r(ozVar3);
                     wr0Var.o = null;
                 }
                 if (!wr0Var.l && wr0Var.k != null) {
@@ -113,7 +113,7 @@ public final class tr0 implements SensorEventListener {
                     if (currentTimeMillis2 < j2) {
                         oz ozVar4 = new oz(this, (byte) 26);
                         wr0Var.o = ozVar4;
-                        gl.e3(ozVar4, j2 - currentTimeMillis2);
+                        hl.e3(ozVar4, j2 - currentTimeMillis2);
                         return;
                     }
                     c();

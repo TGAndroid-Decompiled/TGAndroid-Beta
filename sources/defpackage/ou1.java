@@ -43,7 +43,7 @@ public final class ou1 extends View {
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         cv1 cv1Var = this.c;
-        cv1Var.od = true;
+        cv1Var.rd = true;
         ArrayList arrayList = this.b;
         int size = arrayList.size();
         int i = 0;
@@ -53,7 +53,7 @@ public final class ou1 extends View {
             ((View) obj).setVisibility(0);
         }
         arrayList.clear();
-        cv1Var.od = false;
+        cv1Var.rd = false;
     }
 
     @Override
@@ -61,7 +61,7 @@ public final class ou1 extends View {
         super.onDetachedFromWindow();
         a();
         cv1 cv1Var = this.c;
-        cv1Var.od = true;
+        cv1Var.rd = true;
         ArrayList arrayList = this.a;
         int size = arrayList.size();
         int i = 0;
@@ -74,7 +74,7 @@ public final class ou1 extends View {
                 this.b.add(view);
             }
         }
-        cv1Var.od = false;
+        cv1Var.rd = false;
     }
 
     @Override

@@ -1,5 +1,5 @@
 package defpackage;
-public final class l80 extends pz2 {
+public final class l80 extends qz2 {
     public final int a;
 
     public l80(int i) {
@@ -10,8 +10,8 @@ public final class l80 extends pz2 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof pz2) {
-            if (this.a == ((l80) ((pz2) obj)).a) {
+        if (obj instanceof qz2) {
+            if (this.a == ((l80) ((qz2) obj)).a) {
                 return true;
             }
         }
@@ -23,6 +23,6 @@ public final class l80 extends pz2 {
     }
 
     public final String toString() {
-        return ck9.l(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
+        return jl9.k(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
     }
 }

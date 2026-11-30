@@ -17,7 +17,7 @@ public final class sz extends AudioDeviceCallback {
     @Override
     public final void onAudioDevicesRemoved(AudioDeviceInfo[] audioDeviceInfoArr) {
         uz uzVar = this.a;
-        if (xec.l(audioDeviceInfoArr, (AudioDeviceInfo) uzVar.s)) {
+        if (egc.l(audioDeviceInfoArr, (AudioDeviceInfo) uzVar.s)) {
             uzVar.s = null;
         }
         uzVar.l();

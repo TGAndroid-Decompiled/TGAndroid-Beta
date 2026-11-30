@@ -1,34 +1,64 @@
 package defpackage;
 
-import android.graphics.Path;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.view.View;
-public final class bv5 implements gfc {
-    public final byte a;
-    public final float b;
-    public final float c;
-    public final View d;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class bv5 extends FrameLayout implements qrb {
+    public final ImageView a;
+    public final TextView b;
+    public final TextView c;
+    public int d;
+    public int e;
+    public final ev5 f;
 
-    public bv5(View view, float f, float f2, byte b) {
-        this.a = b;
-        this.d = view;
-        this.b = f;
-        this.c = f2;
+    public bv5(ev5 ev5Var, Context context) {
+        super(context);
+        this.f = ev5Var;
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setBackground(xrb.L(46, xrb.w0(null, xrb.R7, false), xrb.w0(null, xrb.Y7, false)));
+        imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        imageView.setImageResource(2131231616);
+        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        addView(imageView, rwe.d(46, 46.0f, 19, 13.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        ls2.s(textView, 1, 16.0f);
+        vsb.X(textView, xrb.G6, null);
+        addView(textView, rwe.d(-1, -2.0f, 51, 72.0f, 9.0f, 0.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        textView2.setTextSize(1, 14.0f);
+        vsb.X(textView2, xrb.y6, null);
+        addView(textView2, rwe.d(-1, -2.0f, 51, 72.0f, 32.0f, 0.0f, 0.0f));
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        float f = this.c;
-        float f2 = this.b;
-        View view = this.d;
-        switch (b) {
-            case 0:
-                ((cv5) view).a(f2, f, (Path) obj);
-                return;
-            default:
-                Boolean bool = (Boolean) obj;
-                ((vla) view).n(f2, f);
-                return;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(58.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        int w0 = xrb.w0(null, xrb.R7, false);
+        int w02 = xrb.w0(null, xrb.Y7, false);
+        ImageView imageView = this.a;
+        if (imageView != null) {
+            if (w0 != this.d || w02 != this.e) {
+                this.d = w0;
+                this.e = w02;
+                imageView.setBackground(xrb.L(46, w0, w02));
+                invalidate();
+            }
         }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

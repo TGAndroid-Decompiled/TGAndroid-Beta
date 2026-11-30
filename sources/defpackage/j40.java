@@ -8,7 +8,7 @@ public final class j40 {
 
     public j40(k40 k40Var) {
         this.c = k40Var;
-        Handler q = xec.q(null);
+        Handler q = egc.q(null);
         this.a = q;
         i40 i40Var = new i40(this);
         this.b = i40Var;

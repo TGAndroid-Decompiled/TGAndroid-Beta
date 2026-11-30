@@ -17,7 +17,7 @@ public interface ag0 {
 
     void g(int i);
 
-    boolean h();
+    boolean i();
 
     e31 j();
 
@@ -27,7 +27,7 @@ public interface ag0 {
 
     boolean s();
 
-    boolean u(Dialog dialog);
+    boolean t(Dialog dialog);
 
-    boolean z();
+    boolean y();
 }

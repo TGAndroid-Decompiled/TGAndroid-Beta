@@ -60,7 +60,7 @@ public final class bu0 implements Runnable {
                         }
                     }
                 } catch (Exception e) {
-                    yc4.g(e, true);
+                    ed4.g(e, true);
                 }
                 rv0Var.u(pv0Var, "location_checked", jSONObject);
                 return;

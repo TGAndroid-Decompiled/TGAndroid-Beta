@@ -5,24 +5,24 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.view.View;
 import java.util.HashSet;
-public class i22 extends View implements hqb {
-    public final noa a;
+public class i22 extends View implements qrb {
+    public final upa a;
     public final Paint b;
     public float c;
-    public hsa d;
-    public final kqb e;
+    public pta d;
+    public final trb e;
 
-    public i22(Context context, kqb kqbVar) {
+    public i22(Context context, trb trbVar) {
         super(context);
-        noa noaVar = new noa(new h22((byte) 0), new h22((byte) 1));
-        noaVar.c = 100.0f;
-        this.a = noaVar;
+        upa upaVar = new upa(new h22((byte) 0), new h22((byte) 1));
+        upaVar.c = 100.0f;
+        this.a = upaVar;
         Paint paint = new Paint(1);
         this.b = paint;
-        this.e = kqbVar;
-        paint.setColor(pqb.v0(pqb.Fi, kqbVar));
+        this.e = trbVar;
+        paint.setColor(xrb.v0(xrb.Fi, trbVar));
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(gl.M(2.0f));
+        paint.setStrokeWidth(hl.M(2.0f));
         paint.setStrokeCap(Paint.Cap.ROUND);
     }
 
@@ -39,12 +39,12 @@ public class i22 extends View implements hqb {
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        hsa hsaVar = new hsa(this, this.a);
-        isa isaVar = new isa();
-        isaVar.b(400.0f);
-        isaVar.a(1.0f);
-        hsaVar.m = isaVar;
-        this.d = hsaVar;
+        pta ptaVar = new pta(this, this.a);
+        qta qtaVar = new qta();
+        qtaVar.b(400.0f);
+        qtaVar.a(1.0f);
+        ptaVar.m = qtaVar;
+        this.d = ptaVar;
     }
 
     @Override
@@ -60,22 +60,22 @@ public class i22 extends View implements hqb {
     }
 
     public void setLoadProgressAnimated(float f) {
-        hsa hsaVar = this.d;
-        if (hsaVar == null) {
+        pta ptaVar = this.d;
+        if (ptaVar == null) {
             setLoadProgress(f);
             return;
         }
-        hsaVar.m.i = f * 100.0f;
-        hsaVar.h();
+        ptaVar.m.i = f * 100.0f;
+        ptaVar.h();
     }
 
     @Override
     public final void updateColors() {
         try {
-            this.b.setColor(pqb.v0(pqb.Fi, this.e));
+            this.b.setColor(xrb.v0(xrb.Fi, this.e));
             invalidate();
         } catch (Exception e) {
-            yc4.g(e, true);
+            ed4.g(e, true);
         }
     }
 

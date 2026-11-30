@@ -1,68 +1,51 @@
 package defpackage;
 public abstract class j2f {
-    public static String a(String str) {
-        if (d(str)) {
-            return null;
+    public static void a(qe9 qe9Var, trb trbVar) {
+        boolean o;
+        if (trbVar != null) {
+            o = trbVar.a();
+        } else {
+            o = xrb.I.o();
         }
-        if ("American Express".equalsIgnoreCase(str)) {
-            return "American Express";
-        }
-        if ("MasterCard".equalsIgnoreCase(str)) {
-            return "MasterCard";
-        }
-        if ("Diners Club".equalsIgnoreCase(str)) {
-            return "Diners Club";
-        }
-        if ("Discover".equalsIgnoreCase(str)) {
-            return "Discover";
-        }
-        if ("JCB".equalsIgnoreCase(str)) {
-            return "JCB";
-        }
-        if ("Visa".equalsIgnoreCase(str)) {
-            return "Visa";
-        }
-        return "Unknown";
+        qe9Var.p(xrb.v0(xrb.Fi, trbVar), o);
     }
 
-    public static String b(String str) {
-        if (d(str)) {
-            return null;
+    public static int b(mk0 mk0Var) {
+        int i = 0;
+        if (mk0Var == null) {
+            return 0;
         }
-        if ("credit".equalsIgnoreCase(str)) {
-            return "credit";
+        int c = c(mk0Var);
+        int max = Math.max(0, mk0Var.c);
+        if (max > 0) {
+            i = hl.M(dp1.h(max, 1, 24, 28));
         }
-        if ("debit".equalsIgnoreCase(str)) {
-            return "debit";
-        }
-        if ("prepaid".equalsIgnoreCase(str)) {
-            return "prepaid";
-        }
-        return "unknown";
+        return c + i;
     }
 
-    public static boolean c(String str, String... strArr) {
-        if (str != null) {
-            for (String str2 : strArr) {
-                if (str.startsWith(str2)) {
-                    return true;
-                }
-            }
+    public static int c(mk0 mk0Var) {
+        int size;
+        if (mk0Var == null) {
+            size = 0;
+        } else {
+            size = mk0Var.k.size();
         }
-        return false;
+        if (size <= 0) {
+            return 0;
+        }
+        return hl.M(((size - 1) << 4) + 12);
     }
 
-    public static boolean d(String str) {
-        if (str != null && str.trim().length() != 0) {
-            return false;
+    public static int d(mk0 mk0Var) {
+        int size;
+        if (mk0Var == null) {
+            size = 0;
+        } else {
+            size = mk0Var.k.size();
         }
-        return true;
-    }
-
-    public static String e(String str) {
-        if (d(str)) {
-            return null;
+        if (size <= 0) {
+            return 0;
         }
-        return str;
+        return hl.M(((size - 1) << 4) + 8);
     }
 }

@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.List;
-public final class n80 extends k03 {
+public final class n80 extends l03 {
     public final String a;
     public final String b;
     public final String c;
@@ -50,8 +50,8 @@ public final class n80 extends k03 {
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof k03) {
-                n80 n80Var = (n80) ((k03) obj);
+            if (obj instanceof l03) {
+                n80 n80Var = (n80) ((l03) obj);
                 if (this.a.equals(n80Var.a) && this.b.equals(n80Var.b)) {
                     String str = n80Var.c;
                     String str2 = this.c;
@@ -207,6 +207,6 @@ public final class n80 extends k03 {
         sb.append(", events=");
         sb.append(this.k);
         sb.append(", generatorType=");
-        return ck9.l(sb, this.l, "}");
+        return jl9.k(sb, this.l, "}");
     }
 }

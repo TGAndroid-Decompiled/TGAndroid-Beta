@@ -1,16 +1,20 @@
 package defpackage;
-public abstract class en7 {
-    public static final dn7 a;
-    public static final dn7 b;
 
-    static {
-        uy8 uy8Var = uy8.c;
-        dn7 dn7Var = null;
-        try {
-            dn7Var = (dn7) Class.forName("androidx.datastore.preferences.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        a = dn7Var;
-        b = new Object();
+import android.content.Context;
+import android.widget.FrameLayout;
+public final class en7 extends FrameLayout {
+    public final FrameLayout a;
+
+    public en7(Context context) {
+        super(context);
+        setClipChildren(false);
+        setClipToPadding(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.a = frameLayout;
+        addView(frameLayout, rwe.e(-1, -2, 80));
+    }
+
+    public FrameLayout getContent() {
+        return this.a;
     }
 }

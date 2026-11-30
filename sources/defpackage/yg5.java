@@ -1,167 +1,53 @@
 package defpackage;
 
-import java.util.Collections;
-import java.util.List;
-public final class yg5 {
-    public final List a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final int j;
-    public final int k;
-    public final float l;
-    public final int m;
-    public final String n;
-    public final i1d o;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.ArrayList;
+public final class yg5 extends FrameLayout {
+    public final int a;
+    public final trb b;
+    public ArrayList c;
+    public final FrameLayout d;
+    public final odc e;
+    public final jdc f;
+    public ngc h;
 
-    public yg5(List list, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, float f, int i11, String str, i1d i1dVar) {
-        this.a = list;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = i5;
-        this.g = i6;
-        this.h = i7;
-        this.i = i8;
-        this.j = i9;
-        this.k = i10;
-        this.l = f;
-        this.m = i11;
-        this.n = str;
-        this.o = i1dVar;
+    public yg5(int i, trb trbVar, Activity activity) {
+        super(activity);
+        this.a = i;
+        this.b = trbVar;
+        odc odcVar = new odc(activity, i, 0, false, new iv4(this, (byte) 11), new xg5(this), new xg5(this), trbVar);
+        this.e = odcVar;
+        odcVar.setClipToPadding(false);
+        jdc jdcVar = (jdc) odcVar.getAdapter();
+        this.f = jdcVar;
+        jdcVar.r = false;
+        addView(odcVar, -1, -1);
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.d = frameLayout;
+        ImageView imageView = new ImageView(activity);
+        int i2 = xrb.m6;
+        vsb.s(imageView, i2, trbVar, PorterDuff.Mode.MULTIPLY);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(2131231614);
+        frameLayout.addView(imageView, rwe.e(56, 56, 49));
+        TextView textView = new TextView(activity);
+        vsb.X(textView, i2, trbVar);
+        textView.setText(xd6.M0(2131749099, null));
+        textView.setGravity(17);
+        frameLayout.addView(textView, rwe.d(-2, -2.0f, 81, 0.0f, 56.0f, 0.0f, 0.0f));
+        addView(frameLayout, rwe.e(210, -2, 17));
+        odcVar.setEmptyView(frameLayout);
     }
 
-    public static yg5 a(b08 b08Var, boolean z, i1d i1dVar) {
-        String str;
-        boolean z2;
-        List singletonList;
-        g30 h;
-        int i;
-        int i2 = 4;
-        try {
-            if (z) {
-                b08Var.O(4);
-            } else {
-                b08Var.O(21);
-            }
-            int A = b08Var.A() & 3;
-            int A2 = b08Var.A();
-            int i3 = b08Var.b;
-            int i4 = 0;
-            int i5 = 0;
-            int i6 = 0;
-            while (true) {
-                z2 = true;
-                if (i5 >= A2) {
-                    break;
-                }
-                b08Var.O(1);
-                int H = b08Var.H();
-                for (int i7 = 0; i7 < H; i7++) {
-                    int H2 = b08Var.H();
-                    i6 += H2 + 4;
-                    b08Var.O(H2);
-                }
-                i5++;
-            }
-            b08Var.N(i3);
-            byte[] bArr = new byte[i6];
-            i1d i1dVar2 = i1dVar;
-            int i8 = -1;
-            int i9 = -1;
-            int i10 = -1;
-            int i11 = -1;
-            int i12 = -1;
-            int i13 = -1;
-            int i14 = -1;
-            int i15 = -1;
-            int i16 = -1;
-            int i17 = -1;
-            float f = 1.0f;
-            String str2 = null;
-            int i18 = 0;
-            int i19 = 0;
-            while (i18 < A2) {
-                int A3 = b08Var.A() & 63;
-                int H3 = b08Var.H();
-                int i20 = i4;
-                i1d i1dVar3 = i1dVar2;
-                while (i20 < H3) {
-                    boolean z3 = z2;
-                    int H4 = b08Var.H();
-                    int i21 = A;
-                    System.arraycopy(oid.a, i4, bArr, i19, i2);
-                    int i22 = i19 + 4;
-                    System.arraycopy(b08Var.a, b08Var.b, bArr, i22, H4);
-                    if (A3 == 32 && i20 == 0) {
-                        i1dVar3 = oid.j(i22, i22 + H4, bArr);
-                    } else {
-                        if (A3 == 33 && i20 == 0) {
-                            nl7 i23 = oid.i(bArr, i22, i22 + H4, i1dVar3);
-                            i8 = i23.a + 1;
-                            i9 = i23.g;
-                            int i24 = i23.h;
-                            i11 = i23.c + 8;
-                            i12 = i23.d + 8;
-                            int i25 = i23.k;
-                            i10 = i24;
-                            int i26 = i23.l;
-                            int i27 = i23.m;
-                            float f2 = i23.i;
-                            int i28 = i23.j;
-                            kl7 kl7Var = i23.b;
-                            if (kl7Var != null) {
-                                i = i28;
-                                str2 = al2.a(kl7Var.a, kl7Var.c, kl7Var.d, kl7Var.f, kl7Var.b, kl7Var.e);
-                            } else {
-                                i = i28;
-                            }
-                            i17 = i;
-                            f = f2;
-                            i15 = i27;
-                            i14 = i26;
-                            i13 = i25;
-                        } else if (A3 == 39 && i20 == 0 && (h = oid.h(i22, i22 + H4, bArr)) != null && i1dVar3 != null) {
-                            i4 = 0;
-                            if (h.a == ((jl7) ((op5) i1dVar3.b).get(0)).b) {
-                                i16 = 4;
-                            } else {
-                                i16 = 5;
-                            }
-                        }
-                        i4 = 0;
-                    }
-                    i19 = i22 + H4;
-                    b08Var.O(H4);
-                    i20++;
-                    z2 = z3;
-                    A = i21;
-                    i2 = 4;
-                }
-                i18++;
-                i1dVar2 = i1dVar3;
-                i2 = 4;
-            }
-            int i29 = A;
-            if (i6 == 0) {
-                singletonList = Collections.EMPTY_LIST;
-            } else {
-                singletonList = Collections.singletonList(bArr);
-            }
-            return new yg5(singletonList, i29 + 1, i8, i9, i10, i11, i12, i13, i14, i15, i16, f, i17, str2, i1dVar2);
-        } catch (ArrayIndexOutOfBoundsException e) {
-            if (z) {
-                str = "L-HEVC config";
-            } else {
-                str = "HEVC config";
-            }
-            throw e08.a("Error parsing".concat(str), e);
-        }
+    public void setOnHashtagClickListener(ngc ngcVar) {
+        this.h = ngcVar;
+    }
+
+    public void setOnScrollListener(kb9 kb9Var) {
+        this.e.j(kb9Var);
     }
 }

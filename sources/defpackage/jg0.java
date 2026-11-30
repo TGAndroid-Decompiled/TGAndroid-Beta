@@ -3,21 +3,21 @@ package defpackage;
 import com.google.android.gms.common.api.Status;
 import com.google.android.gms.common.api.internal.BasePendingResult;
 public abstract class jg0 extends BasePendingResult implements kg0 {
-    public final wn o;
-    public final yn p;
+    public final xn o;
+    public final zn p;
 
-    public jg0(yn ynVar, l9d l9dVar) {
-        super(l9dVar);
-        vye.i(l9dVar, "GoogleApiClient must not be null");
-        vye.i(ynVar, "Api must not be null");
-        this.o = ynVar.b;
-        this.p = ynVar;
+    public jg0(zn znVar, dbd dbdVar) {
+        super(dbdVar);
+        r0f.i(dbdVar, "GoogleApiClient must not be null");
+        r0f.i(znVar, "Api must not be null");
+        this.o = znVar.b;
+        this.p = znVar;
     }
 
-    public abstract void n(a15 a15Var);
+    public abstract void n(v15 v15Var);
 
     public final void o(Status status) {
-        vye.a("Failed result must not be success", !status.b());
+        r0f.a("Failed result must not be success", !status.b());
         a(d(status));
     }
 }

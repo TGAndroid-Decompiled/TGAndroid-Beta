@@ -1,54 +1,33 @@
 package defpackage;
+public final class fnd extends xmd {
+    public final n19 a;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class fnd extends qkd {
-    public final transient ved h;
-    public final transient Object[] n;
-    public final transient boolean r;
-
-    public fnd(ved vedVar, Object[] objArr) {
-        super((byte) 1);
-        this.h = vedVar;
-        this.n = objArr;
-        this.r = true;
+    public fnd(n19 n19Var) {
+        this.a = n19Var;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
+    public final Object a() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean b() {
+        return true;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof fnd) {
+            return this.a.equals(((fnd) obj).a);
         }
         return false;
     }
 
-    @Override
-    public final int h(Object[] objArr) {
-        dkd dkdVar = this.f;
-        if (dkdVar == null) {
-            dkdVar = new and(this);
-            this.f = dkdVar;
-        }
-        return dkdVar.h(objArr);
+    public final int hashCode() {
+        return this.a.hashCode() + 1502476572;
     }
 
-    @Override
-    public final Iterator iterator() {
-        dkd dkdVar = this.f;
-        if (dkdVar == null) {
-            dkdVar = new and(this);
-            this.f = dkdVar;
-        }
-        return dkdVar.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final String toString() {
+        return uv6.o("Optional.of(", this.a.toString(), ")");
     }
 }

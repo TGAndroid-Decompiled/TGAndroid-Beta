@@ -1,84 +1,116 @@
 package defpackage;
 
-import android.os.Bundle;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.graphics.Typeface;
+import android.os.Build;
+import android.os.Trace;
 import java.util.List;
-public final class dp4 {
-    public final byte a;
-    public final List b;
-    public final boolean c;
+import java.util.concurrent.LinkedBlockingDeque;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public abstract class dp4 {
+    public static final sk6 a = new sk6(16);
+    public static final ThreadPoolExecutor b;
+    public static final Object c;
+    public static final npa d;
 
-    public dp4(ArrayList arrayList, boolean z) {
-        this.a = (byte) 1;
-        if (arrayList.isEmpty()) {
-            this.b = Collections.EMPTY_LIST;
-        } else {
-            this.b = DesugarCollections.unmodifiableList(new ArrayList(arrayList));
-        }
-        this.c = z;
+    static {
+        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(0, 1, 10000L, TimeUnit.MILLISECONDS, new LinkedBlockingDeque(), (ThreadFactory) new Object());
+        threadPoolExecutor.allowCoreThreadTimeOut(true);
+        b = threadPoolExecutor;
+        c = new Object();
+        d = new npa(0);
     }
 
-    public static dp4 a(Bundle bundle) {
-        iw6 iw6Var;
-        if (bundle == null) {
-            return null;
-        }
-        ArrayList arrayList = new ArrayList();
-        ArrayList parcelableArrayList = bundle.getParcelableArrayList("routes");
-        if (parcelableArrayList != null) {
-            for (int i = 0; i < parcelableArrayList.size(); i++) {
-                Bundle bundle2 = (Bundle) parcelableArrayList.get(i);
-                if (bundle2 != null) {
-                    iw6Var = new iw6(bundle2);
-                } else {
-                    iw6Var = null;
-                }
-                arrayList.add(iw6Var);
+    public static String a(int i, List list) {
+        StringBuilder sb = new StringBuilder();
+        for (int i2 = 0; i2 < list.size(); i2++) {
+            sb.append(((xo4) list.get(i2)).e);
+            sb.append("-");
+            sb.append(i);
+            if (i2 < list.size() - 1) {
+                sb.append(";");
             }
         }
-        return new dp4(arrayList, bundle.getBoolean("supportsDynamicGroupRoute", false));
+        return sb.toString();
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                StringBuilder sb = new StringBuilder("MediaRouteProviderDescriptor{ routes=");
-                List list = this.b;
-                sb.append(Arrays.toString(list.toArray()));
-                sb.append(", isValid=");
-                int size = list.size();
-                boolean z = false;
-                int i = 0;
-                while (true) {
-                    if (i < size) {
-                        iw6 iw6Var = (iw6) list.get(i);
-                        if (iw6Var != null && iw6Var.e()) {
-                            i++;
+    public static cp4 b(String str, Context context, List list, int i) {
+        cp4 cp4Var;
+        int i2;
+        Typeface b2;
+        sk6 sk6Var = a;
+        h5f.a("getFontSync");
+        try {
+            Typeface typeface = (Typeface) sk6Var.a(str);
+            if (typeface != null) {
+                cp4Var = new cp4(typeface);
+            } else {
+                try {
+                    ip4 a2 = wo4.a(context, list);
+                    List list2 = a2.b;
+                    boolean z = a2.c;
+                    if (z) {
+                        if (z) {
+                            i2 = -2;
                         }
+                        i2 = -3;
                     } else {
-                        z = true;
+                        jp4[] jp4VarArr = (jp4[]) list2.get(0);
+                        if (jp4VarArr != null && jp4VarArr.length != 0) {
+                            int length = jp4VarArr.length;
+                            int i3 = 0;
+                            while (true) {
+                                if (i3 < length) {
+                                    int i4 = jp4VarArr[i3].e;
+                                    if (i4 != 0) {
+                                        if (i4 >= 0) {
+                                            i2 = i4;
+                                        }
+                                    } else {
+                                        i3++;
+                                    }
+                                } else {
+                                    i2 = 0;
+                                    break;
+                                }
+                            }
+                            i2 = -3;
+                        } else {
+                            i2 = 1;
+                        }
                     }
+                    if (i2 != 0) {
+                        cp4Var = new cp4(i2);
+                    } else {
+                        if (list2.size() > 1 && Build.VERSION.SDK_INT >= 29) {
+                            j6f j6fVar = qbc.a;
+                            h5f.a("TypefaceCompat.createFromFontInfoWithFallback");
+                            b2 = qbc.a.c(context, list2, i);
+                            Trace.endSection();
+                        } else {
+                            jp4[] jp4VarArr2 = (jp4[]) list2.get(0);
+                            j6f j6fVar2 = qbc.a;
+                            h5f.a("TypefaceCompat.createFromFontInfo");
+                            b2 = qbc.a.b(context, jp4VarArr2, i);
+                            Trace.endSection();
+                        }
+                        if (b2 != null) {
+                            sk6Var.b(str, b2);
+                            cp4Var = new cp4(b2);
+                        } else {
+                            cp4Var = new cp4(-3);
+                        }
+                    }
+                } catch (PackageManager.NameNotFoundException unused) {
+                    cp4Var = new cp4(-1);
                 }
-                sb.append(z);
-                sb.append(" }");
-                return sb.toString();
-            default:
-                return super.toString();
+            }
+            return cp4Var;
+        } finally {
+            Trace.endSection();
         }
-    }
-
-    public dp4() {
-        this.a = (byte) 0;
-        this.c = true;
-        this.b = Collections.singletonList(null);
-    }
-
-    public dp4(ArrayList arrayList) {
-        this.a = (byte) 0;
-        this.c = false;
-        this.b = arrayList;
     }
 }

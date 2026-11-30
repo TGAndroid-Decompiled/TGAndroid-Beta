@@ -1,17 +1,28 @@
 package defpackage;
-public final class r9e implements us7 {
-    public static final r9e a = new Object();
 
-    static {
-        mqb.y(mqb.n(wed.class, new tdd(1)));
+import java.lang.ref.WeakReference;
+public final class r9e extends WeakReference {
+    public final int a;
+
+    public r9e(Exception exc) {
+        super(exc, null);
+        this.a = System.identityHashCode(exc);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj != null && obj.getClass() == r9e.class) {
+            if (this == obj) {
+                return true;
+            }
+            r9e r9eVar = (r9e) obj;
+            if (this.a == r9eVar.a && get() == r9eVar.get()) {
+                return true;
+            }
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
     }
 }

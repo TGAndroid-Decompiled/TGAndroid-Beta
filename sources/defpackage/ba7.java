@@ -1,33 +1,40 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.tl.TL_update;
 public final class ba7 implements Runnable {
     public final byte a;
-    public final ce7 b;
-    public final TLRPC.TL_error c;
-    public final long d;
+    public final ef7 b;
+    public final TL_update.TL_updatePeerBlocked c;
 
-    public ba7(ce7 ce7Var, TLRPC.TL_error tL_error, long j, byte b) {
+    public ba7(ef7 ef7Var, TL_update.TL_updatePeerBlocked tL_updatePeerBlocked, byte b) {
         this.a = b;
-        this.b = ce7Var;
-        this.c = tL_error;
-        this.d = j;
+        this.b = ef7Var;
+        this.c = tL_updatePeerBlocked;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        long j = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        ce7 ce7Var = this.b;
+        TL_update.TL_updatePeerBlocked tL_updatePeerBlocked = this.c;
+        ef7 ef7Var = this.b;
         switch (b) {
             case 0:
-                ce7Var.D(j, tL_error.text);
-                ep7.f(ce7Var.currentAccount).k(337, Long.valueOf(j));
+                hl.d3(new ba7(ef7Var, tL_updatePeerBlocked, (byte) 1));
                 return;
             default:
-                ce7Var.D(j, tL_error.text);
-                ce7Var.l1.remove(Long.valueOf(j));
+                long B1 = a77.B1(tL_updatePeerBlocked.peer_id);
+                boolean z = tL_updatePeerBlocked.blocked;
+                LongSparseIntArray longSparseIntArray = ef7Var.x0;
+                if (z) {
+                    if (longSparseIntArray.indexOfKey(B1) < 0) {
+                        longSparseIntArray.put(B1, 1);
+                    }
+                } else {
+                    longSparseIntArray.delete(B1);
+                }
+                ef7Var.getNotificationCenter().k(44, new Object[0]);
+                ef7Var.O1().m0(B1, tL_updatePeerBlocked.blocked_my_stories_from, false);
                 return;
         }
     }

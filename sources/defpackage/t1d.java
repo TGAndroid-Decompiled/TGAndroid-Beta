@@ -1,82 +1,45 @@
 package defpackage;
 
-import java.io.BufferedOutputStream;
-public final class t1d extends BufferedOutputStream {
-    public final void a(s1d s1dVar) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int length;
-        int i5;
-        int length2;
-        byte[] bArr;
-        if (s1dVar.a) {
-            i = 128;
-        } else {
-            i = 0;
-        }
-        if (s1dVar.b) {
-            i2 = 64;
-        } else {
-            i2 = 0;
-        }
-        int i6 = i | i2;
-        if (s1dVar.c) {
-            i3 = 32;
-        } else {
-            i3 = 0;
-        }
-        int i7 = i6 | i3;
-        if (s1dVar.d) {
-            i4 = 16;
-        } else {
-            i4 = 0;
-        }
-        write(i7 | i4 | (s1dVar.e & 15));
-        byte[] bArr2 = s1dVar.g;
-        if (bArr2 == null) {
-            length = 0;
-        } else {
-            length = bArr2.length;
-        }
-        if (length <= 125) {
-            i5 = length | 128;
-        } else if (length <= 65535) {
-            i5 = 254;
-        } else {
-            i5 = 255;
-        }
-        write(i5);
-        byte[] bArr3 = s1dVar.g;
-        if (bArr3 == null) {
-            length2 = 0;
-        } else {
-            length2 = bArr3.length;
-        }
-        if (length2 > 125) {
-            if (length2 <= 65535) {
-                bArr = new byte[]{(byte) ((length2 >> 8) & 255), (byte) (length2 & 255)};
-            } else {
-                bArr = new byte[8];
-                for (int i8 = 7; i8 >= 0; i8--) {
-                    bArr[i8] = (byte) (length2 & 255);
-                    length2 >>>= 8;
-                }
-            }
-            write(bArr);
-        }
-        byte[] bArr4 = new byte[4];
-        ph7.a.nextBytes(bArr4);
-        write(bArr4);
-        byte[] bArr5 = s1dVar.g;
-        if (bArr5 == null) {
-            return;
-        }
-        byte[] bArr6 = new byte[bArr5.length];
-        for (int i9 = 0; i9 < bArr5.length; i9++) {
-            bArr6[i9] = (byte) ((bArr5[i9] ^ bArr4[i9 % 4]) & 255);
-        }
-        write(bArr6);
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class t1d {
+    public ch2 a;
+    public id b;
+    public TextView c;
+
+    public static void a(Context context, ngc ngcVar, Runnable runnable) {
+        ?? obj = new Object();
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
+        String M0 = xd6.M0(2131743840, null);
+        id idVar = alertDialog$Builder.a;
+        idVar.S = M0;
+        LinearLayout i = jl9.i(context, 1);
+        TextView textView = new TextView(context);
+        textView.setLetterSpacing(0.025f);
+        vsb.X(textView, xrb.j5, null);
+        textView.setTextSize(1, 14.0f);
+        i.addView(textView, rwe.t(-1, -2, 0, 24, 0, 24, 0));
+        ch2 ch2Var = new ch2(1, null, context);
+        obj.a = ch2Var;
+        ch2Var.getTextView().getLayoutParams().width = -1;
+        obj.a.getTextView().setTextSize(1, 14.0f);
+        i.addView(obj.a, rwe.t(-1, 48, 3, 8, 0, 8, 0));
+        boolean[] zArr = new boolean[1];
+        textView.setText(hl.T2(xd6.M0(2131752892, null)));
+        obj.a.e(hl.O2(xd6.M0(2131752893, null), -1, 0, new zf1(context, (byte) 28), null), "", false, false, false);
+        alertDialog$Builder.n(i);
+        alertDialog$Builder.j(xd6.M0(2131751728, null), new ee((byte) 1, ngcVar, zArr));
+        alertDialog$Builder.g(xd6.M0(2131752562, null), new fhc((byte) 10));
+        obj.b = idVar;
+        idVar.show();
+        TextView textView2 = (TextView) obj.b.c(-1);
+        obj.c = textView2;
+        textView2.setEnabled(false);
+        obj.c.setAlpha(0.5f);
+        obj.a.setOnClickListener(new s1d(obj, (byte) 0));
+        obj.a.setBackground(xrb.f0(xrb.w0(null, xrb.i6, false), 7, -1));
+        obj.b.setOnDismissListener(new wf(zArr, runnable));
     }
 }

@@ -12,14 +12,14 @@ public final class q30 extends d4 {
         writableByteChannel.write(d());
         ByteBuffer allocate = ByteBuffer.allocate(28);
         allocate.position(6);
-        xse.d(1, allocate);
-        xse.d(0, allocate);
-        xse.d(0, allocate);
+        uue.d(1, allocate);
+        uue.d(0, allocate);
+        uue.d(0, allocate);
         allocate.putInt(0);
-        xse.d(this.f, allocate);
-        xse.d(this.h, allocate);
-        xse.d(0, allocate);
-        xse.d(0, allocate);
+        uue.d(this.f, allocate);
+        uue.d(this.h, allocate);
+        uue.d(0, allocate);
+        uue.d(0, allocate);
         boolean equals = this.e.equals("mlpa");
         long j = this.n;
         if (equals) {

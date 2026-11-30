@@ -7,7 +7,7 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.messenger.MediaController;
 import org.telegram.messenger.Utilities;
-public final class h20 extends k99 {
+public final class h20 extends qa9 {
     public final Activity c;
     public ArrayList d = new ArrayList();
     public String e;
@@ -21,8 +21,8 @@ public final class h20 extends k99 {
     }
 
     @Override
-    public final boolean D(na9 na9Var) {
-        if (this.n.o2 && na9Var.b() == 0) {
+    public final boolean D(ub9 ub9Var) {
+        if (this.n.o2 && ub9Var.b() == 0) {
             return false;
         }
         return true;
@@ -39,10 +39,10 @@ public final class h20 extends k99 {
             f();
             return;
         }
-        dp3 dp3Var = Utilities.g;
+        gp3 gp3Var = Utilities.g;
         f20 f20Var = new f20(this, str, (byte) 0);
         this.f = f20Var;
-        dp3Var.d(f20Var, 300L);
+        gp3Var.d(f20Var, 300L);
     }
 
     @Override
@@ -91,7 +91,7 @@ public final class h20 extends k99 {
             this.h = z2;
             if (z2) {
                 p10Var.setVisibility(0);
-                p10Var.setTranslationY(gl.q.y);
+                p10Var.setTranslationY(hl.q.y);
                 p10Var.animate().translationY(0.0f).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
                     public final h20 b;
 
@@ -112,9 +112,9 @@ public final class h20 extends k99 {
                                 return;
                         }
                     }
-                }).setDuration(420L).setInterpolator(t43.h).start();
+                }).setDuration(420L).setInterpolator(v43.h).start();
             } else {
-                p10Var.animate().translationY(gl.q.y).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+                p10Var.animate().translationY(hl.q.y).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
                     public final h20 b;
 
                     {
@@ -134,17 +134,17 @@ public final class h20 extends k99 {
                                 return;
                         }
                     }
-                }).setDuration(420L).setInterpolator(t43.h).withEndAction(new oz(this, (byte) 2)).start();
+                }).setDuration(420L).setInterpolator(v43.h).withEndAction(new oz(this, (byte) 2)).start();
             }
         }
         int size = i20Var.q2.size();
         k10 k10Var = i20Var.x1;
         if (size > 1) {
-            nrb.h(pqb.Ij, i20Var.J0, k10Var);
+            vsb.h(xrb.Ij, i20Var.J0, k10Var);
             view.setVisibility(0);
-            p10Var.setPadding(0, p10Var.getPaddingTop(), 0, gl.M(231.0f));
+            p10Var.setPadding(0, p10Var.getPaddingTop(), 0, hl.M(231.0f));
         } else {
-            nrb.h(pqb.Ij, i20Var.J0, k10Var);
+            vsb.h(xrb.Ij, i20Var.J0, k10Var);
             view.setVisibility(0);
             p10Var.setPadding(0, p10Var.getPaddingTop(), 0, 0);
         }
@@ -153,22 +153,22 @@ public final class h20 extends k99 {
     }
 
     @Override
-    public final void t(defpackage.na9 r10, int r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.h20.t(na9, int):void");
+    public final void t(defpackage.ub9 r10, int r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h20.t(ub9, int):void");
     }
 
     @Override
-    public final na9 x(ViewGroup viewGroup, int i) {
+    public final ub9 x(ViewGroup viewGroup, int i) {
         Activity activity = this.c;
         int i2 = 1;
         if (i == 1) {
-            z62 z62Var = new z62(activity, (byte) 3);
-            z62Var.setTag(-33024);
-            return new na9(z62Var);
+            a72 a72Var = new a72(activity, (byte) 3);
+            a72Var.setTag(-33024);
+            return new ub9(a72Var);
         }
         if (MediaController.z().D0 == null) {
             i2 = 0;
         }
-        return new na9(new j20(i2, this.n.J0, activity));
+        return new ub9(new j20(i2, this.n.J0, activity));
     }
 }

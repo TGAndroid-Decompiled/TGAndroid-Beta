@@ -1,78 +1,103 @@
 package defpackage;
 
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
-import j$.util.Objects;
-public final class z88 {
-    public CharSequence a;
-    public IconCompat b;
-    public String c;
-    public String d;
-    public boolean e;
-    public boolean f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class z88 extends vk5 {
+    public final mm d;
+    public final mm e;
+    public final he1 f;
+    public final mm h;
+    public final mm n;
+    public boolean r;
+    public boolean s;
+    public final r98 w;
+    public final jgb x;
+    public final t98 y;
 
-    public static z88 a(Bundle bundle) {
-        IconCompat iconCompat;
-        Bundle bundle2 = bundle.getBundle("icon");
-        CharSequence charSequence = bundle.getCharSequence("name");
-        if (bundle2 != null) {
-            iconCompat = IconCompat.a(bundle2);
-        } else {
-            iconCompat = null;
-        }
-        String string = bundle.getString("uri");
-        String string2 = bundle.getString("key");
-        boolean z = bundle.getBoolean("isBot");
-        boolean z2 = bundle.getBoolean("isImportant");
-        ?? obj = new Object();
-        obj.a = charSequence;
-        obj.b = iconCompat;
-        obj.c = string;
-        obj.d = string2;
-        obj.e = z;
-        obj.f = z2;
-        return obj;
+    public z88(t98 t98Var, Context context, r98 r98Var, jgb jgbVar) {
+        super(context);
+        this.y = t98Var;
+        this.w = r98Var;
+        this.x = jgbVar;
+        v43 v43Var = v43.f;
+        this.d = new mm(150L, this, v43Var);
+        this.e = new mm(150L, this, v43Var);
+        this.f = new he1(32, 102, 240);
+        mm mmVar = new mm(this);
+        this.h = mmVar;
+        mm mmVar2 = new mm(this);
+        this.n = mmVar2;
+        mmVar.g = 500L;
+        mmVar2.g = 100L;
     }
 
-    public final Bundle b() {
-        Bundle bundle;
-        Bundle bundle2 = new Bundle();
-        bundle2.putCharSequence("name", this.a);
-        IconCompat iconCompat = this.b;
-        if (iconCompat != null) {
-            bundle = iconCompat.l();
-        } else {
-            bundle = null;
-        }
-        bundle2.putBundle("icon", bundle);
-        bundle2.putString("uri", this.c);
-        bundle2.putString("key", this.d);
-        bundle2.putBoolean("isBot", this.e);
-        bundle2.putBoolean("isImportant", this.f);
-        return bundle2;
+    public final void b(android.graphics.Canvas r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.z88.b(android.graphics.Canvas):void");
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == null || !(obj instanceof z88)) {
-            return false;
-        }
-        z88 z88Var = (z88) obj;
-        String str = this.d;
-        String str2 = z88Var.d;
-        if (str == null && str2 == null) {
-            if (!Objects.equals(Objects.toString(this.a), Objects.toString(z88Var.a)) || !Objects.equals(this.c, z88Var.c) || !Boolean.valueOf(this.e).equals(Boolean.valueOf(z88Var.e)) || !Boolean.valueOf(this.f).equals(Boolean.valueOf(z88Var.f))) {
-                return false;
-            }
+    @Override
+    public final void dispatchDraw(android.graphics.Canvas r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.z88.dispatchDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        fc6 fc6Var;
+        t98 t98Var = this.y;
+        c30 c30Var = t98Var.C2;
+        if (t98Var.A1 && !t98Var.S2 && ((ix) c30Var.e) != null && (fc6Var = (fc6) c30Var.b) != null && fc6Var.p() && ((ix) c30Var.e).dispatchTouchEvent(motionEvent)) {
             return true;
         }
-        return Objects.equals(str, str2);
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    public final int hashCode() {
-        String str = this.d;
-        if (str != null) {
-            return str.hashCode();
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view != this.y.Z0) {
+            if (this.r) {
+                w21 w21Var = w21.x;
+                if (w21Var != null && view == w21Var.e) {
+                    if (this.s) {
+                        return super.drawChild(canvas, view, j);
+                    }
+                    return true;
+                }
+                return super.drawChild(canvas, view, j);
+            }
+            return super.drawChild(canvas, view, j);
         }
-        return Objects.hash(this.a, this.c, Boolean.valueOf(this.e), Boolean.valueOf(this.f));
+        return true;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.y.a1.i();
+        setTag(2131296353, new s10(this, (byte) 14));
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        t98 t98Var = this.y;
+        t98Var.a1.j();
+        setTag(2131296353, null);
+        p98 p98Var = t98Var.G1;
+        if (p98Var != null) {
+            jgb jgbVar = ((agb) p98Var).d;
+            jgbVar.Y0 = false;
+            jgbVar.U();
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.y.o0.getLayoutParams();
+        layoutParams.rightMargin = hl.M(42.0f);
+        layoutParams.topMargin = hl.M(15.0f);
+        super.onMeasure(i, i2);
     }
 }

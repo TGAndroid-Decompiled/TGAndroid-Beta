@@ -1,5 +1,5 @@
 package defpackage;
-public final class ui0 implements xs7 {
+public final class ui0 implements fu7 {
     public final byte a;
     public final bj0 b;
 
@@ -9,7 +9,7 @@ public final class ui0 implements xs7 {
     }
 
     @Override
-    public final void S0(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ui0.S0(java.lang.Object):void");
+    public final void d1(java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ui0.d1(java.lang.Object):void");
     }
 }

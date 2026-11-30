@@ -11,7 +11,7 @@ public class ShareBroadcastReceiver extends BroadcastReceiver {
             Intent intent2 = new Intent("android.intent.action.SEND");
             intent2.setType("text/plain");
             intent2.putExtra("android.intent.extra.TEXT", dataString);
-            Intent createChooser = Intent.createChooser(intent2, sc6.M0(2131745178, null));
+            Intent createChooser = Intent.createChooser(intent2, xd6.M0(2131745178, null));
             createChooser.setFlags(268435456);
             context.startActivity(createChooser);
         }

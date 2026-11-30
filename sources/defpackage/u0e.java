@@ -1,22 +1,17 @@
 package defpackage;
-
-import java.util.concurrent.CancellationException;
-public final class u0e {
-    public static final u0e b;
-    public static final u0e c;
-    public final CancellationException a;
+public final class u0e implements cu7 {
+    public static final u0e a = new Object();
 
     static {
-        if (mcf.d) {
-            c = null;
-            b = null;
-            return;
-        }
-        c = new u0e(null);
-        b = new u0e(null);
+        irb.z(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, irb.t(irb.p(qhd.class, new jgd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    public u0e(CancellationException cancellationException) {
-        this.a = cancellationException;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,63 +1,109 @@
 package defpackage;
-public final class hd6 implements Runnable {
-    public final byte a;
-    public final yd6 b;
 
-    public hd6(yd6 yd6Var, byte b) {
-        this.a = b;
-        this.b = yd6Var;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.ComposeShader;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.Rect;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+public final class hd6 extends Drawable {
+    public final Bitmap a;
+    public final Paint b = new Paint(2);
+    public long c;
+    public LinearGradient d;
+    public final Matrix e;
+    public float f;
+    public float g;
+    public final de0 h;
+    public int i;
+    public int j;
+
+    public hd6(de0 de0Var, String str, int i, int i2) {
+        Bitmap bitmap;
+        try {
+            Path b = ekb.b(str);
+            bitmap = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(bitmap);
+            canvas.scale(i / 512.0f, i2 / 512.0f);
+            Paint paint = new Paint();
+            paint.setColor(-1);
+            canvas.drawPath(b, paint);
+        } catch (Exception e) {
+            ed4.g(e, true);
+            bitmap = null;
+        }
+        this.a = bitmap;
+        this.h = de0Var;
+        this.e = new Matrix();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        yd6 yd6Var = this.b;
-        switch (b) {
-            case 0:
-                yd6Var.s0();
-                return;
-            case 1:
-                rk5 rk5Var = yd6Var.G;
-                if (rk5Var != null) {
-                    yd6Var.F.h(rk5Var);
-                    yd6Var.G = null;
-                    return;
-                }
-                return;
-            case 2:
-                yd6Var.w0();
-                return;
-            case 3:
-                yd6Var.getLocationController().o(0, yd6Var.m0, true);
-                yd6Var.y = false;
-                return;
-            case 4:
-                u15 u15Var = yd6Var.F;
-                if (u15Var != null) {
-                    u15Var.n(gl.M(70.0f), 0, gl.M(70.0f), yd6Var.m0());
-                }
-                if (!yd6Var.O.getRadiusSet()) {
-                    double d = yd6Var.M;
-                    int i = (d > 0.0d ? 1 : (d == 0.0d ? 0 : -1));
-                    vn4 vn4Var = yd6Var.L;
-                    if (i > 0) {
-                        vn4Var.R0(d);
-                    } else if (vn4Var != null) {
-                        vn4Var.H0();
-                        yd6Var.L = null;
-                    }
-                }
-                yd6Var.O = null;
-                return;
-            case 5:
-                yd6Var.C0();
-                return;
-            case 6:
-                yd6Var.C0();
-                return;
-            default:
-                gl.d3(new hd6(yd6Var, (byte) 1));
-                return;
+    public final void draw(Canvas canvas) {
+        Bitmap bitmap = this.a;
+        if (bitmap == null) {
+            return;
         }
+        int i = xrb.h5;
+        int i2 = xrb.i5;
+        int w0 = xrb.w0(null, i, false);
+        int w02 = xrb.w0(null, i2, false);
+        int i3 = this.i;
+        Paint paint = this.b;
+        Matrix matrix = this.e;
+        if (i3 != w0 || this.j != w02) {
+            this.i = w0;
+            this.j = w02;
+            int x0 = hl.x0(w02, w0);
+            paint.setColor(w02);
+            float M = hl.M(500.0f);
+            this.g = M;
+            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, M, 0.0f, new int[]{w02, x0, w02}, new float[]{0.0f, 0.18f, 0.36f}, Shader.TileMode.REPEAT);
+            this.d = linearGradient;
+            linearGradient.setLocalMatrix(matrix);
+            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+            paint.setShader(new ComposeShader(this.d, new BitmapShader(bitmap, tileMode, tileMode), PorterDuff.Mode.MULTIPLY));
+        }
+        Rect bounds = getBounds();
+        canvas.drawRect(bounds.left, bounds.top, bounds.right, bounds.bottom, paint);
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long abs = Math.abs(this.c - elapsedRealtime);
+        if (abs > 17) {
+            abs = 16;
+        }
+        this.c = elapsedRealtime;
+        this.f = uv6.d((float) abs, this.g, 1800.0f, this.f);
+        while (true) {
+            float f = this.f;
+            float f2 = this.g * 2.0f;
+            if (f >= f2) {
+                this.f = f - f2;
+            } else {
+                matrix.setTranslate(f, 0.0f);
+                this.d.setLocalMatrix(matrix);
+                this.h.invalidate();
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

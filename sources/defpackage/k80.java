@@ -1,5 +1,5 @@
 package defpackage;
-public final class k80 extends qz2 {
+public final class k80 extends rz2 {
     public final l80 a;
 
     public k80(l80 l80Var) {
@@ -10,8 +10,8 @@ public final class k80 extends qz2 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof qz2) {
-            return this.a.equals(((k80) ((qz2) obj)).a);
+        if (obj instanceof rz2) {
+            return this.a.equals(((k80) ((rz2) obj)).a);
         }
         return false;
     }

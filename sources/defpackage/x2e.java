@@ -1,17 +1,8 @@
 package defpackage;
-public final class x2e implements us7 {
-    public static final x2e a = new Object();
-
-    static {
-        mqb.y(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, mqb.s(mqb.o(yfd.class, new red(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class x2e {
+    public static fq2 a() {
+        ?? wx5Var = new wx5(true);
+        wx5Var.y(null);
+        return wx5Var;
     }
 }

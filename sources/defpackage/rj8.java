@@ -1,31 +1,20 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class rj8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final yj8 b;
+import android.media.metrics.LogSessionId;
+public final class rj8 {
+    public LogSessionId a;
 
-    public rj8(yj8 yj8Var, byte b) {
-        this.a = b;
-        this.b = yj8Var;
+    public rj8() {
+        LogSessionId logSessionId;
+        logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
+        this.a = logSessionId;
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        yj8 yj8Var = this.b;
-        switch (b) {
-            case 0:
-                yj8Var.S.setTranslationY(0.0f);
-                return;
-            case 1:
-                yj8Var.S.setTranslationY(0.0f);
-                return;
-            default:
-                yj8Var.S.setTranslationY(0.0f);
-                yj8Var.l0();
-                return;
-        }
+    public final void a(LogSessionId logSessionId) {
+        LogSessionId logSessionId2;
+        LogSessionId logSessionId3 = this.a;
+        logSessionId2 = LogSessionId.LOG_SESSION_ID_NONE;
+        u0f.p(logSessionId3.equals(logSessionId2));
+        this.a = logSessionId;
     }
 }

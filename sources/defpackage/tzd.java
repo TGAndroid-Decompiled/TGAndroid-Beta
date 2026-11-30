@@ -1,17 +1,33 @@
 package defpackage;
-public final class tzd implements us7 {
-    public static final tzd a = new Object();
+public final class tzd extends jbe {
+    private static final tzd zzb;
+    private int zzd;
+    private String zze = "";
 
     static {
-        mqb.y(mqb.n(wed.class, new tdd(1)));
+        tzd tzdVar = new tzd();
+        zzb = tzdVar;
+        jbe.k(tzd.class, tzdVar);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new l9e(zzb);
+                }
+                return new tzd();
+            }
+            return new bke(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
         }
-        throw new ClassCastException();
+        return (byte) 1;
     }
 }

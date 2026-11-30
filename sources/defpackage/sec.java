@@ -1,195 +1,309 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.Typeface;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.UsersSelectActivity;
-public final class sec extends t89 {
-    public final Context c;
-    public final cy9 f;
-    public Runnable h;
-    public boolean n;
-    public final int s;
-    public final UsersSelectActivity w;
-    public ArrayList d = new ArrayList();
-    public ArrayList e = new ArrayList();
-    public final ArrayList r = new ArrayList();
+public final class sec extends FrameLayout implements qrb {
+    public final trb a;
+    public final de0 b;
+    public final ff0 c;
+    public final xpa d;
+    public final ImageView e;
+    public final rb0 f;
+    public String h;
+    public int n;
+    public final int r;
+    public int s;
+    public int w;
+    public final boolean x;
 
-    public sec(UsersSelectActivity usersSelectActivity, Context context) {
-        boolean z;
-        boolean z2;
-        this.w = usersSelectActivity;
-        this.c = context;
-        if (usersSelectActivity.G) {
-            this.s = 0;
+    public sec(Context context, trb trbVar) {
+        super(context);
+        int i;
+        float f;
+        float f2;
+        int i2;
+        int i3;
+        float f3;
+        float f4;
+        int i4;
+        int i5;
+        float f5;
+        float f6;
+        float f7;
+        float f8;
+        this.r = wec.t0;
+        this.x = true;
+        this.a = trbVar;
+        this.s = xrb.v0(xrb.y6, trbVar);
+        this.w = xrb.v0(xrb.n6, trbVar);
+        this.f = new rb0((trb) null);
+        de0 de0Var = new de0(context);
+        this.b = de0Var;
+        de0Var.setRoundRadius(hl.M(24.0f));
+        boolean z = xd6.a0;
+        if (z) {
+            i = 5;
         } else {
-            byte b = usersSelectActivity.y;
-            if (b == 2) {
-                this.s = (!usersSelectActivity.J ? 1 : 0) + 5;
-            } else if (b == 0) {
-                if (usersSelectActivity.K) {
-                    this.s = 7;
+            i = 3;
+        }
+        int i6 = i | 48;
+        if (z) {
+            f = 0.0f;
+        } else {
+            f = 11.0f;
+        }
+        if (z) {
+            f2 = 11.0f;
+        } else {
+            f2 = 0.0f;
+        }
+        addView(de0Var, rwe.d(48, 48.0f, i6, f, 11.0f, f2, 0.0f));
+        ff0 ff0Var = new ff0(context, (byte) 5);
+        this.c = ff0Var;
+        lq7.i(ff0Var);
+        vsb.W(ff0Var, xrb.G6, trbVar);
+        ff0Var.setTextSize(17);
+        if (xd6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        ff0Var.setGravity(i2 | 48);
+        boolean z2 = xd6.a0;
+        if (z2) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        int i7 = i3 | 48;
+        if (z2) {
+            f3 = 28.0f;
+        } else {
+            f3 = 72.0f;
+        }
+        if (z2) {
+            f4 = 72.0f;
+        } else {
+            f4 = 28.0f;
+        }
+        addView(ff0Var, rwe.d(-1, 20.0f, i7, f3, 14.5f, f4, 0.0f));
+        xpa xpaVar = new xpa(context);
+        this.d = xpaVar;
+        xpaVar.setTextSize(14);
+        if (xd6.a0) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        xpaVar.setGravity(i4 | 48);
+        boolean z3 = xd6.a0;
+        if (z3) {
+            i5 = 5;
+        } else {
+            i5 = 3;
+        }
+        int i8 = i5 | 48;
+        if (z3) {
+            f5 = 28.0f;
+        } else {
+            f5 = 72.0f;
+        }
+        if (z3) {
+            f6 = 72.0f;
+        } else {
+            f6 = 28.0f;
+        }
+        addView(xpaVar, rwe.d(-1, 20.0f, i8, f5, 37.5f, f6, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.e = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        vsb.s(imageView, xrb.m6, trbVar, PorterDuff.Mode.MULTIPLY);
+        imageView.setVisibility(8);
+        boolean z4 = xd6.a0;
+        int i9 = (z4 ? 5 : 3) | 16;
+        if (z4) {
+            f7 = 0.0f;
+        } else {
+            f7 = 16.0f;
+        }
+        if (z4) {
+            f8 = 16.0f;
+        } else {
+            f8 = 0.0f;
+        }
+        addView(imageView, rwe.d(-2, -2.0f, i9, f7, 0.0f, f8, 0.0f));
+    }
+
+    public final void a(String str, TLObject tLObject) {
+        TLRPC.Chat chat;
+        TLRPC.User user;
+        String str2;
+        TLRPC.UserStatus userStatus;
+        float f;
+        de0 de0Var = this.b;
+        xpa xpaVar = this.d;
+        ff0 ff0Var = this.c;
+        if (tLObject == null && str == null) {
+            this.h = null;
+            ff0Var.k("");
+            xpaVar.l("", false);
+            de0Var.setImageDrawable(null);
+            return;
+        }
+        this.h = str;
+        if (tLObject instanceof TLRPC.User) {
+            user = (TLRPC.User) tLObject;
+            chat = null;
+        } else if (tLObject instanceof TLRPC.Chat) {
+            chat = (TLRPC.Chat) tLObject;
+            user = null;
+        } else {
+            chat = null;
+            user = null;
+        }
+        rb0 rb0Var = this.f;
+        if (user != null) {
+            rb0Var.q(user);
+        } else if (chat != null) {
+            rb0Var.p(chat);
+        } else {
+            rb0Var.j(this.n, "#", null, null);
+        }
+        if (user != null) {
+            str2 = jfc.r(user);
+        } else {
+            str2 = chat.title;
+        }
+        ff0Var.k(str2);
+        if (this.h != null) {
+            xpaVar.setTextColor(this.s);
+            xpaVar.l(this.h, false);
+            if (de0Var != null) {
+                de0Var.g(user, rb0Var);
+            }
+        } else if (user != null) {
+            if (user.bot) {
+                xpaVar.setTextColor(this.s);
+                if (user.bot_chat_history) {
+                    xpaVar.l(xd6.M0(2131752919, null), false);
                 } else {
-                    this.s = 5;
+                    xpaVar.l(xd6.M0(2131752920, null), false);
                 }
             } else {
-                this.s = 0;
-            }
-        }
-        byte b2 = usersSelectActivity.y;
-        if (b2 == 2 && !usersSelectActivity.I) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (b2 != 2) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        ArrayList arrayList = usersSelectActivity.getMessagesController().y;
-        int size = arrayList.size();
-        int i = 0;
-        boolean z3 = false;
-        while (i < size) {
-            TLRPC.Dialog dialog = (TLRPC.Dialog) arrayList.get(i);
-            if (!fg3.B(dialog.id)) {
-                if (fg3.D(dialog.id)) {
-                    TLRPC.User X1 = usersSelectActivity.getMessagesController().X1(Long.valueOf(dialog.id));
-                    if (X1 != null && ((usersSelectActivity.H || !cec.D(X1)) && (!X1.bot || z))) {
-                        this.r.add(X1);
-                        if (cec.D(X1)) {
-                            z3 = true;
-                        }
-                    }
+                long j = user.id;
+                int i = this.r;
+                if (j != wec.h(i).e() && (((userStatus = user.status) == null || userStatus.expires <= ConnectionsManager.getInstance(i).getCurrentTime()) && !ef7.s1(i).a0.containsKey(Long.valueOf(user.id)))) {
+                    xpaVar.setTextColor(this.s);
+                    xpaVar.l(xd6.d0(i, user, null, null), false);
                 } else {
-                    TLRPC.Chat M0 = usersSelectActivity.getMessagesController().M0(Long.valueOf(-dialog.id));
-                    if (z2 && M0 != null) {
-                        this.r.add(M0);
-                    }
+                    xpaVar.setTextColor(this.w);
+                    xpaVar.l(xd6.M0(2131747545, null), false);
                 }
             }
-            i++;
-            z3 = z3;
+            de0Var.g(user, rb0Var);
+        } else if (chat != null) {
+            xpaVar.setTextColor(this.s);
+            if (gd2.T(chat) && !chat.megagroup) {
+                int i2 = chat.participants_count;
+                if (i2 != 0) {
+                    xpaVar.l(xd6.G(i2, "Subscribers", new Object[0]), false);
+                } else if (!gd2.t0(chat)) {
+                    xpaVar.l(xd6.M0(2131752291, null), false);
+                } else {
+                    xpaVar.l(xd6.M0(2131752280, null), false);
+                }
+            } else {
+                int i3 = chat.participants_count;
+                if (i3 != 0) {
+                    xpaVar.l(xd6.G(i3, "Members", new Object[0]), false);
+                } else if (chat.has_geo) {
+                    xpaVar.l(xd6.M0(2131748388, null), false);
+                } else if (!gd2.t0(chat)) {
+                    xpaVar.l(xd6.M0(2131748387, null), false);
+                } else {
+                    xpaVar.l(xd6.M0(2131748384, null), false);
+                }
+            }
+            de0Var.g(chat, rb0Var);
+        } else {
+            de0Var.setImageDrawable(rb0Var);
         }
-        if (!z3 && usersSelectActivity.H) {
-            this.r.add(0, usersSelectActivity.getMessagesController().X1(Long.valueOf(usersSelectActivity.getUserConfig().n)));
+        if (chat != null && chat.forum) {
+            f = 14.0f;
+        } else {
+            f = 24.0f;
         }
-        cy9 cy9Var = new cy9(false);
-        this.f = cy9Var;
-        cy9Var.p = false;
-        cy9Var.a = new lvb(this, (byte) 8);
+        de0Var.setRoundRadius(hl.M(f));
+        ImageView imageView = this.e;
+        if (imageView.getVisibility() == 0) {
+            imageView.setVisibility(8);
+            imageView.setImageResource(0);
+            return;
+        }
+        imageView.getVisibility();
     }
 
     @Override
-    public final void A(na9 na9Var) {
-        View view = na9Var.a;
-        if (view instanceof zd5) {
-            ((zd5) view).a.getImageReceiver().c();
-        }
-    }
-
-    @Override
-    public final boolean D(na9 na9Var) {
-        if (na9Var.f == 1) {
-            return true;
-        }
+    public final boolean hasOverlappingRendering() {
         return false;
     }
 
     @Override
-    public final String F(int i) {
-        return null;
+    public final void invalidate() {
+        super.invalidate();
     }
 
     @Override
-    public final void G(l99 l99Var, float f, int[] iArr) {
-        iArr[0] = (int) (b() * f);
-        iArr[1] = 0;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.M(70.0f), 1073741824));
     }
 
-    public final void L(String str) {
-        boolean z;
-        boolean z2;
-        if (this.h != null) {
-            Utilities.g.a(this.h);
-            this.h = null;
-        }
-        UsersSelectActivity usersSelectActivity = this.w;
-        byte b = usersSelectActivity.y;
-        if (b == 2 && !usersSelectActivity.I) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (b != 2) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (str == null) {
-            this.d.clear();
-            this.e.clear();
-            this.f.f(null, null);
-            this.f.g(null, true, false, false, false, 0L, false, 0, 0);
-            f();
-            return;
-        }
-        dp3 dp3Var = Utilities.g;
-        rec recVar = new rec(this, str, z2, z, (byte) 0);
-        this.h = recVar;
-        dp3Var.d(recVar, 300L);
+    public void setCurrentId(int i) {
+        this.n = i;
+    }
+
+    public void setNameTypeface(Typeface typeface) {
+        this.c.setTypeface(typeface);
     }
 
     @Override
-    public final int b() {
-        if (this.n) {
-            int size = this.d.size();
-            cy9 cy9Var = this.f;
-            return cy9Var.e.size() + cy9Var.d.size() + size;
-        }
-        UsersSelectActivity usersSelectActivity = this.w;
-        int i = 0;
-        if (!usersSelectActivity.G) {
-            byte b = usersSelectActivity.y;
-            if (b == 2) {
-                i = (!usersSelectActivity.J ? 1 : 0) + 3;
-            } else if (b == 0) {
-                i = usersSelectActivity.K ? 7 : 5;
+    public final void updateColors() {
+        int i;
+        int i2;
+        try {
+            int i3 = this.s;
+            int i4 = this.w;
+            trb trbVar = this.a;
+            if (this.x) {
+                this.s = xrb.v0(xrb.y6, trbVar);
+                this.w = xrb.v0(xrb.n6, trbVar);
             }
-        }
-        return this.r.size() + i;
-    }
-
-    @Override
-    public final int d(int i) {
-        byte b;
-        if (!this.n) {
-            UsersSelectActivity usersSelectActivity = this.w;
-            if (!usersSelectActivity.G ? !((b = usersSelectActivity.y) != 2 ? b != 0 || (!usersSelectActivity.K ? !(i == 0 || i == 4) : !(i == 0 || i == 6)) : i != 0 && i != (!usersSelectActivity.J ? 1 : 0) + 4) : i == 0) {
-                return 2;
+            xpa xpaVar = this.d;
+            if (xpaVar != null) {
+                int textColor = xpaVar.getTextColor();
+                if (textColor == i4 && i4 != (i2 = this.w)) {
+                    xpaVar.setTextColor(i2);
+                } else if (textColor == i3 && i3 != (i = this.s)) {
+                    xpaVar.setTextColor(i);
+                }
             }
+        } catch (Exception e) {
+            ed4.g(e, true);
         }
-        return 1;
     }
 
     @Override
-    public final void t(defpackage.na9 r19, int r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sec.t(na9, int):void");
+    public final void addColorKeys(HashSet hashSet) {
     }
 
-    @Override
-    public final na9 x(ViewGroup viewGroup, int i) {
-        View zd5Var;
-        Context context = this.c;
-        if (i != 1) {
-            zd5Var = new m65(context, null);
-        } else {
-            zd5Var = new zd5(context, 1, 0, true);
-        }
-        return new na9(zd5Var);
+    public void setCheckDisabled(boolean z) {
     }
 }

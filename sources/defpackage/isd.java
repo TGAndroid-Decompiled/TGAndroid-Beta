@@ -1,9 +1,48 @@
 package defpackage;
-public abstract class isd {
-    public static final byte a(char c) {
-        if (c < '~') {
-            return zj1.b[c];
+public final class isd implements qtd {
+    public final byte a;
+
+    public isd(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final Class annotationType() {
+        return qtd.class;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof qtd) {
+                qtd qtdVar = (qtd) obj;
+                if (this.a == qtdVar.zza() && ktd.a.equals(qtdVar.zzb())) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        return (byte) 0;
+        return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (ktd.a.hashCode() ^ 2041407134);
+    }
+
+    @Override
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + ktd.a + ')';
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override
+    public final ktd zzb() {
+        return ktd.a;
     }
 }

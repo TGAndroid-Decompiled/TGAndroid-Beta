@@ -1,42 +1,35 @@
 package defpackage;
+public final class t2a {
+    public static final t2a c = new t2a(0, 0);
+    public final long a;
+    public final long b;
 
-import android.graphics.Outline;
-import android.graphics.Rect;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class t2a extends ViewOutlineProvider {
-    public final Rect a = new Rect();
-    public final Integer b;
-    public final y3a c;
-
-    public t2a(y3a y3aVar, Integer num) {
-        this.c = y3aVar;
-        this.b = num;
+    public t2a(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override
-    public final void getOutline(View view, Outline outline) {
-        float intValue;
-        y3a y3aVar = this.c;
-        byte b = y3aVar.e1;
-        Integer num = this.b;
-        if (num == null) {
-            intValue = view.getWidth() / 2.0f;
-        } else {
-            intValue = num.intValue();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        float M = intValue + gl.M(20.0f);
-        float width = (view.getWidth() - view.getPaddingLeft()) - view.getPaddingRight();
-        float height = (view.getHeight() - view.getPaddingBottom()) - view.getPaddingTop();
-        boolean m = y3aVar.m();
-        Rect rect = this.a;
-        if (m) {
-            int paddingLeft = (int) ((M - (y3aVar.b1 * M)) + view.getPaddingLeft());
-            float A = me4.A(1.0f, y3aVar.c1, height, view.getPaddingTop());
-            rect.set(paddingLeft, (int) me4.A(1.0f, y3aVar.c1, gl.M(b), A), (int) (((width - M) * y3aVar.b1) + view.getPaddingLeft() + M), (int) me4.A(1.0f, y3aVar.c1, gl.M(b), view.getPaddingTop() + height));
-        } else {
-            rect.set((int) ((M - (y3aVar.b1 * M)) + view.getPaddingLeft()), view.getPaddingTop(), (int) (((width - M) * y3aVar.b1) + view.getPaddingLeft() + M), (int) ((height * y3aVar.c1) + view.getPaddingTop()));
+        if (obj != null && t2a.class == obj.getClass()) {
+            t2a t2aVar = (t2a) obj;
+            if (this.a == t2aVar.a && this.b == t2aVar.b) {
+                return true;
+            }
         }
-        outline.setRoundRect(rect, gl.M(12.0f));
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("[timeUs=");
+        sb.append(this.a);
+        sb.append(", position=");
+        return uv6.q(sb, this.b, "]");
     }
 }

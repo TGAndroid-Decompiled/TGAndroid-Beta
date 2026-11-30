@@ -1,3 +1,3 @@
 package defpackage;
-public final class hm8 extends ev4 {
+public abstract class hm8 extends g3f {
 }

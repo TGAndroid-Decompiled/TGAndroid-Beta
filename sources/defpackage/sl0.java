@@ -4,7 +4,7 @@ import android.graphics.Canvas;
 import android.graphics.RectF;
 import android.view.View;
 import android.view.ViewGroup;
-public abstract class sl0 extends l99 {
+public abstract class sl0 extends ra9 {
     public int f3;
     public int g3;
     public boolean h3;
@@ -12,14 +12,14 @@ public abstract class sl0 extends l99 {
     public boolean j3;
 
     public int C1() {
-        return gl.M(203.0f);
+        return hl.M(203.0f);
     }
 
     public final void D1() {
         if (getLayoutParams() == null) {
             return;
         }
-        if (kha.f()) {
+        if (qia.f()) {
             this.f3 = C1();
             ((ViewGroup.MarginLayoutParams) getLayoutParams()).topMargin = -this.f3;
             return;
@@ -47,9 +47,9 @@ public abstract class sl0 extends l99 {
     }
 
     @Override
-    public final void g(Canvas canvas, RectF rectF) {
+    public final void f(Canvas canvas, RectF rectF) {
         this.j3 = true;
-        super.g(canvas, rectF);
+        super.f(canvas, rectF);
         this.j3 = false;
     }
 

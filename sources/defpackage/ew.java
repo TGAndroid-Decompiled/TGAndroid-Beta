@@ -12,7 +12,7 @@ import org.telegram.messenger.video.VideoPlayerHolderBase;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class ew extends ye8 {
+public final class ew extends gg8 {
     public final int[] a = new int[2];
     public final List b;
     public final o c;
@@ -28,7 +28,7 @@ public final class ew extends ye8 {
     }
 
     @Override
-    public final ff8 M(y57 y57Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+    public final ng8 M(a77 a77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
         if (i >= 0) {
             List list = this.b;
             if (i < list.size()) {
@@ -36,15 +36,15 @@ public final class ew extends ye8 {
                 int[] iArr = this.a;
                 ImageReceiver e0 = e0(oVar.v0[0].b, (TL_iv.PageBlock) list.get(i), iArr);
                 if (e0 != null) {
-                    ff8 ff8Var = new ff8();
-                    ff8Var.b = iArr[0];
-                    ff8Var.c = iArr[1];
-                    ff8Var.d = oVar.v0[0].b;
-                    ff8Var.a = e0;
-                    ff8Var.e = e0.p();
-                    ff8Var.h = e0.z();
-                    ff8Var.j = oVar.K0;
-                    return ff8Var;
+                    ng8 ng8Var = new ng8();
+                    ng8Var.b = iArr[0];
+                    ng8Var.c = iArr[1];
+                    ng8Var.d = oVar.v0[0].b;
+                    ng8Var.a = e0;
+                    ng8Var.e = e0.p();
+                    ng8Var.h = e0.z();
+                    ng8Var.j = oVar.K0;
+                    return ng8Var;
                 }
                 return null;
             }
@@ -70,7 +70,7 @@ public final class ew extends ye8 {
     }
 
     public final ImageReceiver f0(View view, TL_iv.PageBlock pageBlock, int[] iArr) {
-        v89 v89Var;
+        ba9 ba9Var;
         ImageReceiver f0;
         ImageReceiver f02;
         VideoPlayerHolderBase videoPlayerHolderBase;
@@ -92,7 +92,7 @@ public final class ew extends ye8 {
                     if (Build.VERSION.SDK_INT >= 24) {
                         Surface surface = new Surface(textureView.getSurfaceTexture());
                         Bitmap createBitmap = Bitmap.createBitmap(textureView.getMeasuredWidth(), textureView.getMeasuredHeight(), Bitmap.Config.ARGB_8888);
-                        gl.y0(surface, createBitmap);
+                        hl.y0(surface, createBitmap);
                         surface.release();
                         imageReceiver.f0(createBitmap);
                     } else {
@@ -116,12 +116,12 @@ public final class ew extends ye8 {
             }
             return null;
         } else if (view instanceof xu) {
-            v89 v89Var2 = ((xu) view).d;
-            if (v89Var2 != null && (f02 = f0(v89Var2.a, pageBlock, iArr)) != null) {
+            ba9 ba9Var2 = ((xu) view).d;
+            if (ba9Var2 != null && (f02 = f0(ba9Var2.a, pageBlock, iArr)) != null) {
                 return f02;
             }
             return null;
-        } else if ((view instanceof av) && (v89Var = ((av) view).d) != null && (f0 = f0(v89Var.a, pageBlock, iArr)) != null) {
+        } else if ((view instanceof av) && (ba9Var = ((av) view).d) != null && (f0 = f0(ba9Var.a, pageBlock, iArr)) != null) {
             return f0;
         } else {
             return null;

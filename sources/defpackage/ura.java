@@ -1,32 +1,67 @@
 package defpackage;
 
-import android.graphics.Path;
-import android.text.Layout;
-import android.view.View;
+import java.net.Inet4Address;
+import java.net.Inet6Address;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.Socket;
 import java.util.ArrayList;
-import java.util.List;
-import java.util.Stack;
-public class ura extends Path {
-    public final View a;
-    public final Layout b;
-    public final Stack c;
-    public final List d;
-    public final int e;
-    public final int f;
-    public final ArrayList g;
+import java.util.concurrent.CountDownLatch;
+import javax.net.SocketFactory;
+public final class ura {
+    public final SocketFactory a;
+    public final ra b;
+    public final short c;
+    public final int d;
+    public final short e;
 
-    public ura(View view, Layout layout, Stack stack, List list, int i, int i2, ArrayList arrayList) {
-        this.a = view;
-        this.b = layout;
-        this.c = stack;
-        this.d = list;
-        this.e = i;
-        this.f = i2;
-        this.g = arrayList;
+    public ura(SocketFactory socketFactory, ra raVar, int i, int i2, int i3) {
+        this.a = socketFactory;
+        this.b = raVar;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
     }
 
-    @Override
-    public final void addRect(float r7, float r8, float r9, float r10, android.graphics.Path.Direction r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ura.addRect(float, float, float, float, android.graphics.Path$Direction):void");
+    public final Socket a(InetAddress[] inetAddressArr) {
+        ?? obj = new Object();
+        ArrayList arrayList = new ArrayList(inetAddressArr.length);
+        int length = inetAddressArr.length;
+        int i = 0;
+        ed edVar = null;
+        short s = 0;
+        int i2 = 0;
+        while (i2 < length) {
+            InetAddress inetAddress = inetAddressArr[i2];
+            int i3 = this.d;
+            if ((i3 != 2 || (inetAddress instanceof Inet4Address)) && (i3 != 3 || (inetAddress instanceof Inet6Address))) {
+                int i4 = s + this.e;
+                ed edVar2 = new ed(i4, (byte) 17);
+                arrayList.add(new tra(obj, this.a, new InetSocketAddress(inetAddress, this.b.b), this.c, edVar, edVar2));
+                edVar = edVar2;
+                s = i4;
+            }
+            i2++;
+            s = s;
+        }
+        obj.b = arrayList;
+        obj.a = new CountDownLatch(((ArrayList) obj.b).size());
+        ArrayList arrayList2 = (ArrayList) obj.b;
+        int size = arrayList2.size();
+        while (i < size) {
+            Object obj2 = arrayList2.get(i);
+            i++;
+            ((tra) obj2).start();
+        }
+        ((CountDownLatch) obj.a).await();
+        Socket socket = (Socket) obj.c;
+        if (socket != null) {
+            return socket;
+        }
+        Exception exc = (Exception) obj.d;
+        if (exc != null) {
+            throw exc;
+        }
+        throw new g3d(44, "No viable interface to connect");
     }
 }

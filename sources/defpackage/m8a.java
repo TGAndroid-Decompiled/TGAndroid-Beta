@@ -1,43 +1,66 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class m8a implements Runnable {
-    public final byte a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final boolean e;
-    public final ap7 f;
-    public final Object h;
-    public final Object n;
-    public final Object r;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.LinearLayout;
+public final class m8a extends rqa {
+    public int m0;
+    public final s8a n0;
 
-    public m8a(eaa eaaVar, int i, TLRPC.Message message, int i2, int i3, TLRPC.Message message2, y57 y57Var, int i4) {
-        this.a = (byte) 0;
-        this.f = eaaVar;
-        this.b = i;
-        this.h = message;
-        this.d = i2;
-        this.e = i3;
-        this.n = message2;
-        this.r = y57Var;
-        this.c = i4;
+    public m8a(s8a s8aVar, Context context) {
+        super(context, null);
+        this.n0 = s8aVar;
+        this.m0 = -1;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.m8a.run():void");
+    public final boolean O() {
+        return false;
     }
 
-    public m8a(jeb jebVar, ndb ndbVar, int i, int i2, rab rabVar, boolean z, boolean z2, Runnable runnable, byte b) {
-        this.a = b;
-        this.f = jebVar;
-        this.h = ndbVar;
-        this.b = i;
-        this.c = i2;
-        this.n = rabVar;
-        this.d = z;
-        this.e = z2;
-        this.r = runnable;
+    @Override
+    public final boolean P() {
+        return false;
+    }
+
+    @Override
+    public final void S() {
+        this.n0.n1.invalidate();
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.M) {
+            return true;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        s8a s8aVar = this.n0;
+        LinearLayout linearLayout = s8aVar.d2;
+        linearLayout.setTranslationY(((i4 - i2) - linearLayout.getMeasuredHeight()) / 2.0f);
+        fl1 fl1Var = s8aVar.f2;
+        fl1Var.k0(fl1Var.getY() + linearLayout.getY(), getBackgroundSizeY());
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        if (this.m0 != -1) {
+            super.onMeasure(i, i2);
+            int measuredHeight = getMeasuredHeight();
+            int i3 = this.m0;
+            if (measuredHeight < i3) {
+                i2 = View.MeasureSpec.makeMeasureSpec(Math.max(i3, getMeasuredHeight()), Integer.MIN_VALUE);
+            }
+        }
+        super.onMeasure(i, i2);
+        int i4 = this.m0;
+        if (i4 == -1) {
+            this.m0 = Math.max(i4, getMeasuredHeight());
+        }
     }
 }

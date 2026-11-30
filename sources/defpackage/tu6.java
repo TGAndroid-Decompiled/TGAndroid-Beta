@@ -1,60 +1,52 @@
 package defpackage;
 
-import android.media.MediaMetadata;
+import android.graphics.Bitmap;
+import android.media.MediaDescription;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
 public final class tu6 implements Parcelable {
-    public static final Parcelable.Creator<tu6> CREATOR;
-    public static final ps c;
-    public static final String[] d;
-    public final Bundle a;
-    public MediaMetadata b;
+    public static final Parcelable.Creator<tu6> CREATOR = new h31((byte) 26);
+    public final String a;
+    public final CharSequence b;
+    public final CharSequence c;
+    public final CharSequence d;
+    public final Bitmap e;
+    public byte[] f;
+    public final Uri h;
+    public final Bundle n;
+    public final Uri r;
+    public MediaDescription s;
 
-    static {
-        ?? goaVar = new goa(0);
-        c = goaVar;
-        goaVar.put("android.media.metadata.TITLE", 1);
-        goaVar.put("android.media.metadata.ARTIST", 1);
-        goaVar.put("android.media.metadata.DURATION", 0);
-        goaVar.put("android.media.metadata.ALBUM", 1);
-        goaVar.put("android.media.metadata.AUTHOR", 1);
-        goaVar.put("android.media.metadata.WRITER", 1);
-        goaVar.put("android.media.metadata.COMPOSER", 1);
-        goaVar.put("android.media.metadata.COMPILATION", 1);
-        goaVar.put("android.media.metadata.DATE", 1);
-        goaVar.put("android.media.metadata.YEAR", 0);
-        goaVar.put("android.media.metadata.GENRE", 1);
-        goaVar.put("android.media.metadata.TRACK_NUMBER", 0);
-        goaVar.put("android.media.metadata.NUM_TRACKS", 0);
-        goaVar.put("android.media.metadata.DISC_NUMBER", 0);
-        goaVar.put("android.media.metadata.ALBUM_ARTIST", 1);
-        goaVar.put("android.media.metadata.ART", 2);
-        goaVar.put("android.media.metadata.ART_URI", 1);
-        goaVar.put("android.media.metadata.ALBUM_ART", 2);
-        goaVar.put("android.media.metadata.ALBUM_ART_URI", 1);
-        goaVar.put("android.media.metadata.USER_RATING", 3);
-        goaVar.put("android.media.metadata.RATING", 3);
-        goaVar.put("android.media.metadata.DISPLAY_TITLE", 1);
-        goaVar.put("android.media.metadata.DISPLAY_SUBTITLE", 1);
-        goaVar.put("android.media.metadata.DISPLAY_DESCRIPTION", 1);
-        goaVar.put("android.media.metadata.DISPLAY_ICON", 2);
-        goaVar.put("android.media.metadata.DISPLAY_ICON_URI", 1);
-        goaVar.put("android.media.metadata.MEDIA_ID", 1);
-        goaVar.put("android.media.metadata.BT_FOLDER_TYPE", 0);
-        goaVar.put("android.media.metadata.MEDIA_URI", 1);
-        goaVar.put("android.media.metadata.ADVERTISEMENT", 0);
-        goaVar.put("android.media.metadata.DOWNLOAD_STATUS", 0);
-        d = new String[]{"android.media.metadata.TITLE", "android.media.metadata.ARTIST", "android.media.metadata.ALBUM", "android.media.metadata.ALBUM_ARTIST", "android.media.metadata.WRITER", "android.media.metadata.AUTHOR", "android.media.metadata.COMPOSER", "android.media.metadata.DISPLAY_SUBTITLE", "android.media.metadata.DISPLAY_DESCRIPTION"};
-        CREATOR = new h31((byte) 28);
+    public tu6(String str, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, Bitmap bitmap, Uri uri, Bundle bundle, Uri uri2) {
+        this.a = str;
+        this.b = charSequence;
+        this.c = charSequence2;
+        this.d = charSequence3;
+        this.e = bitmap;
+        this.h = uri;
+        this.n = bundle;
+        this.r = uri2;
     }
 
-    public tu6(Bundle bundle) {
-        Bundle bundle2 = new Bundle(bundle);
-        this.a = bundle2;
-        ClassLoader classLoader = uy6.class.getClassLoader();
-        classLoader.getClass();
-        bundle2.setClassLoader(classLoader);
+    public final MediaDescription a() {
+        MediaDescription mediaDescription = this.s;
+        if (mediaDescription != null) {
+            return mediaDescription;
+        }
+        MediaDescription.Builder builder = new MediaDescription.Builder();
+        builder.setMediaId(this.a);
+        builder.setTitle(this.b);
+        builder.setSubtitle(this.c);
+        builder.setDescription(this.d);
+        builder.setIconBitmap(this.e);
+        builder.setIconUri(this.h);
+        builder.setExtras(this.n);
+        builder.setMediaUri(this.r);
+        MediaDescription build = builder.build();
+        this.s = build;
+        return build;
     }
 
     @Override
@@ -62,14 +54,12 @@ public final class tu6 implements Parcelable {
         return 0;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeBundle(this.a);
+    public final String toString() {
+        return ((Object) this.b) + ", " + ((Object) this.c) + ", " + ((Object) this.d);
     }
 
-    public tu6(Parcel parcel) {
-        Bundle readBundle = parcel.readBundle(uy6.class.getClassLoader());
-        readBundle.getClass();
-        this.a = readBundle;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        a().writeToParcel(parcel, i);
     }
 }

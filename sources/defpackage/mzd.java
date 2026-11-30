@@ -1,15 +1,15 @@
 package defpackage;
-public final class mzd implements us7 {
+public final class mzd implements cu7 {
     public static final mzd a = new Object();
 
     static {
-        mqb.y(mqb.n(wed.class, new tdd(1)));
+        irb.z(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, irb.s(irb.o(ogd.class, new lfd(1)), 2)), 3)), 4)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
+            du7 du7Var = (du7) obj2;
             throw null;
         }
         throw new ClassCastException();

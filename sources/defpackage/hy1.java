@@ -4,12 +4,12 @@ import android.content.Context;
 import android.view.View;
 public final class hy1 extends View {
     public final byte a;
-    public final eqc b;
+    public final orc b;
 
-    public hy1(Context context, eqc eqcVar, byte b) {
+    public hy1(Context context, orc orcVar, byte b) {
         super(context);
         this.a = b;
-        this.b = eqcVar;
+        this.b = orcVar;
     }
 
     @Override

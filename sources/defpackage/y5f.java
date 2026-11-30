@@ -1,18 +1,33 @@
 package defpackage;
+public final class y5f {
+    public final wme a;
+    public final String b;
+    public final Object[] c;
+    public final int d;
 
-import android.os.Build;
-import android.view.View;
-import android.view.Window;
-public abstract class y5f {
-    public static void a(Window window) {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 35) {
-            yma.t(window);
-        } else if (i >= 30) {
-            yma.s(window);
-        } else {
-            View decorView = window.getDecorView();
-            decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | 1792);
+    public y5f(wme wmeVar, String str, Object[] objArr) {
+        this.a = wmeVar;
+        this.b = str;
+        this.c = objArr;
+        char charAt = str.charAt(0);
+        if (charAt < 55296) {
+            this.d = charAt;
+            return;
+        }
+        int i = charAt & 8191;
+        int i2 = 13;
+        int i3 = 1;
+        while (true) {
+            int i4 = i3 + 1;
+            char charAt2 = str.charAt(i3);
+            if (charAt2 >= 55296) {
+                i |= (charAt2 & 8191) << i2;
+                i2 += 13;
+                i3 = i4;
+            } else {
+                this.d = i | (charAt2 << i2);
+                return;
+            }
         }
     }
 }

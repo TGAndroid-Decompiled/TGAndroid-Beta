@@ -1,47 +1,38 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class iw9 implements gfc {
-    public final byte a;
-    public final mw9 b;
-
-    public iw9(mw9 mw9Var, byte b) {
-        this.a = b;
-        this.b = mw9Var;
-    }
+import java.io.Serializable;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+public final class iw9 implements m46, Serializable {
+    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(iw9.class, Object.class, "b");
+    public volatile us4 a;
+    public volatile Object b;
 
     @Override
-    public final void a(Object obj) {
-        boolean z;
-        byte b = this.a;
-        mw9 mw9Var = this.b;
-        switch (b) {
-            case 0:
-                lw9 lw9Var = (lw9) obj;
-                mw9Var.I = null;
-                mw9Var.F = lw9Var;
-                if (lw9Var != null) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                mw9Var.E = z;
-                mw9Var.a();
-                mw9Var.invalidate();
-                tcb tcbVar = mw9Var.b;
-                if (tcbVar != null) {
-                    tcbVar.run();
-                    return;
-                }
-                return;
-            default:
-                e eVar = (e) obj;
-                lw9 lw9Var2 = mw9Var.F;
-                if (lw9Var2 != null || eVar == null) {
-                    lw9Var2.c(eVar);
-                    return;
-                }
-                return;
+    public final Object getValue() {
+        Object obj = this.b;
+        sh5 sh5Var = sh5.d;
+        if (obj != sh5Var) {
+            return obj;
         }
+        us4 us4Var = this.a;
+        if (us4Var != null) {
+            Object invoke = us4Var.invoke();
+            AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = c;
+            while (!atomicReferenceFieldUpdater.compareAndSet(this, sh5Var, invoke)) {
+                if (atomicReferenceFieldUpdater.get(this) != sh5Var) {
+                    return this.b;
+                }
+            }
+            this.a = null;
+            return invoke;
+        }
+        return this.b;
+    }
+
+    public final String toString() {
+        if (this.b != sh5.d) {
+            return String.valueOf(getValue());
+        }
+        return "Lazy value not initialized yet.";
     }
 }

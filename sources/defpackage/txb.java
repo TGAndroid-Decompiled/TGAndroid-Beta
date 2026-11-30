@@ -1,58 +1,24 @@
 package defpackage;
-public enum txb extends izb {
-    public txb() {
-        super("BeforeAttributeName", 33);
+public final class txb extends uxb {
+    @Override
+    public final uxb B() {
+        super.s();
+        this.m = new fy();
+        return this;
     }
 
     @Override
-    public final void c(swb swbVar, kk1 kk1Var) {
-        char d = kk1Var.d();
-        uxb uxbVar = izb.Y;
-        if (d != 0) {
-            if (d != ' ') {
-                if (d != '\"' && d != '\'') {
-                    if (d != '/') {
-                        dxb dxbVar = izb.a;
-                        if (d != 65535) {
-                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                                switch (d) {
-                                    case '<':
-                                    case '=':
-                                        break;
-                                    case '>':
-                                        swbVar.k();
-                                        swbVar.c = dxbVar;
-                                        return;
-                                    default:
-                                        swbVar.i.A();
-                                        kk1Var.q();
-                                        swbVar.c = uxbVar;
-                                        return;
-                                }
-                            } else {
-                                return;
-                            }
-                        } else {
-                            swbVar.l(this);
-                            swbVar.c = dxbVar;
-                            return;
-                        }
-                    } else {
-                        swbVar.c = izb.f0;
-                        return;
-                    }
-                }
-                swbVar.m(this);
-                swbVar.i.A();
-                swbVar.i.u(d);
-                swbVar.c = uxbVar;
-                return;
-            }
-            return;
+    public final mw5 s() {
+        B();
+        return this;
+    }
+
+    @Override
+    public final String toString() {
+        fy fyVar = this.m;
+        if (fyVar != null && fyVar.a > 0) {
+            return "<" + z() + " " + this.m.toString() + ">";
         }
-        swbVar.m(this);
-        swbVar.i.A();
-        kk1Var.q();
-        swbVar.c = uxbVar;
+        return "<" + z() + ">";
     }
 }

@@ -9,7 +9,7 @@ public final class m31 {
     public l31 d;
 
     static {
-        String str = xec.a;
+        String str = egc.a;
         e = "0";
         f = "1";
         g = "2";

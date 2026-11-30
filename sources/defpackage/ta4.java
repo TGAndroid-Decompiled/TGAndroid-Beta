@@ -1,43 +1,91 @@
 package defpackage;
-public final class ta4 implements Runnable {
-    public final byte a;
-    public final String b;
-    public final db4 c;
 
-    public ta4(String str, db4 db4Var, byte b) {
-        this.a = b;
-        this.b = str;
-        this.c = db4Var;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Typeface;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.style.LeadingMarginSpan;
+import android.text.style.LineHeightSpan;
+import android.text.style.MetricAffectingSpan;
+public final class ta4 extends MetricAffectingSpan implements LeadingMarginSpan, LineHeightSpan {
+    public final tk2 a;
+    public final boolean b;
+    public final boolean c;
+    public final x67 d;
+
+    public ta4(tk2 tk2Var, boolean z, boolean z2, boolean z3, TextPaint textPaint) {
+        x67 x67Var = new x67();
+        this.d = x67Var;
+        this.a = tk2Var;
+        this.b = z;
+        this.c = z2;
+        x67Var.p(tk2Var.a, z3);
+        TextPaint textPaint2 = new TextPaint(textPaint);
+        a(textPaint2);
+        x67Var.e = StaticLayout.Builder.obtain("M", 0, 1, textPaint2, hl.M(100.0f)).setIncludePad(false).build();
+    }
+
+    public final void a(TextPaint textPaint) {
+        textPaint.setTextSize(hl.M(qia.S0 - this.a.c));
+        textPaint.setTypeface(Typeface.MONOSPACE);
+    }
+
+    public final int b() {
+        int M;
+        int M2 = hl.M(12.0f);
+        if (this.c) {
+            M = 0;
+        } else {
+            M = hl.M(8.0f);
+        }
+        return M2 + M;
+    }
+
+    public final int c() {
+        int M;
+        int i = this.d.i();
+        if (this.b) {
+            M = 0;
+        } else {
+            M = hl.M(8.0f);
+        }
+        return i + M;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        db4 db4Var = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                fb4 h = ab4.h(str);
-                h.b();
-                db4 db4Var2 = h.l;
-                if (db4Var2 != null && db4Var2.c == db4Var.c) {
-                    h.l = null;
-                }
-                h.b.add(db4Var);
-                h.c();
-                if (h.h) {
-                    ab4.e.cancelRunnable(h.d);
-                    h.g = false;
-                    h.h = false;
-                }
-                h.d(1000L);
-                return;
-            default:
-                fb4 h2 = ab4.h(str);
-                h2.b();
-                h2.l = db4Var;
-                h2.c();
-                return;
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        if (charSequence instanceof Spanned) {
+            Spanned spanned = (Spanned) charSequence;
+            if (i <= spanned.getSpanStart(this)) {
+                fontMetricsInt.ascent -= c();
+                fontMetricsInt.top -= c();
+            }
+            if (i2 >= spanned.getSpanEnd(this)) {
+                fontMetricsInt.descent = b() + fontMetricsInt.descent;
+                fontMetricsInt.bottom = b() + fontMetricsInt.bottom;
+            }
         }
+    }
+
+    @Override
+    public final int getLeadingMargin(boolean z) {
+        return hl.M(14.0f);
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        a(textPaint);
+    }
+
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
+        a(textPaint);
+    }
+
+    @Override
+    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
     }
 }

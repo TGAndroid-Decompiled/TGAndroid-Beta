@@ -1,29 +1,24 @@
 package defpackage;
+public final class kn8 {
+    public final String a;
 
-import android.animation.ValueAnimator;
-public final class kn8 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final on8 b;
-
-    public kn8(on8 on8Var, byte b) {
-        this.a = b;
-        this.b = on8Var;
+    public kn8(String str) {
+        str.getClass();
+        this.a = str;
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        on8 on8Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                on8Var.I2.getLayoutParams().height = gl.V1(floatValue, on8Var.J2[0].getHeight(), on8Var.J2[1].getHeight());
-                on8Var.I2.requestLayout();
-                return;
-            default:
-                on8Var.B2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                on8Var.c.invalidate();
-                return;
+    public final boolean equals(Object obj) {
+        if (obj instanceof kn8) {
+            return xt5.a(this.a, ((kn8) obj).a);
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a;
     }
 }

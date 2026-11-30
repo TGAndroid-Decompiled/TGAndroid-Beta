@@ -1,56 +1,59 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class fs7 implements ThreadFactory {
+import java.util.ArrayList;
+import java.util.Collection;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class fs7 implements Runnable {
     public final byte a;
-    public final ThreadFactory b;
-    public final Serializable c;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public fs7(vh0 vh0Var) {
-        this.a = (byte) 1;
-        this.b = Executors.defaultThreadFactory();
-        this.c = new AtomicInteger(1);
+    public fs7(uv8 uv8Var, String str, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        this.a = (byte) 14;
+        this.b = uv8Var;
+        this.e = str;
+        this.c = arrayList;
+        this.d = arrayList2;
+        this.f = arrayList3;
+    }
+
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fs7.a():void");
     }
 
     @Override
-    public final Thread newThread(Runnable runnable) {
-        byte b = this.a;
-        Serializable serializable = this.c;
-        ThreadFactory threadFactory = this.b;
-        switch (b) {
-            case 0:
-                Thread newThread = threadFactory.newThread(new yu9(runnable, (byte) 2));
-                int andIncrement = ((AtomicInteger) serializable).getAndIncrement();
-                StringBuilder sb = new StringBuilder(String.valueOf(andIncrement).length() + 14);
-                sb.append("GAC_Executor[");
-                sb.append(andIncrement);
-                sb.append("]");
-                newThread.setName(sb.toString());
-                return newThread;
-            case 1:
-                Thread newThread2 = threadFactory.newThread(runnable);
-                int andIncrement2 = ((AtomicInteger) serializable).getAndIncrement();
-                newThread2.setName("PlayBillingLibrary-" + andIncrement2);
-                return newThread2;
-            default:
-                Thread newThread3 = threadFactory.newThread(new yu9(runnable, (byte) 2));
-                newThread3.setName((String) serializable);
-                return newThread3;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fs7.run():void");
     }
 
-    public fs7() {
+    public fs7(ls7 ls7Var, ArrayList arrayList, ik6 ik6Var, ArrayList arrayList2, Collection collection) {
         this.a = (byte) 0;
-        this.c = new AtomicInteger();
-        this.b = Executors.defaultThreadFactory();
+        this.b = ls7Var;
+        this.c = arrayList;
+        this.e = ik6Var;
+        this.d = arrayList2;
+        this.f = collection;
     }
 
-    public fs7(String str) {
-        this.a = (byte) 2;
-        this.b = Executors.defaultThreadFactory();
-        this.c = str;
+    public fs7(p49 p49Var, TLObject tLObject, ArrayList arrayList, TLRPC.TL_messages_sendQuickReplyMessages tL_messages_sendQuickReplyMessages, TLRPC.TL_error tL_error) {
+        this.a = (byte) 16;
+        this.b = p49Var;
+        this.d = tLObject;
+        this.c = arrayList;
+        this.e = tL_messages_sendQuickReplyMessages;
+        this.f = tL_error;
+    }
+
+    public fs7(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+        this.f = obj5;
     }
 }

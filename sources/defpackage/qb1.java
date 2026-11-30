@@ -1,5 +1,5 @@
 package defpackage;
-public final class qb1 extends gn {
+public final class qb1 extends hn {
     public final byte e0;
     public final rb1 f0;
 

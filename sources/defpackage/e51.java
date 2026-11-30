@@ -2,19 +2,19 @@ package defpackage;
 
 import java.io.Serializable;
 import java.util.Arrays;
-public final class e51 extends aw7 implements Serializable {
-    public final bt4 a;
-    public final aw7 b;
+public final class e51 extends hx7 implements Serializable {
+    public final gt4 a;
+    public final hx7 b;
 
-    public e51(bt4 bt4Var, aw7 aw7Var) {
-        this.a = bt4Var;
-        this.b = aw7Var;
+    public e51(gt4 gt4Var, hx7 hx7Var) {
+        this.a = gt4Var;
+        this.b = hx7Var;
     }
 
     @Override
     public final int compare(Object obj, Object obj2) {
-        bt4 bt4Var = this.a;
-        return this.b.compare(bt4Var.apply(obj), bt4Var.apply(obj2));
+        gt4 gt4Var = this.a;
+        return this.b.compare(gt4Var.apply(obj), gt4Var.apply(obj2));
     }
 
     @Override

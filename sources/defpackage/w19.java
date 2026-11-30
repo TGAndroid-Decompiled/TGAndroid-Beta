@@ -1,8 +1,6 @@
 package defpackage;
-public final class w19 {
-    public final z19 a;
 
-    public w19(z19 z19Var) {
-        this.a = z19Var;
-    }
+import java.util.List;
+public interface w19 {
+    void a(gi0 gi0Var, List list);
 }

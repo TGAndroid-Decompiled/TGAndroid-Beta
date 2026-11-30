@@ -1,83 +1,61 @@
 package defpackage;
 
-import android.os.Bundle;
 import android.os.Parcel;
-import android.os.Parcelable;
-public final class tod extends c4 {
-    public static final Parcelable.Creator<tod> CREATOR = new wnd((byte) 24);
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final ajd e;
-    public final String f;
-    public final Bundle h;
+public final class tod {
+    public byte a;
+    public Object b;
 
-    public tod(String str, String str2, String str3, String str4, ajd ajdVar, String str5, Bundle bundle) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = ajdVar;
-        this.f = str5;
-        if (bundle != null) {
-            this.h = bundle;
-        } else {
-            bundle = Bundle.EMPTY;
-            this.h = bundle;
-        }
-        ClassLoader classLoader = tod.class.getClassLoader();
-        if (classLoader != null) {
-            bundle.setClassLoader(classLoader);
-            return;
-        }
-        StringBuilder sb = new StringBuilder(29);
-        sb.append((CharSequence) "expected a non-null reference", 0, 29);
-        throw new RuntimeException(sb.toString());
+    public tod(int i, Object obj) {
+        this.a = i;
+        this.b = obj;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("ActionImpl { { actionType: '");
-        sb.append(this.a);
-        sb.append("' } { objectName: '");
-        sb.append(this.b);
-        sb.append("' } { objectUrl: '");
-        sb.append(this.c);
-        sb.append("' } ");
-        String str = this.d;
-        if (str != null) {
-            km8.z("{ objectSameAs: '", str, "' } ", sb);
+    public final String a(ngf ngfVar) {
+        String str;
+        rrd rrdVar = (rrd) this.b;
+        byte b = this.a;
+        try {
+            if (rrdVar.E != null) {
+                hjd hjdVar = rrdVar.E;
+                String packageName = rrdVar.C.getPackageName();
+                if (b != 2) {
+                    if (b != 3) {
+                        if (b != 4) {
+                            if (b != 5) {
+                                if (b != 6) {
+                                    str = "QUERY_PRODUCT_DETAILS_ASYNC";
+                                } else {
+                                    str = "START_CONNECTION";
+                                }
+                            } else {
+                                str = "IS_FEATURE_SUPPORTED";
+                            }
+                        } else {
+                            str = "CONSUME_ASYNC";
+                        }
+                    } else {
+                        str = "ACKNOWLEDGE_PURCHASE";
+                    }
+                } else {
+                    str = "LAUNCH_BILLING_FLOW";
+                }
+                brd brdVar = new brd(ngfVar);
+                lid lidVar = (lid) hjdVar;
+                Parcel X = lidVar.X();
+                X.writeString(packageName);
+                X.writeString(str);
+                int i = jid.a;
+                X.writeStrongBinder(brdVar);
+                lidVar.b.transact(1, X, null, 1);
+                X.recycle();
+                return "billingOverrideService.getBillingOverride";
+            }
+            throw null;
+        } catch (Exception e) {
+            rrdVar.E(95, 28, wsd.p);
+            dqd.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
+            ngfVar.a(0);
+            return "billingOverrideService.getBillingOverride";
         }
-        ajd ajdVar = this.e;
-        if (ajdVar != null) {
-            sb.append("{ metadata: '");
-            sb.append(ajdVar.toString());
-            sb.append("' } ");
-        }
-        String str2 = this.f;
-        if (str2 != null) {
-            km8.z("{ actionStatus: '", str2, "' } ", sb);
-        }
-        Bundle bundle = this.h;
-        if (!bundle.isEmpty()) {
-            sb.append("{ ");
-            sb.append(bundle);
-            sb.append(" } ");
-        }
-        sb.append("}");
-        return sb.toString();
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = a1f.r(parcel, 20293);
-        a1f.l(parcel, 1, this.a);
-        a1f.l(parcel, 2, this.b);
-        a1f.l(parcel, 3, this.c);
-        a1f.l(parcel, 4, this.d);
-        a1f.k(parcel, 5, this.e, i);
-        a1f.l(parcel, 6, this.f);
-        a1f.b(parcel, 7, this.h);
-        a1f.s(parcel, r);
     }
 }

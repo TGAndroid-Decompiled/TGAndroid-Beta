@@ -1,68 +1,98 @@
 package defpackage;
 
+import android.content.Context;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
-public final class lp2 implements zec {
-    public final byte a;
-    public final op2 b;
+public final class lp2 extends zbc {
+    static {
+        zbc.h(new zbc());
+    }
 
-    public lp2(op2 op2Var, byte b) {
-        this.a = b;
-        this.b = op2Var;
+    public static acc i(je7 je7Var, wf3 wf3Var) {
+        long j;
+        TLRPC.User user = je7Var.c;
+        if (user != null) {
+            acc K = acc.K(lp2.class);
+            long j2 = user.id;
+            K.C = j2;
+            K.d = (int) (j2 ^ (j2 >>> 32));
+            K.H = user;
+            K.I = wf3Var;
+            return K;
+        }
+        TLRPC.Chat chat = je7Var.b;
+        acc K2 = acc.K(lp2.class);
+        if (chat != null) {
+            j = -chat.id;
+        } else {
+            j = 0;
+        }
+        K2.C = j;
+        K2.d = (int) (j ^ (j >>> 32));
+        K2.H = chat;
+        K2.I = wf3Var;
+        return K2;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        boolean z = false;
-        op2 op2Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.Bool bool = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                op2Var.q.dismiss();
-                op2Var.q = null;
-                op2Var.r = 0;
-                if (tL_error != null) {
-                    op2Var.c.g0(tL_error, false);
-                    return;
-                }
-                np2 np2Var = op2Var.h;
-                if (np2Var != null) {
-                    np2Var.close();
-                    return;
-                }
+    public final void b(View view, acc accVar, boolean z, jdc jdcVar, odc odcVar) {
+        ag3 ag3Var = (ag3) view;
+        ag3Var.setDialogCellDelegate((wf3) accVar.I);
+        Object obj = accVar.H;
+        boolean z2 = true;
+        if (obj instanceof TLRPC.Chat) {
+            TLRPC.Chat chat = (TLRPC.Chat) obj;
+            ag3Var.R0 = gd2.e0(wec.t0, chat);
+            TLRPC.Dialog S0 = ef7.s1(wec.t0).S0(-chat.id);
+            if (S0 != null) {
+                z2 = false;
+            }
+            ag3Var.Q0 = z2;
+            if (S0 != null) {
+                ag3Var.setCustomMessageWithoutRebuild(null);
+                ag3Var.g0(S0, 0, 0);
                 return;
-            case 1:
-                TL_communities.PeerLinkRequests peerLinkRequests = (TL_communities.PeerLinkRequests) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                op2Var.m = false;
-                if (peerLinkRequests != null) {
-                    op2Var.j.addAll(peerLinkRequests.requests);
-                    String str = peerLinkRequests.next_offset;
-                    op2Var.k = str;
-                    op2Var.l = peerLinkRequests.total_count;
-                    if (str == null) {
-                        z = true;
-                    }
-                    op2Var.n = z;
-                    op2Var.a();
-                    np2 np2Var2 = op2Var.h;
-                    if (np2Var2 != null) {
-                        np2Var2.W();
-                        return;
-                    }
-                    return;
-                }
+            }
+            ag3Var.setCustomMessageWithoutRebuild(xd6.G(chat.participants_count, "Members", new Object[0]));
+            ag3Var.f0(-chat.id, null, 0, false, false);
+        } else if (obj instanceof TLRPC.User) {
+            TLRPC.User user = (TLRPC.User) obj;
+            ag3Var.R0 = gd2.f0(wec.t0, user);
+            TLRPC.Dialog S02 = ef7.s1(wec.t0).S0(user.id);
+            if (S02 != null) {
+                z2 = false;
+            }
+            ag3Var.Q0 = z2;
+            if (S02 != null) {
+                ag3Var.setCustomMessageWithoutRebuild(null);
+                ag3Var.g0(S02, 0, 0);
                 return;
-            default:
-                TLRPC.Bool bool2 = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
-                if (tL_error3 != null) {
-                    op2Var.c.g0(tL_error3, false);
-                    return;
-                }
-                return;
+            }
+            ag3Var.setCustomMessageWithoutRebuild(xd6.M0(2131753141, null));
+            ag3Var.f0(user.id, null, 0, false, false);
         }
+    }
+
+    @Override
+    public final boolean c(acc accVar, acc accVar2) {
+        if (accVar.d == accVar2.d) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, ra9 ra9Var, int i, trb trbVar) {
+        ag3 ag3Var = new ag3(null, context, false, i, trbVar);
+        ag3Var.P0 = true;
+        return ag3Var;
+    }
+
+    @Override
+    public final boolean e(acc accVar, acc accVar2) {
+        if (accVar.d == accVar2.d) {
+            return true;
+        }
+        return false;
     }
 }

@@ -1,28 +1,21 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
+import android.os.Bundle;
+import java.util.ArrayList;
 public abstract class f8f {
-    public static boolean a(sda sdaVar, Collection collection) {
-        collection.getClass();
-        if (collection instanceof bld) {
-            collection = ((bld) collection).zza();
+    public static final ArrayList a(ArrayList arrayList) {
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            f9d f9dVar = (f9d) obj;
+            Bundle bundle = new Bundle();
+            bundle.putInt("event_type", f9dVar.a);
+            bundle.putLong("event_timestamp", f9dVar.b);
+            arrayList2.add(bundle);
         }
-        boolean z = false;
-        if ((collection instanceof Set) && collection.size() > sdaVar.size()) {
-            Iterator<E> it = sdaVar.iterator();
-            while (it.hasNext()) {
-                if (collection.contains(it.next())) {
-                    it.remove();
-                    z = true;
-                }
-            }
-            return z;
-        }
-        for (Object obj : collection) {
-            z |= sdaVar.remove(obj);
-        }
-        return z;
+        return arrayList2;
     }
 }

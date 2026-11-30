@@ -1,15 +1,17 @@
 package defpackage;
+public final class cvd implements cu7 {
+    public static final cvd a = new Object();
 
-import dalvik.system.PathClassLoader;
-public final class cvd extends PathClassLoader {
+    static {
+        irb.z(irb.p(qhd.class, new jgd(1)));
+    }
+
     @Override
-    public final Class loadClass(String str, boolean z) {
-        if (!str.startsWith("java.") && !str.startsWith("android.")) {
-            try {
-                return findClass(str);
-            } catch (ClassNotFoundException unused) {
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
         }
-        return super.loadClass(str, z);
+        throw new ClassCastException();
     }
 }

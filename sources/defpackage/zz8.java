@@ -1,44 +1,26 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.UUID;
-public final class zz8 {
-    public final short a;
-    public final byte[] b;
-    public final Object c;
-    public final Object d;
+import java.util.HashMap;
+public abstract class zz8 {
+    public static final g09 a;
 
-    public zz8(int i, String str, int i2, ArrayList arrayList, byte[] bArr) {
-        List unmodifiableList;
-        this.c = str;
-        this.a = i2;
-        if (arrayList == null) {
-            unmodifiableList = Collections.EMPTY_LIST;
-        } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(arrayList);
-        }
-        this.d = unmodifiableList;
-        this.b = bArr;
-    }
-
-    public final int a() {
-        short s = this.a;
-        if (s != 2) {
-            if (s != 3) {
-                return 0;
-            }
-            return 512;
-        }
-        return 2048;
-    }
-
-    public zz8(UUID uuid, int i, byte[] bArr, UUID[] uuidArr) {
-        this.c = uuid;
-        this.a = i;
-        this.b = bArr;
-        this.d = uuidArr;
+    static {
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        hashMap.put(zz8.class, k70.a);
+        hashMap2.remove(zz8.class);
+        hashMap.put(rj2.class, d70.a);
+        hashMap2.remove(rj2.class);
+        hashMap.put(svb.class, m70.a);
+        hashMap2.remove(svb.class);
+        hashMap.put(og6.class, g70.a);
+        hashMap2.remove(og6.class);
+        hashMap.put(mg6.class, f70.a);
+        hashMap2.remove(mg6.class);
+        hashMap.put(t15.class, e70.a);
+        hashMap2.remove(t15.class);
+        hashMap.put(z8b.class, l70.a);
+        hashMap2.remove(z8b.class);
+        a = new g09(new HashMap(hashMap), new HashMap(hashMap2));
     }
 }

@@ -1,17 +1,20 @@
 package defpackage;
-public final class d6f implements us7 {
-    public static final d6f a = new Object();
+public interface d6f {
+    boolean a(Object obj);
 
-    static {
-        mqb.y(mqb.p(upd.class, mqb.t(mqb.p(upd.class, new pnd(1)), 2)));
-    }
+    void b(Object obj);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            vs7 vs7Var = (vs7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, akd akdVar);
+
+    void d(Object obj, vud vudVar);
+
+    void e(uwe uweVar, uwe uweVar2);
+
+    boolean f(uwe uweVar, uwe uweVar2);
+
+    int g(uwe uweVar);
+
+    Object zza();
+
+    int zzb(Object obj);
 }

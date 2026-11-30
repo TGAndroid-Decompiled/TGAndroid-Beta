@@ -1,24 +1,42 @@
 package defpackage;
-
-import android.view.View;
-import android.window.OnBackInvokedCallback;
-import android.window.OnBackInvokedDispatcher;
-import j$.util.Objects;
-public abstract class uzb {
-    public static OnBackInvokedDispatcher a(View view) {
-        return view.findOnBackInvokedDispatcher();
+public enum uzb extends p0c {
+    public uzb() {
+        super("BeforeDoctypeName", 51);
     }
 
-    public static OnBackInvokedCallback b(Runnable runnable) {
-        Objects.requireNonNull(runnable);
-        return new uo(runnable, (byte) 5);
-    }
-
-    public static void c(Object obj, Object obj2) {
-        ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(1000000, (OnBackInvokedCallback) obj2);
-    }
-
-    public static void d(Object obj, Object obj2) {
-        ((OnBackInvokedDispatcher) obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
+    @Override
+    public final void c(zxb zxbVar, kk1 kk1Var) {
+        qxb qxbVar = zxbVar.m;
+        boolean o = kk1Var.o();
+        vzb vzbVar = p0c.q0;
+        if (o) {
+            qxbVar.s();
+            zxbVar.c = vzbVar;
+            return;
+        }
+        char d = kk1Var.d();
+        if (d != 0) {
+            if (d != ' ') {
+                if (d != 65535) {
+                    if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                        qxbVar.s();
+                        qxbVar.e.append(d);
+                        zxbVar.c = vzbVar;
+                        return;
+                    }
+                    return;
+                }
+                zxbVar.l(this);
+                qxbVar.s();
+                zxbVar.j();
+                zxbVar.c = p0c.a;
+                return;
+            }
+            return;
+        }
+        zxbVar.m(this);
+        qxbVar.s();
+        qxbVar.e.append((char) 65533);
+        zxbVar.c = vzbVar;
     }
 }

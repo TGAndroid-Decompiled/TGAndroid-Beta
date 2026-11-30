@@ -3,7 +3,7 @@ package defpackage;
 import android.text.TextUtils;
 import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
-public abstract class og0 extends ka {
+public abstract class og0 extends la {
     public final boolean d;
     public final boolean e;
     public final ArrayList f = new ArrayList();
@@ -35,9 +35,9 @@ public abstract class og0 extends ka {
             return;
         }
         this.w = true;
-        dp3 dp3Var = Utilities.g;
-        mg0 mg0Var = new mg0((ae6) this, str, (byte) 0);
+        gp3 gp3Var = Utilities.g;
+        mg0 mg0Var = new mg0((ff6) this, str, (byte) 0);
         this.r = mg0Var;
-        dp3Var.d(mg0Var, 400L);
+        gp3Var.d(mg0Var, 400L);
     }
 }

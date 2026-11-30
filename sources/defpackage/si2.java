@@ -1,93 +1,22 @@
 package defpackage;
-
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-public final class si2 implements qi2, fy5, dy5 {
-    public static final Map b;
-    public final Class a;
+public final class si2 {
+    public static final si2 a;
+    public static final si2[] b;
+    si2 EF0;
 
     static {
-        int i = 0;
-        List b2 = cm2.b(ps4.class, rs4.class, ft4.class, ht4.class, it4.class, jt4.class, kt4.class, lt4.class, mt4.class, nt4.class, qs4.class, ss4.class, ts4.class, us4.class, vs4.class, ws4.class, xs4.class, ys4.class, zs4.class, at4.class, ct4.class, dt4.class, et4.class);
-        ArrayList arrayList = new ArrayList(dm2.c(b2, 10));
-        for (Object obj : b2) {
-            int i2 = i + 1;
-            if (i >= 0) {
-                arrayList.add(new oz7((Class) obj, Integer.valueOf(i)));
-                i = i2;
-            } else {
-                throw new ArithmeticException("Index overflow has happened.");
-            }
-        }
-        b = zl6.e(arrayList);
+        Enum r0 = new Enum("NONE", 0);
+        Enum r1 = new Enum("ALL_JSON_OBJECTS", 1);
+        ?? r3 = new Enum("POLYMORPHIC", 2);
+        a = r3;
+        b = new si2[]{r0, r1, r3};
     }
 
-    public si2(Class cls) {
-        cls.getClass();
-        this.a = cls;
+    public static si2 valueOf(String str) {
+        return (si2) Enum.valueOf(si2.class, str);
     }
 
-    @Override
-    public final Class a() {
-        return this.a;
-    }
-
-    public final String b() {
-        String b2;
-        Class cls = this.a;
-        cls.getClass();
-        String str = null;
-        if (cls.isAnonymousClass()) {
-            return null;
-        }
-        if (cls.isLocalClass()) {
-            String simpleName = cls.getSimpleName();
-            Method enclosingMethod = cls.getEnclosingMethod();
-            if (enclosingMethod != null) {
-                return ufb.j(simpleName, enclosingMethod.getName() + '$', simpleName);
-            }
-            Constructor<?> enclosingConstructor = cls.getEnclosingConstructor();
-            if (enclosingConstructor != null) {
-                return ufb.j(simpleName, enclosingConstructor.getName() + '$', simpleName);
-            }
-            int g = ufb.g(simpleName, '$', 0, 6);
-            if (g == -1) {
-                return simpleName;
-            }
-            return simpleName.substring(g + 1, simpleName.length());
-        } else if (cls.isArray()) {
-            Class<?> componentType = cls.getComponentType();
-            if (componentType.isPrimitive() && (b2 = qyd.b(componentType.getName())) != null) {
-                str = b2.concat("Array");
-            }
-            if (str == null) {
-                return "Array";
-            }
-            return str;
-        } else {
-            String b3 = qyd.b(cls.getName());
-            if (b3 == null) {
-                return cls.getSimpleName();
-            }
-            return b3;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if ((obj instanceof si2) && fte.a(this).equals(fte.a((si2) obj))) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return fte.a(this).hashCode();
-    }
-
-    public final String toString() {
-        return this.a + " (Kotlin reflection is not available)";
+    public static si2[] values() {
+        return (si2[]) b.clone();
     }
 }

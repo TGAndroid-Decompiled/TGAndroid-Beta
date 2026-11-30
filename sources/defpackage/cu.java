@@ -13,18 +13,18 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class cu extends View implements pob, dw {
-    public final wj5 a;
+public final class cu extends View implements xpb, dw {
+    public final al5 a;
     public final dx b;
     public bw c;
     public int d;
     public final int e;
     public TL_iv.pageBlockAuthorDate f;
 
-    public cu(Activity activity, wj5 wj5Var, dx dxVar) {
+    public cu(Activity activity, al5 al5Var, dx dxVar) {
         super(activity);
-        this.e = gl.M(8.0f);
-        this.a = wj5Var;
+        this.e = hl.M(8.0f);
+        this.a = al5Var;
         this.b = dxVar;
     }
 
@@ -35,7 +35,7 @@ public final class cu extends View implements pob, dw {
             return -1;
         }
         int i = bwVar.s;
-        return km8.h(this.a, 18.0f, bwVar.k() + i);
+        return tn8.h(this.a, 18.0f, bwVar.m() + i);
     }
 
     @Override
@@ -45,7 +45,7 @@ public final class cu extends View implements pob, dw {
             return -1;
         }
         int i = bwVar.s;
-        return km8.C(this.a, 18.0f, bwVar.l() + i);
+        return tn8.C(this.a, 18.0f, bwVar.n() + i);
     }
 
     @Override
@@ -55,11 +55,11 @@ public final class cu extends View implements pob, dw {
             return -1;
         }
         int i = bwVar.s;
-        return km8.C(this.a, 18.0f, bwVar.m() + i);
+        return tn8.C(this.a, 18.0f, bwVar.o() + i);
     }
 
     public int getMinWidth() {
-        return km8.a(this);
+        return tn8.a(this);
     }
 
     @Override
@@ -75,7 +75,7 @@ public final class cu extends View implements pob, dw {
         super.onAttachedToWindow();
         bw bwVar = this.c;
         if (bwVar != null) {
-            bwVar.i(this);
+            bwVar.k(this);
         }
     }
 
@@ -84,7 +84,7 @@ public final class cu extends View implements pob, dw {
         super.onDetachedFromWindow();
         bw bwVar = this.c;
         if (bwVar != null) {
-            bwVar.f(this);
+            bwVar.h(this);
         }
     }
 
@@ -142,11 +142,11 @@ public final class cu extends View implements pob, dw {
                 metricAffectingSpanArr = null;
             }
             if (this.f.published_date != 0 && !TextUtils.isEmpty(z)) {
-                r4 = sc6.a0(null, null, 2131754025, sc6.D0().h0().format(this.f.published_date * 1000), z);
+                r4 = xd6.a0(null, null, 2131754025, xd6.D0().h0().format(this.f.published_date * 1000), z);
             } else if (!TextUtils.isEmpty(z)) {
-                r4 = sc6.a0(null, null, 2131754041, z);
+                r4 = xd6.a0(null, null, 2131754041, z);
             } else {
-                r4 = sc6.D0().h0().format(this.f.published_date * 1000);
+                r4 = xd6.D0().h0().format(this.f.published_date * 1000);
             }
             if (metricAffectingSpanArr != null) {
                 try {
@@ -158,18 +158,18 @@ public final class cu extends View implements pob, dw {
                         }
                     }
                 } catch (Exception e) {
-                    yc4.g(e, true);
+                    ed4.g(e, true);
                 }
             }
-            bw m = o.m(this.a, this, r4, null, i3 - gl.M(36.0f), this.e, this.f, this.b);
+            bw m = o.m(this.a, this, r4, null, i3 - hl.M(36.0f), this.e, this.f, this.b);
             this.c = m;
             if (m != null) {
-                int height = this.c.d.getHeight() + gl.M(16.0f);
+                int height = this.c.d.getHeight() + hl.M(16.0f);
                 if (dxVar != null && dxVar.H) {
-                    M = (int) Math.floor(((i3 - this.c.d.getLineLeft(0)) - this.c.d.getLineWidth(0)) - gl.M(16.0f));
+                    M = (int) Math.floor(((i3 - this.c.d.getLineLeft(0)) - this.c.d.getLineWidth(0)) - hl.M(16.0f));
                     this.d = M;
                 } else {
-                    M = gl.M(18.0f);
+                    M = hl.M(18.0f);
                     this.d = M;
                 }
                 bw bwVar = this.c;

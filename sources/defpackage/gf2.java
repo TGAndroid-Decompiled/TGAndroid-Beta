@@ -1,65 +1,29 @@
 package defpackage;
 
-import android.graphics.RectF;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class gf2 implements RequestDelegate {
+import android.graphics.Bitmap;
+public final class gf2 implements Runnable {
     public final byte a;
+    public final long b;
+    public final Bitmap c;
 
-    public gf2(byte b) {
+    public gf2(long j, Bitmap bitmap, byte b) {
         this.a = b;
+        this.b = j;
+        this.c = bitmap;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        Bitmap bitmap = this.c;
+        long j = this.b;
+        switch (b) {
             case 0:
-                return;
-            case 1:
-                gl.d3(new jc((byte) 10));
-                return;
-            case 2:
-                gl.d3(new vi1(tL_error, (byte) 1));
-                return;
-            case 3:
-                gl.d3(new k97(tLObject, (byte) 1));
-                return;
-            case 4:
-                RectF rectF = ProfileActivity.Z6;
-                return;
-            case 5:
-                gl.d3(new jc((byte) 10));
-                return;
-            case 6:
-                gl.d3(new jc((byte) 10));
-                return;
-            case 7:
-                gl.d3(new jc((byte) 10));
-                return;
-            case 8:
-                gl.d3(new jc((byte) 10));
-                return;
-            case 9:
-                gl.d3(new jc((byte) 10));
-                return;
-            case 10:
-                gl.d3(new jc((byte) 10));
-                return;
-            case 11:
-                gl.d3(new jc((byte) 10));
-                return;
-            case 12:
-                VoIPService.lambda$createGroupInstance$71(tLObject, tL_error);
+                n7f.d(n7f.c(j), bitmap);
                 return;
             default:
-                VoIPService.lambda$callFailed$111(tLObject, tL_error);
+                n7f.d("thumb_" + j, bitmap);
                 return;
         }
-    }
-
-    private final void a(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 }

@@ -1,116 +1,72 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
+import android.text.SpannableStringBuilder;
 import android.widget.TextView;
-import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-public final class io2 extends FrameLayout implements hqb {
-    public final kqb a;
-    public final de0 b;
-    public final TextView c;
-    public final TextView d;
-    public final ImageView e;
+public final class io2 extends oy0 {
+    public final bh2 S1;
+    public jdc T1;
 
-    public io2(Context context, kqb kqbVar) {
-        super(context);
-        this.a = kqbVar;
-        de0 de0Var = new de0(context);
-        this.b = de0Var;
-        de0Var.setRoundRadius(gl.M(7.3125f));
-        addView(de0Var, que.d(26, 26.0f, 19, 16.0f, 0.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.setGravity(16);
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 16.0f);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        linearLayout.addView(textView, que.o(-1, -2));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 13.0f);
-        textView2.setSingleLine(true);
-        textView2.setEllipsize(truncateAt);
-        linearLayout.addView(textView2, que.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
-        addView(linearLayout, que.d(-1, -2.0f, 19, 58.0f, 0.0f, 48.0f, 1.0f));
-        ImageView imageView = new ImageView(context);
-        this.e = imageView;
-        imageView.setImageResource(2131232197);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, que.d(24, 24.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
-        updateColors();
-    }
-
-    public final void a(int i, TLRPC.Chat chat) {
+    public io2(Context context, TLRPC.Chat chat, Runnable runnable) {
+        super((trb) null, context, false);
+        int i;
         int i2;
-        if (chat == null) {
-            return;
-        }
-        TLRPC.ChatFull N0 = ce7.s1(i).N0(chat.id);
-        setTitle(fg3.t(chat));
-        if (N0 != null) {
-            i2 = N0.linked_peers.size();
+        this.E1 = hl.M(30.0f);
+        ra9 ra9Var = this.n1;
+        int i3 = this.u0;
+        ra9Var.setPadding(i3, 0, i3, hl.M(130.0f) + hl.n);
+        this.n1.setClipToPadding(false);
+        d51 d51Var = new d51(this.J0, context, true);
+        d51Var.setText(xd6.M0(2131752562, null));
+        d51Var.e();
+        d51Var.f();
+        d51Var.setOnClickListener(new t81(this, (byte) 18));
+        boolean V = gd2.V(chat);
+        d51 d51Var2 = new d51(this.J0, context, true);
+        if (V) {
+            i = 2131751881;
         } else {
-            i2 = 0;
+            i = 2131751879;
         }
-        setSubtitle(sc6.G(i2, "CommunityWithChats", new Object[0]));
-        this.b.g(chat, new rb0(chat));
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(pqb.z6));
-        hashSet.add(Integer.valueOf(pqb.G6));
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Paint paint;
-        Drawable drawable = pqb.R0;
-        de0 de0Var = this.b;
-        lr3.a(canvas, drawable, (de0Var.getWidth() / 2.0f) + de0Var.getLeft(), (de0Var.getHeight() / 2.0f) + de0Var.getTop(), de0Var.getHeight());
-        super.dispatchDraw(canvas);
-        kqb kqbVar = this.a;
-        if (kqbVar != null) {
-            paint = kqbVar.d("paintDivider");
+        d51Var2.setText(xd6.M0(i, null));
+        d51Var2.f();
+        d51Var2.setOnClickListener(new ub1(this, runnable, (byte) 23));
+        bh2 bh2Var = new bh2(context, (byte) 3);
+        TextView textView = (TextView) bh2Var.d;
+        TextView textView2 = (TextView) bh2Var.c;
+        this.S1 = bh2Var;
+        bh2Var.setPadding(hl.M(20.0f), 0, hl.M(20.0f), hl.M(17.0f));
+        ((de0) bh2Var.b).g(chat, new rb0(chat));
+        textView2.setText(ig3.l(chat));
+        int i4 = xrb.G6;
+        vsb.X(textView2, i4, this.J0);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "* ");
+        spannableStringBuilder.setSpan(new gn2(2131231949, 0), 0, 1, 33);
+        if (V) {
+            i2 = 2131751882;
         } else {
-            paint = null;
+            i2 = 2131751880;
         }
-        if (paint == null) {
-            paint = pqb.j0;
-        }
-        canvas.drawLine(gl.M(58.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, paint);
+        spannableStringBuilder.append((CharSequence) xd6.M0(i2, null));
+        vsb.X(textView, i4, this.J0);
+        textView.setText(spannableStringBuilder);
+        this.b.addView(d51Var2, rwe.f(48.0f, -1, 80, hl.M(12.0f) + this.u0, 0, hl.M(12.0f) + this.u0, hl.M(70.0f) + hl.n));
+        this.b.addView(d51Var, rwe.f(48.0f, -1, 80, hl.M(12.0f) + this.u0, 0, hl.M(12.0f) + this.u0, hl.M(12.0f) + hl.n));
+        this.T1.O(false);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(56.0f), 1073741824));
-    }
-
-    public void setSubtitle(CharSequence charSequence) {
-        this.d.setText(charSequence);
-    }
-
-    public void setTitle(CharSequence charSequence) {
-        this.c.setText(charSequence);
+    public final qa9 H0(ra9 ra9Var) {
+        jdc jdcVar = new jdc(this.n1, getContext(), this.a, 0, true, new u82(this, (byte) 8), this.J0);
+        this.T1 = jdcVar;
+        jdcVar.r = false;
+        return jdcVar;
     }
 
     @Override
-    public final void updateColors() {
-        int i = pqb.z6;
-        kqb kqbVar = this.a;
-        this.e.setColorFilter(pqb.v0(i, kqbVar));
-        this.c.setTextColor(pqb.v0(pqb.G6, kqbVar));
-        this.d.setTextColor(pqb.v0(i, kqbVar));
+    public final CharSequence K0() {
+        return null;
     }
 }

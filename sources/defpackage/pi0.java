@@ -1,10 +1,10 @@
 package defpackage;
-public final class pi0 extends owb {
+public final class pi0 extends vxb {
     public final int c;
     public final int d;
 
-    public pi0(owb owbVar, int i, int i2) {
-        super(owbVar);
+    public pi0(vxb vxbVar, int i, int i2) {
+        super(vxbVar);
         this.c = i;
         this.d = i2;
     }

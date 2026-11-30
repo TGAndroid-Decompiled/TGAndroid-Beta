@@ -1,36 +1,36 @@
 package defpackage;
-
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.RTCStatsCollectorCallback;
-public final class k68 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeRunnable {
+public final class k68 implements ngc {
     public final byte a;
-    public final PeerConnection b;
-    public final RTCStatsCollectorCallback c;
+    public final n78 b;
 
-    public k68(PeerConnection peerConnection, RTCStatsCollectorCallback rTCStatsCollectorCallback, byte b) {
+    public k68(n78 n78Var, byte b) {
         this.a = b;
-        this.b = peerConnection;
-        this.c = rTCStatsCollectorCallback;
+        this.b = n78Var;
     }
 
     @Override
-    public final void run(long j) {
+    public final void a(Object obj) {
         byte b = this.a;
-        RTCStatsCollectorCallback rTCStatsCollectorCallback = this.c;
-        PeerConnection peerConnection = this.b;
+        n78 n78Var = this.b;
         switch (b) {
             case 0:
-                peerConnection.lambda$getStats$36(rTCStatsCollectorCallback, j);
+                Integer num = (Integer) obj;
+                kr1 kr1Var = n78Var.J;
+                if (kr1Var != null) {
+                    kr1Var.F(num.intValue());
+                    return;
+                }
                 return;
             default:
-                peerConnection.lambda$getStats$34(rTCStatsCollectorCallback, j);
+                n78Var.r = false;
+                n78Var.R.setLoading(false);
+                if (((Boolean) obj).booleanValue()) {
+                    n78Var.z0();
+                    n78Var.finishFragment();
+                    n78Var.H0();
+                    return;
+                }
                 return;
         }
-    }
-
-    @Override
-    public final void run() {
-        this.b.lambda$getStats$33(this.c);
     }
 }

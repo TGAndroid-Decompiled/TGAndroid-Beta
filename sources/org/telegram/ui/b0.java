@@ -6,7 +6,7 @@ import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
-public final class b0 extends k99 {
+public final class b0 extends qa9 {
     public final PremiumPreviewFragment c;
 
     public b0(PremiumPreviewFragment premiumPreviewFragment) {
@@ -14,8 +14,8 @@ public final class b0 extends k99 {
     }
 
     @Override
-    public final boolean D(na9 na9Var) {
-        int i = na9Var.f;
+    public final boolean D(ub9 ub9Var) {
+        int i = ub9Var.f;
         if (i == 1 || i == 8) {
             return true;
         }
@@ -58,70 +58,70 @@ public final class b0 extends k99 {
     }
 
     @Override
-    public final void t(na9 na9Var, int i) {
+    public final void t(ub9 ub9Var, int i) {
         String str;
-        View view = na9Var.a;
+        View view = ub9Var.a;
         PremiumPreviewFragment premiumPreviewFragment = this.c;
         boolean z = premiumPreviewFragment.i0;
         ?? r2 = premiumPreviewFragment.n;
         boolean z2 = true;
         if (i >= r2 && i < premiumPreviewFragment.r) {
-            bn8 bn8Var = (bn8) view;
-            xn8 xn8Var = (xn8) premiumPreviewFragment.b.get(i - (r2 == true ? 1 : 0));
+            jo8 jo8Var = (jo8) view;
+            fp8 fp8Var = (fp8) premiumPreviewFragment.b.get(i - (r2 == true ? 1 : 0));
             if (i == premiumPreviewFragment.r - 1) {
                 z2 = false;
             }
-            bn8Var.a(xn8Var, z2);
+            jo8Var.a(fp8Var, z2);
             return;
         }
         int i2 = premiumPreviewFragment.w;
         if (i >= i2 && i < premiumPreviewFragment.x) {
-            bn8 bn8Var2 = (bn8) view;
-            xn8 xn8Var2 = (xn8) premiumPreviewFragment.c.get(i - i2);
+            jo8 jo8Var2 = (jo8) view;
+            fp8 fp8Var2 = (fp8) premiumPreviewFragment.c.get(i - i2);
             if (i == premiumPreviewFragment.x - 1) {
                 z2 = false;
             }
-            bn8Var2.a(xn8Var2, z2);
+            jo8Var2.a(fp8Var2, z2);
         } else if (i == premiumPreviewFragment.y) {
-            xnb xnbVar = (xnb) view;
-            xnbVar.setText("");
-            xnbVar.setFixedSize(12);
+            fpb fpbVar = (fpb) view;
+            fpbVar.setText("");
+            fpbVar.setFixedSize(12);
         } else if (i != premiumPreviewFragment.E && i != premiumPreviewFragment.F && i != premiumPreviewFragment.I) {
             if (i == premiumPreviewFragment.s) {
-                ((kg5) view).setText(sc6.M0(2131746715, null));
+                ((oh5) view).setText(xd6.M0(2131746715, null));
             } else if (i == premiumPreviewFragment.H) {
-                ((kg5) view).setText(sc6.M0(2131745070, null));
+                ((oh5) view).setText(xd6.M0(2131745070, null));
             } else if (i == premiumPreviewFragment.showAdsRow) {
                 TLRPC.UserFull Y1 = premiumPreviewFragment.getMessagesController().Y1(premiumPreviewFragment.getUserConfig().e());
-                hnb hnbVar = (hnb) view;
-                String M0 = sc6.M0(2131745072, null);
+                pob pobVar = (pob) view;
+                String M0 = xd6.M0(2131745072, null);
                 if (Y1 != null && !Y1.sponsored_enabled) {
                     z2 = false;
                 }
-                hnbVar.l(M0, z2, false);
+                pobVar.l(M0, z2, false);
             }
         } else {
-            xnb xnbVar2 = (xnb) view;
+            fpb fpbVar2 = (fpb) view;
             if (!z) {
-                xnbVar2.setTextColor(pqb.p1(0.75f, -1));
-                xnbVar2.getTextView().setLinkTextColor(-1);
-                xnbVar2.setLinkTextRippleColor(Integer.valueOf(pqb.p1(0.15f, -1)));
+                fpbVar2.setTextColor(xrb.p1(0.75f, -1));
+                fpbVar2.getTextView().setLinkTextColor(-1);
+                fpbVar2.setLinkTextRippleColor(Integer.valueOf(xrb.p1(0.15f, -1)));
             }
-            xnbVar2.setFixedSize(0);
+            fpbVar2.setFixedSize(0);
             if (i == premiumPreviewFragment.I) {
-                xnbVar2.setText(gl.E2(gl.O2(sc6.M0(2131745071, null), -1, 0, new om8(this, (byte) 2), null), true));
+                fpbVar2.setText(hl.E2(hl.O2(xd6.M0(2131745071, null), -1, 0, new hk8(this, (byte) 3), null), true));
             } else if (i == premiumPreviewFragment.E) {
                 if (premiumPreviewFragment.h0) {
-                    xnbVar2.setText(sc6.M0(2131746714, null));
+                    fpbVar2.setText(xd6.M0(2131746714, null));
                     return;
                 }
                 TLRPC.TL_help_premiumPromo tL_help_premiumPromo = premiumPreviewFragment.getMediaDataController().E;
                 if (tL_help_premiumPromo != null) {
                     SpannableString spannableString = new SpannableString(tL_help_premiumPromo.status_text);
-                    ot6.h(tL_help_premiumPromo.status_entities, tL_help_premiumPromo.status_text, spannableString, -1);
-                    for (ipb ipbVar : (ipb[]) spannableString.getSpans(0, spannableString.length(), ipb.class)) {
-                        hpb hpbVar = ipbVar.b;
-                        TLRPC.MessageEntity messageEntity = hpbVar.d;
+                    qu6.h(tL_help_premiumPromo.status_entities, tL_help_premiumPromo.status_text, spannableString, -1);
+                    for (qqb qqbVar : (qqb[]) spannableString.getSpans(0, spannableString.length(), qqb.class)) {
+                        pqb pqbVar = qqbVar.b;
+                        TLRPC.MessageEntity messageEntity = pqbVar.d;
                         if (messageEntity != null) {
                             String str2 = tL_help_premiumPromo.status_text;
                             int i3 = messageEntity.offset;
@@ -129,93 +129,93 @@ public final class b0 extends k99 {
                         } else {
                             str = null;
                         }
-                        TLRPC.MessageEntity messageEntity2 = hpbVar.d;
+                        TLRPC.MessageEntity messageEntity2 = pqbVar.d;
                         if (messageEntity2 instanceof TLRPC.TL_messageEntityBotCommand) {
-                            spannableString.setSpan(new uac(str, 0, hpbVar), hpbVar.b, hpbVar.c, 33);
+                            spannableString.setSpan(new bcc(str, 0, pqbVar), pqbVar.b, pqbVar.c, 33);
                         } else if (!(messageEntity2 instanceof TLRPC.TL_messageEntityHashtag) && !(messageEntity2 instanceof TLRPC.TL_messageEntityMention) && !(messageEntity2 instanceof TLRPC.TL_messageEntityCashtag)) {
                             if (messageEntity2 instanceof TLRPC.TL_messageEntityEmail) {
-                                spannableString.setSpan(new zac(b00.i("mailto:", str), hpbVar), hpbVar.b, hpbVar.c, 33);
+                                spannableString.setSpan(new gcc(b00.i("mailto:", str), pqbVar), pqbVar.b, pqbVar.c, 33);
                             } else if (messageEntity2 instanceof TLRPC.TL_messageEntityUrl) {
                                 if (!str.toLowerCase().contains("://")) {
-                                    spannableString.setSpan(new vac("http://".concat(str), hpbVar), hpbVar.b, hpbVar.c, 33);
+                                    spannableString.setSpan(new ccc("http://".concat(str), pqbVar), pqbVar.b, pqbVar.c, 33);
                                 } else {
-                                    spannableString.setSpan(new vac(str, hpbVar), hpbVar.b, hpbVar.c, 33);
+                                    spannableString.setSpan(new ccc(str, pqbVar), pqbVar.b, pqbVar.c, 33);
                                 }
                             } else if (messageEntity2 instanceof TLRPC.TL_messageEntityBankCard) {
-                                spannableString.setSpan(new xac(b00.i("card:", str), hpbVar), hpbVar.b, hpbVar.c, 33);
+                                spannableString.setSpan(new ecc(b00.i("card:", str), pqbVar), pqbVar.b, pqbVar.c, 33);
                             } else if (messageEntity2 instanceof TLRPC.TL_messageEntityPhone) {
-                                String h = d98.h(str, false);
+                                String h = ka8.h(str, false);
                                 if (str.startsWith("+")) {
                                     h = b00.i("+", h);
                                 }
-                                spannableString.setSpan(new vac(b00.i("tel:", h), hpbVar), hpbVar.b, hpbVar.c, 33);
+                                spannableString.setSpan(new ccc(b00.i("tel:", h), pqbVar), pqbVar.b, pqbVar.c, 33);
                             } else if (messageEntity2 instanceof TLRPC.TL_messageEntityTextUrl) {
-                                zac zacVar = new zac(hpbVar.d.url, hpbVar);
-                                zacVar.b = true;
-                                spannableString.setSpan(zacVar, hpbVar.b, hpbVar.c, 33);
+                                gcc gccVar = new gcc(pqbVar.d.url, pqbVar);
+                                gccVar.b = true;
+                                spannableString.setSpan(gccVar, pqbVar.b, pqbVar.c, 33);
                                 if (!z) {
-                                    spannableString.setSpan(new qac(gl.o()), hpbVar.b, hpbVar.c, 33);
+                                    spannableString.setSpan(new xbc(hl.o()), pqbVar.b, pqbVar.c, 33);
                                 }
                             } else if (messageEntity2 instanceof TLRPC.TL_messageEntityMentionName) {
-                                spannableString.setSpan(new abc(String.valueOf(((TLRPC.TL_messageEntityMentionName) hpbVar.d).user_id), 0, hpbVar), hpbVar.b, hpbVar.c, 33);
+                                spannableString.setSpan(new hcc(String.valueOf(((TLRPC.TL_messageEntityMentionName) pqbVar.d).user_id), 0, pqbVar), pqbVar.b, pqbVar.c, 33);
                             } else if (messageEntity2 instanceof TLRPC.TL_inputMessageEntityMentionName) {
-                                spannableString.setSpan(new abc(String.valueOf(((TLRPC.TL_inputMessageEntityMentionName) hpbVar.d).user_id.user_id), 0, hpbVar), hpbVar.b, hpbVar.c, 33);
-                            } else if ((hpbVar.a & 4) != 0) {
-                                spannableString.setSpan(new wac(spannableString, hpbVar.b, hpbVar.c, (byte) 0, hpbVar), hpbVar.b, hpbVar.c, 33);
+                                spannableString.setSpan(new hcc(String.valueOf(((TLRPC.TL_inputMessageEntityMentionName) pqbVar.d).user_id.user_id), 0, pqbVar), pqbVar.b, pqbVar.c, 33);
+                            } else if ((pqbVar.a & 4) != 0) {
+                                spannableString.setSpan(new dcc(spannableString, pqbVar.b, pqbVar.c, (byte) 0, pqbVar), pqbVar.b, pqbVar.c, 33);
                             } else {
-                                spannableString.setSpan(new ipb(hpbVar, 0), hpbVar.b, hpbVar.c, 33);
+                                spannableString.setSpan(new qqb(pqbVar, 0), pqbVar.b, pqbVar.c, 33);
                             }
                         } else {
-                            spannableString.setSpan(new xac(str, hpbVar), hpbVar.b, hpbVar.c, 33);
+                            spannableString.setSpan(new ecc(str, pqbVar), pqbVar.b, pqbVar.c, 33);
                         }
-                        if ((hpbVar.a & 256) != 0) {
-                            spannableString.setSpan(new ipb(hpbVar, 0), hpbVar.b, hpbVar.c, 33);
+                        if ((pqbVar.a & 256) != 0) {
+                            spannableString.setSpan(new qqb(pqbVar, 0), pqbVar.b, pqbVar.c, 33);
                         }
                     }
-                    xnbVar2.setText(spannableString);
+                    fpbVar2.setText(spannableString);
                 }
             }
         }
     }
 
     @Override
-    public final na9 x(ViewGroup viewGroup, int i) {
-        View nn8Var;
-        View efaVar;
-        kqb kqbVar;
+    public final ub9 x(ViewGroup viewGroup, int i) {
+        View vo8Var;
+        View kgaVar;
+        trb trbVar;
         Context context = viewGroup.getContext();
         switch (i) {
             case 1:
-                nn8Var = new nn8(this, context);
+                vo8Var = new vo8(this, context);
                 break;
             case 2:
-                efaVar = new efa(context, 0, 0);
-                nn8Var = efaVar;
+                kgaVar = new kga(context, 0, 0);
+                vo8Var = kgaVar;
                 break;
             case 3:
             default:
-                nn8Var = new sb((byte) 29, context, this);
-                nn8Var.setTag(-33024);
+                vo8Var = new tb((byte) 29, context, this);
+                vo8Var.setTag(-33024);
                 break;
             case 4:
-                efaVar = new u1(context, (byte) 0);
-                nn8Var = efaVar;
+                kgaVar = new u1(context, (byte) 0);
+                vo8Var = kgaVar;
                 break;
             case 5:
-                nn8Var = new xnb(context);
+                vo8Var = new fpb(context);
                 break;
             case 6:
-                nn8Var = new View(context);
-                nn8Var.setTag(-33024);
+                vo8Var = new View(context);
+                vo8Var.setTag(-33024);
                 break;
             case 7:
-                nn8Var = new kg5(context);
+                vo8Var = new oh5(context);
                 break;
             case 8:
-                kqbVar = ((org.telegram.ui.ActionBar.e) this.c).resourceProvider;
-                nn8Var = new hnb(23, kqbVar, context, false, true);
+                trbVar = ((org.telegram.ui.ActionBar.e) this.c).resourceProvider;
+                vo8Var = new pob(23, trbVar, context, false, true);
                 break;
         }
-        return uv6.h(nn8Var, nn8Var, -1, -2);
+        return uv6.h(vo8Var, vo8Var, -1, -2);
     }
 }

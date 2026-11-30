@@ -1,145 +1,704 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.RadioButton;
-public final class p49 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final RadioButton c;
-    public boolean d;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_update;
+public final class p49 {
+    public static volatile p49[] g = new p49[4];
+    public static final Object[] h = new Object[4];
+    public final int a;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public boolean e;
+    public boolean f;
 
-    public p49(Context context, boolean z) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        RadioButton radioButton = new RadioButton(context);
-        this.c = radioButton;
-        radioButton.setSize(gl.M(20.0f));
-        if (z) {
-            nrb.O(radioButton, pqb.D5, pqb.E5, null);
-        } else {
-            nrb.O(radioButton, pqb.g7, pqb.h7, null);
+    static {
+        for (int i = 0; i < 4; i++) {
+            h[i] = new Object();
         }
-        boolean z2 = sc6.a0;
-        if (z2) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        int i8 = i | 48;
-        if (z2) {
-            i2 = 0;
-        } else {
-            i2 = 20;
-        }
-        addView(radioButton, que.d(22, 22.0f, i8, i2, 10.0f, z2 ? 20 : 0, 0.0f));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        if (z) {
-            nrb.X(textView, pqb.j5, null);
-        } else {
-            nrb.X(textView, pqb.G6, null);
-        }
-        km8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        if (sc6.a0) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        textView.setGravity(i3 | 16);
-        boolean z3 = sc6.a0;
-        if (z3) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        int i9 = i4 | 48;
-        if (z3) {
-            i5 = 23;
-        } else {
-            i5 = 61;
-        }
-        addView(textView, que.d(-2, -2.0f, i9, i5, 10.0f, z3 ? 61 : 23, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        if (z) {
-            nrb.X(textView2, pqb.q5, null);
-        } else {
-            nrb.X(textView2, pqb.z6, null);
-        }
-        textView2.setTextSize(1, 13.0f);
-        if (sc6.a0) {
-            i6 = 5;
-        } else {
-            i6 = 3;
-        }
-        textView2.setGravity(i6);
-        textView2.setLines(0);
-        textView2.setMaxLines(0);
-        textView2.setSingleLine(false);
-        textView2.setPadding(0, 0, 0, gl.M(12.0f));
-        boolean z4 = sc6.a0;
-        int i10 = (z4 ? 5 : 3) | 48;
-        if (z4) {
-            i7 = 17;
-        } else {
-            i7 = 61;
-        }
-        addView(textView2, que.d(-2, -2.0f, i10, i7, 35.0f, z4 ? 61 : 17, 0.0f));
     }
 
-    public final void a(boolean z) {
-        this.c.a(z, true);
+    public p49(int i) {
+        this.a = i;
     }
 
-    public final void b(String str, String str2, boolean z, boolean z2) {
-        this.a.setText(str);
-        this.b.setText(str2);
-        this.c.a(z2, false);
-        this.d = z;
+    public static p49 f(int i) {
+        p49 p49Var;
+        p49 p49Var2 = g[i];
+        if (p49Var2 == null) {
+            synchronized (h[i]) {
+                p49Var = g[i];
+                if (p49Var == null) {
+                    p49[] p49VarArr = g;
+                    p49 p49Var3 = new p49(i);
+                    p49VarArr[i] = p49Var3;
+                    p49Var = p49Var3;
+                }
+            }
+            return p49Var;
+        }
+        return p49Var2;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        if (this.d) {
-            float f2 = 60.0f;
-            if (sc6.a0) {
-                f = 0.0f;
+    public static boolean g(String str) {
+        if (!"hello".equalsIgnoreCase(str) && !"away".equalsIgnoreCase(str)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final void a(String str) {
+        o49 o49Var;
+        ArrayList arrayList = this.c;
+        int size = arrayList.size();
+        int i = 0;
+        while (true) {
+            if (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                o49Var = (o49) obj;
+                if (TextUtils.equals(str, o49Var.b)) {
+                    break;
+                }
             } else {
-                f = 60.0f;
+                o49Var = null;
+                break;
             }
-            float M = gl.M(f);
-            float height = getHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (!sc6.a0) {
-                f2 = 0.0f;
-            }
-            canvas.drawLine(M, height, measuredWidth - gl.M(f2), getHeight() - 1, pqb.j0);
+        }
+        if (o49Var != null) {
+            arrayList.remove(o49Var);
+            lq7.f(this.a).k(lq7.F1, new Object[0]);
         }
     }
 
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.c.f);
+    public final void b(Runnable runnable) {
+        if (this.f) {
+            runnable.run();
+        } else {
+            i(runnable, true);
+        }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), 0);
+    public final o49 c(long j) {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            o49 o49Var = (o49) obj;
+            if (o49Var.a == j) {
+                return o49Var;
+            }
+        }
+        return null;
+    }
+
+    public final o49 d(String str) {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            o49 o49Var = (o49) obj;
+            if (TextUtils.equals(str, o49Var.b)) {
+                return o49Var;
+            }
+        }
+        return null;
+    }
+
+    public final ArrayList e() {
+        ArrayList arrayList = this.d;
+        arrayList.clear();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList2 = this.b;
+            if (i < arrayList2.size()) {
+                if (!g(((o49) arrayList2.get(i)).b)) {
+                    arrayList.add((o49) arrayList2.get(i));
+                }
+                i++;
+            } else {
+                return arrayList;
+            }
+        }
+    }
+
+    public final void h() {
+        i(null, true);
+    }
+
+    public final void i(java.lang.Runnable r20, boolean r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p49.i(java.lang.Runnable, boolean):void");
+    }
+
+    public final boolean j(final TLRPC.Update update, String str, int i) {
+        if (update instanceof TL_update.TL_updateQuickReplyMessage) {
+            b(new d66(this, ((TL_update.TL_updateQuickReplyMessage) update).message, str, i, (byte) 23));
+            return true;
+        } else if (update instanceof TL_update.TL_updateQuickReplies) {
+            b(new Runnable(this) {
+                public final p49 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void run() {
+                    int i2;
+                    o49 o49Var;
+                    byte b = r3;
+                    p49 p49Var = this.b;
+                    TLRPC.Update update2 = update;
+                    switch (b) {
+                        case 0:
+                            int i3 = p49Var.a;
+                            o49 c = p49Var.c(((TL_update.TL_updateDeleteQuickReply) update2).shortcut_id);
+                            if (c != null) {
+                                p49Var.b.remove(c);
+                                p49Var.a(c.b);
+                                int i4 = c.a;
+                                uh7 a0 = uh7.a0(i3);
+                                a0.a.c(new lf7(a0, i4, (byte) 5));
+                                p49Var.l();
+                                lq7.f(i3).k(122, new Object[0]);
+                                return;
+                            }
+                            return;
+                        case 1:
+                            p49 p49Var2 = this.b;
+                            int i5 = p49Var2.a;
+                            TL_update.TL_updateDeleteQuickReplyMessages tL_updateDeleteQuickReplyMessages = (TL_update.TL_updateDeleteQuickReplyMessages) update2;
+                            o49 c2 = p49Var2.c(tL_updateDeleteQuickReplyMessages.shortcut_id);
+                            if (c2 != null) {
+                                int size = c2.f - tL_updateDeleteQuickReplyMessages.messages.size();
+                                c2.f = size;
+                                if (size <= 0) {
+                                    p49Var2.b.remove(c2);
+                                }
+                                ArrayList<Integer> arrayList = tL_updateDeleteQuickReplyMessages.messages;
+                                a77 a77Var = c2.e;
+                                if (a77Var != null) {
+                                    i2 = a77Var.e1();
+                                } else {
+                                    i2 = c2.d;
+                                }
+                                if (!arrayList.contains(Integer.valueOf(i2)) && c2.e != null) {
+                                    p49Var2.l();
+                                    lq7.f(i5).k(122, new Object[0]);
+                                    return;
+                                }
+                                c2.e = null;
+                                long e = wec.h(i5).e();
+                                uh7 a02 = uh7.a0(i5);
+                                a02.a.c(new n49(p49Var2, a02, c2, e, (byte) 0));
+                                return;
+                            }
+                            return;
+                        case 2:
+                            ArrayList<TLRPC.TL_quickReply> arrayList2 = ((TL_update.TL_updateQuickReplies) update2).quick_replies;
+                            ArrayList arrayList3 = p49Var.b;
+                            ArrayList arrayList4 = new ArrayList(arrayList3);
+                            arrayList3.clear();
+                            for (int i6 = 0; i6 < arrayList2.size(); i6++) {
+                                TLRPC.TL_quickReply tL_quickReply = arrayList2.get(i6);
+                                int i7 = 0;
+                                while (true) {
+                                    if (i7 < arrayList4.size()) {
+                                        if (((o49) arrayList4.get(i7)).a == tL_quickReply.shortcut_id) {
+                                            o49Var = (o49) arrayList4.get(i7);
+                                        } else {
+                                            i7++;
+                                        }
+                                    } else {
+                                        o49Var = null;
+                                    }
+                                }
+                                if (o49Var == null) {
+                                    o49Var = new o49();
+                                }
+                                o49Var.a = tL_quickReply.shortcut_id;
+                                o49Var.b = tL_quickReply.shortcut;
+                                o49Var.f = tL_quickReply.count;
+                                o49Var.c = i6;
+                                o49Var.d = tL_quickReply.top_message;
+                                a77 a77Var2 = o49Var.e;
+                                if (a77Var2 != null && a77Var2.e1() != tL_quickReply.top_message) {
+                                    o49Var.e = null;
+                                }
+                                arrayList3.add(o49Var);
+                                p49Var.a(o49Var.b);
+                            }
+                            p49Var.l();
+                            lq7.f(p49Var.a).k(122, new Object[0]);
+                            return;
+                        default:
+                            p49 p49Var3 = this.b;
+                            ArrayList arrayList5 = p49Var3.b;
+                            int i8 = p49Var3.a;
+                            TLRPC.TL_quickReply tL_quickReply2 = ((TL_update.TL_updateNewQuickReply) update2).quick_reply;
+                            o49 c3 = p49Var3.c(tL_quickReply2.shortcut_id);
+                            if (c3 != null) {
+                                c3.b = tL_quickReply2.shortcut;
+                                c3.f = tL_quickReply2.count;
+                                c3.d = tL_quickReply2.top_message;
+                                a77 a77Var3 = c3.e;
+                                if (a77Var3 != null && a77Var3.e1() != tL_quickReply2.top_message) {
+                                    c3.e = null;
+                                    long e2 = wec.h(i8).e();
+                                    uh7 a03 = uh7.a0(i8);
+                                    a03.a.c(new n49(p49Var3, a03, c3, e2, (byte) 0));
+                                    return;
+                                }
+                            } else {
+                                o49 o49Var2 = new o49();
+                                o49Var2.a = tL_quickReply2.shortcut_id;
+                                o49Var2.b = tL_quickReply2.shortcut;
+                                o49Var2.f = tL_quickReply2.count;
+                                o49Var2.d = tL_quickReply2.top_message;
+                                for (int i9 = 0; i9 < arrayList5.size(); i9++) {
+                                    ((o49) arrayList5.get(i9)).c = i9;
+                                }
+                                arrayList5.add(o49Var2);
+                                p49Var3.a(o49Var2.b);
+                            }
+                            p49Var3.l();
+                            lq7.f(i8).k(122, new Object[0]);
+                            return;
+                    }
+                }
+            });
+            return true;
+        } else if (update instanceof TL_update.TL_updateNewQuickReply) {
+            b(new Runnable(this) {
+                public final p49 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void run() {
+                    int i2;
+                    o49 o49Var;
+                    byte b = r3;
+                    p49 p49Var = this.b;
+                    TLRPC.Update update2 = update;
+                    switch (b) {
+                        case 0:
+                            int i3 = p49Var.a;
+                            o49 c = p49Var.c(((TL_update.TL_updateDeleteQuickReply) update2).shortcut_id);
+                            if (c != null) {
+                                p49Var.b.remove(c);
+                                p49Var.a(c.b);
+                                int i4 = c.a;
+                                uh7 a0 = uh7.a0(i3);
+                                a0.a.c(new lf7(a0, i4, (byte) 5));
+                                p49Var.l();
+                                lq7.f(i3).k(122, new Object[0]);
+                                return;
+                            }
+                            return;
+                        case 1:
+                            p49 p49Var2 = this.b;
+                            int i5 = p49Var2.a;
+                            TL_update.TL_updateDeleteQuickReplyMessages tL_updateDeleteQuickReplyMessages = (TL_update.TL_updateDeleteQuickReplyMessages) update2;
+                            o49 c2 = p49Var2.c(tL_updateDeleteQuickReplyMessages.shortcut_id);
+                            if (c2 != null) {
+                                int size = c2.f - tL_updateDeleteQuickReplyMessages.messages.size();
+                                c2.f = size;
+                                if (size <= 0) {
+                                    p49Var2.b.remove(c2);
+                                }
+                                ArrayList<Integer> arrayList = tL_updateDeleteQuickReplyMessages.messages;
+                                a77 a77Var = c2.e;
+                                if (a77Var != null) {
+                                    i2 = a77Var.e1();
+                                } else {
+                                    i2 = c2.d;
+                                }
+                                if (!arrayList.contains(Integer.valueOf(i2)) && c2.e != null) {
+                                    p49Var2.l();
+                                    lq7.f(i5).k(122, new Object[0]);
+                                    return;
+                                }
+                                c2.e = null;
+                                long e = wec.h(i5).e();
+                                uh7 a02 = uh7.a0(i5);
+                                a02.a.c(new n49(p49Var2, a02, c2, e, (byte) 0));
+                                return;
+                            }
+                            return;
+                        case 2:
+                            ArrayList<TLRPC.TL_quickReply> arrayList2 = ((TL_update.TL_updateQuickReplies) update2).quick_replies;
+                            ArrayList arrayList3 = p49Var.b;
+                            ArrayList arrayList4 = new ArrayList(arrayList3);
+                            arrayList3.clear();
+                            for (int i6 = 0; i6 < arrayList2.size(); i6++) {
+                                TLRPC.TL_quickReply tL_quickReply = arrayList2.get(i6);
+                                int i7 = 0;
+                                while (true) {
+                                    if (i7 < arrayList4.size()) {
+                                        if (((o49) arrayList4.get(i7)).a == tL_quickReply.shortcut_id) {
+                                            o49Var = (o49) arrayList4.get(i7);
+                                        } else {
+                                            i7++;
+                                        }
+                                    } else {
+                                        o49Var = null;
+                                    }
+                                }
+                                if (o49Var == null) {
+                                    o49Var = new o49();
+                                }
+                                o49Var.a = tL_quickReply.shortcut_id;
+                                o49Var.b = tL_quickReply.shortcut;
+                                o49Var.f = tL_quickReply.count;
+                                o49Var.c = i6;
+                                o49Var.d = tL_quickReply.top_message;
+                                a77 a77Var2 = o49Var.e;
+                                if (a77Var2 != null && a77Var2.e1() != tL_quickReply.top_message) {
+                                    o49Var.e = null;
+                                }
+                                arrayList3.add(o49Var);
+                                p49Var.a(o49Var.b);
+                            }
+                            p49Var.l();
+                            lq7.f(p49Var.a).k(122, new Object[0]);
+                            return;
+                        default:
+                            p49 p49Var3 = this.b;
+                            ArrayList arrayList5 = p49Var3.b;
+                            int i8 = p49Var3.a;
+                            TLRPC.TL_quickReply tL_quickReply2 = ((TL_update.TL_updateNewQuickReply) update2).quick_reply;
+                            o49 c3 = p49Var3.c(tL_quickReply2.shortcut_id);
+                            if (c3 != null) {
+                                c3.b = tL_quickReply2.shortcut;
+                                c3.f = tL_quickReply2.count;
+                                c3.d = tL_quickReply2.top_message;
+                                a77 a77Var3 = c3.e;
+                                if (a77Var3 != null && a77Var3.e1() != tL_quickReply2.top_message) {
+                                    c3.e = null;
+                                    long e2 = wec.h(i8).e();
+                                    uh7 a03 = uh7.a0(i8);
+                                    a03.a.c(new n49(p49Var3, a03, c3, e2, (byte) 0));
+                                    return;
+                                }
+                            } else {
+                                o49 o49Var2 = new o49();
+                                o49Var2.a = tL_quickReply2.shortcut_id;
+                                o49Var2.b = tL_quickReply2.shortcut;
+                                o49Var2.f = tL_quickReply2.count;
+                                o49Var2.d = tL_quickReply2.top_message;
+                                for (int i9 = 0; i9 < arrayList5.size(); i9++) {
+                                    ((o49) arrayList5.get(i9)).c = i9;
+                                }
+                                arrayList5.add(o49Var2);
+                                p49Var3.a(o49Var2.b);
+                            }
+                            p49Var3.l();
+                            lq7.f(i8).k(122, new Object[0]);
+                            return;
+                    }
+                }
+            });
+            return true;
+        } else if (update instanceof TL_update.TL_updateDeleteQuickReply) {
+            b(new Runnable(this) {
+                public final p49 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void run() {
+                    int i2;
+                    o49 o49Var;
+                    byte b = r3;
+                    p49 p49Var = this.b;
+                    TLRPC.Update update2 = update;
+                    switch (b) {
+                        case 0:
+                            int i3 = p49Var.a;
+                            o49 c = p49Var.c(((TL_update.TL_updateDeleteQuickReply) update2).shortcut_id);
+                            if (c != null) {
+                                p49Var.b.remove(c);
+                                p49Var.a(c.b);
+                                int i4 = c.a;
+                                uh7 a0 = uh7.a0(i3);
+                                a0.a.c(new lf7(a0, i4, (byte) 5));
+                                p49Var.l();
+                                lq7.f(i3).k(122, new Object[0]);
+                                return;
+                            }
+                            return;
+                        case 1:
+                            p49 p49Var2 = this.b;
+                            int i5 = p49Var2.a;
+                            TL_update.TL_updateDeleteQuickReplyMessages tL_updateDeleteQuickReplyMessages = (TL_update.TL_updateDeleteQuickReplyMessages) update2;
+                            o49 c2 = p49Var2.c(tL_updateDeleteQuickReplyMessages.shortcut_id);
+                            if (c2 != null) {
+                                int size = c2.f - tL_updateDeleteQuickReplyMessages.messages.size();
+                                c2.f = size;
+                                if (size <= 0) {
+                                    p49Var2.b.remove(c2);
+                                }
+                                ArrayList<Integer> arrayList = tL_updateDeleteQuickReplyMessages.messages;
+                                a77 a77Var = c2.e;
+                                if (a77Var != null) {
+                                    i2 = a77Var.e1();
+                                } else {
+                                    i2 = c2.d;
+                                }
+                                if (!arrayList.contains(Integer.valueOf(i2)) && c2.e != null) {
+                                    p49Var2.l();
+                                    lq7.f(i5).k(122, new Object[0]);
+                                    return;
+                                }
+                                c2.e = null;
+                                long e = wec.h(i5).e();
+                                uh7 a02 = uh7.a0(i5);
+                                a02.a.c(new n49(p49Var2, a02, c2, e, (byte) 0));
+                                return;
+                            }
+                            return;
+                        case 2:
+                            ArrayList<TLRPC.TL_quickReply> arrayList2 = ((TL_update.TL_updateQuickReplies) update2).quick_replies;
+                            ArrayList arrayList3 = p49Var.b;
+                            ArrayList arrayList4 = new ArrayList(arrayList3);
+                            arrayList3.clear();
+                            for (int i6 = 0; i6 < arrayList2.size(); i6++) {
+                                TLRPC.TL_quickReply tL_quickReply = arrayList2.get(i6);
+                                int i7 = 0;
+                                while (true) {
+                                    if (i7 < arrayList4.size()) {
+                                        if (((o49) arrayList4.get(i7)).a == tL_quickReply.shortcut_id) {
+                                            o49Var = (o49) arrayList4.get(i7);
+                                        } else {
+                                            i7++;
+                                        }
+                                    } else {
+                                        o49Var = null;
+                                    }
+                                }
+                                if (o49Var == null) {
+                                    o49Var = new o49();
+                                }
+                                o49Var.a = tL_quickReply.shortcut_id;
+                                o49Var.b = tL_quickReply.shortcut;
+                                o49Var.f = tL_quickReply.count;
+                                o49Var.c = i6;
+                                o49Var.d = tL_quickReply.top_message;
+                                a77 a77Var2 = o49Var.e;
+                                if (a77Var2 != null && a77Var2.e1() != tL_quickReply.top_message) {
+                                    o49Var.e = null;
+                                }
+                                arrayList3.add(o49Var);
+                                p49Var.a(o49Var.b);
+                            }
+                            p49Var.l();
+                            lq7.f(p49Var.a).k(122, new Object[0]);
+                            return;
+                        default:
+                            p49 p49Var3 = this.b;
+                            ArrayList arrayList5 = p49Var3.b;
+                            int i8 = p49Var3.a;
+                            TLRPC.TL_quickReply tL_quickReply2 = ((TL_update.TL_updateNewQuickReply) update2).quick_reply;
+                            o49 c3 = p49Var3.c(tL_quickReply2.shortcut_id);
+                            if (c3 != null) {
+                                c3.b = tL_quickReply2.shortcut;
+                                c3.f = tL_quickReply2.count;
+                                c3.d = tL_quickReply2.top_message;
+                                a77 a77Var3 = c3.e;
+                                if (a77Var3 != null && a77Var3.e1() != tL_quickReply2.top_message) {
+                                    c3.e = null;
+                                    long e2 = wec.h(i8).e();
+                                    uh7 a03 = uh7.a0(i8);
+                                    a03.a.c(new n49(p49Var3, a03, c3, e2, (byte) 0));
+                                    return;
+                                }
+                            } else {
+                                o49 o49Var2 = new o49();
+                                o49Var2.a = tL_quickReply2.shortcut_id;
+                                o49Var2.b = tL_quickReply2.shortcut;
+                                o49Var2.f = tL_quickReply2.count;
+                                o49Var2.d = tL_quickReply2.top_message;
+                                for (int i9 = 0; i9 < arrayList5.size(); i9++) {
+                                    ((o49) arrayList5.get(i9)).c = i9;
+                                }
+                                arrayList5.add(o49Var2);
+                                p49Var3.a(o49Var2.b);
+                            }
+                            p49Var3.l();
+                            lq7.f(i8).k(122, new Object[0]);
+                            return;
+                    }
+                }
+            });
+            return true;
+        } else if (!(update instanceof TL_update.TL_updateDeleteQuickReplyMessages)) {
+            return false;
+        } else {
+            b(new Runnable(this) {
+                public final p49 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void run() {
+                    int i2;
+                    o49 o49Var;
+                    byte b = r3;
+                    p49 p49Var = this.b;
+                    TLRPC.Update update2 = update;
+                    switch (b) {
+                        case 0:
+                            int i3 = p49Var.a;
+                            o49 c = p49Var.c(((TL_update.TL_updateDeleteQuickReply) update2).shortcut_id);
+                            if (c != null) {
+                                p49Var.b.remove(c);
+                                p49Var.a(c.b);
+                                int i4 = c.a;
+                                uh7 a0 = uh7.a0(i3);
+                                a0.a.c(new lf7(a0, i4, (byte) 5));
+                                p49Var.l();
+                                lq7.f(i3).k(122, new Object[0]);
+                                return;
+                            }
+                            return;
+                        case 1:
+                            p49 p49Var2 = this.b;
+                            int i5 = p49Var2.a;
+                            TL_update.TL_updateDeleteQuickReplyMessages tL_updateDeleteQuickReplyMessages = (TL_update.TL_updateDeleteQuickReplyMessages) update2;
+                            o49 c2 = p49Var2.c(tL_updateDeleteQuickReplyMessages.shortcut_id);
+                            if (c2 != null) {
+                                int size = c2.f - tL_updateDeleteQuickReplyMessages.messages.size();
+                                c2.f = size;
+                                if (size <= 0) {
+                                    p49Var2.b.remove(c2);
+                                }
+                                ArrayList<Integer> arrayList = tL_updateDeleteQuickReplyMessages.messages;
+                                a77 a77Var = c2.e;
+                                if (a77Var != null) {
+                                    i2 = a77Var.e1();
+                                } else {
+                                    i2 = c2.d;
+                                }
+                                if (!arrayList.contains(Integer.valueOf(i2)) && c2.e != null) {
+                                    p49Var2.l();
+                                    lq7.f(i5).k(122, new Object[0]);
+                                    return;
+                                }
+                                c2.e = null;
+                                long e = wec.h(i5).e();
+                                uh7 a02 = uh7.a0(i5);
+                                a02.a.c(new n49(p49Var2, a02, c2, e, (byte) 0));
+                                return;
+                            }
+                            return;
+                        case 2:
+                            ArrayList<TLRPC.TL_quickReply> arrayList2 = ((TL_update.TL_updateQuickReplies) update2).quick_replies;
+                            ArrayList arrayList3 = p49Var.b;
+                            ArrayList arrayList4 = new ArrayList(arrayList3);
+                            arrayList3.clear();
+                            for (int i6 = 0; i6 < arrayList2.size(); i6++) {
+                                TLRPC.TL_quickReply tL_quickReply = arrayList2.get(i6);
+                                int i7 = 0;
+                                while (true) {
+                                    if (i7 < arrayList4.size()) {
+                                        if (((o49) arrayList4.get(i7)).a == tL_quickReply.shortcut_id) {
+                                            o49Var = (o49) arrayList4.get(i7);
+                                        } else {
+                                            i7++;
+                                        }
+                                    } else {
+                                        o49Var = null;
+                                    }
+                                }
+                                if (o49Var == null) {
+                                    o49Var = new o49();
+                                }
+                                o49Var.a = tL_quickReply.shortcut_id;
+                                o49Var.b = tL_quickReply.shortcut;
+                                o49Var.f = tL_quickReply.count;
+                                o49Var.c = i6;
+                                o49Var.d = tL_quickReply.top_message;
+                                a77 a77Var2 = o49Var.e;
+                                if (a77Var2 != null && a77Var2.e1() != tL_quickReply.top_message) {
+                                    o49Var.e = null;
+                                }
+                                arrayList3.add(o49Var);
+                                p49Var.a(o49Var.b);
+                            }
+                            p49Var.l();
+                            lq7.f(p49Var.a).k(122, new Object[0]);
+                            return;
+                        default:
+                            p49 p49Var3 = this.b;
+                            ArrayList arrayList5 = p49Var3.b;
+                            int i8 = p49Var3.a;
+                            TLRPC.TL_quickReply tL_quickReply2 = ((TL_update.TL_updateNewQuickReply) update2).quick_reply;
+                            o49 c3 = p49Var3.c(tL_quickReply2.shortcut_id);
+                            if (c3 != null) {
+                                c3.b = tL_quickReply2.shortcut;
+                                c3.f = tL_quickReply2.count;
+                                c3.d = tL_quickReply2.top_message;
+                                a77 a77Var3 = c3.e;
+                                if (a77Var3 != null && a77Var3.e1() != tL_quickReply2.top_message) {
+                                    c3.e = null;
+                                    long e2 = wec.h(i8).e();
+                                    uh7 a03 = uh7.a0(i8);
+                                    a03.a.c(new n49(p49Var3, a03, c3, e2, (byte) 0));
+                                    return;
+                                }
+                            } else {
+                                o49 o49Var2 = new o49();
+                                o49Var2.a = tL_quickReply2.shortcut_id;
+                                o49Var2.b = tL_quickReply2.shortcut;
+                                o49Var2.f = tL_quickReply2.count;
+                                o49Var2.d = tL_quickReply2.top_message;
+                                for (int i9 = 0; i9 < arrayList5.size(); i9++) {
+                                    ((o49) arrayList5.get(i9)).c = i9;
+                                }
+                                arrayList5.add(o49Var2);
+                                p49Var3.a(o49Var2.b);
+                            }
+                            p49Var3.l();
+                            lq7.f(i8).k(122, new Object[0]);
+                            return;
+                    }
+                }
+            });
+            return true;
+        }
+    }
+
+    public final void k(int i, String str) {
+        o49 c = c(i);
+        if (c == null) {
+            return;
+        }
+        c.b = str;
+        TLRPC.TL_messages_editQuickReplyShortcut tL_messages_editQuickReplyShortcut = new TLRPC.TL_messages_editQuickReplyShortcut();
+        tL_messages_editQuickReplyShortcut.shortcut_id = i;
+        tL_messages_editQuickReplyShortcut.shortcut = str;
+        int i2 = this.a;
+        ConnectionsManager.getInstance(i2).sendRequest(tL_messages_editQuickReplyShortcut, new hf2((byte) 7));
+        l();
+        lq7.f(i2).k(lq7.F1, new Object[0]);
+    }
+
+    public final void l() {
+        uh7 a0 = uh7.a0(this.a);
+        a0.a.c(new c39(this, a0, (byte) 8));
     }
 }

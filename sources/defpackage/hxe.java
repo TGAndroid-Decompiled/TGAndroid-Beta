@@ -1,18 +1,17 @@
 package defpackage;
-public final class hxe {
-    public final Long a;
-    public final Long b;
-    public final Long c;
-    public final Long d;
-    public final Long e;
-    public final Long f;
+public final class hxe implements cu7 {
+    public static final hxe a = new Object();
 
-    public hxe(vwe vweVar) {
-        this.a = vweVar.a;
-        this.b = vweVar.b;
-        this.c = vweVar.c;
-        this.d = vweVar.d;
-        this.e = vweVar.e;
-        this.f = vweVar.f;
+    static {
+        irb.z(irb.q(mrd.class, irb.u(irb.q(mrd.class, new hpd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            du7 du7Var = (du7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

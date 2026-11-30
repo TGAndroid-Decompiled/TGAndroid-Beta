@@ -1,110 +1,142 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-public final class awa extends Drawable {
-    public final Paint a;
-    public final LinearGradient[] b;
-    public final Matrix c;
-    public final lm d;
-    private final Path e;
-    public final m2b f;
-    public int g;
-    public int h;
+import android.text.TextUtils;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Wallet.c;
+public final class awa implements ngc {
+    public final sya a;
+    public final long b;
+    public final m01 c;
+    public final long d;
+    public final TL_stars.TL_starGiftUnique e;
+    public final TL_wallet.nftItem f;
+    public final ty4 g;
+    public final boolean h;
+    public final String i;
 
-    public awa() {
-        Paint paint = new Paint(1);
-        Paint paint2 = new Paint(1);
-        this.a = new Paint(1);
-        this.b = new LinearGradient[2];
-        this.c = new Matrix();
-        this.d = new lm(1.0f, new epa(this, (byte) 6), 0L, 420L, t43.h);
-        this.e = new Path();
-        this.f = new m2b(1, 45);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setColor(117440511);
-        paint.setStrokeWidth(gl.O(1.0f));
-        paint2.setStyle(style);
-        paint2.setColor(301989887);
-        paint2.setStrokeWidth(gl.O(0.6666667f));
+    public awa(sya syaVar, long j, m01 m01Var, long j2, TL_stars.TL_starGiftUnique tL_starGiftUnique, TL_wallet.nftItem nftitem, ty4 ty4Var, boolean z, String str) {
+        this.a = syaVar;
+        this.b = j;
+        this.c = m01Var;
+        this.d = j2;
+        this.e = tL_starGiftUnique;
+        this.f = nftitem;
+        this.g = ty4Var;
+        this.h = z;
+        this.i = str;
     }
 
-    public final void a(int i, int i2) {
-        if (this.g == i && this.h == i2) {
+    @Override
+    public final void a(Object obj) {
+        TLRPC.User user;
+        ngc ngcVar;
+        String message;
+        TL_stars.starGiftDepositPayload stargiftdepositpayload = (TL_stars.starGiftDepositPayload) obj;
+        long max = Math.max(0L, this.b) + stargiftdepositpayload.amount;
+        sya syaVar = this.a;
+        int i = (c.D(syaVar.a).A() > max ? 1 : (c.D(syaVar.a).A() == max ? 0 : -1));
+        m01 m01Var = this.c;
+        ux1 ux1Var = null;
+        if (i < 0) {
+            m01Var.b();
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, syaVar.J0, syaVar.getContext());
+            String M0 = xd6.M0(2131742708, null);
+            id idVar = alertDialog$Builder.a;
+            idVar.S = M0;
+            idVar.U = xd6.V(null, null, 2131742707, c.r(max, false));
+            alertDialog$Builder.g(xd6.M0(2131742706, null), null);
+            alertDialog$Builder.j(xd6.M0(2131742554, null), new sva(syaVar, (byte) 1));
+            alertDialog$Builder.o();
             return;
         }
-        LinearGradient[] linearGradientArr = this.b;
-        linearGradientArr[0] = linearGradientArr[1];
-        this.g = i;
-        this.h = i2;
-        linearGradientArr[1] = new LinearGradient(0.0f, 0.0f, 100.0f, 0.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        this.d.e(true, 0.0f);
-        invalidateSelf();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        gl.P.set(getBounds());
-        float M = gl.M(24.0f);
-        int i = 0;
-        float e = this.d.e(false, 1.0f);
-        while (true) {
-            LinearGradient[] linearGradientArr = this.b;
-            if (i < linearGradientArr.length) {
-                if (linearGradientArr[i] != null) {
-                    float pow = (float) Math.pow(1.0f - Math.abs(i - e), 0.5d);
-                    if (pow > 0.0f) {
-                        Matrix matrix = this.c;
-                        matrix.reset();
-                        RectF rectF = gl.P;
-                        matrix.postScale(rectF.width() / 100.0f, 1.0f);
-                        linearGradientArr[i].setLocalMatrix(matrix);
-                        LinearGradient linearGradient = linearGradientArr[i];
-                        Paint paint = this.a;
-                        paint.setShader(linearGradient);
-                        paint.setAlpha((int) (pow * 255.0f));
-                        canvas.drawRoundRect(rectF, M, M, paint);
-                    }
-                }
-                i++;
-            } else {
-                this.e.rewind();
-                Path path = this.e;
-                RectF rectF2 = gl.P;
-                path.addRoundRect(rectF2, M, M, Path.Direction.CW);
-                canvas.save();
-                canvas.clipPath(this.e);
-                m2b m2bVar = this.f;
-                m2bVar.g(rectF2);
-                m2bVar.h = 30.0f;
-                m2bVar.d();
-                m2bVar.a(canvas, pqb.p1(0.6f, -1));
-                invalidateSelf();
-                canvas.restore();
-                gl.Q(canvas, rectF2, M);
-                return;
-            }
+        final long j = this.d;
+        if (j > 0) {
+            user = ef7.s1(syaVar.a).X1(Long.valueOf(j));
+        } else {
+            user = null;
         }
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+        final long e = wec.h(syaVar.a).e();
+        final TL_stars.TL_starGiftUnique tL_starGiftUnique = this.e;
+        final TLRPC.Document document = tL_starGiftUnique.getDocument();
+        final int i2 = syaVar.a;
+        c D = c.D(i2);
+        jp7 jp7Var = new jp7(syaVar, m01Var, this.g, (byte) 10);
+        int i3 = (j > e ? 1 : (j == e ? 0 : -1));
+        final boolean z = this.h;
+        final String str = this.i;
+        if (i3 != 0) {
+            if (z) {
+                ngcVar = null;
+            } else {
+                ngcVar = new ngc() {
+                    @Override
+                    public final void a(Object obj2) {
+                        Object a0;
+                        Boolean bool = (Boolean) obj2;
+                        if (bool.booleanValue()) {
+                            e1b.v(i2, false).M(e);
+                        }
+                        boolean booleanValue = bool.booleanValue();
+                        String str2 = str;
+                        if (booleanValue) {
+                            a0 = hl.T2(xd6.a0(null, null, 2131749836, str2, ig3.s(j)));
+                        } else {
+                            a0 = xd6.a0(null, null, 2131749573, str2);
+                        }
+                        hl.d3(new lwa((Object) null, document, a0, (byte) 1));
+                    }
+                };
+            }
+        } else {
+            ngcVar = new ngc() {
+                @Override
+                public final void a(Object obj2) {
+                    boolean booleanValue = ((Boolean) obj2).booleanValue();
+                    TLRPC.Document document2 = document;
+                    if (!booleanValue) {
+                        if (!z) {
+                            hl.d3(new lwa((Object) null, document2, xd6.a0(null, null, 2131749573, str), (byte) 1));
+                            return;
+                        }
+                        return;
+                    }
+                    int i4 = i2;
+                    e1b v = e1b.v(i4, false);
+                    long j2 = e;
+                    v.M(j2);
+                    String str2 = tL_starGiftUnique.slug;
+                    HashMap hashMap = lw7.a;
+                    if (!TextUtils.isEmpty(str2)) {
+                        hl.e3(new po1(i4, 0, str2, false), lw7.c[0]);
+                    }
+                    hl.d3(new lwa(new y17((byte) 4, j2), document2, xd6.M0(2131750053, null), (byte) 1));
+                }
+            };
+        }
+        try {
+            int indexOf = stargiftdepositpayload.nft_address.indexOf(58);
+            String str2 = stargiftdepositpayload.nft_address;
+            if (indexOf >= 0) {
+                str2 = c.i0(str2, true);
+            }
+            String str3 = str2;
+            z65 i4 = c.i(stargiftdepositpayload);
+            if (ngcVar != null) {
+                ux1Var = new ux1(D, ngcVar, (byte) 27);
+            }
+            D.r0(user, str3, 0L, null, null, this.f, null, jp7Var, ux1Var, i4, null, null);
+        } catch (Exception e2) {
+            c.n("depositNFT: invalid payload", e2);
+            if (e2.getMessage() == null) {
+                message = "NULL_ERROR";
+            } else {
+                message = e2.getMessage();
+            }
+            jp7Var.a(message);
+        }
     }
 }

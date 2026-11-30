@@ -23,50 +23,49 @@ public final class xy1 implements Runnable {
     public Object c;
     public Object d;
 
-    public xy1(t8f t8fVar, qkc qkcVar, String str) {
+    public xy1(laf lafVar, ylc ylcVar, String str) {
         this.a = (byte) 10;
-        this.b = t8fVar;
-        this.c = qkcVar;
+        this.b = lafVar;
+        this.c = ylcVar;
         this.d = str;
     }
 
     private final void a() {
-        dc9 dc9Var;
-        hmd hmdVar = (hmd) this.b;
-        HashMap hashMap = hmdVar.c.D;
+        kd9 kd9Var;
+        znd zndVar = (znd) this.b;
+        HashMap hashMap = zndVar.c.D;
         String str = (String) this.c;
         synchronized (hashMap) {
-            dc9Var = (dc9) hmdVar.c.D.get(str);
+            kd9Var = (kd9) zndVar.c.D.get(str);
         }
-        if (dc9Var != null) {
-            dc9Var.o((String) this.d);
+        if (kd9Var != null) {
+            kd9Var.o((String) this.d);
         } else {
-            omd.H.b("Discarded message for unknown namespace '%s'", str);
+            god.H.b("Discarded message for unknown namespace '%s'", str);
         }
     }
 
     private final void b() {
         int i;
         Task u;
-        ek2 ek2Var = (ek2) this.c;
-        Intent intent = ek2Var.a;
+        fk2 fk2Var = (fk2) this.c;
+        Intent intent = fk2Var.a;
         String stringExtra = intent.getStringExtra("google.message_id");
         if (stringExtra == null) {
             stringExtra = intent.getStringExtra("message_id");
         }
-        boolean isEmpty = TextUtils.isEmpty(stringExtra);
         Integer num = null;
-        if (isEmpty) {
+        if (TextUtils.isEmpty(stringExtra)) {
             u = Tasks.forResult(null);
         } else {
             Bundle bundle = new Bundle();
-            Intent intent2 = ek2Var.a;
+            Intent intent2 = fk2Var.a;
             String stringExtra2 = intent2.getStringExtra("google.message_id");
             if (stringExtra2 == null) {
                 stringExtra2 = intent2.getStringExtra("message_id");
             }
             bundle.putString("google.message_id", stringExtra2);
-            Intent intent3 = ek2Var.a;
+            Intent intent3 = fk2Var.a;
             if (intent3.hasExtra("google.product_id")) {
                 num = Integer.valueOf(intent3.getIntExtra("google.product_id", 0));
             }
@@ -74,14 +73,14 @@ public final class xy1 implements Runnable {
                 bundle.putInt("google.product_id", num.intValue());
             }
             bundle.putBoolean("supports_message_handled", true);
-            vnf t = vnf.t((Context) this.b);
+            npf t = npf.t((Context) this.b);
             synchronized (t) {
                 i = t.a;
                 t.a = i + 1;
             }
-            u = t.u(new rif(i, 2, bundle, (byte) 0));
+            u = t.u(new jkf(i, 2, bundle, (byte) 0));
         }
-        u.addOnCompleteListener(xo3.e, new t29((CountDownLatch) this.d, (byte) 29));
+        u.addOnCompleteListener(ap3.e, new a8e((CountDownLatch) this.d, (byte) 0));
     }
 
     private final void c() {
@@ -91,7 +90,7 @@ public final class xy1 implements Runnable {
     @Override
     public final void run() {
         d80 d80Var;
-        dc9 dc9Var;
+        kd9 kd9Var;
         Bundle bundle = null;
         Object obj = null;
         switch (this.a) {
@@ -99,10 +98,10 @@ public final class xy1 implements Runnable {
                 ((zy1) this.d).K((File) this.c, (ArrayList) this.b);
                 return;
             case 1:
-                be9 be9Var = (be9) this.d;
-                be9Var.b((d80) this.b, (TaskCompletionSource) this.c);
-                ((AtomicInteger) be9Var.i.c).set(0);
-                double min = Math.min(3600000.0d, Math.pow(be9Var.b, be9Var.a()) * (60000.0d / be9Var.a));
+                if9 if9Var = (if9) this.d;
+                if9Var.b((d80) this.b, (TaskCompletionSource) this.c);
+                ((AtomicInteger) if9Var.i.c).set(0);
+                double min = Math.min(3600000.0d, Math.pow(if9Var.b, if9Var.a()) * (60000.0d / if9Var.a));
                 String str = "Delay for: " + String.format(Locale.US, "%.2f", Double.valueOf(min / 1000.0d)) + " s for report: " + d80Var.b;
                 if (Log.isLoggable("FirebaseCrashlytics", 3)) {
                     Log.d("FirebaseCrashlytics", str, null);
@@ -115,50 +114,50 @@ public final class xy1 implements Runnable {
                 }
             case 2:
                 try {
-                    obj = ((vo4) this.b).call();
+                    obj = ((ap4) this.b).call();
                 } catch (Exception unused2) {
                 }
-                ((Handler) this.d).post(new ut4((wo4) this.c, obj, (byte) 10));
+                ((Handler) this.d).post(new zt4((bp4) this.c, obj, (byte) 10));
                 return;
             case 3:
-                wma wmaVar = (wma) this.d;
-                wmaVar.d.c.remove((String) this.b);
-                cg9 cg9Var = (cg9) this.c;
-                if (!(cg9Var.a instanceof u3)) {
+                doa doaVar = (doa) this.d;
+                doaVar.d.c.remove((String) this.b);
+                jh9 jh9Var = (jh9) this.c;
+                if (!(jh9Var.a instanceof u3)) {
                     try {
-                        cg9Var.get();
+                        jh9Var.get();
                         return;
                     } catch (Exception e) {
-                        wmaVar.c.l(e);
+                        doaVar.c.l(e);
                         return;
                     }
                 }
                 return;
             case 4:
-                p4d.h((View) this.b, (z9b) this.c);
+                h6d.h((View) this.b, (gbb) this.c);
                 ((ValueAnimator) this.d).start();
                 return;
             case 5:
-                e46 e46Var = (e46) this.b;
-                rg8 rg8Var = (rg8) this.d;
-                if (rg8Var.a > 0) {
-                    Bundle bundle2 = (Bundle) rg8Var.c;
+                h56 h56Var = (h56) this.b;
+                zh8 zh8Var = (zh8) this.d;
+                if (zh8Var.a > 0) {
+                    Bundle bundle2 = (Bundle) zh8Var.c;
                     if (bundle2 != null) {
                         bundle = bundle2.getBundle((String) this.c);
                     }
-                    e46Var.onCreate(bundle);
+                    h56Var.onCreate(bundle);
                 }
-                if (rg8Var.a >= 2) {
-                    e46Var.onStart();
+                if (zh8Var.a >= 2) {
+                    h56Var.onStart();
                 }
-                if (rg8Var.a >= 3) {
-                    e46Var.onResume();
+                if (zh8Var.a >= 3) {
+                    h56Var.onResume();
                 }
-                if (rg8Var.a >= 4) {
-                    e46Var.onStop();
+                if (zh8Var.a >= 4) {
+                    h56Var.onStop();
                 }
-                if (rg8Var.a >= 5) {
-                    e46Var.onDestroy();
+                if (zh8Var.a >= 5) {
+                    h56Var.onDestroy();
                     return;
                 }
                 return;
@@ -166,10 +165,10 @@ public final class xy1 implements Runnable {
                 a();
                 return;
             case 7:
-                zpd.H((zpd) this.b, (t29) this.c, (tg0) this.d);
+                rrd.H((rrd) this.b, (d39) this.c, (tg0) this.d);
                 return;
             case 8:
-                zpd.G((zpd) this.b, (vt2) this.c, (wt2) this.d);
+                rrd.G((rrd) this.b, (vt2) this.c, (wt2) this.d);
                 return;
             case 9:
                 b();
@@ -178,14 +177,14 @@ public final class xy1 implements Runnable {
                 c();
                 return;
             default:
-                synchronized (((lof) this.b).I) {
-                    dc9Var = (dc9) ((lof) this.b).I.get((String) this.c);
+                synchronized (((dqf) this.b).I) {
+                    kd9Var = (kd9) ((dqf) this.b).I.get((String) this.c);
                 }
-                if (dc9Var != null) {
-                    dc9Var.o((String) this.d);
+                if (kd9Var != null) {
+                    kd9Var.o((String) this.d);
                     return;
                 } else {
-                    lof.X.b("Discarded message for unknown namespace '%s'", (String) this.c);
+                    dqf.X.b("Discarded message for unknown namespace '%s'", (String) this.c);
                     return;
                 }
         }
@@ -209,10 +208,10 @@ public final class xy1 implements Runnable {
         this.a = (byte) 2;
     }
 
-    public xy1(View view, t4d t4dVar, z9b z9bVar, ValueAnimator valueAnimator) {
+    public xy1(View view, l6d l6dVar, gbb gbbVar, ValueAnimator valueAnimator) {
         this.a = (byte) 4;
         this.b = view;
-        this.c = z9bVar;
+        this.c = gbbVar;
         this.d = valueAnimator;
     }
 }
